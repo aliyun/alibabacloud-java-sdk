@@ -516,7 +516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an elastic IP address (EIP) to a specified shared bandwidth instance.</p>
+     * <p>Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.</p>
      * 
      * @param request AddGlobalAccelerationInstanceIpRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -572,7 +572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an elastic IP address (EIP) to a specified shared bandwidth instance.</p>
+     * <p>Adds an elastic IP address (EIP) to a specified Internet Shared Bandwidth instance.</p>
      * 
      * @param request AddGlobalAccelerationInstanceIpRequest
      * @return AddGlobalAccelerationInstanceIpResponse
@@ -866,7 +866,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
      * After you call this operation, an EIP in the <strong>Available</strong> state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.</p>
      * 
      * <b>summary</b> : 
@@ -994,7 +994,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and pricing of EIPs before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of EIPs. For more information, see <a href="https://help.aliyun.com/document_detail/122035.html">Billing overview</a>.
      * After you call this operation, an EIP in the <strong>Available</strong> state is randomly allocated in the specified region. At the transport layer, EIPs support parsing only ICMP, TCP, and UDP packets, and do not support parsing packets of other protocols such as IGMP and SCTP.</p>
      * 
      * <b>summary</b> : 
@@ -1795,17 +1795,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>AssociateEipAddressBatch</strong> is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</li>
-     * <li>The <strong>AssociateEipAddressBatch</strong> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<ul>
-     * <li>If an EIP is in the <strong>Associating</strong> state, the EIP is being attached. In this state, you can only execute query operations.</li>
-     * <li>If an EIP is in the <strong>InUse</strong> state, the EIP is attached.</li>
+     * <li><strong>AssociateEipAddressBatch</strong> associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</li>
+     * <li>The <strong>AssociateEipAddressBatch</strong> operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<ul>
+     * <li>If an EIP is in the <strong>Associating</strong> state, the EIP is being associated. In this state, you can only perform query operations.</li>
+     * <li>If an EIP is in the <strong>InUse</strong> state, the EIP is associated.</li>
      * </ul>
      * </li>
-     * <li>The <strong>AssociateEipAddressBatch</strong> operation does not support concurrent attachment of the same EIP to cloud service instances.</li>
+     * <li>The <strong>AssociateEipAddressBatch</strong> operation does not support concurrent association of the same EIP with cloud service instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.</p>
+     * <p>Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.</p>
      * 
      * @param request AssociateEipAddressBatchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1874,17 +1874,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>AssociateEipAddressBatch</strong> is used to attach multiple EIPs to cloud service instances in batches. This operation only supports attaching EIPs to NAT gateway instances or secondary elastic network interface controller (NIC) instances in the same region. To attach EIPs to other cloud service instances, see <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</li>
-     * <li>The <strong>AssociateEipAddressBatch</strong> operation is asynchronous. After you invoke this operation, the system returns a request ID, but the EIPs are not immediately attached to the cloud service instances. The attachment tasks are still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<ul>
-     * <li>If an EIP is in the <strong>Associating</strong> state, the EIP is being attached. In this state, you can only execute query operations.</li>
-     * <li>If an EIP is in the <strong>InUse</strong> state, the EIP is attached.</li>
+     * <li><strong>AssociateEipAddressBatch</strong> associates multiple EIPs with cloud service instances in batches. This operation only supports associating EIPs with NAT gateway instances or secondary elastic network interfaces (ENIs) in the same region. To associate an EIP with other cloud service instances, refer to <a href="https://help.aliyun.com/document_detail/120195.html">AssociateEipAddress</a>.</li>
+     * <li>The <strong>AssociateEipAddressBatch</strong> operation is asynchronous. The system returns a request ID before the EIPs are associated with the cloud service instances. The association tasks continue to run in the background. You can call <a href="https://help.aliyun.com/document_detail/120193.html">DescribeEipAddresses</a> to query the status of the EIPs:<ul>
+     * <li>If an EIP is in the <strong>Associating</strong> state, the EIP is being associated. In this state, you can only perform query operations.</li>
+     * <li>If an EIP is in the <strong>InUse</strong> state, the EIP is associated.</li>
      * </ul>
      * </li>
-     * <li>The <strong>AssociateEipAddressBatch</strong> operation does not support concurrent attachment of the same EIP to cloud service instances.</li>
+     * <li>The <strong>AssociateEipAddressBatch</strong> operation does not support concurrent association of the same EIP with cloud service instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates multiple elastic IP addresses (EIPs) with cloud service instances in the same region.</p>
+     * <p>Associates multiple Elastic IP Addresses (EIPs) with cloud service instances in the same region in batches.</p>
      * 
      * @param request AssociateEipAddressBatchRequest
      * @return AssociateEipAddressBatchResponse
@@ -2470,24 +2470,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to associate route tables with a gateway endpoint, note the following items:</p>
+     * <p>When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:</p>
      * <ul>
-     * <li>The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as <strong>Creating</strong>, <strong>Modifying</strong>, <strong>Associating</strong>, <strong>Dissociating</strong>, or <strong>Deleting</strong>.</li>
-     * <li>The route tables that you want to associate cannot be in an intermediate state such as <strong>Creating</strong>, <strong>Modifying</strong>, <strong>Associating</strong>, <strong>Dissociating</strong>, or <strong>Deleting</strong>.</li>
-     * <li>The route tables and the gateway endpoint must belong to the same VPC.</li>
-     * <li>The route tables to be associated cannot be shared.</li>
-     * <li>You cannot associate VBR route tables.</li>
-     * <li>You can associate up to 20 route tables at a time.</li>
-     * <li><strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status between the route tables and the gateway endpoint:<ul>
-     * <li>If the route tables and the gateway endpoint are in the <strong>Associating</strong> state, the route tables are being associated with the gateway endpoint.</li>
-     * <li>If the route tables and the gateway endpoint are in the <strong>Created</strong> state, the route tables are successfully associated with the gateway endpoint.</li>
+     * <li>The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as <strong>Creating</strong> (creating), <strong>Modifying</strong> (modifying), <strong>Associating</strong> (associating), <strong>Dissociating</strong> (dissociating), or <strong>Deleting</strong> (delete).</li>
+     * <li>The routing tables that you want to associate cannot be in an intermediate state such as <strong>Creating</strong> (creating), <strong>Modifying</strong> (modifying), <strong>Associating</strong> (associating), <strong>Dissociating</strong> (dissociating), or <strong>Deleting</strong> (delete).</li>
+     * <li>The routing tables and the gateway endpoint must belong to the same VPC.</li>
+     * <li>The routing tables to be associated cannot be shared.</li>
+     * <li>Associating VBR routing tables is not supported.</li>
+     * <li>You can associate up to 20 routing tables at a time.</li>
+     * <li><strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status of the routing tables and the gateway endpoint:<ul>
+     * <li>If the routing tables and the gateway endpoint are in the <strong>Associating</strong> state, the routing tables are being associated with the gateway endpoint.</li>
+     * <li>If the routing tables and the gateway endpoint are in the <strong>Created</strong> state, the routing tables are associated with the gateway endpoint.</li>
      * </ul>
      * </li>
-     * <li>The <strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> operation does not support concurrent requests to associate the same route table with a gateway endpoint.</li>
+     * <li>The <strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> operation does not support concurrent requests to associate the same routing table with a gateway endpoint.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates route tables with a gateway endpoint.</p>
+     * <p>Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.</p>
      * 
      * @param request AssociateRouteTablesWithVpcGatewayEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2551,24 +2551,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to associate route tables with a gateway endpoint, note the following items:</p>
+     * <p>When you invoke this operation to associate a prefix list with a route table and a gateway endpoint, note the following:</p>
      * <ul>
-     * <li>The gateway endpoint instance with which you want to associate route tables cannot be in an intermediate state such as <strong>Creating</strong>, <strong>Modifying</strong>, <strong>Associating</strong>, <strong>Dissociating</strong>, or <strong>Deleting</strong>.</li>
-     * <li>The route tables that you want to associate cannot be in an intermediate state such as <strong>Creating</strong>, <strong>Modifying</strong>, <strong>Associating</strong>, <strong>Dissociating</strong>, or <strong>Deleting</strong>.</li>
-     * <li>The route tables and the gateway endpoint must belong to the same VPC.</li>
-     * <li>The route tables to be associated cannot be shared.</li>
-     * <li>You cannot associate VBR route tables.</li>
-     * <li>You can associate up to 20 route tables at a time.</li>
-     * <li><strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> is an asynchronous operation. After you call this operation, the system returns an instance ID, but the route tables are not yet associated with the gateway endpoint. The association task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status between the route tables and the gateway endpoint:<ul>
-     * <li>If the route tables and the gateway endpoint are in the <strong>Associating</strong> state, the route tables are being associated with the gateway endpoint.</li>
-     * <li>If the route tables and the gateway endpoint are in the <strong>Created</strong> state, the route tables are successfully associated with the gateway endpoint.</li>
+     * <li>The gateway endpoint instance to which you want to associate a prefix list with a route table cannot be in an intermediate state such as <strong>Creating</strong> (creating), <strong>Modifying</strong> (modifying), <strong>Associating</strong> (associating), <strong>Dissociating</strong> (dissociating), or <strong>Deleting</strong> (delete).</li>
+     * <li>The routing tables that you want to associate cannot be in an intermediate state such as <strong>Creating</strong> (creating), <strong>Modifying</strong> (modifying), <strong>Associating</strong> (associating), <strong>Dissociating</strong> (dissociating), or <strong>Deleting</strong> (delete).</li>
+     * <li>The routing tables and the gateway endpoint must belong to the same VPC.</li>
+     * <li>The routing tables to be associated cannot be shared.</li>
+     * <li>Associating VBR routing tables is not supported.</li>
+     * <li>You can associate up to 20 routing tables at a time.</li>
+     * <li><strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing tables are not yet associated with the gateway endpoint. The background association task is still running. You can invoke <a href="https://help.aliyun.com/document_detail/311017.html">GetVpcGatewayEndpointAttribute</a> to query the association status of the routing tables and the gateway endpoint:<ul>
+     * <li>If the routing tables and the gateway endpoint are in the <strong>Associating</strong> state, the routing tables are being associated with the gateway endpoint.</li>
+     * <li>If the routing tables and the gateway endpoint are in the <strong>Created</strong> state, the routing tables are associated with the gateway endpoint.</li>
      * </ul>
      * </li>
-     * <li>The <strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> operation does not support concurrent requests to associate the same route table with a gateway endpoint.</li>
+     * <li>The <strong>AssociateRouteTablesWithVpcGatewayEndpoint</strong> operation does not support concurrent requests to associate the same routing table with a gateway endpoint.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Associates route tables with a gateway endpoint.</p>
+     * <p>Invokes the AssociateRouteTablesWithVpcGatewayEndpoint operation to associate a prefix list with a route table and a gateway endpoint.</p>
      * 
      * @param request AssociateRouteTablesWithVpcGatewayEndpointRequest
      * @return AssociateRouteTablesWithVpcGatewayEndpointResponse
@@ -2696,22 +2696,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you associate a VPN gateway with an SSL certificate, take note of the following information:</p>
+     * <p>Before associating a VPN gateway with an SSL certificate, note the following:</p>
      * <ul>
-     * <li>Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</li>
-     * <li>The SSL certificates must use ShangMi (SM) algorithms.</li>
+     * <li>Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</li>
+     * <li>The SSL certificates must use SM algorithms.</li>
      * <li>You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</li>
-     * <li>The <strong>AssociateVpnGatewayWithCertificate</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<ul>
+     * <li>When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</li>
+     * <li>The <strong>AssociateVpnGatewayWithCertificate</strong> operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<ul>
      * <li>If the VPN gateway is in the <strong>updating</strong> state, the SSL certificate is being associated.</li>
      * <li>If the VPN gateway is in the <strong>active</strong> state, the SSL certificate is associated.</li>
      * </ul>
      * </li>
-     * <li>You cannot use the <strong>AssociateVpnGatewayWithCertificate</strong> operation to concurrently associate SSL certificates with the same VPN gateway.</li>
+     * <li>You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the <strong>AssociateVpnGatewayWithCertificate</strong> operation.</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</p>
+     * <p>Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Associates a certificate with a VPN gateway.</p>
@@ -2766,22 +2766,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you associate a VPN gateway with an SSL certificate, take note of the following information:</p>
+     * <p>Before associating a VPN gateway with an SSL certificate, note the following:</p>
      * <ul>
-     * <li>Only ShangMi (SM) VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</li>
-     * <li>The SSL certificates must use ShangMi (SM) algorithms.</li>
+     * <li>Only SM VPN gateways support SSL certificates. You must associate two SSL certificates with an SM VPN gateway: one as an encrypt certificate and the other as a signing certificate.</li>
+     * <li>The SSL certificates must use SM algorithms.</li>
      * <li>You cannot specify the same SSL certificate as both the encrypt certificate and the signing certificate for the same VPN gateway instance.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>The first time you associate a VPN gateway with an SSL certificate, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches an access policy named AliyunServiceRolePolicyForVPNCertificate to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</li>
-     * <li>The <strong>AssociateVpnGatewayWithCertificate</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the SSL certificate is not immediately associated with the VPN gateway. The association node is running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<ul>
+     * <li>When you associate a VPN gateway with an SSL certificate for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForVPNCertificate and attaches the AliyunServiceRolePolicyForVPNCertificate access policy to the role. This grants the VPN gateway permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/203323.html">AliyunServiceRoleForVPNCertificate</a>.</li>
+     * <li>The <strong>AssociateVpnGatewayWithCertificate</strong> operation is asynchronous. The system returns a request ID, but the SSL certificate is not yet associated with the VPN gateway. The association node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the association status of the SSL certificate:<ul>
      * <li>If the VPN gateway is in the <strong>updating</strong> state, the SSL certificate is being associated.</li>
      * <li>If the VPN gateway is in the <strong>active</strong> state, the SSL certificate is associated.</li>
      * </ul>
      * </li>
-     * <li>You cannot use the <strong>AssociateVpnGatewayWithCertificate</strong> operation to concurrently associate SSL certificates with the same VPN gateway.</li>
+     * <li>You cannot concurrently associate SSL certificates with the same VPN gateway by invoking the <strong>AssociateVpnGatewayWithCertificate</strong> operation.</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>Make sure that you have two SSL certificates that use ShangMi (SM) algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</p>
+     * <p>Make sure that you have two SSL certificates that use SM algorithms in the Certificate Management Service console. For more information about SSL certificates, see <a href="https://help.aliyun.com/document_detail/28535.html">What is Certificate Management Service?</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Associates a certificate with a VPN gateway.</p>
@@ -5454,10 +5454,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateFullNatEntry</strong> operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the creation status of the FULLNAT entry:</p>
+     * <p>The <strong>CreateFullNatEntry</strong> operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the status of the FULLNAT entry:</p>
      * <ul>
-     * <li>When the FULLNAT entry is in the <strong>Creating</strong> state, the entry is being created. In this state, you can only perform query operations.</li>
-     * <li>When the FULLNAT entry is in the <strong>Available</strong> state, the entry is created.</li>
+     * <li>When the FULLNAT entry is in the <strong>Creating</strong> state, the FULLNAT entry is being created. In this state, you can only perform query operations.</li>
+     * <li>When the FULLNAT entry is in the <strong>Available</strong> state, the FULLNAT entry is created.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5557,10 +5557,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateFullNatEntry</strong> operation is asynchronous. The system returns a FULLNAT entry, but the entry is not fully created and the background task is still running. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the creation status of the FULLNAT entry:</p>
+     * <p>The <strong>CreateFullNatEntry</strong> operation is asynchronous. After you send the request, the system returns a FULLNAT entry, but the entry is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/348779.html">ListFullNatEntries</a> operation to query the status of the FULLNAT entry:</p>
      * <ul>
-     * <li>When the FULLNAT entry is in the <strong>Creating</strong> state, the entry is being created. In this state, you can only perform query operations.</li>
-     * <li>When the FULLNAT entry is in the <strong>Available</strong> state, the entry is created.</li>
+     * <li>When the FULLNAT entry is in the <strong>Creating</strong> state, the FULLNAT entry is being created. In this state, you can only perform query operations.</li>
+     * <li>When the FULLNAT entry is in the <strong>Available</strong> state, the FULLNAT entry is created.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6407,16 +6407,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>CreateIpv6EgressOnlyRule</strong> is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<ul>
-     * <li>When the IPv6 egress-only rule is in the <strong>Creating</strong> state, the rule is being created.</li>
-     * <li>When the IPv6 egress-only rule is in the <strong>Created</strong> state, the rule is created.</li>
+     * <li>The <strong>CreateIpv6EgressOnlyRule</strong> operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<ul>
+     * <li>If the IPv6 egress-only rule is in the <strong>Creating</strong> state, the rule is being created.</li>
+     * <li>If the IPv6 egress-only rule is in the <strong>Created</strong> state, the rule is created.</li>
      * </ul>
      * </li>
-     * <li><strong>CreateIpv6EgressOnlyRule</strong> does not support concurrent creation of egress-only rules for the same IPv6 address.</li>
+     * <li>You cannot call the <strong>CreateIpv6EgressOnlyRule</strong> operation to create IPv6 egress-only rules for the same IPv6 address concurrently.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.</p>
+     * <p>Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.</p>
      * 
      * @param request CreateIpv6EgressOnlyRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6497,16 +6497,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>CreateIpv6EgressOnlyRule</strong> is an asynchronous operation. After you send a request, the system returns an instance ID but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<ul>
-     * <li>When the IPv6 egress-only rule is in the <strong>Creating</strong> state, the rule is being created.</li>
-     * <li>When the IPv6 egress-only rule is in the <strong>Created</strong> state, the rule is created.</li>
+     * <li>The <strong>CreateIpv6EgressOnlyRule</strong> operation is asynchronous. After you call this operation, the system returns an instance ID, but the IPv6 egress-only rule is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/102208.html">DescribeIpv6EgressOnlyRules</a> to query the creation status of the IPv6 egress-only rule:<ul>
+     * <li>If the IPv6 egress-only rule is in the <strong>Creating</strong> state, the rule is being created.</li>
+     * <li>If the IPv6 egress-only rule is in the <strong>Created</strong> state, the rule is created.</li>
      * </ul>
      * </li>
-     * <li><strong>CreateIpv6EgressOnlyRule</strong> does not support concurrent creation of egress-only rules for the same IPv6 address.</li>
+     * <li>You cannot call the <strong>CreateIpv6EgressOnlyRule</strong> operation to create IPv6 egress-only rules for the same IPv6 address concurrently.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IPv6 egress-only rule for an IPv6 address by calling CreateIpv6EgressOnlyRule. You can create an egress-only rule to allow ECS instances in a VPC with an IPv6 CIDR block to proactively access IPv6 endpoints on the client side, while preventing IPv6 endpoints on the client side from accessing ECS instances in the VPC over the Internet.</p>
+     * <p>Creates an IPv6 egress-only rule for an IPv6 address. This rule allows an ECS instance in a VPC with an IPv6 CIDR block to initiate connections to IPv6 clients, but prevents the IPv6 clients from accessing the ECS instance over the Internet.</p>
      * 
      * @param request CreateIpv6EgressOnlyRuleRequest
      * @return CreateIpv6EgressOnlyRuleResponse
@@ -7548,7 +7548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The IP address pool feature is not enabled by default. To use this feature, apply for the <strong>IP address pool feature</strong> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</p>
+     * <p>The IP address pool feature is disabled by default. To use this feature, apply for the <strong>IP address pool feature</strong> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas in Quota Center</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an IP address pool.</p>
@@ -7639,7 +7639,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The IP address pool feature is not enabled by default. To use this feature, apply for the <strong>IP address pool feature</strong> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</p>
+     * <p>The IP address pool feature is disabled by default. To use this feature, apply for the <strong>IP address pool feature</strong> privilege quota in Quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas in Quota Center</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an IP address pool.</p>
@@ -8373,19 +8373,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term <strong>NAT gateway</strong> in this document refers to both types unless otherwise specified.
-     * When you call this operation to create an SNAT entry, note the following items:</p>
+     * When you call this operation to add an SNAT entry, note the following items:</p>
      * <ul>
-     * <li><p>The <strong>CreateSnatEntry</strong> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
+     * <li><p>The <strong>CreateSnatEntry</strong> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
      * <ul>
      * <li>If the SNAT entry is in the <strong>Pending</strong> state, the SNAT entry is being created. In this state, you can only perform query operations.</li>
      * <li>If the SNAT entry is in the <strong>Available</strong> state, the SNAT entry is created.</li>
      * </ul>
      * </li>
-     * <li><p>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.</p>
+     * <li><p>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.</p>
      * </li>
      * <li><p>Each vSwitch and ECS instance can belong to only one SNAT entry.</p>
      * </li>
-     * <li><p>If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.</p>
+     * <li><p>You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.</p>
      * </li>
      * </ul>
      * 
@@ -8479,19 +8479,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term <strong>NAT gateway</strong> in this document refers to both types unless otherwise specified.
-     * When you call this operation to create an SNAT entry, note the following items:</p>
+     * When you call this operation to add an SNAT entry, note the following items:</p>
      * <ul>
-     * <li><p>The <strong>CreateSnatEntry</strong> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
+     * <li><p>The <strong>CreateSnatEntry</strong> operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task continues in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
      * <ul>
      * <li>If the SNAT entry is in the <strong>Pending</strong> state, the SNAT entry is being created. In this state, you can only perform query operations.</li>
      * <li>If the SNAT entry is in the <strong>Available</strong> state, the SNAT entry is created.</li>
      * </ul>
      * </li>
-     * <li><p>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.</p>
+     * <li><p>The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC where the NAT gateway is deployed.</p>
      * </li>
      * <li><p>Each vSwitch and ECS instance can belong to only one SNAT entry.</p>
      * </li>
-     * <li><p>If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.</p>
+     * <li><p>You cannot add an SNAT entry if a high-availability virtual IP address (HAVIP) exists in the vSwitch.</p>
      * </li>
      * </ul>
      * 
@@ -8843,16 +8843,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the creation status of the inbound or outbound rules for traffic mirroring:<ul>
-     * <li>If the inbound or outbound rule for traffic mirroring is in the <strong>Creating</strong> state, the rule is being created.</li>
-     * <li>If the inbound or outbound rule for traffic mirroring is in the <strong>Created</strong> state, the rule is created.</li>
+     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> to query the creation status of the traffic mirror filter rules:<ul>
+     * <li>If the traffic mirror filter rules are in the <strong>Creating</strong> state, the rules are being created.</li>
+     * <li>If the traffic mirror filter rules are in the <strong>Created</strong> state, the rules are created.</li>
      * </ul>
      * </li>
-     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.</li>
+     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.</p>
+     * <p>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.</p>
      * 
      * @param request CreateTrafficMirrorFilterRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8921,16 +8921,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the inbound or outbound rules for traffic mirroring are not immediately created because the creation node is still running in the background. You can invoke the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the creation status of the inbound or outbound rules for traffic mirroring:<ul>
-     * <li>If the inbound or outbound rule for traffic mirroring is in the <strong>Creating</strong> state, the rule is being created.</li>
-     * <li>If the inbound or outbound rule for traffic mirroring is in the <strong>Created</strong> state, the rule is created.</li>
+     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the traffic mirror filter rules are not yet created. The creation task is still running in the background. You can invoke <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> to query the creation status of the traffic mirror filter rules:<ul>
+     * <li>If the traffic mirror filter rules are in the <strong>Creating</strong> state, the rules are being created.</li>
+     * <li>If the traffic mirror filter rules are in the <strong>Created</strong> state, the rules are created.</li>
      * </ul>
      * </li>
-     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation does not support creating inbound or outbound rules concurrently for the same traffic mirror filter.</li>
+     * <li>The <strong>CreateTrafficMirrorFilterRules</strong> operation does not support concurrent creation of traffic mirror filter rules under the same traffic mirror filter.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for traffic mirroring.</p>
+     * <p>Invokes the CreateTrafficMirrorFilterRules operation to create inbound or outbound rules for a traffic mirror filter.</p>
      * 
      * @param request CreateTrafficMirrorFilterRulesRequest
      * @return CreateTrafficMirrorFilterRulesResponse
@@ -9684,21 +9684,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuits</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
+     * <p>Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuit connections</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
      * Before you call this operation, make sure that the following conditions are met:</p>
      * <ul>
-     * <li>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<ul>
-     * <li>CreatePhysicalConnection: Creates an Express Connect circuit.</li>
-     * <li>LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.</li>
-     * <li>ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.</li>
-     * <li>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.</li>
+     * <li>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<ul>
+     * <li>CreatePhysicalConnection: Create an Express Connect circuit.</li>
+     * <li>Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.</li>
+     * <li>ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.</li>
+     * <li>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.</li>
      * </ul>
      * </li>
-     * <li>The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</li>
-     * <li>The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.</li>
-     * <li>The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</li>
+     * <li>The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</li>
+     * <li>The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.</li>
+     * <li>VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</li>
      * <li>The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.</li>
-     * <li>The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</li>
+     * <li>The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9778,21 +9778,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, familiarize yourself with the creation process and environment requirements of shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuits</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
+     * <p>Before you call this operation, familiarize yourself with the creation process and environment requirements for shared Express Connect circuits. For more information, see <a href="https://help.aliyun.com/document_detail/146571.html">Overview of shared Express Connect circuit connections</a> and <a href="https://help.aliyun.com/document_detail/155987.html">Partner operation guide</a>.
      * Before you call this operation, make sure that the following conditions are met:</p>
      * <ul>
-     * <li>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process for an Express Connect circuit to reach the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<ul>
-     * <li>CreatePhysicalConnection: Creates an Express Connect circuit.</li>
-     * <li>LOA construction authorization: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA in sequence → wait for manual LOA approval → CompletePhysicalConnectionLOA (FinishWork=true). LOA approval and construction are manual or offline steps.</li>
-     * <li>ConfirmPhysicalConnection: Reports completion. Requires the Allocated state. After success, the state changes to Confirmed.</li>
-     * <li>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, we recommend that you call DescribePhysicalConnections to confirm that the target Express Connect circuit is in the Enabled state before calling this operation.</li>
+     * <li>The Express Connect circuit specified by PhysicalConnectionId is in the Enabled state. The complete process of bringing an Express Connect circuit to the Enabled state involves payment and manual steps, and cannot be fully automated by using OpenAPI:<ul>
+     * <li>CreatePhysicalConnection: Create an Express Connect circuit.</li>
+     * <li>Letter of Authorization (LOA) for construction: If you need to enter the data center for construction, call ApplyPhysicalConnectionLOA, wait for manual LOA approval, and then call CompletePhysicalConnectionLOA (FinishWork=true) in sequence. LOA approval and construction are manual or offline steps.</li>
+     * <li>ConfirmPhysicalConnection: Report completion. The circuit must be in the Allocated state. After the call succeeds, the state changes to Confirmed.</li>
+     * <li>After the state changes to Confirmed, you must pay the port occupation fee to change the state to Enabled. In automated scenarios, call DescribePhysicalConnections to verify that the target Express Connect circuit is in the Enabled state before you call this operation.</li>
      * </ul>
      * </li>
-     * <li>The VlanId is not occupied by existing VBRs or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</li>
-     * <li>The Spec value does not exceed the remaining allocable bandwidth of the Express Connect circuit, and does not exceed the shared Express Connect circuit bandwidth limit configured for the account to which the Express Connect circuit belongs.</li>
-     * <li>The VpconnAliUid is the primary Alibaba Cloud account of the tenant. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</li>
+     * <li>The VlanId is not occupied by existing Virtual Border Routers (VBRs) or shared Express Connect circuits under this Express Connect circuit. Valid values: 0 to 2999.</li>
+     * <li>The Spec does not exceed the remaining allocable bandwidth of the Express Connect circuit and does not exceed the bandwidth limit for shared Express Connect circuits configured for the account to which the Express Connect circuit belongs.</li>
+     * <li>VpconnAliUid is the Alibaba Cloud account ID of the tenant enterprise. RAM users or partner accounts are not supported. Cross-site push is not allowed by default.</li>
      * <li>The number of shared Express Connect circuits on a single Express Connect circuit does not exceed the quota.</li>
-     * <li>The Express Connect circuit is not bound to a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</li>
+     * <li>The Express Connect circuit is not associated with a QoS policy, the access device supports MPBGP, and the access point allows the creation of shared Express Connect circuits.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9808,17 +9808,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create a VPC, note the following items:</p>
+     * <p>When you call this operation to create a VPC, take note of the following items:</p>
      * <ul>
      * <li><p>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</p>
      * </li>
      * <li><p>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</p>
      * </li>
-     * <li><p>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</p>
+     * <li><p>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.</p>
      * <ul>
-     * <li><p>After a VPC is created, a vRouter and a route table are automatically created.</p>
+     * <li><p>After a VPC is created, the system automatically creates a vRouter and a route table.</p>
      * </li>
-     * <li><p>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</p>
+     * <li><p>Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</p>
      * </li>
      * </ul>
      * </li>
@@ -9944,17 +9944,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create a VPC, note the following items:</p>
+     * <p>When you call this operation to create a VPC, take note of the following items:</p>
      * <ul>
      * <li><p>You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.</p>
      * </li>
      * <li><p>After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.</p>
      * </li>
-     * <li><p>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.</p>
+     * <li><p>Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot upgrade the quota.</p>
      * <ul>
-     * <li><p>After a VPC is created, a vRouter and a route table are automatically created.</p>
+     * <li><p>After a VPC is created, the system automatically creates a vRouter and a route table.</p>
      * </li>
-     * <li><p>Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</p>
+     * <li><p>Each VPC supports up to three user CIDR blocks. If one user CIDR block contains another, the CIDR block with the shorter mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.</p>
      * </li>
      * </ul>
      * </li>
@@ -12188,7 +12188,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>DeleteForwardEntry</em>* is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</p>
+     * <p>The <strong>DeleteForwardEntry</strong> operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</p>
      * <ul>
      * <li>If the DNAT entry is in the <strong>Deleting</strong> state, the DNAT entry is being deleted. In this state, you can only perform query operations.</li>
      * <li>If the DNAT entry cannot be queried, the DNAT entry is deleted.<blockquote>
@@ -12258,7 +12258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>DeleteForwardEntry</em>* is an asynchronous operation. The system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</p>
+     * <p>The <strong>DeleteForwardEntry</strong> operation is asynchronous. After you send a request, the system returns a request ID, but the DNAT entry is not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</p>
      * <ul>
      * <li>If the DNAT entry is in the <strong>Deleting</strong> state, the DNAT entry is being deleted. In this state, you can only perform query operations.</li>
      * <li>If the DNAT entry cannot be queried, the DNAT entry is deleted.<blockquote>
@@ -14380,11 +14380,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>DeleteSnatEntry</strong> operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
+     * <p><em>DeleteSnatEntry</em>* is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</p>
      * <ul>
-     * <li>If the SNAT entry is in the <strong>Deleting</strong> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</li>
-     * <li>If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-     * If a SNAT entry in the SNAT table is in the <strong>Pending</strong> state, you cannot delete SNAT entries in the SNAT table.</li>
+     * <li>When the SNAT entry is in the <strong>Deleting</strong> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</li>
+     * <li>When the returned SNAT entry list is empty, the SNAT entry is deleted.
+     * If an SNAT entry in the SNAT table is in the <strong>Pending</strong> state, you cannot delete SNAT entries in the SNAT table.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14448,11 +14448,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>DeleteSnatEntry</strong> operation is asynchronous. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
+     * <p><em>DeleteSnatEntry</em>* is an asynchronous operation. The system returns a request ID, but the SNAT entry is not immediately deleted. The deletion task continues to run in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</p>
      * <ul>
-     * <li>If the SNAT entry is in the <strong>Deleting</strong> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</li>
-     * <li>If the returned list of SNAT entries is empty, the SNAT entry is deleted.
-     * If a SNAT entry in the SNAT table is in the <strong>Pending</strong> state, you cannot delete SNAT entries in the SNAT table.</li>
+     * <li>When the SNAT entry is in the <strong>Deleting</strong> state, the SNAT entry is being deleted. In this state, you can only perform query operations.</li>
+     * <li>When the returned SNAT entry list is empty, the SNAT entry is deleted.
+     * If an SNAT entry in the SNAT table is in the <strong>Pending</strong> state, you cannot delete SNAT entries in the SNAT table.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14749,7 +14749,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>DeleteTrafficMirrorFilterRules</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<ul>
+     * <li>The <strong>DeleteTrafficMirrorFilterRules</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<ul>
      * <li>If the inbound or outbound rules of the traffic mirror filter are in the <strong>Deleting</strong> state, the rules are being deleted.</li>
      * <li>If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.</li>
      * </ul>
@@ -14823,7 +14823,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>DeleteTrafficMirrorFilterRules</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not immediately deleted. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<ul>
+     * <li>The <strong>DeleteTrafficMirrorFilterRules</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the inbound or outbound rules of the traffic mirror filter are not deleted yet. The deletion task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261353.html">ListTrafficMirrorFilters</a> operation to query the deletion status of the inbound or outbound rules of the traffic mirror filter:<ul>
      * <li>If the inbound or outbound rules of the traffic mirror filter are in the <strong>Deleting</strong> state, the rules are being deleted.</li>
      * <li>If the specified inbound or outbound rules of the traffic mirror filter cannot be queried, the rules are deleted.</li>
      * </ul>
@@ -15637,8 +15637,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://help.aliyun.com/document_detail/468251.html">DeleteTransitRouterVpnAttachment</a>.</li>
-     * <li>If the IPsec-VPN connection is not bindded to any resource, you can call the <code>DeleteVpnAttachment</code> operation to directly delete the IPsec-VPN connection.</li>
+     * <li>If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</li>
+     * <li>If the IPsec-VPN connection is not associated with any resources, you can call the <code>DeleteVpnAttachment</code> operation to delete the IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -15695,8 +15695,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the IPsec-VPN connection is bindded to a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://help.aliyun.com/document_detail/468251.html">DeleteTransitRouterVpnAttachment</a>.</li>
-     * <li>If the IPsec-VPN connection is not bindded to any resource, you can call the <code>DeleteVpnAttachment</code> operation to directly delete the IPsec-VPN connection.</li>
+     * <li>If the IPsec-VPN connection is associated with a transit router instance, disassociate the IPsec-VPN connection from the transit router instance before you delete the IPsec-VPN connection. For more information, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</li>
+     * <li>If the IPsec-VPN connection is not associated with any resources, you can call the <code>DeleteVpnAttachment</code> operation to delete the IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17238,7 +17238,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.</p>
+     * <p>Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.</p>
      * 
      * @param request DescribeExpressConnectTrafficQosRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17314,7 +17314,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Quality of Service (QoS) policies for Express Connect. Pagination is supported.</p>
+     * <p>Queries the quality of service (QoS) policies of Express Connect. The response can be displayed by page.</p>
      * 
      * @param request DescribeExpressConnectTrafficQosRequest
      * @return DescribeExpressConnectTrafficQosResponse
@@ -17952,7 +17952,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).</p>
+     * <p>Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.</p>
      * 
      * @param request DescribeGrantRulesToCenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18024,7 +18024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Cloud Enterprise Network (CEN) cross-account authorization information of a specified network instance (VPC, VBR, or CCN).</p>
+     * <p>Queries the Cloud Enterprise Network (CEN) cross-account authorization information for a specified network instance, such as a VPC, VBR, or CCN.</p>
      * 
      * @param request DescribeGrantRulesToCenRequest
      * @return DescribeGrantRulesToCenResponse
@@ -18100,7 +18100,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries high-availability virtual IP addresses (HaVips) in a specified region.</p>
+     * <p>Queries high-availability virtual IP addresses (HAVIPs) in a specified region.</p>
      * 
      * @param request DescribeHaVipsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18168,7 +18168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries high-availability virtual IP addresses (HaVips) in a specified region.</p>
+     * <p>Queries high-availability virtual IP addresses (HAVIPs) in a specified region.</p>
      * 
      * @param request DescribeHaVipsRequest
      * @return DescribeHaVipsResponse
@@ -18856,7 +18856,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.</p>
+     * <p>Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.</p>
      * 
      * @param request DescribeIpv6GatewayAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18912,7 +18912,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a specified IPv6 gateway, such as the region, VPC, running status, and billing method.</p>
+     * <p>Queries the details of a specified IPv6 gateway, such as the region, VPC, status, and billing method.</p>
      * 
      * @param request DescribeIpv6GatewayAttributeRequest
      * @return DescribeIpv6GatewayAttributeResponse
@@ -19148,10 +19148,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.</p>
+     * <p>This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term &quot;NAT gateway&quot; in this document refers to both types unless otherwise specified.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of NAT gateways that meet specified conditions in a specified region.</p>
+     * <p>Queries the details of NAT gateways in a specified region based on specified conditions.</p>
      * 
      * @param request DescribeNatGatewaysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19259,10 +19259,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.</p>
+     * <p>This operation supports querying the details of Internet NAT gateways or VPC NAT gateways. The term &quot;NAT gateway&quot; in this document refers to both types unless otherwise specified.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of NAT gateways that meet specified conditions in a specified region.</p>
+     * <p>Queries the details of NAT gateways in a specified region based on specified conditions.</p>
      * 
      * @param request DescribeNatGatewaysRequest
      * @return DescribeNatGatewaysResponse
@@ -19514,10 +19514,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the <strong>DescribePhysicalConnections</strong> operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of <strong>Key</strong> in the <strong>request parameters</strong> section of this topic.</p>
+     * <p>By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the <strong>DescribePhysicalConnections</strong> operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of <strong>Key</strong> in the <strong>Request parameters</strong> section of this topic.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about Express Connect circuits in a specified region.</p>
+     * <p>Queries the information about Express Connect circuits in a specified region.</p>
      * 
      * @param request DescribePhysicalConnectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19593,10 +19593,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, the system queries information about all Express Connect circuits in the specified region. You can use the filter options provided by the <strong>DescribePhysicalConnections</strong> operation to query information about specific Express Connect circuits. For the filter options supported by the system, see the description of <strong>Key</strong> in the <strong>request parameters</strong> section of this topic.</p>
+     * <p>By default, the system queries the information about all Express Connect circuits in a specified region. You can use the filter options provided by the <strong>DescribePhysicalConnections</strong> operation to query the information about specific Express Connect circuits. For more information about the supported filter options, see the description of <strong>Key</strong> in the <strong>Request parameters</strong> section of this topic.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about Express Connect circuits in a specified region.</p>
+     * <p>Queries the information about Express Connect circuits in a specified region.</p>
      * 
      * @param request DescribePhysicalConnectionsRequest
      * @return DescribePhysicalConnectionsResponse
@@ -21105,7 +21105,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The <strong>DescribeVSwitches</strong> operation may return the <strong>Throttling.DeepPageSkip</strong> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about available networks. Internal networks are organized by vSwitch.</p>
+     * <p>Queries networkable information. Internal networks are organized by vSwitch.</p>
      * 
      * @param request DescribeVSwitchesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21212,7 +21212,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The <strong>DescribeVSwitches</strong> operation may return the <strong>Throttling.DeepPageSkip</strong> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about available networks. Internal networks are organized by vSwitch.</p>
+     * <p>Queries networkable information. Internal networks are organized by vSwitch.</p>
      * 
      * @param request DescribeVSwitchesRequest
      * @return DescribeVSwitchesResponse
@@ -21376,7 +21376,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries created Virtual Border Router (VBR) instances.</p>
+     * <p>Queries Virtual Border Router (VBR) instances.</p>
      * 
      * @param request DescribeVirtualBorderRoutersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21444,7 +21444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries created Virtual Border Router (VBR) instances.</p>
+     * <p>Queries Virtual Border Router (VBR) instances.</p>
      * 
      * @param request DescribeVirtualBorderRoutersRequest
      * @return DescribeVirtualBorderRoutersResponse
@@ -21456,7 +21456,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.</p>
+     * <p>Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.</p>
      * 
      * @param request DescribeVirtualBorderRoutersForPhysicalConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21516,7 +21516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Virtual Border Routers (VBRs) associated with a specified Express Connect circuit, including the VBRs of the circuit owner and other accounts.</p>
+     * <p>Queries the Virtual Border Routers (VBRs) under a specified Express Connect circuit, including the VBRs owned by the Express Connect circuit owner and those owned by other accounts.</p>
      * 
      * @param request DescribeVirtualBorderRoutersForPhysicalConnectionRequest
      * @return DescribeVirtualBorderRoutersForPhysicalConnectionResponse
@@ -22194,7 +22194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</p>
+     * <p>Queries the details of a specified VPN gateway.</p>
      * 
      * @param request DescribeVpnGatewayRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22250,7 +22250,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</p>
+     * <p>Queries the details of a specified VPN gateway.</p>
      * 
      * @param request DescribeVpnGatewayRequest
      * @return DescribeVpnGatewayResponse
@@ -22302,7 +22302,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries VPN gateways created in a specified region.</p>
+     * <p>Queries VPN gateways in a specified region.</p>
      * 
      * @param request DescribeVpnGatewaysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22390,7 +22390,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries VPN gateways created in a specified region.</p>
+     * <p>Queries VPN gateways in a specified region.</p>
      * 
      * @param request DescribeVpnGatewaysRequest
      * @return DescribeVpnGatewaysResponse
@@ -22954,10 +22954,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>目前该接口已标记为弃用。</p>
+     * <p>This operation is deprecated.</p>
      * 
      * <b>summary</b> : 
-     * <p>Shuts down ClassicLink.</p>
+     * <p>Calls DisableVpcClassicLink to shutdown ClassicLink.</p>
      * 
      * @deprecated OpenAPI DisableVpcClassicLink is deprecated
      * 
@@ -23017,10 +23017,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>目前该接口已标记为弃用。</p>
+     * <p>This operation is deprecated.</p>
      * 
      * <b>summary</b> : 
-     * <p>Shuts down ClassicLink.</p>
+     * <p>Calls DisableVpcClassicLink to shutdown ClassicLink.</p>
      * 
      * @deprecated OpenAPI DisableVpcClassicLink is deprecated
      * 
@@ -23500,10 +23500,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>目前该接口已标记为弃用。</p>
+     * <p>This operation is deprecated.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables ClassicLink.</p>
+     * <p>Invokes EnableVpcClassicLink to enable ClassicLink.</p>
      * 
      * @deprecated OpenAPI EnableVpcClassicLink is deprecated
      * 
@@ -23563,10 +23563,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>目前该接口已标记为弃用。</p>
+     * <p>This operation is deprecated.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables ClassicLink.</p>
+     * <p>Invokes EnableVpcClassicLink to enable ClassicLink.</p>
      * 
      * @deprecated OpenAPI EnableVpcClassicLink is deprecated
      * 
@@ -25469,7 +25469,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the IPsec servers that have been created.</p>
+     * <p>Queries the created IPsec servers.</p>
      * 
      * @param request ListIpsecServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25525,7 +25525,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the IPsec servers that have been created.</p>
+     * <p>Queries the created IPsec servers.</p>
      * 
      * @param request ListIpsecServersRequest
      * @return ListIpsecServersResponse
@@ -25629,7 +25629,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.</p>
+     * <p>Queries NAT CIDR blocks.</p>
      * 
      * @param request ListNatIpCidrsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -25717,7 +25717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the ListNatIpCidrs operation to query NAT CIDR blocks.</p>
+     * <p>Queries NAT CIDR blocks.</p>
      * 
      * @param request ListNatIpCidrsRequest
      * @return ListNatIpCidrsResponse
@@ -26332,14 +26332,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) in the request to determine the query object.</li>
-     * <li><strong>Tag.N</strong> is a tag of the resource, which consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is returned.</li>
-     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified tag key-value pairs.</li>
-     * <li>If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.</li>
+     * <li>Specify at least one of the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) parameters in the request to determine the search object.</li>
+     * <li><strong>Tag.N</strong> is a tag of the resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is reported.</li>
+     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, the <strong>ResourceId.N</strong> parameter must match all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are bound to cloud resources.</p>
+     * <p>Queries the tags bound to cloud resources.</p>
      * 
      * @param request ListTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26408,14 +26408,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) in the request to determine the query object.</li>
-     * <li><strong>Tag.N</strong> is a tag of the resource, which consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is returned.</li>
-     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, <strong>ResourceId.N</strong> must match all specified tag key-value pairs.</li>
-     * <li>If you specify multiple tag key-value pairs, the returned results contain resources that include all specified key-value pairs.</li>
+     * <li>Specify at least one of the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) parameters in the request to determine the search object.</li>
+     * <li><strong>Tag.N</strong> is a tag of the resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all tag values associated with the tag key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is reported.</li>
+     * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter tags, the <strong>ResourceId.N</strong> parameter must match all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned results include resources that contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are bound to cloud resources.</p>
+     * <p>Queries the tags bound to cloud resources.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -26428,14 +26428,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To confirm the object to retrieve, you must specify the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) request parameter.</li>
-     * <li><strong>Tag.N</strong> specifies the labels of the resource, which consist of key-value pairs. If you specify only <strong>Tag.N.Key</strong>, all label values associated with the label key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is reported.</li>
+     * <li>To confirm the objects to retrieve, specify the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) request parameter.</li>
+     * <li><strong>Tag.N</strong> is a label of the resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all label values associated with the label key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is reported.</li>
      * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter labels, the resources specified by <strong>ResourceId.N</strong> must match all the specified label key-value pairs.</li>
-     * <li>If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.</li>
+     * <li>If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags bound to Express Connect resources.</p>
+     * <p>Queries the tags attached to Express Connect resources.</p>
      * 
      * @param request ListTagResourcesForExpressConnectRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26504,14 +26504,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To confirm the object to retrieve, you must specify the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) request parameter.</li>
-     * <li><strong>Tag.N</strong> specifies the labels of the resource, which consist of key-value pairs. If you specify only <strong>Tag.N.Key</strong>, all label values associated with the label key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is reported.</li>
+     * <li>To confirm the objects to retrieve, specify the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) request parameter.</li>
+     * <li><strong>Tag.N</strong> is a label of the resource and consists of a key-value pair. If you specify only <strong>Tag.N.Key</strong>, all label values associated with the label key are returned. If you specify only <strong>Tag.N.Value</strong>, an error is reported.</li>
      * <li>If you specify both <strong>Tag.N</strong> and <strong>ResourceId.N</strong> to filter labels, the resources specified by <strong>ResourceId.N</strong> must match all the specified label key-value pairs.</li>
-     * <li>If you specify multiple label key-value pairs, the returned resources must contain all the specified key-value pairs.</li>
+     * <li>If you specify multiple label key-value pairs, the returned resources contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags bound to Express Connect resources.</p>
+     * <p>Queries the tags attached to Express Connect resources.</p>
      * 
      * @param request ListTagResourcesForExpressConnectRequest
      * @return ListTagResourcesForExpressConnectResponse
@@ -26523,7 +26523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the traffic mirror filters.</p>
+     * <p>Queries traffic mirror filters.</p>
      * 
      * @param request ListTrafficMirrorFiltersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26595,7 +26595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the traffic mirror filters.</p>
+     * <p>Queries traffic mirror filters.</p>
      * 
      * @param request ListTrafficMirrorFiltersRequest
      * @return ListTrafficMirrorFiltersResponse
@@ -26803,7 +26803,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about shared Express Connect circuits.</p>
+     * <p>Queries the information about shared Express Connect circuits.</p>
      * 
      * @param request ListVirtualPhysicalConnectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26879,7 +26879,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about shared Express Connect circuits.</p>
+     * <p>Queries the information about shared Express Connect circuits.</p>
      * 
      * @param request ListVirtualPhysicalConnectionsRequest
      * @return ListVirtualPhysicalConnectionsResponse
@@ -27145,10 +27145,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you call <strong>ListVpnCertificateAssociations</strong>:</p>
      * <ul>
-     * <li>If you specify only the <strong>RegionId</strong> parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.</li>
-     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateType</strong> parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.</li>
-     * <li>If you specify the <strong>RegionId</strong> and <strong>VpnGatewayId</strong> parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.</li>
-     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateId</strong> parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.</li>
+     * <li>If you specify only the <strong>RegionId</strong> parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.</li>
+     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateType</strong> parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.</li>
+     * <li>If you specify the <strong>RegionId</strong> and <strong>VpnGatewayId</strong> parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.</li>
+     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateId</strong> parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -27206,10 +27206,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you call <strong>ListVpnCertificateAssociations</strong>:</p>
      * <ul>
-     * <li>If you specify only the <strong>RegionId</strong> parameter, all associations between VPN gateway instances and SSL certificates in the specified region are queried.</li>
-     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateType</strong> parameters, the associations between VPN gateway instances and SSL certificates of the specified type in the specified region are queried.</li>
-     * <li>If you specify the <strong>RegionId</strong> and <strong>VpnGatewayId</strong> parameters, the associations between the specified VPN gateway instances and SSL certificates in the specified region are queried.</li>
-     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateId</strong> parameters, the associations between the specified SSL certificates and VPN gateway instances in the specified region are queried.</li>
+     * <li>If you specify only the <strong>RegionId</strong> parameter, the system queries the associations between all VPN gateway instances and SSL certificates in the specified region.</li>
+     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateType</strong> parameters, the system queries the associations between VPN gateway instances and SSL certificates of the specified certificate type in the specified region.</li>
+     * <li>If you specify the <strong>RegionId</strong> and <strong>VpnGatewayId</strong> parameters, the system queries the associations between the specified VPN gateway instances and SSL certificates in the specified region.</li>
+     * <li>If you specify the <strong>RegionId</strong> and <strong>CertificateId</strong> parameters, the system queries the associations between the specified SSL certificates and VPN gateway instances in the specified region.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -30879,12 +30879,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>ModifySnatEntry</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</p>
+     * <p>The <strong>ModifySnatEntry</strong> operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
      * <ul>
-     * <li>If the SNAT entry is in the <strong>Pending</strong> state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</li>
+     * <li>If the SNAT entry is in the <strong>Pending</strong> state, the SNAT entry is being modified. In this state, you can only perform query operations.</li>
      * <li>If the SNAT entry is in the <strong>Available</strong> state, the SNAT entry is modified.<blockquote>
-     * <p>If a SNAT entry in the SNAT table is in the <strong>Pending</strong> state, you cannot modify SNAT entries in the SNAT table.
-     * <strong>ModifySnatEntry</strong> does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.</p>
+     * <p>If a SNAT entry in a SNAT table is in the <strong>Pending</strong> state, you cannot modify the SNAT entries in the SNAT table.
+     * The <strong>ModifySnatEntry</strong> operation does not support concurrent modifications to the same SNAT entry.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -30970,12 +30970,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>ModifySnatEntry</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the SNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/42677.html">DescribeSnatTableEntries</a> to query the status of the SNAT entry:</p>
+     * <p>The <strong>ModifySnatEntry</strong> operation is asynchronous. The system returns a request ID, but the SNAT entry is not yet modified and the modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeSnatTableEntries">DescribeSnatTableEntries</a> operation to query the status of the SNAT entry:</p>
      * <ul>
-     * <li>If the SNAT entry is in the <strong>Pending</strong> state, the SNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</li>
+     * <li>If the SNAT entry is in the <strong>Pending</strong> state, the SNAT entry is being modified. In this state, you can only perform query operations.</li>
      * <li>If the SNAT entry is in the <strong>Available</strong> state, the SNAT entry is modified.<blockquote>
-     * <p>If a SNAT entry in the SNAT table is in the <strong>Pending</strong> state, you cannot modify SNAT entries in the SNAT table.
-     * <strong>ModifySnatEntry</strong> does not support concurrent modifications of a specified SNAT entry within the same SNAT entry instance.</p>
+     * <p>If a SNAT entry in a SNAT table is in the <strong>Pending</strong> state, you cannot modify the SNAT entries in the SNAT table.
+     * The <strong>ModifySnatEntry</strong> operation does not support concurrent modifications to the same SNAT entry.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -31066,18 +31066,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">SSL-VPN two-factor authentication supports IDaaS EIAM 2.0</a>.</li>
-     * <li>This operation is synchronous if you modify only the <strong>Name</strong> parameter. If you modify configurations other than <strong>Name</strong>, this operation is asynchronous.</li>
-     * <li>When the <strong>ModifySslVpnServer</strong> operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway associated with the SSL server and check the modification status:<ul>
-     * <li>If the VPN gateway is in the <strong>updating</strong> state, the configurations of the SSL server are being modified.</li>
-     * <li>If the VPN gateway is in the <strong>active</strong> state, the configurations of the SSL server are modified.</li>
+     * <li>To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0</a>.</li>
+     * <li>This operation is synchronous if you only modify the <strong>Name</strong> parameter. If you modify configurations other than <strong>Name</strong>, this operation is asynchronous.</li>
+     * <li>When the <strong>ModifySslVpnServer</strong> operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:<ul>
+     * <li>If the VPN gateway instance is in the <strong>updating</strong> state, the configurations of the SSL-VPN server are being modified.</li>
+     * <li>If the VPN gateway instance is in the <strong>active</strong> state, the configurations of the SSL-VPN server are modified.</li>
      * </ul>
      * </li>
-     * <li>The <strong>ModifySslVpnServer</strong> operation does not support concurrent modification of SSL server configurations under the same VPN gateway.</li>
+     * <li>The <strong>ModifySslVpnServer</strong> operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configurations of an SSL server.</p>
+     * <p>Modifies the configurations of an SSL-VPN server.</p>
      * 
      * @param request ModifySslVpnServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31186,18 +31186,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To enable two-factor authentication for an SSL server, make sure that the VPN gateway supports this feature. You may need to upgrade the VPN gateway. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">SSL-VPN two-factor authentication supports IDaaS EIAM 2.0</a>.</li>
-     * <li>This operation is synchronous if you modify only the <strong>Name</strong> parameter. If you modify configurations other than <strong>Name</strong>, this operation is asynchronous.</li>
-     * <li>When the <strong>ModifySslVpnServer</strong> operation is asynchronous, the system returns a request ID, but the configurations of the SSL server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway associated with the SSL server and check the modification status:<ul>
-     * <li>If the VPN gateway is in the <strong>updating</strong> state, the configurations of the SSL server are being modified.</li>
-     * <li>If the VPN gateway is in the <strong>active</strong> state, the configurations of the SSL server are modified.</li>
+     * <li>To enable two-factor authentication for an SSL server, make sure that the VPN gateway instance supports this feature. You may need to upgrade the VPN gateway instance. For more information, see <a href="https://help.aliyun.com/document_detail/2785320.html">Two-factor authentication for SSL-VPN supports IDaaS EIAM 2.0</a>.</li>
+     * <li>This operation is synchronous if you only modify the <strong>Name</strong> parameter. If you modify configurations other than <strong>Name</strong>, this operation is asynchronous.</li>
+     * <li>When the <strong>ModifySslVpnServer</strong> operation is asynchronous, the system returns a request ID, but the configurations of the SSL-VPN server are not yet modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the status of the VPN gateway instance associated with the SSL-VPN server and check the modification status:<ul>
+     * <li>If the VPN gateway instance is in the <strong>updating</strong> state, the configurations of the SSL-VPN server are being modified.</li>
+     * <li>If the VPN gateway instance is in the <strong>active</strong> state, the configurations of the SSL-VPN server are modified.</li>
      * </ul>
      * </li>
-     * <li>The <strong>ModifySslVpnServer</strong> operation does not support concurrent modification of SSL server configurations under the same VPN gateway.</li>
+     * <li>The <strong>ModifySslVpnServer</strong> operation does not support concurrent modification of SSL-VPN server configurations under the same VPN gateway.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configurations of an SSL server.</p>
+     * <p>Modifies the configurations of an SSL-VPN server.</p>
      * 
      * @param request ModifySslVpnServerRequest
      * @return ModifySslVpnServerResponse
@@ -34126,6 +34126,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.</li>
+     * <li>All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.</li>
+     * <li>This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.</p>
+     * 
+     * @param request RemoveCommonBandwidthPackageIpsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveCommonBandwidthPackageIpsResponse
+     */
+    public RemoveCommonBandwidthPackageIpsResponse removeCommonBandwidthPackageIpsWithOptions(RemoveCommonBandwidthPackageIpsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bandwidthPackageId)) {
+            query.put("BandwidthPackageId", request.bandwidthPackageId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ipInstanceIds)) {
+            query.put("IpInstanceIds", request.ipInstanceIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ipType)) {
+            query.put("IpType", request.ipType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveCommonBandwidthPackageIps"),
+            new TeaPair("version", "2016-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveCommonBandwidthPackageIpsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Each request processes only one resource type. When you remove VPC IPv6 addresses, the Internet Shared Bandwidth instance must be of the dual-stack type.</li>
+     * <li>All public IP addresses to be removed must belong to the specified Internet Shared Bandwidth instance and meet the removal conditions. If any resource fails the precheck, the request does not start removing any resources.</li>
+     * <li>This operation is executed asynchronously. A returned request ID indicates that the request is accepted, but does not indicate that the removal is complete. The removal operation does not release the public IP addresses.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Removes multiple elastic IP addresses (EIPs) or VPC IPv6 addresses from a specified Internet Shared Bandwidth instance.</p>
+     * 
+     * @param request RemoveCommonBandwidthPackageIpsRequest
+     * @return RemoveCommonBandwidthPackageIpsResponse
+     */
+    public RemoveCommonBandwidthPackageIpsResponse removeCommonBandwidthPackageIps(RemoveCommonBandwidthPackageIpsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeCommonBandwidthPackageIpsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Removes an elastic IP address (EIP) from an Internet Shared Bandwidth instance.</p>
      * 
@@ -35137,14 +35211,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: </p>
+     * <p>Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: </p>
      * <ul>
      * <li>The key of each label on an instance must be unique.</li>
      * <li>Labels must be attached to instances. Unattached labels are not supported.</li>
      * <li>Label information is not shared across regions. 
      *   For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.</li>
-     * <li>Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-     *   For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</li>
+     * <li>Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+     *   For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</li>
      * <li>You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.</li>
      * </ul>
      * 
@@ -35209,14 +35283,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Labels are marks that you assign to instances. Each label consists of a key-value pair. Take note of the following rules for labels: </p>
+     * <p>Labels are marks that you allocate to your instances. Each label consists of a key-value pair. Take note of the following instructions for using labels: </p>
      * <ul>
      * <li>The key of each label on an instance must be unique.</li>
      * <li>Labels must be attached to instances. Unattached labels are not supported.</li>
      * <li>Label information is not shared across regions. 
      *   For example, labels created in the China (Hangzhou) region are not visible in the China (Shanghai) region.</li>
-     * <li>Within the same account and region, label information is shared among virtual private clouds (VPCs), route tables, vSwitches, and elastic IP addresses (EIPs). 
-     *   For example, if a label is attached to a VPC within the same account and region, you can directly select and attach this label to a vSwitch, route table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, and you can detach labels from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</li>
+     * <li>Within the same account and region, label information is shared among virtual private cloud (VPC), routing table, vSwitch, and elastic IP address (EIP) instances. 
+     *   For example, if a label is attached to a virtual private cloud (VPC) within the same account and region, you can directly select and attach this label to a vSwitch, routing table, or EIP on the label editing page without manually entering the key-value pair. You can modify the key and value of a label, or delete the label from an instance at any time. If you delete an instance, all labels attached to the instance are also deleted.</li>
      * <li>You can attach up to 20 labels to a single instance. Before attaching labels, Alibaba Cloud verifies the number of existing labels on the resource. If the limit is exceeded, an error message is returned.</li>
      * </ul>
      * 
@@ -35553,7 +35627,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from a list of specified resources.</p>
+     * <p>Removes tags from a specified list of resources in bulk.</p>
      * 
      * @param request UnTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -35617,7 +35691,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from a list of specified resources.</p>
+     * <p>Removes tags from a specified list of resources in bulk.</p>
      * 
      * @param request UnTagResourcesRequest
      * @return UnTagResourcesResponse

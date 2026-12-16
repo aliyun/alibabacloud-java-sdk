@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddGlobalAccelerationInstanceIpRequest extends TeaModel {
     /**
-     * <p>The instance ID of the Internet Shared Bandwidth instance.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class AddGlobalAccelerationInstanceIpRequest extends TeaModel {
     public String globalAccelerationInstanceId;
 
     /**
-     * <p>The ID of the EIP. You can call the <a href="https://help.aliyun.com/document_detail/36018.html">DescribeEipAddresses</a> operation to query the EIP ID. </p>
+     * <p>The ID of the EIP. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeEipAddresses">DescribeEipAddresses</a> operation to query the ID of the EIP. </p>
      * <blockquote>
-     * <p>Make sure that the billing method of the EIP is pay-as-you-go and that the EIP and the shared bandwidth instance are in the same region.</p>
+     * <p>Make sure that the billing method of the EIP is pay-as-you-go and the EIP is in the same region as the Internet Shared Bandwidth instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -34,8 +34,8 @@ public class AddGlobalAccelerationInstanceIpRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the Internet Shared Bandwidth instance. </p>
-     * <p>You can call the <strong>DescribeRegions</strong> operation to query region IDs.</p>
+     * <p>The region where the Internet Shared Bandwidth instance is deployed. </p>
+     * <p>You can call the <strong>DescribeRegions</strong> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

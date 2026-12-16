@@ -14,11 +14,11 @@ public class ListTagResourcesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>Leave this parameter empty for the first request or if no subsequent query exists.</p>
+     * <li><p>If this is the first query or no next query is required, leave this parameter empty.</p>
      * </li>
-     * <li><p>If a subsequent query exists, set this parameter to the <strong>NextToken</strong> value returned by the previous API call.</p>
+     * <li><p>If a next query is required, set this parameter to the <strong>NextToken</strong> value returned from the previous API call.</p>
      * </li>
      * </ul>
      * 
@@ -36,7 +36,7 @@ public class ListTagResourcesRequest extends TeaModel {
 
     /**
      * <p>The region ID of the resource.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,25 +63,25 @@ public class ListTagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>VPC</strong>: virtual private cloud (VPC) instance.</li>
-     * <li><strong>VSWITCH</strong>: virtual switch instance.</li>
-     * <li><strong>ROUTETABLE</strong>: route table instance.</li>
-     * <li><strong>EIP</strong>: elastic IP address (EIP) instance.</li>
-     * <li><strong>VPNGATEWAY</strong>: VPN gateway instance.</li>
-     * <li><strong>NATGATEWAY</strong>: NAT gateway instance.</li>
-     * <li><strong>COMMONBANDWIDTHPACKAGE</strong>: Internet Shared Bandwidth instance.</li>
-     * <li><strong>PREFIXLIST</strong>: prefix list instance.</li>
-     * <li><strong>PUBLICIPADDRESSPOOL</strong>: IP IPAM pool instance.</li>
-     * <li><strong>IPV4GATEWAY</strong>: IPv4 gateway instance.</li>
-     * <li><strong>IPV6GATEWAY</strong>: IPv6 gateway instance.</li>
-     * <li><strong>NETWORKACL</strong>: network ACL instance.</li>
-     * <li><strong>TRAFFICMIRRORFILTER</strong>: traffic mirror filter instance.</li>
-     * <li><strong>TRAFFICMIRRORSESSION</strong>: traffic mirror session instance.</li>
-     * <li><strong>FLOWLOG</strong>: flow log instance.</li>
-     * <li><strong>HAVIP</strong>: high-availability virtual IP address (HAVIP) instance.</li>
-     * <li><strong>DHCPOPTIONSSET</strong>: DHCP options set instance.</li>
-     * <li><strong>GATEWAYENDPOINT</strong>: gateway endpoint instance.</li>
-     * <li><strong>IPV6ADDRESS</strong>: IPv6 address instance.</li>
+     * <li><strong>VPC</strong>: virtual private cloud (VPC) instance</li>
+     * <li><strong>VSWITCH</strong>: vSwitch instance</li>
+     * <li><strong>ROUTETABLE</strong>: route table instance</li>
+     * <li><strong>EIP</strong>: EIP instance</li>
+     * <li><strong>VPNGATEWAY</strong>: VPN gateway instance</li>
+     * <li><strong>NATGATEWAY</strong>: NAT gateway instance</li>
+     * <li><strong>COMMONBANDWIDTHPACKAGE</strong>: Internet Shared Bandwidth instance</li>
+     * <li><strong>PREFIXLIST</strong>: prefix list instance</li>
+     * <li><strong>PUBLICIPADDRESSPOOL</strong>: IPAM pool instance</li>
+     * <li><strong>IPV4GATEWAY</strong>: IPv4 gateway instance</li>
+     * <li><strong>IPV6GATEWAY</strong>: IPv6 gateway instance</li>
+     * <li><strong>NETWORKACL</strong>: network ACL instance</li>
+     * <li><strong>TRAFFICMIRRORFILTER</strong>: traffic mirror filter instance</li>
+     * <li><strong>TRAFFICMIRRORSESSION</strong>: traffic mirror session instance</li>
+     * <li><strong>FLOWLOG</strong>: flow log instance</li>
+     * <li><strong>HAVIP</strong>: high-availability virtual IP address instance</li>
+     * <li><strong>DHCPOPTIONSSET</strong>: DHCP options set instance</li>
+     * <li><strong>GATEWAYENDPOINT</strong>: gateway endpoint instance</li>
+     * <li><strong>IPV6ADDRESS</strong>: IPv6 address instance</li>
      * </ul>
      * <blockquote>
      * <p>The resource type value is case-insensitive.</p>
@@ -191,9 +191,9 @@ public class ListTagResourcesRequest extends TeaModel {
     public static class ListTagResourcesRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource. You can specify up to 20 tag keys.</p>
-         * <p>A tag key can be up to 128 characters in length. It cannot be an empty string or start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot be an empty string and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <blockquote>
-         * <p>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>).</p>
+         * <p>Specify at least one of the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) parameters.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -204,9 +204,9 @@ public class ListTagResourcesRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource. You can specify up to 20 tag values.</p>
-         * <p>The tag value can be up to 128 characters in length and can be an empty string. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag value can be up to 128 characters in length. It can be an empty string but cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <blockquote>
-         * <p>Specify at least <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>).</p>
+         * <p>Specify at least one of the <strong>ResourceId.N</strong> or <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) parameters.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class Describe95TrafficRequest extends TeaModel {
     /**
-     * <p>The date to query, in UTC+8. Format: YYYY-MM-DD.</p>
+     * <p>The date to query. Specify the date in Beijing time (UTC+8) in the YYYY-MM-DD format.</p>
      * <blockquote>
-     * <p>Only data from the previous month or earlier can be queried.</p>
+     * <p>You can only query data for the previous month and earlier.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -35,7 +35,7 @@ public class Describe95TrafficRequest extends TeaModel {
 
     /**
      * <p>The region ID of the resource.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class Describe95TrafficRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The resource type. Only <strong>cbwp</strong> is supported, which indicates Internet Shared Bandwidth.</p>
+     * <p>The resource type. Only <strong>cbwp</strong> is supported, which indicates an Internet Shared Bandwidth instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

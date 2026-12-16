@@ -11,7 +11,7 @@ public class DescribeNetworkAclAttributesResponseBody extends TeaModel {
     public DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute networkAclAttribute;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F5905F9C-0161-4E72-9CB1-1F3F3CF6268A</p>
@@ -403,7 +403,7 @@ public class DescribeNetworkAclAttributesResponseBody extends TeaModel {
 
     public static class DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute extends TeaModel {
         /**
-         * <p>The time when the network ACL was created.</p>
+         * <p>The time when the network ACL was created. The time follows the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-25 11:33:27</p>
@@ -447,7 +447,7 @@ public class DescribeNetworkAclAttributesResponseBody extends TeaModel {
         /**
          * <p>The Alibaba Cloud account ID to which the network ACL belongs.</p>
          * <blockquote>
-         * <p>Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.</p>
+         * <p>Notice: This value is of the Long type and may lose precision in some programming languages. Use it with caution.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -471,9 +471,9 @@ public class DescribeNetworkAclAttributesResponseBody extends TeaModel {
         /**
          * <p>The status of the associated resource. Valid values:</p>
          * <ul>
-         * <li><p><strong>Available</strong>: The resource is available.</p>
+         * <li><p><strong>Available</strong>: Available.</p>
          * </li>
-         * <li><p><strong>Modifying</strong>: The resource is being configured.</p>
+         * <li><p><strong>Modifying</strong>: Being configured.</p>
          * </li>
          * </ul>
          * 
@@ -487,7 +487,7 @@ public class DescribeNetworkAclAttributesResponseBody extends TeaModel {
         public DescribeNetworkAclAttributesResponseBodyNetworkAclAttributeTags tags;
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) associated with the network ACL.</p>
+         * <p>The ID of the VPC associated with the network ACL.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-a2d33rfpl72k5defr****</p>

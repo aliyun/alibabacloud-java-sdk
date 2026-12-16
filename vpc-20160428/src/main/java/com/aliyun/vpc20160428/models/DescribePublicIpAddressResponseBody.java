@@ -32,7 +32,7 @@ public class DescribePublicIpAddressResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query.</p>
+     * <p>The number of entries per page for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -50,7 +50,7 @@ public class DescribePublicIpAddressResponseBody extends TeaModel {
     public java.util.List<String> publicIpAddress;
 
     /**
-     * <p>The region ID of the public IP address.</p>
+     * <p>The ID of the region to which the public IP address belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

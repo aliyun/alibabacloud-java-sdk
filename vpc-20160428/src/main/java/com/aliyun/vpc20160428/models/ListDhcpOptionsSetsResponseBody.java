@@ -13,8 +13,8 @@ public class ListDhcpOptionsSetsResponseBody extends TeaModel {
     /**
      * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no subsequent query is required.</li>
-     * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value indicates the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class ListDhcpOptionsSetsResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>InUse</strong>: In use.</p>
          * </li>
-         * <li><p><strong>Pending</strong>: Being configured.</p>
+         * <li><p><strong>Pending</strong>: Pending.</p>
          * </li>
          * <li><p><strong>Deleted</strong>: Deleted.</p>
          * </li>

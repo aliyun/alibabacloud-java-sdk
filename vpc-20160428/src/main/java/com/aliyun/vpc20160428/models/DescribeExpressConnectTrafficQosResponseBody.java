@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
     /**
-     * <p>The number of entries on the current page.</p>
+     * <p>The total number of entries returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
     public String count;
 
     /**
-     * <p>The number of entries to return per page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,12 +23,10 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>A pagination token. It can be used in the next request to retrieve a new page of results.</p>
      * <ul>
-     * <li><p>Leave empty for the first query or when no next query is required.</p>
-     * </li>
-     * <li><p>If a next query is required, set the value to the <strong>NextToken</strong> value returned by the previous API call.</p>
-     * </li>
+     * <li>If <strong>NextToken</strong> is empty, no next page exists.</li>
+     * <li>If a value is returned for <strong>NextToken</strong>, the value can be used in the next request to retrieve a new page of results.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +36,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The list of QoS policies.</p>
+     * <p>The information about QoS policies.</p>
      */
     @NameInMap("QosList")
     public java.util.List<DescribeExpressConnectTrafficQosResponseBodyQosList> qosList;
@@ -53,7 +51,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The number of returned entries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -116,16 +114,16 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
 
     public static class DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList extends TeaModel {
         /**
-         * <p>The ID of the associated instance.</p>
+         * <p>The ID of the instance to which the QoS policy is associated.</p>
          * 
          * <strong>example:</strong>
-         * <p>pc-bp159zj8zujwy3p07****</p>
+         * <p>pc-bp159zj8zujwy3p07j83e</p>
          */
         @NameInMap("InstanceId")
         public String instanceId;
 
         /**
-         * <p>The configuration progress of the associated instance. Valid values: <strong>0</strong> to <strong>100</strong>.</p>
+         * <p>The configuration progress of the instance to which the QoS policy is associated. Valid values: <strong>0</strong> to <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -134,14 +132,11 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public Integer instanceProgressing;
 
         /**
-         * <p>The status of the associated instance. Valid values:</p>
+         * <p>The state of the instance to which the QoS policy is associated. Valid values:</p>
          * <ul>
-         * <li><p><strong>Normal</strong>: The instance is available.</p>
-         * </li>
-         * <li><p><strong>Configuring</strong>: The instance is being configured.</p>
-         * </li>
-         * <li><p><strong>Deleting</strong>: The instance is being deleted.</p>
-         * </li>
+         * <li><strong>Normal</strong>: The instance is available.</li>
+         * <li><strong>Configuring</strong>: The instance is being configured.</li>
+         * <li><strong>Deleting</strong>: The instance is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -151,7 +146,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String instanceStatus;
 
         /**
-         * <p>The type of the associated instance. Valid value: <strong>PHYSICALCONNECTION</strong> (Express Connect circuit).</p>
+         * <p>The type of the instance to which the QoS policy is associated. Only <strong>PHYSICALCONNECTION</strong> is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>PHYSICALCONNECTION</p>
@@ -200,12 +195,10 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
 
     public static class DescribeExpressConnectTrafficQosResponseBodyQosListQueueList extends TeaModel {
         /**
-         * <p>The bandwidth percentage of the QoS queue.</p>
+         * <p>The percentage of bandwidth allocated to a QoS queue.</p>
          * <ul>
-         * <li><p>When the QoS queue type is <strong>Medium</strong>, this parameter is required. Valid values: <strong>1</strong> to <strong>100</strong>.</p>
-         * </li>
-         * <li><p>When the QoS queue type is <strong>Default</strong>, the value of this parameter is &quot;-&quot;.</p>
-         * </li>
+         * <li>If QueueType is set to <strong>Medium</strong>, this parameter is required. Valid values: <strong>1</strong> to <strong>100</strong>.</li>
+         * <li>If QueueType is set to <strong>Default</strong>, a value of - is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,14 +211,14 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
          * <p>The ID of the QoS policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>qos-pksbqfmotl5hzq****</p>
+         * <p>qos-pksbqfmotl5hzqmhf8</p>
          */
         @NameInMap("QosId")
         public String qosId;
 
         /**
          * <p>The description of the QoS queue.</p>
-         * <p>The description must be <strong>0</strong> to <strong>256</strong> characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description can be up to <strong>256</strong> characters in length. It cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>qos-queue-test</p>
@@ -237,14 +230,14 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
          * <p>The ID of the QoS queue.</p>
          * 
          * <strong>example:</strong>
-         * <p>qos-queue-9nyx2u7n71s2rc****</p>
+         * <p>qos-queue-9nyx2u7n71s2rcy4n5</p>
          */
         @NameInMap("QueueId")
         public String queueId;
 
         /**
          * <p>The name of the QoS queue.</p>
-         * <p>The name must be <strong>0</strong> to <strong>128</strong> characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name can be up to <strong>128</strong> characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>qos-queue-test</p>
@@ -255,15 +248,12 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         /**
          * <p>The type of the QoS queue. Valid values:</p>
          * <ul>
-         * <li><p><strong>High</strong>: High-priority queue.</p>
-         * </li>
-         * <li><p><strong>Medium</strong>: Medium-priority queue.</p>
-         * </li>
-         * <li><p><strong>Default</strong>: Default-priority queue.</p>
-         * </li>
+         * <li><strong>High</strong>: high-priority queue.</li>
+         * <li><strong>Medium</strong>: standard queue.</li>
+         * <li><strong>Default</strong>: default queue.</li>
          * </ul>
          * <blockquote>
-         * <p>You cannot create a default-priority queue.</p>
+         * <p>You cannot create a default queue.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -273,14 +263,11 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String queueType;
 
         /**
-         * <p>The status of the QoS queue. Valid values:</p>
+         * <p>The state of the QoS queue. Valid values:</p>
          * <ul>
-         * <li><p><strong>Normal</strong>: The queue is available.</p>
-         * </li>
-         * <li><p><strong>Configuring</strong>: The queue is being configured.</p>
-         * </li>
-         * <li><p><strong>Deleting</strong>: The queue is being deleted.</p>
-         * </li>
+         * <li><strong>Normal</strong>: The QoS queue is available.</li>
+         * <li><strong>Configuring</strong>: The QoS queue is being configured.</li>
+         * <li><strong>Deleting</strong>: The QoS queue is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -354,7 +341,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
 
     public static class DescribeExpressConnectTrafficQosResponseBodyQosListTags extends TeaModel {
         /**
-         * <p>The tag key of the resource.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -363,7 +350,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>
@@ -396,13 +383,13 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
 
     public static class DescribeExpressConnectTrafficQosResponseBodyQosList extends TeaModel {
         /**
-         * <p>The list of associated instances.</p>
+         * <p>The information about the instances to which the QoS policy is associated.</p>
          */
         @NameInMap("AssociatedInstanceList")
         public java.util.List<DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList> associatedInstanceList;
 
         /**
-         * <p>The overall configuration progress of the QoS policy. Valid values: <strong>0</strong> to <strong>100</strong>.</p>
+         * <p>The configuration progress of the QoS policy. Valid values: <strong>0</strong> to <strong>100</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -411,8 +398,8 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public Integer progressing;
 
         /**
-         * <p>The description of the QoS policy. </p>
-         * <p>The description must be <strong>0</strong> to <strong>256</strong> characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description of the QoS policy.</p>
+         * <p>The description can be up to 256 characters in length. It cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>qos-test</p>
@@ -430,8 +417,8 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String qosId;
 
         /**
-         * <p>The name of the QoS policy. </p>
-         * <p>The name must be <strong>0</strong> to <strong>128</strong> characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name of the QoS policy.</p>
+         * <p>The name can be up to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>qos-test</p>
@@ -440,7 +427,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String qosName;
 
         /**
-         * <p>The list of QoS queues.</p>
+         * <p>The information about the QoS queues.</p>
          */
         @NameInMap("QueueList")
         public java.util.List<DescribeExpressConnectTrafficQosResponseBodyQosListQueueList> queueList;
@@ -455,15 +442,13 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The status of the QoS policy. Valid values:</p>
+         * <p>The state of the QoS policy. Valid values:</p>
          * <ul>
-         * <li><p><strong>Normal</strong>: The QoS policy is available.</p>
-         * </li>
-         * <li><p><strong>Configuring</strong>: The QoS policy is being configured.</p>
-         * </li>
+         * <li><strong>Normal</strong>: The QoS policy is available.</li>
+         * <li><strong>Configuring</strong>: The QoS policy is being configured.</li>
          * </ul>
          * <blockquote>
-         * <p>When a QoS policy is in the Configuring state, most creation, update, and deletion operations for QoS policies, QoS queues, and QoS rules are restricted.</p>
+         * <p>If a QoS policy is in the Configuring state, you cannot perform most of the operations to create, update, or delete QoS policies, QoS queues, or QoS rules.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -473,7 +458,7 @@ public class DescribeExpressConnectTrafficQosResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The tags of the resource.</p>
+         * <p>The tag list.</p>
          */
         @NameInMap("Tags")
         public java.util.List<DescribeExpressConnectTrafficQosResponseBodyQosListTags> tags;

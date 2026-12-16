@@ -20,11 +20,11 @@ public class ListIpsecServersResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Valid values:</p>
+     * <p>The pagination token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>If <strong>NextToken</strong> is empty, no subsequent query exists.</p>
+     * <li><p>If <strong>NextToken</strong> is empty, no subsequent query is required.</p>
      * </li>
-     * <li><p>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</p>
+     * <li><p>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</p>
      * </li>
      * </ul>
      * 
@@ -44,7 +44,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -126,8 +126,10 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public Long ikeLifetime;
 
         /**
-         * <p>The IKE version negotiation mode. Valid values:</p>
-         * <p><strong>main</strong>: main mode. Negotiations are highly secure.</p>
+         * <p>The IKE negotiation mode. Valid values:</p>
+         * <ul>
+         * <li><strong>main</strong>: main mode. This mode provides high security during the negotiation process.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>main</p>
@@ -154,7 +156,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String ikeVersion;
 
         /**
-         * <p>The identifier of the IPsec server. The value can be in the FQDN or IP address format. The default value is the public IP address of the selected VPN gateway.</p>
+         * <p>The IPsec server identifier. FQDN and IP address formats are supported. Default value: the public IP address of the selected VPN gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>116.64.XX.XX</p>
@@ -163,7 +165,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String localId;
 
         /**
-         * <p>The identifier of the peer. The value can be in the FQDN or IP address format. The default value is empty.</p>
+         * <p>The peer identifier. FQDN and IP address formats are supported. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>139.67.XX.XX</p>
@@ -320,7 +322,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
 
     public static class ListIpsecServersResponseBodyIpsecServers extends TeaModel {
         /**
-         * <p>The client CIDR block, which is the CIDR block from which IP addresses are assigned to the virtual network interface controllers (NICs) of clients.</p>
+         * <p>The client CIDR block, which is the IP address range allocated to the virtual NIC of the client.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.0.0/24</p>
@@ -330,7 +332,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
 
         /**
          * <p>The time when the IPsec server was created.</p>
-         * <p>T is the delimiter and Z indicates UTC (Coordinated Universal Time).</p>
+         * <p>T is the delimiter, and Z indicates Coordinated Universal Time (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2018-12-03T10:11:55Z</p>
@@ -339,11 +341,11 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.</p>
+         * <p>Specifies whether to delete the negotiated IPsec tunnel and initiate a new negotiation.</p>
          * <ul>
-         * <li><p><strong>true</strong>: Negotiations are reinitiated after the configuration is complete.</p>
+         * <li><p><strong>true</strong>: Negotiation is initiated immediately after the configuration is completed.</p>
          * </li>
-         * <li><p><strong>false</strong>: Negotiations are reinitiated when traffic is detected.</p>
+         * <li><p><strong>false</strong>: Negotiation is initiated when inbound traffic is detected.</p>
          * </li>
          * </ul>
          * 
@@ -354,7 +356,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public Boolean effectImmediately;
 
         /**
-         * <p>The instance ID of IDaaS.</p>
+         * <p>The IDaaS instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas-cn-hangzhou-****</p>
@@ -363,7 +365,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String IDaaSInstanceId;
 
         /**
-         * <p>The configurations of Phase 1 negotiations.</p>
+         * <p>The configuration for Phase 1 negotiation.</p>
          */
         @NameInMap("IkeConfig")
         public ListIpsecServersResponseBodyIpsecServersIkeConfig ikeConfig;
@@ -378,7 +380,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String internetIp;
 
         /**
-         * <p>The configurations of Phase 2 negotiations.</p>
+         * <p>The configuration for Phase 2 negotiation.</p>
          */
         @NameInMap("IpsecConfig")
         public ListIpsecServersResponseBodyIpsecServersIpsecConfig ipsecConfig;
@@ -402,7 +404,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String ipsecServerName;
 
         /**
-         * <p>The local CIDR block, which is the VPC-side CIDR block that needs to communicate with the client CIDR block.</p>
+         * <p>The local CIDR block, which refers to the CIDR block on the VPC side that communicates with the client CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.0/16,172.17.0.0/16</p>
@@ -413,7 +415,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         /**
          * <p>The maximum number of SSL-VPN connections supported by the VPN gateway.</p>
          * <blockquote>
-         * <p>SSL-VPN and the IPsec server share the SSL-VPN connections. For example, if the maximum number of SSL-VPN connections is 5 and three SSL clients are already connected to SSL-VPN, only two more clients can connect to the IPsec server.</p>
+         * <p>SSL-VPN and IPsec servers share the SSL-VPN connection quota. For example, if the SSL-VPN connection quota is 5 and 3 SSL clients are connected to the SSL-VPN, you can connect 2 more clients to the IPsec server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -423,11 +425,11 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public Integer maxConnections;
 
         /**
-         * <p>Indicates whether two-factor authentication is enabled.</p>
+         * <p>Specifies whether two-factor authentication is enabled.</p>
          * <ul>
-         * <li><p><strong>true</strong>: Two-factor authentication is enabled.</p>
+         * <li><p><strong>true</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>false</strong>: Two-factor authentication is disabled.</p>
+         * <li><p><strong>false</strong>: Disabled.</p>
          * </li>
          * </ul>
          * 
@@ -438,7 +440,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public Boolean multiFactorAuthEnabled;
 
         /**
-         * <p>The number of clients that are connected to the IPsec server.</p>
+         * <p>The number of clients connected to the IPsec server.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -456,7 +458,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String psk;
 
         /**
-         * <p>Indicates whether pre-shared key authentication is enabled. The value is <strong>true</strong>, which indicates that pre-shared key authentication is enabled.</p>
+         * <p>Specifies whether pre-shared key authentication is enabled. A value of <strong>true</strong> indicates that pre-shared key authentication is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -474,7 +476,7 @@ public class ListIpsecServersResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The resource group ID of the IPsec server.</p>
+         * <p>The ID of the resource group to which the IPsec server belongs.</p>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
          * 
          * <strong>example:</strong>

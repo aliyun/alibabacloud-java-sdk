@@ -11,11 +11,11 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
     public java.util.List<DescribeVirtualBorderRoutersRequestFilter> filter;
 
     /**
-     * <p>Specifies whether to include VBRs that belong to other Alibaba Cloud accounts. Valid values:</p>
+     * <p>Specifies whether to include cross-account VBRs. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: includes VBRs that belong to other accounts.</p>
+     * <li><p><strong>true</strong>: Include.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): does not include VBRs that belong to other accounts.</p>
+     * <li><p><strong>false</strong> (default): Do not include.</p>
      * </li>
      * </ul>
      * 
@@ -38,7 +38,7 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page in a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page in a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -57,7 +57,8 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group. For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94475.html">What is a resource group?</a>.</p>
+     * <p>The ID of the resource group.</p>
+     * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94475.html">What is a resource group?</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmxazb4ph6aiy****</p>
@@ -164,7 +165,7 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
 
     public static class DescribeVirtualBorderRoutersRequestFilter extends TeaModel {
         /**
-         * <p>The filter key. You can specify up to five filter keys. Valid values:</p>
+         * <p>The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:</p>
          * <ul>
          * <li><p><strong>PhysicalConnectionId</strong>: instance ID of the Express Connect circuit.</p>
          * </li>
@@ -189,7 +190,7 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The filter value corresponding to the filter key. You can specify multiple filter values for a single filter key. The filter values have an OR relationship. If a resource matches one of the filter values, it matches the filter condition.</p>
+         * <p>The filter value specified based on the key. You can specify multiple filter values for a single key. The filter values are evaluated by using the OR operator. If a resource matches one of the filter values, it matches the filter condition.</p>
          * 
          * <strong>example:</strong>
          * <p>Active</p>
@@ -222,7 +223,8 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
 
     public static class DescribeVirtualBorderRoutersRequestTags extends TeaModel {
         /**
-         * <p>The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string. A tag key can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -231,7 +233,8 @@ public class DescribeVirtualBorderRoutersRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string. A tag value can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

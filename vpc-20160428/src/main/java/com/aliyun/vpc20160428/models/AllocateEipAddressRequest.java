@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AllocateEipAddressRequest extends TeaModel {
     /**
-     * <p>The ID of the special activity. You do not need to specify this parameter.</p>
+     * <p>The ID of the special activity. You do not need to configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -16,12 +16,12 @@ public class AllocateEipAddressRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong> (default): disables automatic payment. After an order is generated, you must go to the User Center to complete the payment.</p>
+     * <li><p><strong>false</strong> (default): disables automatic payment. After an order is generated, you must go to the Billing Management console to complete the payment.</p>
      * </li>
-     * <li><p><strong>true</strong>: enables automatic payment. The order is automatically paid.</p>
+     * <li><p><strong>true</strong>: enables automatic payment. The system automatically pays for the order.</p>
      * </li>
      * </ul>
-     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>. If <strong>InstanceChargeType</strong> is set to <strong>PostPaid</strong>, you do not need to specify this parameter.</p>
+     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>. You do not need to specify this parameter if <strong>InstanceChargeType</strong> is set to <strong>PostPaid</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -81,7 +81,7 @@ public class AllocateEipAddressRequest extends TeaModel {
      * </ul>
      * <p>For more information about BGP (Multi-ISP) and BGP (Multi-ISP) Pro lines, see <a href="https://help.aliyun.com/document_detail/32321.html">EIP line types</a>.</p>
      * <ul>
-     * <li>If you are a whitelisted user of single-ISP bandwidth, you can also select the following types:<ul>
+     * <li>If you are a single-ISP bandwidth whitelist user, you can also shift to the following types:<ul>
      * <li><strong>ChinaTelecom</strong>: China Telecom</li>
      * <li><strong>ChinaUnicom</strong>: China Unicom</li>
      * <li><strong>ChinaMobile</strong>: China Mobile</li>
@@ -184,7 +184,7 @@ public class AllocateEipAddressRequest extends TeaModel {
      * <p>The subscription duration.</p>
      * <p>If <strong>PricingCycle</strong> is set to <strong>Month</strong>, valid values for <strong>Period</strong> are <strong>1</strong> to <strong>9</strong>.</p>
      * <p>If <strong>PricingCycle</strong> is set to <strong>Year</strong>, valid values for <strong>Period</strong> are <strong>1</strong> to <strong>5</strong>.</p>
-     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>. If <strong>InstanceChargeType</strong> is set to <strong>PostPaid</strong>, you do not need to specify this parameter.</p>
+     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>. You do not need to specify this parameter if <strong>InstanceChargeType</strong> is set to <strong>PostPaid</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -195,10 +195,10 @@ public class AllocateEipAddressRequest extends TeaModel {
     /**
      * <p>The billing cycle of the subscription. Valid values:</p>
      * <ul>
-     * <li><strong>Month</strong> (default): monthly subscription.</li>
-     * <li><strong>Year</strong>: yearly subscription.</li>
+     * <li><strong>Month</strong> (default): monthly billing.</li>
+     * <li><strong>Year</strong>: yearly billing.</li>
      * </ul>
-     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>. If <strong>InstanceChargeType</strong> is set to <strong>PostPaid</strong>, you do not need to specify this parameter.</p>
+     * <p>This parameter is required if <strong>InstanceChargeType</strong> is set to <strong>PrePaid</strong>. You do not need to specify this parameter if <strong>InstanceChargeType</strong> is set to <strong>PostPaid</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -207,9 +207,9 @@ public class AllocateEipAddressRequest extends TeaModel {
     public String pricingCycle;
 
     /**
-     * <p>The ID of the IP address pool.</p>
-     * <p>The EIP is allocated from the IP address pool.</p>
-     * <p>By default, the IP address pool feature is disabled. To use this feature, apply for the IP address pool quota privilege quota Center. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas privilege quota Center</a>.</p>
+     * <p>The ID of the IPAM pool.</p>
+     * <p>The EIP is allocated from this IPAM pool.</p>
+     * <p>By default, the IPAM pool feature is not available. To use this feature, apply for the IPAM pool privilege quota in Quota Center to upgrade your quota. For more information, see <a href="https://help.aliyun.com/document_detail/108213.html">Increase quotas by using Quota Center</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>pippool-2vc0kxcedhquybdsz****</p>
@@ -219,7 +219,7 @@ public class AllocateEipAddressRequest extends TeaModel {
 
     /**
      * <p>The region ID of the EIP.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -248,13 +248,13 @@ public class AllocateEipAddressRequest extends TeaModel {
      * <ul>
      * <li><p>If this parameter is left empty, Anti-DDoS Basic is used by default.</p>
      * </li>
-     * <li><p>If this parameter is set to <strong>AntiDDoS_Enhanced</strong>, Anti-DDoS Pro/Premium is used.</p>
+     * <li><p>If this parameter is set to <strong>AntiDDoS_Enhanced</strong>, Anti-DDoS (Enhanced) is used.</p>
      * </li>
      * </ul>
      * <p>You can specify only one security protection level.</p>
      * 
      * <strong>example:</strong>
-     * <p>AntiDDoS_Enhanced</p>
+     * <p>[&quot;AntiDDoS_Enhanced&quot;]</p>
      */
     @NameInMap("SecurityProtectionTypes")
     public java.util.List<String> securityProtectionTypes;
@@ -475,8 +475,8 @@ public class AllocateEipAddressRequest extends TeaModel {
 
     public static class AllocateEipAddressRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -485,7 +485,7 @@ public class AllocateEipAddressRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. If you specify this parameter, you cannot specify an empty string. A tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. If you specify this parameter, you cannot enter an empty string. A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

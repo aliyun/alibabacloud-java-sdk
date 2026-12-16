@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListNatIpCidrsResponseBody extends TeaModel {
     /**
-     * <p>The list of NAT CIDR blocks.</p>
+     * <p>The NAT CIDR blocks.</p>
      */
     @NameInMap("NatIpCidrs")
     public java.util.List<ListNatIpCidrsResponseBodyNatIpCidrs> natIpCidrs;
 
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>The token that is used to query the next page.</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
-     * <li>If <strong>NextToken</strong> returns a value, the value indicates the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is to be sent.</li>
+     * <li>If <strong>NextToken</strong> is returned, the value indicates the token that is used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class ListNatIpCidrsResponseBody extends TeaModel {
         public String natIpCidrName;
 
         /**
-         * <p>The status of the NAT CIDR block. Valid values: <strong>Available</strong>, which indicates that the NAT CIDR block is active.</p>
+         * <p>The status of the NAT CIDR block. Valid value: <strong>Available</strong>, which indicates that the NAT CIDR block is active.</p>
          * 
          * <strong>example:</strong>
          * <p>Available</p>

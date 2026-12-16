@@ -14,7 +14,7 @@ public class DescribeVirtualBorderRoutersResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page in a paged query. The maximum value is <strong>50</strong>, and the default value is <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

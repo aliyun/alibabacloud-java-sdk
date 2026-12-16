@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateIpv6EgressOnlyRuleResponseBody extends TeaModel {
     /**
-     * <p>The ID of the egress-only rule.</p>
+     * <p>The ID of the IPv6 egress-only rule.</p>
      * 
      * <strong>example:</strong>
      * <p>ipv6py-hp3w98rmlbqp01245****</p>

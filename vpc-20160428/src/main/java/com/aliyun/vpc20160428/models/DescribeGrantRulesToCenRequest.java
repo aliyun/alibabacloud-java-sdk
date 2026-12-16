@@ -5,10 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeGrantRulesToCenRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on your client to ensure that it is unique across different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is different.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,7 +17,7 @@ public class DescribeGrantRulesToCenRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the network instance to query.</p>
+     * <p>The ID of the network instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +27,7 @@ public class DescribeGrantRulesToCenRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The type of the network instance to query. Valid values:</p>
+     * <p>The type of the network instance. Valid values:</p>
      * <ul>
      * <li><p><strong>VPC</strong>: virtual private cloud (VPC)</p>
      * </li>
@@ -70,7 +69,7 @@ public class DescribeGrantRulesToCenRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID of the network instance to query.</p>
+     * <p>The region where the network instance resides.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,7 +79,7 @@ public class DescribeGrantRulesToCenRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group that contains the network instance to query.</p>
+     * <p>The ID of the resource group to which the network instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmxazb4p****</p>

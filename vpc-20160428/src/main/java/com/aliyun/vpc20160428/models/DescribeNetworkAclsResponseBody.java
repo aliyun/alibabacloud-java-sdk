@@ -17,7 +17,7 @@ public class DescribeNetworkAclsResponseBody extends TeaModel {
     public String pageNumber;
 
     /**
-     * <p>The number of entries per page for a paging query.</p>
+     * <p>The number of entries per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

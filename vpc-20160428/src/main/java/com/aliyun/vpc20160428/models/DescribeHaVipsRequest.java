@@ -26,7 +26,7 @@ public class DescribeHaVipsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,8 +35,7 @@ public class DescribeHaVipsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID of the HaVip.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>The region ID of the HAVIP. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,7 +45,7 @@ public class DescribeHaVipsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the HaVip belongs.</p>
+     * <p>The ID of the resource group to which the HAVIP belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-bp67acfmxazb4ph****</p>
@@ -153,22 +152,21 @@ public class DescribeHaVipsRequest extends TeaModel {
 
     public static class DescribeHaVipsRequestFilter extends TeaModel {
         /**
-         * <p>The filter condition. You can specify up to 5 filter conditions. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>5</strong>.
-         * Supported filter conditions:</p>
+         * <p>The filter condition. You can specify up to five filter conditions. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>5</strong>. Supported filter conditions:</p>
          * <ul>
-         * <li><p><strong>VpcId</strong>: The ID of the virtual private cloud (VPC). </p>
+         * <li><p><strong>VpcId</strong>: the ID of the virtual private cloud (VPC). </p>
          * </li>
-         * <li><p><strong>VSwitchId</strong>: The vSwitch ID. </p>
+         * <li><p><strong>VSwitchId</strong>: the ID of the vSwitch. </p>
          * </li>
-         * <li><p><strong>Status</strong>: The status of the HaVip. </p>
+         * <li><p><strong>Status</strong>: the status of the HAVIP. </p>
          * </li>
-         * <li><p><strong>HaVipId</strong>: The HaVip ID. </p>
+         * <li><p><strong>HaVipId</strong>: the ID of the HAVIP. </p>
          * </li>
-         * <li><p><strong>HaVipAddress</strong>: The IP address of the HaVip.</p>
+         * <li><p><strong>HaVipAddress</strong>: the IP address of the HAVIP.</p>
          * </li>
          * </ul>
-         * <p>You can specify multiple values for each filter condition. The values are evaluated by using the OR operator. A resource is considered to match the filter condition of the parameter if it matches at least one of the values.</p>
-         * <p>Multiple filter conditions are evaluated by using the AND operator. A resource is returned only if it matches the filter conditions of all parameters.</p>
+         * <p>You can specify multiple values for each filter condition. The values are evaluated by using a logical OR operator. A HAVIP matches the filter condition if it matches one of the values.</p>
+         * <p>Different filter conditions are evaluated by using a logical AND operator. A HAVIP is returned only if it matches all the specified filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>HaVipId</p>
@@ -210,8 +208,8 @@ public class DescribeHaVipsRequest extends TeaModel {
 
     public static class DescribeHaVipsRequestTags extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
+         * <p>The tag key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The tag key cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -220,8 +218,8 @@ public class DescribeHaVipsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</p>
-         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The tag value cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

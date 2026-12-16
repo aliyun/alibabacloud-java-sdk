@@ -23,8 +23,8 @@ public class AllocateEipAddressResponseBody extends TeaModel {
     public String eipAddress;
 
     /**
-     * <p>The order ID. &lt;props=&quot;china&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2.aliyun.com/order/list">User Center</a> to complete the payment.
-     * &lt;props=&quot;intl&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2-intl.aliyun.com/order/list">User Center</a> to complete the payment.</p>
+     * <p>The order ID. &lt;props=&quot;china&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2.aliyun.com/order/list">Orders page</a> to complete the payment.
+     * &lt;props=&quot;intl&quot;&gt;This parameter is returned if InstanceChargeType (the billing method of the EIP) is set to PrePaid (subscription). If AutoPay (automatic payment) is disabled, go to the <a href="https://usercenter2-intl.aliyun.com/order/list">Orders page</a> to complete the payment.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

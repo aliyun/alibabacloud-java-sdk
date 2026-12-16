@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class AssociateEipAddressBatchRequest extends TeaModel {
     /**
-     * <p>The instance ID of the cloud service instance to which you want to attach the EIPs.</p>
-     * <p>You can enter the instance ID of a NAT gateway instance or a secondary elastic network interface controller (NIC).</p>
+     * <p>The instance ID of the cloud service instance to which you want to associate the EIP.</p>
+     * <p>You can enter the instance ID of a NAT gateway or a secondary elastic network interface (ENI).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,10 +16,10 @@ public class AssociateEipAddressBatchRequest extends TeaModel {
     public String bindedInstanceId;
 
     /**
-     * <p>The type of the instance to which you want to attach the EIPs. Valid values:</p>
+     * <p>The type of the instance with which you want to associate the EIP. Valid values:</p>
      * <ul>
      * <li><strong>Nat</strong>: NAT gateway.</li>
-     * <li><strong>NetworkInterface</strong>: secondary elastic network interface controller (NIC).</li>
+     * <li><strong>NetworkInterface</strong>: secondary elastic network interface (ENI).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -31,7 +31,7 @@ public class AssociateEipAddressBatchRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
@@ -51,8 +51,8 @@ public class AssociateEipAddressBatchRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The association mode. Set the value to <strong>MULTI_BINDED</strong>, which indicates the multi-EIP to ENI mode.</p>
-     * <p>This parameter is required only when <strong>InstanceType</strong> is set to <strong>NetworkInterface</strong>.</p>
+     * <p>The association mode. Set the value to <strong>MULTI_BINDED</strong>, which indicates the multi-EIP-to-ENI mode.</p>
+     * <p>This parameter is required only when <strong>BindedInstanceType</strong> is set to <strong>NetworkInterface</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>MULTI_BINDED</p>

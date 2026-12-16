@@ -29,7 +29,7 @@ public class DescribeRouterInterfacesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Default value: <strong>1</strong>.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeRouterInterfacesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries to return per page for paging in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -166,31 +166,31 @@ public class DescribeRouterInterfacesRequest extends TeaModel {
 
     public static class DescribeRouterInterfacesRequestFilter extends TeaModel {
         /**
-         * <p>The filter key. You can specify up to five filter keys. The following filter keys are supported:</p>
+         * <p>The filter condition. You can specify up to five filter conditions. The following filter conditions are supported:</p>
          * <ul>
-         * <li><p><strong>RouterInterfaceId</strong>: The ID of the router interface.</p>
+         * <li><p><strong>RouterInterfaceId</strong>: the ID of the router interface.</p>
          * </li>
-         * <li><p><strong>RouterId</strong>: The ID of the router.</p>
+         * <li><p><strong>RouterId</strong>: the ID of the router.</p>
          * </li>
-         * <li><p><strong>RouterType</strong>: The type of the router. Valid values: <strong>VRouter</strong> and <strong>VBR</strong>.</p>
+         * <li><p><strong>RouterType</strong>: the type of the router. Valid values: <strong>VRouter</strong> and <strong>VBR</strong>.</p>
          * </li>
-         * <li><p><strong>RouterInterfaceOwnerId</strong>: The ID of the Alibaba Cloud account to which the router interface belongs.</p>
+         * <li><p><strong>RouterInterfaceOwnerId</strong>: the ID of the Alibaba Cloud account to which the router interface belongs.</p>
          * </li>
-         * <li><p><strong>OppositeInterfaceId</strong>: The ID of the peer router interface.</p>
+         * <li><p><strong>OppositeInterfaceId</strong>: the ID of the peer router interface.</p>
          * </li>
-         * <li><p><strong>OppositeRouterType</strong>: The type of the peer router. Valid values: <strong>VRouter</strong> and <strong>VBR</strong>.</p>
+         * <li><p><strong>OppositeRouterType</strong>: the type of the peer router interface. Valid values: <strong>VRouter</strong> and <strong>VBR</strong>.</p>
          * </li>
-         * <li><p><strong>OppositeRouterId</strong>: The ID of the peer router.</p>
+         * <li><p><strong>OppositeRouterId</strong>: the ID of the peer router.</p>
          * </li>
-         * <li><p><strong>OppositeInterfaceOwnerId</strong>: The ID of the Alibaba Cloud account to which the peer router interface belongs.</p>
+         * <li><p><strong>OppositeInterfaceOwnerId</strong>: the ID of the Alibaba Cloud account to which the peer router interface belongs.</p>
          * </li>
-         * <li><p><strong>Status</strong>: The status of the router interface.</p>
+         * <li><p><strong>Status</strong>: the status of the router interface.</p>
          * </li>
-         * <li><p><strong>Name</strong>: The name of the router interface.</p>
+         * <li><p><strong>Name</strong>: the name of the router interface.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>Multiple values for a filter key are evaluated by using the OR operator. A resource matches the filter condition if it matches one of the values. Multiple filter keys are evaluated by using the AND operator. A resource is returned in the query result only if it matches all the specified filter conditions.</p>
+         * <p>If you specify multiple values for a filter condition, the values are associated by using the OR operator. A router interface matches the filter condition if it matches one of the values. If you specify multiple filter conditions, the filter conditions are associated by using the AND operator. A router interface is returned only if it matches all the filter conditions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -200,7 +200,7 @@ public class DescribeRouterInterfacesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The filter value specified for the filter key. You can specify multiple filter values for a filter key. Multiple filter values are evaluated by using the OR operator. A resource matches the filter condition if it matches one of the filter values.</p>
+         * <p>The filter value corresponding to the filter condition. You can specify multiple values for a filter condition. The values are associated by using the OR operator. A router interface matches the filter condition if it matches one of the values.</p>
          * 
          * <strong>example:</strong>
          * <p>Filter.1.Active 1</p>

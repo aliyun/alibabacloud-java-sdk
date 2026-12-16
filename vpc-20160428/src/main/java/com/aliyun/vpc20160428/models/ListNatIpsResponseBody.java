@@ -11,10 +11,10 @@ public class ListNatIpsResponseBody extends TeaModel {
     public java.util.List<ListNatIpsResponseBodyNatIps> natIps;
 
     /**
-     * <p>The token that is used to start the next query. Valid values:</p>
+     * <p>The token that is used for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
-     * <li>If <strong>NextToken</strong> has a return value, the value indicates the token used to start the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no next query is to be sent.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value indicates the token for the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class ListNatIpsResponseBody extends TeaModel {
 
     public static class ListNatIpsResponseBodyNatIps extends TeaModel {
         /**
-         * <p>The CIDR block of the IP prefix to which the NAT IP address belongs.</p>
+         * <p>The IP prefix CIDR block to which the NAT IP address belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.0/28</p>
@@ -160,12 +160,12 @@ public class ListNatIpsResponseBody extends TeaModel {
         /**
          * <p>The status of the NAT IP address. Valid values:</p>
          * <ul>
-         * <li><strong>Available</strong>: Available.</li>
-         * <li><strong>Deleted</strong>: Deleted.</li>
-         * <li><strong>Deleting</strong>: Deleting.</li>
-         * <li><strong>Creating</strong>: Creating.</li>
-         * <li><strong>Associated</strong>: Associated with an SNAT or DNAT entry.</li>
-         * <li><strong>Associating</strong>: Being associated with an SNAT or DNAT entry.</li>
+         * <li><strong>Available</strong>: The NAT IP address is available.</li>
+         * <li><strong>Deleted</strong>: The NAT IP address is deleted.</li>
+         * <li><strong>Deleting</strong>: The NAT IP address is being deleted.</li>
+         * <li><strong>Creating</strong>: The NAT IP address is being created.</li>
+         * <li><strong>Associated</strong>: The NAT IP address is associated with an SNAT or DNAT entry.</li>
+         * <li><strong>Associating</strong>: The NAT IP address is being associated with an SNAT or DNAT entry.</li>
          * </ul>
          * 
          * <strong>example:</strong>

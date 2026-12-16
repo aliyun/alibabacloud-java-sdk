@@ -14,10 +14,10 @@ public class ListPrefixListsRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token for the next query. Valid values:</p>
+     * <p>The token used to retrieve the next page of results. Valid values:</p>
      * <ul>
-     * <li>For the first query or if no subsequent query is required, leave this parameter empty.</li>
-     * <li>If a subsequent query is required, set the value to the NextToken value returned from the previous API call.</li>
+     * <li>If this is the first request or no subsequent requests are to be sent, leave this parameter empty.</li>
+     * <li>If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class ListPrefixListsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The IDs of the prefix lists. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>100</strong>, which means you can query up to 100 prefix lists at a time.</p>
+     * <p>The IDs of the prefix lists to query. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>100</strong>. You can specify up to 100 prefix list IDs at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-m5estsqsdqwg88hjf****</p>
@@ -42,8 +42,8 @@ public class ListPrefixListsRequest extends TeaModel {
     public java.util.List<String> prefixListIds;
 
     /**
-     * <p>The name of the prefix list.</p>
-     * <p>The name must be 1 to 128 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name of the prefix list to query.</p>
+     * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>name</p>
@@ -52,8 +52,8 @@ public class ListPrefixListsRequest extends TeaModel {
     public String prefixListName;
 
     /**
-     * <p>The region ID of the prefix list.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The ID of the region where you want to query prefix lists.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class ListPrefixListsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The list of tags.</p>
+     * <p>The tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<ListPrefixListsRequestTags> tags;

@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class CreateIpv6EgressOnlyRuleRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class CreateIpv6EgressOnlyRuleRequest extends TeaModel {
 
     /**
      * <p>The description of the egress-only rule.</p>
-     * <p>The description must be 0 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description must be 0 to 256 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>ruledescription</p>
@@ -28,13 +28,17 @@ public class CreateIpv6EgressOnlyRuleRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to perform a dry run without performing the actual request.</p>
+     * <p>Specifies whether to perform a dry run without executing the actual request.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the IPv6 address for which you want to create an egress-only rule.</p>
+     * <p>The ID of the IPv6 address for which you want to configure the egress-only rule.</p>
+     * <ul>
+     * <li>The IPv6 address must be attached to a resource, such as elastic network interface controllers (NICs). You cannot create an egress-only rule for an IPv6 address that is not attached to any resource. Otherwise, the system returns the OperationUnsupported.EgressOnlyRuleOnFreeIpv6Instance error.</li>
+     * <li>You cannot create an egress-only rule for a unique local address (ULA) or a private network GUA. Otherwise, the system returns the OperationUnsupported.ULA or OperationUnsupported.PrivateGUA error.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +49,7 @@ public class CreateIpv6EgressOnlyRuleRequest extends TeaModel {
 
     /**
      * <p>The type of the instance for which you want to create an egress-only rule.</p>
-     * <p>Set the value to <strong>Ipv6Address</strong> (default), which indicates the IPv6 address type.</p>
+     * <p>Set the value to <strong>Ipv6Address</strong>, which specifies an IPv6 address. This is the default value.</p>
      * 
      * <strong>example:</strong>
      * <p>Ipv6Address</p>
@@ -65,7 +69,7 @@ public class CreateIpv6EgressOnlyRuleRequest extends TeaModel {
 
     /**
      * <p>The name of the egress-only rule.</p>
-     * <p>The name must be 0 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name must be 0 to 128 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>rulename</p>
@@ -81,7 +85,7 @@ public class CreateIpv6EgressOnlyRuleRequest extends TeaModel {
 
     /**
      * <p>The region ID of the IPv6 gateway.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

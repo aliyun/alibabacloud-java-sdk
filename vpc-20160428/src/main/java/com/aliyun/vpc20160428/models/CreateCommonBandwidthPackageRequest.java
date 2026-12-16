@@ -51,7 +51,7 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
      * <li><strong>BGP</strong> (default): BGP (multi-ISP) line. BGP (multi-ISP) lines are supported in all regions.</li>
      * <li><strong>BGP_PRO</strong>: BGP (multi-ISP) Pro line. BGP (multi-ISP) Pro Internet Shared Bandwidth is supported only in the Hong Kong (China), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.</li>
      * </ul>
-     * <p>If your account is added to the whitelist for single-ISP bandwidth, you can also select the following values:</p>
+     * <p>If you are a single-ISP bandwidth whitelist user, you can also select the following types:</p>
      * <ul>
      * <li><strong>ChinaTelecom</strong>: China Telecom</li>
      * <li><strong>ChinaUnicom</strong>: China Unicom</li>
@@ -60,7 +60,7 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
      * <li><strong>ChinaUnicom_L2</strong>: China Unicom L2</li>
      * <li><strong>ChinaMobile_L2</strong>: China Mobile L2</li>
      * </ul>
-     * <p>If you use Alibaba Finance Cloud in the China (Hangzhou) region, this parameter is required. Set the value to <strong>BGP_FinanceCloud</strong>.</p>
+     * <p>If you are an Alibaba Finance Cloud user in the China (Hangzhou) region, this parameter is required. Set the value to <strong>BGP_FinanceCloud</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>BGP</p>
@@ -102,9 +102,9 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
 
     /**
      * <p>The minimum bandwidth percentage of the Internet Shared Bandwidth instance. Set the value to <strong>20</strong>.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;<ph>This parameter is required when <strong>InternetChargeType</strong> is set to <strong>PayBy95</strong>.</ph></p>
+     * <p> &lt;props=&quot;china&quot;&gt;<ph>This parameter is required when <strong>InternetChargeType</strong> is set to <strong>PayBy95</strong>.</ph></p>
      * <blockquote>
-     * <p>This parameter is supported only on the Alibaba Cloud China site.</p>
+     * <p>This parameter is supported only on the China site.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
      * <p>&lt;props=&quot;china&quot;&gt;<ph>You can configure this parameter when <strong>InternetChargeType</strong> is set to <strong>PayBy95</strong>.</ph></p>
      * <p>You can add up to 10 security protection levels.</p>
      * <blockquote>
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
+     * <p>This parameter is deprecated.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -160,14 +160,14 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
     public java.util.List<String> securityProtectionTypes;
 
     /**
-     * <p>The list of tags of the Internet Shared Bandwidth instance.</p>
+     * <p>The tags of the Internet Shared Bandwidth instance.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateCommonBandwidthPackageRequestTag> tag;
 
     /**
      * <p>The zone of the Internet Shared Bandwidth instance.
-     * This parameter is required when you create an Internet Shared Bandwidth instance for a CloudBox.</p>
+     * This parameter is required when you create a CloudBox Internet Shared Bandwidth instance.</p>
      * 
      * <strong>example:</strong>
      * <p>ap-southeast-1-lzdvn-cb</p>
@@ -311,7 +311,7 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
     public static class CreateCommonBandwidthPackageRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -321,7 +321,7 @@ public class CreateCommonBandwidthPackageRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</p>
-         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

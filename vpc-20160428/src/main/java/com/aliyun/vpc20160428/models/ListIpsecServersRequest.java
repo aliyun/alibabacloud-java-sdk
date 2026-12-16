@@ -33,11 +33,11 @@ public class ListIpsecServersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Valid values:</p>
+     * <p>The pagination token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>You do not need to specify this parameter for the first request or if no subsequent query exists.</p>
+     * <li><p>Leave this parameter empty for the first query or when no subsequent query is required.</p>
      * </li>
-     * <li><p>If a subsequent query exists, set the value to the <strong>NextToken</strong> value returned by the previous API call.</p>
+     * <li><p>For a subsequent query, set the value to the <strong>NextToken</strong> value returned by the previous API call.</p>
      * </li>
      * </ul>
      * 
@@ -49,7 +49,7 @@ public class ListIpsecServersRequest extends TeaModel {
 
     /**
      * <p>The region ID of the IPsec server.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,8 +59,8 @@ public class ListIpsecServersRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID of the IPsec server.</p>
-     * <p>The IPsec server belongs to the same resource group as the associated VPN gateway instance. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the resource group ID of the VPN gateway instance.</p>
+     * <p>The ID of the resource group to which the IPsec server belongs.</p>
+     * <p>The IPsec server belongs to the same resource group as its associated VPN gateway. You can call the <a href="https://help.aliyun.com/document_detail/2794055.html">DescribeVpnGateway</a> operation to query the ID of the resource group to which the VPN gateway belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzs372yg****</p>

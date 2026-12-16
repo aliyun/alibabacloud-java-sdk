@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableVpcClassicLinkRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -24,8 +23,7 @@ public class EnableVpcClassicLinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the VPC for which you want to enable ClassicLink.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>The region ID of the VPC for which to enable ClassicLink. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +39,7 @@ public class EnableVpcClassicLinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the VPC for which you want to enable ClassicLink.</p>
+     * <p>The ID of the VPC for which to enable ClassicLink.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

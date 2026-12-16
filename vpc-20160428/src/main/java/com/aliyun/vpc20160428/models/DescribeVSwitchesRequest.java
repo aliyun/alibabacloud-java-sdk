@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeVSwitchesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</li>
+     * <li><strong>true</strong>: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,9 +20,9 @@ public class DescribeVSwitchesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
+     * <li><p><strong>true</strong>: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
      * </li>
-     * <li><p><strong>false</strong>: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
+     * <li><p><strong>false</strong>: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
      * </li>
      * </ul>
      * <p>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</p>
@@ -37,10 +37,10 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public Boolean enableIpv6;
 
     /**
-     * <p>Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:</p>
+     * <p>Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: queries the IPv6-only vSwitches in the specified region.</li>
-     * <li><strong>false</strong>: queries the non-IPv6-only vSwitches in the specified region.</li>
+     * <li><strong>true</strong>: Queries the IPv6 single-stack vSwitches in the specified region.</li>
+     * <li><strong>false</strong>: Queries the vSwitches that are not IPv6 single-stack in the specified region.</li>
      * </ul>
      * <p>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</p>
      * 
@@ -56,9 +56,9 @@ public class DescribeVSwitchesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query the default vSwitch in the specified region. Valid values: </p>
      * <ul>
-     * <li><p><strong>true</strong>: queries the default vSwitch in the specified region.  </p>
+     * <li><p><strong>true</strong>: Queries the default vSwitch in the specified region.  </p>
      * </li>
-     * <li><p><strong>false</strong>: does not query the default vSwitch in the specified region.</p>
+     * <li><p><strong>false</strong>: Does not query the default vSwitch in the specified region.</p>
      * </li>
      * </ul>
      * <p>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</p>
@@ -94,7 +94,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the region to which the vSwitch belongs. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>The region ID of the vSwitch. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <blockquote>
      * <p>You must specify at least one of the <strong>RegionId</strong> and <strong>VpcId</strong> parameters.</p>
      * </blockquote>
@@ -136,7 +136,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public java.util.List<DescribeVSwitchesRequestTag> tag;
 
     /**
-     * <p>The ID of the vSwitch that you want to query.</p>
+     * <p>The ID of the vSwitch.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-23dscddcffvf3****</p>
@@ -155,7 +155,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public String vSwitchName;
 
     /**
-     * <p>The Alibaba Cloud account ID for resource ownership.</p>
+     * <p>The Alibaba Cloud account ID of the resource ownership.</p>
      * 
      * <strong>example:</strong>
      * <p>2546073170691****</p>
@@ -164,7 +164,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public Long vSwitchOwnerId;
 
     /**
-     * <p>The ID of the VPC to which the vSwitch you want to query belongs. </p>
+     * <p>The ID of the VPC to which the vSwitch to be queried belongs. </p>
      * <blockquote>
      * <p>You must specify at least one of the <strong>RegionId</strong> and <strong>VpcId</strong> parameters.</p>
      * </blockquote>
@@ -176,7 +176,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The ID of the zone to which the vSwitch belongs. You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query zone IDs.</p>
+     * <p>The zone ID of the vSwitch. You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query zone IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-d</p>

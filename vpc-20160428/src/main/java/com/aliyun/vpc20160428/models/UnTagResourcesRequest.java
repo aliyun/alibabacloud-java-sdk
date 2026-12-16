@@ -53,28 +53,28 @@ public class UnTagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>VPC</strong>: virtual private cloud (VPC) instance.</li>
-     * <li><strong>VSWITCH</strong>: vSwitch instance.</li>
-     * <li><strong>ROUTETABLE</strong>: route table instance.</li>
-     * <li><strong>EIP</strong>: elastic IP address (EIP) instance.</li>
-     * <li><strong>VPNGATEWAY</strong>: VPN gateway instance.</li>
-     * <li><strong>NATGATEWAY</strong>: NAT gateway instance.</li>
-     * <li><strong>COMMONBANDWIDTHPACKAGE</strong>: Internet Shared Bandwidth instance.</li>
-     * <li><strong>PREFIXLIST</strong>: prefix list instance.</li>
-     * <li><strong>PUBLICIPADDRESSPOOL</strong>: IPAM pool instance.</li>
-     * <li><strong>IPV4GATEWAY</strong>: IPv4 gateway instance.</li>
-     * <li><strong>IPV6GATEWAY</strong>: IPv6 gateway instance.</li>
-     * <li><strong>NETWORKACL</strong>: network ACL instance.</li>
-     * <li><strong>TRAFFICMIRRORFILTER</strong>: traffic mirror filter instance.</li>
-     * <li><strong>TRAFFICMIRRORSESSION</strong>: traffic mirror session instance.</li>
-     * <li><strong>FLOWLOG</strong>: flow log instance.</li>
-     * <li><strong>HAVIP</strong>: high-availability virtual IP address instance.</li>
-     * <li><strong>DHCPOPTIONSSET</strong>: DHCP options set instance.</li>
-     * <li><strong>GATEWAYENDPOINT</strong>: gateway endpoint instance.</li>
-     * <li><strong>IPV6ADDRESS</strong>: IPv6 address instance.</li>
+     * <li><strong>VPC</strong>: virtual private cloud (VPC) instances</li>
+     * <li><strong>VSWITCH</strong>: vSwitch instances</li>
+     * <li><strong>ROUTETABLE</strong>: route table instances</li>
+     * <li><strong>EIP</strong>: elastic IP address instances</li>
+     * <li><strong>VPNGATEWAY</strong>: VPN gateway instances</li>
+     * <li><strong>NATGATEWAY</strong>: NAT gateway instances</li>
+     * <li><strong>COMMONBANDWIDTHPACKAGE</strong>: Internet Shared Bandwidth instances</li>
+     * <li><strong>PREFIXLIST</strong>: prefix list instances</li>
+     * <li><strong>PUBLICIPADDRESSPOOL</strong>: IPAM pool instances</li>
+     * <li><strong>IPV4GATEWAY</strong>: IPv4 gateway instances</li>
+     * <li><strong>IPV6GATEWAY</strong>: IPv6 gateway instances</li>
+     * <li><strong>NETWORKACL</strong>: network ACL instances</li>
+     * <li><strong>TRAFFICMIRRORFILTER</strong>: traffic mirror filter instances</li>
+     * <li><strong>TRAFFICMIRRORSESSION</strong>: traffic mirror session instances</li>
+     * <li><strong>FLOWLOG</strong>: flow log instances</li>
+     * <li><strong>HAVIP</strong>: high-availability virtual IP address instances</li>
+     * <li><strong>DHCPOPTIONSSET</strong>: DHCP options set instances</li>
+     * <li><strong>GATEWAYENDPOINT</strong>: gateway endpoint instances</li>
+     * <li><strong>IPV6ADDRESS</strong>: IPv6 address instances</li>
      * </ul>
      * <blockquote>
-     * <p>The resource type values are case-insensitive.</p>
+     * <p>Resource type values are case-insensitive.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -85,7 +85,7 @@ public class UnTagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys to be removed. You can specify up to 20 tag keys.</p>
+     * <p>The tag keys to remove. You can specify up to 20 tag keys.</p>
      * <p>A tag key can be up to 128 characters in length and can be an empty string. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>

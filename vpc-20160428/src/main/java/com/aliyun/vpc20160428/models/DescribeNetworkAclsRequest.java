@@ -52,7 +52,7 @@ public class DescribeNetworkAclsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page in a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -62,7 +62,7 @@ public class DescribeNetworkAclsRequest extends TeaModel {
 
     /**
      * <p>The region ID of the network ACL. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,10 +87,7 @@ public class DescribeNetworkAclsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The type of the associated instance. Valid values:</p>
-     * <ul>
-     * <li><strong>VSwitch</strong>: virtual switch.</li>
-     * </ul>
+     * <p>The type of the associated instance. Valid value: <strong>VSwitch</strong> (vSwitch).</p>
      * <p>The <strong>ResourceType</strong> and <strong>ResourceId</strong> parameters must be specified together to take effect.</p>
      * 
      * <strong>example:</strong>
@@ -106,7 +103,7 @@ public class DescribeNetworkAclsRequest extends TeaModel {
     public java.util.List<DescribeNetworkAclsRequestTags> tags;
 
     /**
-     * <p>The ID of the VPC to which the network ACL is associated.</p>
+     * <p>The ID of the VPC associated with the network ACL.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-m5ebpc2xh64mqm27e****</p>
@@ -234,7 +231,7 @@ public class DescribeNetworkAclsRequest extends TeaModel {
     public static class DescribeNetworkAclsRequestTags extends TeaModel {
         /**
          * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -244,7 +241,7 @@ public class DescribeNetworkAclsRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</p>
-         * <p>A tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

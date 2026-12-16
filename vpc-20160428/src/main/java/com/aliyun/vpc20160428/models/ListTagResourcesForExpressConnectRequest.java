@@ -14,10 +14,10 @@ public class ListTagResourcesForExpressConnectRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>If this is the first query or no subsequent query is required, you do not need to specify this parameter.</li>
-     * <li>If a subsequent query is required, set the value to the <strong>NextToken</strong> value returned from the previous API call.</li>
+     * <li>If this is the first query or no next query is available, you do not need to specify this parameter.</li>
+     * <li>If a next query is available, set the value to the <strong>NextToken</strong> value returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class ListTagResourcesForExpressConnectRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of resource IDs.</p>
+     * <p>The list of resource IDs. You must specify at least one of ResourceId.N and Tag.N. If neither is specified, the API returns BothEmpty.TagsAndResources.</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -61,7 +61,7 @@ public class ListTagResourcesForExpressConnectRequest extends TeaModel {
      * <li><strong>PHYSICALCONNECTION</strong>: Express Connect circuit.</li>
      * <li><strong>VIRTUALBORDERROUTER</strong>: Virtual Border Router.</li>
      * <li><strong>ROUTERINTERFACE</strong>: VBR connection.</li>
-     * <li><strong>TRAFFICQOS</strong>: Quality of Service (QoS) policy.</li>
+     * <li><strong>TRAFFICQOS</strong>: QoS policy.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -72,7 +72,7 @@ public class ListTagResourcesForExpressConnectRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The list of tags.</p>
+     * <p>The list of tags. You must specify at least one of ResourceId.N and Tag.N (Tag.N.Key and Tag.N.Value). If neither is specified, the API returns BothEmpty.TagsAndResources.</p>
      */
     @NameInMap("Tag")
     public java.util.List<ListTagResourcesForExpressConnectRequestTag> tag;
@@ -164,8 +164,8 @@ public class ListTagResourcesForExpressConnectRequest extends TeaModel {
 
     public static class ListTagResourcesForExpressConnectRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
-         * <p>The tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
+         * <p>The tag key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -174,8 +174,8 @@ public class ListTagResourcesForExpressConnectRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. You can specify an empty string for this parameter.</p>
-         * <p>The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

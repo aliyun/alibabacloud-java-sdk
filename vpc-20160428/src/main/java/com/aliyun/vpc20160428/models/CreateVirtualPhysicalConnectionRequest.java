@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     /**
-     * <p>The description of the shared Express Connect circuits.</p>
-     * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description of shared Express Connect circuits.</p>
+     * <p>The description must be 2 to 256 characters in length, and must start with a letter or Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>desctest</p>
@@ -15,10 +15,10 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to only dry run the request. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for this request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The system performs a dry run on the request without creating the shared Express Connect circuits. The system checks whether the required parameters are specified, the request format, and the instance status. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, <code>DRYRUN.SUCCESS</code> is returned.</li>
-     * <li><strong>false</strong> (default): The system sends a Normal request. After the request passes the dry run, the shared Express Connect circuits are created.</li>
+     * <li><strong>true</strong>: sends a check request without creating shared Express Connect circuits. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, <code>DRYRUN.SUCCESS</code> is returned.</li>
+     * <li><strong>false</strong> (default): sends a Normal request. After the request passes the dry run, shared Express Connect circuits are created.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,8 +28,8 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The name of the shared Express Connect circuits.</p>
-     * <p>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name of shared Express Connect circuits.</p>
+     * <p>The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>nametest</p>
@@ -38,11 +38,11 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies the payer of the shared Express Connect circuits. Valid values:</p>
+     * <p>The payer of shared Express Connect circuits. Valid values:</p>
      * <ul>
-     * <li><strong>PayByPhysicalConnectionOwner</strong>: The partner pays the bills.</li>
-     * <li><strong>PayByVirtualPhysicalConnectionOwner</strong>: The tenant pays the bills.<blockquote>
-     * <p>Default value: PayByVirtualPhysicalConnectionOwner. The tenant pays the bills.</p>
+     * <li><strong>PayByPhysicalConnectionOwner</strong>: The partner is the payer.</li>
+     * <li><strong>PayByVirtualPhysicalConnectionOwner</strong>: The tenant is the payer.<blockquote>
+     * <p>Default value: PayByVirtualPhysicalConnectionOwner (the tenant is the payer).</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -55,9 +55,9 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String orderMode;
 
     /**
-     * <p>The ID of the Express Connect circuit associated with the shared Express Connect circuits.</p>
+     * <p>The ID of the Express Connect circuit associated with shared Express Connect circuits.</p>
      * <blockquote>
-     * <p>The Express Connect circuit must be in the Enabled state and must be a physical Express Connect circuit. You cannot specify the ID of a shared Express Connect circuit. Otherwise, the ResourceNotFound.PhysicalConnectionId or IncorrectStatus.PhysicalConnection error is returned. You can invoke the DescribePhysicalConnections operation to query the status of the Express Connect circuit. The caller must be the account (partner) to which the Express Connect circuit belongs.</p>
+     * <p>The Express Connect circuit must be in the Enabled state and must be a physical Express Connect circuit. You cannot specify the ID of shared Express Connect circuits. Otherwise, the ResourceNotFound.PhysicalConnectionId or IncorrectStatus.PhysicalConnection error is returned. You can invoke DescribePhysicalConnections to query the state of the Express Connect circuit. The caller must be the account (partner) to which the Express Connect circuit belongs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -68,7 +68,7 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String physicalConnectionId;
 
     /**
-     * <p>The region ID of the shared Express Connect circuits.</p>
+     * <p>The region ID of shared Express Connect circuits.</p>
      * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
@@ -79,7 +79,7 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the shared Express Connect circuits belong.</p>
+     * <p>The ID of the resource group to which shared Express Connect circuits belong.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aekzjty2chzuqky</p>
@@ -88,7 +88,7 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The bandwidth of the shared Express Connect circuits.</p>
+     * <p>The bandwidth of shared Express Connect circuits.</p>
      * <p>Valid values: <strong>50M</strong>, <strong>100M</strong>, <strong>200M</strong>, <strong>300M</strong>, <strong>400M</strong>, <strong>500M</strong>, <strong>1G</strong>, <strong>2G</strong>, <strong>5G</strong>, <strong>8G</strong>, and <strong>10G</strong>.</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <blockquote>
@@ -117,7 +117,7 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
      * <p>The client token that is used to ensure the idempotence of the request.</p>
      * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is different.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -127,10 +127,10 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public String token;
 
     /**
-     * <p>The VLAN ID of the shared Express Connect circuits. Valid values: <strong>0</strong> to <strong>2999</strong>.</p>
+     * <p>The VLAN ID of shared Express Connect circuits. Valid values: <strong>0</strong> to <strong>2999</strong>.</p>
      * <ul>
-     * <li>If the VLAN ID is <strong>0</strong>, the physical vSwitch port of the vRouter (Virtual Border Router) does not use the VLAN pattern, but uses the Layer 3 routing interface pattern. In the Layer 3 routing interface pattern, each Express Connect circuit corresponds to one VBR.</li>
-     * <li>If the VLAN ID is <strong>1</strong> to <strong>2999</strong>, the physical vSwitch port of the VBR uses a VLAN-based Layer 3 sub-interface. In the Layer 3 sub-interface pattern, each VLAN ID corresponds to one VBR. In this case, the Express Connect circuit of the VBR can be connected to VPCs under multiple accounts. VBRs in different VLANs have Layer 2 network isolation and cannot communicate with each other.</li>
+     * <li>If the VLAN ID is <strong>0</strong>, the physical vSwitch port of the Virtual Border Router (vRouter) does not use the VLAN pattern, but uses the Layer 3 routing interface pattern. In the Layer 3 routing interface pattern, each Express Connect circuit corresponds to one VBR.</li>
+     * <li>If the VLAN ID is <strong>1</strong> to <strong>2999</strong>, the physical vSwitch port of the VBR uses a VLAN-based Layer 3 subinterface. In the Layer 3 subinterface pattern, each VLAN ID corresponds to one VBR. In this case, the Express Connect circuit of the VBR can be connected to VPCs under multiple accounts. VBRs in different VLANs have Layer 2 network isolation and cannot communicate with each other.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -141,7 +141,7 @@ public class CreateVirtualPhysicalConnectionRequest extends TeaModel {
     public Long vlanId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account (primary account) of the tenant.</p>
+     * <p>The Alibaba Cloud account ID of the tenant.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -113,7 +113,7 @@ public class Describe95TrafficResponseBody extends TeaModel {
 
     public static class Describe95TrafficResponseBodyTraffic95Summary extends TeaModel {
         /**
-         * <p>The peak bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.</p>
+         * <p>The peak bandwidth of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>20000.0</p>
@@ -141,11 +141,11 @@ public class Describe95TrafficResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The billable methods of the Internet Shared Bandwidth instance on the queried date. Valid values:</p>
+         * <p>The billable methods of the Internet Shared Bandwidth instance on the queried day. Valid values:</p>
          * <ul>
-         * <li><strong>PayBy95</strong>: enhanced 95th percentile billing.</li>
-         * <li><strong>PayByBandwidth</strong>: pay-by-bandwidth.</li>
-         * <li><strong>PayByDominantTraffic</strong>: pay-by-dominant-traffic.</li>
+         * <li><strong>PayBy95</strong>: enhanced 95th percentile billing method</li>
+         * <li><strong>PayByBandwidth</strong>: pay-by-bandwidth</li>
+         * <li><strong>PayByDominantTraffic</strong>: pay-by-dominant-traffic</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class Describe95TrafficResponseBody extends TeaModel {
         public String internetChargeType;
 
         /**
-         * <p>The minimum guaranteed bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.</p>
+         * <p>The minimum bandwidth commitment of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0</p>

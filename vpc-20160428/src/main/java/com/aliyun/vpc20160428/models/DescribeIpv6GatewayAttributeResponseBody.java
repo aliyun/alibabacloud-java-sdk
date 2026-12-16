@@ -9,9 +9,9 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
      * <ul>
      * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>FinancialLocked</strong>: financial lock.</p>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payments.</p>
      * </li>
-     * <li><p><strong>SecurityLocked</strong>: security lock.</p>
+     * <li><p><strong>SecurityLocked</strong>: Locked due to security reasons.</p>
      * </li>
      * </ul>
      * 
@@ -22,7 +22,7 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
     public String businessStatus;
 
     /**
-     * <p>The time when the IPv6 gateway was created.</p>
+     * <p>The time when the IPv6 gateway was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-12-05T09:21:35Z</p>
@@ -40,7 +40,7 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The expiration time of the IPv6 gateway.</p>
+     * <p>The expiration time of the IPv6 gateway. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-1-05T09:21:35Z</p>
@@ -51,7 +51,7 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
     /**
      * <p>The ID of the gateway route table associated with the IPv6 gateway.</p>
      * <blockquote>
-     * <p>This parameter is displayed only for IPv6 gateways that are associated with a gateway route table.</p>
+     * <p>This parameter is returned only when the IPv6 gateway is associated with a gateway route table.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -88,9 +88,9 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The Alibaba Cloud account ID of the IPv6 gateway owner.</p>
+     * <p>The Alibaba Cloud account ID to which the IPv6 gateway belongs.</p>
      * <blockquote>
-     * <p>Notice: This value is of the Long type. Precision loss may occur in certain programming languages. Use this value with caution.</p>
+     * <p>Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmxazb4ph6aiy****</p>
@@ -129,9 +129,9 @@ public class DescribeIpv6GatewayAttributeResponseBody extends TeaModel {
     /**
      * <p>The status of the IPv6 gateway. Valid values:</p>
      * <ul>
-     * <li><p><strong>Pending</strong>: being configured.</p>
+     * <li><p><strong>Pending</strong>: The IPv6 gateway is being configured.</p>
      * </li>
-     * <li><p><strong>Available</strong>: active.</p>
+     * <li><p><strong>Available</strong>: The IPv6 gateway is available.</p>
      * </li>
      * </ul>
      * 

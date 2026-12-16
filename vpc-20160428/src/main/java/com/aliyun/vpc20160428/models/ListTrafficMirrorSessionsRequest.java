@@ -20,7 +20,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The maximum number of entries to return for a single request. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The maximum number of entries to return for this query. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -29,10 +29,10 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>The token used to retrieve the next page of results. Valid values:</p>
      * <ul>
-     * <li>For the first query and when no next query is required, you do not need to specify this parameter.</li>
-     * <li>If a next query is required, set the value to the NextToken value returned from the previous API call.</li>
+     * <li>If this is your first request or no subsequent request is required, leave this parameter empty.</li>
+     * <li>If a subsequent request is required, set this parameter to the value of NextToken returned from the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,8 +48,8 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The priority of the traffic mirror session. Valid values: <strong>1</strong> to <strong>32766</strong>.</p>
-     * <p>A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same Alibaba Cloud account in the same region must be unique.</p>
+     * <p>The priority of traffic mirror session. Valid values: <strong>1</strong> to <strong>32766</strong>.</p>
+     * <p>A smaller value indicates a higher priority. The priorities of traffic mirror sessions created by the same account in the same region must be unique.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -58,7 +58,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The region ID of the traffic mirror session. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list. For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</p>
+     * <p>The region ID of the traffic mirror session. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list. For more information about regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public String trafficMirrorSessionName;
 
     /**
-     * <p>The instance ID of the traffic mirror source. Currently, only elastic network interfaces (ENIs) are supported as traffic mirror sources.</p>
+     * <p>The instance ID of the traffic mirror source. Currently, only the elastic network interface controller (NIC) is supported as a traffic mirror source.</p>
      * 
      * <strong>example:</strong>
      * <p>eni-j6c8znm5l1yt4sox*****</p>
@@ -126,7 +126,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public String trafficMirrorSourceId;
 
     /**
-     * <p>The instance ID of the traffic mirror destination. Currently, elastic network interfaces (ENIs) and internal-facing SLB instances are supported as traffic mirror destinations.</p>
+     * <p>The instance ID of the traffic mirror destination. Currently, the elastic network interface controller (NIC) and internal-facing SLB instances are supported as traffic mirror destinations.</p>
      * 
      * <strong>example:</strong>
      * <p>eni-j6c2fp57q8rr47rp****</p>
@@ -135,7 +135,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
     public String trafficMirrorTargetId;
 
     /**
-     * <p>The virtual network identifier (VNI) that is used to distinguish different mirrored traffic. Valid values: <strong>0</strong> to <strong>16777215</strong>. You can use the VNI to distinguish mirrored traffic of different sessions at the traffic mirror destination. You can specify a custom VNI or let the system randomly allocate one. To let the system randomly allocate a VNI, do not specify this parameter.</p>
+     * <p>The virtual network identifier (VNI) used to distinguish different mirrored traffic. Valid values: <strong>0</strong> to <strong>16777215</strong>. You can use the VNI to distinguish mirrored traffic of different sessions at the traffic mirror destination. You can specify a custom VNI or let the system randomly allocate one. To let the system randomly allocate a VNI, do not specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -286,7 +286,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
 
     public static class ListTrafficMirrorSessionsRequestTags extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.</p>
          * <p>A tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
@@ -296,7 +296,7 @@ public class ListTrafficMirrorSessionsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.</p>
          * <p>A tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>

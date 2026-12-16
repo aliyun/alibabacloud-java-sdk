@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>The token used to retrieve the next page of results. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent page exists.</li>
      * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
      * </ul>
      * 
@@ -122,7 +122,7 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
 
     public static class ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions extends TeaModel {
         /**
-         * <p>The creation time of the traffic mirror session. The time is specified in the ISO 8601 standard in UTC. The example is accurate to the minute in the YYYY-MM-DDThh:mmZ format.</p>
+         * <p>The time when the traffic mirror session was created. The time is displayed in ISO 8601 standard in the UTC+0 time zone. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-09-05T15:26Z</p>
@@ -131,7 +131,7 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>Specifies whether the traffic mirror session is enabled. Valid values:</p>
+         * <p>Indicates whether the traffic mirror session is enabled. Valid values:</p>
          * <ul>
          * <li><p><strong>false</strong> (default): The traffic mirror session is disabled.</p>
          * </li>
@@ -146,7 +146,7 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The length of the original mirrored packet, excluding the length of the VXLAN packet. Default value: <strong>1500</strong>. Valid values: <strong>64</strong> to <strong>8500</strong>. Unit: bytes.</p>
+         * <p>The length of the original mirrored packet, excluding the VXLAN packet length. Default value: <strong>1500</strong>. Valid values: <strong>64</strong> to <strong>8500</strong>. Unit: bytes.</p>
          * <ul>
          * <li><p>The value of this parameter affects the length of the packet received by the traffic mirror destination. For more information, see the &quot;Mirrored packet length and MTU limits&quot; section in <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</p>
          * </li>
@@ -197,9 +197,9 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
         /**
          * <p>The business status of the traffic mirror session. Valid values:</p>
          * <ul>
-         * <li><p><strong>Normal</strong>: The traffic mirror session is working as expected.</p>
+         * <li><p><strong>Normal</strong>: Normal.</p>
          * </li>
-         * <li><p><strong>FinancialLocked</strong>: locked due to overdue payment.</p>
+         * <li><p><strong>FinancialLocked</strong>: financial lock due to overdue payment.</p>
          * </li>
          * </ul>
          * 
@@ -239,10 +239,10 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
         /**
          * <p>The status of the traffic mirror session. Valid values:</p>
          * <ul>
-         * <li><strong>Creating</strong>: The traffic mirror session is being created.</li>
-         * <li><strong>Created</strong>: The traffic mirror session is created.</li>
-         * <li><strong>Modifying</strong>: The traffic mirror session is being modified.</li>
-         * <li><strong>Deleting</strong>: The traffic mirror session is being deleted.</li>
+         * <li><strong>Creating</strong>: The session is being created.</li>
+         * <li><strong>Created</strong>: The session has been created.</li>
+         * <li><strong>Modifying</strong>: The session is being modified.</li>
+         * <li><strong>Deleting</strong>: The session is being deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -269,9 +269,9 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
         /**
          * <p>The type of the traffic mirror destination. Valid values:</p>
          * <ul>
-         * <li><p><strong>NetworkInterface</strong>: an elastic network interface (ENI).</p>
+         * <li><p><strong>NetworkInterface</strong>: elastic network interface controller (NIC).</p>
          * </li>
-         * <li><p><strong>SLB</strong>: an internal-facing SLB instance.</p>
+         * <li><p><strong>SLB</strong>: internal-facing SLB instance.</p>
          * </li>
          * </ul>
          * 
@@ -282,7 +282,7 @@ public class ListTrafficMirrorSessionsResponseBody extends TeaModel {
         public String trafficMirrorTargetType;
 
         /**
-         * <p>The VNI that is used to distinguish different mirrored traffic.</p>
+         * <p>The VNI used to distinguish different mirrored traffic.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

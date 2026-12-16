@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class CreateSnatEntryRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The <code>ClientToken</code> parameter supports only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -18,11 +18,11 @@ public class CreateSnatEntryRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to only perform a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The system performs a dry run on the request without creating the SNAT entry. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+     * <li><p><strong>true</strong>: performs a dry run for the request without creating the SNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the SNAT entry is created.</p>
+     * <li><p><strong>false</strong> (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the SNAT entry is created.</p>
      * </li>
      * </ul>
      * 
@@ -35,13 +35,13 @@ public class CreateSnatEntryRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable EIP affinity. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong> (default): EIP affinity is disabled.</p>
+     * <li><p><strong>0</strong> (default): disables EIP affinity.</p>
      * </li>
-     * <li><p><strong>1</strong>: EIP affinity is enabled.</p>
+     * <li><p><strong>1</strong>: enables EIP affinity.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>After you enable EIP affinity, if the SNAT entry is associated with multiple EIPs or NAT IP addresses, the same client uses the same EIP or NAT IP address to access the same destination IP address. Otherwise, the client randomly selects an EIP or NAT IP address from the associated EIPs or NAT IP addresses.</p>
+     * <p>After you enable EIP affinity, if the SNAT entry is associated with multiple EIPs or NAT IP addresses, the same client uses the same EIP or NAT IP address to access the same destination IP address. Otherwise, the client randomly selects an EIP or NAT IP address from the associated EIPs or NAT IP addresses for access.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,8 +53,8 @@ public class CreateSnatEntryRequest extends TeaModel {
     /**
      * <p>The source matching type of the SNAT entry. Valid values:</p>
      * <ul>
-     * <li>CIDR: matches the source CIDR block. This is the default value.</li>
-     * <li>TUNNEL: matches the tunnel. When this value is specified, both SourceVSwitchId and SourceCIDR can be left empty.</li>
+     * <li>CIDR: Matches the source CIDR block. This is the default value.</li>
+     * <li>TUNNEL: Matches the tunnel. When this value is specified, both SourceVSwitchId and SourceCIDR can be left empty.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,9 +64,9 @@ public class CreateSnatEntryRequest extends TeaModel {
     public String matchType;
 
     /**
-     * <p>The ID of the elastic network interface (ENI).</p>
+     * <p>The ID of the elastic network interface controller (NIC).</p>
      * <blockquote>
-     * <p>The IPv4 addresses of the elastic network interface (ENI) are used as the SNAT IP addresses.</p>
+     * <p>The IPv4 addresses of the elastic network interface controller (NIC) are used as the SNAT addresses.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -83,7 +83,7 @@ public class CreateSnatEntryRequest extends TeaModel {
 
     /**
      * <p>The region ID of the NAT gateway. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -109,7 +109,7 @@ public class CreateSnatEntryRequest extends TeaModel {
     public String snatEntryName;
 
     /**
-     * <p>When you create an SNAT entry for an Internet NAT gateway:</p>
+     * <p>When you add an SNAT entry to an Internet NAT gateway:</p>
      * <ul>
      * <li><p>The SnatIp parameter is required.</p>
      * </li>
@@ -121,13 +121,13 @@ public class CreateSnatEntryRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you specify multiple EIPs to configure an SNAT IPAM pool, service connections are allocated to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be unbalanced. We recommend that you add all EIPs to the same Internet Shared Bandwidth to prevent service interruptions caused by the bandwidth limit of a single EIP.</p>
+     * <p>If you specify multiple EIPs to configure an SNAT IP address pool, service connections are distributed to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be uneven. We recommend that you add all EIPs to the same Internet Shared Bandwidth instance to prevent service interruptions caused by the bandwidth limit of a single EIP.</p>
      * </blockquote>
-     * <p>When you create an SNAT entry for a VPC NAT gateway:</p>
+     * <p>When you add an SNAT entry to a VPC NAT gateway:</p>
      * <ul>
      * <li><p>This parameter specifies the NAT IP addresses in the SNAT entry. Separate multiple NAT IP addresses with commas (,).</p>
      * </li>
-     * <li><p>You must specify either the SnatIp parameter or the NetworkInterfaceId parameter.</p>
+     * <li><p>You must specify either SnatIp or NetworkInterfaceId.</p>
      * </li>
      * </ul>
      * 
@@ -148,20 +148,20 @@ public class CreateSnatEntryRequest extends TeaModel {
     public String snatTableId;
 
     /**
-     * <p>The CIDR block of a VPC, vSwitch, or ECS instance. You can also specify any custom CIDR block.</p>
+     * <p>The CIDR block of the VPC, vSwitch, or ECS instance. You can also specify a custom CIDR block.</p>
      * <p>SNAT entries support the following granularities: </p>
      * <ul>
-     * <li><p>VPC granularity: The CIDR block of the VPC where the NAT gateway is deployed. All ECS instances in the VPC can access the Internet or external networks through SNAT rules.</p>
+     * <li><p>VPC granularity: the CIDR block of the VPC where the NAT gateway is deployed. All ECS instances in the VPC can access the Internet or external networks through the SNAT rule.</p>
      * </li>
-     * <li><p>vSwitch granularity: The CIDR block of a specified vSwitch (such as 192.168.1.0/24). All ECS instances in the vSwitch can access the Internet or external networks through SNAT rules.</p>
+     * <li><p>flow log for a vSwitch: the CIDR block of a specified vSwitch, such as 192.168.1.0/24. All ECS instances in the vSwitch can access the Internet or external networks through the SNAT rule.</p>
      * </li>
-     * <li><p>ECS instance granularity: The IP address of a specified ECS instance (such as 192.168.1.1/32). The ECS instance can access the Internet or external networks through SNAT rules.</p>
+     * <li><p>ECS instance granularity: the IP address of a specified ECS instance, such as 192.168.1.1/32. The ECS instance can access the Internet or external networks through the SNAT rule.</p>
      * </li>
-     * <li><p>Custom CIDR block: Any specified CIDR block. All ECS instances within the CIDR block can access the Internet or external networks through the SNAT feature.</p>
+     * <li><p>Custom CIDR block: all ECS instances within the specified CIDR block can access the Internet or external networks through the SNAT service.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>You must specify either the <strong>SourceCIDR</strong> parameter or the <strong>SourceVSwtichId</strong> parameter, but not both.</p>
+     * <p>You must specify either the <strong>SourceCIDR</strong> parameter or the <strong>SourceVSwitchId</strong> parameter, but you cannot specify both.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -173,13 +173,13 @@ public class CreateSnatEntryRequest extends TeaModel {
     /**
      * <p>The ID of the vSwitch.</p>
      * <ul>
-     * <li><p>When you create an SNAT entry for an Internet NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access the Internet through the SNAT rule. If you specify multiple EIPs to configure an SNAT IPAM pool, service connections are allocated to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be unbalanced. We recommend that you add all EIPs to the same Internet Shared Bandwidth to prevent service interruptions caused by the bandwidth limit of a single EIP.</p>
+     * <li><p>When you add an SNAT entry to an Internet NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access the Internet through the SNAT rule. If you specify multiple EIPs to configure an SNAT IP address pool, service connections are distributed to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be uneven. We recommend that you add all EIPs to the same Internet Shared Bandwidth instance to prevent service interruptions caused by the bandwidth limit of a single EIP.</p>
      * </li>
-     * <li><p>When you create an SNAT entry for a VPC NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access external networks through the SNAT rule.</p>
+     * <li><p>When you add an SNAT entry to a VPC NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access external networks through the SNAT rule.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>You must specify either the <strong>SourceCIDR</strong> parameter or the <strong>SourceVSwitchId</strong> parameter.</p>
+     * <p>You must specify either <strong>SourceCIDR</strong> or <strong>SourceVSwitchId</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

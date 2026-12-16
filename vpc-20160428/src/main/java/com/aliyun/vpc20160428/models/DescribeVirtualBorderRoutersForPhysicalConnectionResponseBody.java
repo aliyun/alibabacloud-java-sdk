@@ -14,7 +14,7 @@ public class DescribeVirtualBorderRoutersForPhysicalConnectionResponseBody exten
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page during paging in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page for a paging query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

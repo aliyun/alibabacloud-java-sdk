@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the value from your client and make sure that the value is unique across different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -20,9 +20,9 @@ public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
     /**
      * <p>Specifies whether to only precheck the request. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The system prechecks the request but does not create the inbound or outbound rules. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the DryRunOperation error code.</p>
+     * <li><p><strong>true</strong>: The system prechecks the request without creating the inbound or outbound rules. The system checks whether the required parameters are specified, and validates the request format and limits. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the <code>DryRunOperation</code> error code.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): The system sends a normal request. After the request passes the precheck, the system creates the inbound or outbound rules.</p>
+     * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the precheck, the system creates the inbound or outbound rules.</p>
      * </li>
      * </ul>
      * 
@@ -51,7 +51,7 @@ public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the traffic mirror filter.</p>
+     * <p>The region ID of the traffic mirror.</p>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs. For more information about the regions that support traffic mirroring, see <a href="https://help.aliyun.com/document_detail/207513.html">Traffic mirroring overview</a>.</p>
      * <p>This parameter is required.</p>
      * 
@@ -211,7 +211,7 @@ public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
         public String ipVersion;
 
         /**
-         * <p>The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of <strong>N</strong> is <strong>10</strong>, which indicates that you can configure up to 10 outbound rules for a traffic mirror filter.</p>
+         * <p>The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of <strong>N</strong> is <strong>10</strong>, which means that you can configure up to 10 outbound rules for a traffic mirror filter.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -220,13 +220,14 @@ public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:</p>
+         * <p>The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:</p>
          * <ul>
          * <li><strong>ALL</strong>: All protocols.</li>
          * <li><strong>ICMP</strong>: Internet Control Message Protocol (ICMP).</li>
          * <li><strong>TCP</strong>: Transmission Control Protocol (TCP).</li>
          * <li><strong>UDP</strong>: User Datagram Protocol (UDP).</li>
          * </ul>
+         * <p>You can also use <a href="https://www.iana.org/assignments/protocol-numbers">IANA protocol numbers</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>TCP</p>
@@ -375,7 +376,7 @@ public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
         public String ipVersion;
 
         /**
-         * <p>The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of <strong>N</strong> is <strong>10</strong>, which indicates that you can configure up to 10 inbound rules for a traffic mirror filter.</p>
+         * <p>The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of <strong>N</strong> is <strong>10</strong>, which means that you can configure up to 10 inbound rules for a traffic mirror filter.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -391,6 +392,7 @@ public class CreateTrafficMirrorFilterRulesRequest extends TeaModel {
          * <li><strong>TCP</strong>: Transmission Control Protocol (TCP).</li>
          * <li><strong>UDP</strong>: User Datagram Protocol (UDP).</li>
          * </ul>
+         * <p>You can also use <a href="https://www.iana.org/assignments/protocol-numbers">IANA protocol numbers</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>TCP</p>

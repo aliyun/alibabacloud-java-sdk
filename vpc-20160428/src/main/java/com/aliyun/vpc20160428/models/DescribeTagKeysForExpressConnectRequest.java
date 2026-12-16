@@ -14,9 +14,9 @@ public class DescribeTagKeysForExpressConnectRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The number of entries to return per page. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries to return per page in a paginated query. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * <blockquote>
-     * <p>If the specified value is greater than 50, the server processes it as 50. If no value is specified or the specified value is less than or equal to 0, the server uses the default value 10.</p>
+     * <p>If the specified value is greater than 50, the server processes it as 50. If the value is not specified or is less than or equal to 0, the server processes it as the default value 10.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class DescribeTagKeysForExpressConnectRequest extends TeaModel {
      * <p>The token for the next query. Valid values:</p>
      * <ul>
      * <li>If this is the first query or no next query is required, you do not need to specify this parameter.</li>
-     * <li>If a next query is required, set the value to the NextToken value returned from the previous API call.</li>
+     * <li>If a next query is required, set the value to the NextToken value returned by the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,8 @@ public class DescribeTagKeysForExpressConnectRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>The region ID of the resource.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,13 +70,13 @@ public class DescribeTagKeysForExpressConnectRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>PHYSICALCONNECTION</strong>: Express Connect circuit.</li>
+     * <li><strong>PHYSICALCONNECTION</strong>: Express Connect circuit instance.</li>
      * <li><strong>VIRTUALBORDERROUTER</strong>: Virtual Border Router.</li>
      * <li><strong>ROUTERINTERFACE</strong>: VBR connection.</li>
      * <li><strong>TRAFFICQOS</strong>: QoS policy.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is conditionally required. If you specify <strong>ResourceId</strong>, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter to query the tag keys of all resource types.</p>
+     * <p>This parameter is conditionally required. If you specify <strong>ResourceId</strong>, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter, which indicates that tag keys for all resource types are queried.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

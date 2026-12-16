@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class ListNatIpCidrsRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -17,11 +18,11 @@ public class ListNatIpCidrsRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs a dry run without querying the NAT CIDR blocks. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</p>
+     * <li><p><strong>true</strong>: Performs a dry run without querying the NAT CIDR blocks. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong>: sends a normal request. This is the default value. If the request passes the check, an HTTP 2xx status code is returned and the NAT CIDR blocks are queried.</p>
+     * <li><p><strong>false</strong> (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the NAT CIDR blocks are queried.</p>
      * </li>
      * </ul>
      * 
@@ -60,7 +61,7 @@ public class ListNatIpCidrsRequest extends TeaModel {
     public String natIpCidr;
 
     /**
-     * <p>The name of the NAT CIDR block that you want to query. <strong>N</strong> ranges from <strong>1</strong> to <strong>20</strong>.</p>
+     * <p>The name of the NAT CIDR block that you want to query. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -69,7 +70,7 @@ public class ListNatIpCidrsRequest extends TeaModel {
     public java.util.List<String> natIpCidrName;
 
     /**
-     * <p>The status of the NAT CIDR block that you want to query. Valid values: <strong>Available</strong>, which indicates that the NAT CIDR block is active.</p>
+     * <p>The status of the NAT CIDR block that you want to query. Valid value: <strong>Available</strong>, which indicates that the NAT CIDR block is active.</p>
      * 
      * <strong>example:</strong>
      * <p>Available</p>
@@ -78,7 +79,7 @@ public class ListNatIpCidrsRequest extends TeaModel {
     public String natIpCidrStatus;
 
     /**
-     * <p>The NAT CIDR block that you want to query. <strong>N</strong> ranges from <strong>1</strong> to <strong>20</strong>.</p>
+     * <p>The NAT CIDR block that you want to query. Valid values of <strong>N</strong>: <strong>1</strong> to <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.0.0/24</p>
@@ -87,10 +88,10 @@ public class ListNatIpCidrsRequest extends TeaModel {
     public java.util.List<String> natIpCidrs;
 
     /**
-     * <p>The token for the next query. Valid values:</p>
+     * <p>The token that is used to query the next page.</p>
      * <ul>
-     * <li>If this is your first query or no next query is to be sent, ignore this parameter.</li>
-     * <li>If a next query is to be sent, set the value to the NextToken value that is returned from the last API call.</li>
+     * <li>Leave this parameter empty if this is the first query or no next query is to be sent.</li>
+     * <li>Set the value to the NextToken value returned from the previous call if a next query is to be sent.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,7 +107,8 @@ public class ListNatIpCidrsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the VPC NAT gateway to which the NAT CIDR blocks belong. You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>The region ID of the VPC NAT gateway to which the NAT CIDR blocks belong.</p>
+     * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

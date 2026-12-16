@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVpnCertificateAssociationsResponseBody extends TeaModel {
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,11 +14,11 @@ public class ListVpnCertificateAssociationsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li><p>If <strong>NextToken</strong> is empty, no subsequent query exists.</p>
+     * <li><p>If <strong>NextToken</strong> is empty, no subsequent query is required.</p>
      * </li>
-     * <li><p>If <strong>NextToken</strong> is returned, the value indicates the token for the next query.</p>
+     * <li><p>If <strong>NextToken</strong> returns a value, the value indicates the token used to start the next query.</p>
      * </li>
      * </ul>
      * 
@@ -100,7 +100,7 @@ public class ListVpnCertificateAssociationsResponseBody extends TeaModel {
     public static class ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations extends TeaModel {
         /**
          * <p>The time when the association was created.</p>
-         * <p>The time is displayed in UTC in the YYYY-MM-DDThh:mm:ssZ format.</p>
+         * <p>The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-29T09:30:29Z</p>
@@ -109,7 +109,7 @@ public class ListVpnCertificateAssociationsResponseBody extends TeaModel {
         public String associationTime;
 
         /**
-         * <p>The certificate ID.</p>
+         * <p>The ID of the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>6bfe4218-ea1d****</p>
@@ -118,7 +118,7 @@ public class ListVpnCertificateAssociationsResponseBody extends TeaModel {
         public String certificateId;
 
         /**
-         * <p>The certificate type.</p>
+         * <p>The certificate type. Valid values:</p>
          * <ul>
          * <li><p><strong>Encryption</strong>: encryption certificate.</p>
          * </li>
