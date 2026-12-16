@@ -4,30 +4,75 @@ package com.aliyun.websitebuild20250429.models;
 import com.aliyun.tea.*;
 
 public class AggregateAppDatabaseRecordsRequest extends TeaModel {
+    /**
+     * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS20261215090000000001</p>
+     */
     @NameInMap("BizId")
     public String bizId;
 
+    /**
+     * <p>The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>status</p>
+     */
     @NameInMap("DistinctField")
     public String distinctField;
 
+    /**
+     * <p>The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.</p>
+     */
     @NameInMap("Filters")
     public java.util.List<java.util.Map<String, ?>> filters;
 
+    /**
+     * <p>The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.</p>
+     */
     @NameInMap("GroupBy")
     public java.util.List<String> groupBy;
 
+    /**
+     * <p>Specifies whether to include soft-deleted primary records. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("IncludeDeleted")
     public Boolean includeDeleted;
 
+    /**
+     * <p>The maximum number of rows to return in the statistics result. The maximum value is 2000.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("Limit")
     public Integer limit;
 
+    /**
+     * <p>The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.</p>
+     */
     @NameInMap("Metrics")
     public java.util.List<java.util.Map<String, ?>> metrics;
 
+    /**
+     * <p>The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>group_agg</p>
+     */
     @NameInMap("Mode")
     public String mode;
 
+    /**
+     * <p>The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>products</p>
+     */
     @NameInMap("Table")
     public String table;
 

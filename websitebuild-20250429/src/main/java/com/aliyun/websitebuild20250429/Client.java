@@ -103,7 +103,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容聚合</p>
+     * <p>Aggregates site content.</p>
      * 
      * @param tmpReq AggregateAppDatabaseRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -181,7 +181,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容聚合</p>
+     * <p>Aggregates site content.</p>
      * 
      * @param request AggregateAppDatabaseRecordsRequest
      * @return AggregateAppDatabaseRecordsResponse
@@ -1322,7 +1322,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容创建</p>
+     * <p>Creates a site content record.</p>
      * 
      * @param tmpReq CreateAppDatabaseRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1372,7 +1372,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容创建</p>
+     * <p>Creates a site content record.</p>
      * 
      * @param request CreateAppDatabaseRecordRequest
      * @return CreateAppDatabaseRecordResponse
@@ -1852,7 +1852,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</p>
+     * <p>Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.</p>
      * 
      * @param request CreateDesignLoginTicketForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1896,7 +1896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</p>
+     * <p>Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.</p>
      * 
      * @param request CreateDesignLoginTicketForPartnerRequest
      * @return CreateDesignLoginTicketForPartnerResponse
@@ -1908,10 +1908,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Generates and distributes channel drafts.</p>
+     * <p>Generates channel drafts for distribution.</p>
      * 
      * <b>summary</b> : 
-     * <p>Generates and distributes channel drafts.</p>
+     * <p>Generates channel drafts for distribution.</p>
      * 
      * @param tmpReq CreateDistributionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1934,6 +1934,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Channels", request.channelsShrink);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.websiteId)) {
+            query.put("WebsiteId", request.websiteId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -1953,10 +1957,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Generates and distributes channel drafts.</p>
+     * <p>Generates channel drafts for distribution.</p>
      * 
      * <b>summary</b> : 
-     * <p>Generates and distributes channel drafts.</p>
+     * <p>Generates channel drafts for distribution.</p>
      * 
      * @param request CreateDistributionRequest
      * @return CreateDistributionResponse
@@ -2306,7 +2310,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容软删</p>
+     * <p>Soft deletes a site content record.</p>
      * 
      * @param request DeleteAppDatabaseRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2354,7 +2358,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容软删</p>
+     * <p>Soft deletes a site content record.</p>
      * 
      * @param request DeleteAppDatabaseRecordRequest
      * @return DeleteAppDatabaseRecordResponse
@@ -3316,6 +3320,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ExportRbacConfigResponse exportRbacConfig(ExportRbacConfigRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.exportRbacConfigWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</p>
+     * 
+     * @param request GenerateAppInstanceShareUrlForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    public GenerateAppInstanceShareUrlForPartnerResponse generateAppInstanceShareUrlForPartnerWithOptions(GenerateAppInstanceShareUrlForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.publishOrderId)) {
+            query.put("PublishOrderId", request.publishOrderId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GenerateAppInstanceShareUrlForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GenerateAppInstanceShareUrlForPartnerResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.</p>
+     * 
+     * @param request GenerateAppInstanceShareUrlForPartnerRequest
+     * @return GenerateAppInstanceShareUrlForPartnerResponse
+     */
+    public GenerateAppInstanceShareUrlForPartnerResponse generateAppInstanceShareUrlForPartner(GenerateAppInstanceShareUrlForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.generateAppInstanceShareUrlForPartnerWithOptions(request, runtime);
     }
 
     /**
@@ -4548,7 +4600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</p>
+     * <p>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.</p>
      * 
      * @param request GetAppServiceForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4584,7 +4636,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</p>
+     * <p>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.</p>
      * 
      * @param request GetAppServiceForPartnerRequest
      * @return GetAppServiceForPartnerResponse
@@ -4901,7 +4953,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the website requirement analysis details.</p>
+     * <p>Queries the details of website requirement analysis.</p>
      * 
      * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4933,7 +4985,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the website requirement analysis details.</p>
+     * <p>Queries the details of website requirement analysis.</p>
      * 
      * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
      * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
@@ -5147,10 +5199,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</p>
+     * <p>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</p>
      * 
      * @param request GetImageGenerationTaskForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5182,10 +5234,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</p>
+     * <p>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</p>
      * 
      * @param request GetImageGenerationTaskForPartnerRequest
      * @return GetImageGenerationTaskForPartnerResponse
@@ -8720,7 +8772,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容查询</p>
+     * <p>Queries site content records.</p>
      * 
      * @param tmpReq QueryAppDatabaseRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8822,7 +8874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>站点内容查询</p>
+     * <p>Queries site content records.</p>
      * 
      * @param request QueryAppDatabaseRecordsRequest
      * @return QueryAppDatabaseRecordsResponse
@@ -10457,10 +10509,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retries a publish operation.</p>
+     * <p>Retries publishing.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retries a publish operation.</p>
+     * <p>Retries publishing.</p>
      * 
      * @param request RetryChannelPublishRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10492,10 +10544,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retries a publish operation.</p>
+     * <p>Retries publishing.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retries a publish operation.</p>
+     * <p>Retries publishing.</p>
      * 
      * @param request RetryChannelPublishRequest
      * @return RetryChannelPublishResponse
@@ -11435,10 +11487,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
+     * <p>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</p>
+     * <p>Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.</p>
      * 
      * @param request SubmitImageGenerationTaskForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11482,10 +11534,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
+     * <p>This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</p>
+     * <p>Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.</p>
      * 
      * @param request SubmitImageGenerationTaskForPartnerRequest
      * @return SubmitImageGenerationTaskForPartnerResponse

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateDesignLoginTicketForPartnerResponseBody extends TeaModel {
     /**
-     * <p>The short-term passwordless login information for the designer that is returned upon successful issuance.</p>
+     * <p>The short-term password-free login information for the designer returned when the link is successfully issued.</p>
      */
     @NameInMap("Module")
     public CreateDesignLoginTicketForPartnerResponseBodyModule module;
 
     /**
-     * <p>The unique identifier of the OpenAPI request, which is used for log troubleshooting and joint debugging.</p>
+     * <p>The unique identifier of the current OpenAPI request. This ID is used for log troubleshooting and joint debugging.</p>
      * 
      * <strong>example:</strong>
      * <p>4F795B1E-6214-4B2F-8D98-308C1CD0A6DA</p>
@@ -42,7 +42,7 @@ public class CreateDesignLoginTicketForPartnerResponseBody extends TeaModel {
 
     public static class CreateDesignLoginTicketForPartnerResponseBodyModule extends TeaModel {
         /**
-         * <p>The full HTTPS passwordless login URL of the designer workspace, which includes a short-term ticket. This URL is used for direct browser redirection. Do not record the original URL in logs.</p>
+         * <p>The complete HTTPS password-free login URL of the designer workbench, which includes a short-term ticket. This URL is used for direct browser redirection. Do not record the original URL in logs.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://workbench.example.com/wxz/launch?website_ticket=demo-only-design-ticket&siteId=WS20261218000000000001">https://workbench.example.com/wxz/launch?website_ticket=demo-only-design-ticket&amp;siteId=WS20261218000000000001</a></p>

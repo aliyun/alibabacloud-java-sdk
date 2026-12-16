@@ -42,7 +42,7 @@ public class GetAppWebsiteRequirementAnalysisForPartnerResponseBody extends TeaM
 
     public static class GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule extends TeaModel {
         /**
-         * <p>The Markdown content of the website requirement analysis for the original customer website building conversation. This field is returned only when the status is READY.</p>
+         * <p>The website requirement analysis Markdown for the original customer website building conversation. Returned only when the status is READY.</p>
          * 
          * <strong>example:</strong>
          * <p>Build a corporate website to showcase products and contact information</p>
@@ -53,10 +53,10 @@ public class GetAppWebsiteRequirementAnalysisForPartnerResponseBody extends TeaM
         /**
          * <p>The analysis status. Valid values:</p>
          * <ul>
-         * <li>READY: The analysis is completed.</li>
-         * <li>EMPTY: No customer history is available.</li>
-         * <li>PENDING: The analysis is in progress. You can query the same instance later.</li>
-         * <li>FAILED: The analysis failed.</li>
+         * <li>READY: Completed.</li>
+         * <li>EMPTY: No customer history.</li>
+         * <li>PENDING: Analysis in progress. You can query the same instance later.</li>
+         * <li>FAILED: Analysis failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class GetAppWebsiteRequirementAnalysisForPartnerResponseBody extends TeaM
         public String analysisStatus;
 
         /**
-         * <p>The customer input revision identifier. This field is returned only when the status is READY.</p>
+         * <p>The customer input revision identifier. Returned only when the status is READY.</p>
          * 
          * <strong>example:</strong>
          * <p>rev-1</p>

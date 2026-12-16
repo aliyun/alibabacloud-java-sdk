@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAppWebsiteRequirementAnalysisForPartnerRequest extends TeaModel {
     /**
-     * <p>The ID of the customer website instance. Design service authorization for the current site is required.</p>
+     * <p>The customer website instance ID. Requires design service authorization for the current site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDistributionResponseBody extends TeaModel {
     /**
-     * <p>The detailed cause of access denial.</p>
+     * <p>The detailed reason for access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -369,7 +369,7 @@ public class CreateDistributionResponseBody extends TeaModel {
         public String failReason;
 
         /**
-         * <p>The channel-specific publishing fields in JSON format.</p>
+         * <p>The JSON string of channel-specific publishing fields.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -378,7 +378,7 @@ public class CreateDistributionResponseBody extends TeaModel {
         public String publishConfig;
 
         /**
-         * <p>The publish time, in milliseconds.</p>
+         * <p>The publishing time. The value is a millisecond timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>
@@ -550,7 +550,7 @@ public class CreateDistributionResponseBody extends TeaModel {
         public String batchId;
 
         /**
-         * <p>The creation time, in milliseconds.</p>
+         * <p>The creation time. The value is a millisecond timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>

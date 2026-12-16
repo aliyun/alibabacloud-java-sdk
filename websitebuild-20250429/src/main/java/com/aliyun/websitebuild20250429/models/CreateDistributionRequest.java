@@ -21,6 +21,15 @@ public class CreateDistributionRequest extends TeaModel {
     @NameInMap("Channels")
     public java.util.List<String> channels;
 
+    /**
+     * <p>The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS123456</p>
+     */
+    @NameInMap("WebsiteId")
+    public String websiteId;
+
     public static CreateDistributionRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateDistributionRequest self = new CreateDistributionRequest();
         return TeaModel.build(map, self);
@@ -40,6 +49,14 @@ public class CreateDistributionRequest extends TeaModel {
     }
     public java.util.List<String> getChannels() {
         return this.channels;
+    }
+
+    public CreateDistributionRequest setWebsiteId(String websiteId) {
+        this.websiteId = websiteId;
+        return this;
+    }
+    public String getWebsiteId() {
+        return this.websiteId;
     }
 
 }

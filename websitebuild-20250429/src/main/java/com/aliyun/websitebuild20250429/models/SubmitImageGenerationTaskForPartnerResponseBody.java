@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     /**
-     * <p>The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.</p>
+     * <p>The detailed cause of access denial. Returned only in scenarios such as RAM authentication failures.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -29,7 +29,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String appName;
 
     /**
-     * <p>The dynamic error code returned by the platform to supplement the specific error.</p>
+     * <p>The dynamic error code returned by the platform, which is used to supplement the specific error.</p>
      * 
      * <strong>example:</strong>
      * <p>ERROR-oo1</p>
@@ -38,7 +38,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message used to replace parameter placeholders in the error message.</p>
+     * <p>The dynamic error message, which is used to replace parameter placeholders in the error message.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM_ERROR</p>
@@ -47,13 +47,13 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The list of error parameters returned to describe the parameters involved in the error.</p>
+     * <p>The list of error parameters returned, which is used to describe the parameters involved in the error.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The error code returned when the request fails. This parameter is empty when the request is successful.</p>
+     * <p>The error code returned when the request fails. Empty when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>PartnerImage.InvalidRequest</p>
@@ -62,7 +62,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned when the request fails. This parameter is empty when the request is successful.</p>
+     * <p>The error message returned when the request fails. Empty when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Invalid image generation parameters. Metering requires a specified site and a maximum of 10 images per batch</p>
@@ -77,7 +77,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public SubmitImageGenerationTaskForPartnerResponseBodyModule module;
 
     /**
-     * <p>The unique identifier of the request, which is used to locate and troubleshoot call issues.</p>
+     * <p>The unique identifier of the request, which is used to locate and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -86,7 +86,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The root cause error code used to troubleshoot downstream or internal service exceptions.</p>
+     * <p>The root cause error code, which is used to troubleshoot downstream or internal service exceptions.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM.ERROR</p>
@@ -95,7 +95,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
-     * <p>The root cause error message used to troubleshoot downstream or internal service exceptions.</p>
+     * <p>The root cause error message, which is used to troubleshoot downstream or internal service exceptions.</p>
      * 
      * <strong>example:</strong>
      * <p>System exception</p>
@@ -104,13 +104,13 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String rootErrorMsg;
 
     /**
-     * <p>Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.</p>
+     * <p>Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the images are generated.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.</p>
+     * <p>The synchronous processing identifier compatible with the existing result structure. It does not indicate that the image generation task is synchronously completed.</p>
      */
     @NameInMap("Synchro")
     public Boolean synchro;
@@ -234,7 +234,7 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
 
     public static class SubmitImageGenerationTaskForPartnerResponseBodyModule extends TeaModel {
         /**
-         * <p>The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.</p>
+         * <p>The status is PENDING upon initial acceptance. Idempotent replay returns the current execution status of the original task. Refer to the query API snapshot for image and partial failure details.</p>
          * 
          * <strong>example:</strong>
          * <p>PENDING</p>

@@ -21,6 +21,15 @@ public class CreateDistributionShrinkRequest extends TeaModel {
     @NameInMap("Channels")
     public String channelsShrink;
 
+    /**
+     * <p>The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS123456</p>
+     */
+    @NameInMap("WebsiteId")
+    public String websiteId;
+
     public static CreateDistributionShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateDistributionShrinkRequest self = new CreateDistributionShrinkRequest();
         return TeaModel.build(map, self);
@@ -40,6 +49,14 @@ public class CreateDistributionShrinkRequest extends TeaModel {
     }
     public String getChannelsShrink() {
         return this.channelsShrink;
+    }
+
+    public CreateDistributionShrinkRequest setWebsiteId(String websiteId) {
+        this.websiteId = websiteId;
+        return this;
+    }
+    public String getWebsiteId() {
+        return this.websiteId;
     }
 
 }

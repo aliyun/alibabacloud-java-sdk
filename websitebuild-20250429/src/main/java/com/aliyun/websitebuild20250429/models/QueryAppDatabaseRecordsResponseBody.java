@@ -4,18 +4,45 @@ package com.aliyun.websitebuild20250429.models;
 import com.aliyun.tea.*;
 
 public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
+    /**
+     * <p>The error code returned when the request fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SITE_ACCESS_DENIED</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The result of the paging query for site content records.</p>
+     */
     @NameInMap("Data")
     public QueryAppDatabaseRecordsResponseBodyData data;
 
+    /**
+     * <p>The error message returned when the request fails.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>No permission to access the target site</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
@@ -65,21 +92,54 @@ public class QueryAppDatabaseRecordsResponseBody extends TeaModel {
     }
 
     public static class QueryAppDatabaseRecordsResponseBodyData extends TeaModel {
+        /**
+         * <p>Indicates whether there is a next page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("HasMore")
         public Boolean hasMore;
 
+        /**
+         * <p>The list of records on the current page. An empty list is returned if no records match.</p>
+         */
         @NameInMap("Items")
         public java.util.List<java.util.Map<String, ?>> items;
 
+        /**
+         * <p>The cursor returned when there is a next page. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</p>
+         */
         @NameInMap("NextCursor")
         public java.util.Map<String, String> nextCursor;
 
+        /**
+         * <p>The current page number. This parameter is returned only for standard pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Page")
         public Integer page;
 
+        /**
+         * <p>The number of records per page used for this query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
         @NameInMap("PageSize")
         public Integer pageSize;
 
+        /**
+         * <p>The total number of records that meet the conditions. This parameter may not be returned if the total count is not requested.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>45</p>
+         */
         @NameInMap("Total")
         public Long total;
 

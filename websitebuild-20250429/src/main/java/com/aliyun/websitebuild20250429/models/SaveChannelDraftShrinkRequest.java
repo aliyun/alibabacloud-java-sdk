@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class SaveChannelDraftShrinkRequest extends TeaModel {
     /**
-     * <p>The content of the channel (outside China only).</p>
+     * <p>The channel content (outside China only).</p>
      * 
      * <strong>example:</strong>
-     * <p>Introduces the main features and usage of the website</p>
+     * <p>Describes the main features and usage of the website</p>
      */
     @NameInMap("AdaptedContent")
     public String adaptedContent;
 
     /**
-     * <p>The title of the channel.</p>
+     * <p>The channel title.</p>
      * 
      * <strong>example:</strong>
      * <p>Website features and user guide</p>
@@ -23,7 +23,7 @@ public class SaveChannelDraftShrinkRequest extends TeaModel {
     public String adaptedTitle;
 
     /**
-     * <p>The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.</p>
+     * <p>The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample publishing account</p>
@@ -32,7 +32,7 @@ public class SaveChannelDraftShrinkRequest extends TeaModel {
     public String channelAccountName;
 
     /**
-     * <p>The collection of cover images for the channel. This parameter overwrites all existing cover images.</p>
+     * <p>The collection of channel cover images (full overwrite).</p>
      */
     @NameInMap("CoverImages")
     public String coverImagesShrink;
