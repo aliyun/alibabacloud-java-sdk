@@ -14,7 +14,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.</p>
+     * <p>The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.</p>
      */
     @NameInMap("Content")
     public UpdateKnowledgeObjectRequestContent content;
@@ -29,7 +29,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.</p>
+     * <p>The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>1790200800000</p>
@@ -163,7 +163,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
 
     public static class UpdateKnowledgeObjectRequestContentDocument extends TeaModel {
         /**
-         * <p>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</p>
+         * <p>The content format. This parameter is required when Text is specified. Valid values: MARKDOWN and TEXT.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKDOWN</p>
@@ -172,10 +172,10 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
         public String contentFormat;
 
         /**
-         * <p>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</p>
+         * <p>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</p>
          * 
          * <strong>example:</strong>
-         * <p>Updated full body text</p>
+         * <p>Updated full text</p>
          */
         @NameInMap("Text")
         public String text;
@@ -273,7 +273,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The DataWorks Data Map table entity ID. This field is returned when a reliable association exists. If the ID is omitted for an existing dataset of the same name, the existing ID is retained. Submitted values are processed according to the semantic layer rules for saving data.</p>
+         * <p>The DataWorks Data Map table entity ID. This ID is returned when a reliable association exists. If an existing dataset with the same name is not passed, the original value is retained. Submitted values are processed according to semantic layer saving rules.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -393,7 +393,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
 
     public static class UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpression extends TeaModel {
         /**
-         * <p>The expressions for the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.</p>
+         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.</p>
          */
         @NameInMap("Dialects")
         public java.util.List<UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialects> dialects;
@@ -415,7 +415,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
 
     public static class UpdateKnowledgeObjectRequestContentSemanticModelMetrics extends TeaModel {
         /**
-         * <p>The name of the associated SemanticDataset. This must be locatable within the Datasets of this model.</p>
+         * <p>The name of the SemanticDataset to which the metric belongs. This dataset must be locatable in the Datasets of this model.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -424,7 +424,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
         public String datasetName;
 
         /**
-         * <p>The description of the metric calculation logic. This parameter is optional.</p>
+         * <p>The description of the metric definition. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>Actual paid amount minus refund amount</p>
@@ -433,7 +433,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The executable expression. This must include at least one dialect version and is not auto-generated by the model.</p>
+         * <p>The executable expression. This parameter must contain at least one dialect version and is not auto-generated by the model.</p>
          */
         @NameInMap("Expression")
         public UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpression expression;
@@ -556,7 +556,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
         public String fromDataset;
 
         /**
-         * <p>The equi-join key pairs for the fields at both ends. At least one item is required. Composite joins are listed item by item.</p>
+         * <p>The equi-join key pairs of fields at both ends. At least one pair is required. Composite joins are listed pair by pair.</p>
          */
         @NameInMap("JoinKeys")
         public java.util.List<UpdateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys> joinKeys;
@@ -571,7 +571,7 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The name of the target SemanticDataset.</p>
+         * <p>The name of the destination SemanticDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>customers</p>
@@ -620,19 +620,19 @@ public class UpdateKnowledgeObjectRequest extends TeaModel {
 
     public static class UpdateKnowledgeObjectRequestContentSemanticModel extends TeaModel {
         /**
-         * <p>The logical datasets contained in the model. This is an empty array if no public datasets are available.</p>
+         * <p>The logical datasets contained in the model. This is an empty array if no public datasets exist.</p>
          */
         @NameInMap("Datasets")
         public java.util.List<UpdateKnowledgeObjectRequestContentSemanticModelDatasets> datasets;
 
         /**
-         * <p>The executable metrics in the model. This is an empty array if no metrics are available. Metrics with only candidate formulas are not included.</p>
+         * <p>The executable metrics in the model. This is an empty array if no metrics exist. Metrics with only candidate formulas are not included.</p>
          */
         @NameInMap("Metrics")
         public java.util.List<UpdateKnowledgeObjectRequestContentSemanticModelMetrics> metrics;
 
         /**
-         * <p>The defined relationships in the model expressed by field pairs. This is an empty array if no relationships are available. Relationships are not inferred from graph paths.</p>
+         * <p>The defined relationships in the model expressed by field pairs. This is an empty array if no relationships exist. Relationships are not inferred from graph paths.</p>
          */
         @NameInMap("Relationships")
         public java.util.List<UpdateKnowledgeObjectRequestContentSemanticModelRelationships> relationships;

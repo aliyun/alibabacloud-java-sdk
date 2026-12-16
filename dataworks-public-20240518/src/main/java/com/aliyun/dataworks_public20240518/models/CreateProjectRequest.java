@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateProjectRequest extends TeaModel {
     /**
-     * <p>The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a> and go to the resource group list page to obtain the ID.</p>
-     * <p>This parameter is used to manage the DataWorks workspace that you create within the specified Alibaba Cloud resource group.</p>
+     * <p>The ID of the Alibaba Cloud resource group to which the workspace belongs. You can obtain the ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a>. If this parameter is not specified, the workspace is added to the default resource group of the account.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzbn7****</p>
@@ -30,13 +29,7 @@ public class CreateProjectRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the development environment. Valid values:</p>
-     * <ul>
-     * <li><p>true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.</p>
-     * </li>
-     * <li><p>false: Only the production environment is used.</p>
-     * </li>
-     * </ul>
+     * <p>Specifies whether to enable the development environment. A value of true indicates that a workspace in standard mode is created, which provides both development and production environments. A value of false indicates that a workspace in basic mode is created, which provides only the production environment. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -70,14 +63,14 @@ public class CreateProjectRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The workspace name.</p>
+     * <p>The name of the workspace.</p>
      * <p>Constraints:</p>
      * <ul>
      * <li><p>The workspace name must be unique within the region.</p>
      * </li>
-     * <li><p>The name must start with a letter and can contain only letters, digits, and underscores (_).</p>
+     * <li><p>It must start with a letter and can contain only letters, digits, and underscores (_).</p>
      * </li>
-     * <li><p>The name must be 3 to 28 characters in length.</p>
+     * <li><p>It must be 3 to 28 characters in length.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -91,9 +84,9 @@ public class CreateProjectRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable PAI task scheduling. Valid values:</p>
      * <ul>
-     * <li><p>true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.</p>
+     * <li><p>true: Enabled. You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.</p>
      * </li>
-     * <li><p>false: PAI task scheduling is disabled.</p>
+     * <li><p>false: Disabled.</p>
      * </li>
      * </ul>
      * 

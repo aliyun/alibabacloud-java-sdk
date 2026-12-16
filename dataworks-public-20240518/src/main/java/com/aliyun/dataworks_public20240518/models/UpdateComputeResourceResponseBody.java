@@ -14,7 +14,7 @@ public class UpdateComputeResourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether the compute resource is updated:</p>
+     * <p>Indicates whether the compute resource was updated:</p>
      * <ul>
      * <li>true: Yes.</li>
      * <li>false: No.</li>

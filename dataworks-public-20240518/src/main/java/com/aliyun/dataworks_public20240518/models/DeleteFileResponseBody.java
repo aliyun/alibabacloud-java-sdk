@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteFileResponseBody extends TeaModel {
     /**
-     * <p>If the file has already been submitted, the DeleteFile operation also triggers an asynchronous deletion process in the scheduling system. You must use the DeploymentId returned by the DeleteFile operation to call GetDeployment and poll the status of the triggered asynchronous deletion process.</p>
+     * <p>If the file has been committed, the DeleteFile operation also triggers an asynchronous process to delete the file in the scheduling system. You must use the DeploymentId returned by the DeleteFile operation to call the GetDeployment operation to poll the status of the asynchronous deletion process.</p>
      * <p>If this field is empty, the file has been deleted and no further polling is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class DeleteFileResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. Used for troubleshooting when an error occurs.</p>
+     * <p>The request ID. You can use the ID to troubleshoot issues when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -53,10 +53,8 @@ public class DeleteFileResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: success.</p>
-     * </li>
-     * <li><p>false: failure.</p>
-     * </li>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

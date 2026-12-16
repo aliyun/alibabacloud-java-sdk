@@ -8,13 +8,13 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
      * <p>The business response.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Deploy objects already deployed in the source project to the target project&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}</p>
+     * <p>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PipelineRunId&quot;:&quot;fcfd4160-e2ff-4603-9719-09128fe733df&quot;,&quot;DeploymentEnvironmentId&quot;:101,&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;Status&quot;:&quot;Ready&quot;,&quot;Description&quot;:&quot;Deploy published objects from the source workspace to the destination workspace&quot;,&quot;Creator&quot;:&quot;creator&quot;,&quot;CreateTime&quot;:1788739200000}</p>
      */
     @NameInMap("Data")
     public GetCrossProjectPipelineRunResponseBodyData data;
 
     /**
-     * <p>The request ID, which is used to locate and troubleshoot the current API call.</p>
+     * <p>The request ID, which is used to locate and troubleshoot the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>735894D1-D5E5-50B8-8A6D-041C90A98B23</p>
@@ -80,7 +80,7 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
         public String abolisher;
 
         /**
-         * <p>The change type.</p>
+         * <p>The type of the change.</p>
          * 
          * <strong>example:</strong>
          * <p>ADD</p>
@@ -107,7 +107,7 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The cross-workspace deployment environment ID.</p>
+         * <p>The ID of the cross-workspace deployment environment.</p>
          * 
          * <strong>example:</strong>
          * <p>101</p>
@@ -119,7 +119,7 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
          * <p>The deployment description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Deploy objects already deployed in the source project to the target project</p>
+         * <p>Deploy published objects from the source workspace to the destination workspace</p>
          */
         @NameInMap("Description")
         public String description;
@@ -170,7 +170,7 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
         public Long finishTime;
 
         /**
-         * <p>The ID of the deployment object.</p>
+         * <p>The ID of the deployed object.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -179,7 +179,7 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
         public String objectId;
 
         /**
-         * <p>The name of the deployment object.</p>
+         * <p>The name of the deployed object.</p>
          * 
          * <strong>example:</strong>
          * <p>object-1</p>
@@ -197,7 +197,7 @@ public class GetCrossProjectPipelineRunResponseBody extends TeaModel {
         public String objectType;
 
         /**
-         * <p>The version of the deployment object.</p>
+         * <p>The version of the deployed object.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateServerIdeInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
+     * <p>The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
      */
     @NameInMap("CredentialConfig")
     public String credentialConfigShrink;
@@ -20,13 +20,13 @@ public class UpdateServerIdeInstanceShrinkRequest extends TeaModel {
     public Integer cu;
 
     /**
-     * <p>The list of datasets mounted to the instance.</p>
+     * <p>The datasets mounted to the instance.</p>
      */
     @NameInMap("Datasets")
     public String datasetsShrink;
 
     /**
-     * <p>The image ID. You can call ListServerIdeImages to obtain the ID.</p>
+     * <p>The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.</p>
      * 
      * <strong>example:</strong>
      * <p>System_serveride_notebook_20240822</p>
@@ -35,7 +35,7 @@ public class UpdateServerIdeInstanceShrinkRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The image URL. This parameter is required when you use a non-DataWorks official image.</p>
+     * <p>The URL of the image. This parameter is required when you use a non-DataWorks official image.</p>
      * 
      * <strong>example:</strong>
      * <p>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</p>
@@ -44,7 +44,7 @@ public class UpdateServerIdeInstanceShrinkRequest extends TeaModel {
     public String imageUrl;
 
     /**
-     * <p>The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.</p>
+     * <p>The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class UpdateServerIdeInstanceShrinkRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The DataWorks workspace ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

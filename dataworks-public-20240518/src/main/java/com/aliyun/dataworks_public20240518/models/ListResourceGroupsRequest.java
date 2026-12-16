@@ -75,7 +75,7 @@ public class ListResourceGroupsRequest extends TeaModel {
     public java.util.List<String> resourceGroupTypes;
 
     /**
-     * <p>The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is \&quot;Sort field+Sort order (Desc/Asc)\&quot;. Asc can be omitted. Valid values for the sort field:</p>
+     * <p>The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is &quot;Sort field+Sort order (Desc/Asc)&quot;. Asc can be omitted. Valid values for the sort field:</p>
      * <ul>
      * <li>Id (Desc/Asc): The ID of the resource group.</li>
      * <li>Name (Desc/Asc): The name of the resource group.</li>

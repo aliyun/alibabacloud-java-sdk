@@ -97,13 +97,13 @@ public class GetImageTestResultResponseBody extends TeaModel {
         /**
          * <p>The image publishing status. Valid values:</p>
          * <ul>
-         * <li>Untest: Not tested.</li>
+         * <li>Untest: Untested.</li>
          * <li>Testing: Testing.</li>
          * <li>TestFailed: Test failed.</li>
          * <li>Unpublished: Unpublished.</li>
          * <li>Publishing: Publishing.</li>
          * <li>Published: Published.</li>
-         * <li>PublishFailed: Publishing failed.</li>
+         * <li>PublishFailed: Publish failed.</li>
          * <li>Building: Building.</li>
          * <li>BuildSuccess: Build succeeded.</li>
          * <li>BuildFailed: Build failed.</li>
@@ -130,10 +130,10 @@ public class GetImageTestResultResponseBody extends TeaModel {
         /**
          * <p>The test process status. Valid values:</p>
          * <ul>
-         * <li>running: Running.</li>
-         * <li>completed: Completed.</li>
-         * <li>failed: Failed.</li>
-         * <li>cancelled: Canceled.</li>
+         * <li>running: The process is running.</li>
+         * <li>completed: The process is completed.</li>
+         * <li>failed: The process failed.</li>
+         * <li>cancelled: The process is canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

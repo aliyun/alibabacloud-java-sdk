@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTasksShrinkRequest extends TeaModel {
     /**
-     * <p>The list of task IDs. You can query multiple tasks at a time by specifying task IDs.</p>
+     * <p>The list of task IDs. You can use this parameter to query multiple tasks in a batch.</p>
      */
     @NameInMap("Ids")
     public String idsShrink;
@@ -56,7 +56,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String projectEnv;
 
     /**
-     * <p>The project ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -75,7 +75,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String runtimeResource;
 
     /**
-     * <p>The sort field. You can sort by fields such as modification time and creation time. The format is &quot;Sort field + Sort order (Desc/Asc)&quot;. Asc can be omitted. Valid values for the sort field:</p>
+     * <p>The sort field. Fields such as modification time and creation time are supported. The format is &quot;Sort field + Sort order (Desc/Asc)&quot; (Asc can be omitted). Valid values for the sort field:</p>
      * <ul>
      * <li><code>ModifyTime (Desc/Asc)</code></li>
      * <li><code>CreateTime (Desc/Asc)</code></li>
@@ -121,7 +121,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.</p>
+     * <p>The running mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler.</p>
      * 
      * <strong>example:</strong>
      * <p>Normal</p>
@@ -130,7 +130,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String triggerRecurrence;
 
     /**
-     * <p>The trigger type.</p>
+     * <p>Filters tasks by trigger type. <code>Scheduler</code> indicates a periodically scheduled task, and <code>Manual</code> indicates a manually triggered task.</p>
      * 
      * <strong>example:</strong>
      * <p>Scheduler</p>

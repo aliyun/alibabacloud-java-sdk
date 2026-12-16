@@ -14,7 +14,7 @@ public class DeleteTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful.</p>
+     * <p>Indicates whether the specified task was deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

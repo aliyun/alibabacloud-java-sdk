@@ -41,7 +41,7 @@ public class CreateAlertRuleRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The condition that triggers the alert.</p>
+     * <p>The conditions that trigger the alert.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TriggerCondition")
@@ -94,7 +94,7 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestNotificationReceivers extends TeaModel {
         /**
-         * <p>The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set {&quot;atAll&quot;:true} to @ all members.</p>
+         * <p>The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {&quot;atAll&quot;:true} to @all.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;atAll&quot;:true}</p>
@@ -103,12 +103,12 @@ public class CreateAlertRuleRequest extends TeaModel {
         public String extension;
 
         /**
-         * <p>The alert recipient type. Valid values:</p>
+         * <p>The type of the alert recipient. Valid values:</p>
          * <ul>
          * <li>AliUid: Alibaba Cloud UID</li>
          * <li>ShiftSchedule: shift schedule</li>
-         * <li>TaskOwner: node owner, applicable to custom alerting and event alerting</li>
-         * <li>Owner: owner, applicable to baseline alerting</li>
+         * <li>TaskOwner: node owner, applicable to custom alerts and event alerts</li>
+         * <li>Owner: owner, applicable to baseline alerts</li>
          * <li>WebhookUrl: custom webhook URL</li>
          * <li>DingdingUrl: DingTalk webhook URL</li>
          * <li>FeishuUrl: Lark webhook URL</li>
@@ -122,7 +122,7 @@ public class CreateAlertRuleRequest extends TeaModel {
         public String receiverType;
 
         /**
-         * <p>The values of the alert recipient.</p>
+         * <p>The values of the alert recipients.</p>
          */
         @NameInMap("ReceiverValues")
         public java.util.List<String> receiverValues;
@@ -167,7 +167,7 @@ public class CreateAlertRuleRequest extends TeaModel {
         public java.util.List<String> channels;
 
         /**
-         * <p>The alert interval, in minutes. Valid values: 5 to 10000.</p>
+         * <p>The alert interval in minutes. Valid values: 5 to 10000.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -176,7 +176,7 @@ public class CreateAlertRuleRequest extends TeaModel {
         public Integer intervalInMinutes;
 
         /**
-         * <p>The maximum number of alerts within a calendar day. Valid values: 1 to 10000.</p>
+         * <p>The maximum number of alerts per calendar day. Valid values: 1 to 10000.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -192,19 +192,19 @@ public class CreateAlertRuleRequest extends TeaModel {
         public java.util.List<CreateAlertRuleRequestNotificationReceivers> receivers;
 
         /**
-         * <p>The end time of the alert silence period, in the format of HH:mm.</p>
+         * <p>The end time of the alert silence period in the 24-hour format <code>HH:mm</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>00:00</p>
+         * <p>23:00</p>
          */
         @NameInMap("SilenceEndTime")
         public String silenceEndTime;
 
         /**
-         * <p>The start time of the alert silence period, in the format of HH:mm.</p>
+         * <p>The start time of the alert silence period in the 24-hour format <code>HH:mm</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>00:00</p>
+         * <p>22:00</p>
          */
         @NameInMap("SilenceStartTime")
         public String silenceStartTime;
@@ -275,7 +275,7 @@ public class CreateAlertRuleRequest extends TeaModel {
         public Integer cycleId;
 
         /**
-         * <p>The timeout time, in the format of hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.</p>
+         * <p>The deadline in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.</p>
          * 
          * <strong>example:</strong>
          * <p>12:00</p>
@@ -330,7 +330,7 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestTriggerConditionExtensionError extends TeaModel {
         /**
-         * <p>Specifies whether to generate an alert when an offline task is automatically rerun due to failure.</p>
+         * <p>Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -339,7 +339,7 @@ public class CreateAlertRuleRequest extends TeaModel {
         public Boolean autoRerunAlertEnabled;
 
         /**
-         * <p>The IDs of real-time computing tasks to monitor.</p>
+         * <p>The IDs of the real-time computing tasks to be monitored.</p>
          */
         @NameInMap("StreamTaskIds")
         public java.util.List<Long> streamTaskIds;
@@ -419,7 +419,7 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate extends TeaModel {
         /**
-         * <p>The percentage of instance transfer fluctuation. Valid values: 1 to 100.</p>
+         * <p>The percentage of fluctuation in the number of transferred instances. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -428,7 +428,7 @@ public class CreateAlertRuleRequest extends TeaModel {
         public Integer percentage;
 
         /**
-         * <p>The type of instance transfer fluctuation. Valid values:</p>
+         * <p>The type of fluctuation in the number of transferred instances. Valid values:</p>
          * <ul>
          * <li>abs: absolute value</li>
          * <li>increase: increase</li>
@@ -466,7 +466,7 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestTriggerConditionExtensionTimeout extends TeaModel {
         /**
-         * <p>The timeout duration, in minutes. Valid values: 1 to 21600.</p>
+         * <p>The timeout period in minutes. Valid values: 1 to 21600.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -491,7 +491,7 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestTriggerConditionExtensionUnFinished extends TeaModel {
         /**
-         * <p>The unfinished time, in the format of hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.</p>
+         * <p>The deadline for completion in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.</p>
          * 
          * <strong>example:</strong>
          * <p>30:00</p>
@@ -516,43 +516,43 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestTriggerConditionExtension extends TeaModel {
         /**
-         * <p>The cycle unfinished alert configuration.</p>
+         * <p>The settings for alerts when a cycle has not finished.</p>
          */
         @NameInMap("CycleUnfinished")
         public CreateAlertRuleRequestTriggerConditionExtensionCycleUnfinished cycleUnfinished;
 
         /**
-         * <p>The error alert configuration.</p>
+         * <p>The alert configuration for error alerting.</p>
          */
         @NameInMap("Error")
         public CreateAlertRuleRequestTriggerConditionExtensionError error;
 
         /**
-         * <p>The instance error count alert configuration.</p>
+         * <p>The alert configuration for instance error count alerting.</p>
          */
         @NameInMap("InstanceErrorCount")
         public CreateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount instanceErrorCount;
 
         /**
-         * <p>The instance error percentage alert configuration.</p>
+         * <p>The alert configuration for instance error percentage alerting.</p>
          */
         @NameInMap("InstanceErrorPercentage")
         public CreateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage instanceErrorPercentage;
 
         /**
-         * <p>The instance transfer fluctuation alert configuration.</p>
+         * <p>The alert configuration for instance transfer fluctuation alerting.</p>
          */
         @NameInMap("InstanceTransferFluctuate")
         public CreateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate instanceTransferFluctuate;
 
         /**
-         * <p>The timeout alert configuration.</p>
+         * <p>The alert configuration for timeout alerting.</p>
          */
         @NameInMap("Timeout")
         public CreateAlertRuleRequestTriggerConditionExtensionTimeout timeout;
 
         /**
-         * <p>The unfinished alert configuration.</p>
+         * <p>The settings for alerts when an instance has not finished.</p>
          */
         @NameInMap("UnFinished")
         public CreateAlertRuleRequestTriggerConditionExtensionUnFinished unFinished;
@@ -634,12 +634,12 @@ public class CreateAlertRuleRequest extends TeaModel {
         public java.util.List<Long> ids;
 
         /**
-         * <p>The monitored object type. Valid values:</p>
+         * <p>The type of the monitored object. Valid values:</p>
          * <ul>
          * <li>Task: node</li>
          * <li>Baseline: baseline</li>
          * <li>Project: workspace</li>
-         * <li>BizProcess: business process</li>
+         * <li>BizProcess: business flow</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -681,7 +681,7 @@ public class CreateAlertRuleRequest extends TeaModel {
 
     public static class CreateAlertRuleRequestTriggerCondition extends TeaModel {
         /**
-         * <p>The extension information. This parameter is required for certain trigger condition configurations.</p>
+         * <p>The extension information. Some trigger conditions require configuration.</p>
          */
         @NameInMap("Extension")
         public CreateAlertRuleRequestTriggerConditionExtension extension;
@@ -693,21 +693,19 @@ public class CreateAlertRuleRequest extends TeaModel {
         public CreateAlertRuleRequestTriggerConditionTarget target;
 
         /**
-         * <p>The type of alert trigger. Valid values:</p>
+         * <p>The type of the trigger condition. The value is case-sensitive. Valid values:</p>
          * <ul>
-         * <li>Finished: Instance completed.</li>
-         * <li>UnFinished: Instance not completed.</li>
-         * <li>Error: Instance error.</li>
-         * <li>CycleUnfinished: Instance cycle not completed.</li>
-         * <li>Timeout: Instance timeout.</li>
-         * <li>InstanceTransferComplete: Node-to-instance conversion completed.</li>
-         * <li>InstanceTransferFluctuate: Instance count fluctuation.</li>
-         * <li>ExhaustedError: Error persists after automatic reruns.</li>
-         * <li>InstanceKeyword: Error instance contains keyword.</li>
-         * <li>InstanceErrorCount: Number of error instances.</li>
-         * <li>InstanceErrorPercentage: Percentage of error instances.</li>
-         * <li>ResourceGroupPercentage: Resource group utilization.</li>
-         * <li>ResourceGroupWaitCount: Number of instances waiting for resources in the resource group.</li>
+         * <li><code>Finished</code>: Indicates that the instance is completed.</li>
+         * <li><code>UnFinished</code>: Indicates that the instance is not completed.</li>
+         * <li><code>Error</code>: Indicates that an error occurs on the instance.</li>
+         * <li><code>CycleUnfinished</code>: Indicates that the instance cycle is not completed.</li>
+         * <li><code>Timeout</code>: Indicates that the instance times out.</li>
+         * <li><code>InstanceTransferComplete</code>: Indicates that the task-to-instance transfer is completed.</li>
+         * <li><code>InstanceTransferFluctuate</code>: Indicates that the number of instances fluctuates.</li>
+         * <li><code>ExhaustedError</code>: Indicates that an error still occurs after automatic reruns.</li>
+         * <li><code>InstanceKeyword</code>: Indicates that the error instance contains a keyword.</li>
+         * <li><code>InstanceErrorCount</code>: Indicates the number of error instances.</li>
+         * <li><code>InstanceErrorPercentage</code>: Indicates the percentage of error instances.</li>
          * </ul>
          * 
          * <strong>example:</strong>

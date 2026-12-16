@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataQualityScanRunLogRequest extends TeaModel {
     /**
-     * <p>The ID of the data quality monitoring run record.</p>
+     * <p>The ID of the data quality monitoring run record. This parameter is required. You can obtain the ID from the <code>PageInfo.DataQualityScanRuns[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScanRuns">ListDataQualityScanRuns</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -14,7 +14,7 @@ public class GetDataQualityScanRunLogRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The start position of the log, which is the offset relative to the beginning of the file. Unit: bytes. Each query returns a maximum of 512 KB of content.</p>
+     * <p>The starting position of the log, which is the offset relative to the beginning of the file, in bytes. Each query returns a maximum of 512 KB of content.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

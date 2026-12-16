@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgeBasesResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</p>
+     * <p>The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol applies.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -29,7 +29,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</p>
+     * <p>The readable description of the business error. This field can be omitted when the request is successful. Provide the RequestId when you troubleshoot failures.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -107,12 +107,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
 
     public static class ListKnowledgeBasesResponseBodyDataKnowledgeBases extends TeaModel {
         /**
-         * <p>The read-only access role of the current caller for the knowledge base. Valid values:</p>
-         * <ul>
-         * <li>OWNER: owner</li>
-         * <li>ADMIN: administrator</li>
-         * <li>VIEWER: viewer</li>
-         * </ul>
+         * <p>The read-only access role of the current caller for the knowledge base. Valid values: OWNER for the owner, ADMIN for the administrator, and VIEWER for the viewer.</p>
          * 
          * <strong>example:</strong>
          * <p>OWNER</p>
@@ -175,7 +170,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The public status of the knowledge base. This list returns only normally visible knowledge bases, and the value is ACTIVE.</p>
+         * <p>The public status of the knowledge base. This list returns only normally visible knowledge bases. The value is ACTIVE.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -184,11 +179,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The type of the knowledge base. Valid values:</p>
-         * <ul>
-         * <li>PERSONAL: personal knowledge base</li>
-         * <li>ENTERPRISE: enterprise knowledge base</li>
-         * </ul>
+         * <p>The type of the knowledge base. Valid values: PERSONAL for personal knowledge bases and ENTERPRISE for enterprise knowledge bases.</p>
          * 
          * <strong>example:</strong>
          * <p>PERSONAL</p>
@@ -277,13 +268,13 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
 
     public static class ListKnowledgeBasesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of knowledge bases that the current caller has permission to view in the current region.</p>
+         * <p>The list of knowledge bases that the current caller has permission to view in the local region.</p>
          */
         @NameInMap("KnowledgeBases")
         public java.util.List<ListKnowledgeBasesResponseBodyDataKnowledgeBases> knowledgeBases;
 
         /**
-         * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response as is. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.</p>
+         * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>

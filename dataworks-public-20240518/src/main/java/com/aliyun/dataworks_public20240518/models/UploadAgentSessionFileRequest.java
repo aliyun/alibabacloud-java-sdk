@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadAgentSessionFileRequest extends TeaModel {
     /**
-     * <p>The JSON-RPC correlation identifier for the current request. The Id in the response returns this value as is to correlate the request and response.</p>
+     * <p>The JSON-RPC correlation ID for the current request. The Id in the response returns this value exactly as passed to correlate the request and response.</p>
      * 
      * <strong>example:</strong>
      * <p>attachment-rpc-001</p>
@@ -23,7 +23,7 @@ public class UploadAgentSessionFileRequest extends TeaModel {
     public String jsonrpc;
 
     /**
-     * <p>The parameter object for the upload stage. The prepare step issues the upload URL, and the complete step confirms that the file has been written to the target session instance.</p>
+     * <p>The parameter object for the upload stage. The prepare stage issues an upload URL, and the complete stage confirms that the file is written to the target session instance.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Params")
@@ -60,7 +60,7 @@ public class UploadAgentSessionFileRequest extends TeaModel {
 
     public static class UploadAgentSessionFileRequestParams extends TeaModel {
         /**
-         * <p>The MD5 hash of the original bytes in 32-character lowercase hexadecimal format. This parameter is required for both prepare and complete, and the values must be consistent.</p>
+         * <p>The MD5 hash of the original bytes, represented as a 32-character lowercase hexadecimal string. This parameter is required for both the prepare and complete stages and must remain consistent.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class UploadAgentSessionFileRequest extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The number of original bytes. Valid values: 1 to 10485760 (10 MiB). This parameter is required for both prepare and complete, and the values must be consistent.</p>
+         * <p>The number of original bytes. Valid values: 1 to 10485760 (10 MiB). This parameter is required for both the prepare and complete stages and must remain consistent.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -100,7 +100,7 @@ public class UploadAgentSessionFileRequest extends TeaModel {
         public Long size;
 
         /**
-         * <p>The upload identifier returned by prepare. This parameter is required when UploadMode is set to complete.</p>
+         * <p>The upload ID returned by the prepare stage. This parameter is required when UploadMode is set to complete.</p>
          * 
          * <strong>example:</strong>
          * <p>bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
@@ -109,7 +109,7 @@ public class UploadAgentSessionFileRequest extends TeaModel {
         public String uploadId;
 
         /**
-         * <p>The required upload stage. The prepare step issues a public OSS PUT URL without starting a cold session instance. The complete step resumes the session and allows the runtime to download the file.</p>
+         * <p>The required upload stage. The prepare stage issues a public OSS PUT URL and does not start a cold session instance. The complete stage resumes the session and allows the runtime to download the file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

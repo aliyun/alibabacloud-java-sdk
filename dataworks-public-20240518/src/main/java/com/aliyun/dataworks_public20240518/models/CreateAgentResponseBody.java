@@ -42,7 +42,7 @@ public class CreateAgentResponseBody extends TeaModel {
 
     public static class CreateAgentResponseBodyAgentExpertSuites extends TeaModel {
         /**
-         * <p>This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official suite artifact version.</p>
+         * <p>The artifact version of the official suite.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1.0.202610211408</p>
@@ -78,7 +78,7 @@ public class CreateAgentResponseBody extends TeaModel {
         public Integer version;
 
         /**
-         * <p>The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.</p>
+         * <p>The version selection expression.</p>
          * 
          * <strong>example:</strong>
          * <p>^1.2.3</p>
@@ -133,6 +133,65 @@ public class CreateAgentResponseBody extends TeaModel {
 
     }
 
+    public static class CreateAgentResponseBodyAgentInitialConfigOptions extends TeaModel {
+        /**
+         * <p>The default execution mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>plan</p>
+         */
+        @NameInMap("Mode")
+        public String mode;
+
+        /**
+         * <p>The default model identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         */
+        @NameInMap("Model")
+        public String model;
+
+        /**
+         * <p>The default reasoning effort.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
+         */
+        @NameInMap("ReasoningEffort")
+        public String reasoningEffort;
+
+        public static CreateAgentResponseBodyAgentInitialConfigOptions build(java.util.Map<String, ?> map) throws Exception {
+            CreateAgentResponseBodyAgentInitialConfigOptions self = new CreateAgentResponseBodyAgentInitialConfigOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateAgentResponseBodyAgentInitialConfigOptions setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public CreateAgentResponseBodyAgentInitialConfigOptions setModel(String model) {
+            this.model = model;
+            return this;
+        }
+        public String getModel() {
+            return this.model;
+        }
+
+        public CreateAgentResponseBodyAgentInitialConfigOptions setReasoningEffort(String reasoningEffort) {
+            this.reasoningEffort = reasoningEffort;
+            return this;
+        }
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+    }
+
     public static class CreateAgentResponseBodyAgentSkills extends TeaModel {
         /**
          * <p>The name of the custom skill.</p>
@@ -144,7 +203,7 @@ public class CreateAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official artifact version.</p>
+         * <p>The artifact version of the official skill.</p>
          * 
          * <strong>example:</strong>
          * <p>0.6.0.202608201110</p>
@@ -171,7 +230,7 @@ public class CreateAgentResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The release version number of the custom skill.</p>
+         * <p>The published version number of the custom skill.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -180,7 +239,7 @@ public class CreateAgentResponseBody extends TeaModel {
         public Integer version;
 
         /**
-         * <p>The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.</p>
+         * <p>The version selection expression.</p>
          * 
          * <strong>example:</strong>
          * <p>^1.2.3</p>
@@ -245,13 +304,13 @@ public class CreateAgentResponseBody extends TeaModel {
 
     public static class CreateAgentResponseBodyAgent extends TeaModel {
         /**
-         * <p>The saved suite references. Official resources return the source and directory ID. The published artifact version is represented by PackageVersion.</p>
+         * <p>The associated expert suites.</p>
          */
         @NameInMap("ExpertSuites")
         public java.util.List<CreateAgentResponseBodyAgentExpertSuites> expertSuites;
 
         /**
-         * <p>The creation time, expressed as a timestamp in milliseconds.</p>
+         * <p>The time when the agent was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1780555634000</p>
@@ -260,7 +319,7 @@ public class CreateAgentResponseBody extends TeaModel {
         public Long gmtCreateTime;
 
         /**
-         * <p>The last modification time, expressed as a timestamp in milliseconds.</p>
+         * <p>The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1780555634000</p>
@@ -269,7 +328,13 @@ public class CreateAgentResponseBody extends TeaModel {
         public Long gmtModifiedTime;
 
         /**
-         * <p>The name of the agent.</p>
+         * <p>The default configurations of the agent after this save operation. Sessions and single-turn prompts can overwrite the settings by field.</p>
+         */
+        @NameInMap("InitialConfigOptions")
+        public CreateAgentResponseBodyAgentInitialConfigOptions initialConfigOptions;
+
+        /**
+         * <p>The agent name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent</p>
@@ -278,7 +343,7 @@ public class CreateAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The saved skill references. Official skills return a fixed PackageVersion after the agent is published.</p>
+         * <p>The associated skills.</p>
          */
         @NameInMap("Skills")
         public java.util.List<CreateAgentResponseBodyAgentSkills> skills;
@@ -310,6 +375,14 @@ public class CreateAgentResponseBody extends TeaModel {
         }
         public Long getGmtModifiedTime() {
             return this.gmtModifiedTime;
+        }
+
+        public CreateAgentResponseBodyAgent setInitialConfigOptions(CreateAgentResponseBodyAgentInitialConfigOptions initialConfigOptions) {
+            this.initialConfigOptions = initialConfigOptions;
+            return this;
+        }
+        public CreateAgentResponseBodyAgentInitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
         }
 
         public CreateAgentResponseBodyAgent setName(String name) {

@@ -11,13 +11,19 @@ public class RetrieveKnowledgePointsShrinkRequest extends TeaModel {
     public String focusObjectsShrink;
 
     /**
-     * <p>A list of 1 to 50 unique knowledge base IDs that restricts the search. If you omit this parameter, the operation discovers knowledge bases within the caller’s authorized scope. If you provide IDs, the operation checks access to each knowledge base and the entire request fails if the caller lacks access to any of them.</p>
+     * <p>The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.</p>
      */
     @NameInMap("KnowledgeBaseIds")
     public String knowledgeBaseIdsShrink;
 
     /**
-     * <p>The maximum number of hits across all knowledge bases. Default value: 10. Valid values: 1 to 50. This parameter does not specify the quota for each knowledge base or the page size.</p>
+     * <p>The types of knowledge points to include in the search. Specify 1 to 3 distinct types: <code>GRAPH</code> (knowledge graph), <code>WIKI</code> (wiki page), or <code>KNOWLEDGE_CONTENT</code> (knowledge content). If omitted, no type filter is applied. If you specify <code>FocusObjects</code>, the list must include <code>GRAPH</code>. The service returns results for a selected type only if it finds relevant matches of that type.</p>
+     */
+    @NameInMap("KnowledgePointTypes")
+    public String knowledgePointTypesShrink;
+
+    /**
+     * <p>The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -26,7 +32,7 @@ public class RetrieveKnowledgePointsShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The natural language question. The length cannot exceed 256 Unicode code points after leading and trailing whitespaces are removed.</p>
+     * <p>The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,6 +60,14 @@ public class RetrieveKnowledgePointsShrinkRequest extends TeaModel {
     }
     public String getKnowledgeBaseIdsShrink() {
         return this.knowledgeBaseIdsShrink;
+    }
+
+    public RetrieveKnowledgePointsShrinkRequest setKnowledgePointTypesShrink(String knowledgePointTypesShrink) {
+        this.knowledgePointTypesShrink = knowledgePointTypesShrink;
+        return this;
+    }
+    public String getKnowledgePointTypesShrink() {
+        return this.knowledgePointTypesShrink;
     }
 
     public RetrieveKnowledgePointsShrinkRequest setMaxResults(Integer maxResults) {

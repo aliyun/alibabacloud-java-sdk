@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgePointsResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</p>
+     * <p>The business error code. This field may be omitted on success. Failures follow the standard error response format.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -29,7 +29,7 @@ public class ListKnowledgePointsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</p>
+     * <p>The human-readable description of the business error. This field may be omitted on success. Include <code>RequestId</code> when troubleshooting a failure.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -38,7 +38,7 @@ public class ListKnowledgePointsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request. You can use the ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -107,7 +107,7 @@ public class ListKnowledgePointsResponseBody extends TeaModel {
 
     public static class ListKnowledgePointsResponseBodyDataKnowledgePoints extends TeaModel {
         /**
-         * <p>The read identifier of the current knowledge point. For GRAPH, it is the ID of the local graph entry node. For WIKI, it is the page ID. For KNOWLEDGE_CONTENT, it is the content ID. Use this value as is in the GetKnowledgePoint operation without parsing or concatenation.</p>
+         * <p>The read identifier of the current knowledge point. For GRAPH, it is the ID of the local graph entry node. For WIKI, it is the page ID. For KNOWLEDGE_CONTENT, it is the content ID. Use this value as is in GetKnowledgePoint without parsing or concatenation.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -125,30 +125,25 @@ public class ListKnowledgePointsResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain the details, call the GetKnowledgePoint operation.</p>
+         * <p>The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain the details, call GetKnowledgePoint.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales metrics and their associated order tables</p>
+         * <p>The sales amount metric and its associated order table.</p>
          */
         @NameInMap("Summary")
         public String summary;
 
         /**
-         * <p>The readable title of the knowledge point. For GRAPH, the name of the entry node is used.</p>
+         * <p>The readable title of the knowledge point. For GRAPH, the entry node name is used.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales</p>
+         * <p>Sales amount</p>
          */
         @NameInMap("Title")
         public String title;
 
         /**
-         * <p>The read category of the knowledge point. Valid values:</p>
-         * <ul>
-         * <li>GRAPH: local graph.</li>
-         * <li>WIKI: topic page.</li>
-         * <li>KNOWLEDGE_CONTENT: knowledge content.</li>
-         * </ul>
+         * <p>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -205,13 +200,13 @@ public class ListKnowledgePointsResponseBody extends TeaModel {
 
     public static class ListKnowledgePointsResponseBodyData extends TeaModel {
         /**
-         * <p>The summaries of the knowledge points that the current caller has permission to read on the current page. The KnowledgeBaseId, Type, and Id of each item can be directly used in the GetKnowledgePoint operation.</p>
+         * <p>The summaries of the knowledge points that the caller has permission to read on the current page. You can use the KnowledgeBaseId, Type, and Id of each item directly in GetKnowledgePoint.</p>
          */
         @NameInMap("KnowledgePoints")
         public java.util.List<ListKnowledgePointsResponseBodyDataKnowledgePoints> knowledgePoints;
 
         /**
-         * <p>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value returned in the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates that no more data is available. If the current page is empty but the cursor is not empty, continue querying.</p>
+         * <p>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value from the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates the end of the list. If the current page is empty but the cursor is not empty, continue querying.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>

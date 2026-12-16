@@ -11,7 +11,7 @@ public class ListDeploymentPackagesResponseBody extends TeaModel {
     public ListDeploymentPackagesResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>952795279527ab****</p>
@@ -60,7 +60,7 @@ public class ListDeploymentPackagesResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The error message recorded when the deployment package fails to be executed.</p>
+         * <p>The error message that is recorded when the deployment package fails to be executed.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -87,7 +87,7 @@ public class ListDeploymentPackagesResponseBody extends TeaModel {
         public String executor;
 
         /**
-         * <p>The ID of the deployment package. You can use this ID to call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation to obtain the details of the deployment package.</p>
+         * <p>The ID of the deployment package. You can call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation based on this ID to obtain the details of the deployment package.</p>
          * 
          * <strong>example:</strong>
          * <p>11111</p>
@@ -108,8 +108,8 @@ public class ListDeploymentPackagesResponseBody extends TeaModel {
          * <p>The current status of the deployment package. Valid values:</p>
          * <ul>
          * <li>0: The deployment package is ready.</li>
-         * <li>1: The deployment package is published.</li>
-         * <li>2: The deployment package failed to be published.</li>
+         * <li>1: The deployment package is deployed.</li>
+         * <li>2: The deployment package failed to be deployed.</li>
          * <li>6: The deployment package is rejected.</li>
          * </ul>
          * 
@@ -192,7 +192,7 @@ public class ListDeploymentPackagesResponseBody extends TeaModel {
 
     public static class ListDeploymentPackagesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of deployment packages.</p>
+         * <p>The list of returned deployment packages.</p>
          */
         @NameInMap("Deployments")
         public java.util.List<ListDeploymentPackagesResponseBodyDataDeployments> deployments;

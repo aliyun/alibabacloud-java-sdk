@@ -14,7 +14,7 @@ public class UpdateCalendarResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The updated version number.</p>
+     * <p>The updated version number. The version number increments by 1 after each successful update. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendarVersions">ListCalendarVersions</a> operation to query the version history.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

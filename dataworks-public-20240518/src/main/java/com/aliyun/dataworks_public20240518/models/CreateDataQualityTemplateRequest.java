@@ -14,7 +14,7 @@ public class CreateDataQualityTemplateRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The project ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -23,16 +23,12 @@ public class CreateDataQualityTemplateRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The Spec code for the detailed configuration of the rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration</a>.</p>
+     * <p>The detailed configuration spec code of the rule template. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>{
-     *     &quot;assertion&quot;: &quot;anomaly detection fro id_not_null_cnt&quot;,
-     *     &quot;id_not_null_cnt&quot;: {
-     *         &quot;query&quot;: &quot;SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \&quot;$[yyyymmdd-1]\&quot;;&quot;
-     *     },
-     *     &quot;identity&quot;: &quot;819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a&quot;
-     * }</p>
+     * <p>name: Order table row count check
+     * catalog: Data quality/Completeness
+     * assertion: &quot;row_count &gt; 0&quot;</p>
      */
     @NameInMap("Spec")
     public String spec;

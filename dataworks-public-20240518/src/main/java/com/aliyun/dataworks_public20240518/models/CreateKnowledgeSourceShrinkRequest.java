@@ -14,7 +14,7 @@ public class CreateKnowledgeSourceShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The data source configuration. This parameter is required when Type is set to DATA_SOURCE.</p>
+     * <p>The data source configuration. Required when Type is set to DATA_SOURCE.</p>
      */
     @NameInMap("DataSource")
     public String dataSourceShrink;
@@ -29,7 +29,7 @@ public class CreateKnowledgeSourceShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The document configuration. This parameter is required when Type is set to DOCUMENT.</p>
+     * <p>The document configuration. Required when Type is set to DOCUMENT.</p>
      */
     @NameInMap("Document")
     public String documentShrink;
@@ -55,13 +55,13 @@ public class CreateKnowledgeSourceShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The project configuration. This parameter is required when Type is set to PROJECT.</p>
+     * <p>The project configuration. Required when Type is set to PROJECT.</p>
      */
     @NameInMap("Project")
     public String projectShrink;
 
     /**
-     * <p>The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</p>
+     * <p>The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

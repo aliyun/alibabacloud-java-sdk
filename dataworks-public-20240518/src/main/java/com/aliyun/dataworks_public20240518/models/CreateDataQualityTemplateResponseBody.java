@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateDataQualityTemplateResponseBody extends TeaModel {
     /**
-     * <p>The unique identifier of the created rule template.</p>
+     * <p>The ID of the created rule template. If <code>identity</code> is specified in <code>Spec</code>, this identifier is returned. The format of a system-generated template ID is <code>USER_DEFINED:&lt;number&gt;</code>.</p>
      * 
      * <strong>example:</strong>
-     * <p>USER-DEFINED:2001</p>
+     * <p>USER_DEFINED:2001</p>
      */
     @NameInMap("Id")
     public String id;

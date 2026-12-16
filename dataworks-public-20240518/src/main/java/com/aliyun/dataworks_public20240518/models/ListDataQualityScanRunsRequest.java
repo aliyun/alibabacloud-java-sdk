@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataQualityScanRunsRequest extends TeaModel {
     /**
-     * <p>The earliest start time of the data quality monitoring run.</p>
+     * <p>The earliest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
@@ -14,7 +14,7 @@ public class ListDataQualityScanRunsRequest extends TeaModel {
     public Long createTimeFrom;
 
     /**
-     * <p>The latest start time of the data quality monitoring run.</p>
+     * <p>The latest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
@@ -32,10 +32,10 @@ public class ListDataQualityScanRunsRequest extends TeaModel {
     public Long dataQualityScanId;
 
     /**
-     * <p>The extension query filter. The following filter parameters are supported:</p>
+     * <p>Additional filters for the query. Supported filters:</p>
      * <ul>
-     * <li>TaskInstanceId: the scheduled task instance ID.</li>
-     * <li>RunNumber: the number of times the instance has run.</li>
+     * <li><code>TaskInstanceId</code>: the ID of the scheduled task instance.</li>
+     * <li><code>RunNumber</code>: the number of times the instance has run.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class ListDataQualityScanRunsRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of sort fields. Fields such as modification time and creation time are supported. The format is &quot;SortField+SortOrder(Desc/Asc)&quot;. The default value is Asc, which can be omitted. Valid values for the sort field:</p>
+     * <p>The list of sort fields. Fields such as modification time and creation time are supported. The format is sort field + sort order (Desc/Asc). The default value is Asc, which can be omitted. Valid values for the sort field:</p>
      * <ul>
      * <li>CreateTime (Desc/Asc)</li>
      * <li>Id (Desc/Asc)</li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCalendarVersionsRequest extends TeaModel {
     /**
-     * <p>The ID of the scheduling calendar.</p>
+     * <p>The ID of the scheduling calendar whose versions you want to query. You can obtain the ID from the <code>PagingInfo.Calendars[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars">ListCalendars</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

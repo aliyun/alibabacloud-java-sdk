@@ -111,7 +111,7 @@ public class GetFunctionResponseBody extends TeaModel {
          *                 &quot;name&quot;: &quot;Function_Name&quot;,
          *                 &quot;id&quot;: &quot;580667964888595XXXX&quot;,
          *                 &quot;script&quot;: {
-         *                     &quot;content&quot;: &quot;{  \&quot;uuid\&quot;: \&quot;580667964888595XXXX\&quot;,  \&quot;name\&quot;: \&quot;Function_Name\&quot;,  \&quot;datasource\&quot;: {    \&quot;type\&quot;: \&quot;odps\&quot;,    \&quot;name\&quot;: \&quot;odps_first\&quot;  },  \&quot;runtimeResource\&quot;: {    \&quot;resourceGroup\&quot;: \&quot;S_res_group_XXXX_XXXX\&quot;,    \&quot;resourceGroupId\&quot;: 6591XXXX  }}&quot;,
+         *                     &quot;content&quot;: &quot;{  &quot;uuid&quot;: &quot;580667964888595XXXX&quot;,  &quot;name&quot;: &quot;Function_Name&quot;,  &quot;datasource&quot;: {    &quot;type&quot;: &quot;odps&quot;,    &quot;name&quot;: &quot;odps_first&quot;  },  &quot;runtimeResource&quot;: {    &quot;resourceGroup&quot;: &quot;S_res_group_XXXX_XXXX&quot;,    &quot;resourceGroupId&quot;: 6591XXXX  }}&quot;,
          *                     &quot;path&quot;: &quot;XXX/OpenAPI/Function/Function_Name&quot;,
          *                     &quot;runtime&quot;: {
          *                         &quot;command&quot;: &quot;ODPS_FUNCTION&quot;

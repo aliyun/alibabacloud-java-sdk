@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecuteAdhocWorkflowInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The business date. The value is a timestamp.</p>
+     * <p>The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
@@ -16,8 +16,8 @@ public class ExecuteAdhocWorkflowInstanceShrinkRequest extends TeaModel {
     /**
      * <p>The project environment. Valid values:</p>
      * <ul>
-     * <li>Prod: production.</li>
-     * <li>Dev: development.</li>
+     * <li>Prod: Production.</li>
+     * <li>Dev: Development.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class ExecuteAdhocWorkflowInstanceShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The project ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

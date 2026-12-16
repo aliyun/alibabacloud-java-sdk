@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PromptAgentSessionResponseBody extends TeaModel {
     /**
-     * <p>The error message in the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
+     * <p>The error message of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;code&quot;: 400, &quot;errorCode&quot;: &quot;0x50000000001&quot;, &quot;message&quot;: &quot;not exist session&quot;, &quot;data&quot;: null}</p>
@@ -14,7 +14,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
     public Object error;
 
     /**
-     * <p>The ID passed by the requester, which is echoed back as is.</p>
+     * <p>The ID passed by the requester. This value is echoed back as is.</p>
      * 
      * <strong>example:</strong>
      * <p>631478864897630XXXX</p>
@@ -38,7 +38,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
     public PromptAgentSessionResponseBodyMeta meta;
 
     /**
-     * <p>The SSE method. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
+     * <p>The SSE method. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>session/update</p>
@@ -47,7 +47,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
     public String method;
 
     /**
-     * <p>The SSE parameters. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
+     * <p>The SSE params. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;sessionId&quot;:&quot;af4f5ef8-e8f5-481c-ad1f-94886c6c0aed&quot;,&quot;update&quot;:{&quot;sessionUpdate&quot;:&quot;agent_message_chunk&quot;,&quot;content&quot;:{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;hello world&quot;}}}</p>
@@ -56,7 +56,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
     public Object params;
 
     /**
-     * <p>The request ID of this API invocation, which is used to troubleshoot invocation issues.</p>
+     * <p>The request ID of this OpenAPI call. Use it to troubleshoot call failures.</p>
      * 
      * <strong>example:</strong>
      * <p>D5D70885-7CC7-594A-80C7-2EF1B00FFB4B</p>
@@ -65,7 +65,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result set of the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
+     * <p>The result set of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see <a href="https://agentclientprotocol.com/protocol/prompt-turn">https://agentclientprotocol.com/protocol/prompt-turn</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;stopReason&quot;:&quot;end_turn&quot;}</p>
@@ -188,7 +188,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
         public String eventType;
 
         /**
-         * <p>The prompt execution ID.</p>
+         * <p>The prompt execution identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>p1</p>
@@ -197,7 +197,7 @@ public class PromptAgentSessionResponseBody extends TeaModel {
         public String promptId;
 
         /**
-         * <p>The session ID.</p>
+         * <p>The session identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>79fea58a-45f5-45c6-9169-c59beac0d5b6</p>

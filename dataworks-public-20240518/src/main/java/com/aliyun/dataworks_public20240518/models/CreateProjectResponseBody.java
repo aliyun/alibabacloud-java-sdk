@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateProjectResponseBody extends TeaModel {
     /**
-     * <p>The ID of the DataWorks workspace created by this operation.</p>
+     * <p>The ID of the newly created workspace. After this operation returns, pass this value as the <code>Id</code> to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetProject">GetProject</a> and check <code>Project.Status</code> for the initialization result.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -14,8 +14,7 @@ public class CreateProjectResponseBody extends TeaModel {
     public Long id;
 
     /**
-     * <p>The ID of the DataWorks workspace created by this operation.
-     * Note: This field is deprecated. Use the Id field instead.</p>
+     * <p><strong>[Deprecated]</strong> The ID of the DataWorks workspace created in this request. Note: This field is deprecated. Use the Id field instead.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -25,7 +24,7 @@ public class CreateProjectResponseBody extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The request ID. Used for locating logs and troubleshooting issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AFBB799F-8578-51C5-A766-E922EDB8XXXX</p>

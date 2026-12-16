@@ -15,7 +15,7 @@ public class DeleteProjectMemberRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The ID of the DataWorks account. You can log on to the <a href="https://dataworks.console.aliyun.com/product/ms_menu">DataWorks console - Management Center</a>, select the workspace from which you want to remove the member, go to the <strong>Tenant Members and Roles</strong> page, and view the account ID of the member to be removed from the workspace.</p>
+     * <p>The account ID of the member to remove from the workspace. You can obtain this ID from <code>PagingInfo.ProjectMembers[].UserId</code> in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers">ListProjectMembers</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -11,7 +11,7 @@ public class ListParametersShrinkRequest extends TeaModel {
     public String idsShrink;
 
     /**
-     * <p>The list of parameter names.</p>
+     * <p>The list of full parameter names to query. Exact match by name.</p>
      */
     @NameInMap("Names")
     public String namesShrink;
@@ -44,7 +44,7 @@ public class ListParametersShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the workspace. You can call the ListProjects operation to obtain the workspace ID.</p>
+     * <p>The ID of the workspace to query. This parameter is required when Scope is set to Project. You can obtain the ID by calling the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -53,7 +53,7 @@ public class ListParametersShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The scope of the parameter. Default value: Project. Other types are not supported.</p>
+     * <p>The scope of the parameter. Default value: Project. Other types are not currently supported.</p>
      * 
      * <strong>example:</strong>
      * <p>Project</p>
@@ -62,7 +62,7 @@ public class ListParametersShrinkRequest extends TeaModel {
     public String scope;
 
     /**
-     * <p>The list of fields by which to sort the results. Supported fields include modification time and creation time. The format is &quot;SortField+SortOrder(Desc/Asc)&quot;. You can omit Asc. Valid values:</p>
+     * <p>The list of fields by which to sort the results. Fields such as modification time and creation time are supported. The format is SortField+SortOrder(Desc/Asc), where Asc can be omitted. Valid values for the sort field:</p>
      * <ul>
      * <li>ModifyTime (Desc/Asc)</li>
      * <li>CreateTime (Desc/Asc)</li>
@@ -76,11 +76,11 @@ public class ListParametersShrinkRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The parameter type. Valid values:</p>
+     * <p>The type of the parameter. Valid values:</p>
      * <ul>
-     * <li>PlainConstant: plaintext constant.</li>
-     * <li>SecretConstant: ciphertext constant.</li>
-     * <li>Variable: variable.</li>
+     * <li>PlainConstant: plaintext constant</li>
+     * <li>SecretConstant: ciphertext constant</li>
+     * <li>Variable: variable</li>
      * </ul>
      * 
      * <strong>example:</strong>

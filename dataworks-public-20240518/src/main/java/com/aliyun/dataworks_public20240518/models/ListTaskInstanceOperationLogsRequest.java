@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTaskInstanceOperationLogsRequest extends TeaModel {
     /**
-     * <p>The date of the operation, accurate to the day. The default value is the current day. You can query operation logs from the past 31 days. Specify the value as a timestamp.</p>
+     * <p>The date for which you want to query operation logs. Specify a UNIX timestamp in milliseconds. The query is performed on a daily basis. By default, the operation logs for the current day are queried. You can query operation logs from the past 31 days.</p>
      * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
@@ -14,7 +14,7 @@ public class ListTaskInstanceOperationLogsRequest extends TeaModel {
     public Long date;
 
     /**
-     * <p>The task instance ID.</p>
+     * <p>The ID of the task instance. You can obtain it from the <code>PagingInfo.TaskInstances[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

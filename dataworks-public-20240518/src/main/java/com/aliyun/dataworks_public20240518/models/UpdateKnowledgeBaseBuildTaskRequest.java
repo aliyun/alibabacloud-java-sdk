@@ -23,13 +23,13 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The input configuration that completely replaces the original input.</p>
+     * <p>The new input configuration that completely replaces the original input.</p>
      */
     @NameInMap("Input")
     public UpdateKnowledgeBaseBuildTaskRequestInput input;
 
     /**
-     * <p>The associated knowledge base.</p>
+     * <p>The ID of the knowledge base that the task belongs to.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,10 +48,10 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
     public String llmModel;
 
     /**
-     * <p>The new task name.</p>
+     * <p>The new name of the task.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sales Project Knowledge Building</p>
+     * <p>Sales Project Knowledge Build</p>
      */
     @NameInMap("Name")
     public String name;
@@ -82,7 +82,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The trigger configuration that completely replaces the original trigger.</p>
+     * <p>The new trigger configuration that completely replaces the original trigger.</p>
      */
     @NameInMap("Trigger")
     public UpdateKnowledgeBaseBuildTaskRequestTrigger trigger;
@@ -174,7 +174,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseBuildTaskRequestInputEntities extends TeaModel {
         /**
-         * <p>The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.</p>
+         * <p>The metadata entity ID returned by Data Map. The client must pass this value as is without concatenating database, schema, or table identifiers.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -183,7 +183,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
         public String entityId;
 
         /**
-         * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</p>
+         * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.</p>
          * 
          * <strong>example:</strong>
          * <p>TABLE</p>
@@ -222,7 +222,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
         public java.util.List<UpdateKnowledgeBaseBuildTaskRequestInputEntities> entities;
 
         /**
-         * <p>Required when building from document objects in this knowledge base. The list cannot be empty and must contain unique values. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.</p>
+         * <p>Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a document with Type=DOCUMENT in the current knowledge base. Do not mix this with SourceIds used for external connector synchronization scopes.</p>
          */
         @NameInMap("KnowledgeObjectIds")
         public java.util.List<String> knowledgeObjectIds;
@@ -234,13 +234,13 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
         public java.util.List<Long> projectIds;
 
         /**
-         * <p>The IDs of registered sources in this knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table.</p>
+         * <p>The IDs of registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.</p>
          */
         @NameInMap("SourceIds")
         public java.util.List<String> sourceIds;
 
         /**
-         * <p>The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</p>
+         * <p>The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</p>
          * 
          * <strong>example:</strong>
          * <p>upload-yaml-001</p>
@@ -297,7 +297,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseBuildTaskRequestRuntimeResource extends TeaModel {
         /**
-         * <p>The compute specifications of the Builder. Valid values: 4 to 16. If this parameter is omitted during creation, the valid value is 4. The read operation returns the valid value.</p>
+         * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -306,7 +306,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
         public Integer cu;
 
         /**
-         * <p>The DataWorks resource group ID used by the actual Builder node. The server validates that it is available in the workspace corresponding to the top-level ProjectId of the task.</p>
+         * <p>The DataWorks resource group ID used by the actual builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-001</p>
@@ -339,7 +339,7 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseBuildTaskRequestTrigger extends TeaModel {
         /**
-         * <p>The DataWorks scheduling cron expression. This parameter is provided only when Mode is set to PERIODIC.</p>
+         * <p>The DataWorks scheduling cron expression. This parameter is only provided when Mode is set to PERIODIC.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 2 * * ?</p>
@@ -348,13 +348,13 @@ public class UpdateKnowledgeBaseBuildTaskRequest extends TeaModel {
         public String cron;
 
         /**
-         * <p>Specifies whether periodic automatic triggering is enabled. This parameter is provided only when Mode is set to PERIODIC. This parameter does not indicate the instance status.</p>
+         * <p>Specifies whether to enable or disable periodic automatic triggering. This parameter is only provided when Mode is set to PERIODIC and does not indicate the instance status.</p>
          */
         @NameInMap("Enabled")
         public Boolean enabled;
 
         /**
-         * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</p>
+         * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Automatic creation of instances is not supported for manual nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>MANUAL</p>

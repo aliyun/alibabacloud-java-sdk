@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSecurityStrategyShrinkRequest extends TeaModel {
     /**
-     * <p>A client token to ensure request idempotence.</p>
+     * <p>The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.</p>
      * 
      * <strong>example:</strong>
      * <p>1AFAE64E-D1BE-432B-A9*****</p>
@@ -14,7 +14,7 @@ public class UpdateSecurityStrategyShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The policy content, which is constrained by the <code>SecurityStrategySchema</code>.</p>
+     * <p>The policy content. The content is constrained by SecurityStrategySchema.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Content")
@@ -24,7 +24,7 @@ public class UpdateSecurityStrategyShrinkRequest extends TeaModel {
      * <p><strong>The policy description.</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>Controls the security behavior of query results in the Data Analysis module</p>
+     * <p>Controls the security behavior of query results in the DataAnalysis module</p>
      */
     @NameInMap("Description")
     public String description;
@@ -43,13 +43,13 @@ public class UpdateSecurityStrategyShrinkRequest extends TeaModel {
      * <p><strong>The policy name.</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>Default data analysis policy</p>
+     * <p>Default DataAnalysis policy</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p><strong>A list of associated workspace IDs.</strong></p>
+     * <p><strong>The list of associated workspace IDs.</strong></p>
      */
     @NameInMap("Workspaces")
     public String workspacesShrink;

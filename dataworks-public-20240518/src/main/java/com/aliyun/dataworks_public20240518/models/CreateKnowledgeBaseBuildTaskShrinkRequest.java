@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKnowledgeBaseBuildTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The idempotency token for the creation request.</p>
+     * <p>The client token that is used to ensure the idempotence of the creation request.</p>
      * 
      * <strong>example:</strong>
      * <p>task-create-001</p>
@@ -32,14 +32,14 @@ public class CreateKnowledgeBaseBuildTaskShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies the input scope by selecting projects, entities, sources, or files based on the type.</p>
+     * <p>The input scope, which includes projects, entities, sources, or files selected based on the task type.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Input")
     public String inputShrink;
 
     /**
-     * <p>The ID of the knowledge base to which the task belongs.</p>
+     * <p>The ID of the knowledge base that the task belongs to.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -85,13 +85,13 @@ public class CreateKnowledgeBaseBuildTaskShrinkRequest extends TeaModel {
     public String runtimeResourceShrink;
 
     /**
-     * <p>The manual or periodic trigger configuration.</p>
+     * <p>The trigger configuration, which can be manual or periodic.</p>
      */
     @NameInMap("Trigger")
     public String triggerShrink;
 
     /**
-     * <p>The available build types.</p>
+     * <p>The supported build types.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

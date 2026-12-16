@@ -52,7 +52,7 @@ public class GetDataQualityScanRunLogResponseBody extends TeaModel {
         public String log;
 
         /**
-         * <p>The start offset of the next log segment. A value of -1 indicates that all logs have been read.</p>
+         * <p>The starting offset of the next log segment. A value of -1 indicates that all logs have been read.</p>
          * 
          * <strong>example:</strong>
          * <p>512000</p>

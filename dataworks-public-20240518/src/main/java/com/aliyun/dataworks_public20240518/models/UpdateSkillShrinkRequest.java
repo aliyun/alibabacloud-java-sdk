@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSkillShrinkRequest extends TeaModel {
     /**
-     * <p>The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.</p>
+     * <p>The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/skill.zip">https://example.com/skill.zip</a></p>
@@ -14,7 +14,7 @@ public class UpdateSkillShrinkRequest extends TeaModel {
     public String bundleUrl;
 
     /**
-     * <p>The Skill description.</p>
+     * <p>The description of the skill.</p>
      * 
      * <strong>example:</strong>
      * <p>Data analytics skill</p>
@@ -32,16 +32,16 @@ public class UpdateSkillShrinkRequest extends TeaModel {
     public Integer expectedVersion;
 
     /**
-     * <p>The extended metadata (key-value pairs).</p>
+     * <p>The extended metadata as key-value pairs.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;appId\&quot;:\&quot;APP_Q2SDWKIGFWNZTR68K1GQ\&quot;}</p>
+     * <p>{&quot;appId&quot;: &quot;APP_Q2SDWKIGFWNZTR68K1GQ&quot;}</p>
      */
     @NameInMap("Extra")
     public String extraShrink;
 
     /**
-     * <p>The name of the Skill to update.</p>
+     * <p>The name of the skill to update.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,10 +51,19 @@ public class UpdateSkillShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The SKILL.md body content. Mutually exclusive with BundleUrl.</p>
+     * <p>Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.</p>
      * 
      * <strong>example:</strong>
-     * <p>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
+     * <p>false</p>
+     */
+    @NameInMap("PublishImmediately")
+    public Boolean publishImmediately;
+
+    /**
+     * <p>The body of SKILL.md. Mutually exclusive with BundleUrl.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
      */
     @NameInMap("SkillMdOverride")
     public String skillMdOverride;
@@ -69,7 +78,7 @@ public class UpdateSkillShrinkRequest extends TeaModel {
     public String versionNote;
 
     /**
-     * <p>The visibility scope. The corresponding field is used based on the visibility level.</p>
+     * <p>The visibility scope. The corresponding fields are used based on the visibility level.</p>
      */
     @NameInMap("VisibilityScope")
     public String visibilityScopeShrink;
@@ -117,6 +126,14 @@ public class UpdateSkillShrinkRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public UpdateSkillShrinkRequest setPublishImmediately(Boolean publishImmediately) {
+        this.publishImmediately = publishImmediately;
+        return this;
+    }
+    public Boolean getPublishImmediately() {
+        return this.publishImmediately;
     }
 
     public UpdateSkillShrinkRequest setSkillMdOverride(String skillMdOverride) {

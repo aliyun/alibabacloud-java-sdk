@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateProjectRequest extends TeaModel {
     /**
-     * <p>An optional description of the workspace.</p>
+     * <p>The description of the workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>Financial analysis group project data development</p>
@@ -14,14 +14,7 @@ public class UpdateProjectRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the development environment. Valid values:</p>
-     * <ul>
-     * <li><p><code>true</code>: Enables the development environment for the workspace and isolates it from the production environment.</p>
-     * </li>
-     * <li><p><code>false</code>: Uses only the production environment.</p>
-     * </li>
-     * </ul>
-     * <p><strong>Important</strong>: You cannot disable the development environment after you enable it.</p>
+     * <p>Specifies whether to enable an independent development environment. Set this parameter to true to upgrade a workspace in basic mode to standard mode and enable an independent development environment. The development environment of a workspace in standard mode cannot be disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -30,17 +23,10 @@ public class UpdateProjectRequest extends TeaModel {
     public Boolean devEnvironmentEnabled;
 
     /**
-     * <p>Specifies whether to disable the development role, which grants permissions for workflow and code editing. Valid values:</p>
-     * <ul>
-     * <li><p><code>false</code>: Enables the development role. This is the default value.</p>
-     * </li>
-     * <li><p><code>true</code>: Disables the development role.</p>
-     * </li>
-     * </ul>
-     * <p><strong>Important</strong>: After you enable the development role (by setting this parameter to <code>false</code>), you cannot disable it.</p>
+     * <p>Specifies whether to disable the development role. Set this parameter to false to enable the development role, which allows users to edit workflows and code. After the development role is enabled, it cannot be disabled.</p>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>false</p>
      */
     @NameInMap("DevRoleDisabled")
     public Boolean devRoleDisabled;
@@ -55,8 +41,7 @@ public class UpdateProjectRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The ID of the DataWorks workspace. To find the workspace ID, log in to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace Management page.</p>
-     * <p>This parameter specifies the DataWorks workspace to use for the API call.</p>
+     * <p>The ID of the DataWorks workspace to update. You can obtain the ID from the PagingInfo.Projects[].Id field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -66,13 +51,7 @@ public class UpdateProjectRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>Specifies whether to enable task scheduling for Machine Learning Platform for AI (PAI). Valid values:</p>
-     * <ul>
-     * <li><p><code>true</code>: You can create PAI nodes in the DataWorks workspace and run them on a schedule.</p>
-     * </li>
-     * <li><p><code>false</code>: Disables task scheduling for PAI.</p>
-     * </li>
-     * </ul>
+     * <p>Specifies whether to enable Platform for AI (PAI) task scheduling. A value of true indicates that PAI task scheduling is enabled. A value of false indicates that PAI task scheduling is disabled. Before you enable this feature for the first time, PAI must be activated for the current DataWorks tenant.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -81,11 +60,11 @@ public class UpdateProjectRequest extends TeaModel {
     public Boolean paiTaskEnabled;
 
     /**
-     * <p>Specifies whether to enable or disable the workspace. Valid values:</p>
+     * <p>Disables or enables the workspace. Valid values:</p>
      * <ul>
-     * <li><p><code>Available</code>: Enables the workspace.</p>
+     * <li><p>Available: enables the workspace.</p>
      * </li>
-     * <li><p><code>Forbidden</code>: Disables the workspace.</p>
+     * <li><p>Forbidden: disables the workspace.</p>
      * </li>
      * </ul>
      * 

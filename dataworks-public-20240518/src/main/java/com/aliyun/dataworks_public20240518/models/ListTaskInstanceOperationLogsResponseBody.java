@@ -42,8 +42,7 @@ public class ListTaskInstanceOperationLogsResponseBody extends TeaModel {
 
     public static class ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs extends TeaModel {
         /**
-         * <p>The time when the operation log was generated.</p>
-         * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The time when the operation was performed. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -79,7 +78,7 @@ public class ListTaskInstanceOperationLogsResponseBody extends TeaModel {
         public Long taskInstanceId;
 
         /**
-         * <p>The account ID of the user who performed the operation.</p>
+         * <p>The ID of the account that performed the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -160,7 +159,7 @@ public class ListTaskInstanceOperationLogsResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of operation logs for the task instance on the specified date.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

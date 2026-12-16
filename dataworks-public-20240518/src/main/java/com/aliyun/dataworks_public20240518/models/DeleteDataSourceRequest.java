@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDataSourceRequest extends TeaModel {
     /**
-     * <p>The data source ID.</p>
+     * <p>The ID of the data source to delete. Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources">ListDataSources</a> operation and obtain the data source ID of the corresponding environment from <code>PagingInfo.DataSources[].DataSource[].Id</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

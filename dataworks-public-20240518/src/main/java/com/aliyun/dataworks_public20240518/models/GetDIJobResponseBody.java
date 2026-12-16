@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetDIJobResponseBody extends TeaModel {
     /**
-     * <p>The pagination information.</p>
+     * <p>The configuration details of the synchronization task.</p>
      */
     @NameInMap("PagingInfo")
     public GetDIJobResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>C99E2BE6-9DEA-5C2E-8F51-1DDCFEADE490</p>
@@ -67,7 +67,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoJobSettingsColumnDataTypeSettings extends TeaModel {
         /**
-         * <p>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.</p>
+         * <p>The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.</p>
          * 
          * <strong>example:</strong>
          * <p>text</p>
@@ -76,7 +76,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String destinationDataType;
 
         /**
-         * <p>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.</p>
+         * <p>The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.</p>
          * 
          * <strong>example:</strong>
          * <p>bigint</p>
@@ -112,7 +112,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <p>The synchronization type that requires periodic scheduling. Valid values:</p>
          * <ul>
          * <li>Full: full data synchronization.</li>
-         * <li>OfflineIncremental: batch incremental synchronization.</li>
+         * <li>OfflineIncremental: batch incremental data synchronization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <ul>
          * <li>Ignore: ignores the DDL statement.</li>
          * <li>Critical: reports an error.</li>
-         * <li>Normal: processes the DDL statement normally.</li>
+         * <li>Normal: handles the DDL statement normally.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoJobSettingsRuntimeSettings extends TeaModel {
         /**
-         * <p>The setting name. Valid values:</p>
+         * <p>The name of the setting. Valid values:</p>
          * <ul>
          * <li>src.offline.datasource.max.connection: the maximum number of connections to the source for batch tasks.</li>
          * <li>dst.offline.truncate: specifies whether to truncate the destination table.</li>
@@ -228,7 +228,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The setting value.</p>
+         * <p>The value of the setting.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -275,10 +275,14 @@ public class GetDIJobResponseBody extends TeaModel {
          * <li>Holo2Holo</li>
          * </ol>
          * <ul>
-         * <li>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</li>
-         * <li>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).</li>
-         * <li>writeMode: the method used to write data to Hologres. Valid values: replay and insert.</li>
-         * <li>dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay, insert, and ignore.</li>
+         * <li><p>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</p>
+         * </li>
+         * <li><p>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).</p>
+         * </li>
+         * <li><p>writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).</p>
+         * </li>
+         * <li><p>dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -411,7 +415,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public Double requestedCu;
 
         /**
-         * <p>The name of the data integration resource group used for real-time tasks.</p>
+         * <p>The name of the data integration resource group used by the real-time task.</p>
          * 
          * <strong>example:</strong>
          * <p>di_resourcegroup_v1</p>
@@ -498,7 +502,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSettings realtimeResourceSettings;
 
         /**
-         * <p>The scheduling resource.</p>
+         * <p>The scheduling resources.</p>
          */
         @NameInMap("ScheduleResourceSettings")
         public GetDIJobResponseBodyPagingInfoResourceSettingsScheduleResourceSettings scheduleResourceSettings;
@@ -713,7 +717,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String ruleActionType;
 
         /**
-         * <p>The rule name. The rule name must be unique when the action type and the target type of the action are the same.</p>
+         * <p>The name of the rule. The rule name must be unique when the action type and the target type of the action are the same.</p>
          * 
          * <strong>example:</strong>
          * <p>rename_rule_1</p>
@@ -827,7 +831,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <li>Rename rule (Rename)</li>
          * </ol>
          * <ul>
-         * <li>Example: {&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot;}</li>
+         * <li>Example: {&quot;expression&quot;:&quot;${srcDatasourceName}_${srcDatabaseName}_0922&quot; }</li>
          * <li>expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).</li>
          * </ul>
          * <ol start="2">
@@ -836,9 +840,9 @@ public class GetDIJobResponseBody extends TeaModel {
          * <ul>
          * <li>Example: {&quot;columns&quot;:[{&quot;columnName&quot;:&quot;my_add_column&quot;,&quot;columnValueType&quot;:&quot;Constant&quot;,&quot;columnValue&quot;:&quot;123&quot;}]}</li>
          * <li>If not specified, the default rule is to add no columns and perform no replication.</li>
-         * <li>columnName: the name of the appended column.</li>
-         * <li>columnValueType: the value type of the appended column. Valid values: Constant and Variable.</li>
-         * <li>columnValue: the value of the appended column. When columnValueType is Constant, the value is a custom constant of the String type. When columnValueType is Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</li>
+         * <li>columnName: the name of the added column.</li>
+         * <li>columnValueType: the value type of the added column. Valid values: Constant and Variable.</li>
+         * <li>columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</li>
          * </ul>
          * <ol start="3">
          * <li>Specify the primary key column names for the destination table (DefinePrimaryKey)</li>
@@ -847,7 +851,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <li>Example: {&quot;columns&quot;:[&quot;ukcolumn1&quot;,&quot;ukcolumn2&quot;]}</li>
          * <li>If not specified, the source primary key columns are used by default.</li>
          * <li>When the destination is an existing table: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
-         * <li>When the destination is a table to be created automatically: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
+         * <li>When the destination uses automatic table creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
          * </ul>
          * <ol start="4">
          * <li>DML handling rule (HandleDml)</li>
@@ -857,15 +861,15 @@ public class GetDIJobResponseBody extends TeaModel {
          * {&quot;dmlPolicies&quot;:[{&quot;dmlType&quot;:&quot;Delete&quot;,&quot;dmlAction&quot;:&quot;Filter&quot;,&quot;filterCondition&quot;:&quot;id &gt; 1&quot;}]}</li>
          * <li>If not specified, the default rule is Normal for Insert, Update, and Delete.</li>
          * <li>dmlType: the DML operations type. Valid values: Insert, Update, and Delete.</li>
-         * <li>dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</li>
-         * <li>filterCondition: the DML filter condition, used when dmlAction is Filter.</li>
+         * <li>dmlAction: the DML handling policy. Valid values: Normal (normal handling), Ignore (ignore), Filter (conditional normal handling, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</li>
+         * <li>filterCondition: the DML filter condition, used when dmlAction is set to Filter.</li>
          * </ul>
          * <ol start="5">
          * <li>Incremental condition (DefineIncrementalCondition)</li>
          * </ol>
          * <ul>
          * <li>Example:
-         * {&quot;where&quot;:&quot;id &gt; 0&quot;}</li>
+         * {&quot;where&quot;:&quot;id &gt; 0&quot;} </li>
          * <li>Specifies the incremental filter condition.</li>
          * </ul>
          * <ol start="6">
@@ -874,14 +878,14 @@ public class GetDIJobResponseBody extends TeaModel {
          * <ul>
          * <li>Example:
          * {&quot;cronExpress&quot;:&quot; * * * * * *&quot;, &quot;cycleType&quot;:&quot;1&quot;}</li>
-         * <li>Specifies the scheduling parameters for the scheduled task.</li>
+         * <li>Specifies the scheduling parameters for the periodic task.</li>
          * </ul>
          * <ol start="7">
          * <li>Specify the partition key (DefinePartitionKey)</li>
          * </ol>
          * <ul>
          * <li>Example:
-         * {&quot;columns&quot;:[&quot;id&quot;]}</li>
+         * {&quot;columns&quot;:[&quot;id&quot;]} </li>
          * <li>Specifies the partition key.</li>
          * </ul>
          * 
@@ -892,7 +896,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String ruleExpression;
 
         /**
-         * <p>The rule name. The rule name must be unique under a specific combination of action type and target type.</p>
+         * <p>The name of the rule. The rule name must be unique under a specific combination of action type and target type.</p>
          * 
          * <strong>example:</strong>
          * <p>rename_rule_1</p>
@@ -989,7 +993,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String destinationDataSourceType;
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>32601</p>
@@ -998,7 +1002,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The task name.</p>
+         * <p>The name of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>imp_ods_dms_det_dealer_info_df</p>
@@ -1013,14 +1017,15 @@ public class GetDIJobResponseBody extends TeaModel {
         public GetDIJobResponseBodyPagingInfoJobSettings jobSettings;
 
         /**
-         * <p>The task status. Valid values:</p>
+         * <p>The status of the task.
+         * Synchronization status. Valid values:</p>
          * <ul>
-         * <li>Finished: the task ran successfully and has finished.</li>
-         * <li>Failed: the task failed to run.</li>
-         * <li>Running: the task is running.</li>
-         * <li>Initialized: the task is initialized but not started.</li>
-         * <li>Stopping: the task is being stopped.</li>
-         * <li>Stop: the task is stopped.</li>
+         * <li>Finished: The task is completed successfully.</li>
+         * <li>Failed: The task failed.</li>
+         * <li>Running: The task is running.</li>
+         * <li>Initialized: The task is initialized but not started.</li>
+         * <li>Stopping: The task is being stopped.</li>
+         * <li>Stop: The task is stopped.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1032,9 +1037,12 @@ public class GetDIJobResponseBody extends TeaModel {
         /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li>DatabaseRealtimeMigration: performs stream synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.</li>
-         * <li>DatabaseOfflineMigration: performs batch synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.</li>
-         * <li>SingleTableRealtimeMigration: performs stream synchronization for a single source table.</li>
+         * <li><p>DatabaseRealtimeMigration: real-time synchronization for the entire database. Synchronizes multiple tables from multiple source databases in streaming mode. Supports full data only, incremental data only, or both full and incremental data.</p>
+         * </li>
+         * <li><p>DatabaseOfflineMigration: batch synchronization for the entire database. Synchronizes multiple tables from multiple source databases in batch mode. Supports full data only, incremental data only, or both full and incremental data.</p>
+         * </li>
+         * <li><p>SingleTableRealtimeMigration: real-time synchronization for a single table. Synchronizes a single source table in streaming mode.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1046,11 +1054,11 @@ public class GetDIJobResponseBody extends TeaModel {
         /**
          * <p>The synchronization type. Valid values:</p>
          * <ul>
-         * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization (real-time synchronization for the entire database).</li>
-         * <li>RealtimeIncremental: real-time incremental synchronization (real-time synchronization for a single table).</li>
+         * <li>FullAndRealtimeIncremental: full and real-time incremental data synchronization (real-time synchronization for the entire database).</li>
+         * <li>RealtimeIncremental: real-time incremental data synchronization (real-time synchronization for a single table).</li>
          * <li>Full: full data synchronization (batch synchronization for the entire database).</li>
-         * <li>OfflineIncremental: batch incremental synchronization (batch synchronization for the entire database).</li>
-         * <li>FullAndOfflineIncremental: full and batch incremental synchronization (batch synchronization for the entire database).</li>
+         * <li>OfflineIncremental: batch incremental data synchronization (batch synchronization for the entire database).</li>
+         * <li>FullAndOfflineIncremental: full and batch incremental data synchronization (batch synchronization for the entire database).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1060,7 +1068,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String migrationType;
 
         /**
-         * <p>The task owner.</p>
+         * <p>The owner of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>3726346</p>
@@ -1070,7 +1078,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
         /**
          * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</p>
-         * <p>This parameter specifies the DataWorks workspace used for this API call.</p>
+         * <p>This parameter specifies the DataWorks workspace for the current API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>98330</p>
@@ -1100,7 +1108,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String sourceDataSourceType;
 
         /**
-         * <p>The list of synchronization object transformation mappings. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.</p>
+         * <p>The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.</p>
          * <blockquote>
          * <p>[
          *   {
@@ -1146,7 +1154,7 @@ public class GetDIJobResponseBody extends TeaModel {
          *     &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;,
          *     &quot;RuleActionType&quot;:&quot;Rename&quot;,
          *     &quot;RuleTargetType&quot;:&quot;Schema&quot;,
-         *     &quot;RuleExpression&quot;:&quot;{\&quot;expression\&quot;:\&quot;${srcDatasoureName}_${srcDatabaseName}\&quot;}&quot;
+         *     &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot;
          *   }
          * ]</p>
          * </blockquote>

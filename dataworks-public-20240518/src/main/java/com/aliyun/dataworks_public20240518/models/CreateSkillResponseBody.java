@@ -42,13 +42,13 @@ public class CreateSkillResponseBody extends TeaModel {
 
     public static class CreateSkillResponseBodySkillVisibilityScope extends TeaModel {
         /**
-         * <p>The IDs of the projects in which the skill is visible.</p>
+         * <p>The list of visible project IDs.</p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<String> projectIds;
 
         /**
-         * <p>The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.</p>
+         * <p>The list of visible user IDs. This field applies when <code>Visibility</code> is set to <code>USER</code>.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -78,7 +78,7 @@ public class CreateSkillResponseBody extends TeaModel {
 
     public static class CreateSkillResponseBodySkill extends TeaModel {
         /**
-         * <p>The body of the SKILL.md file.</p>
+         * <p>The body of SKILL.md.</p>
          * 
          * <strong>example:</strong>
          * <hr>
@@ -91,7 +91,7 @@ public class CreateSkillResponseBody extends TeaModel {
         public String body;
 
         /**
-         * <p>The ID of the creator.</p>
+         * <p>The creator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -100,7 +100,7 @@ public class CreateSkillResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The description of the skill.</p>
+         * <p>The skill description.</p>
          * 
          * <strong>example:</strong>
          * <p>Data analytics skill</p>
@@ -109,7 +109,7 @@ public class CreateSkillResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time (UNIX timestamp in milliseconds).</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class CreateSkillResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The update time in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -138,13 +138,49 @@ public class CreateSkillResponseBody extends TeaModel {
         public String modifierId;
 
         /**
-         * <p>The name of the skill.</p>
+         * <p>The skill name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-skill</p>
          */
         @NameInMap("Name")
         public String name;
+
+        /**
+         * <p>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <code>PublishImmediately</code> is <code>true</code> and publishing succeeds, this field contains the version saved by this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("PublishedVersion")
+        public Integer publishedVersion;
+
+        /**
+         * <p>The stable resource identifier of the skill.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>skill_mj7a4p2x9k3q</p>
+         */
+        @NameInMap("SkillId")
+        public String skillId;
+
+        /**
+         * <p>The integer definition version saved in this request. This value can be used as ExpectedVersion for concurrency control in subsequent updates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("SkillVersion")
+        public Integer skillVersion;
+
+        /**
+         * <p>The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check this status together with SkillVersion and PublishedVersion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PUBLISHED</p>
+         */
+        @NameInMap("Status")
+        public String status;
 
         /**
          * <p>The visibility level.</p>
@@ -220,6 +256,38 @@ public class CreateSkillResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public CreateSkillResponseBodySkill setPublishedVersion(Integer publishedVersion) {
+            this.publishedVersion = publishedVersion;
+            return this;
+        }
+        public Integer getPublishedVersion() {
+            return this.publishedVersion;
+        }
+
+        public CreateSkillResponseBodySkill setSkillId(String skillId) {
+            this.skillId = skillId;
+            return this;
+        }
+        public String getSkillId() {
+            return this.skillId;
+        }
+
+        public CreateSkillResponseBodySkill setSkillVersion(Integer skillVersion) {
+            this.skillVersion = skillVersion;
+            return this;
+        }
+        public Integer getSkillVersion() {
+            return this.skillVersion;
+        }
+
+        public CreateSkillResponseBodySkill setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
         public CreateSkillResponseBodySkill setVisibility(String visibility) {

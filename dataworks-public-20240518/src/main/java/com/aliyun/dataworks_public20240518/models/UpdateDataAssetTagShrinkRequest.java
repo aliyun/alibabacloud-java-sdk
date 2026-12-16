@@ -30,7 +30,7 @@ public class UpdateDataAssetTagShrinkRequest extends TeaModel {
     public String managersShrink;
 
     /**
-     * <p>The list of tag values.</p>
+     * <p>The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.</p>
      */
     @NameInMap("Values")
     public String valuesShrink;

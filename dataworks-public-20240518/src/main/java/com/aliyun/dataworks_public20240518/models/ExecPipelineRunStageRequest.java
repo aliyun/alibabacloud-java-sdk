@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecPipelineRunStageRequest extends TeaModel {
     /**
-     * <p>The code of the stage in the deployment pipeline. For the specific value, refer to the return values of the GetPipelineRun operation.</p>
+     * <p>The code of the deployment pipeline stage. For more information, see the response of the GetPipelineRun operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,6 +34,15 @@ public class ExecPipelineRunStageRequest extends TeaModel {
     @NameInMap("ProjectId")
     public Long projectId;
 
+    /**
+     * <p>Specifies whether to skip the DeleteNode stage. A value of true indicates that the deletion is skipped and the node is retained. A value of false or no value indicates that the original logic is executed. This parameter takes effect only for the DeleteNode stage.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("Skip")
+    public Boolean skip;
+
     public static ExecPipelineRunStageRequest build(java.util.Map<String, ?> map) throws Exception {
         ExecPipelineRunStageRequest self = new ExecPipelineRunStageRequest();
         return TeaModel.build(map, self);
@@ -61,6 +70,14 @@ public class ExecPipelineRunStageRequest extends TeaModel {
     }
     public Long getProjectId() {
         return this.projectId;
+    }
+
+    public ExecPipelineRunStageRequest setSkip(Boolean skip) {
+        this.skip = skip;
+        return this;
+    }
+    public Boolean getSkip() {
+        return this.skip;
     }
 
 }

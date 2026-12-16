@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateProjectRoleRequest extends TeaModel {
     /**
-     * <p>A reserved field.</p>
+     * <p>Reserved field.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -14,7 +14,7 @@ public class UpdateProjectRoleRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The unique identifier of the custom role.</p>
+     * <p>The identifier of the custom role in the target workspace. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles">ListProjectRoles</a> operation and obtain the value from <code>PagingInfo.ProjectRoles[].Code</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,15 +24,15 @@ public class UpdateProjectRoleRequest extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of DataWorks module permissions.</p>
+     * <p>The list of DataWorks module permissions to update. For each item, specify the module identifier <code>ModuleId</code> and the permission type <code>PermissionType</code>.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ModulePermissions")
     public java.util.List<UpdateProjectRoleRequestModulePermissions> modulePermissions;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</p>
-     * <p>This parameter specifies the DataWorks workspace for this API invocation.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace management page to obtain the ID.</p>
+     * <p>This parameter specifies the DataWorks workspace used for this API call.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,17 +80,17 @@ public class UpdateProjectRoleRequest extends TeaModel {
 
     public static class UpdateProjectRoleRequestModulePermissions extends TeaModel {
         /**
-         * <p>The DataWorks module ID. Valid values:</p>
+         * <p>The DataWorks module IDs are as follows:</p>
          * <ul>
          * <li>2: HoloStudio</li>
          * <li>3: StreamStudio</li>
-         * <li>4: Deploy Management</li>
-         * <li>6: Data Protection Umbrella</li>
+         * <li>4: Deployment</li>
+         * <li>6: Data Security Guard</li>
          * <li>7: Data Map</li>
          * <li>8: DataService Studio</li>
          * <li>9: Data Integration</li>
          * <li>10: Data Modeling (DataBlau DDM)</li>
-         * <li>11: Data Studio</li>
+         * <li>11: DataStudio</li>
          * <li>12: Data Quality</li>
          * <li>13: Data Governance Center</li>
          * <li>14: Operation Center</li>

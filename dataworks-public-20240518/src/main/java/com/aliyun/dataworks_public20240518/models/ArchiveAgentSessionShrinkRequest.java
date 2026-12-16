@@ -23,7 +23,7 @@ public class ArchiveAgentSessionShrinkRequest extends TeaModel {
     public String jsonrpc;
 
     /**
-     * <p>The session operation parameters. The parameters are serialized as a JSON object and submitted as a form field. The parameters must include SessionId.</p>
+     * <p>The session operation parameters. Serialize the parameters as a JSON object and submit them as a form field. The parameters must include SessionId.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Params")

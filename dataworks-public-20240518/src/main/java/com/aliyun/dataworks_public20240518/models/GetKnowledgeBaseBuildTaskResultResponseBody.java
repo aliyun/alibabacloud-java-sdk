@@ -20,7 +20,7 @@ public class GetKnowledgeBaseBuildTaskResultResponseBody extends TeaModel {
     public GetKnowledgeBaseBuildTaskResultResponseBodyData data;
 
     /**
-     * <p>The error message returned when the request fails.</p>
+     * <p>The security error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid</p>
@@ -29,7 +29,7 @@ public class GetKnowledgeBaseBuildTaskResultResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
+     * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -90,7 +90,7 @@ public class GetKnowledgeBaseBuildTaskResultResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseBuildTaskResultResponseBodyData extends TeaModel {
         /**
-         * <p>The temporary Object Storage Service (OSS) download URL issued to the current caller when this operation is called. The URL is not stored.</p>
+         * <p>The short-term Object Storage Service (OSS) download URL issued to the current caller for GET requests. This URL is not persisted.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></p>
@@ -99,7 +99,7 @@ public class GetKnowledgeBaseBuildTaskResultResponseBody extends TeaModel {
         public String downloadUrl;
 
         /**
-         * <p>The validity period of the download URL, in seconds. Request a new URL after it expires.</p>
+         * <p>The validity period of the download URL, in seconds. Retrieve a new URL after the current one expires.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>

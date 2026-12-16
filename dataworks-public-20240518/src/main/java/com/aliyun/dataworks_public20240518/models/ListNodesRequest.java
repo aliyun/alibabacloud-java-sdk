@@ -7,7 +7,7 @@ public class ListNodesRequest extends TeaModel {
     /**
      * <p>The ID of the container. This parameter is used as a filter condition to query nodes in a specified container. If you do not specify this parameter, leave it empty. This parameter is independent of the ResourceGroupId parameter.</p>
      * <blockquote>
-     * <p>Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. <strong>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
+     * <p>Notice: The data type of this parameter is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK</strong>. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,6 +24,15 @@ public class ListNodesRequest extends TeaModel {
      */
     @NameInMap("Name")
     public String name;
+
+    /**
+     * <p>The field by which to sort nodes. Valid values: CreateTime and ModifyTime. Nodes are sorted in descending order based on the specified field. If you do not specify this parameter, nodes are sorted by creation time by default.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ModifyTime</p>
+     */
+    @NameInMap("OrderBy")
+    public String orderBy;
 
     /**
      * <p>The page number of the requested data.</p>
@@ -44,7 +53,16 @@ public class ListNodesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID.</p>
+     * <p>The full path of the directory. Only direct child nodes in the directory are returned. To query the root directory, set this parameter to /. To query a subdirectory, set this parameter to the full path of the subdirectory. The Path and ContainerId parameters are mutually exclusive.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Business flow/Order analysis</p>
+     */
+    @NameInMap("Path")
+    public String path;
+
+    /**
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,11 +74,11 @@ public class ListNodesRequest extends TeaModel {
     /**
      * <p>The scheduling type. This parameter is used as a filter condition. Valid values: </p>
      * <ul>
-     * <li><p>Normal: The node runs as expected.</p>
+     * <li><p>Normal: The node runs normally.</p>
      * </li>
-     * <li><p>Pause: The node is paused, and the execution of its downstream nodes is blocked.</p>
+     * <li><p>Pause: The node is paused, and the execution of downstream nodes that depend on the current node is blocked.</p>
      * </li>
-     * <li><p>Skip: The node is set to dry run. The system directly returns a success response with an execution duration of 0 seconds. This does not block the execution of downstream nodes or consume resources.</p>
+     * <li><p>Skip: The node is set to dry run. The system directly returns a success response with an execution duration of 0 seconds. The execution of downstream nodes is not blocked, and no resources are consumed.</p>
      * </li>
      * </ul>
      * 
@@ -75,7 +93,7 @@ public class ListNodesRequest extends TeaModel {
      * <ul>
      * <li><p>Allowed: The node can be rerun regardless of whether it is successfully run or fails to run.</p>
      * </li>
-     * <li><p>FailureAllowed: The node can be rerun only after it fails to run.</p>
+     * <li><p>FailureAllowed: The node cannot be rerun after it is successfully run, but can be rerun after it fails to run.</p>
      * </li>
      * <li><p>Denied: The node cannot be rerun regardless of whether it is successfully run or fails to run.</p>
      * </li>
@@ -125,6 +143,14 @@ public class ListNodesRequest extends TeaModel {
         return this.name;
     }
 
+    public ListNodesRequest setOrderBy(String orderBy) {
+        this.orderBy = orderBy;
+        return this;
+    }
+    public String getOrderBy() {
+        return this.orderBy;
+    }
+
     public ListNodesRequest setPageNumber(Integer pageNumber) {
         this.pageNumber = pageNumber;
         return this;
@@ -139,6 +165,14 @@ public class ListNodesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListNodesRequest setPath(String path) {
+        this.path = path;
+        return this;
+    }
+    public String getPath() {
+        return this.path;
     }
 
     public ListNodesRequest setProjectId(Long projectId) {

@@ -45,7 +45,7 @@ public class UpdateAgentResponseBody extends TeaModel {
          * <p>The suite description of the bound version.</p>
          * 
          * <strong>example:</strong>
-         * <p>Data analytics expert capability collection</p>
+         * <p>Data analytics expert capability set</p>
          */
         @NameInMap("Description")
         public String description;
@@ -78,7 +78,7 @@ public class UpdateAgentResponseBody extends TeaModel {
         public String semanticVersion;
 
         /**
-         * <p>The source of the expert suite.</p>
+         * <p>The expert suite source.</p>
          * 
          * <strong>example:</strong>
          * <p>OFFICIAL</p>
@@ -87,7 +87,7 @@ public class UpdateAgentResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The ID of the expert suite.</p>
+         * <p>The expert suite ID.</p>
          * 
          * <strong>example:</strong>
          * <p>suite_example</p>
@@ -184,6 +184,65 @@ public class UpdateAgentResponseBody extends TeaModel {
 
     }
 
+    public static class UpdateAgentResponseBodyAgentInitialConfigOptions extends TeaModel {
+        /**
+         * <p>The default execution mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>plan</p>
+         */
+        @NameInMap("Mode")
+        public String mode;
+
+        /**
+         * <p>The default model identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         */
+        @NameInMap("Model")
+        public String model;
+
+        /**
+         * <p>The default reasoning effort.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
+         */
+        @NameInMap("ReasoningEffort")
+        public String reasoningEffort;
+
+        public static UpdateAgentResponseBodyAgentInitialConfigOptions build(java.util.Map<String, ?> map) throws Exception {
+            UpdateAgentResponseBodyAgentInitialConfigOptions self = new UpdateAgentResponseBodyAgentInitialConfigOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateAgentResponseBodyAgentInitialConfigOptions setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public UpdateAgentResponseBodyAgentInitialConfigOptions setModel(String model) {
+            this.model = model;
+            return this;
+        }
+        public String getModel() {
+            return this.model;
+        }
+
+        public UpdateAgentResponseBodyAgentInitialConfigOptions setReasoningEffort(String reasoningEffort) {
+            this.reasoningEffort = reasoningEffort;
+            return this;
+        }
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+    }
+
     public static class UpdateAgentResponseBodyAgentSkills extends TeaModel {
         /**
          * <p>The name of the bound custom skill.</p>
@@ -204,7 +263,7 @@ public class UpdateAgentResponseBody extends TeaModel {
         public String skillId;
 
         /**
-         * <p>The source of the skill.</p>
+         * <p>The skill source.</p>
          * 
          * <strong>example:</strong>
          * <p>OFFICIAL</p>
@@ -294,7 +353,7 @@ public class UpdateAgentResponseBody extends TeaModel {
         public java.util.List<UpdateAgentResponseBodyAgentExpertSuites> expertSuites;
 
         /**
-         * <p>The time when the agent was created. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The agent creation time. It is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1780555634000</p>
@@ -303,7 +362,7 @@ public class UpdateAgentResponseBody extends TeaModel {
         public Long gmtCreateTime;
 
         /**
-         * <p>The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The last time the agent was modified. It is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1780555634000</p>
@@ -312,7 +371,13 @@ public class UpdateAgentResponseBody extends TeaModel {
         public Long gmtModifiedTime;
 
         /**
-         * <p>The name of the agent.</p>
+         * <p>The default configurations of the agent after the current save operation. Sessions and single-turn prompts can overwrite these settings by field.</p>
+         */
+        @NameInMap("InitialConfigOptions")
+        public UpdateAgentResponseBodyAgentInitialConfigOptions initialConfigOptions;
+
+        /**
+         * <p>The agent name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent</p>
@@ -361,6 +426,14 @@ public class UpdateAgentResponseBody extends TeaModel {
         }
         public Long getGmtModifiedTime() {
             return this.gmtModifiedTime;
+        }
+
+        public UpdateAgentResponseBodyAgent setInitialConfigOptions(UpdateAgentResponseBodyAgentInitialConfigOptions initialConfigOptions) {
+            this.initialConfigOptions = initialConfigOptions;
+            return this;
+        }
+        public UpdateAgentResponseBodyAgentInitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
         }
 
         public UpdateAgentResponseBodyAgent setName(String name) {

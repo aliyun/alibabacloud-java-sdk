@@ -62,9 +62,9 @@ public class ListProjectMembersResponseBody extends TeaModel {
         /**
          * <p>The type of the workspace role. Valid values:</p>
          * <ul>
-         * <li><p>UserCustom: Custom role.</p>
+         * <li><p>UserCustom: custom role.</p>
          * </li>
-         * <li><p>System: System role.</p>
+         * <li><p>System: system role.</p>
          * </li>
          * </ul>
          * 
@@ -116,7 +116,7 @@ public class ListProjectMembersResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The list of workspace roles assigned to the workspace member.</p>
+         * <p>The list of workspace roles granted to the workspace member.</p>
          */
         @NameInMap("Roles")
         public java.util.List<ListProjectMembersResponseBodyPagingInfoProjectMembersRoles> roles;
@@ -124,9 +124,9 @@ public class ListProjectMembersResponseBody extends TeaModel {
         /**
          * <p>The status of the workspace member. Valid values:</p>
          * <ul>
-         * <li><p>Normal: Normal.</p>
+         * <li><p>Normal: The member is normal.</p>
          * </li>
-         * <li><p>Forbidden: Disabled.</p>
+         * <li><p>Forbidden: The member is disabled.</p>
          * </li>
          * </ul>
          * 

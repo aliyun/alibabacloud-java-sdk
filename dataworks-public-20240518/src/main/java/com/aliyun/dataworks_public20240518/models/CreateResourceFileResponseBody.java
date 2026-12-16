@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateResourceFileResponseBody extends TeaModel {
     /**
-     * <p>The ID of the file after successful creation.</p>
+     * <p>The ID of the file after it is created.</p>
      * 
      * <strong>example:</strong>
      * <p>1000001</p>
@@ -14,7 +14,7 @@ public class CreateResourceFileResponseBody extends TeaModel {
     public Long data;
 
     /**
-     * <p>The unique ID of this request. If an error occurs, you can use this ID to troubleshoot the issue.</p>
+     * <p>The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG</p>

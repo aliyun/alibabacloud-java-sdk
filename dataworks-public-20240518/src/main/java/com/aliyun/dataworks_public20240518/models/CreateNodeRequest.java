@@ -57,13 +57,13 @@ public class CreateNodeRequest extends TeaModel {
      * <blockquote>
      * <p>How to specify the node content?</p>
      * <ul>
-     * <li>Specify the node content in the $.spec.nodes[\*\].script.content field.</li>
+     * <li>Specify the node content in the $.spec.nodes[*].script.content field.</li>
      * </ul>
      * </blockquote>
      * <blockquote>
      * <p>How to configure the content of a batch synchronization node?</p>
      * <ul>
-     * <li>Write a script by following Step 4 in <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-a-batch-synchronization-node-by-using-the-code-editor">Configure a batch synchronization node by using the code editor</a>, and specify the content in the $.spec.nodes[\*\].script.content field. Alternatively, create a batch synchronization node on the page and obtain the script content by viewing the version.</li>
+     * <li>Write a script by following Step 4 in <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-a-batch-synchronization-node-by-using-the-code-editor">Configure a batch synchronization node by using the code editor</a>, and specify the content in the $.spec.nodes[*].script.content field. Alternatively, create a batch synchronization node on the page and obtain the script content by viewing the version.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>

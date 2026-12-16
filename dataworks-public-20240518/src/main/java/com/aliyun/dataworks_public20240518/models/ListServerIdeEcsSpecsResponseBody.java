@@ -11,7 +11,7 @@ public class ListServerIdeEcsSpecsResponseBody extends TeaModel {
     public java.util.List<ListServerIdeEcsSpecsResponseBodyEcsSpecs> ecsSpecs;
 
     /**
-     * <p>The maximum number of records returned in this response.</p>
+     * <p>The maximum number of records returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -78,8 +78,8 @@ public class ListServerIdeEcsSpecsResponseBody extends TeaModel {
         /**
          * <p>The accelerator type. Valid values:</p>
          * <ul>
-         * <li>CPU: uses only CPU.</li>
-         * <li>GPU: uses GPU acceleration.</li>
+         * <li>CPU: Uses only CPUs.</li>
+         * <li>GPU: Uses GPU acceleration.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -98,7 +98,7 @@ public class ListServerIdeEcsSpecsResponseBody extends TeaModel {
         public Long cpu;
 
         /**
-         * <p>The number of compute units (CUs) consumed by this instance type.</p>
+         * <p>The number of compute units (CUs) occupied by the instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -107,7 +107,7 @@ public class ListServerIdeEcsSpecsResponseBody extends TeaModel {
         public Float cu;
 
         /**
-         * <p>The number of GPU cards.</p>
+         * <p>The number of GPUs.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -143,7 +143,7 @@ public class ListServerIdeEcsSpecsResponseBody extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>Indicates whether the instance type is available.</p>
+         * <p>Indicates whether the current instance type is available.</p>
          */
         @NameInMap("IsAvailable")
         public Boolean isAvailable;

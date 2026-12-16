@@ -14,7 +14,7 @@ public class ListCrossProjectPipelineRunItemsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of items per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

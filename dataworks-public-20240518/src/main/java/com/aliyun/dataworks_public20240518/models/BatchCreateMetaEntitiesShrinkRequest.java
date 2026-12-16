@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class BatchCreateMetaEntitiesShrinkRequest extends TeaModel {
     /**
-     * <p>The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.</p>
+     * <p>The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[]</p>
+     * <p>[{&quot;EntityType&quot;:&quot;custom_entity-customer_api&quot;,&quot;Name&quot;:&quot;api_001&quot;}]</p>
      */
     @NameInMap("Entities")
     public String entitiesShrink;

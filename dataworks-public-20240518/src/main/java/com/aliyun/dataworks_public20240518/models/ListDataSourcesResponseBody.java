@@ -11,7 +11,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
     public ListDataSourcesResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>7BE1433F-6D55-5D86-9344-CA6F7DD19B13</p>
@@ -42,46 +42,41 @@ public class ListDataSourcesResponseBody extends TeaModel {
 
     public static class ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource extends TeaModel {
         /**
-         * <p>The connection configurations of the data source, including the connection address, access identity, and environment information. The envType parameter specifies the environment in which the data source is used. Valid values of the envType parameter:</p>
+         * <p>The detailed connection configuration of the data source, including the endpoint, access identity, and environment context. The environment type (envType) is a member property of this object. Valid values:</p>
          * <ul>
-         * <li><p>Dev: development environment</p>
-         * </li>
-         * <li><p>Prod: production environment</p>
-         * </li>
+         * <li>Dev: development environment.</li>
+         * <li>Prod: production environment.</li>
          * </ul>
-         * <p>The parameters that you need to configure for the data source vary based on the mode in which the data source is added. For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source connection information (ConnectionProperties)</a>.</p>
+         * <p>Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">ConnectionProperties</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{
-         *     &quot;envType&quot;: &quot;Prod&quot;,
-         *     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-         *     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-         *     &quot;database&quot;: &quot;testdb&quot;,
-         *     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-         *     &quot;authType&quot;: &quot;Executor&quot;,
-         *     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+         *   &quot;envType&quot;: &quot;Dev&quot;,
+         *   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+         *   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+         *   &quot;database&quot;: &quot;testdb&quot;,
+         *   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+         *   &quot;authType&quot;: &quot;Executor&quot;
          * }</p>
          */
         @NameInMap("ConnectionProperties")
         public Object connectionProperties;
 
         /**
-         * <p>The mode in which the data source is added. The mode varies based on the data source type. Valid values:</p>
+         * <p>The category in which the data source is added. Different types have different subtypes, which correspond to different parameter constraints. Examples:</p>
          * <ul>
-         * <li><p>InstanceMode: instance mode</p>
-         * </li>
-         * <li><p>UrlMode: connection string mode</p>
-         * </li>
+         * <li>InstanceMode: instance mode.</li>
+         * <li>UrlMode: connection string mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>UrlMode</p>
+         * <p>InstanceMode</p>
          */
         @NameInMap("ConnectionPropertiesMode")
         public String connectionPropertiesMode;
 
         /**
-         * <p>The time when the data source was added. This value is a UNIX timestamp.</p>
+         * <p>The time when the data source was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1648711113000</p>
@@ -90,7 +85,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The ID of the user who adds the data source.</p>
+         * <p>The ID of the user who created the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>1624387842781448</p>
@@ -108,7 +103,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The ID of the data source.</p>
+         * <p>The ID of the data source, which is the unique identifier of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>16035</p>
@@ -117,7 +112,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time when the data source was last modified. This value is a UNIX timestamp.</p>
+         * <p>The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1648711113000</p>
@@ -126,7 +121,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The ID of the user who modifies the data source.</p>
+         * <p>The ID of the user who last modified the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>1624387842781448</p>
@@ -135,10 +130,10 @@ public class ListDataSourcesResponseBody extends TeaModel {
         public String modifyUser;
 
         /**
-         * <p>The unique business key of the data source. For example, the unique business key of a Hologres data source is in the <code>${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}</code> format.</p>
+         * <p>The unique business key of the data source. For example, the format for Hologres is <code>${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>1648711121000:cn-beijing:odps:yongxunQA_beijing_standard</p>
+         * <p>1107550004253538:cn-beijing:holo:hgprecn-cn-x0r3oun4k001:testdb</p>
          */
         @NameInMap("QualifiedName")
         public String qualifiedName;
@@ -224,7 +219,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
 
     public static class ListDataSourcesResponseBodyPagingInfoDataSources extends TeaModel {
         /**
-         * <p>The data sources. Each element is the information of a single data source with a unique data source ID.</p>
+         * <p>The data sources in each environment under the data source group. When you call the API operation to query details, update, or delete a data source, use the <code>Id</code> of the entry in the corresponding environment.</p>
          */
         @NameInMap("DataSource")
         public java.util.List<ListDataSourcesResponseBodyPagingInfoDataSourcesDataSource> dataSource;
@@ -242,7 +237,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
          * <p>The type of the data source.</p>
          * 
          * <strong>example:</strong>
-         * <p>mysql</p>
+         * <p>hologres</p>
          */
         @NameInMap("Type")
         public String type;
@@ -280,7 +275,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
 
     public static class ListDataSourcesResponseBodyPagingInfo extends TeaModel {
         /**
-         * <p>The data source groups. Each element in the array indicates a data source group. Each data source group contains data sources in the development environment (if any) and the production environment.</p>
+         * <p>The data sources. Each element is a data source group that contains the information about the data source in the development environment (if available) and the production environment.</p>
          */
         @NameInMap("DataSources")
         public java.util.List<ListDataSourcesResponseBodyPagingInfoDataSources> dataSources;
@@ -304,7 +299,7 @@ public class ListDataSourcesResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The total number of entries that meet the conditions.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>131</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataAssetTagsResponseBody extends TeaModel {
     /**
-     * <p>The paginated query results of the tag list.</p>
+     * <p>The paginated list of tags.</p>
      */
     @NameInMap("PagingInfo")
     public ListDataAssetTagsResponseBodyPagingInfo pagingInfo;
@@ -56,7 +56,7 @@ public class ListDataAssetTagsResponseBody extends TeaModel {
 
         /**
          * <p>The time when the tag was created.</p>
-         * <p>The value is a 13-digit number, such as <code>1735890003000</code>.</p>
+         * <p>The format is a 13-digit number, such as <code>1735890003000</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1735890003000</p>
@@ -99,7 +99,7 @@ public class ListDataAssetTagsResponseBody extends TeaModel {
 
         /**
          * <p>The time when the tag was last modified.</p>
-         * <p>The value is a 13-digit number, such as <code>1735890003000</code>.</p>
+         * <p>The format is a 13-digit number, such as <code>1735890003000</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1735890003000</p>
@@ -117,7 +117,7 @@ public class ListDataAssetTagsResponseBody extends TeaModel {
         public String modifyUser;
 
         /**
-         * <p>The type of the tag value.</p>
+         * <p>The value type of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>String</p>

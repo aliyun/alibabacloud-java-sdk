@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCodeReviewResponseBody extends TeaModel {
     /**
-     * <p>The unique identifier of the created code review.</p>
+     * <p>The unique identifier of the created review.</p>
      * 
      * <strong>example:</strong>
      * <p>review-id</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteKnowledgeSourceResponseBody extends TeaModel {
     /**
-     * <p>The business error code, which is used to determine the error type when the request fails.</p>
+     * <p>The business error code, which can be used to determine the error type when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -20,7 +20,7 @@ public class DeleteKnowledgeSourceResponseBody extends TeaModel {
     public DeleteKnowledgeSourceResponseBodyData data;
 
     /**
-     * <p>The error message returned when the request fails.</p>
+     * <p>The security error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid</p>
@@ -29,7 +29,7 @@ public class DeleteKnowledgeSourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
+     * <p>The unique ID of the request, which can be used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>

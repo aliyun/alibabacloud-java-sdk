@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RenameNodeResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4CDF7B72-020B-542A-8465-21CFFA81XXXX</p>
@@ -14,7 +14,13 @@ public class RenameNodeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values: true (successful) and false (failed).</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <ul>
+     * <li><p>true: The call was successful.</p>
+     * </li>
+     * <li><p>false: The call failed.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>

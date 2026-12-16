@@ -23,13 +23,13 @@ public class UpdateKnowledgeBaseBuildTaskShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The input configuration that completely replaces the original input.</p>
+     * <p>The new input configuration that completely replaces the original input.</p>
      */
     @NameInMap("Input")
     public String inputShrink;
 
     /**
-     * <p>The associated knowledge base.</p>
+     * <p>The ID of the knowledge base that the task belongs to.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,10 +48,10 @@ public class UpdateKnowledgeBaseBuildTaskShrinkRequest extends TeaModel {
     public String llmModel;
 
     /**
-     * <p>The new task name.</p>
+     * <p>The new name of the task.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sales Project Knowledge Building</p>
+     * <p>Sales Project Knowledge Build</p>
      */
     @NameInMap("Name")
     public String name;
@@ -82,7 +82,7 @@ public class UpdateKnowledgeBaseBuildTaskShrinkRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The trigger configuration that completely replaces the original trigger.</p>
+     * <p>The new trigger configuration that completely replaces the original trigger.</p>
      */
     @NameInMap("Trigger")
     public String triggerShrink;

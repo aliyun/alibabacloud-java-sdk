@@ -14,7 +14,7 @@ public class RollbackParameterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the rollback was successful. After a successful rollback, the restored configuration is saved as a new version.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

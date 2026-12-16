@@ -16,11 +16,11 @@ public class ListDIJobsRequest extends TeaModel {
     /**
      * <p>The synchronization type. Valid values:</p>
      * <ul>
-     * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization</li>
-     * <li>RealtimeIncremental: real-time incremental synchronization</li>
-     * <li>Full: full synchronization</li>
-     * <li>OfflineIncremental: batch incremental synchronization</li>
-     * <li>FullAndOfflineIncremental: full and batch incremental synchronization</li>
+     * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization.</li>
+     * <li>RealtimeIncremental: real-time incremental synchronization.</li>
+     * <li>Full: full synchronization.</li>
+     * <li>OfflineIncremental: batch incremental synchronization.</li>
+     * <li>FullAndOfflineIncremental: full and batch incremental synchronization.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,8 +30,7 @@ public class ListDIJobsRequest extends TeaModel {
     public String migrationType;
 
     /**
-     * <p>The name of the export task.</p>
-     * <p>The name must be unique within the current DataWorks workspace. Duplicate names are not allowed.</p>
+     * <p>Filters tasks by synchronization task name. Partial name matching is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test_export_01</p>
@@ -49,7 +48,7 @@ public class ListDIJobsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 100.</p>
+     * <p>The number of entries per page. Default value: 10. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -77,7 +76,12 @@ public class ListDIJobsRequest extends TeaModel {
     public String sourceDataSourceType;
 
     /**
-     * <p>The task configuration specification type. Valid values: FILESPEC, CLASSIC, and ALL. FILESPEC: new-version tasks based on structured filespec. CLASSIC: tasks in the traditional configuration mode.</p>
+     * <p>The task configuration specification type. Default value: <code>FILESPEC</code>.</p>
+     * <ul>
+     * <li><code>FILESPEC</code>: queries only new-version tasks that use FileSpec configurations.</li>
+     * <li><code>CLASSIC</code>: queries only tasks that use legacy configurations.</li>
+     * <li><code>ALL</code>: queries both types of tasks.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>FILESPEC</p>

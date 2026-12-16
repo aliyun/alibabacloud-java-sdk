@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSnapshotsResponseBody extends TeaModel {
     /**
-     * <p>The pagination information.</p>
+     * <p>The paging information.</p>
      */
     @NameInMap("PagingInfo")
     public ListSnapshotsResponseBodyPagingInfo pagingInfo;
@@ -51,7 +51,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>The snapshot creation time, in millisecond UNIX timestamp.</p>
+         * <p>The time when the snapshot was generated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1782370983000</p>

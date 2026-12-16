@@ -44,30 +44,18 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         /**
          * <p>The type of the approver for the node. Valid values:</p>
          * <ul>
-         * <li><p><code>DataWorksProjectRole</code>: A workspace role</p>
-         * </li>
-         * <li><p><code>DataWorksProjectMember</code>: A workspace member</p>
-         * </li>
-         * <li><p><code>TableAdministrator</code>: A table administrator</p>
-         * </li>
-         * <li><p><code>TableOrProjectAdministrator</code>: A table or workspace administrator</p>
-         * </li>
-         * <li><p><code>AliyunResourceOwner</code>: An Alibaba Cloud account</p>
-         * </li>
-         * <li><p><code>MaxComputeRole</code>: A MaxCompute role</p>
-         * </li>
-         * <li><p><code>DLFAdmin</code>: A DlfLegacy administrator</p>
-         * </li>
-         * <li><p><code>DLFNextAdmin</code>: A DLFNext administrator</p>
-         * </li>
-         * <li><p><code>TenantRole</code>: A tenant role</p>
-         * </li>
-         * <li><p><code>EmrAdministrator</code>: An Emr administrator</p>
-         * </li>
-         * <li><p><code>LindormAdministrator</code>: A Lindorm administrator</p>
-         * </li>
-         * <li><p><code>AliyunRamUser</code>: A RAM user</p>
-         * </li>
+         * <li>DataWorksProjectRole: workspace role</li>
+         * <li>DataWorksProjectMember: workspace member</li>
+         * <li>TableAdministrator: table owner</li>
+         * <li>TableOrProjectAdministrator: table or workspace administrator</li>
+         * <li>AliyunResourceOwner: Alibaba Cloud account</li>
+         * <li>MaxComputeRole: MaxCompute role</li>
+         * <li>DLFAdmin: DlfLegacy administrator</li>
+         * <li>DLFNextAdmin: DLFNext administrator</li>
+         * <li>TenantRole: tenant role</li>
+         * <li>EmrAdministrator: EMR administrator</li>
+         * <li>LindormAdministrator: Lindorm administrator</li>
+         * <li>AliyunRamUser: RAM user</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -240,10 +228,10 @@ public class GetProcessInstanceResponseBody extends TeaModel {
 
     public static class GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionRuleConditions extends TeaModel {
         /**
-         * <p>The expression of the rule condition. Format: <code>((#type==\\&quot;typeValue\\&quot;))</code>.</p>
+         * <p>The conditional expression for the policy to take effect, such as <code>((#type==\&quot;typeValue\&quot;))</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</p>
+         * <p>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</p>
          */
         @NameInMap("Expression")
         public String expression;
@@ -350,7 +338,7 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the approval policy.</p>
+         * <p>The approval policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>SYSTEM_GENERATE_DEFAULT</p>
@@ -507,30 +495,18 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         /**
          * <p>The type of the approver for the node. Valid values:</p>
          * <ul>
-         * <li><p><code>DataWorksProjectRole</code>: A workspace role</p>
-         * </li>
-         * <li><p><code>DataWorksProjectMember</code>: A workspace member</p>
-         * </li>
-         * <li><p><code>TableAdministrator</code>: A table administrator</p>
-         * </li>
-         * <li><p><code>TableOrProjectAdministrator</code>: A table or workspace administrator</p>
-         * </li>
-         * <li><p><code>AliyunResourceOwner</code>: An Alibaba Cloud account</p>
-         * </li>
-         * <li><p><code>MaxComputeRole</code>: A MaxCompute role</p>
-         * </li>
-         * <li><p><code>DLFAdmin</code>: A DlfLegacy administrator</p>
-         * </li>
-         * <li><p><code>DLFNextAdmin</code>: A DLFNext administrator</p>
-         * </li>
-         * <li><p><code>TenantRole</code>: A tenant role</p>
-         * </li>
-         * <li><p><code>EmrAdministrator</code>: An Emr administrator</p>
-         * </li>
-         * <li><p><code>LindormAdministrator</code>: A Lindorm administrator</p>
-         * </li>
-         * <li><p><code>AliyunRamUser</code>: A RAM user</p>
-         * </li>
+         * <li>DataWorksProjectRole: workspace role</li>
+         * <li>DataWorksProjectMember: workspace member</li>
+         * <li>TableAdministrator: table owner</li>
+         * <li>TableOrProjectAdministrator: table or workspace administrator</li>
+         * <li>AliyunResourceOwner: Alibaba Cloud account</li>
+         * <li>MaxComputeRole: MaxCompute role</li>
+         * <li>DLFAdmin: DlfLegacy administrator</li>
+         * <li>DLFNextAdmin: DLFNext administrator</li>
+         * <li>TenantRole: tenant role</li>
+         * <li>EmrAdministrator: EMR administrator</li>
+         * <li>LindormAdministrator: Lindorm administrator</li>
+         * <li>AliyunRamUser: RAM user</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -708,6 +684,7 @@ public class GetProcessInstanceResponseBody extends TeaModel {
 
         /**
          * <p>The time when the task was completed.</p>
+         * <p>The value is a 13-digit number, such as <code>1715590800000</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1715590800000</p>
@@ -717,6 +694,7 @@ public class GetProcessInstanceResponseBody extends TeaModel {
 
         /**
          * <p>The time when the task was created.</p>
+         * <p>The value is a 13-digit number, such as <code>1715587200000</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1715587200000</p>
@@ -854,7 +832,7 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         public String applicator;
 
         /**
-         * <p>The username of the applicant\&quot;s Alibaba Cloud account.</p>
+         * <p>The Alibaba Cloud account name of the applicant.</p>
          * 
          * <strong>example:</strong>
          * <p>test_account</p>
@@ -885,7 +863,7 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         public String authErrorMessage;
 
         /**
-         * <p>The process instance ID.</p>
+         * <p>The ID of the process instance.</p>
          * 
          * <strong>example:</strong>
          * <p>332066440109224007</p>
@@ -903,7 +881,7 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         public String reason;
 
         /**
-         * <p>The time when the approval process started.</p>
+         * <p>The time when the application was initiated.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-25 10:20:18 CST</p>
@@ -914,12 +892,9 @@ public class GetProcessInstanceResponseBody extends TeaModel {
         /**
          * <p>The status of the process instance. Valid values:</p>
          * <ul>
-         * <li><p><code>Completed</code>: The request is approved.</p>
-         * </li>
-         * <li><p><code>Running</code>: The request is in the approval process.</p>
-         * </li>
-         * <li><p><code>Aborted</code>: The request is withdrawn.</p>
-         * </li>
+         * <li>Completed: Approved.</li>
+         * <li>Running: Under approval.</li>
+         * <li>Aborted: Withdrawn.</li>
          * </ul>
          * 
          * <strong>example:</strong>

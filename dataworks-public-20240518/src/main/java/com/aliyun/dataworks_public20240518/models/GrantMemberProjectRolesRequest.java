@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GrantMemberProjectRolesRequest extends TeaModel {
     /**
-     * <p>The DataWorks workspace ID. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace page to query the ID.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,15 +15,14 @@ public class GrantMemberProjectRolesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The codes of the roles in the workspace. You can call the <a href="https://help.aliyun.com/document_detail/2853930.html">ListProjectRoles</a> operation to query the codes of all roles in the workspace.</p>
-     * <p>You must configure this parameter to specify the roles that you want to assign to members in the workspace.</p>
+     * <p>The codes of the new workspace roles to be granted. You can specify 1 to 10 role codes. You can obtain the codes from the <code>PagingInfo.ProjectRoles[].Code</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles">ListProjectRoles</a> operation.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RoleCodes")
     public java.util.List<String> roleCodes;
 
     /**
-     * <p>The DataWorks account ID. You can log on to the <a href="https://dataworks.console.aliyun.com/product/ms_menu">DataWorks console</a>, choose More &gt; Management Center in the left-side navigation pane, select the desired workspace on the Management Center page, and then click Go to Management Center. In the left-side navigation pane of the SettingCenter page, click Tenant Members and Roles. On the Tenant Members and Roles page, view the IDs of the accounts used by the members in the workspace.</p>
+     * <p>The account ID of the existing workspace member to whom you want to grant the roles. You can obtain the ID from the <code>PagingInfo.ProjectMembers[].UserId</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers">ListProjectMembers</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

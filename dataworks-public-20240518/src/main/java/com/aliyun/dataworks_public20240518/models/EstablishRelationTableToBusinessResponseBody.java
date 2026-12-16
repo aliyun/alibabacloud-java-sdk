@@ -32,7 +32,7 @@ public class EstablishRelationTableToBusinessResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The unique ID of this request. You can use this ID to troubleshoot issues if errors occur.</p>
+     * <p>The unique ID of the request. You can use this ID to troubleshoot issues when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG</p>
@@ -41,12 +41,10 @@ public class EstablishRelationTableToBusinessResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded. Valid values:</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

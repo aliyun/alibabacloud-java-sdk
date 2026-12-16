@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDIAlarmRulesRequest extends TeaModel {
     /**
-     * <p>The ID of the alert rule. If you leave this parameter empty, all alert rules of the task are queried.</p>
+     * <p>The ID of the specific alert rule to query. If you leave this parameter empty, all alert rules for the specified task are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>34988</p>
@@ -14,7 +14,8 @@ public class ListDIAlarmRulesRequest extends TeaModel {
     public Long DIAlarmRuleId;
 
     /**
-     * <p>The ID of the task for which alert rules are configured.</p>
+     * <p>The ID of the data integration task for which you want to query alert rules. This parameter is required. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation to query the target workspace and obtain the <code>Id</code> of the target task from <code>PagingInfo.DIJobs[]</code>.</p>
+     * <p>If <code>DI.Job.NotFound</code> is returned, use the same caller identity and region to call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDIJob">GetDIJob</a> with this task ID to query the details, and verify the workspace and access permissions of the target task. Both querying task details and querying alert rules by task ID verify the task version, source and destination channels, and synchronization type.</p>
      * 
      * <strong>example:</strong>
      * <p>1000001</p>
@@ -32,7 +33,7 @@ public class ListDIAlarmRulesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Default value: 10. Maximum value: 100.</p>
+     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

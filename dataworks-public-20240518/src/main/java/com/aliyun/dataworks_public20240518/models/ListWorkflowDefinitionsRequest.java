@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListWorkflowDefinitionsRequest extends TeaModel {
     /**
-     * <p>The name of the workflow. Fuzzy search is supported.</p>
+     * <p>The name of the workflow. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,7 +14,7 @@ public class ListWorkflowDefinitionsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The ID of the owner, which is the UID of the workspace administrator account. You can log on to the Alibaba Cloud Management Console and view the account UID on the Security Settings page of Account Management.</p>
+     * <p>The ID of the owner, which is the UID of the workspace administrator account. Upon logon to the Alibaba Cloud Management Console, you can view the account UID in the Security Settings section of Account Management.</p>
      * 
      * <strong>example:</strong>
      * <p>110755000425XXXX</p>
@@ -23,7 +23,7 @@ public class ListWorkflowDefinitionsRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The page number of the page to return.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -43,6 +43,7 @@ public class ListWorkflowDefinitionsRequest extends TeaModel {
     /**
      * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID.</p>
      * <p>This parameter specifies the DataWorks workspace for the current API call.</p>
+     * <p>Before you call this operation, make sure that the account used for the call is added to the workspace. After you obtain the workspace ID by querying the associated resource group, you must still verify that the calling account has access permissions to the workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +53,7 @@ public class ListWorkflowDefinitionsRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The type of the workflow. This parameter is used as a filter condition. If you do not specify this parameter, the default value is CycleWorkflow. Valid values:</p>
+     * <p>The type of the workflow. This parameter is used as a filter condition. If this parameter is not specified, the default value is CycleWorkflow. Valid values:</p>
      * <ul>
      * <li>CycleWorkflow</li>
      * <li>ManualWorkflow</li>

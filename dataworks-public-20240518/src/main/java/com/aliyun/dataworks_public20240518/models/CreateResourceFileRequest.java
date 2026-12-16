@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateResourceFileRequest extends TeaModel {
     /**
-     * <p>The code content of the file. The code format varies depending on the code type (fileType). You can locate a job of the corresponding type in the Operation Center, right-click it, and select View Code to check the specific code format.</p>
+     * <p>The code content of the file. The code format varies based on the file type. You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.</p>
      * 
      * <strong>example:</strong>
      * <p>SHOW TABLES;</p>
@@ -43,9 +43,7 @@ public class CreateResourceFileRequest extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The code type of the file.</p>
-     * <p>Different file types correspond to different code types. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks Node Types</a>.<br>
-     * You can also invoke the <a href="https://help.aliyun.com/document_detail/212428.html">ListFileType</a> API to query the code types of files.</p>
+     * <p>The code type of the file. The code format depends on the file type. For more information, see DataWorks node types. To query the code type, call <code>ListFileType</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,7 +63,7 @@ public class CreateResourceFileRequest extends TeaModel {
     public String originResourceName;
 
     /**
-     * <p>The Alibaba Cloud User ID of the file owner. If this parameter is empty, the Alibaba Cloud User ID of the caller is used by default.</p>
+     * <p>The Alibaba Cloud user ID of the file owner. If this parameter is left empty, the Alibaba Cloud user ID of the caller is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>1000000000001</p>
@@ -74,7 +72,7 @@ public class CreateResourceFileRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the DataWorks console, go to the workspace configuration page, and obtain the workspace ID. This parameter is required to identify the DataWorks workspace for this API call.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. This parameter is used to determine the DataWorks workspace for the current API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -84,7 +82,7 @@ public class CreateResourceFileRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>Indicates whether to synchronize and upload the resource to the compute engine.</p>
+     * <p>Specifies whether to synchronously upload the resource to the compute engine.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -94,7 +92,7 @@ public class CreateResourceFileRequest extends TeaModel {
     public Boolean registerToCalcEngine;
 
     /**
-     * <p>The OSS URL for file upload provided by POP.</p>
+     * <p>The OSS URL provided by POP for uploading the file.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://bucketname1.oss-cn-shanghai.aliyuncs.com/example">http://bucketname1.oss-cn-shanghai.aliyuncs.com/example</a></p>
@@ -103,7 +101,7 @@ public class CreateResourceFileRequest extends TeaModel {
     public String resourceFile;
 
     /**
-     * <p>The Storage Path of the resource file on the compute engine. This field is currently used only by EMR and CDH. The EMR format is [osshdfs]://path/to/object, and for CDH, the default value must be /user/admin/lib.</p>
+     * <p>The storage path of the resource file in the compute engine. This field is used only by EMR and CDH. The EMR format is [osshdfs]://path/to/object, and the default value for CDH is /user/admin/lib.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://oss-cn-shanghai.aliyuncs.com/emr-test</p>
@@ -112,11 +110,11 @@ public class CreateResourceFileRequest extends TeaModel {
     public String storageURL;
 
     /**
-     * <p>The upload mode for the resource file. This parameter currently applies only to File-type files in MaxCompute. Valid values:</p>
+     * <p>The upload mode of the file resource. This parameter takes effect only for File-type files in MaxCompute. Valid values:</p>
      * <ul>
-     * <li><p>true: Downloadable resource mode.</p>
+     * <li><p>true: Uses the downloadable resource mode.</p>
      * </li>
-     * <li><p>false: Online-editable text mode.</p>
+     * <li><p>false: Uses the online editing text mode.</p>
      * </li>
      * </ul>
      * 

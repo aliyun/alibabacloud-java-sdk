@@ -30,7 +30,7 @@ public class UpdateDataAssetTagRequest extends TeaModel {
     public java.util.List<String> managers;
 
     /**
-     * <p>The list of tag values.</p>
+     * <p>The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.</p>
      */
     @NameInMap("Values")
     public java.util.List<String> values;

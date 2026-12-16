@@ -42,7 +42,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
 
     public static class GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRolesUserInfo extends TeaModel {
         /**
-         * <p>The temporary AccessKey ID used for credential injection.</p>
+         * <p>The temporary access key ID used for credential injection.</p>
          * 
          * <strong>example:</strong>
          * <p>STS.N*********7</p>
@@ -69,7 +69,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String securityToken;
 
         /**
-         * <p>The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).</p>
+         * <p>The user type. Valid values: customer, sub, and AssumedRoleUser. The value customer indicates an Alibaba Cloud account, sub indicates a RAM user, and AssumedRoleUser indicates a RAM role.</p>
          * 
          * <strong>example:</strong>
          * <p>sub</p>
@@ -118,7 +118,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
 
     public static class GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRoles extends TeaModel {
         /**
-         * <p>The Alibaba Cloud account ID of the principal that owns the assumed role.</p>
+         * <p>The ID of the Alibaba Cloud account of the principal for which the role is assumed.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789012****</p>
@@ -136,7 +136,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String policy;
 
         /**
-         * <p>The ARN of the RAM role.</p>
+         * <p>The Alibaba Cloud Resource Name (ARN) of the RAM role.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::123456789012****:role/DataWorksRole</p>
@@ -145,7 +145,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).</p>
+         * <p>The role assumption type. Valid values: service and user. The value service indicates that the role is assumed by a service, and user indicates that the role is assumed by a user.</p>
          * 
          * <strong>example:</strong>
          * <p>service</p>
@@ -154,7 +154,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String roleType;
 
         /**
-         * <p>The information of the proxied user.</p>
+         * <p>The information about the proxied user.</p>
          */
         @NameInMap("UserInfo")
         public GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRolesUserInfo userInfo;
@@ -217,13 +217,13 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The list of roles in the credential configuration.</p>
+         * <p>The roles in the credential configuration.</p>
          */
         @NameInMap("Roles")
         public java.util.List<GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigsRoles> roles;
 
         /**
-         * <p>The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).</p>
+         * <p>The type of the credential configuration. Valid values: Role and RoleChain. The value Role indicates single role assumption, and RoleChain indicates role chain assumption.</p>
          * 
          * <strong>example:</strong>
          * <p>RoleChain</p>
@@ -264,7 +264,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
 
     public static class GetServerIdeInstanceResponseBodyInstanceCredentialConfig extends TeaModel {
         /**
-         * <p>The environment variable role key.</p>
+         * <p>The key of the environment variable role.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -273,13 +273,13 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String aliyunEnvRoleKey;
 
         /**
-         * <p>The list of credential configurations.</p>
+         * <p>The credential configurations.</p>
          */
         @NameInMap("Configs")
         public java.util.List<GetServerIdeInstanceResponseBodyInstanceCredentialConfigConfigs> configs;
 
         /**
-         * <p>Indicates whether credential injection is enabled.</p>
+         * <p>Specifies whether to enable credential injection.</p>
          */
         @NameInMap("Enable")
         public Boolean enable;
@@ -326,7 +326,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String extOptions;
 
         /**
-         * <p>The dataset identifier.</p>
+         * <p>The identifier of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>d-vsqjvs****rp5l206u</p>
@@ -344,7 +344,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>Indicates whether the dataset is mounted in read-only mode.</p>
+         * <p>Specifies whether to mount the dataset in read-only mode.</p>
          */
         @NameInMap("ReadOnly")
         public Boolean readOnly;
@@ -359,7 +359,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String uri;
 
         /**
-         * <p>The dataset version number.</p>
+         * <p>The version number of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -424,13 +424,13 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
 
     public static class GetServerIdeInstanceResponseBodyInstanceUserVpcForwardInfos extends TeaModel {
         /**
-         * <p>The list of access types.</p>
+         * <p>The access types.</p>
          */
         @NameInMap("AccessType")
         public java.util.List<String> accessType;
 
         /**
-         * <p>The name of the target container.</p>
+         * <p>The name of the destination container.</p>
          * 
          * <strong>example:</strong>
          * <p>dsw-notebook</p>
@@ -439,7 +439,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String containerName;
 
         /**
-         * <p>The instance ID of the public Elastic IP Address (EIP).</p>
+         * <p>The ID of the elastic IP address (EIP).</p>
          * 
          * <strong>example:</strong>
          * <p>eip-bp1****</p>
@@ -448,7 +448,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String eipAllocationId;
 
         /**
-         * <p>Indicates whether this port forwarding configuration is enabled.</p>
+         * <p>Specifies whether to enable the port forwarding configuration.</p>
          */
         @NameInMap("Enable")
         public Boolean enable;
@@ -463,7 +463,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String externalPort;
 
         /**
-         * <p>The target port inside the instance container.</p>
+         * <p>The destination port in the instance container.</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>
@@ -481,7 +481,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The NAT gateway ID.</p>
+         * <p>The ID of the NAT gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-bp1****</p>
@@ -579,13 +579,13 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
 
     public static class GetServerIdeInstanceResponseBodyInstanceUserVpc extends TeaModel {
         /**
-         * <p>The list of port forwarding configurations.</p>
+         * <p>The port forwarding configurations.</p>
          */
         @NameInMap("ForwardInfos")
         public java.util.List<GetServerIdeInstanceResponseBodyInstanceUserVpcForwardInfos> forwardInfos;
 
         /**
-         * <p>The security group ID.</p>
+         * <p>The ID of the security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp1****</p>
@@ -594,7 +594,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1****</p>
@@ -603,7 +603,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The ID of the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1****</p>
@@ -652,7 +652,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
 
     public static class GetServerIdeInstanceResponseBodyInstance extends TeaModel {
         /**
-         * <p>The time when the instance was created. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the instance was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1756000000000</p>
@@ -661,13 +661,13 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
+         * <p>The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.</p>
          */
         @NameInMap("CredentialConfig")
         public GetServerIdeInstanceResponseBodyInstanceCredentialConfig credentialConfig;
 
         /**
-         * <p>The number of CUs used by the instance.</p>
+         * <p>The number of compute units (CUs) used by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -676,7 +676,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public Integer cu;
 
         /**
-         * <p>The list of datasets mounted to the instance.</p>
+         * <p>The datasets mounted to the instance.</p>
          */
         @NameInMap("Datasets")
         public java.util.List<GetServerIdeInstanceResponseBodyInstanceDatasets> datasets;
@@ -700,7 +700,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The image name.</p>
+         * <p>The name of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>serveride_notebook</p>
@@ -709,7 +709,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String imageName;
 
         /**
-         * <p>The image URL.</p>
+         * <p>The URL of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</p>
@@ -718,7 +718,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String imageUrl;
 
         /**
-         * <p>The personal development environment instance ID.</p>
+         * <p>The ID of the personal development environment instance.</p>
          * 
          * <strong>example:</strong>
          * <p>699573</p>
@@ -736,7 +736,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String instanceName;
 
         /**
-         * <p>The account ID of the user who owns the instance.</p>
+         * <p>The account ID of the user to which the instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>20933221576142****</p>
@@ -745,7 +745,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String ownerId;
 
         /**
-         * <p>The DataWorks workspace ID.</p>
+         * <p>The ID of the DataWorks workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -754,7 +754,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The DataWorks workspace name.</p>
+         * <p>The name of the DataWorks workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>example_project</p>
@@ -772,7 +772,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public Long resourceGroupId;
 
         /**
-         * <p>The resource group name.</p>
+         * <p>The name of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>serverless_group</p>
@@ -790,7 +790,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the instance was last updated. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the instance was last updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1756003600000</p>
@@ -799,7 +799,7 @@ public class GetServerIdeInstanceResponseBody extends TeaModel {
         public Long updateTime;
 
         /**
-         * <p>The VPC configuration used by the instance.</p>
+         * <p>The virtual private cloud (VPC) configuration used by the instance.</p>
          */
         @NameInMap("UserVpc")
         public GetServerIdeInstanceResponseBodyInstanceUserVpc userVpc;

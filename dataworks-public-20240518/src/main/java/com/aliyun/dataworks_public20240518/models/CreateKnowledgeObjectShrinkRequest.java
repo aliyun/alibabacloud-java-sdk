@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKnowledgeObjectShrinkRequest extends TeaModel {
     /**
-     * <p>The idempotency token for the creation request. Keep the original request unchanged when retrying.</p>
+     * <p>The client token for idempotent creation. Send the same request when retrying.</p>
      * 
      * <strong>example:</strong>
      * <p>create-document-001</p>
@@ -20,7 +20,7 @@ public class CreateKnowledgeObjectShrinkRequest extends TeaModel {
     public String contentShrink;
 
     /**
-     * <p>The document description.</p>
+     * <p>The description of the document.</p>
      * 
      * <strong>example:</strong>
      * <p>Sales metrics and policy document</p>
@@ -39,7 +39,7 @@ public class CreateKnowledgeObjectShrinkRequest extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The document name. Existing objects are not overwritten based on the name.</p>
+     * <p>The name of the document. Existing objects are not overwritten based on the name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class CreateKnowledgeObjectShrinkRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.</p>
+     * <p>The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.</p>
      * 
      * <strong>example:</strong>
      * <p>12345678-1234-4234-8234-123456789abd</p>

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class UpdateParameterShrinkRequest extends TeaModel {
     /**
-     * <p>The parameter description.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>This is a test parameter.</p>
+     * <p>This is a test parameter</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The parameter ID.</p>
+     * <p>The ID of the parameter to be updated. You can obtain the ID from the <code>PagingInfo.Parameters[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters">ListParameters</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateParameterShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The owner\&quot;s account ID.</p>
+     * <p>The account ID of the owner.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -33,7 +33,7 @@ public class UpdateParameterShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The parameter value configuration. This parameter is required for the production environment. If you specify the same environment multiple times, only the first configuration is used.</p>
+     * <p>The property configurations of the parameter values to be updated. You can omit this parameter if you only update the owner or description. If you specify <code>Prod</code>, the value cannot be empty. If the same environment is specified multiple times, the last item is used.</p>
      */
     @NameInMap("Properties")
     public String propertiesShrink;

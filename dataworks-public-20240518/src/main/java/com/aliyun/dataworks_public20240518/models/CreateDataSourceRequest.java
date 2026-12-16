@@ -5,38 +5,28 @@ import com.aliyun.tea.*;
 
 public class CreateDataSourceRequest extends TeaModel {
     /**
-     * <p>The specific connection configuration of the data source, including the endpoint, access identity, and environment context. The envType property of this object specifies the data source environment. Valid values:</p>
-     * <ul>
-     * <li>Dev: Development environment.</li>
-     * <li>Prod: Production environment.</li>
-     * </ul>
-     * <p>Different data source types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">ConnectionProperties</a>.</p>
+     * <p>The connection configuration of the data source. Pass a JSON string. You must specify the lowercase field name <code>envType</code> and set it to <code>Dev</code> for the development environment or <code>Prod</code> for the production environment. Specify other fields based on the data source type and connection mode. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/data-source-connection-information-connectionproperties/">ConnectionProperties</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>{
-     *     &quot;envType&quot;: &quot;Prod&quot;,
-     *     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-     *     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-     *     &quot;database&quot;: &quot;testdb&quot;,
-     *     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-     *     &quot;authType&quot;: &quot;Executor&quot;,
-     *     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+     *   &quot;envType&quot;: &quot;Dev&quot;,
+     *   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+     *   &quot;database&quot;: &quot;testdb&quot;,
+     *   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+     *   &quot;authType&quot;: &quot;Executor&quot;
      * }</p>
      */
     @NameInMap("ConnectionProperties")
     public String connectionProperties;
 
     /**
-     * <p>The category in which the data source is added. Different data source types have different subtypes and parameter constraints. For example, a MySQL data source supports the following modes:</p>
-     * <ul>
-     * <li>InstanceMode: Instance mode.</li>
-     * <li>UrlMode: Connection string mode.</li>
-     * </ul>
+     * <p>The connection configuration mode. Valid values vary based on the <code>Type</code> parameter. For example, MySQL supports <code>InstanceMode</code> and <code>UrlMode</code>. The example shows the instance mode for Hologres over the Internet.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>UrlMode</p>
+     * <p>InstanceMode</p>
      */
     @NameInMap("ConnectionPropertiesMode")
     public String connectionPropertiesMode;
@@ -51,7 +41,7 @@ public class CreateDataSourceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the data source. The name can contain letters, digits, and underscores (_), and cannot start with a digit or an underscore. The name can be up to 255 characters in length.</p>
+     * <p>The name of the data source. The name can contain letters, digits, and underscores (_), and must start with a letter. It can be up to 60 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +52,7 @@ public class CreateDataSourceRequest extends TeaModel {
 
     /**
      * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</p>
-     * <p>This parameter specifies the DataWorks workspace used for this API call.</p>
+     * <p>This parameter identifies the DataWorks workspace for the API call.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,7 +62,7 @@ public class CreateDataSourceRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The type of the data source. More than 70 data source types are supported. References: <a href="https://help.aliyun.com/document_detail/2852465.html">Data source types</a>.</p>
+     * <p>The type of the data source. More than 70 data source types are supported. For a list of data source types, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source types</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

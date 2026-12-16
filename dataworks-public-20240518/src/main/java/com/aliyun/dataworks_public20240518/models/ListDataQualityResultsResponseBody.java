@@ -125,10 +125,10 @@ public class ListDataQualityResultsResponseBody extends TeaModel {
         /**
          * <p>The comparison operator. Valid values:</p>
          * <ul>
-         * <li>\&gt;</li>
-         * <li>\&gt;=</li>
-         * <li>\&lt;</li>
-         * <li>\&lt;=</li>
+         * <li>&gt;</li>
+         * <li>&gt;=</li>
+         * <li>&lt;</li>
+         * <li>&lt;=</li>
          * <li>!=</li>
          * <li>=</li>
          * </ul>
@@ -200,10 +200,10 @@ public class ListDataQualityResultsResponseBody extends TeaModel {
         /**
          * <p>The comparison operator. Valid values:</p>
          * <ul>
-         * <li>\&gt;</li>
-         * <li>\&gt;=</li>
-         * <li>\&lt;</li>
-         * <li>\&lt;=</li>
+         * <li>&gt;</li>
+         * <li>&gt;=</li>
+         * <li>&lt;</li>
+         * <li>&lt;=</li>
          * <li>!=</li>
          * <li>=</li>
          * </ul>
@@ -275,10 +275,10 @@ public class ListDataQualityResultsResponseBody extends TeaModel {
         /**
          * <p>The comparison operator. Valid values:</p>
          * <ul>
-         * <li>\&gt;</li>
-         * <li>\&gt;=</li>
-         * <li>\&lt;</li>
-         * <li>\&lt;=</li>
+         * <li>&gt;</li>
+         * <li>&gt;=</li>
+         * <li>&lt;</li>
+         * <li>&lt;=</li>
          * <li>!=</li>
          * <li>=</li>
          * </ul>

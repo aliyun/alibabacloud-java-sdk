@@ -14,7 +14,7 @@ public class ListCrossProjectDeploymentEnvironmentsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class ListCrossProjectDeploymentEnvironmentsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The project workspace ID.</p>
+     * <p>The workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

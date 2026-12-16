@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWorkflowInstanceResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -14,7 +14,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The information about the workflow instance.</p>
+     * <p>The details of the workflow instance.</p>
      */
     @NameInMap("WorkflowInstance")
     public GetWorkflowInstanceResponseBodyWorkflowInstance workflowInstance;
@@ -42,7 +42,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
 
     public static class GetWorkflowInstanceResponseBodyWorkflowInstanceTags extends TeaModel {
         /**
-         * <p>The key of a tag.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
          * <p>key1</p>
@@ -51,7 +51,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of a tag.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
          * <p>value1</p>
@@ -84,7 +84,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
 
     public static class GetWorkflowInstanceResponseBodyWorkflowInstance extends TeaModel {
         /**
-         * <p>The business date.</p>
+         * <p>The business date. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -93,7 +93,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long bizDate;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The time when the workflow instance was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -102,7 +102,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The account ID of the creator.</p>
+         * <p>The account ID of the user who created the workflow instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -111,10 +111,10 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String createUser;
 
         /**
-         * <p>The environment of the workspace. Valid values:</p>
+         * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: production environment</li>
-         * <li>Dev: development environment</li>
+         * <li>Prod: Production.</li>
+         * <li>Dev: Development.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String envType;
 
         /**
-         * <p>The time when the instance finished running.</p>
+         * <p>The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -133,7 +133,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long finishedTime;
 
         /**
-         * <p>The ID of the workflow instance.</p>
+         * <p>The unique identifier of the workflow instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -142,7 +142,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The modification time.</p>
+         * <p>The time when the workflow instance was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -151,7 +151,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The account ID of the modifier.</p>
+         * <p>The account ID of the user who last modified the workflow instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -160,7 +160,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String modifyUser;
 
         /**
-         * <p>The name of the workflow instance.</p>
+         * <p>The name.</p>
          * 
          * <strong>example:</strong>
          * <p>WorkInstance1</p>
@@ -178,7 +178,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the DataWorks workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -187,7 +187,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The time when the instance started to run.</p>
+         * <p>The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -196,24 +196,16 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public Long startedTime;
 
         /**
-         * <p>The status of the workflow instance. Valid values:</p>
+         * <p>The running status of the workflow instance. Valid values:</p>
          * <ul>
-         * <li><p>NotRun: The instance is not run.</p>
-         * </li>
-         * <li><p>Running: The instance is running.</p>
-         * </li>
-         * <li><p>WaitTime: The instance is waiting for the scheduling time to arrive.</p>
-         * </li>
-         * <li><p>CheckingCondition: Branch conditions are being checked for the instance.</p>
-         * </li>
-         * <li><p>WaitResource: The instance is waiting for resources.</p>
-         * </li>
-         * <li><p>Failure: The instance fails to be run.</p>
-         * </li>
-         * <li><p>Success: The instance is successfully run.</p>
-         * </li>
-         * <li><p>Checking: Data quality is being checked for the instance.</p>
-         * </li>
+         * <li>NotRun: Not run.</li>
+         * <li>Running: Running.</li>
+         * <li>WaitTime: Waiting for the trigger time.</li>
+         * <li>CheckingCondition: Checking branch conditions.</li>
+         * <li>WaitResource: Waiting for resources.</li>
+         * <li>Failure: Failed.</li>
+         * <li>Success: Successful.</li>
+         * <li>Checking: Submitted for data quality check.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -223,7 +215,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The task tag.</p>
+         * <p>The task tags.</p>
          */
         @NameInMap("Tags")
         public java.util.List<GetWorkflowInstanceResponseBodyWorkflowInstanceTags> tags;
@@ -231,18 +223,12 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         /**
          * <p>The type of the workflow instance. Valid values:</p>
          * <ul>
-         * <li><p>Normal: Scheduled execution</p>
-         * </li>
-         * <li><p>Manual: Manually triggered node</p>
-         * </li>
-         * <li><p>SmokeTest: Testing</p>
-         * </li>
-         * <li><p>SupplementData: Data backfill</p>
-         * </li>
-         * <li><p>ManualWorkflow: Manually triggered workflow</p>
-         * </li>
-         * <li><p>TriggerWorkflow: Triggered Workflow</p>
-         * </li>
+         * <li>Normal: Periodic scheduling.</li>
+         * <li>Manual: Manual task.</li>
+         * <li>SmokeTest: Smoke test.</li>
+         * <li>SupplementData: Data backfill.</li>
+         * <li>ManualWorkflow: Manual workflow.</li>
+         * <li>TriggerWorkflow: Triggered workflow.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -252,7 +238,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The unified workflow instance ID. This field has the same value for all workflow instances for the same business date within a single trigger.</p>
+         * <p>The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -273,7 +259,7 @@ public class GetWorkflowInstanceResponseBody extends TeaModel {
          * <p>The workflow parameters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Scheduled workflow:
+         * <p>Periodic workflow:
          * key1=value1 key2=value2
          * Manual workflow:
          * {&quot;key1&quot;:&quot;value1&quot;, &quot;key2&quot;: &quot;value2&quot;}</p>

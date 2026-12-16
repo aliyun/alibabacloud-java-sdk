@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateUdfFileResponseBody extends TeaModel {
     /**
-     * <p>The file ID after successful creation.</p>
+     * <p>The ID of the created file.</p>
      * 
      * <strong>example:</strong>
      * <p>100000002</p>
@@ -41,7 +41,7 @@ public class CreateUdfFileResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The unique ID for this request. Use this ID for troubleshooting if an error occurs.</p>
+     * <p>The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -50,12 +50,10 @@ public class CreateUdfFileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

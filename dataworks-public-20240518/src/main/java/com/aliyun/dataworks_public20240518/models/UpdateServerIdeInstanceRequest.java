@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateServerIdeInstanceRequest extends TeaModel {
     /**
-     * <p>The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
+     * <p>The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
      */
     @NameInMap("CredentialConfig")
     public UpdateServerIdeInstanceRequestCredentialConfig credentialConfig;
@@ -20,13 +20,13 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
     public Integer cu;
 
     /**
-     * <p>The list of datasets mounted to the instance.</p>
+     * <p>The datasets mounted to the instance.</p>
      */
     @NameInMap("Datasets")
     public java.util.List<UpdateServerIdeInstanceRequestDatasets> datasets;
 
     /**
-     * <p>The image ID. You can call ListServerIdeImages to obtain the ID.</p>
+     * <p>The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.</p>
      * 
      * <strong>example:</strong>
      * <p>System_serveride_notebook_20240822</p>
@@ -35,7 +35,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The image URL. This parameter is required when you use a non-DataWorks official image.</p>
+     * <p>The URL of the image. This parameter is required when you use a non-DataWorks official image.</p>
      * 
      * <strong>example:</strong>
      * <p>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</p>
@@ -44,7 +44,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
     public String imageUrl;
 
     /**
-     * <p>The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.</p>
+     * <p>The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The DataWorks workspace ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -156,7 +156,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
 
     public static class UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo extends TeaModel {
         /**
-         * <p>The account ID of the delegated user.</p>
+         * <p>The account ID of the proxied user.</p>
          * 
          * <strong>example:</strong>
          * <p>20933221576142****</p>
@@ -165,12 +165,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The user type. Valid values:</p>
-         * <ul>
-         * <li>customer: Alibaba Cloud account.</li>
-         * <li>sub: RAM user.</li>
-         * <li>AssumedRoleUser: RAM role.</li>
-         * </ul>
+         * <p>The user type. Valid values: customer, sub, and AssumedRoleUser. A value of customer indicates an Alibaba Cloud account, a value of sub indicates a RAM user, and a value of AssumedRoleUser indicates a RAM role.</p>
          * 
          * <strong>example:</strong>
          * <p>sub</p>
@@ -203,7 +198,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
 
     public static class UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles extends TeaModel {
         /**
-         * <p>The Alibaba Cloud account ID of the principal that owns the role to be assumed.</p>
+         * <p>The Alibaba Cloud account ID of the principal to which the assumed role belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789012****</p>
@@ -212,7 +207,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String assumeRoleFor;
 
         /**
-         * <p>The policy used to further restrict the role permissions.</p>
+         * <p>The policy used to further restrict the permissions of the role.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -230,11 +225,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>The role assumption type. Valid values:</p>
-         * <ul>
-         * <li>service: assumed by a service.</li>
-         * <li>user: assumed by a user.</li>
-         * </ul>
+         * <p>The role assumption type. Valid values: service and user. A value of service indicates that the role is assumed by a service, and a value of user indicates that the role is assumed by a user.</p>
          * 
          * <strong>example:</strong>
          * <p>service</p>
@@ -243,7 +234,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String roleType;
 
         /**
-         * <p>The information of the delegated user.</p>
+         * <p>The information about the proxied user.</p>
          */
         @NameInMap("UserInfo")
         public UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo userInfo;
@@ -306,17 +297,13 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The list of roles in the credential configuration.</p>
+         * <p>The roles in the credential configuration.</p>
          */
         @NameInMap("Roles")
         public java.util.List<UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles> roles;
 
         /**
-         * <p>The credential configuration type. Valid values:</p>
-         * <ul>
-         * <li>Role: single role assumption.</li>
-         * <li>RoleChain: role chain assumption.</li>
-         * </ul>
+         * <p>The type of the credential configuration. Valid values: Role and RoleChain. A value of Role indicates single role assumption, and a value of RoleChain indicates role chain assumption.</p>
          * 
          * <strong>example:</strong>
          * <p>RoleChain</p>
@@ -357,7 +344,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
 
     public static class UpdateServerIdeInstanceRequestCredentialConfig extends TeaModel {
         /**
-         * <p>The environment variable role key.</p>
+         * <p>The key of the environment variable role.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -366,7 +353,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String aliyunEnvRoleKey;
 
         /**
-         * <p>The list of credential configurations.</p>
+         * <p>The credential configurations.</p>
          */
         @NameInMap("Configs")
         public java.util.List<UpdateServerIdeInstanceRequestCredentialConfigConfigs> configs;
@@ -410,7 +397,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
 
     public static class UpdateServerIdeInstanceRequestDatasets extends TeaModel {
         /**
-         * <p>The custom mount properties of the dataset. The content is passed as mount options.</p>
+         * <p>The custom mount attributes of the dataset. The content is passed as mount options.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fs.oss.download.thread.concurrency&quot;:&quot;10&quot;}</p>
@@ -419,7 +406,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String extOptions;
 
         /**
-         * <p>The dataset identifier.</p>
+         * <p>The identifier of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>d-vsqjvs****rp5l206u</p>
@@ -443,7 +430,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The storage service directory URI for direct mounting.</p>
+         * <p>The URI of the storage service directory used for direct mounting.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket/data/</p>
@@ -452,7 +439,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String uri;
 
         /**
-         * <p>The dataset version number.</p>
+         * <p>The version number of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -517,13 +504,13 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
 
     public static class UpdateServerIdeInstanceRequestUserVpcForwardInfos extends TeaModel {
         /**
-         * <p>The list of access types.</p>
+         * <p>The access types.</p>
          */
         @NameInMap("AccessType")
         public java.util.List<String> accessType;
 
         /**
-         * <p>The name of the target container.</p>
+         * <p>The name of the destination container.</p>
          * 
          * <strong>example:</strong>
          * <p>dsw-notebook</p>
@@ -532,7 +519,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String containerName;
 
         /**
-         * <p>The instance ID of the public EIP.</p>
+         * <p>The ID of the elastic IP address (EIP).</p>
          * 
          * <strong>example:</strong>
          * <p>eip-bp1****</p>
@@ -559,7 +546,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String externalPort;
 
         /**
-         * <p>The target port in the instance container.</p>
+         * <p>The destination port in the instance container.</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>
@@ -577,7 +564,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The NAT gateway ID.</p>
+         * <p>The ID of the NAT gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-bp1****</p>
@@ -675,13 +662,13 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
 
     public static class UpdateServerIdeInstanceRequestUserVpc extends TeaModel {
         /**
-         * <p>The list of port forwarding configurations.</p>
+         * <p>The port forwarding configurations.</p>
          */
         @NameInMap("ForwardInfos")
         public java.util.List<UpdateServerIdeInstanceRequestUserVpcForwardInfos> forwardInfos;
 
         /**
-         * <p>The security group ID.</p>
+         * <p>The ID of the security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp1****</p>
@@ -690,7 +677,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1****</p>
@@ -699,7 +686,7 @@ public class UpdateServerIdeInstanceRequest extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The ID of the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1****</p>

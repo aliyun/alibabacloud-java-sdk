@@ -51,7 +51,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The description of the deployment stage.</p>
+         * <p>The description of the stage.</p>
          * 
          * <strong>example:</strong>
          * <p>Check before going online to development</p>
@@ -69,7 +69,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public java.util.Map<String, ?> detail;
 
         /**
-         * <p>The error message returned when an error occurs during a deployment stage.</p>
+         * <p>The error message returned when an error occurs in the deployment stage.</p>
          * 
          * <strong>example:</strong>
          * <p>Error message</p>
@@ -78,7 +78,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The name of the deployment stage.</p>
+         * <p>The name of the stage.</p>
          * 
          * <strong>example:</strong>
          * <p>Check before going online to development</p>
@@ -90,12 +90,12 @@ public class ListPipelineRunsResponseBody extends TeaModel {
          * <p>The status of the deployment stage.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>Init: Initialized.</li>
-         * <li>Running: Running.</li>
-         * <li>Success: Succeeded.</li>
-         * <li>Fail: Failed.</li>
-         * <li>Termination: Terminated.</li>
-         * <li>Cancel: Canceled.</li>
+         * <li>Init: The stage is initialized.</li>
+         * <li>Running: The stage is running.</li>
+         * <li>Success: The stage succeeded.</li>
+         * <li>Fail: The stage failed.</li>
+         * <li>Termination: The stage is terminated.</li>
+         * <li>Cancel: The stage is canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -114,14 +114,14 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public Integer step;
 
         /**
-         * <p>The type of the deployment stage. This parameter categorizes the operation type of the deployment stage.</p>
+         * <p>The type of the deployment stage. This parameter classifies the operation type of the deployment stage.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>Deploy: Deployment operation.</li>
-         * <li>Check: Check operation.</li>
-         * <li>Offline: Undeployment operation.</li>
-         * <li>Build: Build operation.</li>
-         * <li>Delete: Delete operation.</li>
+         * <li>Deploy: The deployment operation.</li>
+         * <li>Check: The check operation.</li>
+         * <li>Offline: The offline operation.</li>
+         * <li>Build: The build operation.</li>
+         * <li>Delete: The delete operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,7 +239,7 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The error message returned when an error occurs during a deployment stage.</p>
+         * <p>The error message returned when an error occurs in the deployment stage.</p>
          * 
          * <strong>example:</strong>
          * <p>Error message</p>
@@ -248,8 +248,8 @@ public class ListPipelineRunsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The time when the deployment pipeline was updated.</p>
-         * <p>The value is a 13-digit timestamp, such as <code>1702736654000</code>.</p>
+         * <p>The update time.</p>
+         * <p>The value is a 13-digit number, such as <code>1702736654000</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1702736654000</p>
@@ -276,12 +276,12 @@ public class ListPipelineRunsResponseBody extends TeaModel {
          * <p>The status of the deployment pipeline.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>Init: Initialized.</li>
-         * <li>Running: Running.</li>
-         * <li>Success: Succeeded.</li>
-         * <li>Fail: Failed.</li>
-         * <li>Termination: Terminated.</li>
-         * <li>Cancel: Canceled.</li>
+         * <li>Init: The pipeline is initialized.</li>
+         * <li>Running: The pipeline is running.</li>
+         * <li>Success: The pipeline succeeded.</li>
+         * <li>Fail: The pipeline failed.</li>
+         * <li>Termination: The pipeline is terminated.</li>
+         * <li>Cancel: The pipeline is canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentSessionArtifactMetaShrinkRequest extends TeaModel {
     /**
-     * <p>A client-provided ID that is echoed in the response.</p>
+     * <p>The ID provided by the requester. This value is returned as-is.</p>
      * 
      * <strong>example:</strong>
      * <p>900335678024</p>
@@ -14,7 +14,7 @@ public class GetAgentSessionArtifactMetaShrinkRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The JSON-RPC version. The value is <code>2.0</code>.</p>
+     * <p>The JSON-RPC version. Fixed at 2.0.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0</p>
@@ -23,7 +23,7 @@ public class GetAgentSessionArtifactMetaShrinkRequest extends TeaModel {
     public String jsonrpc;
 
     /**
-     * <p>The container for business parameters.</p>
+     * <p>The business parameters.</p>
      */
     @NameInMap("Params")
     public String paramsShrink;

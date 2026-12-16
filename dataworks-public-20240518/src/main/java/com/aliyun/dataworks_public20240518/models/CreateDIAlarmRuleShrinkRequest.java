@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDIAlarmRuleShrinkRequest extends TeaModel {
     /**
-     * <p>The idempotency parameter.</p>
+     * <p>The idempotency token.</p>
      * 
      * <strong>example:</strong>
      * <p>ABFUOEUOTRTRJKE</p>
@@ -14,7 +14,7 @@ public class CreateDIAlarmRuleShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task ID associated with the alert rule.</p>
+     * <p>The ID of the task with which the alert rule is associated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class CreateDIAlarmRuleShrinkRequest extends TeaModel {
     public Long DIJobId;
 
     /**
-     * <p>The description of the alert rule.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>Alert description</p>
@@ -33,7 +33,7 @@ public class CreateDIAlarmRuleShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the alert rule. By default, the alert rule is disabled.</p>
+     * <p>Specifies whether the alert rule is enabled. By default, the alert rule is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,11 +44,11 @@ public class CreateDIAlarmRuleShrinkRequest extends TeaModel {
     /**
      * <p>The alert metric type. Valid values:</p>
      * <ul>
-     * <li>Heartbeat: task status alert.</li>
-     * <li>FailoverCount: failover count alert.</li>
-     * <li>Delay: task latency alert.</li>
-     * <li>DdlReport: DDL notification.</li>
-     * <li>ResourceUtilization: resource group utilization.</li>
+     * <li>Heartbeat: task status alert</li>
+     * <li>FailoverCount: failover count alert</li>
+     * <li>Delay: task latency alert</li>
+     * <li>DdlReport: DDL notification</li>
+     * <li>ResourceUtilization: resource group utilization</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

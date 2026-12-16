@@ -33,7 +33,7 @@ public class ListKnowledgeSourcesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Filters the results by source type.</p>
+     * <p>The source type used to filter results.</p>
      * 
      * <strong>example:</strong>
      * <p>PROJECT</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKnowledgeBaseBuildTaskInstanceRequest extends TeaModel {
     /**
-     * <p>The idempotency key for this creation request. We recommend providing it for automatic retries. Reuse the same value when retrying the same operation.</p>
+     * <p>The idempotency token for this creation request. We recommend providing it for automatic retries. Use the same token when retrying the same operation.</p>
      * 
      * <strong>example:</strong>
      * <p>run-001</p>
@@ -14,7 +14,7 @@ public class CreateKnowledgeBaseBuildTaskInstanceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The knowledge base ID.</p>
+     * <p>The ID of the associated knowledge base.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class CreateKnowledgeBaseBuildTaskInstanceRequest extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The source task ID.</p>
+     * <p>The ID of the source task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

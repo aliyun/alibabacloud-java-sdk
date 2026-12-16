@@ -33,11 +33,6 @@ public class ListCustomAgentsRequest extends TeaModel {
 
     /**
      * <p>The visibility levels used to filter results. You can specify multiple values.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
      */
     @NameInMap("Visibility")
     public java.util.List<String> visibility;

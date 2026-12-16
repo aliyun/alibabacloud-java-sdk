@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class CancelImageTestRequest extends TeaModel {
     /**
-     * <p>The image ID.</p>
+     * <p>The ID of the image for which you want to cancel the test.</p>
+     * <ul>
+     * <li>If you omit <code>ProcessId</code>, the current test of the image is canceled. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImages">ListImages</a> operation to find the target image and confirm that <code>PagingInfo.ImageList[].PublishStage</code> is <code>Testing</code>.</li>
+     * <li>If you specify <code>ProcessId</code>, the specified test execution is canceled. Use the <code>Data.ProcessId</code> value returned when you call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest">RunImageTest</a> operation for the same image.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

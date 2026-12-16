@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ArchiveAgentSessionResponseBody extends TeaModel {
     /**
-     * <p>The JSON-RPC response. Result is returned if the call is successful, and Error is returned if a protocol error occurs.</p>
+     * <p>The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.</p>
      */
     @NameInMap("JsonRpcResponse")
     public ArchiveAgentSessionResponseBodyJsonRpcResponse jsonRpcResponse;
@@ -124,7 +124,7 @@ public class ArchiveAgentSessionResponseBody extends TeaModel {
         public Boolean archived;
 
         /**
-         * <p>The ID of the session for which the archive status is set.</p>
+         * <p>The ID of the session whose archive status is set.</p>
          * 
          * <strong>example:</strong>
          * <p>session_example</p>
@@ -157,7 +157,7 @@ public class ArchiveAgentSessionResponseBody extends TeaModel {
 
     public static class ArchiveAgentSessionResponseBodyJsonRpcResponse extends TeaModel {
         /**
-         * <p>The JSON-RPC fault message. This field is not returned if the call is successful.</p>
+         * <p>The error message of the JSON-RPC fault. This field is not returned upon success.</p>
          */
         @NameInMap("Error")
         public ArchiveAgentSessionResponseBodyJsonRpcResponseError error;
@@ -181,7 +181,7 @@ public class ArchiveAgentSessionResponseBody extends TeaModel {
         public String jsonrpc;
 
         /**
-         * <p>The session archive status.</p>
+         * <p>The archive status of the session.</p>
          */
         @NameInMap("Result")
         public ArchiveAgentSessionResponseBodyJsonRpcResponseResult result;

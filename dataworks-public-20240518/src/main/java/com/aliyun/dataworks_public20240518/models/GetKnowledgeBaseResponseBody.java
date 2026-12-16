@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeBaseResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.</p>
+     * <p>The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol is followed.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -20,7 +20,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
     public GetKnowledgeBaseResponseBodyData data;
 
     /**
-     * <p>A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.</p>
+     * <p>The readable description of the business error. This field may be omitted when the request is successful. When troubleshooting a failure, provide the RequestId as well.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -90,7 +90,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseResponseBodyData extends TeaModel {
         /**
-         * <p>The read-only access role of the current caller for the knowledge base. Valid values: OWNER (owner), ADMIN (administrator), and VIEWER (viewer).</p>
+         * <p>The read-only access role of the current caller for the knowledge base. Valid values: OWNER for owner, ADMIN for administrator, and VIEWER for viewer.</p>
          * 
          * <strong>example:</strong>
          * <p>OWNER</p>
@@ -108,7 +108,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The description of the knowledge base. This field can be empty if it is not set.</p>
+         * <p>The description of the knowledge base. This field can be empty if no description is set.</p>
          * 
          * <strong>example:</strong>
          * <p>Knowledge about sales metrics, orders, and business policies</p>
@@ -153,7 +153,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The public status of the knowledge base. This list returns only normal and visible knowledge bases. The value is ACTIVE.</p>
+         * <p>The public status of the knowledge base. Only normally visible knowledge bases are returned, and the value is ACTIVE.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -162,7 +162,7 @@ public class GetKnowledgeBaseResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The type of the knowledge base. Valid values: PERSONAL (personal knowledge base) and ENTERPRISE (enterprise knowledge base).</p>
+         * <p>The type of the knowledge base. Valid values: PERSONAL for a personal knowledge base and ENTERPRISE for an enterprise knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>PERSONAL</p>

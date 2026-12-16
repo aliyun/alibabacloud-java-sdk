@@ -14,7 +14,7 @@ public class UpdateCodeReviewResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the approval is successful. This does not indicate that the publish process is complete.</p>
+     * <p>Indicates whether the approval is successful. This does not mean that the release process is complete.</p>
      */
     @NameInMap("Success")
     public Boolean success;

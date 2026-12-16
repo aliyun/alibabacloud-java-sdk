@@ -14,7 +14,7 @@ public class DeleteDataQualityAlertRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the alert rule is deleted.</p>
+     * <p>Indicates whether the alert rule was successfully deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

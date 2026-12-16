@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgePointsRequest extends TeaModel {
     /**
-     * <p>The stable ID of the target knowledge base. You can obtain the ID by calling the ListKnowledgeBases operation.</p>
+     * <p>The stable ID of the target knowledge base. You can obtain this ID by calling ListKnowledgeBases.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListKnowledgePointsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value returned in the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates that no more data is available. If the current page is empty but the cursor is not empty, continue querying.</p>
+     * <p>The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value from the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates the end of the list. If the current page is empty but the cursor is not empty, continue querying.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ</p>
@@ -33,13 +33,7 @@ public class ListKnowledgePointsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The type of the knowledge point. Valid values:</p>
-     * <ul>
-     * <li>GRAPH: local graph entry.</li>
-     * <li>WIKI: Wiki page.</li>
-     * <li>KNOWLEDGE_CONTENT: knowledge content.
-     * If you do not specify this parameter, knowledge points of all types are listed.</li>
-     * </ul>
+     * <p>The type of the knowledge point. GRAPH indicates a local graph entry, WIKI indicates a Wiki page, and KNOWLEDGE_CONTENT indicates knowledge content. If this parameter is omitted, all types are listed.</p>
      * 
      * <strong>example:</strong>
      * <p>GRAPH</p>

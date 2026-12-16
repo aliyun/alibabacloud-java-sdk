@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class BatchCreateMetaEntitiesRequest extends TeaModel {
     /**
-     * <p>The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.</p>
+     * <p>The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[]</p>
+     * <p>[{&quot;EntityType&quot;:&quot;custom_entity-customer_api&quot;,&quot;Name&quot;:&quot;api_001&quot;}]</p>
      */
     @NameInMap("Entities")
     public java.util.List<BatchCreateMetaEntitiesRequestEntities> entities;
@@ -29,7 +29,7 @@ public class BatchCreateMetaEntitiesRequest extends TeaModel {
 
     public static class BatchCreateMetaEntitiesRequestEntities extends TeaModel {
         /**
-         * <p>The entity attributes. Complex values must be serialized as JSON strings.</p>
+         * <p>The attributes of the entity. Complex values must be serialized into JSON strings.</p>
          */
         @NameInMap("Attributes")
         public java.util.Map<String, String> attributes;
@@ -45,16 +45,16 @@ public class BatchCreateMetaEntitiesRequest extends TeaModel {
 
         /**
          * <p>The custom attribute values. The key is the custom attribute identifier, and the value currently supports only a single value.
-         * <notice>The custom attributes used here must be created in advance by calling the CreateCustomAttribute operation. For example, after you call the API to create a custom attribute with the ID <code>custom-attribute:owner_name</code>, you can configure {\&quot;owner_name\&quot;: [\&quot;Bob\&quot;]} here to complete the custom attribute configuration.</notice></p>
+         * <notice>The custom attributes used here must be created in advance by calling the CreateCustomAttribute operation. For example, after you create a custom attribute with the ID <code>custom-attribute:owner_name</code> by calling the operation, you can configure {&quot;owner_name&quot;: [&quot;Bob&quot;]} here to set the custom attribute.</notice></p>
          */
         @NameInMap("CustomAttributes")
         public java.util.Map<String, java.util.List<String>> customAttributes;
 
         /**
-         * <p>The entity type. All entities in the same batch must have the same type. The following types are supported:</p>
+         * <p>The entity type. All entities in the same batch must have the same entity type. Valid values:</p>
          * <ul>
-         * <li>Custom entity types, such as custom_entity-biz_api.</li>
-         * <li>Extension table types. If the metadata entity type custom_dw-table is registered, you can create objects of the corresponding database type custom_dw-database and table type custom_dw-table.</li>
+         * <li>Pure custom types, such as custom_entity-biz_api.</li>
+         * <li>Extended table types. If the metadata entity type custom_dw-table is registered, you can create objects of the corresponding database type custom_dw-database and table type custom_dw-table.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -65,7 +65,7 @@ public class BatchCreateMetaEntitiesRequest extends TeaModel {
         public String entityType;
 
         /**
-         * <p>The entity name. The name can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with a letter and can be up to 64 characters in length.</p>
+         * <p>The name of the entity. The name can contain letters, digits, and underscores (_), and must start with a letter. The name can be up to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

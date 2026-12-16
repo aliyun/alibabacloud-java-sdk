@@ -24,7 +24,7 @@ public class ListKnowledgeBaseAdministratorsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The cursor returned from the previous page. Do not specify this parameter for the first request.</p>
+     * <p>The pagination token returned from the previous page. Do not specify this parameter for the first request.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataQualityScanRunResponseBody extends TeaModel {
     /**
-     * <p>The run record of the data quality monitor.</p>
+     * <p>The data quality scan run.</p>
      */
     @NameInMap("DataQualityScanRun")
     public GetDataQualityScanRunResponseBodyDataQualityScanRun dataQualityScanRun;
@@ -42,7 +42,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunParameters extends TeaModel {
         /**
-         * <p>The parameter name.</p>
+         * <p>The name of the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dt</p>
@@ -51,7 +51,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The parameter value.</p>
+         * <p>The value of the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>$[yyyy-mm-dd-1]</p>
@@ -93,7 +93,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String checkValue;
 
         /**
-         * <p>The baseline value from the referenced sample used to calculate CheckedValue.</p>
+         * <p>The baseline value that is used to calculate the CheckedValue based on the referenced sample.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0</p>
@@ -149,8 +149,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunResults extends TeaModel {
         /**
-         * <p>The time when the check result was generated.</p>
-         * <p>The value is a 13-digit number, such as <code>1725506795000</code>.</p>
+         * <p>The time when the check result was generated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1725506795000</p>
@@ -165,7 +164,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public java.util.List<GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails> details;
 
         /**
-         * <p>The snapshot of the rule spec at the start of the check.</p>
+         * <p>The snapshot of the rule specification at the start of the check.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -255,7 +254,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRuntime extends TeaModel {
         /**
-         * <p>The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:</p>
+         * <p>The type of the engine used. This parameter can be configured only when the EMR compute engine is used. Valid values:</p>
          * <ul>
          * <li>Hive</li>
          * <li>Spark</li>
@@ -269,7 +268,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.</p>
+         * <p>The additional parameter settings when the Hive engine is used. Currently, you can only set the queue by using mapreduce.job.queuename.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;mapreduce.job.queuename&quot;: &quot;dq_queue&quot;}</p>
@@ -278,7 +277,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public java.util.Map<String, ?> hiveConf;
 
         /**
-         * <p>The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.</p>
+         * <p>The additional parameter settings when the Spark engine is used. Currently, you can only set the queue by using spark.yarn.queue.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;spark.yarn.queue&quot;: &quot;dq_queue&quot;}</p>
@@ -341,7 +340,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The additional runtime settings for the data quality monitoring task.</p>
+         * <p>The additional runtime settings of the data quality scan.</p>
          */
         @NameInMap("Runtime")
         public GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRuntime runtime;
@@ -379,19 +378,19 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks extends TeaModel {
         /**
-         * <p>The condition that triggers the hook. Currently, only one expression syntax is supported:</p>
+         * <p>The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression format is supported:</p>
          * <ul>
-         * <li>Specify multiple groups of rule severity types and rule check statuses. For example, <code>results.any { r -&gt; r.status == \\&quot;Fail\\&quot; &amp;&amp; r.rule.severity == \\&quot;Normal\\&quot; || r.status == \\&quot;Error\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; || r.status == \\&quot;Warn\\&quot; &amp;&amp; r.rule.severity == \\&quot;High\\&quot; }</code> indicates that the condition is met if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn among the executed rules. The enum values of severity in the conditional expression are the same as those in the spec, and the enum values of status are the same as those in DataQualityResult.</li>
+         * <li>Specify multiple groups of rule severity types and rule check statuses. For example, <code>results.any { r -&gt; r.status == \&quot;Fail\&quot; &amp;&amp; r.rule.severity == \&quot;Normal\&quot; || r.status == \&quot;Error\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; || r.status == \&quot;Warn\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</code> indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enum values of severity in the conditional expression are the same as those in the specification, and the enum values of status are the same as those in DataQualityResult.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+         * <p>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
          */
         @NameInMap("Condition")
         public String condition;
 
         /**
-         * <p>The hook type. Valid values:</p>
+         * <p>The type of the hook. Valid values:</p>
          * <ul>
          * <li>BlockTaskInstance</li>
          * </ul>
@@ -427,7 +426,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters extends TeaModel {
         /**
-         * <p>The parameter name.</p>
+         * <p>The name of the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dt</p>
@@ -436,7 +435,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The parameter value.</p>
+         * <p>The value of the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>$[yyyy-mm-dd-1]</p>
@@ -487,7 +486,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The ID of the image used for the run configuration.</p>
+         * <p>The ID of the image used for the runtime configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxx</p>
@@ -528,13 +527,13 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger extends TeaModel {
         /**
-         * <p>The IDs of the scheduling tasks that trigger the data quality monitoring task when the trigger method is set to BySchedule.</p>
+         * <p>The IDs of the scheduled tasks that trigger the data quality scan. This parameter is required when the trigger method is BySchedule.</p>
          */
         @NameInMap("TaskIds")
         public java.util.List<Long> taskIds;
 
         /**
-         * <p>The trigger method of the data quality monitoring task. Valid values:</p>
+         * <p>The trigger method of the data quality scan. Valid values:</p>
          * <ul>
          * <li>ByManual</li>
          * <li>BySchedule</li>
@@ -571,14 +570,13 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRunScan extends TeaModel {
         /**
-         * <p>The compute resource settings of the data quality monitoring task.</p>
+         * <p>The compute resource settings of the data quality scan.</p>
          */
         @NameInMap("ComputeResource")
         public GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResource computeResource;
 
         /**
-         * <p>The time when the data quality monitoring task was created.</p>
-         * <p>The value is a 13-digit number, such as <code>1706247622000</code>.</p>
+         * <p>The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1706247622000</p>
@@ -587,7 +585,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The user who created the data quality monitoring task.</p>
+         * <p>The user who created the data quality scan.</p>
          * 
          * <strong>example:</strong>
          * <p>7892346529452</p>
@@ -605,13 +603,13 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The configuration for hooks that run after the data quality monitor finishes.</p>
+         * <p>The hook configuration after the data quality scan finishes.</p>
          */
         @NameInMap("Hooks")
         public java.util.List<GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks> hooks;
 
         /**
-         * <p>The ID of the data quality monitor.</p>
+         * <p>The ID of the data quality scan.</p>
          * 
          * <strong>example:</strong>
          * <p>21077</p>
@@ -620,8 +618,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time when the data quality monitoring task was updated.</p>
-         * <p>The value is a 13-digit number, such as <code>1706247622000</code>.</p>
+         * <p>The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1706247622000</p>
@@ -630,7 +627,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The user who last updated the data quality monitoring task.</p>
+         * <p>The user who last updated the data quality scan.</p>
          * 
          * <strong>example:</strong>
          * <p>7892346529452</p>
@@ -648,7 +645,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The owner of the data quality monitoring task.</p>
+         * <p>The owner of the data quality scan.</p>
          * 
          * <strong>example:</strong>
          * <p>7892346529452</p>
@@ -657,13 +654,13 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The parameter settings of the data quality monitoring task.</p>
+         * <p>The parameter settings of the data quality scan.</p>
          */
         @NameInMap("Parameters")
         public java.util.List<GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters> parameters;
 
         /**
-         * <p>The project ID.</p>
+         * <p>The ID of the project.</p>
          * 
          * <strong>example:</strong>
          * <p>164024</p>
@@ -672,13 +669,13 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The resource group used when the data quality monitoring task runs.</p>
+         * <p>The resource group used when the data quality scan runs.</p>
          */
         @NameInMap("RuntimeResource")
         public GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResource runtimeResource;
 
         /**
-         * <p>The spec of the data quality monitoring task. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</p>
+         * <p>The specification of the data quality scan. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality specification configuration</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -712,7 +709,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public String spec;
 
         /**
-         * <p>The trigger configuration of the data quality monitoring task.</p>
+         * <p>The trigger configuration of the data quality scan.</p>
          */
         @NameInMap("Trigger")
         public GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger trigger;
@@ -846,8 +843,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
 
     public static class GetDataQualityScanRunResponseBodyDataQualityScanRun extends TeaModel {
         /**
-         * <p>The time when the data quality monitoring run started.</p>
-         * <p>The value is a 13-digit number, such as <code>1706247622000</code>.</p>
+         * <p>The time when the scan run was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1706247622000</p>
@@ -856,8 +852,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The time when the data quality monitoring run ended.</p>
-         * <p>The value is a 13-digit number, such as <code>1706247622000</code>.</p>
+         * <p>The time when the scan run was last updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1706247622000</p>
@@ -866,7 +861,7 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public Long finishTime;
 
         /**
-         * <p>The ID of the run record.</p>
+         * <p>The ID of the scan run.</p>
          * 
          * <strong>example:</strong>
          * <p>1016440997</p>
@@ -881,19 +876,19 @@ public class GetDataQualityScanRunResponseBody extends TeaModel {
         public java.util.List<GetDataQualityScanRunResponseBodyDataQualityScanRunParameters> parameters;
 
         /**
-         * <p>The check results for individual rules.</p>
+         * <p>The check results of each rule.</p>
          */
         @NameInMap("Results")
         public java.util.List<GetDataQualityScanRunResponseBodyDataQualityScanRunResults> results;
 
         /**
-         * <p>The snapshot of the data quality monitoring configuration at the start of the check.</p>
+         * <p>The snapshot of the data quality scan configuration at the start of the check.</p>
          */
         @NameInMap("Scan")
         public GetDataQualityScanRunResponseBodyDataQualityScanRunScan scan;
 
         /**
-         * <p>The current run status. Valid values:</p>
+         * <p>The current status of the scan run. Valid values:</p>
          * <ul>
          * <li>Pass</li>
          * <li>Running</li>

@@ -99,7 +99,7 @@ public class RevokeKnowledgeBaseRetrievalResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The DataWorks user ID that receives the share. When a new user is added, the system verifies that the user is a member of the same tenant.</p>
+         * <p>The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000000000000</p>
@@ -108,7 +108,7 @@ public class RevokeKnowledgeBaseRetrievalResponseBody extends TeaModel {
         public String principalId;
 
         /**
-         * <p>The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.</p>
+         * <p>The type of principal receiving the share. This field is optional in requests and defaults to <code>USER</code>. The response always returns <code>USER</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>USER</p>

@@ -11,7 +11,7 @@ public class CreateAgentSessionResponseBody extends TeaModel {
     public CreateAgentSessionResponseBodyJsonRpcResponse jsonRpcResponse;
 
     /**
-     * <p>The request ID for this OpenAPI call. You can use it to troubleshoot issues with the call.</p>
+     * <p>The request ID of this API call, which is used to troubleshoot call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>8A9D5E6C-5817-5837-9715-6E3967EC6123</p>
@@ -72,7 +72,7 @@ public class CreateAgentSessionResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>To create a DataAgent instance, you must specify a resource group. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request</p>
+         * <p>A resource group must be specified to create a DataAgent instance. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request</p>
          */
         @NameInMap("Message")
         public String message;
@@ -143,13 +143,13 @@ public class CreateAgentSessionResponseBody extends TeaModel {
 
     public static class CreateAgentSessionResponseBodyJsonRpcResponse extends TeaModel {
         /**
-         * <p>The JSON-RPC error message. This field is not returned when the request is successful.</p>
+         * <p>The JSON-RPC error message. Not returned on success.</p>
          */
         @NameInMap("Error")
         public CreateAgentSessionResponseBodyJsonRpcResponseError error;
 
         /**
-         * <p>The ID passed by the requester. The value is returned as is.</p>
+         * <p>The ID passed by the requester, which is returned as-is.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -167,13 +167,13 @@ public class CreateAgentSessionResponseBody extends TeaModel {
         public String jsonrpc;
 
         /**
-         * <p>The business data. The value is null when an error occurs.</p>
+         * <p>The business data. Null if an error occurs.</p>
          */
         @NameInMap("Result")
         public CreateAgentSessionResponseBodyJsonRpcResponseResult result;
 
         /**
-         * <p>The response time. It is a UNIX timestamp in milliseconds.</p>
+         * <p>The response time, which is a Unix timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1789549200000</p>

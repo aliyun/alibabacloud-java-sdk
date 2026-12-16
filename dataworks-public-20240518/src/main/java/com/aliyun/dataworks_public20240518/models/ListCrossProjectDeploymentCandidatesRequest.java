@@ -14,7 +14,7 @@ public class ListCrossProjectDeploymentCandidatesRequest extends TeaModel {
     public String changeType;
 
     /**
-     * <p>The start time of the commit. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start commit time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1788739200000</p>
@@ -23,7 +23,7 @@ public class ListCrossProjectDeploymentCandidatesRequest extends TeaModel {
     public Long commitTimeFrom;
 
     /**
-     * <p>The end time of the commit. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The end commit time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1788825599999</p>

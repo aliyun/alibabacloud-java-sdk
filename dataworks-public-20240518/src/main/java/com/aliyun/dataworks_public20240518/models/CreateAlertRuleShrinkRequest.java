@@ -41,7 +41,7 @@ public class CreateAlertRuleShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The condition that triggers the alert.</p>
+     * <p>The conditions that trigger the alert.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TriggerCondition")

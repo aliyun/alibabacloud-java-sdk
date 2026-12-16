@@ -14,7 +14,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data returned when the request is successful.</p>
+     * <p>The business data returned if the request is successful.</p>
      */
     @NameInMap("Data")
     public ListKnowledgeSourcesResponseBodyData data;
@@ -29,7 +29,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The error message returned when the request fails.</p>
+     * <p>The secure error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid</p>
@@ -38,7 +38,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -107,7 +107,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDataSource extends TeaModel {
         /**
-         * <p>The ID of the DataWorks data source. The server uses this ID to resolve the workspace, environment, and data source type.</p>
+         * <p>The ID of the DataWorks data source. The server uses this ID to parse the associated workspace, environment, and data source type.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -132,7 +132,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk extends TeaModel {
         /**
-         * <p>The Feishu or Lark application ID. This is not the AppSecret.</p>
+         * <p>The Feishu/Lark application ID. This is not the AppSecret.</p>
          * 
          * <strong>example:</strong>
          * <p>app-001</p>
@@ -141,7 +141,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -171,7 +171,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu extends TeaModel {
         /**
-         * <p>The Feishu or Lark application ID. This is not the AppSecret.</p>
+         * <p>The Feishu/Lark application ID. This is not the AppSecret.</p>
          * 
          * <strong>example:</strong>
          * <p>app-001</p>
@@ -180,7 +180,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -210,7 +210,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark extends TeaModel {
         /**
-         * <p>The Feishu or Lark application ID. This is not the AppSecret.</p>
+         * <p>The Feishu/Lark application ID. This is not the AppSecret.</p>
          * 
          * <strong>example:</strong>
          * <p>app-001</p>
@@ -219,7 +219,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -258,10 +258,10 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String spaceId;
 
         /**
-         * <p>The display name verified by the server. This field is not used for identity verification.</p>
+         * <p>The display name verified by the server. This field is not used to determine identity.</p>
          * 
          * <strong>example:</strong>
-         * <p>R&amp;D Knowledge</p>
+         * <p>R&amp;D knowledge</p>
          */
         @NameInMap("SpaceName")
         public String spaceName;
@@ -291,7 +291,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom extends TeaModel {
         /**
-         * <p>The ID of the WeCom bot.</p>
+         * <p>The WeCom bot ID.</p>
          * 
          * <strong>example:</strong>
          * <p>bot-001</p>
@@ -300,7 +300,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String botId;
 
         /**
-         * <p>The selected shared spaces, including their identities and display names.</p>
+         * <p>The selected shared spaces, along with their identities and display names.</p>
          */
         @NameInMap("Spaces")
         public java.util.List<ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeComSpaces> spaces;
@@ -330,7 +330,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams extends TeaModel {
         /**
-         * <p>The URL of the team site.</p>
+         * <p>The team site address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.yuque.com">https://www.yuque.com</a></p>
@@ -339,7 +339,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String host;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -366,7 +366,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
          * <p>The team name. This is read-only display information.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample Team</p>
+         * <p>Sample team</p>
          */
         @NameInMap("TeamName")
         public String teamName;
@@ -420,7 +420,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque extends TeaModel {
         /**
-         * <p>The Yuque team configurations. Each team independently selects the synchronization scope.</p>
+         * <p>The Yuque team configurations. Each team independently selects its synchronization scope.</p>
          */
         @NameInMap("Teams")
         public java.util.List<ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuqueTeams> teams;
@@ -442,7 +442,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesDocument extends TeaModel {
         /**
-         * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after the source is created.</p>
+         * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>WECOM</p>
@@ -451,37 +451,37 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String connectorType;
 
         /**
-         * <p>Indicates whether the credentials required by the connector are configured. This field is read-only, and the credential content or ciphertext is not returned.</p>
+         * <p>Indicates whether the credentials required by the connector are configured. This field is read-only and does not return the credential content or ciphertext.</p>
          */
         @NameInMap("CredentialConfigured")
         public Boolean credentialConfigured;
 
         /**
-         * <p>The DingTalk configuration. This field is available only when the connector type is DingTalk.</p>
+         * <p>This field is present only when the connector is DingTalk.</p>
          */
         @NameInMap("DingTalk")
         public ListKnowledgeSourcesResponseBodyDataSourcesDocumentDingTalk dingTalk;
 
         /**
-         * <p>The Feishu configuration. This field is available only when the connector type is Feishu.</p>
+         * <p>This field is present only when the connector is Feishu.</p>
          */
         @NameInMap("Feishu")
         public ListKnowledgeSourcesResponseBodyDataSourcesDocumentFeishu feishu;
 
         /**
-         * <p>The Lark configuration. This field is available only when the connector type is Lark.</p>
+         * <p>This field is present only when the connector is Lark.</p>
          */
         @NameInMap("Lark")
         public ListKnowledgeSourcesResponseBodyDataSourcesDocumentLark lark;
 
         /**
-         * <p>The WeCom configuration. This field is available only when the connector type is WeCom.</p>
+         * <p>This field is present only when the connector is WeCom.</p>
          */
         @NameInMap("WeCom")
         public ListKnowledgeSourcesResponseBodyDataSourcesDocumentWeCom weCom;
 
         /**
-         * <p>The Yuque configuration. This field is available only when the connector type is Yuque.</p>
+         * <p>This field is present only when the connector is Yuque.</p>
          */
         @NameInMap("Yuque")
         public ListKnowledgeSourcesResponseBodyDataSourcesDocumentYuque yuque;
@@ -551,7 +551,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSourcesProject extends TeaModel {
         /**
-         * <p>The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.</p>
+         * <p>Optional. Limits the read environment to Dev or Prod. If this field is not specified, it does not grant permissions to read both environments.</p>
          * 
          * <strong>example:</strong>
          * <p>Prod</p>
@@ -593,7 +593,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyDataSources extends TeaModel {
         /**
-         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200400000</p>
@@ -611,13 +611,13 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String createUser;
 
         /**
-         * <p>The data source information. This field is available only when Type is set to DATA_SOURCE.</p>
+         * <p>This field is present only when Type is set to DATA_SOURCE.</p>
          */
         @NameInMap("DataSource")
         public ListKnowledgeSourcesResponseBodyDataSourcesDataSource dataSource;
 
         /**
-         * <p>The optional description of the purpose.</p>
+         * <p>The description of the purpose. This field is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy documents</p>
@@ -626,13 +626,13 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The document information. This field is available only when Type is set to DOCUMENT.</p>
+         * <p>This field is present only when Type is set to DOCUMENT.</p>
          */
         @NameInMap("Document")
         public ListKnowledgeSourcesResponseBodyDataSourcesDocument document;
 
         /**
-         * <p>The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after it is created.</p>
+         * <p>The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -641,7 +641,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The last modification time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The last modification time. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200300000</p>
@@ -653,13 +653,13 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
          * <p>The name used to identify the source.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales Topic Project</p>
+         * <p>Sales topic project</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
-         * <p>The project information. This field is available only when Type is set to PROJECT.</p>
+         * <p>This field is present only when Type is set to PROJECT.</p>
          */
         @NameInMap("Project")
         public ListKnowledgeSourcesResponseBodyDataSourcesProject project;
@@ -779,7 +779,7 @@ public class ListKnowledgeSourcesResponseBody extends TeaModel {
 
     public static class ListKnowledgeSourcesResponseBodyData extends TeaModel {
         /**
-         * <p>The pagination token for the next page. If no next page exists, the value is null.</p>
+         * <p>The pagination token for the next page. If there is no next page, the value is null.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>

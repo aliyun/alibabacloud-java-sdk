@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataQualityScanRunShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the data quality monitoring task.</p>
+     * <p>The ID of the data quality monitoring task to run. This parameter is required. Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a> operation to query the quality monitoring tasks in the destination workspace, read the <code>Id</code> from the target record in <code>PageInfo.DataQualityScans[]</code>, and use the corresponding <code>ProjectId</code> to submit the run.</p>
      * 
      * <strong>example:</strong>
      * <p>20000001</p>
@@ -29,7 +29,7 @@ public class CreateDataQualityScanRunShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.</p>
+     * <p>The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.</p>
      */
     @NameInMap("RuntimeResource")
     public String runtimeResourceShrink;

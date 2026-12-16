@@ -25,7 +25,7 @@ public class UpdateCodeReviewRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The final decision. Valid values: Accepted, Rejected.</p>
+     * <p>The final decision. Valid values: Accepted and Rejected.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

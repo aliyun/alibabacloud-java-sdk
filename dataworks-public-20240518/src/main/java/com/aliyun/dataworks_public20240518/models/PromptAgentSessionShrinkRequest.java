@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PromptAgentSessionShrinkRequest extends TeaModel {
     /**
-     * <p>The ID passed by the requester, which is echoed back as is.</p>
+     * <p>The ID passed by the requester. This value is echoed back as is.</p>
      * 
      * <strong>example:</strong>
      * <p>1021418411</p>

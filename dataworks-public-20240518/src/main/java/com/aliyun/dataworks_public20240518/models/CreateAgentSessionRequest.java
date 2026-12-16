@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentSessionRequest extends TeaModel {
     /**
-     * <p>The ID passed by the requester. The value is returned as is.</p>
+     * <p>The ID passed by the requester, which is returned as-is.</p>
      * 
      * <strong>example:</strong>
      * <p>4758330557805415712</p>
@@ -59,11 +59,11 @@ public class CreateAgentSessionRequest extends TeaModel {
 
     public static class CreateAgentSessionRequestParamsMetaAgent extends TeaModel {
         /**
-         * <p>The name of the agent bound to the session. This parameter is required. Valid values:</p>
+         * <p>The name of the agent bound to the session. This parameter is required.</p>
          * <ul>
-         * <li>dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&amp;M, governance, and analysis.</li>
-         * <li>dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.</li>
-         * <li>dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.</li>
+         * <li>dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&amp;M, governance, and analysis.</li>
+         * <li>dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.</li>
+         * <li>dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,7 +89,7 @@ public class CreateAgentSessionRequest extends TeaModel {
 
     public static class CreateAgentSessionRequestParamsMetaConfigSessionTags extends TeaModel {
         /**
-         * <p>The session tag. You can filter sessions based on session tags. For example, if you use a fixed RAM user to call an API operation but the calling system has its own account system, and you need to filter the session list based on the account ID, you can pass the account ID of the calling system as this tag. The value can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</p>
+         * <p>The session tag. You can filter sessions based on session tags. For example, if you use a fixed RAM user to call an API operation, but the calling system has its own account system, and you need to filter the session list based on the account ID, you can pass the account ID of the calling system as this tag. The value can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>chatbi</p>
@@ -114,7 +114,7 @@ public class CreateAgentSessionRequest extends TeaModel {
 
     public static class CreateAgentSessionRequestParamsMetaConfig extends TeaModel {
         /**
-         * <p>The session source identifier, which facilitates retrieval by source. For example, if an agent is used on both Page A and Page B, and you want to display only sessions created on Page A when you are on Page A, you can filter sessions based on this parameter. The value can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</p>
+         * <p>The session source identifier, which facilitates retrieval by source. For example, if an agent is used on both Page A and Page B, and you want to display only sessions created on Page A when viewing Page A, you can filter sessions based on this parameter. The value can be up to 128 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>openapi_sdk</p>
@@ -123,7 +123,7 @@ public class CreateAgentSessionRequest extends TeaModel {
         public String sessionSource;
 
         /**
-         * <p>The list of session tags. You can search and filter sessions based on session tags later.</p>
+         * <p>The list of session tags. You can search and filter sessions based on these tags later.</p>
          */
         @NameInMap("SessionTags")
         public java.util.List<CreateAgentSessionRequestParamsMetaConfigSessionTags> sessionTags;
@@ -153,7 +153,7 @@ public class CreateAgentSessionRequest extends TeaModel {
 
     public static class CreateAgentSessionRequestParamsMetaInitialConfigOptions extends TeaModel {
         /**
-         * <p>The compute unit (CU) specifications of the session instance. Only 2, 4, 8, and 12 are supported. If this parameter is omitted, the instance CU is not specified, and reuse in shared mode is not constrained by the CU. If this parameter is specified, shared mode reuses only instances with the same CU. If the CU does not match, a new instance is created.</p>
+         * <p>The CU specifications of the session instance. Only 2, 4, 8, and 12 are supported. If omitted, the instance CU is not specified, and reuse in shared mode is not restricted by CU. If specified, shared mode only reuses instances with the same CU, and creates a new instance if the CU does not match.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -162,10 +162,10 @@ public class CreateAgentSessionRequest extends TeaModel {
         public String cu;
 
         /**
-         * <p>Execution mode:</p>
+         * <p>The execution mode.</p>
          * <ul>
-         * <li>chat: conversation-only mode, suitable for simple data querying and Q&amp;A scenarios. The advantage is that it is fast and consumes fewer tokens, but the disadvantage is that it cannot handle complex problems.</li>
-         * <li>cli: sandbox mode, suitable for complex data analytics, data processing, and code writing scenarios. The advantage is that it can handle complex problems, and the model independently analyzes and handles problems. The disadvantage is that the processing speed is slower and token consumption is higher compared to the chat mode.</li>
+         * <li><code>chat</code> uses conversational mode for simple data queries and questions. It responds quickly and uses fewer tokens. Use it for simple tasks.</li>
+         * <li><code>cli</code> uses sandbox mode for complex tasks such as data analysis, data processing, and coding. The model can analyze and solve problems independently. This mode runs more slowly and uses more tokens than <code>chat</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,9 +175,9 @@ public class CreateAgentSessionRequest extends TeaModel {
         public String executionLane;
 
         /**
-         * <p>The authorization mode for script execution. OpenAPI currently supports only the yolo mode. Valid values:</p>
+         * <p>The authorization mode for script execution. Currently, OpenAPI supports only the yolo mode.</p>
          * <ul>
-         * <li>yolo: automatic authorization. No manual intervention is required, and the model can process automatically.</li>
+         * <li>yolo: automatic authorization, which requires no manual intervention and allows the model to process automatically.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -187,7 +187,7 @@ public class CreateAgentSessionRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The model ID. Use the full model identifier supported by the target environment. If this parameter is omitted, the default model is used. If this parameter is passed, the server verifies its availability and applies it before the session is created.</p>
+         * <p>The model ID. Use the full model identifier supported by the target environment. If omitted, the default model is used. If specified, the server verifies its availability and applies it before the session is successfully created.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3.7-max(openai)</p>
@@ -196,7 +196,7 @@ public class CreateAgentSessionRequest extends TeaModel {
         public String model;
 
         /**
-         * <p>The DataWorks workspace ID. It is used to initialize the session project context. If this parameter is omitted, it is processed as having no project. The project context can be corrected or switched later by the project context of PromptAgentSession.</p>
+         * <p>The DataWorks workspace ID. Used to initialize the session project context. If omitted, it is processed as having no project, and can be corrected or switched later by the project context of PromptAgentSession.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -205,7 +205,7 @@ public class CreateAgentSessionRequest extends TeaModel {
         public String projectId;
 
         /**
-         * <p>The reasoning configuration. The value must be supported by the target model. A value of none disables reasoning, and default uses the model\&quot;s default configuration. If an unsupported value is used or the configuration fails to apply, session creation fails. If this parameter is omitted, the existing reasoning configuration is not modified. A successful configuration updates the default value of the daemon workspace, which affects not only the current request.</p>
+         * <p>The reasoning effort. Use a value that the target model supports. Set this field to <code>none</code> to disable reasoning or to <code>default</code> to use the model&quot;s default. Session creation fails if the value is unsupported or the runtime fails to apply it. Omit this field to keep the current setting. A successful update also changes the default for the daemon workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>none</p>
@@ -304,7 +304,7 @@ public class CreateAgentSessionRequest extends TeaModel {
 
     public static class CreateAgentSessionRequestParamsMeta extends TeaModel {
         /**
-         * <p>The agent configuration for the session. Valid values are the results returned by the ListAgents operation.</p>
+         * <p>The agent configuration for this session. Valid values are the results returned by the ListAgents operation.</p>
          */
         @NameInMap("Agent")
         public CreateAgentSessionRequestParamsMetaAgent agent;

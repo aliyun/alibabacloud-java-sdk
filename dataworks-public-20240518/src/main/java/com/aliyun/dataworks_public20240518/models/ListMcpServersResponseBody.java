@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMcpServersResponseBody extends TeaModel {
     /**
-     * <p>The paging information.</p>
+     * <p>The pagination information.</p>
      */
     @NameInMap("PagingInfo")
     public ListMcpServersResponseBodyPagingInfo pagingInfo;
@@ -42,7 +42,7 @@ public class ListMcpServersResponseBody extends TeaModel {
 
     public static class ListMcpServersResponseBodyPagingInfoMcpServersConfig extends TeaModel {
         /**
-         * <p>The custom headers.</p>
+         * <p>The custom request headers.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -60,7 +60,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String transport;
 
         /**
-         * <p>The service address of the MCP Server.</p>
+         * <p>The service URL of the MCP server.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/mcp/sse">https://example.com/mcp/sse</a></p>
@@ -101,13 +101,13 @@ public class ListMcpServersResponseBody extends TeaModel {
 
     public static class ListMcpServersResponseBodyPagingInfoMcpServers extends TeaModel {
         /**
-         * <p>The connection configuration of the MCP Server.</p>
+         * <p>The connection configuration of the MCP server.</p>
          */
         @NameInMap("Config")
         public ListMcpServersResponseBodyPagingInfoMcpServersConfig config;
 
         /**
-         * <p>The creator ID.</p>
+         * <p>The ID of the creator.</p>
          * 
          * <strong>example:</strong>
          * <p>805298765622151</p>
@@ -116,7 +116,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The creation time, as a millisecond timestamp.****</p>
+         * <p><strong>The creation time (UNIX timestamp in milliseconds).</strong></p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The last modified time, as a millisecond timestamp.****</p>
+         * <p><strong>The last modification time (UNIX timestamp in milliseconds).</strong></p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String gmtModifiedTime;
 
         /**
-         * <p>The ID of the user who last modified the server.</p>
+         * <p>The ID of the last modifier.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -145,7 +145,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String modifierId;
 
         /**
-         * <p>The name of the MCP Server.</p>
+         * <p>The name of the MCP server.</p>
          * 
          * <strong>example:</strong>
          * <p>my-mcp-server</p>
@@ -154,7 +154,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The visibility level.****</p>
+         * <p><strong>The visibility level.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>TENANT</p>
@@ -227,7 +227,7 @@ public class ListMcpServersResponseBody extends TeaModel {
 
     public static class ListMcpServersResponseBodyPagingInfo extends TeaModel {
         /**
-         * <p>The maximum number of results returned on the current page.****</p>
+         * <p><strong>The maximum number of entries returned in this response.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -236,13 +236,13 @@ public class ListMcpServersResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>A list of MCP Server objects.</p>
+         * <p>The list of MCP servers.</p>
          */
         @NameInMap("McpServers")
         public java.util.List<ListMcpServersResponseBodyPagingInfoMcpServers> mcpServers;
 
         /**
-         * <p>The token for the next page of results. A null value indicates that all results have been returned.****</p>
+         * <p><strong>The token for the next page. An empty value indicates that the last page has been reached.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -251,7 +251,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total count of entries that match the filter criteria.</p>
+         * <p>The total number of entries that meet the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

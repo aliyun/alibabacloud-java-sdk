@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFunctionsRequest extends TeaModel {
     /**
-     * <p>The filter condition: the UDF function name. Fuzzy match is supported.</p>
+     * <p>The name of the UDF used as a filter condition. Fuzzy search is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,7 +14,7 @@ public class ListFunctionsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The filter condition: the ID of the UDF function owner.</p>
+     * <p>The ID of the UDF owner used as a filter condition.</p>
      * 
      * <strong>example:</strong>
      * <p>110755000425XXXX</p>
@@ -41,8 +41,8 @@ public class ListFunctionsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</p>
-     * <p>This parameter specifies the DataWorks workspace for this API call operation.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to obtain the ID.</p>
+     * <p>This parameter specifies the DataWorks workspace used to invoke this API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,15 +52,15 @@ public class ListFunctionsRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The filter condition: the function type.</p>
+     * <p>The type of the function used as a filter condition.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li>Math: mathematical operation function</li>
+     * <li>Math: mathematical operation functions</li>
      * <li>Aggregate: aggregate functions</li>
-     * <li>String: character string processing function</li>
-     * <li>Date: date function</li>
-     * <li>Analytic: window function</li>
-     * <li>Other: other function</li>
+     * <li>String: string processing functions</li>
+     * <li>Date: date functions</li>
+     * <li>Analytic: window functions</li>
+     * <li>Other: other functions</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListFilesRequest extends TeaModel {
     /**
-     * <p>The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).</p>
+     * <p>The current commit status of the file. Valid values:</p>
+     * <ul>
+     * <li>0: The latest code is not committed.</li>
+     * <li>1: The latest code is committed.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +18,7 @@ public class ListFilesRequest extends TeaModel {
     public Integer commitStatus;
 
     /**
-     * <p>The file name for exact match. The file name in the query result exactly matches this parameter value.</p>
+     * <p>The file name for exact match. The file names in the query result must be identical to the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>ods_create.sql</p>
@@ -23,7 +27,7 @@ public class ListFilesRequest extends TeaModel {
     public String exactFileName;
 
     /**
-     * <p>The path of the folder where the file is stored.</p>
+     * <p>The path of the folder where the file is located.</p>
      * 
      * <strong>example:</strong>
      * <p>Business_process/my_first_business_process/MaxCompute/ods_layer</p>
@@ -32,7 +36,7 @@ public class ListFilesRequest extends TeaModel {
     public String fileFolderPath;
 
     /**
-     * <p>The list of file IDs. The file IDs in the query result can only be a subset of this list. A maximum of 50 file IDs can be specified at a time.</p>
+     * <p>The list of file IDs. The file IDs in the query result must be a subset of this list. You can specify up to 50 file IDs at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>78237,816123</p>
@@ -42,7 +46,7 @@ public class ListFilesRequest extends TeaModel {
 
     /**
      * <p>The code type of the file.</p>
-     * <p>Common codes and their corresponding file types include 6 (Shell), 10 (ODPS SQL), 11 (ODPS MR), 23 (Data Integration), 24 (ODPS Script), 97 (PAI), 98 (combined node), 99 (virtual node), 221 (PyODPS 2), 225 (ODPS Spark), 227 (EMR Hive), 228 (EMR Spark), 229 (EMR Spark SQL), 230 (EMR MR), 239 (OSS object check), 257 (EMR Shell), 258 (EMR Spark Shell), 259 (EMR Presto), 260 (EMR Impala), 900 (real-time synchronization), 1002 (PAI internal node), 1089 (cross-tenant node), 1091 (Hologres development), 1093 (Hologres SQL), 1100 (assignment node), 1106 (foreach node), 1221 (PyODPS 3).</p>
+     * <p>Common code types and their corresponding file types include 6 (Shell), 10 (ODPS SQL), 11 (ODPS MR), 23 (Data Integration), 24 (ODPS Script), 97 (PAI), 98 (Combination node), 99 (Virtual node), 221 (PyODPS 2), 225 (ODPS Spark), 227 (EMR Hive), 228 (EMR Spark), 229 (EMR Spark SQL), 230 (EMR MR), 239 (OSS object check), 257 (EMR Shell), 258 (EMR Spark Shell), 259 (EMR Presto), 260 (EMR Impala), 900 (Real-time synchronization), 1002 (PAI internal node), 1089 (Cross-tenant node), 1091 (Hologres development), 1093 (Hologres SQL), 1100 (Assignment node), 1106 (For-each node), and 1221 (PyODPS 3).</p>
      * 
      * <strong>example:</strong>
      * <p>10,23</p>
@@ -51,7 +55,7 @@ public class ListFilesRequest extends TeaModel {
     public String fileTypes;
 
     /**
-     * <p>The keyword of the file name. Fuzzy match is supported. You can enter a keyword to query all files whose names contain the keyword.</p>
+     * <p>The keyword in the file name. Fuzzy match is supported. You can enter a keyword to query all files that contain the keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>ods</p>
@@ -69,7 +73,7 @@ public class ListFilesRequest extends TeaModel {
     public String lastEditUser;
 
     /**
-     * <p>Specifies whether the query result includes the path of the folder where the file is stored.</p>
+     * <p>Specifies whether the query result includes the path of the folder where the file is located.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -78,7 +82,7 @@ public class ListFilesRequest extends TeaModel {
     public Boolean needAbsoluteFolderPath;
 
     /**
-     * <p>Specifies whether the query result includes the file content. For files with large content, network transmission latency may be significant.</p>
+     * <p>Specifies whether the query result includes the file content. A long network transmission delay may occur for files with a large amount of content.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -105,7 +109,7 @@ public class ListFilesRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The page number for pagination.</p>
+     * <p>The page number of the requested data for pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -114,7 +118,7 @@ public class ListFilesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Default value: 10. Maximum value: 100.</p>
+     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -123,8 +127,8 @@ public class ListFilesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</p>
-     * <p>You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace for this API call.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID.</p>
+     * <p>You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace on which the API operation is performed.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -133,8 +137,8 @@ public class ListFilesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The name of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace name.</p>
-     * <p>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.</p>
+     * <p>The name of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace name.</p>
+     * <p>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace on which the API operation is performed.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>
@@ -146,11 +150,11 @@ public class ListFilesRequest extends TeaModel {
      * <p>The functional module to which the file belongs. Valid values:</p>
      * <ul>
      * <li>NORMAL: Data Studio.</li>
-     * <li>MANUAL: manual node.</li>
-     * <li>MANUAL_BIZ: manual workflow.</li>
-     * <li>SKIP: dry-run scheduling in Data Studio.</li>
-     * <li>ADHOCQUERY: ad hoc query.</li>
-     * <li>COMPONENT: component management.</li>
+     * <li>MANUAL: Manual task.</li>
+     * <li>MANUAL_BIZ: Manual workflow.</li>
+     * <li>SKIP: Dry run in Data Studio.</li>
+     * <li>ADHOCQUERY: Ad hoc query.</li>
+     * <li>COMPONENT: Component management.</li>
      * </ul>
      * 
      * <strong>example:</strong>

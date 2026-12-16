@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchUpdateTasksShrinkRequest extends TeaModel {
     /**
-     * <p>The remarks.</p>
+     * <p>The comment.</p>
      * 
      * <strong>example:</strong>
      * <p>this is a comment</p>
@@ -14,7 +14,7 @@ public class BatchUpdateTasksShrinkRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The list of tasks.</p>
+     * <p>The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.</p>
      */
     @NameInMap("Tasks")
     public String tasksShrink;

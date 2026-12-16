@@ -42,7 +42,7 @@ public class GetProjectMemberResponseBody extends TeaModel {
 
     public static class GetProjectMemberResponseBodyProjectMemberRoles extends TeaModel {
         /**
-         * <p>The code of the workspace role. Built-in workspace roles in DataWorks:</p>
+         * <p>The code of the workspace role. The following built-in workspace roles are provided in DataWorks:</p>
          * <ul>
          * <li>role_project_admin: workspace administrator</li>
          * <li>role_project_dev: developer</li>
@@ -74,7 +74,7 @@ public class GetProjectMemberResponseBody extends TeaModel {
         /**
          * <p>The type of the workspace role. Valid values:</p>
          * <ul>
-         * <li>UserCustom: custom role</li>
+         * <li>UserCustom: user-defined role</li>
          * <li>System: system role</li>
          * </ul>
          * 
@@ -126,7 +126,7 @@ public class GetProjectMemberResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The list of workspace roles assigned to the workspace member.</p>
+         * <p>The list of workspace roles granted to the workspace member.</p>
          */
         @NameInMap("Roles")
         public java.util.List<GetProjectMemberResponseBodyProjectMemberRoles> roles;
@@ -134,8 +134,10 @@ public class GetProjectMemberResponseBody extends TeaModel {
         /**
          * <p>The status of the workspace member. Valid values:</p>
          * <ul>
-         * <li>Normal: The member is normal.</li>
-         * <li>Forbidden: The member is disabled.</li>
+         * <li><p>Normal: The member is normal.</p>
+         * </li>
+         * <li><p>Forbidden: The member is disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,7 +147,7 @@ public class GetProjectMemberResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the DataWorks account.</p>
+         * <p>The DataWorks account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123422344899</p>

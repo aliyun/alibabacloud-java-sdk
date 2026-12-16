@@ -36,13 +36,13 @@ public class CreateImageShrinkRequest extends TeaModel {
     public String acrInstanceId;
 
     /**
-     * <p>The build configuration of the image.</p>
+     * <p>The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.</p>
      */
     @NameInMap("BuildConfig")
     public String buildConfigShrink;
 
     /**
-     * <p>The client token that is used to ensure idempotence.</p>
+     * <p>The client token for idempotence.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class CreateImageShrinkRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.</p>
+     * <p>The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.</p>
      * 
      * <strong>example:</strong>
      * <p>System_shell_20251201</p>
@@ -108,7 +108,7 @@ public class CreateImageShrinkRequest extends TeaModel {
     public String providerImageId;
 
     /**
-     * <p>The reference data type of the image. Valid values:</p>
+     * <p>The reference type of the image. Valid values:</p>
      * <ul>
      * <li>ACR: ACR image repository.</li>
      * <li>DataWorks: DataWorks official image.</li>

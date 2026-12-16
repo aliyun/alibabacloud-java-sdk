@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateComputeResourceAuthUserMappingsShrinkRequest extends TeaModel {
     /**
-     * <p>The compute resource ID.</p>
+     * <p>The ID of the compute resource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpdateComputeResourceAuthUserMappingsShrinkRequest extends TeaModel
     public Long computeResourceId;
 
     /**
-     * <p>The workspace ID.</p>
+     * <p>The ID of the workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

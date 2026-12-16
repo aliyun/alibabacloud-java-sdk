@@ -41,7 +41,7 @@ public class CreateFolderResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. Used for troubleshooting when errors occur.</p>
+     * <p>The request ID. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG</p>
@@ -50,9 +50,13 @@ public class CreateFolderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call succeeded. Valid values:</p>
-     * <p>true</p>
-     * <p>false</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <ul>
+     * <li><p>true: The call was successful.</p>
+     * </li>
+     * <li><p>false: The call failed.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>

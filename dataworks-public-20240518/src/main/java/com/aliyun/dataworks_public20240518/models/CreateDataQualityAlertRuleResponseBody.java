@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataQualityAlertRuleResponseBody extends TeaModel {
     /**
-     * <p>The ID of the custom monitoring rule that is created.</p>
+     * <p>The ID of the created data quality monitoring alert rule.</p>
      * 
      * <strong>example:</strong>
      * <p>1010543619</p>

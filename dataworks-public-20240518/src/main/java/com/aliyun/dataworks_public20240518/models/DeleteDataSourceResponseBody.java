@@ -5,21 +5,19 @@ import com.aliyun.tea.*;
 
 public class DeleteDataSourceResponseBody extends TeaModel {
     /**
-     * <p>The request ID. You can locate logs and troubleshoot issues based on the ID.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
-     * <p>B56432E0-2112-5C97-88D0-AA0AE5C75C74</p>
+     * <p>B56432E0-2112-5C97-88D0-AA0AE5****</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Whether the call is successful.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful</p>
-     * </li>
-     * <li><p>false: Failed</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

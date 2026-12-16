@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     /**
-     * <p>The start of the creation time range. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time of creation. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1788739200000</p>
@@ -14,7 +14,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public Long createTimeFrom;
 
     /**
-     * <p>The end of the creation time range. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time of creation. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1788825599999</p>
@@ -32,7 +32,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public String creator;
 
     /**
-     * <p>The cross-workspace publish environment ID.</p>
+     * <p>The cross-workspace publishing environment ID.</p>
      * 
      * <strong>example:</strong>
      * <p>101</p>
@@ -50,7 +50,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public String executor;
 
     /**
-     * <p>The publish object ID.</p>
+     * <p>The publishing object ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,7 +59,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The publish object type.</p>
+     * <p>The publishing object type.</p>
      * 
      * <strong>example:</strong>
      * <p>ODPS_SQL</p>
@@ -77,7 +77,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -86,7 +86,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The workspace ID.</p>
+     * <p>The project workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -96,15 +96,7 @@ public class ListCrossProjectPipelineRunsRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The publish flow status. Valid values:</p>
-     * <ul>
-     * <li>Building: Building.</li>
-     * <li>Ready: Ready and waiting for execution.</li>
-     * <li>Running: Running.</li>
-     * <li>Termination: Terminated.</li>
-     * <li>Success: Succeeded.</li>
-     * <li>Fail: Failed.</li>
-     * </ul>
+     * <p>The publishing flow status.</p>
      * 
      * <strong>example:</strong>
      * <p>Ready</p>

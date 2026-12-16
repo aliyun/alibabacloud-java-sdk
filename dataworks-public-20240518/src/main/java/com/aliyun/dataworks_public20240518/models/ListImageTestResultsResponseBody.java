@@ -11,7 +11,7 @@ public class ListImageTestResultsResponseBody extends TeaModel {
     public ListImageTestResultsResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6A6CBE87-9F91-1323-B680-E7A7065XXXXX</p>
@@ -20,7 +20,7 @@ public class ListImageTestResultsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -74,7 +74,7 @@ public class ListImageTestResultsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The operation time, which is a 64-bit timestamp.</p>
+         * <p>The operation time. The value is a 64-bit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1727055811000</p>

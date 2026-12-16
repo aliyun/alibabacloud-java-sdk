@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TestDataSourceConnectivityResponseBody extends TeaModel {
     /**
-     * <p>The details of the connectivity test.</p>
+     * <p>The connectivity details.</p>
      */
     @NameInMap("Connectivity")
     public TestDataSourceConnectivityResponseBodyConnectivity connectivity;
@@ -51,7 +51,7 @@ public class TestDataSourceConnectivityResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The end time of a step.</p>
+         * <p>The end time of the step. The value is a 13-digit number, such as 1730217604002.</p>
          * 
          * <strong>example:</strong>
          * <p>1730217604002</p>
@@ -60,7 +60,7 @@ public class TestDataSourceConnectivityResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The name of the step.</p>
+         * <p>The name of the test step.</p>
          * 
          * <strong>example:</strong>
          * <p>Validate input parameters</p>
@@ -69,7 +69,7 @@ public class TestDataSourceConnectivityResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The start time of a step.</p>
+         * <p>The start time of the step. The value is a 13-digit number, such as 1730217600001.</p>
          * 
          * <strong>example:</strong>
          * <p>1730217600001</p>
@@ -118,16 +118,22 @@ public class TestDataSourceConnectivityResponseBody extends TeaModel {
 
     public static class TestDataSourceConnectivityResponseBodyConnectivity extends TeaModel {
         /**
-         * <p>The error message returned if the connectivity test fails. No such a message is returned if the connectivity test is successful.</p>
+         * <p>The detailed description when the connectivity test fails. This message is not returned when the connectivity test succeeds.</p>
          * 
          * <strong>example:</strong>
-         * <p>Failed to connect to the database.</p>
+         * <p>Failed to connect to the database</p>
          */
         @NameInMap("ConnectMessage")
         public String connectMessage;
 
         /**
-         * <p>The result of the connectivity test. Valid values: Connectable: The network can be connected. ConfigError: The network can be connected, but the configurations are incorrect. Unreachable: The network cannot be connected. Unsupport: The scenario is not supported. For example, the desired resource group is being initialized.</p>
+         * <p>The connectivity status after the test. Valid values:</p>
+         * <ul>
+         * <li>Connectable: The data source is reachable.</li>
+         * <li>ConfigError: The network is reachable, but the configuration is incorrect.</li>
+         * <li>Unreachable: The data source is unreachable.</li>
+         * <li>Unsupport: Other unsupported scenarios, such as the resource group being initialized.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Connectable</p>
@@ -136,7 +142,7 @@ public class TestDataSourceConnectivityResponseBody extends TeaModel {
         public String connectState;
 
         /**
-         * <p>The detailed logs of each step in the connectivity test.</p>
+         * <p>The detailed logs for each stage of the connectivity test.</p>
          */
         @NameInMap("DetailLogs")
         public java.util.List<TestDataSourceConnectivityResponseBodyConnectivityDetailLogs> detailLogs;

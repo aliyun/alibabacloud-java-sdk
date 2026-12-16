@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUpdateTaskResultRequest extends TeaModel {
     /**
-     * <p>The operation ID, which is used to query the result of the asynchronous node update. You can obtain this ID from the UpdateTaskAsync operation.</p>
+     * <p>The ID of the asynchronous update operation. You can obtain this ID from the <code>OperationId</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/UpdateTaskAsync">UpdateTaskAsync</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

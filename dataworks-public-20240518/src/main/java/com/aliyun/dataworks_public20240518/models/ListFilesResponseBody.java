@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFilesResponseBody extends TeaModel {
     /**
-     * <p>The returned data details.</p>
+     * <p>The details of the response data.</p>
      */
     @NameInMap("Data")
     public ListFilesResponseBodyData data;
@@ -38,7 +38,7 @@ public class ListFilesResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to troubleshoot errors.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-****</p>
@@ -114,7 +114,7 @@ public class ListFilesResponseBody extends TeaModel {
 
     public static class ListFilesResponseBodyDataFiles extends TeaModel {
         /**
-         * <p>The path of the folder where the file is stored.</p>
+         * <p>The path of the folder where the file is located.</p>
          * 
          * <strong>example:</strong>
          * <p>Business_process/my_first_business_process/MaxCompute/ods_layer</p>
@@ -123,12 +123,12 @@ public class ListFilesResponseBody extends TeaModel {
         public String absoluteFolderPath;
 
         /**
-         * <p>Indicates whether the automatic parsing feature is enabled for the file. Valid values:</p>
+         * <p>Specifies whether the automatic parsing feature is enabled for the file. Valid values:</p>
          * <ul>
          * <li>true: The file automatically parses code.</li>
          * <li>false: The file does not automatically parse code.</li>
          * </ul>
-         * <p>This parameter corresponds to the &quot;Code Parsing&quot; option when you select &quot;Same Cycle&quot; in &quot;Scheduling Configuration &gt; Scheduling Dependencies&quot; for a Data Studio task in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+         * <p>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -137,12 +137,13 @@ public class ListFilesResponseBody extends TeaModel {
         public Boolean autoParsing;
 
         /**
-         * <p><strong>[Deprecated]</strong> The ID of the workflow to which the file belongs. This field is deprecated. Use the BusinessId field instead.</p>
+         * <p><strong>[Deprecated]</strong> The ID of the workflow to which the file belongs. Use the BusinessId field instead.</p>
          * 
          * <strong>example:</strong>
          * <p>300000</p>
          */
         @NameInMap("BizId")
+        @Deprecated
         public Long bizId;
 
         /**
@@ -155,7 +156,11 @@ public class ListFilesResponseBody extends TeaModel {
         public Long businessId;
 
         /**
-         * <p>The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).</p>
+         * <p>The current commit status of the file. Valid values:</p>
+         * <ul>
+         * <li>0: The latest code is not committed.</li>
+         * <li>1: The latest code is committed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -164,7 +169,7 @@ public class ListFilesResponseBody extends TeaModel {
         public Integer commitStatus;
 
         /**
-         * <p>The name of the data source used when the task corresponding to the file is executed.</p>
+         * <p>The name of the data source used to run the task corresponding to the file.</p>
          * 
          * <strong>example:</strong>
          * <p>odps_source</p>
@@ -173,16 +178,17 @@ public class ListFilesResponseBody extends TeaModel {
         public String connectionName;
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query file content.</p>
+         * <p>Deprecated. Call <code>GetFile</code> to retrieve the file content.</p>
          * 
          * <strong>example:</strong>
          * <p>SHOW TABLES;</p>
          */
         @NameInMap("Content")
+        @Deprecated
         public String content;
 
         /**
-         * <p>The timestamp when the file was created, in milliseconds.</p>
+         * <p>The timestamp in milliseconds when the file was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1593950832000</p>
@@ -218,7 +224,7 @@ public class ListFilesResponseBody extends TeaModel {
         public String fileDescription;
 
         /**
-         * <p>The ID of the folder where the file is stored.</p>
+         * <p>The ID of the folder where the file is located.</p>
          * 
          * <strong>example:</strong>
          * <p>2735c2****</p>
@@ -245,7 +251,7 @@ public class ListFilesResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The file type. Different file types have different codes. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks nodes</a>.</p>
+         * <p>The type of the file. Different file types use different code types. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node types</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -254,8 +260,8 @@ public class ListFilesResponseBody extends TeaModel {
         public Integer fileType;
 
         /**
-         * <p>If the current file is a MaxCompute resource file, this field indicates whether the resource file needs to be uploaded to MaxCompute.</p>
-         * <p>This parameter needs to be configured only when the file is a MaxCompute resource file.</p>
+         * <p>Indicates whether the resource file needs to be uploaded to MaxCompute if the current file is a MaxCompute resource file.</p>
+         * <p>You need to configure this parameter only when the file is a MaxCompute resource file.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -264,7 +270,7 @@ public class ListFilesResponseBody extends TeaModel {
         public Boolean isMaxCompute;
 
         /**
-         * <p>The timestamp of the last file edit, in milliseconds.</p>
+         * <p>The timestamp in milliseconds when the file was last edited.</p>
          * 
          * <strong>example:</strong>
          * <p>1593950832000</p>
@@ -300,7 +306,7 @@ public class ListFilesResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>If the current file is an internal file of a combined node, this field indicates the ID of the corresponding combined node file.</p>
+         * <p>The ID of the corresponding combination node file if the current file is an internal file of a combination node file.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -312,11 +318,11 @@ public class ListFilesResponseBody extends TeaModel {
          * <p>The functional module to which the file belongs. Valid values:</p>
          * <ul>
          * <li>NORMAL: Data Studio.</li>
-         * <li>MANUAL: manual node.</li>
-         * <li>MANUAL_BIZ: manual workflow.</li>
-         * <li>SKIP: dry-run scheduling in Data Studio.</li>
-         * <li>ADHOCQUERY: ad hoc query.</li>
-         * <li>COMPONENT: component management.</li>
+         * <li>MANUAL: Manual task.</li>
+         * <li>MANUAL_BIZ: Manual workflow.</li>
+         * <li>SKIP: Dry run in Data Studio.</li>
+         * <li>ADHOCQUERY: Ad hoc query.</li>
+         * <li>COMPONENT: Component management.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -346,6 +352,7 @@ public class ListFilesResponseBody extends TeaModel {
             return this.autoParsing;
         }
 
+        @Deprecated
         public ListFilesResponseBodyDataFiles setBizId(Long bizId) {
             this.bizId = bizId;
             return this;
@@ -378,6 +385,7 @@ public class ListFilesResponseBody extends TeaModel {
             return this.connectionName;
         }
 
+        @Deprecated
         public ListFilesResponseBodyDataFiles setContent(String content) {
             this.content = content;
             return this;
@@ -510,13 +518,13 @@ public class ListFilesResponseBody extends TeaModel {
 
     public static class ListFilesResponseBodyData extends TeaModel {
         /**
-         * <p>The file details.</p>
+         * <p>The details of the files.</p>
          */
         @NameInMap("Files")
         public java.util.List<ListFilesResponseBodyDataFiles> files;
 
         /**
-         * <p>The page number of the returned data.</p>
+         * <p>The page number of the requested data.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -525,7 +533,7 @@ public class ListFilesResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of data entries returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -534,7 +542,7 @@ public class ListFilesResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries that meet the conditions.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>13</p>

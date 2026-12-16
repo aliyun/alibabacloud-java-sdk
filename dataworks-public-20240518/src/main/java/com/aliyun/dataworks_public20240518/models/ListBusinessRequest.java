@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListBusinessRequest extends TeaModel {
     /**
-     * <p>The keyword, used for fuzzy match of workflow names.</p>
+     * <p>The keyword used to perform a fuzzy match on the workflow name.</p>
      * 
      * <strong>example:</strong>
      * <p>my</p>
@@ -14,7 +14,7 @@ public class ListBusinessRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The requested page number, used for pagination.</p>
+     * <p>The page number of the requested data, which is used for pagination.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListBusinessRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records per page. Default: 10. Maximum: 100.</p>
+     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListBusinessRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The DataWorks workspace ID. You can log on to the DataWorks console and go to the Workspace page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace for the current API call.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -43,7 +43,7 @@ public class ListBusinessRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.</p>
+     * <p>The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the current API call.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>

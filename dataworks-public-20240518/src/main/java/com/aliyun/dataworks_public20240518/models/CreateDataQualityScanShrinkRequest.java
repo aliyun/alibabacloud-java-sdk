@@ -15,7 +15,7 @@ public class CreateDataQualityScanShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.</p>
+     * <p>The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.</p>
      */
     @NameInMap("ComputeResource")
     public String computeResourceShrink;
@@ -30,7 +30,7 @@ public class CreateDataQualityScanShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The configuration for hooks that run after the data quality monitor finishes.</p>
+     * <p>The hook configurations after the data quality monitor finishes running.</p>
      */
     @NameInMap("Hooks")
     public String hooksShrink;
@@ -54,13 +54,13 @@ public class CreateDataQualityScanShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The execution parameter definitions of the data quality monitor.</p>
+     * <p>The execution parameters for the data quality monitor.</p>
      */
     @NameInMap("Parameters")
     public String parametersShrink;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/overview">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>101</p>
@@ -75,7 +75,7 @@ public class CreateDataQualityScanShrinkRequest extends TeaModel {
     public String runtimeResourceShrink;
 
     /**
-     * <p>The Spec code that defines the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</p>
+     * <p>The spec code for the data quality monitor. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -109,7 +109,7 @@ public class CreateDataQualityScanShrinkRequest extends TeaModel {
     public String spec;
 
     /**
-     * <p>The trigger settings of the data quality monitor.</p>
+     * <p>The trigger settings for the data quality monitor.</p>
      */
     @NameInMap("Trigger")
     public String triggerShrink;

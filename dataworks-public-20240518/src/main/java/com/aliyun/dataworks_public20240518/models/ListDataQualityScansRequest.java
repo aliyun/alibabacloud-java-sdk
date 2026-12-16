@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataQualityScansRequest extends TeaModel {
     /**
-     * <p>The data quality scan task name for fuzzy match.</p>
+     * <p>The name of the data quality check task. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -44,14 +44,11 @@ public class ListDataQualityScansRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of sorting fields. Supports fields such as last modified time and creation time. Format: &quot;SortField+SortOrder (Desc/Asc)&quot;, where Asc is the default. Valid values:</p>
+     * <p>The list of sort fields. You can sort by fields such as modification time and creation time. The format is SortField+SortOrder (Desc/Asc). The default value is Asc and can be omitted. Valid values for the sort field:</p>
      * <ul>
-     * <li><p>ModifyTime (Desc/Asc)</p>
-     * </li>
-     * <li><p>CreateTime (Desc/Asc)</p>
-     * </li>
-     * <li><p>Id (Desc/Asc)</p>
-     * </li>
+     * <li>ModifyTime (Desc/Asc)</li>
+     * <li>CreateTime (Desc/Asc)</li>
+     * <li>Id (Desc/Asc)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,7 +58,7 @@ public class ListDataQualityScansRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>Fuzzy match for the monitored table name.</p>
+     * <p>The name of the monitored table. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>video_album</p>

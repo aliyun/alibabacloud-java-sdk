@@ -14,7 +14,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The data source configuration. This parameter is required when Type is set to DATA_SOURCE.</p>
+     * <p>The data source configuration. Required when Type is set to DATA_SOURCE.</p>
      */
     @NameInMap("DataSource")
     public CreateKnowledgeSourceRequestDataSource dataSource;
@@ -29,7 +29,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The document configuration. This parameter is required when Type is set to DOCUMENT.</p>
+     * <p>The document configuration. Required when Type is set to DOCUMENT.</p>
      */
     @NameInMap("Document")
     public CreateKnowledgeSourceRequestDocument document;
@@ -55,13 +55,13 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The project configuration. This parameter is required when Type is set to PROJECT.</p>
+     * <p>The project configuration. Required when Type is set to PROJECT.</p>
      */
     @NameInMap("Project")
     public CreateKnowledgeSourceRequestProject project;
 
     /**
-     * <p>The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</p>
+     * <p>The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
         public String mcpKey;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -223,7 +223,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
         public String appSecret;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -279,7 +279,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
         public String appSecret;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -382,7 +382,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
         public String host;
 
         /**
-         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.</p>
+         * <p>The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.</p>
          */
         @NameInMap("SourceUrls")
         public java.util.List<String> sourceUrls;
@@ -451,7 +451,7 @@ public class CreateKnowledgeSourceRequest extends TeaModel {
 
     public static class CreateKnowledgeSourceRequestDocument extends TeaModel {
         /**
-         * <p>The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</p>
+         * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>WECOM</p>

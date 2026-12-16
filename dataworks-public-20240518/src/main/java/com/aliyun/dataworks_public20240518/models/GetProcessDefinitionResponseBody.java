@@ -222,10 +222,10 @@ public class GetProcessDefinitionResponseBody extends TeaModel {
 
     public static class GetProcessDefinitionResponseBodyProcessDefinitionRuleConditions extends TeaModel {
         /**
-         * <p>The conditional expression in the <code>((#type==\\&quot;typeValue\\&quot;))</code> format, such as <code>((#odpsProject==\\&quot;PX_BEIJING_TEST\\&quot;))</code>.</p>
+         * <p>The conditional expression in the <code>((#type==\&quot;typeValue\&quot;))</code> format, such as <code>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</p>
+         * <p>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</p>
          */
         @NameInMap("Expression")
         public String expression;

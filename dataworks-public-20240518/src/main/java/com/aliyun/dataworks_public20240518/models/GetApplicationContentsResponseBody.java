@@ -123,7 +123,7 @@ public class GetApplicationContentsResponseBody extends TeaModel {
          * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;schema\&quot;:\&quot;default\&quot;,\&quot;threeTierModel\&quot;:false,\&quot;workspace\&quot;:\&quot;449656\&quot;,\&quot;project\&quot;:\&quot;sync_destination\&quot;,\&quot;table\&quot;:\&quot;order_table\&quot;,\&quot;tenant\&quot;:\&quot;524997424564736\&quot;}&quot;</p>
+         * <p>&quot;{&quot;schema&quot;:&quot;default&quot;,&quot;threeTierModel&quot;:false,&quot;workspace&quot;:&quot;449656&quot;,&quot;project&quot;:&quot;sync_destination&quot;,&quot;table&quot;:&quot;order_table&quot;,&quot;tenant&quot;:&quot;524997424564736&quot;}&quot;</p>
          */
         @NameInMap("MetaData")
         public String metaData;

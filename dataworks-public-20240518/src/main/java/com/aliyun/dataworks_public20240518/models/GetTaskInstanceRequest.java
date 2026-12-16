@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTaskInstanceRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the task instance.</p>
+     * <p>The ID of the task instance. You can obtain this ID from the <code>PagingInfo.TaskInstances[].Id</code> field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

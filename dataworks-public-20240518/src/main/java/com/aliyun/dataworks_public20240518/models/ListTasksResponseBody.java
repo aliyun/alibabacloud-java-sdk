@@ -11,7 +11,7 @@ public class ListTasksResponseBody extends TeaModel {
     public ListTasksResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -67,7 +67,7 @@ public class ListTasksResponseBody extends TeaModel {
 
     public static class ListTasksResponseBodyPagingInfoTasksRuntimeResource extends TeaModel {
         /**
-         * <p>The number of compute units (CUs) consumed by the task run configuration.</p>
+         * <p>The compute unit (CU) consumption configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -76,7 +76,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String cu;
 
         /**
-         * <p>The ID of the image configured for the task runtime.</p>
+         * <p>The ID of the image configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxx</p>
@@ -85,7 +85,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String image;
 
         /**
-         * <p>The identifier of the scheduling resource group configured for the task runtime.</p>
+         * <p>The identifier of the scheduling resource group configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -135,7 +135,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String cron;
 
         /**
-         * <p>The expiration time for periodic triggers. This parameter takes effect only when type is set to Scheduler.</p>
+         * <p>The expiration time for periodic triggering. This parameter takes effect only when type is set to Scheduler.</p>
          * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The running mode upon trigger. This parameter takes effect only when type is set to Scheduler.</p>
+         * <p>The running mode upon triggering. This parameter takes effect only when type is set to Scheduler.</p>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>
@@ -154,8 +154,8 @@ public class ListTasksResponseBody extends TeaModel {
         public String recurrence;
 
         /**
-         * <p>The effective time for periodic triggers. This parameter takes effect only when type is set to Scheduler.</p>
-         * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+         * <p>The time when periodic triggering starts. This parameter applies only when <code>Type</code> is set to <code>Scheduler</code>.</p>
+         * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. This example does not include a time zone identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>1970-01-01 00:00:00</p>
@@ -230,8 +230,7 @@ public class ListTasksResponseBody extends TeaModel {
         public Long baselineId;
 
         /**
-         * <p>The creation time.</p>
-         * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The creation time of the scheduling task. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -286,8 +285,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String instanceMode;
 
         /**
-         * <p>The modification time.</p>
-         * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The last modification time of the scheduling task. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -296,7 +294,7 @@ public class ListTasksResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The account ID of the user who modified the task.</p>
+         * <p>The account ID of the user who last modified the task.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -341,7 +339,7 @@ public class ListTasksResponseBody extends TeaModel {
         public String projectEnv;
 
         /**
-         * <p>The project ID.</p>
+         * <p>The ID of the DataWorks workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -359,7 +357,7 @@ public class ListTasksResponseBody extends TeaModel {
         public Integer rerunInterval;
 
         /**
-         * <p>The rerun configuration of the task.</p>
+         * <p>The configuration that specifies whether the task can be rerun.</p>
          * 
          * <strong>example:</strong>
          * <p>AllAllowed</p>
@@ -401,7 +399,7 @@ public class ListTasksResponseBody extends TeaModel {
         public Integer timeout;
 
         /**
-         * <p>The trigger type of the task.</p>
+         * <p>The task trigger method.</p>
          */
         @NameInMap("Trigger")
         public ListTasksResponseBodyPagingInfoTasksTrigger trigger;
@@ -641,7 +639,7 @@ public class ListTasksResponseBody extends TeaModel {
         public java.util.List<ListTasksResponseBodyPagingInfoTasks> tasks;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of scheduling tasks that match the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

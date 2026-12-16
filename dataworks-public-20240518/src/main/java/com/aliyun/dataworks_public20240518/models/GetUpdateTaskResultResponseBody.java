@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUpdateTaskResultResponseBody extends TeaModel {
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID. You can use this ID to locate the logs for this query.</p>
      * 
      * <strong>example:</strong>
      * <p>7C352CB7-CD88-50CF-9D0D-E81BDF020E7F</p>
@@ -14,7 +14,7 @@ public class GetUpdateTaskResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The node update result.</p>
+     * <p>The task update result.</p>
      */
     @NameInMap("Result")
     public GetUpdateTaskResultResponseBodyResult result;
@@ -42,7 +42,7 @@ public class GetUpdateTaskResultResponseBody extends TeaModel {
 
     public static class GetUpdateTaskResultResponseBodyResult extends TeaModel {
         /**
-         * <p>The failure message. This field is returned if the update fails.</p>
+         * <p>The reason for the task update failure.</p>
          * 
          * <strong>example:</strong>
          * <p>Invalid Param xxx</p>
@@ -53,9 +53,9 @@ public class GetUpdateTaskResultResponseBody extends TeaModel {
         /**
          * <p>The update status. Valid values:</p>
          * <ul>
-         * <li>Updating: The node is being updated.</li>
-         * <li>Updated: The node is updated.</li>
-         * <li>UpdateFailed: The node failed to be updated.</li>
+         * <li>Updating: The update is in progress.</li>
+         * <li>Updated: The update succeeded.</li>
+         * <li>UpdateFailed: The update failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

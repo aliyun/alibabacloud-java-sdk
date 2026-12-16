@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AbolishCrossProjectPipelineRunRequest extends TeaModel {
     /**
-     * <p>The ID of the cross-workspace deployment pipeline.</p>
+     * <p>The ID of the cross-workspace deployment pipeline run.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,10 @@ public class AbolishCrossProjectPipelineRunRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The reason for stopping the pipeline.</p>
+     * <p>The reason for termination.</p>
      * 
      * <strong>example:</strong>
-     * <p>The target deployment plan has changed. Stop the pipeline that has not run yet.</p>
+     * <p>The destination deployment plan changed. Terminate the run that has not started.</p>
      */
     @NameInMap("Reason")
     public String reason;

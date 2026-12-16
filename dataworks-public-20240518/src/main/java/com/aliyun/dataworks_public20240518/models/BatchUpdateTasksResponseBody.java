@@ -14,7 +14,7 @@ public class BatchUpdateTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result information of the batch operation. The structure is a map, where the key is the task ID and the value is the result information.</p>
+     * <p>The batch update results keyed by node ID. The <code>Success</code> field in each item indicates whether the node was updated successfully. If the update fails, check the <code>Message</code> field.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The task does not exist.&quot;}}</p>

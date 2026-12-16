@@ -14,7 +14,7 @@ public class UpdateParameterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The new version number.</p>
+     * <p>The version number of the parameter generated after the update. You can query this version by calling the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions">ListParameterVersions</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

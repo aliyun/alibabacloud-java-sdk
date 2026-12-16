@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTaskRequest extends TeaModel {
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the scheduled task. You can obtain the ID from <code>PagingInfo.Tasks[].Id</code> returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,10 @@ public class GetTaskRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The environment of the workspace. Valid values:</p>
+     * <p>The project environment. Valid values:</p>
      * <ul>
-     * <li><p>Prod: production environment</p>
-     * </li>
-     * <li><p>Dev: development environment</p>
-     * </li>
+     * <li>Prod: production</li>
+     * <li>Dev: development</li>
      * </ul>
      * 
      * <strong>example:</strong>

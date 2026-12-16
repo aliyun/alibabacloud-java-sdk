@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListWorkflowInstancesRequest extends TeaModel {
     /**
-     * <p>The business date. Typically, this is 00:00:00 on the day before the scheduled time of the periodic instance, formatted as a millisecond timestamp, such as 1743350400000.</p>
+     * <p>The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String envType;
 
     /**
-     * <p>The filter. The value is in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: <code>status</code> and <code>executionDate</code>.</p>
+     * <p>The filter conditions, passed as a JSON string. Multiple conditions must be met simultaneously. Use <code>status</code> to filter by instance running status, and <code>executionDate</code> to filter by instance creation date. For <code>executionDate</code>, enter a 13-digit millisecond-level UNIX timestamp string.</p>
      * 
      * <strong>example:</strong>
      * <p>{<br>    &quot;status&quot;: &quot;Success&quot;,
@@ -81,7 +81,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The project ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -91,7 +91,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of sort fields. Fields such as the scheduled time and start time are supported. The format is &quot;Sort field + Sort order (Desc/Asc)&quot;, where Asc can be omitted. Valid values for sort fields:</p>
+     * <p>The list of sort fields. Fields such as scheduled time and start time are supported. The format is &quot;SortField+SortOrder(Desc/Asc)&quot;. Asc can be omitted. Valid values for sort fields:</p>
      * <ul>
      * <li>TriggerTime (Desc/Asc)</li>
      * <li>StartedTime (Desc/Asc)</li>
@@ -118,7 +118,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
      * <ul>
      * <li>Normal: Periodic scheduling.</li>
      * <li>Manual: Manual task.</li>
-     * <li>SmokeTest: Smoke test.</li>
+     * <li>SmokeTest: Test.</li>
      * <li>SupplementData: Data backfill.</li>
      * <li>ManualWorkflow: Manual workflow.</li>
      * <li>TriggerWorkflow: Triggered workflow.</li>
@@ -131,7 +131,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.</p>
+     * <p>The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>
@@ -140,7 +140,7 @@ public class ListWorkflowInstancesRequest extends TeaModel {
     public Long unifiedWorkflowInstanceId;
 
     /**
-     * <p>The ID of the workflow to which the instance belongs.</p>
+     * <p>The ID of the associated workflow.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>

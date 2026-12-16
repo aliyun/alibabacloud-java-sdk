@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataQualityTemplatesRequest extends TeaModel {
     /**
-     * <p>The catalog path to which the data quality template belongs.</p>
+     * <p>The directory path where the template is located. Directory levels are separated by a forward slash (/). If specified, only templates in the specified directory are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>/timeliness/ods_layer</p>
@@ -14,7 +14,7 @@ public class ListDataQualityTemplatesRequest extends TeaModel {
     public String catalog;
 
     /**
-     * <p>The template rule name for fuzzy match.</p>
+     * <p>The keyword for fuzzy matching the template rule name.</p>
      * 
      * <strong>example:</strong>
      * <p>table_rows</p>

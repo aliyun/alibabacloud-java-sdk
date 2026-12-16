@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The client unique code of the node, used to uniquely identify a node. This code is used to implement asynchronous operations and idempotence. If not specified during creation, the system automatically generates one, and the code is uniquely bound to the resource ID. When updating or deleting a resource, if this parameter is specified, it must be consistent with the client unique code used during creation.</p>
+     * <p>The client unique code of the task, which is used to uniquely identify the task. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the task, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.</p>
      * 
      * <strong>example:</strong>
      * <p>Task_0bc5213917368545132902xxxxxxxx</p>
@@ -37,8 +37,8 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     /**
      * <p>The project environment. Valid values:</p>
      * <ul>
-     * <li>Prod: production.</li>
-     * <li>Dev: development.</li>
+     * <li>Prod: production</li>
+     * <li>Dev: development</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public String envType;
 
     /**
-     * <p>The node ID.</p>
+     * <p>The ID of the task to update. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -66,8 +66,8 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     /**
      * <p>The instance generation mode. Valid values:</p>
      * <ul>
-     * <li>T+1: The instance is generated the next day.</li>
-     * <li>Immediately: The instance is generated immediately. Note: Only periodic instances whose scheduled time is at least ten minutes after the node deployment time are generated normally. During the full instance generation period (22:00 to 24:00), real-time instance generation is not available. You can submit and deploy nodes, but new nodes do not automatically generate instances.</li>
+     * <li>T+1: generated on the next day</li>
+     * <li>Immediately: generated immediately. Note: Periodic instances are generated normally only when the scheduled time of the node is at least 10 minutes after the node is published. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and publish nodes, but new nodes are not automatically converted into instances.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,7 +92,7 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public String outputsShrink;
 
     /**
-     * <p>The account ID of the node owner.</p>
+     * <p>The account ID of the task owner.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -110,11 +110,11 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public Integer rerunInterval;
 
     /**
-     * <p>Specifies whether the node can be rerun. Valid values:</p>
+     * <p>Specifies whether the task can be rerun. Valid values:</p>
      * <ul>
-     * <li>AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.</li>
-     * <li>FailureAllowed: The node can be rerun only when it fails.</li>
-     * <li>AllAllowed: The node can be rerun regardless of whether it succeeds or fails.</li>
+     * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
+     * <li>FailureAllowed: The task can be rerun only when it fails.</li>
+     * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public String rerunMode;
 
     /**
-     * <p>The number of retries. This parameter takes effect when the node is configured to allow reruns.</p>
+     * <p>The number of retries. This parameter takes effect only when the task is configured to be rerunnable.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -133,7 +133,7 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public Integer rerunTimes;
 
     /**
-     * <p>The environment configuration, such as resource group information.</p>
+     * <p>The runtime environment configuration, such as the resource group information.</p>
      */
     @NameInMap("RuntimeResource")
     public String runtimeResourceShrink;
@@ -145,13 +145,13 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public String scriptShrink;
 
     /**
-     * <p>The list of node tags.</p>
+     * <p>The list of task tags.</p>
      */
     @NameInMap("Tags")
     public String tagsShrink;
 
     /**
-     * <p>The node execution timeout period, in seconds. The value must be greater than 3600.</p>
+     * <p>The timeout period for task execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -160,7 +160,7 @@ public class UpdateTaskShrinkRequest extends TeaModel {
     public Integer timeout;
 
     /**
-     * <p>The node trigger method.</p>
+     * <p>The task trigger method.</p>
      */
     @NameInMap("Trigger")
     public String triggerShrink;

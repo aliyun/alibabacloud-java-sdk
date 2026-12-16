@@ -211,8 +211,8 @@ public class UpdateDataQualityEvaluationTaskRequest extends TeaModel {
         /**
          * <p>The comparison operator. Valid values:</p>
          * <ul>
-         * <li>\&gt;</li>
-         * <li>\&gt;=</li>
+         * <li>&gt;</li>
+         * <li>&gt;=</li>
          * <li>&lt;</li>
          * <li>&lt;=</li>
          * <li>!=</li>
@@ -286,8 +286,8 @@ public class UpdateDataQualityEvaluationTaskRequest extends TeaModel {
         /**
          * <p>The comparison operator. Valid values:</p>
          * <ul>
-         * <li>\&gt;</li>
-         * <li>\&gt;=</li>
+         * <li>&gt;</li>
+         * <li>&gt;=</li>
          * <li>&lt;</li>
          * <li>&lt;=</li>
          * <li>!=</li>
@@ -360,10 +360,10 @@ public class UpdateDataQualityEvaluationTaskRequest extends TeaModel {
         /**
          * <p>The comparison operator. Valid values:</p>
          * <ul>
-         * <li>\&gt;</li>
-         * <li>\&gt;=</li>
-         * <li>\&lt;</li>
-         * <li>\&lt;=</li>
+         * <li>&gt;</li>
+         * <li>&gt;=</li>
+         * <li>&lt;</li>
+         * <li>&lt;=</li>
          * <li>!=</li>
          * <li>=</li>
          * </ul>
@@ -533,7 +533,7 @@ public class UpdateDataQualityEvaluationTaskRequest extends TeaModel {
          * <p>The SQL statement used to filter error data. This parameter is required if the rule is a custom SQL rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>SELECT * FROM ods_d_openapi_log WHERE status = \&quot;Error\&quot;</p>
+         * <p>SELECT * FROM ods_d_openapi_log WHERE status = &quot;Error&quot;</p>
          */
         @NameInMap("ErrorDataFilter")
         public String errorDataFilter;
@@ -613,7 +613,7 @@ public class UpdateDataQualityEvaluationTaskRequest extends TeaModel {
          * <p>The conditions used to filter out unneeded data during sampling. The maximum length is 16,777,215 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>status != \&quot;Succeeded\&quot;</p>
+         * <p>status != &quot;Succeeded&quot;</p>
          */
         @NameInMap("SamplingFilter")
         public String samplingFilter;

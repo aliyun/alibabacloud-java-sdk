@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskRequest extends TeaModel {
     /**
-     * <p>The client unique code of the node, used to uniquely identify a node. This code is used to implement asynchronous operations and idempotence. If not specified during creation, the system automatically generates one, and the code is uniquely bound to the resource ID. When updating or deleting a resource, if this parameter is specified, it must be consistent with the client unique code used during creation.</p>
+     * <p>The client unique code of the task, which is used to uniquely identify the task. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the task, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.</p>
      * 
      * <strong>example:</strong>
      * <p>Task_0bc5213917368545132902xxxxxxxx</p>
@@ -37,8 +37,8 @@ public class UpdateTaskRequest extends TeaModel {
     /**
      * <p>The project environment. Valid values:</p>
      * <ul>
-     * <li>Prod: production.</li>
-     * <li>Dev: development.</li>
+     * <li>Prod: production</li>
+     * <li>Dev: development</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class UpdateTaskRequest extends TeaModel {
     public String envType;
 
     /**
-     * <p>The node ID.</p>
+     * <p>The ID of the task to update. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks">ListTasks</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -66,8 +66,8 @@ public class UpdateTaskRequest extends TeaModel {
     /**
      * <p>The instance generation mode. Valid values:</p>
      * <ul>
-     * <li>T+1: The instance is generated the next day.</li>
-     * <li>Immediately: The instance is generated immediately. Note: Only periodic instances whose scheduled time is at least ten minutes after the node deployment time are generated normally. During the full instance generation period (22:00 to 24:00), real-time instance generation is not available. You can submit and deploy nodes, but new nodes do not automatically generate instances.</li>
+     * <li>T+1: generated on the next day</li>
+     * <li>Immediately: generated immediately. Note: Periodic instances are generated normally only when the scheduled time of the node is at least 10 minutes after the node is published. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and publish nodes, but new nodes are not automatically converted into instances.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,7 +92,7 @@ public class UpdateTaskRequest extends TeaModel {
     public UpdateTaskRequestOutputs outputs;
 
     /**
-     * <p>The account ID of the node owner.</p>
+     * <p>The account ID of the task owner.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -110,11 +110,11 @@ public class UpdateTaskRequest extends TeaModel {
     public Integer rerunInterval;
 
     /**
-     * <p>Specifies whether the node can be rerun. Valid values:</p>
+     * <p>Specifies whether the task can be rerun. Valid values:</p>
      * <ul>
-     * <li>AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.</li>
-     * <li>FailureAllowed: The node can be rerun only when it fails.</li>
-     * <li>AllAllowed: The node can be rerun regardless of whether it succeeds or fails.</li>
+     * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
+     * <li>FailureAllowed: The task can be rerun only when it fails.</li>
+     * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class UpdateTaskRequest extends TeaModel {
     public String rerunMode;
 
     /**
-     * <p>The number of retries. This parameter takes effect when the node is configured to allow reruns.</p>
+     * <p>The number of retries. This parameter takes effect only when the task is configured to be rerunnable.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -133,7 +133,7 @@ public class UpdateTaskRequest extends TeaModel {
     public Integer rerunTimes;
 
     /**
-     * <p>The environment configuration, such as resource group information.</p>
+     * <p>The runtime environment configuration, such as the resource group information.</p>
      */
     @NameInMap("RuntimeResource")
     public UpdateTaskRequestRuntimeResource runtimeResource;
@@ -145,13 +145,13 @@ public class UpdateTaskRequest extends TeaModel {
     public UpdateTaskRequestScript script;
 
     /**
-     * <p>The list of node tags.</p>
+     * <p>The list of task tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<UpdateTaskRequestTags> tags;
 
     /**
-     * <p>The node execution timeout period, in seconds. The value must be greater than 3600.</p>
+     * <p>The timeout period for task execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -160,7 +160,7 @@ public class UpdateTaskRequest extends TeaModel {
     public Integer timeout;
 
     /**
-     * <p>The node trigger method.</p>
+     * <p>The task trigger method.</p>
      */
     @NameInMap("Trigger")
     public UpdateTaskRequestTrigger trigger;
@@ -324,7 +324,7 @@ public class UpdateTaskRequest extends TeaModel {
 
     public static class UpdateTaskRequestDataSource extends TeaModel {
         /**
-         * <p>The data source name.</p>
+         * <p>The name of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>odps_test</p>
@@ -351,10 +351,10 @@ public class UpdateTaskRequest extends TeaModel {
         /**
          * <p>The dependency type. Valid values:</p>
          * <ul>
-         * <li>CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.</li>
-         * <li>CrossCycleDependsOnSelf: cross-cycle dependency on self.</li>
-         * <li>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.</li>
-         * <li>Normal: same-cycle dependency.</li>
+         * <li>CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes</li>
+         * <li>CrossCycleDependsOnSelf: cross-cycle dependency on the node itself</li>
+         * <li>CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes</li>
+         * <li>Normal: same-cycle dependency</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -365,7 +365,7 @@ public class UpdateTaskRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The output identifier of the upstream node. This field is returned when the dependency type is same-cycle dependency and input content is configured.</p>
+         * <p>The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>pre.odps_sql_demo_0</p>
@@ -374,7 +374,7 @@ public class UpdateTaskRequest extends TeaModel {
         public String upstreamOutput;
 
         /**
-         * <p>The ID of the upstream node. This field is returned when the dependency type is cross-cycle dependency on other nodes, or same-cycle dependency without input content configured. It is not returned in other cases.</p>
+         * <p>The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. This field is not returned in other cases.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -426,10 +426,10 @@ public class UpdateTaskRequest extends TeaModel {
         /**
          * <p>The type. Valid values:</p>
          * <ul>
-         * <li>Constant: constant.</li>
-         * <li>PassThrough: parameter node output.</li>
-         * <li>System: variable.</li>
-         * <li>NodeOutput: script output.</li>
+         * <li>Constant: constant</li>
+         * <li>PassThrough: output of a parameter node</li>
+         * <li>System: variable</li>
+         * <li>NodeOutput: script output</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -539,10 +539,10 @@ public class UpdateTaskRequest extends TeaModel {
         /**
          * <p>The type. Valid values:</p>
          * <ul>
-         * <li>Constant: constant.</li>
-         * <li>PassThrough: parameter node output.</li>
-         * <li>System: variable.</li>
-         * <li>NodeOutput: script output.</li>
+         * <li>Constant: constant</li>
+         * <li>PassThrough: output of a parameter node</li>
+         * <li>System: variable</li>
+         * <li>NodeOutput: script output</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -594,7 +594,7 @@ public class UpdateTaskRequest extends TeaModel {
 
     public static class UpdateTaskRequestOutputs extends TeaModel {
         /**
-         * <p>The list of node output definitions.</p>
+         * <p>The list of task output definitions.</p>
          */
         @NameInMap("TaskOutputs")
         public java.util.List<UpdateTaskRequestOutputsTaskOutputs> taskOutputs;
@@ -630,7 +630,7 @@ public class UpdateTaskRequest extends TeaModel {
 
     public static class UpdateTaskRequestRuntimeResource extends TeaModel {
         /**
-         * <p>The CU consumption configured for the node.</p>
+         * <p>The number of compute units (CUs) consumed by the task execution configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -639,7 +639,7 @@ public class UpdateTaskRequest extends TeaModel {
         public String cu;
 
         /**
-         * <p>The image ID configured for the node.</p>
+         * <p>The ID of the image configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxx</p>
@@ -648,7 +648,7 @@ public class UpdateTaskRequest extends TeaModel {
         public String image;
 
         /**
-         * <p>The identifier of the schedule resource group configured for the node.</p>
+         * <p>The identifier of the scheduling resource group configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -776,7 +776,7 @@ public class UpdateTaskRequest extends TeaModel {
 
     public static class UpdateTaskRequestTrigger extends TeaModel {
         /**
-         * <p>The cron expression. This parameter takes effect when Type is set to Scheduler.</p>
+         * <p>The cron expression. This parameter takes effect only when Type is set to Scheduler.</p>
          * 
          * <strong>example:</strong>
          * <p>00 00 00 * * ?</p>
@@ -785,10 +785,11 @@ public class UpdateTaskRequest extends TeaModel {
         public String cron;
 
         /**
-         * <p>The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies timed scheduling at a specific hour. Default value: Daily. Valid values:</p>
+         * <p>The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies scheduling at a specific hour. Valid values:</p>
          * <ul>
-         * <li>Daily: daily scheduling.</li>
-         * <li>NotDaily: hourly scheduling.</li>
+         * <li>Daily: daily scheduling</li>
+         * <li>NotDaily: hourly scheduling
+         * Default value: Daily.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -798,7 +799,7 @@ public class UpdateTaskRequest extends TeaModel {
         public String cycleType;
 
         /**
-         * <p>The expiration time of the periodic trigger. This parameter takes effect when Type is set to Scheduler. Format: <code>yyyy-mm-dd hh:mm:ss</code>.</p>
+         * <p>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is yyyy-mm-dd hh:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>9999-01-01 00:00:00</p>
@@ -807,11 +808,11 @@ public class UpdateTaskRequest extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The run mode when triggered. This parameter takes effect when Type is set to Scheduler. Valid values:</p>
+         * <p>The running mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
          * <ul>
-         * <li>Pause: paused.</li>
-         * <li>Skip: dry run.</li>
-         * <li>Normal: normal run.</li>
+         * <li>Pause: paused</li>
+         * <li>Skip: dry run</li>
+         * <li>Normal: normal running</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -821,7 +822,7 @@ public class UpdateTaskRequest extends TeaModel {
         public String recurrence;
 
         /**
-         * <p>The time when the periodic trigger takes effect. This parameter takes effect when Type is set to Scheduler. Format: <code>yyyy-mm-dd hh:mm:ss</code>.</p>
+         * <p>The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is <code>yyyy-mm-dd hh:mm:ss</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1970-01-01 00:00:00</p>
@@ -832,8 +833,8 @@ public class UpdateTaskRequest extends TeaModel {
         /**
          * <p>The trigger type. Valid values:</p>
          * <ul>
-         * <li>Scheduler: periodic scheduling trigger.</li>
-         * <li>Manual: manual trigger.</li>
+         * <li>Scheduler: triggered by a scheduling cycle</li>
+         * <li>Manual: triggered manually</li>
          * </ul>
          * 
          * <strong>example:</strong>

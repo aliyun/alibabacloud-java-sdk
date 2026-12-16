@@ -32,7 +32,7 @@ public class UpdateUdfFileResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.</p>
+     * <p>The unique ID of the request. If an error occurs, you can use the ID to troubleshoot the issue.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -41,10 +41,10 @@ public class UpdateUdfFileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li>true: The request is successful.</li>
-     * <li>false: The request fails.</li>
+     * <li>true: The request was successful.</li>
+     * <li>false: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

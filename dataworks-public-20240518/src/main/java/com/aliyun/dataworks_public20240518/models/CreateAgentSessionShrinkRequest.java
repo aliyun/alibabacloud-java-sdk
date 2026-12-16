@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentSessionShrinkRequest extends TeaModel {
     /**
-     * <p>The ID passed by the requester. The value is returned as is.</p>
+     * <p>The ID passed by the requester, which is returned as-is.</p>
      * 
      * <strong>example:</strong>
      * <p>4758330557805415712</p>

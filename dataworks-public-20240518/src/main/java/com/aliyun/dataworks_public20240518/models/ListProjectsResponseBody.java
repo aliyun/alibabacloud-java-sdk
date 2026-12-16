@@ -11,7 +11,7 @@ public class ListProjectsResponseBody extends TeaModel {
     public ListProjectsResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6D24AD9A-652F-59E2-AC1F-05029300F8A4</p>
@@ -99,7 +99,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public java.util.List<ListProjectsResponseBodyPagingInfoProjectsAliyunResourceTags> aliyunResourceTags;
 
         /**
-         * <p>The description of the workspace.</p>
+         * <p>The workspace description.</p>
          * 
          * <strong>example:</strong>
          * <p>Financial analysis group project data development</p>
@@ -110,10 +110,8 @@ public class ListProjectsResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the development environment is enabled. Valid values:</p>
          * <ul>
-         * <li><p>true: The development environment is enabled. In this case, the development environment is isolated from the production environment in the workspace.</p>
-         * </li>
-         * <li><p>false: The development environment is disabled. In this case, only the production environment is used in the workspace.</p>
-         * </li>
+         * <li>true: The development environment is enabled. The workspace supports the isolation of the development and production environments.</li>
+         * <li>false: The development environment is disabled. Only the production environment is used.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -123,7 +121,11 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean devEnvironmentEnabled;
 
         /**
-         * <p>Indicates whether the developer role is disabled. Valid values: false (enabled) and true (disabled).</p>
+         * <p>Indicates whether the development role is disabled. Valid values:</p>
+         * <ul>
+         * <li>false: The development role is enabled.</li>
+         * <li>true: The development role is disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -150,7 +152,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The name of the workspace.</p>
+         * <p>The workspace name.</p>
          * 
          * <strong>example:</strong>
          * <p>sora_finance</p>
@@ -159,7 +161,7 @@ public class ListProjectsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the workspace belongs.</p>
+         * <p>The user ID of the workspace owner, which is the Alibaba Cloud account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123532153125</p>
@@ -168,12 +170,10 @@ public class ListProjectsResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>Indicates whether scheduling of PAI tasks is enabled. Valid values:</p>
+         * <p>Indicates whether PAI node scheduling is enabled. Valid values:</p>
          * <ul>
-         * <li><p>true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.</p>
-         * </li>
-         * <li><p>false: Scheduling of PAI tasks is disabled.</p>
-         * </li>
+         * <li>true: PAI node scheduling is enabled. You can create machine learning (PAI) nodes in the DataWorks workspace and run them on a recurring schedule based on the node configurations.</li>
+         * <li>false: PAI node scheduling is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,7 +183,18 @@ public class ListProjectsResponseBody extends TeaModel {
         public Boolean paiTaskEnabled;
 
         /**
-         * <p>The status of the workspace. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed).</p>
+         * <p>The workspace status. Valid values:</p>
+         * <ul>
+         * <li>Available: The workspace runs normally.</li>
+         * <li>Initializing: The workspace is being initialized.</li>
+         * <li>InitFailed: The workspace fails to be initialized.</li>
+         * <li>Forbidden: The workspace is manually disabled.</li>
+         * <li>Deleting: The workspace is being deleted.</li>
+         * <li>DeleteFailed: The workspace fails to be deleted.</li>
+         * <li>Frozen: The workspace is frozen due to an overdue payment.</li>
+         * <li>Updating: The workspace is being updated.</li>
+         * <li>UpdateFailed: The workspace fails to be updated.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Available</p>
@@ -288,10 +299,10 @@ public class ListProjectsResponseBody extends TeaModel {
 
     public static class ListProjectsResponseBodyPagingInfo extends TeaModel {
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the requested data.</p>
          * 
          * <strong>example:</strong>
-         * <p>10</p>
+         * <p>1</p>
          */
         @NameInMap("PageNumber")
         public Integer pageNumber;
@@ -300,19 +311,19 @@ public class ListProjectsResponseBody extends TeaModel {
          * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>10</p>
          */
         @NameInMap("PageSize")
         public Integer pageSize;
 
         /**
-         * <p>The workspaces.</p>
+         * <p>The list of workspaces.</p>
          */
         @NameInMap("Projects")
         public java.util.List<ListProjectsResponseBodyPagingInfoProjects> projects;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

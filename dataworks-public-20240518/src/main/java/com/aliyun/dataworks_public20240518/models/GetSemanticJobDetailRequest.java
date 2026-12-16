@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSemanticJobDetailRequest extends TeaModel {
     /**
-     * <p>The executor job ID. Use the Data.ExecutorJobId from the RunSemanticJob response or the ExecutorJobId from a ListSemanticJobRuns record.</p>
+     * <p>The executor job ID. Use the Data.ExecutorJobId from the RunSemanticJob response or the ExecutorJobId from the ListSemanticJobRuns records.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetSemanticJobDetailRequest extends TeaModel {
     public String executorJobId;
 
     /**
-     * <p>The ID of the DataWorks workspace to which the job belongs. Use the ProjectId from the CreateSemanticJob response or a ListSemanticJobs list item.</p>
+     * <p>The ID of the DataWorks workspace to which the job belongs. Use the ProjectId from the CreateSemanticJob response or the ListSemanticJobs list items.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

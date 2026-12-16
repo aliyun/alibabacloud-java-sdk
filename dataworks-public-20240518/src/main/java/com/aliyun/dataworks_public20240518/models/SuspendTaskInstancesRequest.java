@@ -14,7 +14,7 @@ public class SuspendTaskInstancesRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The list of task instance IDs.</p>
+     * <p>The IDs of the task instances to pause. You can specify up to 100 IDs per request. To obtain the IDs, call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation and use the values of <code>PagingInfo.TaskInstances[].Id</code> in the response.</p>
      */
     @NameInMap("Ids")
     public java.util.List<Long> ids;

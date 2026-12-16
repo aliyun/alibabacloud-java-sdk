@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteKnowledgeBaseBuildTaskResponseBody extends TeaModel {
     /**
-     * <p>The business error code, which is used to determine the error type when the request fails.</p>
+     * <p>The business error code. This code is used to determine the error type when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -29,7 +29,7 @@ public class DeleteKnowledgeBaseBuildTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -90,7 +90,7 @@ public class DeleteKnowledgeBaseBuildTaskResponseBody extends TeaModel {
 
     public static class DeleteKnowledgeBaseBuildTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the knowledge base.</p>
+         * <p>The ID of the knowledge base to which the task belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -99,7 +99,7 @@ public class DeleteKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The ID of the source task.</p>
+         * <p>The source task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10001</p>

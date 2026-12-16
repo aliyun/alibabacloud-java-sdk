@@ -42,7 +42,7 @@ public class ListCodeReviewsRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The account ID of the specified reviewer. Exact match is used.</p>
+     * <p>The account ID of the specified reviewer for an exact match.</p>
      * 
      * <strong>example:</strong>
      * <p>209000000000000001</p>

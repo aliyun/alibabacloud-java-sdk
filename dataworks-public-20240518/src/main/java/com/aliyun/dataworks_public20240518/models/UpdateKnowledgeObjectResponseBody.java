@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateKnowledgeObjectResponseBody extends TeaModel {
     /**
-     * <p>The business error code. You can use this code to determine the error type when the request fails.</p>
+     * <p>The business error code. It is used to determine the error type when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -14,7 +14,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business data returned when the request is successful.</p>
+     * <p>The business data returned when the request succeeds.</p>
      */
     @NameInMap("Data")
     public UpdateKnowledgeObjectResponseBodyData data;
@@ -29,7 +29,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -90,7 +90,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyDataContentDocument extends TeaModel {
         /**
-         * <p>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</p>
+         * <p>The content format. This parameter is required when Text is specified. Valid values: MARKDOWN and TEXT.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKDOWN</p>
@@ -99,10 +99,10 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String contentFormat;
 
         /**
-         * <p>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</p>
+         * <p>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</p>
          * 
          * <strong>example:</strong>
-         * <p>Updated full body text</p>
+         * <p>Updated full text</p>
          */
         @NameInMap("Text")
         public String text;
@@ -200,7 +200,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The DataWorks Data Map table entity ID. This field is returned when a reliable association exists. If the ID is omitted for an existing dataset of the same name, the existing ID is retained. Submitted values are processed according to the semantic layer rules for saving data.</p>
+         * <p>The DataWorks Data Map table entity ID. This ID is returned when a reliable association exists. If an existing dataset with the same name is not passed, the original value is retained. Submitted values are processed according to semantic layer saving rules.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -320,7 +320,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression extends TeaModel {
         /**
-         * <p>The expressions for the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.</p>
+         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.</p>
          */
         @NameInMap("Dialects")
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpressionDialects> dialects;
@@ -342,7 +342,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics extends TeaModel {
         /**
-         * <p>The name of the associated SemanticDataset. This must be locatable within the Datasets of this model.</p>
+         * <p>The name of the SemanticDataset to which the metric belongs. This dataset must be locatable in the Datasets of this model.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -351,7 +351,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String datasetName;
 
         /**
-         * <p>The description of the metric calculation logic. This parameter is optional.</p>
+         * <p>The description of the metric definition. This parameter is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>Actual paid amount minus refund amount</p>
@@ -360,7 +360,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The executable expression. This must include at least one dialect version and is not auto-generated by the model.</p>
+         * <p>The executable expression. This parameter must contain at least one dialect version and is not auto-generated by the model.</p>
          */
         @NameInMap("Expression")
         public UpdateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression expression;
@@ -483,7 +483,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String fromDataset;
 
         /**
-         * <p>The equi-join key pairs for the fields at both ends. At least one item is required. Composite joins are listed item by item.</p>
+         * <p>The equi-join key pairs of fields at both ends. At least one pair is required. Composite joins are listed pair by pair.</p>
          */
         @NameInMap("JoinKeys")
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataContentSemanticModelRelationshipsJoinKeys> joinKeys;
@@ -498,7 +498,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The name of the target SemanticDataset.</p>
+         * <p>The name of the destination SemanticDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>customers</p>
@@ -547,19 +547,19 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyDataContentSemanticModel extends TeaModel {
         /**
-         * <p>The logical datasets included in the model. An empty array is returned if no public datasets are available.</p>
+         * <p>The logical datasets contained in the model. An empty array is returned if no public datasets are available.</p>
          */
         @NameInMap("Datasets")
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets> datasets;
 
         /**
-         * <p>The executable metrics in the model. This is an empty array if no metrics are available. Metrics with only candidate formulas are not included.</p>
+         * <p>The executable metrics in the model. This is an empty array if no metrics exist. Metrics with only candidate formulas are not included.</p>
          */
         @NameInMap("Metrics")
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics> metrics;
 
         /**
-         * <p>The defined relationships in the model expressed by field pairs. This is an empty array if no relationships are available. Relationships are not inferred from graph paths.</p>
+         * <p>The defined relationships in the model expressed by field pairs. This is an empty array if no relationships exist. Relationships are not inferred from graph paths.</p>
          */
         @NameInMap("Relationships")
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships> relationships;
@@ -633,7 +633,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyDataDownloadFiles extends TeaModel {
         /**
-         * <p>The temporary download URL for the single-file YAML specification. This field is optional.</p>
+         * <p>The temporary download URL for the single-file specification YAML. This field is optional.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></p>
@@ -675,7 +675,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyDataSourceReferences extends TeaModel {
         /**
-         * <p>The source ID of the registered KnowledgeSource in the current knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.</p>
+         * <p>This field exists only when the type is KNOWLEDGE_SOURCE. It represents the KnowledgeSource.SourceId registered in the current knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>src-001</p>
@@ -684,7 +684,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String sourceId;
 
         /**
-         * <p>The category of the source reference. The structure retains KNOWLEDGE_SOURCE. The SourceReferences array is currently empty.</p>
+         * <p>The category of the source reference. The structure reserves KNOWLEDGE_SOURCE. Currently, SourceReferences is an empty array.</p>
          * 
          * <strong>example:</strong>
          * <p>SEMANTIC_MODEL</p>
@@ -717,13 +717,13 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class UpdateKnowledgeObjectResponseBodyData extends TeaModel {
         /**
-         * <p>The current valid typed knowledge content. The document or semantic model structure is returned based on the type.</p>
+         * <p>The currently valid typed knowledge content. It returns the document or semantic model structure based on the type.</p>
          */
         @NameInMap("Content")
         public UpdateKnowledgeObjectResponseBodyDataContent content;
 
         /**
-         * <p>The time when the object was first created.</p>
+         * <p>The time when the object was first created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200800000</p>
@@ -732,7 +732,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</p>
+         * <p>The brief description. This field is editable. Pass an empty string to clear the description.</p>
          * 
          * <strong>example:</strong>
          * <p>Actual paid amount</p>
@@ -747,7 +747,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataDownloadFiles> downloadFiles;
 
         /**
-         * <p>The temporary download URL for the single-file YAML specification. This field is optional.</p>
+         * <p>The temporary download URL for the single-file specification YAML. This field is optional.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></p>
@@ -756,13 +756,13 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String downloadUrl;
 
         /**
-         * <p>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.</p>
+         * <p>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN, and false for VIEWER. Write operations still require re-authentication.</p>
          */
         @NameInMap("Editable")
         public Boolean editable;
 
         /**
-         * <p>The validity period of the download URL, in seconds. This field is optional.</p>
+         * <p>The validity period of the download URL in seconds. This field is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -780,7 +780,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The ID of the associated knowledge base.</p>
+         * <p>The knowledge base to which the object belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -789,7 +789,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.</p>
+         * <p>The ID used to look up the knowledge object. For a semantic model, use the <code>modelId</code> from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.</p>
          * 
          * <strong>example:</strong>
          * <p>obj-model-001</p>
@@ -798,7 +798,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String knowledgeObjectId;
 
         /**
-         * <p>The time when the object was last modified, in milliseconds. This value is used for conditional updates of DOCUMENT content. This field does not indicate that optimistic locking updates are supported for semantic models.</p>
+         * <p>The time when the object was last modified. The value is a UNIX timestamp in milliseconds. This value is used for conditional updates of the DOCUMENT body. This field does not indicate that optimistic locking updates are supported for semantic models.</p>
          * 
          * <strong>example:</strong>
          * <p>1791789000000</p>
@@ -807,7 +807,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
+         * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -816,7 +816,7 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The size of the original uploaded file in bytes. This field is read-only and does not represent the length of the edited content.</p>
+         * <p>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -825,13 +825,13 @@ public class UpdateKnowledgeObjectResponseBody extends TeaModel {
         public Long sizeBytes;
 
         /**
-         * <p>The array of source references. An empty array is currently returned.</p>
+         * <p>The array of source references. Currently, an empty array is returned.</p>
          */
         @NameInMap("SourceReferences")
         public java.util.List<UpdateKnowledgeObjectResponseBodyDataSourceReferences> sourceReferences;
 
         /**
-         * <p>The knowledge object type. The current values are SEMANTIC_MODEL and DOCUMENT. More types may be added in the future.</p>
+         * <p>The object type. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible.</p>
          * 
          * <strong>example:</strong>
          * <p>SEMANTIC_MODEL</p>

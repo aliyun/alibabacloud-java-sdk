@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWorkflowInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the workflow instance.</p>
+     * <p>The ID of the workflow instance to query. Call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances">ListWorkflowInstances</a> with <code>ProjectId</code> and <code>BizDate</code>, and obtain the ID from <code>PagingInfo.WorkflowInstances[].Id</code> in the response.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

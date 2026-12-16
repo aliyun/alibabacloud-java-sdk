@@ -5,12 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentShrinkRequest extends TeaModel {
     /**
-     * <p>The list of sub-agents that can be called by this agent.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>The list of sub-agents that this agent can call.</p>
      */
     @NameInMap("CallableAgents")
     public String callableAgentsShrink;
@@ -34,13 +29,19 @@ public class CreateAgentShrinkRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.</p>
+     * <p>The list of expert suite references.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SuiteId&quot;:&quot;dataworks-data-analysis-extension&quot;},{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:1}]</p>
      */
     @NameInMap("ExpertSuites")
     public String expertSuitesShrink;
+
+    /**
+     * <p>Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.</p>
+     */
+    @NameInMap("InitialConfigOptions")
+    public String initialConfigOptionsShrink;
 
     /**
      * <p>The extended metadata in key-value pairs.</p>
@@ -73,7 +74,12 @@ public class CreateAgentShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.</p>
+     * <p>Specifies whether to publish immediately after creation. Valid values:</p>
+     * <ul>
+     * <li>true: Saves the draft and then requests publication.</li>
+     * <li>false or omitted: Only saves the draft.
+     * Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -82,12 +88,10 @@ public class CreateAgentShrinkRequest extends TeaModel {
     public Boolean publishImmediately;
 
     /**
-     * <p>The list of skills.</p>
+     * <p>The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</p>
      */
     @NameInMap("Skills")
     public String skillsShrink;
@@ -102,18 +106,16 @@ public class CreateAgentShrinkRequest extends TeaModel {
     public String systemPrompt;
 
     /**
-     * <p>The list of tools.</p>
+     * <p>The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</p>
      */
     @NameInMap("Tools")
     public String toolsShrink;
 
     /**
-     * <p>The visibility level. Valid values:<br>
+     * <p>The visibility level.<br>
      * <code>TENANT</code>: Visible within the account.<br>
      * <code>PROJECT</code>: Visible to specified projects.<br>
      * <code>USER</code>: Visible to specified users.</p>
@@ -125,7 +127,7 @@ public class CreateAgentShrinkRequest extends TeaModel {
     public String visibility;
 
     /**
-     * <p>The visibility scope. Specify the corresponding fields based on the Visibility value.</p>
+     * <p>The visibility scope. The corresponding fields are used based on Visibility.</p>
      */
     @NameInMap("VisibilityScope")
     public String visibilityScopeShrink;
@@ -165,6 +167,14 @@ public class CreateAgentShrinkRequest extends TeaModel {
     }
     public String getExpertSuitesShrink() {
         return this.expertSuitesShrink;
+    }
+
+    public CreateAgentShrinkRequest setInitialConfigOptionsShrink(String initialConfigOptionsShrink) {
+        this.initialConfigOptionsShrink = initialConfigOptionsShrink;
+        return this;
+    }
+    public String getInitialConfigOptionsShrink() {
+        return this.initialConfigOptionsShrink;
     }
 
     public CreateAgentShrinkRequest setMetadataShrink(String metadataShrink) {

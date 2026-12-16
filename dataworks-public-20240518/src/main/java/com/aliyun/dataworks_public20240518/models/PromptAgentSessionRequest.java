@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PromptAgentSessionRequest extends TeaModel {
     /**
-     * <p>The ID passed by the requester, which is echoed back as is.</p>
+     * <p>The ID passed by the requester. This value is echoed back as is.</p>
      * 
      * <strong>example:</strong>
      * <p>1021418411</p>
@@ -57,9 +57,68 @@ public class PromptAgentSessionRequest extends TeaModel {
         return this.params;
     }
 
+    public static class PromptAgentSessionRequestParamsMetaInitialConfigOptions extends TeaModel {
+        /**
+         * <p>Supports plan, default, auto-edit, auto, and yolo. The permission mode is not changed due to model downgrade.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>plan</p>
+         */
+        @NameInMap("Mode")
+        public String mode;
+
+        /**
+         * <p>Specifies the model identifier to use for the current turn. If the model is offline, the runtime attempts to use the currently available default model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         */
+        @NameInMap("Model")
+        public String model;
+
+        /**
+         * <p>Supports none, default, low, medium, high, xhigh, and max. If the selected model does not support the specified reasoning effort, the default value of the model is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
+         */
+        @NameInMap("ReasoningEffort")
+        public String reasoningEffort;
+
+        public static PromptAgentSessionRequestParamsMetaInitialConfigOptions build(java.util.Map<String, ?> map) throws Exception {
+            PromptAgentSessionRequestParamsMetaInitialConfigOptions self = new PromptAgentSessionRequestParamsMetaInitialConfigOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public PromptAgentSessionRequestParamsMetaInitialConfigOptions setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public PromptAgentSessionRequestParamsMetaInitialConfigOptions setModel(String model) {
+            this.model = model;
+            return this;
+        }
+        public String getModel() {
+            return this.model;
+        }
+
+        public PromptAgentSessionRequestParamsMetaInitialConfigOptions setReasoningEffort(String reasoningEffort) {
+            this.reasoningEffort = reasoningEffort;
+            return this;
+        }
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+    }
+
     public static class PromptAgentSessionRequestParamsMeta extends TeaModel {
         /**
-         * <p>A map. In custom agent scenarios, you can use this value to replace specific placeholder parameters.</p>
+         * <p>The map type. In custom agent scenarios, some placeholder parameters can be replaced by using this value.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -69,6 +128,21 @@ public class PromptAgentSessionRequest extends TeaModel {
          */
         @NameInMap("Context")
         public Object context;
+
+        /**
+         * <p>Applies only to Data Agent runtimes that support turn-level configuration. A value of true requests up to three suggestions, false disables suggestions for the current turn, and omitting or passing null inherits the runtime settings. This value applies only to the current turn and is not saved as a session configuration. Subscribe to followup_suggestion through GetAgentSessionEvents, and display the suggestions for the current turn after receiving the successful final state of the Prompt. The absence of suggestions does not affect the completion of the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("EnableFollowupSuggestions")
+        public Boolean enableFollowupSuggestions;
+
+        /**
+         * <p>Model, Mode, and ReasoningEffort can be specified independently to overwrite the session and agent default configurations by field. These values participate only in the configuration parse for the current turn and are not saved as default values for the session or agent.</p>
+         */
+        @NameInMap("InitialConfigOptions")
+        public PromptAgentSessionRequestParamsMetaInitialConfigOptions initialConfigOptions;
 
         public static PromptAgentSessionRequestParamsMeta build(java.util.Map<String, ?> map) throws Exception {
             PromptAgentSessionRequestParamsMeta self = new PromptAgentSessionRequestParamsMeta();
@@ -83,11 +157,27 @@ public class PromptAgentSessionRequest extends TeaModel {
             return this.context;
         }
 
+        public PromptAgentSessionRequestParamsMeta setEnableFollowupSuggestions(Boolean enableFollowupSuggestions) {
+            this.enableFollowupSuggestions = enableFollowupSuggestions;
+            return this;
+        }
+        public Boolean getEnableFollowupSuggestions() {
+            return this.enableFollowupSuggestions;
+        }
+
+        public PromptAgentSessionRequestParamsMeta setInitialConfigOptions(PromptAgentSessionRequestParamsMetaInitialConfigOptions initialConfigOptions) {
+            this.initialConfigOptions = initialConfigOptions;
+            return this;
+        }
+        public PromptAgentSessionRequestParamsMetaInitialConfigOptions getInitialConfigOptions() {
+            return this.initialConfigOptions;
+        }
+
     }
 
     public static class PromptAgentSessionRequestParamsPromptMeta extends TeaModel {
         /**
-         * <p>Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as &quot;Sales amount in the last 7 days&quot;, and the calling system retrieves business domain knowledge through RAG before calling the API operation to supplement the agent context without displaying it to the user, set this parameter to true.</p>
+         * <p>Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as &quot;Sales in the last 7 days&quot;, and the calling system retrieves some business domain knowledge through RAG before calling the API operation, this knowledge needs to be added to the agent context but not displayed to the user. In this case, you can set this value to true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -115,13 +205,13 @@ public class PromptAgentSessionRequest extends TeaModel {
          * <p>The file description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Valid when Type is set to resource_link. Example: Sales order details.csv</p>
+         * <p>Takes effect when Type is set to resource_link. Example value: Sales order details.csv</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The DataWorks extended prompt metadata.</p>
+         * <p>The prompt metadata extended by DataWorks.</p>
          */
         @NameInMap("Meta")
         public PromptAgentSessionRequestParamsPromptMeta meta;
@@ -130,7 +220,7 @@ public class PromptAgentSessionRequest extends TeaModel {
          * <p>The MIME type of the file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Valid when Type is set to resource_link. Example: text/csv</p>
+         * <p>Takes effect when Type is set to resource_link. Example value: text/csv</p>
          */
         @NameInMap("MimeType")
         public String mimeType;
@@ -139,14 +229,14 @@ public class PromptAgentSessionRequest extends TeaModel {
          * <p>The file name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Valid when Type is set to resource_link. Example: xxx.csv</p>
+         * <p>Takes effect when Type is set to resource_link. Example value: xxx.csv</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
          * <p>The size of the file, in bytes.</p>
-         * <p>Valid only when Type is set to <code>resource_link</code>.</p>
+         * <p>Takes effect only when Type is set to <code>resource_link</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1231231</p>
@@ -155,10 +245,10 @@ public class PromptAgentSessionRequest extends TeaModel {
         public Long size;
 
         /**
-         * <p><strong>Text content</strong></p>
+         * <p><strong>The text content.</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>Valid when Type is set to text. Example: Sales amount in the last 7 days</p>
+         * <p>Takes effect when Type is set to text. Example value: Sales in the last 7 days</p>
          */
         @NameInMap("Text")
         public String text;
@@ -167,13 +257,13 @@ public class PromptAgentSessionRequest extends TeaModel {
          * <p>The file title.</p>
          * 
          * <strong>example:</strong>
-         * <p>Valid when Type is set to resource_link. Example: Sales order details.csv</p>
+         * <p>Takes effect when Type is set to resource_link. Example value: Sales order details.csv</p>
          */
         @NameInMap("Title")
         public String title;
 
         /**
-         * <p><strong>Content block type</strong></p>
+         * <p><strong>The content block type.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Currently supported values: text and resource_link</p>
@@ -185,7 +275,7 @@ public class PromptAgentSessionRequest extends TeaModel {
          * <p>The URI of the file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Valid when Type is set to resource_link. Example: oss://${bucket}/${ossKey}</p>
+         * <p>Takes effect when Type is set to resource_link. Example value: oss://${bucket}/${ossKey}</p>
          */
         @NameInMap("Uri")
         public String uri;
@@ -273,7 +363,7 @@ public class PromptAgentSessionRequest extends TeaModel {
         /**
          * <p>The extended metadata.</p>
          * <blockquote>
-         * <p>Notice: If the agent name bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice></p>
+         * <p>Notice: If the name of the agent bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice></p>
          * </blockquote>
          */
         @NameInMap("Meta")

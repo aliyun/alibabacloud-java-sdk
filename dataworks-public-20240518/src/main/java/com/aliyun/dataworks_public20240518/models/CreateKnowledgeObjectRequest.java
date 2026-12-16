@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKnowledgeObjectRequest extends TeaModel {
     /**
-     * <p>The idempotency token for the creation request. Keep the original request unchanged when retrying.</p>
+     * <p>The client token for idempotent creation. Send the same request when retrying.</p>
      * 
      * <strong>example:</strong>
      * <p>create-document-001</p>
@@ -20,7 +20,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
     public CreateKnowledgeObjectRequestContent content;
 
     /**
-     * <p>The document description.</p>
+     * <p>The description of the document.</p>
      * 
      * <strong>example:</strong>
      * <p>Sales metrics and policy document</p>
@@ -39,7 +39,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The document name. Existing objects are not overwritten based on the name.</p>
+     * <p>The name of the document. Existing objects are not overwritten based on the name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.</p>
+     * <p>The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.</p>
      * 
      * <strong>example:</strong>
      * <p>12345678-1234-4234-8234-123456789abd</p>
@@ -130,7 +130,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
 
     public static class CreateKnowledgeObjectRequestContentDocument extends TeaModel {
         /**
-         * <p>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</p>
+         * <p>Required when Text is present. Valid values: MARKDOWN or TEXT.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKDOWN</p>
@@ -139,10 +139,10 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String contentFormat;
 
         /**
-         * <p>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</p>
+         * <p>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</p>
          * 
          * <strong>example:</strong>
-         * <p>Updated full text</p>
+         * <p>Updated full body</p>
          */
         @NameInMap("Text")
         public String text;
@@ -172,7 +172,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
 
     public static class CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields extends TeaModel {
         /**
-         * <p>The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.</p>
+         * <p>The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>BIGINT</p>
@@ -181,7 +181,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String dataType;
 
         /**
-         * <p>The document description.</p>
+         * <p>The description of the document.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -190,7 +190,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The document name. Existing objects are not overwritten based on the name.</p>
+         * <p>The name of the document. Existing objects are not overwritten based on the name.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -231,7 +231,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
 
     public static class CreateKnowledgeObjectRequestContentSemanticModelDatasets extends TeaModel {
         /**
-         * <p>The document description.</p>
+         * <p>The description of the document.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -240,7 +240,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.</p>
+         * <p>The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -255,7 +255,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public java.util.List<CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields> fields;
 
         /**
-         * <p>The document name. Existing objects are not overwritten based on the name.</p>
+         * <p>The name of the document. Existing objects are not overwritten based on the name.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -264,7 +264,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.</p>
+         * <p>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.</p>
          */
         @NameInMap("PrimaryKey")
         public java.util.List<String> primaryKey;
@@ -360,7 +360,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
 
     public static class CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression extends TeaModel {
         /**
-         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.</p>
+         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.</p>
          */
         @NameInMap("Dialects")
         public java.util.List<CreateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialects> dialects;
@@ -382,7 +382,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
 
     public static class CreateKnowledgeObjectRequestContentSemanticModelMetrics extends TeaModel {
         /**
-         * <p>The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.</p>
+         * <p>The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -391,7 +391,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String datasetName;
 
         /**
-         * <p>The document description.</p>
+         * <p>The description of the document.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -400,13 +400,13 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The executable expression. It must include at least one dialect version and is not auto-completed by the model.</p>
+         * <p>The executable expression. It must include at least one dialect version and is not auto-generated by the model.</p>
          */
         @NameInMap("Expression")
         public CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression expression;
 
         /**
-         * <p>The document name. Existing objects are not overwritten based on the name.</p>
+         * <p>The name of the document. Existing objects are not overwritten based on the name.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -481,7 +481,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String fromField;
 
         /**
-         * <p>The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</p>
+         * <p>The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>id</p>
@@ -514,7 +514,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
 
     public static class CreateKnowledgeObjectRequestContentSemanticModelRelationships extends TeaModel {
         /**
-         * <p>The SemanticDataset.Name of the starting point.</p>
+         * <p>The name of the starting SemanticDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -529,7 +529,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public java.util.List<CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys> joinKeys;
 
         /**
-         * <p>The document name. Existing objects are not overwritten based on the name.</p>
+         * <p>The name of the document. Existing objects are not overwritten based on the name.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -538,7 +538,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The SemanticDataset.Name of the ending point.</p>
+         * <p>The name of the destination SemanticDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>customers</p>
@@ -599,7 +599,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public java.util.List<CreateKnowledgeObjectRequestContentSemanticModelMetrics> metrics;
 
         /**
-         * <p>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.</p>
+         * <p>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.</p>
          */
         @NameInMap("Relationships")
         public java.util.List<CreateKnowledgeObjectRequestContentSemanticModelRelationships> relationships;
@@ -643,7 +643,7 @@ public class CreateKnowledgeObjectRequest extends TeaModel {
         public CreateKnowledgeObjectRequestContentDocument document;
 
         /**
-         * <p>This operation does not accept this branch. Use a build task to import YAML for new semantic models.</p>
+         * <p>This operation does not accept this branch. To import a new semantic model, use a build task to import the YAML file.</p>
          */
         @NameInMap("SemanticModel")
         public CreateKnowledgeObjectRequestContentSemanticModel semanticModel;

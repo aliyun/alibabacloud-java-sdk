@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAgentShrinkRequest extends TeaModel {
     /**
-     * <p>The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.</p>
+     * <p>The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Name&quot;:&quot;data-analysis&quot;}]</p>
@@ -32,7 +32,7 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
+     * <p>The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -41,7 +41,7 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public Integer expectedVersion;
 
     /**
-     * <p>The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</p>
+     * <p>The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:3}]</p>
@@ -50,7 +50,13 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public String expertSuitesShrink;
 
     /**
-     * <p>The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.</p>
+     * <p>Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.</p>
+     */
+    @NameInMap("InitialConfigOptions")
+    public String initialConfigOptionsShrink;
+
+    /**
+     * <p>The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -80,7 +86,12 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.</p>
+     * <p>Specifies whether to publish the agent immediately after the update. Valid values:</p>
+     * <ul>
+     * <li>true: Saves a new draft version and then requests publication.</li>
+     * <li>false or omitted: Saves only the definition.
+     * Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -89,7 +100,7 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public Boolean publishImmediately;
 
     /**
-     * <p>The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</p>
+     * <p>The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</p>
@@ -107,7 +118,7 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public String systemPrompt;
 
     /**
-     * <p>The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</p>
+     * <p>The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</p>
@@ -116,7 +127,7 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public String toolsShrink;
 
     /**
-     * <p>The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.</p>
+     * <p>The visibility level.<br>Valid values:<br>- <code>TENANT</code>: Visible within the account.<br>- <code>PROJECT</code>: Visible to specified projects.<br>- <code>USER</code>: Visible to specified users.</p>
      * 
      * <strong>example:</strong>
      * <p>TENANT</p>
@@ -125,7 +136,7 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     public String visibility;
 
     /**
-     * <p>The visibility scope. The corresponding field is used based on the Visibility value.</p>
+     * <p>The visibility scope. The applicable fields depend on the Visibility value.</p>
      */
     @NameInMap("VisibilityScope")
     public String visibilityScopeShrink;
@@ -173,6 +184,14 @@ public class UpdateAgentShrinkRequest extends TeaModel {
     }
     public String getExpertSuitesShrink() {
         return this.expertSuitesShrink;
+    }
+
+    public UpdateAgentShrinkRequest setInitialConfigOptionsShrink(String initialConfigOptionsShrink) {
+        this.initialConfigOptionsShrink = initialConfigOptionsShrink;
+        return this;
+    }
+    public String getInitialConfigOptionsShrink() {
+        return this.initialConfigOptionsShrink;
     }
 
     public UpdateAgentShrinkRequest setMetadataShrink(String metadataShrink) {

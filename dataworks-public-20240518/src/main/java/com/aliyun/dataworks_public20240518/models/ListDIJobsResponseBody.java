@@ -81,12 +81,12 @@ public class ListDIJobsResponseBody extends TeaModel {
         /**
          * <p>The synchronization status. Valid values:</p>
          * <ul>
-         * <li>Finished: finished successfully</li>
-         * <li>Initialized: initialized</li>
-         * <li>Stopped: stopped</li>
-         * <li>Failed: failed</li>
-         * <li>Running: running</li>
-         * <li>Stopping: stopping</li>
+         * <li>Finished: The task completed successfully.</li>
+         * <li>Initialized: The task initialization is complete.</li>
+         * <li>Stopped: The task is stopped.</li>
+         * <li>Failed: The task failed.</li>
+         * <li>Running: The task is running.</li>
+         * <li>Stopping: The task is being stopped.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -98,11 +98,11 @@ public class ListDIJobsResponseBody extends TeaModel {
         /**
          * <p>The synchronization type. Valid values:</p>
          * <ul>
-         * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization</li>
-         * <li>RealtimeIncremental: real-time incremental synchronization</li>
-         * <li>Full: full synchronization</li>
-         * <li>OfflineIncremental: batch incremental synchronization</li>
-         * <li>FullAndOfflineIncremental: full and batch incremental synchronization</li>
+         * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization.</li>
+         * <li>RealtimeIncremental: real-time incremental synchronization.</li>
+         * <li>Full: full synchronization.</li>
+         * <li>OfflineIncremental: batch incremental synchronization.</li>
+         * <li>FullAndOfflineIncremental: full and batch incremental synchronization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +235,7 @@ public class ListDIJobsResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The number of entries returned on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

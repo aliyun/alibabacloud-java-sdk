@@ -99,7 +99,7 @@ public class AddKnowledgeBaseAdministratorResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The display name of the user. This parameter is optional and is not used as an identity basis.</p>
+         * <p>The display name of the user. This field is optional and is not used to identify the user.</p>
          * 
          * <strong>example:</strong>
          * <p>User A</p>

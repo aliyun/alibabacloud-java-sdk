@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListBusinessResponseBody extends TeaModel {
     /**
-     * <p>Details of workflows.</p>
+     * <p>The details of the workflows.</p>
      */
     @NameInMap("Data")
     public ListBusinessResponseBodyData data;
@@ -38,7 +38,7 @@ public class ListBusinessResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. Used for troubleshooting when an error occurs.</p>
+     * <p>The request ID, which is used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -47,7 +47,7 @@ public class ListBusinessResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the call was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -110,7 +110,7 @@ public class ListBusinessResponseBody extends TeaModel {
 
     public static class ListBusinessResponseBodyDataBusiness extends TeaModel {
         /**
-         * <p>The workflow ID.</p>
+         * <p>The ID of the workflow.</p>
          * 
          * <strong>example:</strong>
          * <p>3000001</p>
@@ -155,7 +155,7 @@ public class ListBusinessResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manually Triggered Workflow).</p>
+         * <p>The functional module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (manual workflow).</p>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>
@@ -220,7 +220,7 @@ public class ListBusinessResponseBody extends TeaModel {
 
     public static class ListBusinessResponseBodyData extends TeaModel {
         /**
-         * <p>Information about the workflow list.</p>
+         * <p>The information about the workflows.</p>
          */
         @NameInMap("Business")
         public java.util.List<ListBusinessResponseBodyDataBusiness> business;
@@ -235,7 +235,7 @@ public class ListBusinessResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of records on the current page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -244,7 +244,7 @@ public class ListBusinessResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of records that meet the query conditions.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>13</p>

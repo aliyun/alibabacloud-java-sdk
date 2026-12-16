@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     /**
-     * <p>The compute engine used during execution. If it\&quot;s not specified, the data source connection defined in the Spec will be used.</p>
+     * <p>The compute engine used when the data quality scan runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.</p>
      */
     @NameInMap("ComputeResource")
     public String computeResourceShrink;
 
     /**
-     * <p>Description of the data quality monitor.</p>
+     * <p>The description of the data quality scan.</p>
      * 
      * <strong>example:</strong>
      * <p>Daily data quality scanning of ods tables.</p>
@@ -20,13 +20,13 @@ public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The hook configuration after the data quality monitor stops.</p>
+     * <p>The hook configurations that take effect after the data quality scan finishes running.</p>
      */
     @NameInMap("Hooks")
     public String hooksShrink;
 
     /**
-     * <p>The ID of the data quality monitor.</p>
+     * <p>The ID of the data quality scan. You can obtain the ID from the <code>PageInfo.DataQualityScans[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -35,7 +35,7 @@ public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The name of the data quality monitor.</p>
+     * <p>The name of the data quality scan.</p>
      * 
      * <strong>example:</strong>
      * <p>data_quality_scan_001</p>
@@ -44,7 +44,7 @@ public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The user ID of the owner of the data quality monitor.</p>
+     * <p>The user ID of the owner of the data quality scan.</p>
      * 
      * <strong>example:</strong>
      * <p>231263586109857423</p>
@@ -53,13 +53,13 @@ public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The definition of execution parameters for the data quality monitor.</p>
+     * <p>The execution parameters defined for the data quality scan.</p>
      */
     @NameInMap("Parameters")
     public String parametersShrink;
 
     /**
-     * <p>The ID of the DataWorks workspace where the data quality monitor resides. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/2852607.html">ListProjects</a> operation.</p>
+     * <p>The ID of the DataWorks workspace to which the data quality scan belongs. You can call the <a href="https://help.aliyun.com/document_detail/2852607.html">ListProjects</a> operation to obtain the workspace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>101</p>
@@ -68,13 +68,13 @@ public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The resource group used during the execution of the data quality monitor.</p>
+     * <p>The resource group used when the data quality scan runs.</p>
      */
     @NameInMap("RuntimeResource")
     public String runtimeResourceShrink;
 
     /**
-     * <p>The Spec code of the data quality monitoring content. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality Spec configuration description</a>.</p>
+     * <p>The spec code of the data quality scan. This parameter is required. For more information, see <a href="https://help.aliyun.com/document_detail/2963394.html">Data quality spec configuration guide</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -108,7 +108,7 @@ public class UpdateDataQualityScanShrinkRequest extends TeaModel {
     public String spec;
 
     /**
-     * <p>Trigger settings for the data quality monitor.</p>
+     * <p>The trigger settings for the data quality scan.</p>
      */
     @NameInMap("Trigger")
     public String triggerShrink;

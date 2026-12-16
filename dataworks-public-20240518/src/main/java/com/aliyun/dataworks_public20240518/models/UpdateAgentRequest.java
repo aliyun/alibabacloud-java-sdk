@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAgentRequest extends TeaModel {
     /**
-     * <p>The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.</p>
+     * <p>The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Name&quot;:&quot;data-analysis&quot;}]</p>
@@ -32,7 +32,7 @@ public class UpdateAgentRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
+     * <p>The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -41,7 +41,7 @@ public class UpdateAgentRequest extends TeaModel {
     public Integer expectedVersion;
 
     /**
-     * <p>The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</p>
+     * <p>The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;SuiteId&quot;:&quot;suite_example&quot;,&quot;Version&quot;:3}]</p>
@@ -50,7 +50,13 @@ public class UpdateAgentRequest extends TeaModel {
     public java.util.List<UpdateAgentRequestExpertSuites> expertSuites;
 
     /**
-     * <p>The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.</p>
+     * <p>Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.</p>
+     */
+    @NameInMap("InitialConfigOptions")
+    public UpdateAgentRequestInitialConfigOptions initialConfigOptions;
+
+    /**
+     * <p>The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -80,7 +86,12 @@ public class UpdateAgentRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.</p>
+     * <p>Specifies whether to publish the agent immediately after the update. Valid values:</p>
+     * <ul>
+     * <li>true: Saves a new draft version and then requests publication.</li>
+     * <li>false or omitted: Saves only the definition.
+     * Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -89,7 +100,7 @@ public class UpdateAgentRequest extends TeaModel {
     public Boolean publishImmediately;
 
     /**
-     * <p>The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</p>
+     * <p>The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Source&quot;:&quot;OFFICIAL&quot;,&quot;SkillId&quot;:&quot;dataworks-semantic&quot;}]</p>
@@ -107,7 +118,7 @@ public class UpdateAgentRequest extends TeaModel {
     public String systemPrompt;
 
     /**
-     * <p>The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</p>
+     * <p>The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Kind&quot;:&quot;MCP_TOOLSET&quot;,&quot;McpServerName&quot;:&quot;mcp-a&quot;,&quot;McpItems&quot;:[&quot;only-this-tool&quot;]}]</p>
@@ -116,7 +127,7 @@ public class UpdateAgentRequest extends TeaModel {
     public java.util.List<UpdateAgentRequestTools> tools;
 
     /**
-     * <p>The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.</p>
+     * <p>The visibility level.<br>Valid values:<br>- <code>TENANT</code>: Visible within the account.<br>- <code>PROJECT</code>: Visible to specified projects.<br>- <code>USER</code>: Visible to specified users.</p>
      * 
      * <strong>example:</strong>
      * <p>TENANT</p>
@@ -125,7 +136,7 @@ public class UpdateAgentRequest extends TeaModel {
     public String visibility;
 
     /**
-     * <p>The visibility scope. The corresponding field is used based on the Visibility value.</p>
+     * <p>The visibility scope. The applicable fields depend on the Visibility value.</p>
      */
     @NameInMap("VisibilityScope")
     public UpdateAgentRequestVisibilityScope visibilityScope;
@@ -173,6 +184,14 @@ public class UpdateAgentRequest extends TeaModel {
     }
     public java.util.List<UpdateAgentRequestExpertSuites> getExpertSuites() {
         return this.expertSuites;
+    }
+
+    public UpdateAgentRequest setInitialConfigOptions(UpdateAgentRequestInitialConfigOptions initialConfigOptions) {
+        this.initialConfigOptions = initialConfigOptions;
+        return this;
+    }
+    public UpdateAgentRequestInitialConfigOptions getInitialConfigOptions() {
+        return this.initialConfigOptions;
     }
 
     public UpdateAgentRequest setMetadata(java.util.Map<String, ?> metadata) {
@@ -274,7 +293,7 @@ public class UpdateAgentRequest extends TeaModel {
 
     public static class UpdateAgentRequestExpertSuites extends TeaModel {
         /**
-         * <p>The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and the version fields apply only to custom resources.</p>
+         * <p>The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and version fields apply only to custom resources.</p>
          * 
          * <strong>example:</strong>
          * <p>OFFICIAL</p>
@@ -301,7 +320,7 @@ public class UpdateAgentRequest extends TeaModel {
         public Integer version;
 
         /**
-         * <p>The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
+         * <p>The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
          * 
          * <strong>example:</strong>
          * <p>^1.2.3</p>
@@ -348,6 +367,65 @@ public class UpdateAgentRequest extends TeaModel {
 
     }
 
+    public static class UpdateAgentRequestInitialConfigOptions extends TeaModel {
+        /**
+         * <p>The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>plan</p>
+         */
+        @NameInMap("Mode")
+        public String mode;
+
+        /**
+         * <p>The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen4-max</p>
+         */
+        @NameInMap("Model")
+        public String model;
+
+        /**
+         * <p>The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high</p>
+         */
+        @NameInMap("ReasoningEffort")
+        public String reasoningEffort;
+
+        public static UpdateAgentRequestInitialConfigOptions build(java.util.Map<String, ?> map) throws Exception {
+            UpdateAgentRequestInitialConfigOptions self = new UpdateAgentRequestInitialConfigOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateAgentRequestInitialConfigOptions setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public UpdateAgentRequestInitialConfigOptions setModel(String model) {
+            this.model = model;
+            return this;
+        }
+        public String getModel() {
+            return this.model;
+        }
+
+        public UpdateAgentRequestInitialConfigOptions setReasoningEffort(String reasoningEffort) {
+            this.reasoningEffort = reasoningEffort;
+            return this;
+        }
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+    }
+
     public static class UpdateAgentRequestSkills extends TeaModel {
         /**
          * <p>The name of the custom skill. Use the Name of a visible custom skill. For official skills, use SkillId.</p>
@@ -386,7 +464,7 @@ public class UpdateAgentRequest extends TeaModel {
         public Integer version;
 
         /**
-         * <p>The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
+         * <p>The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.</p>
          * 
          * <strong>example:</strong>
          * <p>^1.2.3</p>
@@ -452,7 +530,7 @@ public class UpdateAgentRequest extends TeaModel {
         public String builtinName;
 
         /**
-         * <p>The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.</p>
+         * <p>The type of the tool. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.</p>
          * 
          * <strong>example:</strong>
          * <p>MCP_TOOLSET</p>
@@ -461,7 +539,7 @@ public class UpdateAgentRequest extends TeaModel {
         public String kind;
 
         /**
-         * <p>The list of selected MCP tool names. If this parameter is omitted or an empty array is provided, no filtering by tool name is performed. Each item must be an actual tool name in the target service.</p>
+         * <p>The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;only-this-tool&quot;]</p>
@@ -470,7 +548,7 @@ public class UpdateAgentRequest extends TeaModel {
         public java.util.List<String> mcpItems;
 
         /**
-         * <p>The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and that has an active published version.</p>
+         * <p>The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and has an active published version.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-a</p>
@@ -479,7 +557,7 @@ public class UpdateAgentRequest extends TeaModel {
         public String mcpServerName;
 
         /**
-         * <p>A field retained from the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</p>
+         * <p>A reserved field for the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.</p>
          * 
          * <strong>example:</strong>
          * <p>search_tables</p>
@@ -536,13 +614,13 @@ public class UpdateAgentRequest extends TeaModel {
 
     public static class UpdateAgentRequestVisibilityScope extends TeaModel {
         /**
-         * <p>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</p>
+         * <p>The list of visible project IDs. This parameter takes effect only when Visibility is set to <code>PROJECT</code>.</p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<String> projectIds;
 
         /**
-         * <p>The list of visible user IDs. This parameter is used when Visibility is set to USER.</p>
+         * <p>The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;

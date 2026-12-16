@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RollbackParameterRequest extends TeaModel {
     /**
-     * <p>The parameter ID.</p>
+     * <p>The ID of the parameter to roll back. You can obtain the ID from the <code>PagingInfo.Parameters[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters">ListParameters</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RollbackParameterRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The rollback version.</p>
+     * <p>The historical version number to restore, which must be less than the current version number. You can obtain the version number from the <code>PagingInfo.ParameterVersion[].Version</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions">ListParameterVersions</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

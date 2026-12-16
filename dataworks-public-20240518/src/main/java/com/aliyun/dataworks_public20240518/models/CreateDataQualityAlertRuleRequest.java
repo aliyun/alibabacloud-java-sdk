@@ -9,7 +9,7 @@ public class CreateDataQualityAlertRuleRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+     * <p>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
      */
     @NameInMap("Condition")
     public String condition;
@@ -32,7 +32,7 @@ public class CreateDataQualityAlertRuleRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The target of the data quality monitoring alert rule.</p>
+     * <p>The monitoring target for the data quality alert rule.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Target")
@@ -77,7 +77,7 @@ public class CreateDataQualityAlertRuleRequest extends TeaModel {
 
     public static class CreateDataQualityAlertRuleRequestNotificationReceivers extends TeaModel {
         /**
-         * <p>The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set <code>{&quot;atAll&quot;:true}</code> to mention all members.</p>
+         * <p>The additional configuration for the alert recipient. When <code>ReceiverType</code> is <code>DingdingUrl</code>, you can set this parameter to <code>{&quot;atAll&quot;:true}</code> to mention all members.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;atAll&quot;:true}</p>
@@ -106,7 +106,7 @@ public class CreateDataQualityAlertRuleRequest extends TeaModel {
         public String receiverType;
 
         /**
-         * <p>The values of the alert recipients.</p>
+         * <p>The value of the alert recipient.</p>
          */
         @NameInMap("ReceiverValues")
         public java.util.List<String> receiverValues;
@@ -144,14 +144,14 @@ public class CreateDataQualityAlertRuleRequest extends TeaModel {
 
     public static class CreateDataQualityAlertRuleRequestNotification extends TeaModel {
         /**
-         * <p>The list of channels. You can specify both <code>Email</code> and <code>Sms</code> at the same time. For other types, you can specify only one channel.</p>
+         * <p>The notification channels. You can combine email and SMS. Otherwise, specify only one channel.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Channels")
         public java.util.List<String> channels;
 
         /**
-         * <p>The alert recipients.</p>
+         * <p>The list of alert recipients. Specify exactly one recipient.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Receivers")
@@ -182,7 +182,7 @@ public class CreateDataQualityAlertRuleRequest extends TeaModel {
 
     public static class CreateDataQualityAlertRuleRequestTarget extends TeaModel {
         /**
-         * <p>The list of monitored target IDs. Currently, only one ID is supported.</p>
+         * <p>The ID of the data quality scan to be monitored. Specify exactly one ID. You can use the <code>PageInfo.DataQualityScans[].Id</code> value returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a>.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Ids")

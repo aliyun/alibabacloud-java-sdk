@@ -5,19 +5,17 @@ import com.aliyun.tea.*;
 
 public class ImportCertificateRequest extends TeaModel {
     /**
-     * <p>The certificate file to upload. Construct an InputStream to upload the file.</p>
+     * <p>The OSS object URL in the HTTP request. When you use the SDK for Java to import a local certificate, pass the file stream to <code>ImportCertificateAdvanceRequest.setCertificateFileObject</code> and then call <code>importCertificateAdvance</code>. The SDK applies for an upload location, uploads the certificate to the OSS location specified by the platform, and automatically populates <code>CertificateFile</code>. You do not need to prepare a bucket or a public URL. The following example value shows only the format of the object URL after the upload.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p><a href="https://example-upload-bucket.oss-cn-shanghai.aliyuncs.com/certificate_01">https://example-upload-bucket.oss-cn-shanghai.aliyuncs.com/certificate_01</a></p>
      */
     @NameInMap("CertificateFile")
     public String certificateFile;
 
     /**
-     * <p>The description of the file.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a file</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GrantKnowledgeBaseRetrievalResponseBody extends TeaModel {
     /**
-     * <p>The business error code, which is used to determine the error type when the request fails.</p>
+     * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -29,7 +29,7 @@ public class GrantKnowledgeBaseRetrievalResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used to troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -99,7 +99,7 @@ public class GrantKnowledgeBaseRetrievalResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The DataWorks user ID of the principal that receives the share. The system verifies that the user belongs to the same tenant when the principal is added.</p>
+         * <p>The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000000000000</p>
@@ -108,7 +108,7 @@ public class GrantKnowledgeBaseRetrievalResponseBody extends TeaModel {
         public String principalId;
 
         /**
-         * <p>The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.</p>
+         * <p>The type of principal receiving the share. This field is optional in requests and defaults to <code>USER</code>. The response always returns <code>USER</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>USER</p>

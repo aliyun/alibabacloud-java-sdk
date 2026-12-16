@@ -14,13 +14,13 @@ public class RerunTaskInstancesShrinkRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The list of task instance IDs.</p>
+     * <p>The list of IDs of the task instances to rerun. You can specify up to 100 IDs at a time. You can obtain the IDs from the PagingInfo.TaskInstances[].Id field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</p>
      */
     @NameInMap("Ids")
     public String idsShrink;
 
     /**
-     * <p>Specifies whether to rerun the task instance with the latest configuration.</p>
+     * <p>Specifies whether to refresh the task configuration before rerunning the instance. A value of true indicates that the latest configuration of the task is used. Default value: false, which indicates that the current configuration of the instance is used.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

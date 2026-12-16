@@ -11,7 +11,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
     public ListTaskInstancesResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -67,7 +67,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
 
     public static class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime extends TeaModel {
         /**
-         * <p>The gateway machine.</p>
+         * <p>The execution machine.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai.1.2</p>
@@ -76,7 +76,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String gateway;
 
         /**
-         * <p>The unique ID of the run.</p>
+         * <p>The unique run ID.</p>
          * 
          * <strong>example:</strong>
          * <p>T3_123</p>
@@ -109,7 +109,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
 
     public static class ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource extends TeaModel {
         /**
-         * <p>The number of compute units (CUs) consumed by the task run configuration.</p>
+         * <p>The CU consumption configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -118,7 +118,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String cu;
 
         /**
-         * <p>The ID of the image configured for the task run.</p>
+         * <p>The ID of the image configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxx</p>
@@ -127,7 +127,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String image;
 
         /**
-         * <p>The identifier of the scheduling resource group configured for the task run.</p>
+         * <p>The identifier of the scheduling resource group configured for task execution.</p>
          * 
          * <strong>example:</strong>
          * <p>S_res_group_524258031846018_1684XXXXXXXXX</p>
@@ -240,7 +240,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The modification time.</p>
+         * <p>The update time.</p>
          * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
          * 
          * <strong>example:</strong>
@@ -250,7 +250,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The account ID of the user who modified the instance.</p>
+         * <p>The account ID of the user who updated the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -277,7 +277,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The cycle number. It indicates which scheduling cycle of the day the task instance belongs to.</p>
+         * <p>The cycle sequence number, which indicates the cycle round of the task instance on the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -286,7 +286,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Integer periodNumber;
 
         /**
-         * <p>The priority of the task run. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
+         * <p>The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -295,10 +295,10 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The project environment.</p>
+         * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: Production.</li>
-         * <li>Dev: Development.</li>
+         * <li>Prod: Production environment.</li>
+         * <li>Dev: Development environment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -308,7 +308,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String projectEnv;
 
         /**
-         * <p>The project ID.</p>
+         * <p>The ID of the DataWorks workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -317,11 +317,11 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>Specifies whether the task can be rerun. Valid values:</p>
+         * <p>The rerun configuration for the task. Valid values:</p>
          * <ul>
-         * <li>AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.</li>
-         * <li>FailureAllowed: The task can be rerun only when it fails.</li>
-         * <li>AllAllowed: The task can be rerun regardless of whether it succeeds or fails.</li>
+         * <li>AllDenied: rerun is not allowed regardless of success or failure</li>
+         * <li>FailureAllowed: only failed runs can be rerun</li>
+         * <li>AllAllowed: rerun is allowed regardless of success or failure</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -331,7 +331,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String rerunMode;
 
         /**
-         * <p>The current number of runs. Default value: 1.</p>
+         * <p>The run sequence number of the task instance, starting from <code>1</code>. The number increments each time the instance is rerun.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -361,7 +361,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public String scriptParameters;
 
         /**
-         * <p>The start time of the run.</p>
+         * <p>The start time.</p>
          * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
          * 
          * <strong>example:</strong>
@@ -371,17 +371,17 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long startedTime;
 
         /**
-         * <p>The run status of the instance. Valid values:</p>
+         * <p>The execution status of the instance. Valid values:</p>
          * <ul>
-         * <li>NotRun: Not run.</li>
-         * <li>Running: Running.</li>
-         * <li>WaitTime: Waiting for the trigger time.</li>
-         * <li>CheckingCondition: Checking branch conditions.</li>
-         * <li>WaitResource: Waiting for resources.</li>
-         * <li>Failure: Failed.</li>
-         * <li>Success: Successful.</li>
-         * <li>Checking: Submitted for data quality check.</li>
-         * <li>WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period.</li>
+         * <li>NotRun: not run</li>
+         * <li>Running: running</li>
+         * <li>WaitTime: waiting for the trigger time</li>
+         * <li>CheckingCondition: checking branch conditions</li>
+         * <li>WaitResource: waiting for resources</li>
+         * <li>Failure: failed</li>
+         * <li>Success: successful</li>
+         * <li>Checking: submitted for data quality check</li>
+         * <li>WaitTrigger: waiting for an external trigger (a trigger node changes to this status after the waiting period)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -428,11 +428,11 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Integer timeout;
 
         /**
-         * <p>The run mode when the node is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
+         * <p>The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:</p>
          * <ul>
-         * <li>Pause: Paused.</li>
-         * <li>Skip: Dry run.</li>
-         * <li>Normal: Normal run.</li>
+         * <li>Pause: paused</li>
+         * <li>Skip: dry run</li>
+         * <li>Normal: normal run</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -454,8 +454,8 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         /**
          * <p>The trigger type. Valid values:</p>
          * <ul>
-         * <li>Scheduler: Triggered by a scheduling cycle.</li>
-         * <li>Manual: Triggered manually.</li>
+         * <li>Scheduler: scheduled trigger</li>
+         * <li>Manual: manual trigger</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -474,7 +474,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long unifiedWorkflowInstanceId;
 
         /**
-         * <p>The time when the instance starts waiting for resources.</p>
+         * <p>The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -483,7 +483,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long waitingResourceTime;
 
         /**
-         * <p>The time when the instance starts waiting for the scheduled time.</p>
+         * <p>The time when the instance entered the trigger time waiting state.</p>
          * <p>The value is a 13-digit number, such as <code>1710239005403</code>.</p>
          * 
          * <strong>example:</strong>
@@ -493,7 +493,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long waitingTriggerTime;
 
         /**
-         * <p>The ID of the workflow to which the task belongs.</p>
+         * <p>The ID of the associated workflow.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -502,7 +502,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public Long workflowId;
 
         /**
-         * <p>The ID of the workflow instance.</p>
+         * <p>The ID of the associated workflow instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -513,12 +513,12 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         /**
          * <p>The type of the workflow instance to which the task belongs. Valid values:</p>
          * <ul>
-         * <li>SmokeTest: Test.</li>
-         * <li>SupplementData: Data backfill.</li>
-         * <li>Manual: Manual.</li>
-         * <li>ManualWorkflow: Manual workflow.</li>
-         * <li>Normal: Scheduled cycle.</li>
-         * <li>ManualFlow: Manually executed business flow.</li>
+         * <li>SmokeTest: smoke test</li>
+         * <li>SupplementData: data backfill</li>
+         * <li>Manual: manual</li>
+         * <li>ManualWorkflow: manual workflow</li>
+         * <li>Normal: scheduled</li>
+         * <li>ManualFlow: manually executed business flow</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -865,7 +865,7 @@ public class ListTaskInstancesResponseBody extends TeaModel {
         public java.util.List<ListTaskInstancesResponseBodyPagingInfoTaskInstances> taskInstances;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records that meet the query conditions. If <code>Id</code> is specified, this value indicates the total number of run history records for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

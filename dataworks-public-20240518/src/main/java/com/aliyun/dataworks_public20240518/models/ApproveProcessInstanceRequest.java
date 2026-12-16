@@ -7,9 +7,9 @@ public class ApproveProcessInstanceRequest extends TeaModel {
     /**
      * <p>The approval action. Valid values:</p>
      * <ul>
-     * <li><p>Agree: approves the request.</p>
+     * <li><p>Agree: Approves the request.</p>
      * </li>
-     * <li><p>Deny: rejects the request.</p>
+     * <li><p>Deny: Rejects the request.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -31,7 +31,7 @@ public class ApproveProcessInstanceRequest extends TeaModel {
     public String approvalComment;
 
     /**
-     * <p>The idempotency token. We recommend that you use a UUID.</p>
+     * <p>The idempotency token. A UUID is recommended.</p>
      * 
      * <strong>example:</strong>
      * <p>1AFAE64E-D1BE-432B-A9*****</p>
@@ -40,7 +40,7 @@ public class ApproveProcessInstanceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The modified authorization expiration time. The value is a millisecond-level timestamp.</p>
+     * <p>The new expiration time of the authorization. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1782541464000</p>
@@ -49,7 +49,8 @@ public class ApproveProcessInstanceRequest extends TeaModel {
     public Long newExpiration;
 
     /**
-     * <p>The flow instance ID. Both new and legacy Security Center approval orders are supported.</p>
+     * <p>The process instance ID. Approval tickets from both the new and legacy Security Center are supported.</p>
+     * <p>Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals">ListPendingApprovals</a> operation with the same caller identity and filter the results by the <code>DefSchema</code> and <code>ResourceType</code> of the application ticket, such as <code>DefSchema=MaxCompute</code> and <code>ResourceType=[&quot;table&quot;]</code>. Obtain the value from <code>Data.Data[].ProcessInstanceId</code> of the target record. When you call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals">ListMyRelatedApprovals</a> operation, you can also specify <code>Statuses=[&quot;WaitApproval&quot;]</code> to filter pending approval records. The return path for the process instance ID is the same.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

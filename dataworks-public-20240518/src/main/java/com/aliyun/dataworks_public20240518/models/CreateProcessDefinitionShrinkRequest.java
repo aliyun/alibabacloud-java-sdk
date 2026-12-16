@@ -12,7 +12,7 @@ public class CreateProcessDefinitionShrinkRequest extends TeaModel {
     public String approvalNodesShrink;
 
     /**
-     * <p>The client token that is used to ensure idempotence. We recommend using a UUID.</p>
+     * <p>The client token that is used to ensure idempotence. Use a UUID.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -21,7 +21,7 @@ public class CreateProcessDefinitionShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the flow definition.</p>
+     * <p>The description of the process definition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,13 +31,13 @@ public class CreateProcessDefinitionShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the flow definition.</p>
+     * <p>Specifies whether to enable the process definition.</p>
      */
     @NameInMap("Enabled")
     public Boolean enabled;
 
     /**
-     * <p>The name of the flow definition.</p>
+     * <p>The name of the process definition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class CreateProcessDefinitionShrinkRequest extends TeaModel {
     public String notificationServicesShrink;
 
     /**
-     * <p>The list of condition rules.</p>
+     * <p>The list of rule conditions.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RuleConditions")
@@ -76,7 +76,7 @@ public class CreateProcessDefinitionShrinkRequest extends TeaModel {
     public String subType;
 
     /**
-     * <p>The type of the flow definition. Valid values:</p>
+     * <p>The type of the process definition. Valid values:</p>
      * <ol>
      * <li>MaxCompute</li>
      * <li>DataService</li>

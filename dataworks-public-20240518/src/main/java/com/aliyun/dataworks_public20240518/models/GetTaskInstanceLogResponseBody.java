@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTaskInstanceLogResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -14,7 +14,7 @@ public class GetTaskInstanceLogResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The run log of the instance.</p>
+     * <p>The runtime log of the task instance.</p>
      * 
      * <strong>example:</strong>
      * <p>This is running log</p>

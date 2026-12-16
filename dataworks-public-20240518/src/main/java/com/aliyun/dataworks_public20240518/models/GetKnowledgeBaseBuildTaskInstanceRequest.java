@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeBaseBuildTaskInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the knowledge base.</p>
+     * <p>The ID of the associated knowledge base.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

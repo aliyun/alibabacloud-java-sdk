@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAlertRulesRequest extends TeaModel {
     /**
-     * <p>The name of the rule.</p>
+     * <p>Filters by alert rule name. Partial name matching is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>error_rule</p>
@@ -14,7 +14,7 @@ public class ListAlertRulesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The ID of the Alibaba Cloud account used by the owner of the rule.</p>
+     * <p>The Alibaba Cloud UID of the owner of the custom rule.</p>
      * 
      * <strong>example:</strong>
      * <p>1933790683****</p>
@@ -23,7 +23,7 @@ public class ListAlertRulesRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The page number. Pages start from page 1.</p>
+     * <p>The page number. Minimum value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class ListAlertRulesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The ID of the Alibaba Cloud account used by the alert recipient.</p>
+     * <p>The Alibaba Cloud UID of the alert recipient.</p>
      * 
      * <strong>example:</strong>
      * <p>1933790683****</p>
@@ -58,7 +58,7 @@ public class ListAlertRulesRequest extends TeaModel {
     public java.util.List<Long> taskIds;
 
     /**
-     * <p>The list of alert types.</p>
+     * <p>The list of alert trigger types.</p>
      */
     @NameInMap("Types")
     public java.util.List<String> types;

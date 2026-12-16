@@ -14,11 +14,11 @@ public class ExecPipelineRunStageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Specifies whether the call was successful. Valid values:</p>
      * <ul>
      * <li>true: The call was successful.</li>
      * <li>false: The call failed.<blockquote>
-     * <p>Notice: This value only indicates whether the stage execution was successfully triggered, not the execution result of the deployment stage.</p>
+     * <p>Notice: This only indicates whether the stage execution is successfully triggered, not the execution result of the deployment stage.</p>
      * </blockquote>
      * </li>
      * </ul>

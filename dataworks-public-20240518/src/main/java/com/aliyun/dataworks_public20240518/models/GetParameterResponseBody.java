@@ -11,7 +11,7 @@ public class GetParameterResponseBody extends TeaModel {
     public GetParameterResponseBodyParameter parameter;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6A6CBE87-9F91-1323-B680-E7A7065XXXXX</p>
@@ -44,10 +44,8 @@ public class GetParameterResponseBody extends TeaModel {
         /**
          * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li><p><code>Prod</code>: production.</p>
-         * </li>
-         * <li><p><code>Dev</code>: development.</p>
-         * </li>
+         * <li>Prod: production</li>
+         * <li>Dev: development</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,7 +88,7 @@ public class GetParameterResponseBody extends TeaModel {
 
     public static class GetParameterResponseBodyParameter extends TeaModel {
         /**
-         * <p>The time when the parameter was created.</p>
+         * <p>The time when the parameter was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1640000000000</p>
@@ -99,7 +97,7 @@ public class GetParameterResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The creator of the parameter.</p>
+         * <p>The user who created the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -111,7 +109,7 @@ public class GetParameterResponseBody extends TeaModel {
          * <p>The description of the parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is a test parameter.</p>
+         * <p>This is a test parameter</p>
          */
         @NameInMap("Description")
         public String description;
@@ -126,7 +124,7 @@ public class GetParameterResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time when the parameter was last modified.</p>
+         * <p>The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1640000000000</p>
@@ -135,7 +133,7 @@ public class GetParameterResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The modifier of the parameter.</p>
+         * <p>The user who last updated the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -171,7 +169,7 @@ public class GetParameterResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The value configurations of the parameter.</p>
+         * <p>The parameter value configuration.</p>
          */
         @NameInMap("Properties")
         public java.util.List<GetParameterResponseBodyParameterProperties> properties;
@@ -188,12 +186,9 @@ public class GetParameterResponseBody extends TeaModel {
         /**
          * <p>The type of the parameter. Valid values:</p>
          * <ul>
-         * <li><p><code>PlainConstant</code>: a constant in plaintext.</p>
-         * </li>
-         * <li><p><code>SecretConstant</code>: a constant in ciphertext.</p>
-         * </li>
-         * <li><p><code>Variable</code>: a variable.</p>
-         * </li>
+         * <li>PlainConstant: plaintext constant</li>
+         * <li>SecretConstant: ciphertext constant</li>
+         * <li>Variable: variable</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -203,7 +198,7 @@ public class GetParameterResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The version of the parameter.</p>
+         * <p>The current version number of the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

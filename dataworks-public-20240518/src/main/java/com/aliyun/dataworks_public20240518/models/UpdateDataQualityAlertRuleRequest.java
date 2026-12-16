@@ -8,13 +8,13 @@ public class UpdateDataQualityAlertRuleRequest extends TeaModel {
      * <p>The alert condition of the data quality monitoring alert rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+     * <p>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
      */
     @NameInMap("Condition")
     public String condition;
 
     /**
-     * <p>The ID of the alert rule.</p>
+     * <p>The ID of the data quality monitoring alert rule. You can obtain the ID from the <code>PageInfo.DataQualityAlertRules[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules">ListDataQualityAlertRules</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>105412</p>
@@ -29,7 +29,7 @@ public class UpdateDataQualityAlertRuleRequest extends TeaModel {
     public UpdateDataQualityAlertRuleRequestNotification notification;
 
     /**
-     * <p>The ID of the project.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -90,7 +90,7 @@ public class UpdateDataQualityAlertRuleRequest extends TeaModel {
 
     public static class UpdateDataQualityAlertRuleRequestNotificationReceivers extends TeaModel {
         /**
-         * <p>The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set <code>{&quot;atAll&quot;:true}</code> to mention all members.</p>
+         * <p>The additional configuration for the alert recipient. When <code>ReceiverType</code> is <code>DingdingUrl</code>, you can set <code>{&quot;atAll&quot;:true}</code> to mention everyone.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;atAll&quot;:true}</p>
@@ -99,7 +99,7 @@ public class UpdateDataQualityAlertRuleRequest extends TeaModel {
         public String extension;
 
         /**
-         * <p>The type of the alert recipient.</p>
+         * <p>The type of the alert recipient. Valid values:</p>
          * <ul>
          * <li>AliUid</li>
          * <li>WebhookUrl</li>
@@ -157,14 +157,14 @@ public class UpdateDataQualityAlertRuleRequest extends TeaModel {
 
     public static class UpdateDataQualityAlertRuleRequestNotification extends TeaModel {
         /**
-         * <p>The list of notification channels. You can configure both Email and Sms simultaneously. For other cases, only one channel can be configured.</p>
+         * <p>The notification channels. You can combine email and SMS. Otherwise, specify only one channel.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Channels")
         public java.util.List<String> channels;
 
         /**
-         * <p>The alert recipients.</p>
+         * <p>The list of alert recipients. Specify only one recipient.</p>
          */
         @NameInMap("Receivers")
         public java.util.List<UpdateDataQualityAlertRuleRequestNotificationReceivers> receivers;
@@ -194,7 +194,7 @@ public class UpdateDataQualityAlertRuleRequest extends TeaModel {
 
     public static class UpdateDataQualityAlertRuleRequestTarget extends TeaModel {
         /**
-         * <p>The list of monitored target IDs. Currently, only one ID is supported.</p>
+         * <p>The ID of the data quality scan currently associated with the rule. Specify only one ID. The ID must be the same as the <code>DataQualityAlertRule.Target.Ids</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityAlertRule">GetDataQualityAlertRule</a> operation.</p>
          */
         @NameInMap("Ids")
         public java.util.List<Long> ids;

@@ -45,7 +45,7 @@ public class ListComputeResourcesResponseBody extends TeaModel {
          * <p>The category of the added compute resource. Different types have different subtypes with corresponding parameter constraints. Examples: InstanceMode: The instance mode. UrlMode: The connection string mode.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\n    \&quot;clusterIdentifier\&quot;: \&quot;c-da123456\&quot;,\n    \&quot;database\&quot;: \&quot;testdb\&quot;,\n    \&quot;loginMode\&quot;:\&quot;Anonymous\&quot;,\n    \&quot;defaultFS\&quot;:\&quot;127.0.0.1\&quot;,\n    \&quot;envType\&quot;: \&quot;Prod\&quot;\n}</p>
+         * <p>{\n    &quot;clusterIdentifier&quot;: &quot;c-da123456&quot;,\n    &quot;database&quot;: &quot;testdb&quot;,\n    &quot;loginMode&quot;:&quot;Anonymous&quot;,\n    &quot;defaultFS&quot;:&quot;127.0.0.1&quot;,\n    &quot;envType&quot;: &quot;Prod&quot;\n}</p>
          */
         @NameInMap("ConnectionProperties")
         public Object connectionProperties;

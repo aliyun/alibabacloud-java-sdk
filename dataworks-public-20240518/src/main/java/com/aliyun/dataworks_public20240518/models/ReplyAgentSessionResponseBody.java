@@ -11,7 +11,7 @@ public class ReplyAgentSessionResponseBody extends TeaModel {
     public ReplyAgentSessionResponseBodyJsonRpcResponse jsonRpcResponse;
 
     /**
-     * <p>The request ID for the current call, which can be used for troubleshooting.</p>
+     * <p>The request ID for this call, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>request-001</p>
@@ -118,7 +118,7 @@ public class ReplyAgentSessionResponseBody extends TeaModel {
 
     public static class ReplyAgentSessionResponseBodyJsonRpcResponseResult extends TeaModel {
         /**
-         * <p>Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. The specific cause cannot be distinguished based on this value.</p>
+         * <p>Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. You cannot determine the specific cause based on this value.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -149,7 +149,7 @@ public class ReplyAgentSessionResponseBody extends TeaModel {
         public ReplyAgentSessionResponseBodyJsonRpcResponseError error;
 
         /**
-         * <p>The JSON-RPC correlation ID for the current reply request.</p>
+         * <p>The JSON-RPC correlation ID for this reply request.</p>
          * 
          * <strong>example:</strong>
          * <p>reply-rpc-001</p>
@@ -167,7 +167,7 @@ public class ReplyAgentSessionResponseBody extends TeaModel {
         public String jsonrpc;
 
         /**
-         * <p>The reply processing result. It only indicates whether the current reply is accepted, and does not indicate that the original task execution is completed.</p>
+         * <p>The reply processing result. It only indicates whether the current reply is accepted and does not indicate that the original task execution is completed.</p>
          */
         @NameInMap("Result")
         public ReplyAgentSessionResponseBodyJsonRpcResponseResult result;

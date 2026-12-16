@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetServerIdeInstanceRequest extends TeaModel {
     /**
-     * <p>The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.</p>
+     * <p>The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

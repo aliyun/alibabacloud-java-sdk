@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitFileResponseBody extends TeaModel {
     /**
-     * <p>The deployment package ID. You must specify this ID as a parameter when you call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation to query the details of the deployment.</p>
+     * <p>The deployment package ID. Pass this ID to <code>GetDeployment</code> to retrieve the deployment details.</p>
      * 
      * <strong>example:</strong>
      * <p>3000001</p>
@@ -50,12 +50,10 @@ public class SubmitFileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: success.</p>
-     * </li>
-     * <li><p>false: failure.</p>
-     * </li>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

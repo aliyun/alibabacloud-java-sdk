@@ -50,7 +50,7 @@ public class ListServerIdeInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the DataWorks workspace.</p>
+     * <p>The DataWorks workspace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -59,7 +59,7 @@ public class ListServerIdeInstancesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The account ID of the user who owns the instance. This parameter is used to filter instances.</p>
+     * <p>The account ID of the user who owns the instance, used for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>20933221576142****</p>
@@ -77,7 +77,7 @@ public class ListServerIdeInstancesRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The subtype of the instance. Valid values:</p>
+     * <p>The instance subtype. Valid values:</p>
      * <ul>
      * <li>PERSONAL_DEV: personal development environment</li>
      * <li>DATA_AGENT: Data Agent</li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RerunWorkflowInstancesResponseBody extends TeaModel {
     /**
-     * <p>The operation ID. You can use this field to call the GetRerunWorkflowInstancesResult operation to query the result of the operation.</p>
+     * <p>The ID of the asynchronous rerun operation. Pass this ID as the <code>OperationId</code> parameter to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetRerunWorkflowInstancesResult">GetRerunWorkflowInstancesResult</a> to query the rerun result.</p>
      * 
      * <strong>example:</strong>
      * <p>e15ad21c-b0e9-4792-8f55-b037xxxxxxxx</p>
@@ -14,7 +14,7 @@ public class RerunWorkflowInstancesResponseBody extends TeaModel {
     public String operationId;
 
     /**
-     * <p>The ID of the request. You can use this ID to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>

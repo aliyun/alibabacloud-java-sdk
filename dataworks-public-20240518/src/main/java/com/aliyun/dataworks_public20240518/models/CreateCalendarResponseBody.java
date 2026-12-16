@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCalendarResponseBody extends TeaModel {
     /**
-     * <p>The ID of the scheduling calendar.</p>
+     * <p>The ID of the created scheduling calendar. You can pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetCalendar">GetCalendar</a> to query the calendar configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>12345</p>

@@ -27,7 +27,7 @@ public class CreateFunctionRequest extends TeaModel {
      *       {
      *         &quot;name&quot;: &quot;function name&quot;,
      *         &quot;script&quot;: {
-     *           &quot;content&quot;: &quot;{\&quot;name\&quot;: \&quot;function name\&quot;, \&quot;datasource\&quot;: {\&quot;type\&quot;: \&quot;ODPS\&quot;, \&quot;name\&quot;: \&quot;ODPS_first\&quot;}, \&quot;runtimeResource\&quot;: {\&quot;resourceGroup\&quot;: \&quot;s_res_group_xx_xxxx\&quot;}}&quot;,
+     *           &quot;content&quot;: &quot;{&quot;name&quot;: &quot;function name&quot;, &quot;datasource&quot;: {&quot;type&quot;: &quot;ODPS&quot;, &quot;name&quot;: &quot;ODPS_first&quot;}, &quot;runtimeResource&quot;: {&quot;resourceGroup&quot;: &quot;s_res_group_xx_xxxx&quot;}}&quot;,
      *           &quot;path&quot;: &quot;XXX/OpenAPI/function/function name&quot;,
      *           &quot;runtime&quot;: {
      *             &quot;command&quot;: &quot;ODPS_FUNCTION&quot;

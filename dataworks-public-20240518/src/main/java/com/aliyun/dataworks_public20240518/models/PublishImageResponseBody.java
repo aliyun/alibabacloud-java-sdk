@@ -62,7 +62,7 @@ public class PublishImageResponseBody extends TeaModel {
 
     public static class PublishImageResponseBodyData extends TeaModel {
         /**
-         * <p>The image publishing execution ID.</p>
+         * <p>The image publication execution ID.</p>
          * 
          * <strong>example:</strong>
          * <p>582d4896-d224-413b-b883-239eeebe0bc5</p>
@@ -71,7 +71,7 @@ public class PublishImageResponseBody extends TeaModel {
         public String processId;
 
         /**
-         * <p>Indicates whether the operation was triggered successfully.</p>
+         * <p>Indicates whether the trigger was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

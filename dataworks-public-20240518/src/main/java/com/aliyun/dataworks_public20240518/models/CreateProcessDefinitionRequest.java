@@ -12,7 +12,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
     public java.util.List<CreateProcessDefinitionRequestApprovalNodes> approvalNodes;
 
     /**
-     * <p>The client token that is used to ensure idempotence. We recommend using a UUID.</p>
+     * <p>The client token that is used to ensure idempotence. Use a UUID.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -21,7 +21,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the flow definition.</p>
+     * <p>The description of the process definition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,13 +31,13 @@ public class CreateProcessDefinitionRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the flow definition.</p>
+     * <p>Specifies whether to enable the process definition.</p>
      */
     @NameInMap("Enabled")
     public Boolean enabled;
 
     /**
-     * <p>The name of the flow definition.</p>
+     * <p>The name of the process definition.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
     public java.util.List<CreateProcessDefinitionRequestNotificationServices> notificationServices;
 
     /**
-     * <p>The list of condition rules.</p>
+     * <p>The list of rule conditions.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RuleConditions")
@@ -76,7 +76,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
     public String subType;
 
     /**
-     * <p>The type of the flow definition. Valid values:</p>
+     * <p>The type of the process definition. Valid values:</p>
      * <ol>
      * <li>MaxCompute</li>
      * <li>DataService</li>
@@ -169,7 +169,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
 
     public static class CreateProcessDefinitionRequestApprovalNodes extends TeaModel {
         /**
-         * <p>The approver type for the node. Valid values:</p>
+         * <p>The node approver type. Valid values:</p>
          * <ul>
          * <li>DataWorksProjectRole: workspace role</li>
          * <li>DataWorksProjectMember: workspace member</li>
@@ -177,7 +177,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
          * <li>TableOrProjectAdministrator: table or workspace administrator</li>
          * <li>AliyunResourceOwner: Alibaba Cloud account</li>
          * <li>MaxComputeRole: MaxCompute administrator</li>
-         * <li>DLFAdmin: DLF legacy administrator</li>
+         * <li>DLFAdmin: DlfLegacy administrator</li>
          * <li>DLFNextAdmin: DLFNext administrator</li>
          * <li>TenantRole: tenant role</li>
          * <li>EmrAdministrator: EMR administrator</li>
@@ -195,7 +195,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
          * <p>The assignees. The semantics vary based on the value of AccountType:</p>
          * <ul>
          * <li>DataWorksProjectMember: specifies the user ID of the workspace member.</li>
-         * <li>DataWorksProjectRole: specifies the code of the workspace role. If a custom workspace role is required, set this parameter to &quot;custom-role&quot; and further configure it in ExtensionProperties.</li>
+         * <li>DataWorksProjectRole: specifies the code of the workspace role. If a custom workspace role is required, set this parameter to &quot;custom-role&quot; and configure it further in ExtensionProperties.</li>
          * <li>MaxComputeRole: specifies the MaxCompute role.</li>
          * <li>TenantRole: specifies the code of the tenant role.</li>
          * <li>AliyunRamUser: specifies the RAM user ID.</li>
@@ -205,13 +205,22 @@ public class CreateProcessDefinitionRequest extends TeaModel {
         public java.util.List<String> assignees;
 
         /**
-         * <p>The extended properties. Different additional declarations are required based on the value of AccountType:</p>
+         * <p>The extension properties. Different additional declarations are required based on the value of AccountType:</p>
          * <ul>
-         * <li><p>DataWorksProjectMember: You must set the user IDs of different workspace members. The key is the workspace ID, and the value is the user ID of the workspace member. Separate multiple values with commas (,).</p>
+         * <li><p>DataWorksProjectMember: You must set the user IDs of different workspace members.</p>
+         * <ul>
+         * <li>The key is the workspace ID, and the value is the user ID of the workspace member. Separate multiple values with commas (,).</li>
+         * </ul>
          * </li>
-         * <li><p>DataWorksProjectRole: You must set the codes of different custom workspace roles. The key is the workspace ID, and the value is the code of the custom workspace role. Separate multiple values with commas (,).</p>
+         * <li><p>DataWorksProjectRole: You must set the codes of different custom workspace roles.</p>
+         * <ul>
+         * <li>The key is the workspace ID, and the value is the code of the custom workspace role. Separate multiple values with commas (,).</li>
+         * </ul>
          * </li>
-         * <li><p>MaxComputeRole: You must set the roles under the MaxCompute project. The key is the MaxCompute project, and the value is the role name in MaxCompute. Separate multiple values with commas (,).</p>
+         * <li><p>MaxComputeRole: You must set the roles under the MaxCompute project.</p>
+         * <ul>
+         * <li>The key is the MaxCompute project, and the value is the role name in MaxCompute. Separate multiple values with commas (,).</li>
+         * </ul>
          * </li>
          * </ul>
          * 
@@ -286,7 +295,7 @@ public class CreateProcessDefinitionRequest extends TeaModel {
         public String channel;
 
         /**
-         * <p>The extended information in JSON format. For example, <code>{&quot;atAll&quot;:&quot;true&quot;}</code> specifies whether to mention all users.</p>
+         * <p>The extended information in JSON format. For example, <code>{&quot;atAll&quot;:&quot;true&quot;}</code> specifies whether to mention all members.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;atAll&quot;:&quot;true&quot;}</p>
@@ -336,19 +345,19 @@ public class CreateProcessDefinitionRequest extends TeaModel {
 
     public static class CreateProcessDefinitionRequestRuleConditions extends TeaModel {
         /**
-         * <p>The conditional expression, in the format of ((#type==\&quot;typeValue\&quot;)). Example: ((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;)).</p>
+         * <p>The conditional expression, in the format of <code>((#type==\&quot;typeValue\&quot;))</code>. Example: <code>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</p>
+         * <p>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</p>
          */
         @NameInMap("Expression")
         public String expression;
 
         /**
-         * <p>The stage where the rule takes effect. Valid values:</p>
+         * <p>The stage in which the rule takes effect. Valid values:</p>
          * <ul>
-         * <li><code>Deployment</code>: Used to determine whether the approval policy is matched when the application is submitted.</li>
-         * <li><code>Running</code>: Used to determine whether the approval process is exempt from approval during execution. This value is supported only for the MaxCompute type.</li>
+         * <li><code>Deployment</code>: Used to determine whether the approval policy is matched when an application is submitted.</li>
+         * <li><code>Running</code>: Used to determine whether the approval process is exempted from approval during execution. This value is supported only for the MaxCompute type.</li>
          * </ul>
          * 
          * <strong>example:</strong>

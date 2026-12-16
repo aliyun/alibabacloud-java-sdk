@@ -36,13 +36,13 @@ public class CreateImageRequest extends TeaModel {
     public String acrInstanceId;
 
     /**
-     * <p>The build configuration of the image.</p>
+     * <p>The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.</p>
      */
     @NameInMap("BuildConfig")
     public CreateImageRequestBuildConfig buildConfig;
 
     /**
-     * <p>The client token that is used to ensure idempotence.</p>
+     * <p>The client token for idempotence.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class CreateImageRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.</p>
+     * <p>The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.</p>
      * 
      * <strong>example:</strong>
      * <p>System_shell_20251201</p>
@@ -108,7 +108,7 @@ public class CreateImageRequest extends TeaModel {
     public String providerImageId;
 
     /**
-     * <p>The reference data type of the image. Valid values:</p>
+     * <p>The reference type of the image. Valid values:</p>
      * <ul>
      * <li>ACR: ACR image repository.</li>
      * <li>DataWorks: DataWorks official image.</li>
@@ -257,7 +257,7 @@ public class CreateImageRequest extends TeaModel {
 
     public static class CreateImageRequestBuildConfigPackageInstallationScripts extends TeaModel {
         /**
-         * <p>The content of the script. If the content is a list of installation package names, separate the names with commas (,).</p>
+         * <p>The content of the script. When you specify package names, separate multiple package names with commas (,). To find the supported package names for a specific type, log on to the DataWorks console in the target region, go to the Image Management page, and view the package drop-down list when you create a custom image. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/custom-image/">Custom image</a>. If an unsupported package name is specified, error code 100701 (Not supported package name) is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>requests</p>
@@ -266,7 +266,7 @@ public class CreateImageRequest extends TeaModel {
         public String content;
 
         /**
-         * <p>The type of the script.</p>
+         * <p>The script type. Specify the value with the exact capitalization as the enumerated value. When you construct a request based on the response of an image query operation, use the corresponding enumerated value. For example, write PYTHON3 as Python3.</p>
          * 
          * <strong>example:</strong>
          * <p>Python3</p>
@@ -308,7 +308,7 @@ public class CreateImageRequest extends TeaModel {
         public String buildType;
 
         /**
-         * <p>The list of pre-installation execution scripts.</p>
+         * <p>The list of pre-installation scripts. This parameter is required and must be a non-empty array when BuildType is set to PackageInstallation.</p>
          */
         @NameInMap("PackageInstallationScripts")
         public java.util.List<CreateImageRequestBuildConfigPackageInstallationScripts> packageInstallationScripts;
@@ -340,7 +340,7 @@ public class CreateImageRequest extends TeaModel {
         /**
          * <p>The sub-module of the image. Valid values:</p>
          * <ul>
-         * <li>Scheduler: Data Studio.</li>
+         * <li>Scheduler: DataStudio.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateServerIdeInstanceRequest extends TeaModel {
     /**
-     * <p>The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
+     * <p>The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.</p>
      */
     @NameInMap("CredentialConfig")
     public CreateServerIdeInstanceRequestCredentialConfig credentialConfig;
 
     /**
-     * <p>The number of CUs used by the instance.</p>
+     * <p>The number of compute units (CUs) used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -20,13 +20,13 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
     public Integer cu;
 
     /**
-     * <p>The list of datasets mounted to the instance.</p>
+     * <p>The datasets mounted to the instance.</p>
      */
     @NameInMap("Datasets")
     public java.util.List<CreateServerIdeInstanceRequestDatasets> datasets;
 
     /**
-     * <p>The image ID. You can call ListServerIdeImages to obtain the image ID.</p>
+     * <p>The image ID. You can call the ListServerIdeImages operation to obtain the image ID.</p>
      * 
      * <strong>example:</strong>
      * <p>System_serveride_notebook_20240822</p>
@@ -35,7 +35,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The image URL. This parameter is required when you use a non-official DataWorks image.</p>
+     * <p>The image URL. Specify this parameter when you use an image other than an official DataWorks image.</p>
      * 
      * <strong>example:</strong>
      * <p>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</p>
@@ -54,7 +54,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.</p>
+     * <p>The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.</p>
      * 
      * <strong>example:</strong>
      * <p>20933221576142****</p>
@@ -73,7 +73,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</p>
+     * <p>The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -83,13 +83,13 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The user command configuration to be executed when the instance starts.</p>
+     * <p>The configuration for user commands to run when the instance starts.</p>
      */
     @NameInMap("UserCommand")
     public CreateServerIdeInstanceRequestUserCommand userCommand;
 
     /**
-     * <p>The Virtual Private Cloud (VPC) configuration used by the instance.</p>
+     * <p>The virtual private cloud (VPC) configuration used by the instance.</p>
      */
     @NameInMap("UserVpc")
     public CreateServerIdeInstanceRequestUserVpc userVpc;
@@ -198,12 +198,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The user type. Valid values:</p>
-         * <ul>
-         * <li>customer: Alibaba Cloud account.</li>
-         * <li>sub: RAM user.</li>
-         * <li>AssumedRoleUser: RAM role.</li>
-         * </ul>
+         * <p>The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).</p>
          * 
          * <strong>example:</strong>
          * <p>sub</p>
@@ -236,7 +231,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
 
     public static class CreateServerIdeInstanceRequestCredentialConfigConfigsRoles extends TeaModel {
         /**
-         * <p>The Alibaba Cloud account ID of the principal that owns the role to be assumed.</p>
+         * <p>The Alibaba Cloud account ID of the entity to which the assumed role belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789012****</p>
@@ -263,11 +258,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>The role assumption type. Valid values:</p>
-         * <ul>
-         * <li>service: assumed by a service.</li>
-         * <li>user: assumed by a user.</li>
-         * </ul>
+         * <p>The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).</p>
          * 
          * <strong>example:</strong>
          * <p>service</p>
@@ -276,7 +267,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String roleType;
 
         /**
-         * <p>The information about the proxied user.</p>
+         * <p>The information of the proxied user.</p>
          */
         @NameInMap("UserInfo")
         public CreateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo userInfo;
@@ -339,17 +330,13 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The list of roles in the credential configuration.</p>
+         * <p>The roles in the credential configuration.</p>
          */
         @NameInMap("Roles")
         public java.util.List<CreateServerIdeInstanceRequestCredentialConfigConfigsRoles> roles;
 
         /**
-         * <p>The credential configuration type. Valid values:</p>
-         * <ul>
-         * <li>Role: single role assumption.</li>
-         * <li>RoleChain: role chain assumption.</li>
-         * </ul>
+         * <p>The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).</p>
          * 
          * <strong>example:</strong>
          * <p>RoleChain</p>
@@ -390,7 +377,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
 
     public static class CreateServerIdeInstanceRequestCredentialConfig extends TeaModel {
         /**
-         * <p>The environment variable role key.</p>
+         * <p>The key of the environment variable role.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -399,7 +386,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String aliyunEnvRoleKey;
 
         /**
-         * <p>The list of credential configurations.</p>
+         * <p>The credential configurations.</p>
          */
         @NameInMap("Configs")
         public java.util.List<CreateServerIdeInstanceRequestCredentialConfigConfigs> configs;
@@ -482,7 +469,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The URI of the storage service directory for direct mounting.</p>
+         * <p>The URI of the storage service directory used for direct mounting.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket/data/</p>
@@ -556,7 +543,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
 
     public static class CreateServerIdeInstanceRequestUserCommandOnStart extends TeaModel {
         /**
-         * <p>The command content to be executed after the instance starts. The maximum length is 1024 characters.</p>
+         * <p>The command to run after the instance starts. The command can be up to 1,024 characters long.</p>
          * 
          * <strong>example:</strong>
          * <p>echo &quot;serveride ready&quot;</p>
@@ -581,7 +568,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
 
     public static class CreateServerIdeInstanceRequestUserCommand extends TeaModel {
         /**
-         * <p>The command configuration to be executed after the instance starts.</p>
+         * <p>The configuration for the command to run after the instance starts.</p>
          */
         @NameInMap("OnStart")
         public CreateServerIdeInstanceRequestUserCommandOnStart onStart;
@@ -603,13 +590,13 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
 
     public static class CreateServerIdeInstanceRequestUserVpcForwardInfos extends TeaModel {
         /**
-         * <p>The list of access types.</p>
+         * <p>The access types.</p>
          */
         @NameInMap("AccessType")
         public java.util.List<String> accessType;
 
         /**
-         * <p>The name of the target container.</p>
+         * <p>The name of the destination container.</p>
          * 
          * <strong>example:</strong>
          * <p>dsw-notebook</p>
@@ -618,7 +605,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String containerName;
 
         /**
-         * <p>The instance ID of the public Elastic IP Address (EIP).</p>
+         * <p>The instance ID of the elastic IP address (EIP).</p>
          * 
          * <strong>example:</strong>
          * <p>eip-bp1****</p>
@@ -627,7 +614,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String eipAllocationId;
 
         /**
-         * <p>Specifies whether to enable this port forwarding configuration.</p>
+         * <p>Specifies whether to enable the port forwarding configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -645,7 +632,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
         public String externalPort;
 
         /**
-         * <p>The target port in the instance container.</p>
+         * <p>The destination port in the instance container.</p>
          * 
          * <strong>example:</strong>
          * <p>22</p>
@@ -761,7 +748,7 @@ public class CreateServerIdeInstanceRequest extends TeaModel {
 
     public static class CreateServerIdeInstanceRequestUserVpc extends TeaModel {
         /**
-         * <p>The list of port forwarding configurations.</p>
+         * <p>The port forwarding configurations.</p>
          */
         @NameInMap("ForwardInfos")
         public java.util.List<CreateServerIdeInstanceRequestUserVpcForwardInfos> forwardInfos;

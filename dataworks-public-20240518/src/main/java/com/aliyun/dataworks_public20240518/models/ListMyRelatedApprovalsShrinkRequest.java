@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
     /**
-     * <p>Filters by the requested permissions.</p>
-     * <p>Note: The types of permissions that can be requested vary based on the resource level and are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.</p>
-     * <p>Reference: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Filters by requested permissions.</p>
+     * <p>Note: The types of permissions that can be requested for resources at different levels vary and are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.</p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      */
     @NameInMap("AccessTypes")
     public String accessTypesShrink;
 
     /**
      * <p>Filters by resource type.</p>
-     * <p>Note: The resource types supported for application are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
-     * <p>Reference: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
     public String defSchema;
 
     /**
-     * <p>The end time of the application. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The end of the application submission time range. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1779724799999</p>
@@ -36,13 +36,13 @@ public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
     /**
      * <p>Filters by authorization principal. </p>
      * <p>Note: The authorization principal types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.authPrincipal.</p>
-     * <p>Reference: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      */
     @NameInMap("Grantee")
     public String granteeShrink;
 
     /**
-     * <p>The pagination cursor.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJpZCI6MTIzfQ==</p>
@@ -61,7 +61,7 @@ public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
 
     /**
      * <p>Performs exact or generalized filtering based on resources. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</p>
-     * <p>Reference: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      */
     @NameInMap("Resource")
     public String resourceShrink;
@@ -69,7 +69,7 @@ public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
     /**
      * <p>Filters by least privilege resource type.</p>
      * <p>Note: The least privilege resource types are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources[*].isValidLeaf being true.</p>
-     * <p>Reference: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,7 +79,7 @@ public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
     public String resourceTypeShrink;
 
     /**
-     * <p>The start time of the application. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start of the application submission time range. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1771948800000</p>
@@ -90,17 +90,17 @@ public class ListMyRelatedApprovalsShrinkRequest extends TeaModel {
     /**
      * <p>Filters by approval status. Valid values:</p>
      * <ul>
-     * <li>WaitApproval: Pending approval.</li>
-     * <li>Confirmed: Pending authorization.</li>
-     * <li>RejectApproval: Rejected.</li>
-     * <li>AuthorizeSucceed: Authorized.</li>
-     * <li>AuthorizeFailed: Authorization failed.</li>
-     * <li>Deleted: Deleted.</li>
-     * <li>Canceled: Withdrawn.</li>
+     * <li>WaitApproval: pending approval</li>
+     * <li>Confirmed: pending authorization</li>
+     * <li>RejectApproval: rejected</li>
+     * <li>AuthorizeSucceed: authorized</li>
+     * <li>AuthorizeFailed: authorization failed</li>
+     * <li>Deleted: deleted</li>
+     * <li>Canceled: withdrawn</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>WAIT_APPROVAL</p>
+     * <p>[&quot;Deleted&quot;]</p>
      */
     @NameInMap("Statuses")
     public String statusesShrink;

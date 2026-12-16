@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetFolderResponseBody extends TeaModel {
     /**
-     * <p>Details about the folder.</p>
+     * <p>The details of the folder.</p>
      */
     @NameInMap("Data")
     public GetFolderResponseBodyData data;
@@ -38,7 +38,7 @@ public class GetFolderResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. Used for troubleshooting when errors occur.</p>
+     * <p>The request ID. You can use this ID to troubleshoot issues when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -49,10 +49,8 @@ public class GetFolderResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call was successful.</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
-     * </li>
-     * <li><p><strong>false</strong></p>
-     * </li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

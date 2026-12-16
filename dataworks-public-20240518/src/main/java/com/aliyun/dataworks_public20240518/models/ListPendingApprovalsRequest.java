@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class ListPendingApprovalsRequest extends TeaModel {
     /**
-     * <p>Filters by requested permissions.</p>
-     * <p>Note: The permission types supported for application vary across resource levels and are uniformly constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.</p>
-     * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Filters by the requested permissions.</p>
+     * <p>Note: The permission types supported for application vary by resource level and are uniformly constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.</p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      */
     @NameInMap("AccessTypes")
     public java.util.List<String> accessTypes;
 
     /**
      * <p>Filters by resource type.</p>
-     * <p>Note: The resource types for which permissions can be requested are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
-     * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ListPendingApprovalsRequest extends TeaModel {
     public String defSchema;
 
     /**
-     * <p>The end of the time range for request submission, as a timestamp in milliseconds.</p>
+     * <p>The end of the application submission time range, specified as a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1779724799999</p>
@@ -34,15 +34,15 @@ public class ListPendingApprovalsRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Filters by authorization principal. </p>
+     * <p>Filters by the authorization principal. </p>
      * <p>Note: The authorization principal types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.authPrincipal.</p>
-     * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      */
     @NameInMap("Grantee")
     public ListPendingApprovalsRequestGrantee grantee;
 
     /**
-     * <p>The cursor.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJpZCI6MTIzfQ==</p>
@@ -51,7 +51,7 @@ public class ListPendingApprovalsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The number of entries per page. Default value: 10. Maximum value: 200.</p>
+     * <p>The number of items per page. Default value: 10. Maximum value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -60,16 +60,16 @@ public class ListPendingApprovalsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Filters by exact or generalized resource. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</p>
-     * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Filters by exact or generalized resources. The resource description is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.</p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      */
     @NameInMap("Resource")
     public ListPendingApprovalsRequestResource resource;
 
     /**
-     * <p>Filters by least privilege resource type.</p>
+     * <p>Filters by the least privilege resource type.</p>
      * <p>Note: The least privilege resource types are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources[*].isValidLeaf being true.</p>
-     * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+     * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,7 +79,7 @@ public class ListPendingApprovalsRequest extends TeaModel {
     public java.util.List<String> resourceType;
 
     /**
-     * <p>The start of the time range for request submission, as a timestamp in milliseconds.</p>
+     * <p>The start of the application submission time range, specified as a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1771948800000</p>
@@ -209,8 +209,8 @@ public class ListPendingApprovalsRequest extends TeaModel {
     public static class ListPendingApprovalsRequestResource extends TeaModel {
         /**
          * <p>The resource type.</p>
-         * <p>Note: The resource types for which permissions can be requested are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
-         * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+         * <p>Note: The resource types supported by the system are constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.name.</p>
+         * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          * 
          * <strong>example:</strong>
          * <p>MaxCompute</p>
@@ -220,7 +220,7 @@ public class ListPendingApprovalsRequest extends TeaModel {
 
         /**
          * <p>The resource parsing version is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.version.</p>
-         * <p><a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+         * <p><a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          * 
          * <strong>example:</strong>
          * <p>v1.0.0</p>
@@ -231,7 +231,7 @@ public class ListPendingApprovalsRequest extends TeaModel {
         /**
          * <p>The resource metadata.</p>
          * <p>Note: The metadata is constrained by <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema</a>.resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.</p>
-         * <p>Appendix: <a href="https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
+         * <p>Appendix: <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions">ResourceSchema documentation for the international site</a></p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;: &quot;449056&quot;, &quot;project&quot;: &quot;sync_destination&quot;}</p>

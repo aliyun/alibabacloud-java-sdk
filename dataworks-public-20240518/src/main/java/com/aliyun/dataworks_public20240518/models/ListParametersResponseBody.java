@@ -44,8 +44,8 @@ public class ListParametersResponseBody extends TeaModel {
         /**
          * <p>The project environment. Valid values:</p>
          * <ul>
-         * <li>Prod: production environment.</li>
-         * <li>Dev: development environment.</li>
+         * <li>Prod: production</li>
+         * <li>Dev: development</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -88,8 +88,7 @@ public class ListParametersResponseBody extends TeaModel {
 
     public static class ListParametersResponseBodyPagingInfoParameters extends TeaModel {
         /**
-         * <p>The creation time.</p>
-         * <p>The value is a 13-digit number, such as <code>1640000000000</code>.</p>
+         * <p>The creation time of the parameter. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1640000000000</p>
@@ -125,8 +124,7 @@ public class ListParametersResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The modification time.</p>
-         * <p>The value is a 13-digit number, such as <code>1640000000000</code>.</p>
+         * <p>The modification time of the parameter settings for this version. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1640000000000</p>
@@ -186,11 +184,11 @@ public class ListParametersResponseBody extends TeaModel {
         public String scope;
 
         /**
-         * <p>The parameter type. Valid values:</p>
+         * <p>The type of the parameter. Valid values:</p>
          * <ul>
-         * <li>PlainConstant: plaintext constant.</li>
-         * <li>SecretConstant: ciphertext constant.</li>
-         * <li>Variable: variable.</li>
+         * <li>PlainConstant: plaintext constant</li>
+         * <li>SecretConstant: ciphertext constant</li>
+         * <li>Variable: variable</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -339,13 +337,13 @@ public class ListParametersResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The list of parameters.</p>
+         * <p>The parameter list.</p>
          */
         @NameInMap("Parameters")
         public java.util.List<ListParametersResponseBodyPagingInfoParameters> parameters;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of parameters that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

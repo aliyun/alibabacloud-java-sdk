@@ -9,7 +9,7 @@ public class CreateDataQualityAlertRuleShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+     * <p>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
      */
     @NameInMap("Condition")
     public String condition;
@@ -32,7 +32,7 @@ public class CreateDataQualityAlertRuleShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The target of the data quality monitoring alert rule.</p>
+     * <p>The monitoring target for the data quality alert rule.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Target")

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCrossProjectPipelineRunItemsResponseBody extends TeaModel {
     /**
-     * <p>The business response.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;RequestId&quot;:&quot;735894D1-D5E5-50B8-8A6D-041C90A98B23&quot;,&quot;PageNumber&quot;:1,&quot;PageSize&quot;:10,&quot;TotalCount&quot;:1,&quot;PipelineRunItems&quot;:[{&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;IsRoot&quot;:true,&quot;Status&quot;:&quot;Ready&quot;}]}</p>
@@ -23,7 +23,7 @@ public class ListCrossProjectPipelineRunItemsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Specifies whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -62,7 +62,7 @@ public class ListCrossProjectPipelineRunItemsResponseBody extends TeaModel {
 
     public static class ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems extends TeaModel {
         /**
-         * <p>The type of the change.</p>
+         * <p>The change type.</p>
          * 
          * <strong>example:</strong>
          * <p>ADD</p>
@@ -89,7 +89,7 @@ public class ListCrossProjectPipelineRunItemsResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>Indicates whether the object is a root object.</p>
+         * <p>Specifies whether the object is a root object.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -249,7 +249,7 @@ public class ListCrossProjectPipelineRunItemsResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of items per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -258,7 +258,7 @@ public class ListCrossProjectPipelineRunItemsResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The list of deployment items for the root object and its child objects snapshotted in the cross-workspace deployment pipeline.</p>
+         * <p>The list of deployment items recorded in the cross-workspace deployment pipeline for the root object and its child objects.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;ObjectId&quot;:&quot;1&quot;,&quot;ObjectType&quot;:&quot;ODPS_SQL&quot;,&quot;ObjectName&quot;:&quot;object-1&quot;,&quot;ObjectVersion&quot;:&quot;7&quot;,&quot;ChangeType&quot;:&quot;ADD&quot;,&quot;IsRoot&quot;:true,&quot;Status&quot;:&quot;Ready&quot;}]</p>

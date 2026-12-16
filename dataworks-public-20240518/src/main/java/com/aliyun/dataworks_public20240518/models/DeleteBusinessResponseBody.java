@@ -32,7 +32,7 @@ public class DeleteBusinessResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. Used to troubleshoot issues when an error occurs.</p>
+     * <p>The request ID. You can use the ID to troubleshoot issues when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
@@ -41,11 +41,11 @@ public class DeleteBusinessResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: success.</p>
+     * <li><p>true: The call was successful.</p>
      * </li>
-     * <li><p>false: failure.</p>
+     * <li><p>false: The call failed.</p>
      * </li>
      * </ul>
      * 

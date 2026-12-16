@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSkillResponseBody extends TeaModel {
     /**
-     * <p>The unique ID for the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>824F80BA-1778-5D8A-BAFF-668A4D9C4CC7</p>
@@ -14,7 +14,7 @@ public class GetSkillResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned Skill object.</p>
+     * <p>The skill.</p>
      */
     @NameInMap("Skill")
     public GetSkillResponseBodySkill skill;
@@ -42,13 +42,13 @@ public class GetSkillResponseBody extends TeaModel {
 
     public static class GetSkillResponseBodySkillVisibilityScope extends TeaModel {
         /**
-         * <p><strong>A list of project IDs that can access the Skill.</strong></p>
+         * <p><strong>The list of visible project IDs.</strong></p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<String> projectIds;
 
         /**
-         * <p>A list of user IDs that can access the Skill.</p>
+         * <p>The list of visible user IDs.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -78,16 +78,16 @@ public class GetSkillResponseBody extends TeaModel {
 
     public static class GetSkillResponseBodySkill extends TeaModel {
         /**
-         * <p><strong>The content of the SKILL.md file.</strong></p>
+         * <p><strong>The SKILL.md body.</strong></p>
          * 
          * <strong>example:</strong>
-         * <p>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant inside, and close the door.</p>
+         * <p>It takes three steps to put an elephant in a refrigerator: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
          */
         @NameInMap("Body")
         public String body;
 
         /**
-         * <p>A temporary download link for <code>bundle.zip</code>, which does not require authentication and will expire.</p>
+         * <p>The download URL for bundle.zip. This is a temporary URL that does not require authentication and expires after a certain period.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://your-bucket.oss-cn-hangzhou.aliyuncs.com/xxx.zip?Expires=...&Signature=">https://your-bucket.oss-cn-hangzhou.aliyuncs.com/xxx.zip?Expires=...&amp;Signature=</a>...</p>
@@ -96,7 +96,7 @@ public class GetSkillResponseBody extends TeaModel {
         public String bundleUrl;
 
         /**
-         * <p>The ID of the user who created the Skill.</p>
+         * <p>The creator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -105,7 +105,7 @@ public class GetSkillResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p><strong>The Skill description.</strong></p>
+         * <p><strong>The skill description.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>Data analysis skill</p>
@@ -114,7 +114,7 @@ public class GetSkillResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The time the Skill was created, provided as a UNIX timestamp in milliseconds.</p>
+         * <p>The creation time. The value is a 13-digit millisecond UNIX timestamp returned as a string.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class GetSkillResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The time the Skill was last modified, provided as a UNIX timestamp in milliseconds.</p>
+         * <p>The last modification time. The value is a 13-digit millisecond UNIX timestamp returned as a string.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -134,7 +134,7 @@ public class GetSkillResponseBody extends TeaModel {
         public String gmtModifiedTime;
 
         /**
-         * <p>The ID of the user who last modified the Skill.</p>
+         * <p>The last modifier ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -143,13 +143,49 @@ public class GetSkillResponseBody extends TeaModel {
         public String modifierId;
 
         /**
-         * <p><strong>The name of the Skill.</strong></p>
+         * <p><strong>The skill name.</strong></p>
          * 
          * <strong>example:</strong>
          * <p>my-skill</p>
          */
         @NameInMap("Name")
         public String name;
+
+        /**
+         * <p>The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("PublishedVersion")
+        public Integer publishedVersion;
+
+        /**
+         * <p>The stable resource identifier of the skill.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>skill_mj7a4p2x9k3q</p>
+         */
+        @NameInMap("SkillId")
+        public String skillId;
+
+        /**
+         * <p>The integer definition version retrieved in this request. If no historical version is specified, this value is used as the ExpectedVersion for the next UpdateSkill call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("SkillVersion")
+        public Integer skillVersion;
+
+        /**
+         * <p>The status of the retrieved skill. To determine whether the current draft is consistent with the published version, check both SkillVersion and PublishedVersion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PUBLISHED</p>
+         */
+        @NameInMap("Status")
+        public String status;
 
         /**
          * <p><strong>The visibility level.</strong></p>
@@ -233,6 +269,38 @@ public class GetSkillResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public GetSkillResponseBodySkill setPublishedVersion(Integer publishedVersion) {
+            this.publishedVersion = publishedVersion;
+            return this;
+        }
+        public Integer getPublishedVersion() {
+            return this.publishedVersion;
+        }
+
+        public GetSkillResponseBodySkill setSkillId(String skillId) {
+            this.skillId = skillId;
+            return this;
+        }
+        public String getSkillId() {
+            return this.skillId;
+        }
+
+        public GetSkillResponseBodySkill setSkillVersion(Integer skillVersion) {
+            this.skillVersion = skillVersion;
+            return this;
+        }
+        public Integer getSkillVersion() {
+            return this.skillVersion;
+        }
+
+        public GetSkillResponseBodySkill setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
         public GetSkillResponseBodySkill setVisibility(String visibility) {

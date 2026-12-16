@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListServerIdeImagesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of records returned in this response.</p>
+     * <p>The maximum number of entries returned in the current response.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
     public ListServerIdeImagesResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>E7D55162-4489-1619-AAF5-3F97D5FCA948</p>
@@ -76,7 +76,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
 
     public static class ListServerIdeImagesResponseBodyPagingInfoImages extends TeaModel {
         /**
-         * <p>The image ID used by the instance.</p>
+         * <p>The ID of the image used by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>System_serveride_notebook_20240822</p>
@@ -85,7 +85,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The image name.</p>
+         * <p>The name of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>serveride_notebook</p>
@@ -94,7 +94,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
         public String imageName;
 
         /**
-         * <p>The image URL.</p>
+         * <p>The URL of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</p>
@@ -103,7 +103,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
         public String imageUrl;
 
         /**
-         * <p>The image status.</p>
+         * <p>The status of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -152,7 +152,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
 
     public static class ListServerIdeImagesResponseBodyPagingInfo extends TeaModel {
         /**
-         * <p>The list of images available for personal development environments.</p>
+         * <p>The list of available images for personal development environments.</p>
          */
         @NameInMap("Images")
         public java.util.List<ListServerIdeImagesResponseBodyPagingInfoImages> images;
@@ -167,7 +167,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -176,7 +176,7 @@ public class ListServerIdeImagesResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of records that match the filter conditions.</p>
+         * <p>The total number of entries that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

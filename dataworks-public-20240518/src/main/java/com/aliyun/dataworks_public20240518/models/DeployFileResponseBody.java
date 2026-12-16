@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeployFileResponseBody extends TeaModel {
     /**
-     * <p>The ID of the deployment package. You must pass this ID as a parameter when you call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation to obtain the details of this deployment.</p>
+     * <p>The ID of the deployment package. You can use this ID as a parameter to call the <a href="https://help.aliyun.com/document_detail/173950.html">GetDeployment</a> operation to query the details of the deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>30000001</p>

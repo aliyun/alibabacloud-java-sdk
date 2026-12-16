@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSecurityStrategyRequest extends TeaModel {
     /**
-     * <p>A client token to ensure request idempotence.</p>
+     * <p>The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.</p>
      * 
      * <strong>example:</strong>
      * <p>1AFAE64E-D1BE-432B-A9*****</p>
@@ -14,7 +14,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The policy content, which is constrained by the <code>SecurityStrategySchema</code>.</p>
+     * <p>The policy content. The content is constrained by SecurityStrategySchema.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Content")
@@ -24,7 +24,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
      * <p><strong>The policy description.</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>Controls the security behavior of query results in the Data Analysis module</p>
+     * <p>Controls the security behavior of query results in the DataAnalysis module</p>
      */
     @NameInMap("Description")
     public String description;
@@ -43,13 +43,13 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
      * <p><strong>The policy name.</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>Default data analysis policy</p>
+     * <p>Default DataAnalysis policy</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p><strong>A list of associated workspace IDs.</strong></p>
+     * <p><strong>The list of associated workspace IDs.</strong></p>
      */
     @NameInMap("Workspaces")
     public java.util.List<Long> workspaces;
@@ -109,7 +109,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
 
     public static class UpdateSecurityStrategyRequestContentControllers extends TeaModel {
         /**
-         * <p>The default value for the Basic edition.</p>
+         * <p>The default value for Basic Edition.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -118,13 +118,13 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public Object basicEditionDefaultValue;
 
         /**
-         * <p>The value range for the Basic edition, specified as <code>[min, max]</code>.</p>
+         * <p>The valid value interval [min, max] for Basic Edition.</p>
          */
         @NameInMap("BasicEditionIntervalValue")
         public java.util.List<Integer> basicEditionIntervalValue;
 
         /**
-         * <p>The controller identifier. For valid values, see the list of controllers for each schema.</p>
+         * <p>The control item identifier. For valid values, see the control item list for each schema.</p>
          * 
          * <strong>example:</strong>
          * <p>viewCount</p>
@@ -133,7 +133,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public String controller;
 
         /**
-         * <p>The data type of the controller\&quot;s value. Valid values: <code>Boolean</code>, <code>Integer</code>, <code>Long</code>, and <code>String</code>.</p>
+         * <p>The controller value type (Boolean, Integer, Long, or String).</p>
          * 
          * <strong>example:</strong>
          * <p>Integer</p>
@@ -145,7 +145,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Query results - Maximum number of records per display</p>
+         * <p>Query results - Maximum number of records displayed per query</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
@@ -160,7 +160,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public String displayNameEn;
 
         /**
-         * <p>Indicates whether the controller is enabled.</p>
+         * <p>Specifies whether to enable the control item.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -169,7 +169,7 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The default value for the Enterprise edition.</p>
+         * <p>The default value for Enterprise Edition.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -178,13 +178,13 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public Object enterpriseEditionDefaultValue;
 
         /**
-         * <p>The value range for the Enterprise edition, specified as <code>[min, max]</code>.</p>
+         * <p>The valid value interval [min, max] for Enterprise Edition.</p>
          */
         @NameInMap("EnterpriseEditionIntervalValue")
         public java.util.List<Integer> enterpriseEditionIntervalValue;
 
         /**
-         * <p>The default value for the Professional edition.</p>
+         * <p>The default value for Professional Edition.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -193,13 +193,13 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public Object professionalEditionDefaultValue;
 
         /**
-         * <p>The value range for the Professional edition, specified as <code>[min, max]</code>.</p>
+         * <p>The valid value interval [min, max] for Professional Edition.</p>
          */
         @NameInMap("ProfessionalEditionIntervalValue")
         public java.util.List<Integer> professionalEditionIntervalValue;
 
         /**
-         * <p>The default value for the Standard edition.</p>
+         * <p>The default value for Standard Edition.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -208,13 +208,13 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
         public Object standardEditionDefaultValue;
 
         /**
-         * <p>The value range for the Standard edition, specified as <code>[min, max]</code>.</p>
+         * <p>The valid value interval [min, max] for Standard Edition.</p>
          */
         @NameInMap("StandardEditionIntervalValue")
         public java.util.List<Integer> standardEditionIntervalValue;
 
         /**
-         * <p>The user-configured value. The type of this value is determined by the <code>ControllerValueType</code> parameter.</p>
+         * <p>The user-configured value. The data type depends on ControllerValueType.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -343,8 +343,8 @@ public class UpdateSecurityStrategyRequest extends TeaModel {
 
     public static class UpdateSecurityStrategyRequestContent extends TeaModel {
         /**
-         * <p>A list of controllers.</p>
-         * <p>Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.</p>
+         * <p>The list of control items.</p>
+         * <p>Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Controllers")

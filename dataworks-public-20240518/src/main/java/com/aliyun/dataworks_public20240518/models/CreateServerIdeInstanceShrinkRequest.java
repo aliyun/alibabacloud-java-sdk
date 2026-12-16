@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateServerIdeInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.</p>
+     * <p>The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.</p>
      */
     @NameInMap("CredentialConfig")
     public String credentialConfigShrink;
 
     /**
-     * <p>The number of CUs used by the instance.</p>
+     * <p>The number of compute units (CUs) used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -20,13 +20,13 @@ public class CreateServerIdeInstanceShrinkRequest extends TeaModel {
     public Integer cu;
 
     /**
-     * <p>The list of datasets mounted to the instance.</p>
+     * <p>The datasets mounted to the instance.</p>
      */
     @NameInMap("Datasets")
     public String datasetsShrink;
 
     /**
-     * <p>The image ID. You can call ListServerIdeImages to obtain the image ID.</p>
+     * <p>The image ID. You can call the ListServerIdeImages operation to obtain the image ID.</p>
      * 
      * <strong>example:</strong>
      * <p>System_serveride_notebook_20240822</p>
@@ -35,7 +35,7 @@ public class CreateServerIdeInstanceShrinkRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The image URL. This parameter is required when you use a non-official DataWorks image.</p>
+     * <p>The image URL. Specify this parameter when you use an image other than an official DataWorks image.</p>
      * 
      * <strong>example:</strong>
      * <p>registry.cn-hangzhou.aliyuncs.com/example/serveride:latest</p>
@@ -54,7 +54,7 @@ public class CreateServerIdeInstanceShrinkRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.</p>
+     * <p>The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.</p>
      * 
      * <strong>example:</strong>
      * <p>20933221576142****</p>
@@ -73,7 +73,7 @@ public class CreateServerIdeInstanceShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</p>
+     * <p>The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -83,13 +83,13 @@ public class CreateServerIdeInstanceShrinkRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The user command configuration to be executed when the instance starts.</p>
+     * <p>The configuration for user commands to run when the instance starts.</p>
      */
     @NameInMap("UserCommand")
     public String userCommandShrink;
 
     /**
-     * <p>The Virtual Private Cloud (VPC) configuration used by the instance.</p>
+     * <p>The virtual private cloud (VPC) configuration used by the instance.</p>
      */
     @NameInMap("UserVpc")
     public String userVpcShrink;

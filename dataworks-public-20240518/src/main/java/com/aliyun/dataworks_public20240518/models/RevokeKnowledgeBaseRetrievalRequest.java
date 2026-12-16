@@ -15,7 +15,7 @@ public class RevokeKnowledgeBaseRetrievalRequest extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The DataWorks user ID of the target user. This is neither the RAM UID nor the caller identity.</p>
+     * <p>The DataWorks user ID of the target user. This is not the RAM UID or the identity of the caller.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class RevokeKnowledgeBaseRetrievalRequest extends TeaModel {
     public String principalId;
 
     /**
-     * <p>The type of the principal that receives the share. This parameter is optional. If omitted, the default value is USER. Only USER is supported in the initial phase.</p>
+     * <p>The type of principal receiving the share. This field is optional and defaults to <code>USER</code>, the only supported value in the initial release.</p>
      * 
      * <strong>example:</strong>
      * <p>USER</p>

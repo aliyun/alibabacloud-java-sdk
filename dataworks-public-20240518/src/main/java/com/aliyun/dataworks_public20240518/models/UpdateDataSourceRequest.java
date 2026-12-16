@@ -5,37 +5,27 @@ import com.aliyun.tea.*;
 
 public class UpdateDataSourceRequest extends TeaModel {
     /**
-     * <p>The specific connection configuration of the data source, including the endpoint, access identity, and environment context. The EnvType property of the data source environment is a member attribute of this object. Valid values:</p>
-     * <ul>
-     * <li>Dev: development environment.</li>
-     * <li>Prod: production environment.</li>
-     * </ul>
-     * <p>Different types of data sources have different attribute specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Connection properties</a>.</p>
+     * <p>The connection configurations of the data source. Pass a JSON string. You must specify <code>envType</code>, which must be consistent with the current environment of the data source. Specify other fields based on the data source type and connection mode. For more information, see <a href="https://www.alibabacloud.com/help/en/dataworks/developer-reference/data-source-connection-information-connectionproperties/">Connection properties of data sources</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>{
-     *     &quot;envType&quot;: &quot;Prod&quot;,
-     *     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-     *     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-     *     &quot;database&quot;: &quot;testdb&quot;,
-     *     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-     *     &quot;authType&quot;: &quot;Executor&quot;,
-     *     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+     *   &quot;envType&quot;: &quot;Dev&quot;,
+     *   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+     *   &quot;database&quot;: &quot;testdb&quot;,
+     *   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+     *   &quot;authType&quot;: &quot;Executor&quot;
      * }</p>
      */
     @NameInMap("ConnectionProperties")
     public String connectionProperties;
 
     /**
-     * <p>The category used to add the data source. Different types have different subtypes and corresponding parameter constraints. Examples:</p>
-     * <ul>
-     * <li>InstanceMode: instance mode.</li>
-     * <li>UrlMode: connection string mode.</li>
-     * </ul>
+     * <p>The connection configuration mode. If this parameter is not specified, the current mode of the data source is used. Example: Instance mode for Hologres over the Internet.</p>
      * 
      * <strong>example:</strong>
-     * <p>UrlMode</p>
+     * <p>InstanceMode</p>
      */
     @NameInMap("ConnectionPropertiesMode")
     public String connectionPropertiesMode;
@@ -50,7 +40,7 @@ public class UpdateDataSourceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The unique identifier of the data source.</p>
+     * <p>The ID of the data source to be updated. Call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources">ListDataSources</a> operation and obtain the data source ID for the corresponding environment from <code>PagingInfo.DataSources[].DataSource[].Id</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

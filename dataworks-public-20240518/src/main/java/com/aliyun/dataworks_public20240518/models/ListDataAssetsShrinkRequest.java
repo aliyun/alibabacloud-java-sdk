@@ -29,12 +29,10 @@ public class ListDataAssetsShrinkRequest extends TeaModel {
     public String dataAssetIdsShrink;
 
     /**
-     * <p>The asset type of the data asset.</p>
+     * <p>The data asset type.</p>
      * <ul>
-     * <li><p>DataWorks table (ACS::DataWorks::Table)</p>
-     * </li>
-     * <li><p>DataWorks scheduled task (ACS::DataWorks::Task)</p>
-     * </li>
+     * <li>DataWorks table (<code>ACS::DataWorks::Table</code>)</li>
+     * <li>DataWorks scheduled task (<code>ACS::DataWorks::Task</code>)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,8 +44,8 @@ public class ListDataAssetsShrinkRequest extends TeaModel {
     /**
      * <p>The workspace environment to which the data asset belongs. Valid values:</p>
      * <ul>
-     * <li>Dev: development environment</li>
-     * <li>Prod: production environment</li>
+     * <li>Dev: Development environment.</li>
+     * <li>Prod: Production environment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -95,7 +93,7 @@ public class ListDataAssetsShrinkRequest extends TeaModel {
     /**
      * <p>The list of tags associated with the data assets. This parameter is used to filter query results based on tags:</p>
      * <ul>
-     * <li>Multiple values are evaluated with an OR logical operator. For example, if you specify <code>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</code>, the system queries data assets that contain at least one of the specified tags.</li>
+     * <li>Multiple values are evaluated with an OR logical operator. For example, if you specify <code>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</code>, the system queries data assets that contain any of the specified tags.</li>
      * <li>If this parameter is not specified or is left empty, no tag-based filtering is performed.</li>
      * </ul>
      */

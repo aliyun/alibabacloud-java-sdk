@@ -14,7 +14,7 @@ public class UpdateKnowledgeObjectShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.</p>
+     * <p>The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.</p>
      */
     @NameInMap("Content")
     public String contentShrink;
@@ -29,7 +29,7 @@ public class UpdateKnowledgeObjectShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.</p>
+     * <p>The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>1790200800000</p>

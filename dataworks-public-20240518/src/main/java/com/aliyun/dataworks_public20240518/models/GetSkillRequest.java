@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSkillRequest extends TeaModel {
     /**
-     * <p>The unique name of the Skill.</p>
+     * <p>The name of the skill to retrieve.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

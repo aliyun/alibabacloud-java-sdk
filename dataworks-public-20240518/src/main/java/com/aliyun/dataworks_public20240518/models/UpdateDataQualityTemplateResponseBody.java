@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDataQualityTemplateResponseBody extends TeaModel {
     /**
-     * <p>The API request ID, which is generated as a UUID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0bc14115***159376359</p>
@@ -14,7 +14,7 @@ public class UpdateDataQualityTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the rule template is updated successfully.</p>
+     * <p>Indicates whether the rule template was updated successfully.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

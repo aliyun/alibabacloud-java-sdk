@@ -288,10 +288,10 @@ public class UpdateProcessDefinitionRequest extends TeaModel {
 
     public static class UpdateProcessDefinitionRequestRuleConditions extends TeaModel {
         /**
-         * <p>The conditional expression, such as <code>((#type==\\&quot;typeValue\\&quot;))</code> or <code>((#odpsProject==\\&quot;PX_BEIJING_TEST\\&quot;))</code>.</p>
+         * <p>The conditional expression, such as <code>((#type==\&quot;typeValue\&quot;))</code> or <code>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</code>.</p>
          * 
          * <strong>example:</strong>
-         * <p>((#odpsProject==\&quot;PX_BEIJING_TEST\&quot;))</p>
+         * <p>((#odpsProject==&quot;PX_BEIJING_TEST&quot;))</p>
          */
         @NameInMap("Expression")
         public String expression;

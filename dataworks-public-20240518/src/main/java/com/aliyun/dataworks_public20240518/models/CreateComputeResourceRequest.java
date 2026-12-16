@@ -5,17 +5,26 @@ import com.aliyun.tea.*;
 
 public class CreateComputeResourceRequest extends TeaModel {
     /**
-     * <p>The specific connection configuration information of the compute resource, including the endpoint, access identity, and environment context. The environment type (EnvType) of the compute resource is a member property of this object. Valid values include DEV (development environment) and PROD (production environment). The EnvType value is not case-sensitive.</p>
+     * <p>The JSON string for connection configurations. JSON properties use lower camel case and correspond to the Type and ConnectionPropertiesMode parameters. The required envType property specifies the development environment Dev or the production environment Prod. Specify a valid instance or project identifier that the calling identity has permissions to access. The backend reads the configurations of the instance or project.</p>
+     * <p>When using the Hologres instance mode in Alibaba Cloud public cloud, you must also specify regionId, instanceId, database, and authType. For example, if you use the same account, you can use Executor for the development environment and PrimaryAccount for the production environment. If you select SubAccount for the production environment, you must also specify authIdentity. If you enable securityProtocol=authTypeSsl, you must specify sslMode=require.</p>
+     * <p>When using the MaxCompute URL mode, specify project, regionId, endpointMode, and authType. For StarRocks, the instance mode uses regionId, instanceId, and instanceType, while the URL mode uses the connection endpoint. For the complete list of fields, refer to the configuration requirements of the corresponding compute engine.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{     &quot;EndpointMode&quot;: &quot;custom&quot;,     &quot;Database&quot;: &quot;testdb&quot;,     &quot;TaskSubmitter&quot;: &quot;1107550004253538&quot;,     &quot;InstanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,     &quot;SecurityProtocol&quot;: &quot;authTypeNone&quot;,     &quot;RegionId&quot;: &quot;cn-beijing&quot;,     &quot;EnvType&quot;: &quot;Prod&quot;,     &quot;AuthType&quot;: &quot;Executor&quot; }</p>
+     * <p>{
+     *   &quot;envType&quot;: &quot;Prod&quot;,
+     *   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+     *   &quot;database&quot;: &quot;testdb&quot;,
+     *   &quot;authType&quot;: &quot;PrimaryAccount&quot;,
+     *   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;
+     * }</p>
      */
     @NameInMap("ConnectionProperties")
     public String connectionProperties;
 
     /**
-     * <p>The mode in which the compute resource is added. Different types have different subtypes and corresponding parameter constraints. For example, for a Hologres compute resource, valid values include InstanceMode (instance mode) and UrlMode (connection string mode).</p>
+     * <p>The connection configuration mode of the compute resource. Select a mode based on the Type parameter. Common combinations in Alibaba Cloud public cloud are InstanceMode for hologres, UrlMode for odps, and InstanceMode or UrlMode for starrocks. After selecting a mode, configure the ConnectionProperties parameter accordingly.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +43,7 @@ public class CreateComputeResourceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the compute resource. The name can contain letters, digits, and underscores (_), and cannot start with a digit or an underscore. The name can be up to 255 characters in length.</p>
+     * <p>The name of the compute resource. The name can contain letters, digits, and underscores (_), and cannot start with a digit or an underscore. It can be up to 255 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +53,7 @@ public class CreateComputeResourceRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The DataWorks workspace ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +63,7 @@ public class CreateComputeResourceRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The type of the compute resource. Multiple compute resource types are supported.</p>
+     * <p>The type of the compute engine to bind. Common valid values include hologres for Hologres, odps for MaxCompute, and starrocks for StarRocks. The Type parameter determines the available ConnectionPropertiesMode and the corresponding connection properties.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

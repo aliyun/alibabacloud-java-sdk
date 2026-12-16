@@ -11,10 +11,11 @@ public class DeleteDataQualityScanRequest extends TeaModel {
      * <p>null</p>
      */
     @NameInMap("Description")
+    @Deprecated
     public String description;
 
     /**
-     * <p>The ID of the data quality monitor.</p>
+     * <p>The ID of the data quality monitoring.</p>
      * 
      * <strong>example:</strong>
      * <p>123123</p>
@@ -27,6 +28,7 @@ public class DeleteDataQualityScanRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    @Deprecated
     public DeleteDataQualityScanRequest setDescription(String description) {
         this.description = description;
         return this;

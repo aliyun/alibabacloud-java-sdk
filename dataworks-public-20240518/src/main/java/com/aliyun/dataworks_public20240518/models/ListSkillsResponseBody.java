@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSkillsResponseBody extends TeaModel {
     /**
-     * <p>The pagination information.</p>
+     * <p>The pagination result.</p>
      */
     @NameInMap("PagingInfo")
     public ListSkillsResponseBodyPagingInfo pagingInfo;
@@ -89,6 +89,15 @@ public class ListSkillsResponseBody extends TeaModel {
         public String name;
 
         /**
+         * <p>The stable resource identifier of the skill.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>skill_mj7a4p2x9k3q</p>
+         */
+        @NameInMap("SkillId")
+        public String skillId;
+
+        /**
          * <p><strong>The visibility level.</strong></p>
          * 
          * <strong>example:</strong>
@@ -142,6 +151,14 @@ public class ListSkillsResponseBody extends TeaModel {
             return this.name;
         }
 
+        public ListSkillsResponseBodyPagingInfoSkills setSkillId(String skillId) {
+            this.skillId = skillId;
+            return this;
+        }
+        public String getSkillId() {
+            return this.skillId;
+        }
+
         public ListSkillsResponseBodyPagingInfoSkills setVisibility(String visibility) {
             this.visibility = visibility;
             return this;
@@ -154,7 +171,7 @@ public class ListSkillsResponseBody extends TeaModel {
 
     public static class ListSkillsResponseBodyPagingInfo extends TeaModel {
         /**
-         * <p>The maximum number of entries returned in the current response.</p>
+         * <p>The maximum number of entries returned in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -178,7 +195,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public java.util.List<ListSkillsResponseBodyPagingInfoSkills> skills;
 
         /**
-         * <p>The total number of entries that meet the specified conditions.</p>
+         * <p>The total number of entries that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

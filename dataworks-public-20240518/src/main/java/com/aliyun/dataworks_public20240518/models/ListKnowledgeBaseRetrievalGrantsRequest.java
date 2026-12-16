@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgeBaseRetrievalGrantsRequest extends TeaModel {
     /**
-     * <p>The knowledge base ID.</p>
+     * <p>The ID of the knowledge base.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListKnowledgeBaseRetrievalGrantsRequest extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The number of entries per page. This parameter is optional. Default value: 20. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page. Default value: 20. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -24,7 +24,7 @@ public class ListKnowledgeBaseRetrievalGrantsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The cursor returned from the previous page. Do not specify this parameter for the first request.</p>
+     * <p>The pagination token returned from the previous call. Do not specify this parameter for the first request.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ</p>
@@ -33,7 +33,7 @@ public class ListKnowledgeBaseRetrievalGrantsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The type of the principal that receives the share. This parameter is optional. Default value: USER. Only USER is supported in the initial release.</p>
+     * <p>The type of principal receiving the share. This field is optional and defaults to <code>USER</code>, the only supported value in the initial release.</p>
      * 
      * <strong>example:</strong>
      * <p>USER</p>

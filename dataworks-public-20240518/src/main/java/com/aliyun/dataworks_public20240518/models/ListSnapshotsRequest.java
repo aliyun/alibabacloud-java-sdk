@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSnapshotsRequest extends TeaModel {
     /**
-     * <p>The namespace (project space projectId or personal space baseId).</p>
+     * <p>The namespace (project workspace ID).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

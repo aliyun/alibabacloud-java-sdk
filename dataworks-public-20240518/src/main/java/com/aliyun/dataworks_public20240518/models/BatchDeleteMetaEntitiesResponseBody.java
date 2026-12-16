@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchDeleteMetaEntitiesResponseBody extends TeaModel {
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1FC02D76-4A94-5D97-B52C-00A031B95359</p>
@@ -14,16 +14,16 @@ public class BatchDeleteMetaEntitiesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of entity deletion results, which returns the success status and failure reason for each entity.</p>
+     * <p>The list of entity deletion results. This parameter returns the success status and failure reason for each entity.</p>
      */
     @NameInMap("Results")
     public java.util.List<MetaEntityWriteResult> results;
 
     /**
-     * <p>Indicates whether the request is successful. When some entities fail, this field still returns true. Check Results[].Success and Results[].ErrorMessage for individual results.</p>
+     * <p>Indicates whether the request was successful. If some entities fail to be deleted, this parameter still returns true. For the result of each entity, see the Success and ErrorMessage parameters in the Results array.</p>
      * 
      * <strong>example:</strong>
-     * <p>[]</p>
+     * <p>true</p>
      */
     @NameInMap("Success")
     public Boolean success;

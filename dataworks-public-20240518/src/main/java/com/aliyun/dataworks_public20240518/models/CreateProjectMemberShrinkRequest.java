@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateProjectMemberShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID.</p>
-     * <p>This parameter specifies the DataWorks workspace for this API call operation.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the ID. This parameter specifies the DataWorks workspace used to invoke the API.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,15 +15,14 @@ public class CreateProjectMemberShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of workspace role codes. You can call <a href="https://help.aliyun.com/document_detail/2853930.html">ListProjectRoles</a> to obtain the role codes.</p>
-     * <p>This parameter is used to grant workspace roles to the member when adding the member to the workspace.</p>
+     * <p>The list of workspace role codes to assign to the new member. Specify 1 to 10 items. You can obtain the codes from the PagingInfo.ProjectRoles[].Code parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles">ListProjectRoles</a> operation.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RoleCodes")
     public String roleCodesShrink;
 
     /**
-     * <p>The ID of the DataWorks account. You can log on to the <a href="https://dataworks.console.aliyun.com/product/ms_menu">DataWorks console - Management Center</a>, select the workspace to which you want to add a member, go to the Management Center page, and then navigate to the <strong>Tenant Members and Roles</strong> page to view the account ID of the user you want to add to the workspace.</p>
+     * <p>The ID of the DataWorks account to add to the workspace. The account must already be a member of the current DataWorks tenant. You can obtain the ID on the Tenant Members and Roles page in the Management Center.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

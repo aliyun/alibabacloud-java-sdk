@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListDataSourcesRequest extends TeaModel {
     /**
-     * <p>The environment in which the data sources are used. Valid values:</p>
+     * <p>The environment type of the data source. Valid values:</p>
      * <ul>
-     * <li><p>Dev: development environment</p>
-     * </li>
-     * <li><p>Prod: production environment</p>
-     * </li>
+     * <li>Dev: development environment.</li>
+     * <li>Prod: production environment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class ListDataSourcesRequest extends TeaModel {
     public String envType;
 
     /**
-     * <p>The name of the data source. Fuzzy match by data source name is supported.</p>
+     * <p>The name of the data source. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -29,14 +27,12 @@ public class ListDataSourcesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The order in which you want to sort the data sources. Valid values:</p>
+     * <p>The sort order of the data sources. Valid values:</p>
      * <ul>
-     * <li><p>Desc: descending order</p>
-     * </li>
-     * <li><p>Asc: ascending order</p>
-     * </li>
+     * <li>Desc: descending order.</li>
+     * <li>Asc: ascending order.</li>
      * </ul>
-     * <p>Default value: Desc</p>
+     * <p>Default value: Desc.</p>
      * 
      * <strong>example:</strong>
      * <p>Desc</p>
@@ -63,8 +59,8 @@ public class ListDataSourcesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The DataWorks workspace ID. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace page to query the ID.</p>
-     * <p>You must configure this parameter to specify the DataWorks workspace to which the API operation is applied.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Management page to obtain the workspace ID.</p>
+     * <p>This parameter specifies the DataWorks workspace for the current API call.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -74,13 +70,13 @@ public class ListDataSourcesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The field that you want to use to sort the data sources. Valid values:</p>
+     * <p>The field by which to sort the data sources. Valid values:</p>
      * <ul>
-     * <li>CreateTime: creation time</li>
-     * <li>Id: data source ID</li>
-     * <li>Name: data source name</li>
+     * <li>CreateTime: sort by creation time.</li>
+     * <li>Id: sort by data source ID.</li>
+     * <li>Name: sort by data source name.</li>
      * </ul>
-     * <p>Default value: CreateTime</p>
+     * <p>Default value: CreateTime.</p>
      * 
      * <strong>example:</strong>
      * <p>CreateTime</p>
@@ -89,10 +85,10 @@ public class ListDataSourcesRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The tag of the data source. This parameter specifies a filter condition.</p>
+     * <p>The tags of the data sources. You can filter data sources by tag.</p>
      * <ul>
-     * <li>You can specify multiple tags, which are in the logical AND relation. For example, you can query the data sources that contain the following tags: <code>[&quot;tag1&quot;, &quot;tag2&quot;, &quot;tag3&quot;]</code>.</li>
-     * <li>If you do not configure this parameter or leave it empty, tag-based filtering is not performed. You can specify up to 10 tags.</li>
+     * <li>Multiple values are connected by the AND operator. For example, if you specify <code>[&quot;tag1&quot;, &quot;tag2&quot;, &quot;tag3&quot;]</code>, the system queries data sources that have all three tags.</li>
+     * <li>If you do not specify this parameter or leave it empty, no tag filtering is applied. You can specify up to 10 tags.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +98,7 @@ public class ListDataSourcesRequest extends TeaModel {
     public String tags;
 
     /**
-     * <p>The data source types. This parameter specifies a filter condition. You can specify multiple data source types.</p>
+     * <p>The types of the data sources used to filter the query results. You can specify multiple types.</p>
      */
     @NameInMap("Types")
     public java.util.List<String> types;

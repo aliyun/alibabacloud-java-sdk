@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDIAlarmRuleRequest extends TeaModel {
     /**
-     * <p>The idempotency parameter.</p>
+     * <p>The idempotency token.</p>
      * 
      * <strong>example:</strong>
      * <p>ABFUOEUOTRTRJKE</p>
@@ -14,7 +14,7 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task ID associated with the alert rule.</p>
+     * <p>The ID of the task with which the alert rule is associated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
     public Long DIJobId;
 
     /**
-     * <p>The description of the alert rule.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>Alert description</p>
@@ -33,7 +33,7 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the alert rule. By default, the alert rule is disabled.</p>
+     * <p>Specifies whether the alert rule is enabled. By default, the alert rule is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,11 +44,11 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
     /**
      * <p>The alert metric type. Valid values:</p>
      * <ul>
-     * <li>Heartbeat: task status alert.</li>
-     * <li>FailoverCount: failover count alert.</li>
-     * <li>Delay: task latency alert.</li>
-     * <li>DdlReport: DDL notification.</li>
-     * <li>ResourceUtilization: resource group utilization.</li>
+     * <li>Heartbeat: task status alert</li>
+     * <li>FailoverCount: failover count alert</li>
+     * <li>Delay: task latency alert</li>
+     * <li>DdlReport: DDL notification</li>
+     * <li>ResourceUtilization: resource group utilization</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -155,10 +155,10 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
         /**
          * <p>The notification channel. Valid values:</p>
          * <ul>
-         * <li>Mail: email.</li>
-         * <li>Phone: phone call.</li>
-         * <li>Sms: text message.</li>
-         * <li>Ding: DingTalk.</li>
+         * <li>Mail: email</li>
+         * <li>Phone: phone call</li>
+         * <li>Sms: text message</li>
+         * <li>Ding: DingTalk</li>
          * </ul>
          */
         @NameInMap("Channels")
@@ -202,7 +202,7 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
 
     public static class CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers extends TeaModel {
         /**
-         * <p>The receiver type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.</p>
+         * <p>The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.</p>
          * 
          * <strong>example:</strong>
          * <p>DingToken</p>
@@ -211,10 +211,10 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
         public String receiverType;
 
         /**
-         * <p>The receiver values.</p>
+         * <p>The recipient value.</p>
          * <ul>
-         * <li>If the receiver type is AliyunUid, the value is the Alibaba Cloud account ID.</li>
-         * <li>If the receiver type is DingToken, the value is the DingTalk token.</li>
+         * <li>If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.</li>
+         * <li>If the recipient type is DingToken, the value is the specific DingTalk token.</li>
          * </ul>
          */
         @NameInMap("ReceiverValues")
@@ -255,7 +255,7 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
         public Integer inhibitionInterval;
 
         /**
-         * <p>The alert mute interval. Unit: minutes. Default value: 5.</p>
+         * <p>The alert mute interval, in minutes. Default value: 5.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -270,7 +270,7 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
         public java.util.List<CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels> notificationChannels;
 
         /**
-         * <p>The alert notification receivers.</p>
+         * <p>The alert notification recipients.</p>
          */
         @NameInMap("NotificationReceivers")
         public java.util.List<CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers> notificationReceivers;
@@ -324,13 +324,13 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
         public java.util.List<String> ddlReportTags;
 
         /**
-         * <p>The list of DDL types that take effect. This parameter takes effect only when the metric type is DDL notification.</p>
+         * <p>The list of DDL operations to take effect. This parameter takes effect only when DDL notifications are enabled.</p>
          */
         @NameInMap("DdlTypes")
         public java.util.List<String> ddlTypes;
 
         /**
-         * <p>The time window for alert calculation. Unit: minutes.</p>
+         * <p>The time interval for alert calculation, in minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -354,9 +354,9 @@ public class CreateDIAlarmRuleRequest extends TeaModel {
         /**
          * <p>The alert threshold.</p>
          * <ul>
-         * <li>Task status alert: no threshold is required.</li>
-         * <li>Failover count alert: the threshold is the number of failovers.</li>
-         * <li>Task latency alert: the threshold is the latency duration. Unit: seconds.</li>
+         * <li>Task status alert: No threshold is required.</li>
+         * <li>Failover count alert: The threshold is the number of failovers.</li>
+         * <li>Task latency alert: The threshold is the latency duration, in seconds.</li>
          * </ul>
          * 
          * <strong>example:</strong>

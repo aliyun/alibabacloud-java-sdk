@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetSemanticJobDetailResponseBody extends TeaModel {
     /**
-     * <p>The job details returned by the executor. Used to determine the run status and view the actual runtime configuration.</p>
+     * <p>The job details returned by the executor. You can use these details to determine the run status and view the effective runtime configuration.</p>
      */
     @NameInMap("Data")
     public GetSemanticJobDetailResponseBodyData data;
 
     /**
-     * <p>The request ID. Used for locating logs and troubleshooting issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>676271D6-53B4-57BE-89FA-72F7AE1418DF</p>
@@ -20,7 +20,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -57,12 +57,15 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
     public static class GetSemanticJobDetailResponseBodyData extends TeaModel {
         /**
          * <p>The advanced runtime settings returned by the executor.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("AdvanceSettings")
         public java.util.Map<String, ?> advanceSettings;
 
         /**
-         * <p>The code parameter information returned by the executor. Used to troubleshoot the runtime configuration of this run.</p>
+         * <p>The code parameter information returned by the executor. You can use this information to troubleshoot the runtime configuration of the current run.</p>
          * 
          * <strong>example:</strong>
          * <p>--limit 100</p>
@@ -71,7 +74,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
         public String codeParameters;
 
         /**
-         * <p>The index of the SQL fragment currently being processed by the executor.</p>
+         * <p>The index of the SQL snippet currently processed by the executor.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -89,7 +92,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
         public String customerName;
 
         /**
-         * <p>The data source identifier used by the executor job.</p>
+         * <p>The identifier of the data source used by the executor job.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute</p>
@@ -122,7 +125,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
         public String executorJobId;
 
         /**
-         * <p>The node type code of the executor. Semantic jobs use Shell node code 6.</p>
+         * <p>The code of the executor node type. Semantic jobs use the Shell node code 6.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -131,7 +134,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
         public Integer fileType;
 
         /**
-         * <p>The DataWorks workspace ID associated with the executor job.</p>
+         * <p>The ID of the DataWorks workspace associated with the executor job.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -140,7 +143,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The ID of the resource group that actually executed the job.</p>
+         * <p>The identifier of the resource group that actually executes the job.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-demo</p>
@@ -155,7 +158,7 @@ public class GetSemanticJobDetailResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> resourceUrls;
 
         /**
-         * <p>The list of status codes returned by the executor. Used to determine the current or final status of the job.</p>
+         * <p>The list of status codes returned by the executor. You can use this list to determine the current or final status of the job.</p>
          */
         @NameInMap("Statuses")
         public java.util.List<Integer> statuses;

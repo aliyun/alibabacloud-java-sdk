@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateParameterResponseBody extends TeaModel {
     /**
-     * <p>The parameter ID.</p>
+     * <p>The ID of the created parameter. You can pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetParameter">GetParameter</a> to query the parameter details.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>

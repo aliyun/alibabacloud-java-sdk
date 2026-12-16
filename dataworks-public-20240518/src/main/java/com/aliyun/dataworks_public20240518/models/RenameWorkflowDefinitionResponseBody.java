@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RenameWorkflowDefinitionResponseBody extends TeaModel {
     /**
-     * <p>The request ID. You can troubleshoot issues based on the ID.</p>
+     * <p>The request ID. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>975BD43D-C421-595C-A29C-565A8AD5XXXX</p>
@@ -14,12 +14,10 @@ public class RenameWorkflowDefinitionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

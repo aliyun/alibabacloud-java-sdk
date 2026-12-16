@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateIDEEventResultResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request, which is used for subsequent error troubleshooting.</p>
+     * <p>The unique identifier of the request. This identifier is used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>8abcb91f-d266-4073-b907-2ed670378ed1</p>

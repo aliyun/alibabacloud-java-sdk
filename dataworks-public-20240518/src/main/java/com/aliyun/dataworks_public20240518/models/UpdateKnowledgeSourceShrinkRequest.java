@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateKnowledgeSourceShrinkRequest extends TeaModel {
     /**
-     * <p>The complete configuration for Type=DATA_SOURCE.</p>
+     * <p>The full configuration for Type=DATA_SOURCE.</p>
      */
     @NameInMap("DataSource")
     public String dataSourceShrink;
@@ -20,7 +20,7 @@ public class UpdateKnowledgeSourceShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.</p>
+     * <p>The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.</p>
      */
     @NameInMap("Document")
     public String documentShrink;
@@ -45,13 +45,13 @@ public class UpdateKnowledgeSourceShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The complete configuration for Type=PROJECT.</p>
+     * <p>The full configuration for Type=PROJECT.</p>
      */
     @NameInMap("Project")
     public String projectShrink;
 
     /**
-     * <p>The source ID.</p>
+     * <p>The ID of the source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -11,7 +11,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
     public ListTaskOperationLogsResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -42,8 +42,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
 
     public static class ListTaskOperationLogsResponseBodyPagingInfoOperationLogs extends TeaModel {
         /**
-         * <p>The time when the operation logs are generated.</p>
-         * <p>The format is a 13-digit number, such as <code>1710239005403</code>.</p>
+         * <p>The time when the operation was performed. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1710239005403</p>
@@ -54,8 +53,8 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         /**
          * <p>The object type. Valid values:</p>
          * <ul>
-         * <li>Task: task.</li>
-         * <li>TaskInstance: task instance.</li>
+         * <li>Task: task</li>
+         * <li>TaskInstance: task instance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -65,7 +64,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         public String objectType;
 
         /**
-         * <p>The operation content.</p>
+         * <p>The content of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>Freeze tasks</p>
@@ -74,7 +73,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         public String operationContent;
 
         /**
-         * <p>The operation sequence number.</p>
+         * <p>The serial number of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1111</p>
@@ -83,7 +82,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         public Long operationSeq;
 
         /**
-         * <p>The ID of the operated task.</p>
+         * <p>The ID of the task on which the operation was performed.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -92,7 +91,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         public Long taskId;
 
         /**
-         * <p>The ID of the operated task instance.</p>
+         * <p>The ID of the task instance on which the operation was performed.</p>
          * 
          * <strong>example:</strong>
          * <p>1234</p>
@@ -101,7 +100,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         public Long taskInstanceId;
 
         /**
-         * <p>The account ID of the operator.</p>
+         * <p>The ID of the account that performed the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -198,7 +197,7 @@ public class ListTaskOperationLogsResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of operation logs for the scheduled task on the specified date.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

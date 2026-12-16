@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCalendarsRequest extends TeaModel {
     /**
-     * <p>The name of the scheduling calendar. Partial match is supported.</p>
+     * <p>The name of the scheduling calendar. Substring match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>calendar</p>
@@ -32,7 +32,7 @@ public class ListCalendarsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of items per page. Default value: 10. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page. Default value: 10. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -41,7 +41,7 @@ public class ListCalendarsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The workspace ID. Queries the calendars applicable to this workspace, including those applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.</p>
+     * <p>The workspace ID. Queries the calendars applicable to the workspace, including calendars applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -53,7 +53,7 @@ public class ListCalendarsRequest extends TeaModel {
      * <p>The sorting rule. The format is &quot;Field Direction&quot;, separated by a space.</p>
      * <ul>
      * <li>Field: ModifyTime, Name, or Id.</li>
-     * <li>Direction: Asc for ascending order, or Desc for descending order. If this parameter is not specified, Asc is used.</li>
+     * <li>Direction: Asc (ascending order) or Desc (descending order). If not specified, the default value is Asc.</li>
      * </ul>
      * <p>Default value: ModifyTime Desc.</p>
      * 

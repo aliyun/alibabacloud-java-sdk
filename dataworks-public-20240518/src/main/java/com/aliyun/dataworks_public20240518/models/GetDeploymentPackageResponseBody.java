@@ -38,7 +38,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0bc1ec92159376****</p>
@@ -134,13 +134,13 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         /**
          * <p>The status of the deployed item. Valid values:</p>
          * <ul>
-         * <li>UNPUBLISHED(0): not deployed</li>
-         * <li>SUCCESS(1): deployed successfully</li>
-         * <li>ERROR(2): deployment failed</li>
-         * <li>CLONED(3): cloned successfully</li>
-         * <li>DEPLOY_ERROR(4): deployment failed</li>
-         * <li>CLONING(5): cloning in progress</li>
-         * <li>REJECT(6): deployment rejected</li>
+         * <li>UNPUBLISHED(0): Unpublished.</li>
+         * <li>SUCCESS(1): Deployed successfully.</li>
+         * <li>ERROR(2): Deployment failed.</li>
+         * <li>CLONED(3): Cloned successfully.</li>
+         * <li>DEPLOY_ERROR(4): Deployment failed.</li>
+         * <li>CLONING(5): Cloning.</li>
+         * <li>REJECT(6): Deployment rejected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -182,10 +182,10 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
 
     public static class GetDeploymentPackageResponseBodyDataDeployment extends TeaModel {
         /**
-         * <p>The check status of the nodes involved in the deployment package. When the target environment is the development environment (toEnvironment=1), you can deploy the file to the production environment only when the Status of the deployment package is 1 and CheckingStatus is empty.</p>
+         * <p>The check status of the nodes involved in the current deployment package. If the target environment of the deployment package is the development environment (ToEnvironment is 1), you can continue to deploy the files to the production environment only when the Status of the deployment package is 1 and the CheckingStatus is empty. Valid values:</p>
          * <ul>
-         * <li>7: The check failed.</li>
-         * <li>8: The check is in progress.</li>
+         * <li>7: Check failed.</li>
+         * <li>8: Checking.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,7 +195,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public Integer checkingStatus;
 
         /**
-         * <p>The timestamp when the deployment package was generated, in milliseconds.</p>
+         * <p>The timestamp in milliseconds when the deployment package was generated.</p>
          * 
          * <strong>example:</strong>
          * <p>1593877765000</p>
@@ -213,7 +213,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The error message recorded when the deployment package fails to run (status is 2).</p>
+         * <p>The specific error message recorded when the execution of the deployment package fails (the Status parameter is set to 2).</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -222,7 +222,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The timestamp when the deployment package started to run, in milliseconds.</p>
+         * <p>The timestamp in milliseconds when the execution of the deployment package started.</p>
          * 
          * <strong>example:</strong>
          * <p>1593877765000</p>
@@ -231,11 +231,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public Long executeTime;
 
         /**
-         * <p>The environment from which the deployment is initiated. Valid values:</p>
-         * <ul>
-         * <li>0: local</li>
-         * <li>1: development environment</li>
-         * </ul>
+         * <p>The environment where the current deployment is executed. Valid values: 0 (Local) and 1 (Development).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -253,7 +249,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public String handlerId;
 
         /**
-         * <p>The name of the deployment package, which is displayed on the Task Publish &gt; Deployment Package List page.</p>
+         * <p>The name of the deployment package, which is displayed on the Task Deployment &gt; Deployment Package List page.</p>
          * 
          * <strong>example:</strong>
          * <p>ods_user_info_d-2020-07-04_20030****</p>
@@ -262,12 +258,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The current status of the deployment package. Valid values:</p>
-         * <ul>
-         * <li>0: ready</li>
-         * <li>1: successful</li>
-         * <li>2: failed</li>
-         * </ul>
+         * <p>The current status of the deployment package. Valid values: 0 (Ready), 1 (Successful), and 2 (Failed).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -276,11 +267,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The target environment to which the file information is deployed. Valid values:</p>
-         * <ul>
-         * <li>1: development environment</li>
-         * <li>2: production environment</li>
-         * </ul>
+         * <p>The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

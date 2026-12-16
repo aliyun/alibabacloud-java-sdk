@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataQualityScanRunResponseBody extends TeaModel {
     /**
-     * <p>The run ID of the successfully triggered task.</p>
+     * <p>The ID of the run record for this data quality monitoring task. You can use this ID to query the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRun">run details</a> and <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityScanRunLog">run logs</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>248840</p>

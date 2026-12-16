@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
     /**
-     * <p>The business error code, which is used to determine the error type when the request fails.</p>
+     * <p>The business error code. You can use this code to determine the error type when a request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -20,7 +20,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
     public GetKnowledgeBaseBuildTaskResponseBodyData data;
 
     /**
-     * <p>The security error message returned when the request fails.</p>
+     * <p>The error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid</p>
@@ -90,7 +90,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseBuildTaskResponseBodyDataInputEntities extends TeaModel {
         /**
-         * <p>The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.</p>
+         * <p>The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -99,7 +99,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String entityId;
 
         /**
-         * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.</p>
+         * <p>The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.</p>
          * 
          * <strong>example:</strong>
          * <p>TABLE</p>
@@ -132,31 +132,31 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseBuildTaskResponseBodyDataInput extends TeaModel {
         /**
-         * <p>The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values must be non-empty and deduplicated.</p>
+         * <p>The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list must be non-empty and deduplicated.</p>
          */
         @NameInMap("Entities")
         public java.util.List<GetKnowledgeBaseBuildTaskResponseBodyDataInputEntities> entities;
 
         /**
-         * <p>Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.</p>
+         * <p>Required, non-empty, and deduplicated when building from document objects in the current knowledge base. Each item is a KnowledgeObjectId whose Type is DOCUMENT in the current knowledge base. Do not mix this field with SourceIds used for external connector synchronization scopes.</p>
          */
         @NameInMap("KnowledgeObjectIds")
         public java.util.List<String> knowledgeObjectIds;
 
         /**
-         * <p>The IDs of the DataWorks workspaces selected for workspace-scoped builds. The values must be non-empty and deduplicated.</p>
+         * <p>The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list must be non-empty and deduplicated.</p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<Long> projectIds;
 
         /**
-         * <p>The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.</p>
+         * <p>The IDs of the registered sources in the current knowledge base. The list must be deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.</p>
          */
         @NameInMap("SourceIds")
         public java.util.List<String> sourceIds;
 
         /**
-         * <p>The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</p>
+         * <p>The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.</p>
          * 
          * <strong>example:</strong>
          * <p>upload-yaml-001</p>
@@ -213,7 +213,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseBuildTaskResponseBodyDataRuntimeResource extends TeaModel {
         /**
-         * <p>The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The read operation returns the effective value.</p>
+         * <p>The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -222,7 +222,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public Integer cu;
 
         /**
-         * <p>The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that it is available in the workspace corresponding to the top-level ProjectId of the task.</p>
+         * <p>The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that it is available in the workspace corresponding to the top-level ProjectId of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-001</p>
@@ -255,7 +255,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseBuildTaskResponseBodyDataTrigger extends TeaModel {
         /**
-         * <p>The DataWorks scheduling cron expression. This parameter is provided only when the mode is PERIODIC.</p>
+         * <p>Provided only when the mode is PERIODIC. The DataWorks scheduling cron expression.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 2 * * ?</p>
@@ -264,13 +264,13 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String cron;
 
         /**
-         * <p>Specifies whether periodic automatic triggering is enabled. This parameter is provided only when the mode is PERIODIC and does not indicate the instance status.</p>
+         * <p>Provided only when the mode is PERIODIC. Controls whether periodic automatic triggering is enabled or disabled. This does not indicate the instance status.</p>
          */
         @NameInMap("Enabled")
         public Boolean enabled;
 
         /**
-         * <p>The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.</p>
+         * <p>The trigger mode. Valid values: <code>MANUAL</code> and <code>PERIODIC</code>. Manual tasks do not create instances automatically.</p>
          * 
          * <strong>example:</strong>
          * <p>MANUAL</p>
@@ -311,7 +311,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
 
     public static class GetKnowledgeBaseBuildTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The content language of the task. This field is optional and is specified explicitly when the task is created.</p>
+         * <p>The content language selected when the task was created. This field is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>zh-CN</p>
@@ -320,7 +320,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String contentLocale;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200000000</p>
@@ -329,7 +329,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The task description. This parameter is optional.</p>
+         * <p>The task description. This field is optional.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy documents</p>
@@ -338,7 +338,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The typed input scope selected for the task. System-managed upload build tasks do not have fixed inputs, and this field is omitted when reading.</p>
+         * <p>The typed input scope selected for the task. System-managed upload build tasks do not have fixed inputs, so this field is omitted in the response.</p>
          */
         @NameInMap("Input")
         public GetKnowledgeBaseBuildTaskResponseBodyDataInput input;
@@ -353,7 +353,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The large language model (LLM) configured for tasks that require a model. You can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value is AUTO. Do not configure this parameter for tasks that do not call a model.</p>
+         * <p>The large language model (LLM) configuration. For tasks that require a model, you can specify a model ID or set this field to AUTO. If this field is omitted during creation, the value defaults to AUTO. Do not configure this field for tasks that do not invoke a model.</p>
          * 
          * <strong>example:</strong>
          * <p>AUTO</p>
@@ -362,7 +362,7 @@ public class GetKnowledgeBaseBuildTaskResponseBody extends TeaModel {
         public String llmModel;
 
         /**
-         * <p>The time when the definition was last modified.</p>
+         * <p>The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200300000</p>

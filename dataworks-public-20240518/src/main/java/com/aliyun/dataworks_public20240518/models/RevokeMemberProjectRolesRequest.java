@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeMemberProjectRolesRequest extends TeaModel {
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace settings page to obtain the workspace ID.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,15 +15,14 @@ public class RevokeMemberProjectRolesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of workspace role codes. You can call <a href="https://help.aliyun.com/document_detail/2853930.html">ListProjectRoles</a> to obtain the role codes. </p>
-     * <p>This parameter specifies the workspace roles to be revoked by this API call.</p>
+     * <p>The list of workspace role codes to revoke. Specify 1 to 10 role codes. You can view the roles granted to the member from the <code>ProjectMember.Roles[].Code</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetProjectMember">GetProjectMember</a> operation.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RoleCodes")
     public java.util.List<String> roleCodes;
 
     /**
-     * <p>The ID of the DataWorks account. You can log on to the <a href="https://dataworks.console.aliyun.com/product/ms_menu">DataWorks console - Management Center</a>, select the workspace that you want to manage, go to the Tenant Members and Roles page, and view the account ID of the member whose roles you want to revoke.</p>
+     * <p>The account ID of the existing workspace member whose roles you want to revoke. You can obtain the ID from the <code>PagingInfo.ProjectMembers[].UserId</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers">ListProjectMembers</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
     /**
-     * <p>The business date. The value is a timestamp.</p>
+     * <p>The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
@@ -16,8 +16,8 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
     /**
      * <p>The project environment. Valid values:</p>
      * <ul>
-     * <li>Prod: production.</li>
-     * <li>Dev: development.</li>
+     * <li>Prod: Production.</li>
+     * <li>Dev: Development.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The project ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
 
     public static class ExecuteAdhocWorkflowInstanceRequestTasksDependencies extends TeaModel {
         /**
-         * <p>The output identifier of the upstream task. Required when DependencyType is set to Normal.</p>
+         * <p>The output identifier of the upstream task.</p>
          * 
          * <strong>example:</strong>
          * <p>pre.odps_sql_demo_0</p>
@@ -177,7 +177,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The variable value. Specify it in the <code>Upstream task Output:upstream task output variable name</code> format.</p>
+         * <p>The variable value. Specify the upstream task output identifier and the upstream task output variable name, separated by a colon (<code>:</code>).</p>
          * 
          * <strong>example:</strong>
          * <p>upstream_task_output:key1</p>
@@ -232,7 +232,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
 
     public static class ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs extends TeaModel {
         /**
-         * <p>The output identifier. Example: pre.odps_sql_demo_0.</p>
+         * <p>The output identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>pre.odps_sql_demo_0</p>
@@ -322,7 +322,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
 
     public static class ExecuteAdhocWorkflowInstanceRequestTasksOutputs extends TeaModel {
         /**
-         * <p>The list of task output definitions.</p>
+         * <p>The list of node output definitions.</p>
          */
         @NameInMap("TaskOutputs")
         public java.util.List<ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs> taskOutputs;
@@ -460,7 +460,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
 
     public static class ExecuteAdhocWorkflowInstanceRequestTasks extends TeaModel {
         /**
-         * <p>The client unique code of the task, which uniquely identifies the task.</p>
+         * <p>The unique identifier specified by the client for the task. The <code>ClientUniqueCode</code> of each task must be unique within the same request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -514,7 +514,7 @@ public class ExecuteAdhocWorkflowInstanceRequest extends TeaModel {
         public String owner;
 
         /**
-         * <p>The runtime environment configurations, such as the resource group information.</p>
+         * <p>The runtime environment configuration, such as the resource group information.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("RuntimeResource")

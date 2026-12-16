@@ -29,7 +29,7 @@ public class UpdateWorkflowDefinitionRequest extends TeaModel {
 
     /**
      * <p>The FlowSpec information that describes this workflow. For specification details, see FlowSpec.</p>
-     * <p>This operation updates only the workflow\&quot;s own information. Internal node information described in FlowSpec is not updated.</p>
+     * <p>This operation updates only the workflow&quot;s own information. Internal node information described in FlowSpec is not updated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -69,7 +69,7 @@ public class PreviewTaskParametersResponseBody extends TeaModel {
         public String parameters;
 
         /**
-         * <p>Specifies whether the scheduling parameters for the cycle are parsed successfully. Valid values:</p>
+         * <p>Indicates whether the scheduling parameters for the cycle are parsed successfully. Valid values:</p>
          * <ul>
          * <li>true: The parsing is successful.</li>
          * <li>false: The parsing fails.</li>

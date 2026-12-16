@@ -16,7 +16,7 @@ public class GetDIJobLogResponseBody extends TeaModel {
      * <blockquote>
      * <blockquote>
      * <blockquote>
-     * <p>stdout:n++++++++++++++++++executing sql: create database if not exists jindo_test location \&quot;oss://pangbei-hdfs/tmp/hive\&quot; n++n</p>
+     * <p>stdout:n++++++++++++++++++executing sql: create database if not exists jindo_test location &quot;oss://pangbei-hdfs/tmp/hive&quot; n++n</p>
      * </blockquote>
      * </blockquote>
      * </blockquote>
@@ -30,7 +30,7 @@ public class GetDIJobLogResponseBody extends TeaModel {
     public String log;
 
     /**
-     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>1AFAE64E-D1BE-432B-A9****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataQualityAlertRulesRequest extends TeaModel {
     /**
-     * <p>The ID of the data quality monitor that the alert rule targets.</p>
+     * <p>The ID of the data quality scan used to filter alert rules. You can use the <code>PageInfo.DataQualityScans[].Id</code> value returned by <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans">ListDataQualityScans</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -14,7 +14,7 @@ public class ListDataQualityAlertRulesRequest extends TeaModel {
     public Long dataQualityScanId;
 
     /**
-     * <p>The page number of the results.</p>
+     * <p>The page number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListDataQualityAlertRulesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListDataQualityAlertRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The project ID.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,12 +44,10 @@ public class ListDataQualityAlertRulesRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of sorting fields. Supports fields such as last modified time and creation time. Format: &quot;SortField+SortOrder (Desc/Asc)&quot;, where Asc is the default. Valid values:</p>
+     * <p>The list of fields by which to sort the results. You can sort by fields such as modification time and creation time. The format is &quot;Sort field + Sort order (Desc/Asc)&quot;. The default sort order is Asc and can be omitted. Valid values for the sort field:</p>
      * <ul>
-     * <li><p>CreateTime (Desc/Asc)</p>
-     * </li>
-     * <li><p>Id (Desc/Asc)</p>
-     * </li>
+     * <li>CreateTime (Desc/Asc)</li>
+     * <li>Id (Desc/Asc)</li>
      * </ul>
      * 
      * <strong>example:</strong>

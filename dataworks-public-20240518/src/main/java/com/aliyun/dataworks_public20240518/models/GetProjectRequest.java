@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetProjectRequest extends TeaModel {
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://dataworks.console.aliyun.com/workspace/list">DataWorks console</a> and go to the workspace management page to obtain the ID.</p>
-     * <p>This parameter specifies the DataWorks workspace for this API call.</p>
+     * <p>The ID of the DataWorks workspace to query. You can obtain this ID from the <code>Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateProject">CreateProject</a> operation or the <code>PagingInfo.Projects[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects">ListProjects</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

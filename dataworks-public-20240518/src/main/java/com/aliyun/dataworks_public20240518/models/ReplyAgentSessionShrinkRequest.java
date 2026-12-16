@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReplyAgentSessionShrinkRequest extends TeaModel {
     /**
-     * <p>The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.</p>
+     * <p>The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetDeploymentPackageRequest extends TeaModel {
     /**
-     * <p>The ID of the deployment package.</p>
-     * <p>A deployment package ID is generated when you call <a href="https://help.aliyun.com/document_detail/173944.html">SubmitFile</a> or <a href="https://help.aliyun.com/document_detail/173956.html">DeployFile</a>.</p>
+     * <p>The ID of the deployment package.
+     * A corresponding deployment package ID is generated when you call the <a href="https://help.aliyun.com/document_detail/173944.html">SubmitFile</a> or <a href="https://help.aliyun.com/document_detail/173956.html">DeployFile</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,9 +16,9 @@ public class GetDeploymentPackageRequest extends TeaModel {
     public Long deploymentId;
 
     /**
-     * <p>The ID of the DataWorks workspace.</p>
-     * <p>You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</p>
-     * <p>This parameter specifies the DataWorks workspace for this API call.</p>
+     * <p>The ID of the DataWorks workspace.
+     * You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the Workspace Configuration page to obtain the workspace ID.
+     * This parameter specifies the DataWorks workspace for this API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -27,8 +27,8 @@ public class GetDeploymentPackageRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The unique identifier of the DataWorks workspace, which is the English identifier displayed at the top of the Data Studio page for switching workspaces.</p>
-     * <p>You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.</p>
+     * <p>The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page.</p>
+     * <p>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>

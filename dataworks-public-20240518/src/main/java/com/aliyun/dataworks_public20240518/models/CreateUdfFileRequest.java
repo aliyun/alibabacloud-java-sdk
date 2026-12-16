@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateUdfFileRequest extends TeaModel {
     /**
-     * <p>The class name where the function is defined, corresponding to the class name field in the Create Function form.</p>
+     * <p>The name of the class where the function is defined. This parameter corresponds to the Class Name field in the Create Function dialog box.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String className;
 
     /**
-     * <p>The command format for invoking the function, corresponding to the command format field in the Create Function form.</p>
+     * <p>The command format for calling the function. This corresponds to the Command Format field in the Create Function form.</p>
      * 
      * <strong>example:</strong>
      * <p>StringConcat(String... substrs)</p>
@@ -24,12 +24,10 @@ public class CreateUdfFileRequest extends TeaModel {
     public String cmdDescription;
 
     /**
-     * <p>Specifies whether to automatically create the directory if the specified path (FileFolderPath) does not exist. Valid values:</p>
+     * <p>Specifies whether to create the folder specified by <code>FileFolderPath</code> if it does not exist. Valid values:</p>
      * <ul>
-     * <li><p>true: Automatically creates the directory if it does not exist.</p>
-     * </li>
-     * <li><p>false: The call fails if the directory does not exist.</p>
-     * </li>
+     * <li><code>true</code>: Create the folder if it does not exist.</li>
+     * <li><code>false</code>: The request fails if the folder does not exist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,16 +37,16 @@ public class CreateUdfFileRequest extends TeaModel {
     public Boolean createFolderIfNotExists;
 
     /**
-     * <p>An example demonstrating how to call the function, corresponding to the example field in the Create Function form.</p>
+     * <p>An example of calling the function. This corresponds to the Example field in the Create Function form.</p>
      * 
      * <strong>example:</strong>
-     * <p>StringConcat(\&quot;a\&quot;, \&quot;b\&quot;, \&quot;c\&quot;)</p>
+     * <p>StringConcat(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)</p>
      */
     @NameInMap("Example")
     public String example;
 
     /**
-     * <p>The path to the folder containing the function file.</p>
+     * <p>The path of the folder where the function file resides.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,7 +56,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String fileFolderPath;
 
     /**
-     * <p>The function name.</p>
+     * <p>The name of the function.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -68,7 +66,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The function category, corresponding to the function type field in the Create Function form. Valid values: MATH (mathematical functions), AGGREGATE (aggregate functions), STRING (string processing functions), DATE (date processing functions), ANALYTIC (window functions), and OTHER (other functions).</p>
+     * <p>The category of the function. This parameter corresponds to the Function Type field in the Create Function dialog box. Valid values: MATH (mathematical operation functions), AGGREGATE (aggregate functions), STRING (string processing functions), DATE (date processing functions), ANALYTIC (window functions), and OTHER (other functions).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,7 +76,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String functionType;
 
     /**
-     * <p>The function parameter description, corresponding to the parameter description field in the Create Function form.</p>
+     * <p>The description of the function&quot;s input parameters. This corresponds to the parameter description in the function creation form.</p>
      * 
      * <strong>example:</strong>
      * <p>List of strings to be connected</p>
@@ -87,7 +85,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String parameterDescription;
 
     /**
-     * <p>The DataWorks workspace ID. To find this, click the wrench icon in the upper-right corner and navigate to the workspace management page.</p>
+     * <p>The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page. Specify at least one of <code>ProjectId</code> and <code>ProjectIdentifier</code> to identify the workspace for this operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -96,7 +94,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The unique identifier of the DataWorks workspace, which is the English identifier at the top of the Data Studio page where you switch workspaces.</p>
+     * <p>The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this operation.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>
@@ -105,7 +103,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String projectIdentifier;
 
     /**
-     * <p>A comma-separated list of resource names referenced by the function, corresponding to the resource list field in the Create Function form.</p>
+     * <p>The list of resources referenced by the function. This parameter corresponds to the Resources field in the Create Function dialog box. Separate multiple resource names with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -115,7 +113,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String resources;
 
     /**
-     * <p>The return value description, corresponding to the return value field in the Create Function form.</p>
+     * <p>The description of the return value of the function. This parameter corresponds to the Return Value field in the Create Function dialog box.</p>
      * 
      * <strong>example:</strong>
      * <p>New strings generated by concatenating all strings before and after the input order</p>
@@ -124,7 +122,7 @@ public class CreateUdfFileRequest extends TeaModel {
     public String returnValue;
 
     /**
-     * <p>The function purpose description, corresponding to the description field in the Create Function form.</p>
+     * <p>The description of the function purpose. This parameter corresponds to the Description field in the Create Function dialog box.</p>
      * 
      * <strong>example:</strong>
      * <p>Concatenate several strings to generate a new string</p>

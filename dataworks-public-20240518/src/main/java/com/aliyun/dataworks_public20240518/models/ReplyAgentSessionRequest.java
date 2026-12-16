@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReplyAgentSessionRequest extends TeaModel {
     /**
-     * <p>The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.</p>
+     * <p>The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class ReplyAgentSessionRequest extends TeaModel {
 
     public static class ReplyAgentSessionRequestParamsOutcome extends TeaModel {
         /**
-         * <p>Required and cannot be empty when Outcome is selected. It takes the optionId of the actual option in the options of the current event (when submitting an answer, the option with kind=allow_once is usually selected). Omit this parameter when Outcome is cancelled.</p>
+         * <p>Required and cannot be empty when Outcome is selected. Set this parameter to the optionId of the actual option in the options of the current event. When submitting an answer, the option with kind=allow_once is usually selected. Omit this parameter when Outcome is cancelled.</p>
          * 
          * <strong>example:</strong>
          * <p>option-from-event</p>
@@ -70,7 +70,11 @@ public class ReplyAgentSessionRequest extends TeaModel {
         public String optionId;
 
         /**
-         * <p>The processing type. selected indicates that an option is selected, and cancelled indicates that the user explicitly cancels the interaction.</p>
+         * <p>The processing type. Valid values:</p>
+         * <ul>
+         * <li>selected: An option is selected.</li>
+         * <li>cancelled: The user explicitly cancels the interaction.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -104,7 +108,7 @@ public class ReplyAgentSessionRequest extends TeaModel {
 
     public static class ReplyAgentSessionRequestParams extends TeaModel {
         /**
-         * <p>The answers to ask_user_question. The key is a 0-based string index of the question, and the value is the answer text. Fill in each question one by one for multiple questions. Omit this parameter for general tool authorization or cancellation.</p>
+         * <p>The answers to <code>ask_user_question</code>. The key is a 0-based string index of the question, and the value is the answer text. Fill in each question one by one for multiple questions. Omit this parameter for common tool authorization or cancellation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;0&quot;:&quot;lakehouse_uat&quot;}</p>
@@ -113,14 +117,14 @@ public class ReplyAgentSessionRequest extends TeaModel {
         public java.util.Map<String, String> answers;
 
         /**
-         * <p>The processing result of the user for the current interaction.</p>
+         * <p>The user processing result for the current interaction.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Outcome")
         public ReplyAgentSessionRequestParamsOutcome outcome;
 
         /**
-         * <p>The identifier of the current permission_request. It is obtained from _qwen/notify.params.data.requestId of the original SSE, and is not ToolCallId, HTTP RequestId, or the current JSON-RPC Id. It cannot be . or ..</p>
+         * <p>The ID of the current permission_request. Obtain this value from <code>_qwen/notify.params.data.requestId</code> of the original SSE. It is not ToolCallId, HTTP RequestId, or the current JSON-RPC Id. It cannot be <code>.</code> or <code>..</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +134,7 @@ public class ReplyAgentSessionRequest extends TeaModel {
         public String permissionRequestId;
 
         /**
-         * <p>The LSP session ID. Use the SessionId returned when creating the session, not the internal session ID of the daemon.</p>
+         * <p>The LSP session ID. Use the SessionId returned when the session is created. It is not the internal session ID of the daemon.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

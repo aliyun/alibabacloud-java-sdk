@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDataQualityScanResponseBody extends TeaModel {
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2197B9C4-39CE-55EA-8EEA-FDBAE52DXXXX</p>
@@ -14,7 +14,7 @@ public class DeleteDataQualityScanResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

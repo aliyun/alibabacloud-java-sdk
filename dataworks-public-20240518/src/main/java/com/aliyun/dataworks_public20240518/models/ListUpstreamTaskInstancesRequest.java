@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUpstreamTaskInstancesRequest extends TeaModel {
     /**
-     * <p>The instance ID.</p>
+     * <p>The task instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

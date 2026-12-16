@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateAgentSessionTitleResponseBody extends TeaModel {
     /**
-     * <p>The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.</p>
+     * <p>The JSON-RPC response. It returns Result on success and Error on protocol errors.</p>
      */
     @NameInMap("JsonRpcResponse")
     public UpdateAgentSessionTitleResponseBodyJsonRpcResponse jsonRpcResponse;
 
     /**
-     * <p>The unique ID of the current OpenAPI request. You can use it to troubleshoot request issues.</p>
+     * <p>The unique ID of the current OpenAPI request. You can use this ID to troubleshoot request issues.</p>
      * 
      * <strong>example:</strong>
      * <p>01A0B6E0-E005-1465-B5DE-5CD17677426F</p>
@@ -72,7 +72,7 @@ public class UpdateAgentSessionTitleResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>The session does not exist or the current account is not authorized to access it. Return to the session list and select another session</p>
+         * <p>The session does not exist or the current account does not have access permissions. Return to the session list and select another session</p>
          */
         @NameInMap("Message")
         public String message;
@@ -118,7 +118,7 @@ public class UpdateAgentSessionTitleResponseBody extends TeaModel {
 
     public static class UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult extends TeaModel {
         /**
-         * <p>The ID of the agent session whose title is modified. It corresponds to the SessionId in the request.</p>
+         * <p>The ID of the agent session whose title is modified. This corresponds to the SessionId in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-42d3-a456-426614174000</p>
@@ -160,13 +160,13 @@ public class UpdateAgentSessionTitleResponseBody extends TeaModel {
 
     public static class UpdateAgentSessionTitleResponseBodyJsonRpcResponse extends TeaModel {
         /**
-         * <p>The JSON-RPC error message. This field is not returned upon success.</p>
+         * <p>The JSON-RPC fault message. This field is not returned on success.</p>
          */
         @NameInMap("Error")
         public UpdateAgentSessionTitleResponseBodyJsonRpcResponseError error;
 
         /**
-         * <p>The JSON-RPC correlation ID for the current request. It is passed by the caller and returned as is.</p>
+         * <p>The JSON-RPC correlation ID for the current request. This ID is passed by the caller and returned as is.</p>
          * 
          * <strong>example:</strong>
          * <p>updateagentsessiontitle-rpc-001</p>

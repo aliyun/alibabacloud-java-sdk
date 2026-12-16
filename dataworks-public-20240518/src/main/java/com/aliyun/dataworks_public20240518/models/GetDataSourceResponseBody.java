@@ -11,7 +11,7 @@ public class GetDataSourceResponseBody extends TeaModel {
     public GetDataSourceResponseBodyDataSource dataSource;
 
     /**
-     * <p>The request ID. Used for locating logs and troubleshooting issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>9252F32F-D855-549E-8898-61CF5A733050</p>
@@ -42,22 +42,21 @@ public class GetDataSourceResponseBody extends TeaModel {
 
     public static class GetDataSourceResponseBodyDataSource extends TeaModel {
         /**
-         * <p>The connection configuration of the data source, including the endpoint, access identity, and environment context. The data source environment type (envType) is a member property of this object. Valid values:</p>
+         * <p>The specific connection configuration information of the data source, including the endpoint, access identity, and environment context. The environment type (envType) of the data source is a member property of this object. Valid values:</p>
          * <ul>
-         * <li>Dev: development environment.</li>
-         * <li>Prod: production environment.</li>
+         * <li>Dev: development environment</li>
+         * <li>Prod: production environment</li>
          * </ul>
-         * <p>Different types of data sources have different property specifications under different configuration modes (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Data source connection properties (ConnectionProperties)</a>.</p>
+         * <p>Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see <a href="https://help.aliyun.com/document_detail/2852465.html">Connection properties of data sources</a></p>
          * 
          * <strong>example:</strong>
          * <p>{
-         *     &quot;envType&quot;: &quot;Prod&quot;,
-         *     &quot;regionId&quot;: &quot;cn-beijing&quot;,
-         *     &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
-         *     &quot;database&quot;: &quot;testdb&quot;,
-         *     &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
-         *     &quot;authType&quot;: &quot;Executor&quot;,
-         *     &quot;authIdentity&quot;: &quot;1107550004253538&quot;
+         *   &quot;envType&quot;: &quot;Dev&quot;,
+         *   &quot;regionId&quot;: &quot;cn-beijing&quot;,
+         *   &quot;instanceId&quot;: &quot;hgprecn-cn-x0r3oun4k001&quot;,
+         *   &quot;database&quot;: &quot;testdb&quot;,
+         *   &quot;securityProtocol&quot;: &quot;authTypeNone&quot;,
+         *   &quot;authType&quot;: &quot;Executor&quot;
          * }</p>
          */
         @NameInMap("ConnectionProperties")
@@ -66,19 +65,19 @@ public class GetDataSourceResponseBody extends TeaModel {
         /**
          * <p>The category in which the data source is added. Different types have different subtypes with different parameter constraints. Examples:</p>
          * <ul>
-         * <li>InstanceMode: instance mode.</li>
-         * <li>UrlMode: connection string mode.</li>
-         * <li>CdhMode: CDH mode.</li>
+         * <li>InstanceMode: instance mode</li>
+         * <li>UrlMode: connection string mode</li>
+         * <li>CdhMode: CDH mode</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>UrlMode</p>
+         * <p>InstanceMode</p>
          */
         @NameInMap("ConnectionPropertiesMode")
         public String connectionPropertiesMode;
 
         /**
-         * <p>The time when the data source was created (timestamp).</p>
+         * <p>The time when the data source was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1698286929333</p>
@@ -114,7 +113,7 @@ public class GetDataSourceResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The time when the data source was last modified (timestamp).</p>
+         * <p>The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1698286929333</p>
@@ -150,7 +149,7 @@ public class GetDataSourceResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The business unique key of the data source. For example, the format for a Hologres data source is <code>${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}</code>.</p>
+         * <p>The unique business key of the data source. For example, the format for Hologres is <code>${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1107550004253538:cn-beijing:holo:hgprecn-cn-x0r3oun4k001:testdb</p>

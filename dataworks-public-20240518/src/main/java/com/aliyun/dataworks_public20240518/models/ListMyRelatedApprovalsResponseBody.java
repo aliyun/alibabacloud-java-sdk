@@ -11,7 +11,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
     public ListMyRelatedApprovalsResponseBodyData data;
 
     /**
-     * <p>The ID of the API request. The ID is a UUID.</p>
+     * <p>The API request ID, generated as a UUID.</p>
      * 
      * <strong>example:</strong>
      * <p>0bc5df3a17****903790e8e8a</p>
@@ -42,16 +42,16 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
 
     public static class ListMyRelatedApprovalsResponseBodyDataDataContentsGrantee extends TeaModel {
         /**
-         * <p>The ID of the principal.</p>
-         * <p>Note: The meaning of the ID varies based on the principal type:</p>
+         * <p>The principal ID.</p>
+         * <p>Note: The semantics vary based on the principal type:</p>
          * <ul>
          * <li>RamUser: DataWorks user ID.</li>
-         * <li>RamRole: DataWorks user ID that starts with &quot;ROLE_&quot;.</li>
+         * <li>RamRole: DataWorks user ID starting with &quot;ROLE_&quot;.</li>
          * <li>DataworksTenantMember: DataWorks user ID.</li>
          * <li>DataworksTenantRole: DataWorks tenant role code.</li>
          * <li>DataworksProjectRole: DataWorks workspace role code.</li>
          * <li>DataworksProjectMember: DataWorks user ID.</li>
-         * <li>DlfRole: DLF Next role name.</li>
+         * <li>DlfRole: DlfNext role name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public String principalId;
 
         /**
-         * <p>The type of the principal. Valid values:</p>
+         * <p>The principal type. Valid values:</p>
          * <ul>
          * <li>RamRole</li>
          * <li>RamUser</li>
@@ -162,7 +162,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
 
     public static class ListMyRelatedApprovalsResponseBodyDataDataContents extends TeaModel {
         /**
-         * <p>The permissions requested for the resource operations.</p>
+         * <p>The resource operation permissions requested in the application.</p>
          */
         @NameInMap("AccessTypes")
         public java.util.List<String> accessTypes;
@@ -177,10 +177,10 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public String authMethod;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time of the application content. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2025-09-11 10:13:21</p>
+         * <p>1779695088000</p>
          */
         @NameInMap("CreateTime")
         public Long createTime;
@@ -225,7 +225,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The ID of the approval process instance for the request.</p>
+         * <p>The ID of the approval workflow instance for the application.</p>
          * 
          * <strong>example:</strong>
          * <p>777799223</p>
@@ -251,13 +251,13 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         /**
          * <p>Filters by approval status. Valid values:</p>
          * <ul>
-         * <li>WaitApproval: Pending approval.</li>
-         * <li>Confirmed: Pending authorization.</li>
-         * <li>RejectApproval: Rejected.</li>
-         * <li>AuthorizeSucceed: Authorized.</li>
-         * <li>AuthorizeFailed: Authorization failed.</li>
-         * <li>Deleted: Deleted.</li>
-         * <li>Canceled: Withdrawn.</li>
+         * <li>WaitApproval: pending approval</li>
+         * <li>Confirmed: pending authorization</li>
+         * <li>RejectApproval: rejected</li>
+         * <li>AuthorizeSucceed: authorized</li>
+         * <li>AuthorizeFailed: authorization failed</li>
+         * <li>Deleted: deleted</li>
+         * <li>Canceled: withdrawn</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -276,10 +276,10 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The update time.</p>
+         * <p>The update time of the application content. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-03-05 18:24:13</p>
+         * <p>1779695148000</p>
          */
         @NameInMap("UpdateTime")
         public Long updateTime;
@@ -405,7 +405,8 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
 
     public static class ListMyRelatedApprovalsResponseBodyDataData extends TeaModel {
         /**
-         * <p>The time when the request was submitted.</p>
+         * <p>The time when the application was initiated.</p>
+         * <p>The value is a 13-digit number, such as <code>1779695088000</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1779695088000</p>
@@ -414,7 +415,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public Long applicationTime;
 
         /**
-         * <p>The request details.</p>
+         * <p>The application content.</p>
          */
         @NameInMap("Contents")
         public java.util.List<ListMyRelatedApprovalsResponseBodyDataDataContents> contents;
@@ -438,7 +439,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public String processInstanceId;
 
         /**
-         * <p>The reason for the request.</p>
+         * <p>The reason for the application.</p>
          * 
          * <strong>example:</strong>
          * <p>Business requirement</p>
@@ -449,13 +450,13 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         /**
          * <p>Filters by approval status. Valid values:</p>
          * <ul>
-         * <li>WaitApproval: Pending approval.</li>
-         * <li>Confirmed: Pending authorization.</li>
-         * <li>RejectApproval: Rejected.</li>
-         * <li>AuthorizeSucceed: Authorized.</li>
-         * <li>AuthorizeFailed: Authorization failed.</li>
-         * <li>Deleted: Deleted.</li>
-         * <li>Canceled: Withdrawn.</li>
+         * <li>WaitApproval: pending approval</li>
+         * <li>Confirmed: pending authorization</li>
+         * <li>RejectApproval: rejected</li>
+         * <li>AuthorizeSucceed: authorized</li>
+         * <li>AuthorizeFailed: authorization failed</li>
+         * <li>Deleted: deleted</li>
+         * <li>Canceled: withdrawn</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -521,7 +522,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
 
     public static class ListMyRelatedApprovalsResponseBodyData extends TeaModel {
         /**
-         * <p>The permission request details.</p>
+         * <p>The application ticket details.</p>
          */
         @NameInMap("Data")
         public java.util.List<ListMyRelatedApprovalsResponseBodyDataData> data;
@@ -536,7 +537,7 @@ public class ListMyRelatedApprovalsResponseBody extends TeaModel {
         public Boolean hasMore;
 
         /**
-         * <p>The pagination cursor.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJpZCI6NDU2fQ==</p>

@@ -29,12 +29,10 @@ public class ListDataAssetsRequest extends TeaModel {
     public java.util.List<String> dataAssetIds;
 
     /**
-     * <p>The asset type of the data asset.</p>
+     * <p>The data asset type.</p>
      * <ul>
-     * <li><p>DataWorks table (ACS::DataWorks::Table)</p>
-     * </li>
-     * <li><p>DataWorks scheduled task (ACS::DataWorks::Task)</p>
-     * </li>
+     * <li>DataWorks table (<code>ACS::DataWorks::Table</code>)</li>
+     * <li>DataWorks scheduled task (<code>ACS::DataWorks::Task</code>)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,8 +44,8 @@ public class ListDataAssetsRequest extends TeaModel {
     /**
      * <p>The workspace environment to which the data asset belongs. Valid values:</p>
      * <ul>
-     * <li>Dev: development environment</li>
-     * <li>Prod: production environment</li>
+     * <li>Dev: Development environment.</li>
+     * <li>Prod: Production environment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -95,7 +93,7 @@ public class ListDataAssetsRequest extends TeaModel {
     /**
      * <p>The list of tags associated with the data assets. This parameter is used to filter query results based on tags:</p>
      * <ul>
-     * <li>Multiple values are evaluated with an OR logical operator. For example, if you specify <code>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</code>, the system queries data assets that contain at least one of the specified tags.</li>
+     * <li>Multiple values are evaluated with an OR logical operator. For example, if you specify <code>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</code>, the system queries data assets that contain any of the specified tags.</li>
      * <li>If this parameter is not specified or is left empty, no tag-based filtering is performed.</li>
      * </ul>
      */
@@ -190,7 +188,7 @@ public class ListDataAssetsRequest extends TeaModel {
     public static class ListDataAssetsRequestTags extends TeaModel {
         /**
          * <p>The custom tag key entered by the user.</p>
-         * <p>The key can be up to 64 characters in length. It cannot start with <code>dw:</code> and can contain only letters, digits, and the following special characters: <code>-@#*&lt;&gt;|[]()+=&amp;%$!~</code>.</p>
+         * <p>The key can be up to 64 characters long. It cannot start with <code>dw:</code> and can contain only Chinese characters, English letters, digits, and these special characters: <code>-@#*&lt;&gt;|[]()+=&amp;%$!~</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>

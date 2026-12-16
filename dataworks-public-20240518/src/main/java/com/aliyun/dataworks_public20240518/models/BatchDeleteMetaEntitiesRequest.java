@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchDeleteMetaEntitiesRequest extends TeaModel {
     /**
-     * <p>The list of entity IDs to delete. A maximum of 10 IDs are supported. All entities in the same batch must be of the same entityType.</p>
+     * <p>The list of entity IDs to be deleted. You can specify up to 10 IDs. All entities in the same batch must be of the same entity type.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Ids")

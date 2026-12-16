@@ -84,7 +84,7 @@ public class ListNodesResponseBody extends TeaModel {
 
     public static class ListNodesResponseBodyPagingInfoNodesInputsNodeOutputs extends TeaModel {
         /**
-         * <p>The node output.</p>
+         * <p>The output of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>623731286945488XXXX</p>
@@ -151,7 +151,7 @@ public class ListNodesResponseBody extends TeaModel {
 
     public static class ListNodesResponseBodyPagingInfoNodesInputsVariablesNode extends TeaModel {
         /**
-         * <p>The node output.</p>
+         * <p>The output of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>623731286945488XXXX</p>
@@ -187,7 +187,7 @@ public class ListNodesResponseBody extends TeaModel {
         /**
          * <p>The ID of the variable.</p>
          * <blockquote>
-         * <p>Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
+         * <p>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -366,7 +366,7 @@ public class ListNodesResponseBody extends TeaModel {
 
     public static class ListNodesResponseBodyPagingInfoNodesOutputsNodeOutputs extends TeaModel {
         /**
-         * <p>The node output.</p>
+         * <p>The output of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>860438872620113XXXX</p>
@@ -433,7 +433,7 @@ public class ListNodesResponseBody extends TeaModel {
 
     public static class ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode extends TeaModel {
         /**
-         * <p>The node output.</p>
+         * <p>The output of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>860438872620113XXXX</p>
@@ -469,7 +469,7 @@ public class ListNodesResponseBody extends TeaModel {
         /**
          * <p>The ID of the variable.</p>
          * <blockquote>
-         * <p>Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
+         * <p>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -494,7 +494,7 @@ public class ListNodesResponseBody extends TeaModel {
         public ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode node;
 
         /**
-         * <p>The scope of the variable. Valid values:</p>
+         * <p>The scope of the variable.</p>
          * <ul>
          * <li>NodeParameter</li>
          * <li>NodeContext</li>
@@ -509,7 +509,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String scope;
 
         /**
-         * <p>The type of the variable. Valid values:</p>
+         * <p>The type of the variable.</p>
          * <ul>
          * <li>NoKvVariableExpression</li>
          * <li>Constant</li>
@@ -690,7 +690,7 @@ public class ListNodesResponseBody extends TeaModel {
 
     public static class ListNodesResponseBodyPagingInfoNodesScriptRuntime extends TeaModel {
         /**
-         * <p>The command used to distinguish node types.</p>
+         * <p>The command, which is used to distinguish node types.</p>
          * 
          * <strong>example:</strong>
          * <p>ODPS_SQL</p>
@@ -717,7 +717,7 @@ public class ListNodesResponseBody extends TeaModel {
         /**
          * <p>The script ID.</p>
          * <blockquote>
-         * <p>Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
+         * <p>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.</strong> The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -774,7 +774,7 @@ public class ListNodesResponseBody extends TeaModel {
 
     public static class ListNodesResponseBodyPagingInfoNodesStrategy extends TeaModel {
         /**
-         * <p>The mode for generating instances. Valid values:</p>
+         * <p>The mode in which instances are generated.</p>
          * <ul>
          * <li>T+1</li>
          * <li>Immediately</li>
@@ -787,7 +787,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String instanceMode;
 
         /**
-         * <p>The retry time interval, in milliseconds.</p>
+         * <p>The retry time interval. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>180000</p>
@@ -796,7 +796,7 @@ public class ListNodesResponseBody extends TeaModel {
         public Integer rerunInterval;
 
         /**
-         * <p>The rerun mode. Valid values:</p>
+         * <p>The rerun mode.</p>
          * <ul>
          * <li>Allowed</li>
          * <li>Denied</li>
@@ -819,7 +819,7 @@ public class ListNodesResponseBody extends TeaModel {
         public Integer rerunTimes;
 
         /**
-         * <p>The timeout period.</p>
+         * <p>The timeout period. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -938,7 +938,7 @@ public class ListNodesResponseBody extends TeaModel {
         /**
          * <p>The trigger ID.</p>
          * <blockquote>
-         * <p>Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
+         * <p>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.</strong> The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -968,9 +968,9 @@ public class ListNodesResponseBody extends TeaModel {
         /**
          * <p>The trigger type. Valid values:</p>
          * <ul>
-         * <li>Scheduler: periodic scheduling.</li>
-         * <li>Manual: manual trigger.</li>
-         * <li>Steaming: streaming task.</li>
+         * <li>Scheduler: Periodic scheduling.</li>
+         * <li>Manual: Manual trigger.</li>
+         * <li>Steaming: Streaming task.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1062,7 +1062,7 @@ public class ListNodesResponseBody extends TeaModel {
         /**
          * <p>The unique identifier of the data development node.</p>
          * <blockquote>
-         * <p>Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK</strong>. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
+         * <p>Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. <strong>This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.</strong> The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1072,7 +1072,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The node input.</p>
+         * <p>The node inputs.</p>
          */
         @NameInMap("Inputs")
         public ListNodesResponseBodyPagingInfoNodesInputs inputs;
@@ -1096,7 +1096,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The node output.</p>
+         * <p>The output of the node.</p>
          */
         @NameInMap("Outputs")
         public ListNodesResponseBodyPagingInfoNodesOutputs outputs;
@@ -1111,7 +1111,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace storage management page to view the ID.</p>
+         * <p>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the storage management page to view the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>33233</p>
@@ -1152,7 +1152,7 @@ public class ListNodesResponseBody extends TeaModel {
         public ListNodesResponseBodyPagingInfoNodesStrategy strategy;
 
         /**
-         * <p>The tag information. This field is currently not used.</p>
+         * <p>The tag information. This field is not used.</p>
          */
         @NameInMap("Tags")
         public java.util.List<ListNodesResponseBodyPagingInfoNodesTags> tags;
@@ -1332,7 +1332,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String pageNumber;
 
         /**
-         * <p>The number of entries displayed per page.</p>
+         * <p>The number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1341,7 +1341,7 @@ public class ListNodesResponseBody extends TeaModel {
         public String pageSize;
 
         /**
-         * <p>The total number of entries that meet the conditions.</p>
+         * <p>The total number of entries that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>

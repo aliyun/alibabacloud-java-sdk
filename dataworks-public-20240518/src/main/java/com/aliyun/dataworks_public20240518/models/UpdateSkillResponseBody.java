@@ -14,7 +14,7 @@ public class UpdateSkillResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The Skill details.</p>
+     * <p>The skill details.</p>
      */
     @NameInMap("Skill")
     public UpdateSkillResponseBodySkill skill;
@@ -42,13 +42,13 @@ public class UpdateSkillResponseBody extends TeaModel {
 
     public static class UpdateSkillResponseBodySkillVisibilityScope extends TeaModel {
         /**
-         * <p>The IDs of the projects in which the Skill is visible.</p>
+         * <p>The list of visible project IDs.</p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<String> projectIds;
 
         /**
-         * <p>The IDs of the users to whom the Skill is visible.</p>
+         * <p>The list of visible user IDs.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -78,16 +78,16 @@ public class UpdateSkillResponseBody extends TeaModel {
 
     public static class UpdateSkillResponseBodySkill extends TeaModel {
         /**
-         * <p>The SKILL.md body content.</p>
+         * <p>The body of SKILL.md.</p>
          * 
          * <strong>example:</strong>
-         * <p>Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
+         * <p>Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door</p>
          */
         @NameInMap("Body")
         public String body;
 
         /**
-         * <p>The creator ID.</p>
+         * <p>The ID of the creator.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -96,7 +96,7 @@ public class UpdateSkillResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>The Skill description.</p>
+         * <p>The description of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>Data analytics skill</p>
@@ -105,7 +105,7 @@ public class UpdateSkillResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The creation time (millisecond timestamp).</p>
+         * <p>The creation time as a timestamp in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class UpdateSkillResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The last modification time (millisecond timestamp).</p>
+         * <p>The last modification time as a timestamp in milliseconds.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -125,7 +125,7 @@ public class UpdateSkillResponseBody extends TeaModel {
         public String gmtModifiedTime;
 
         /**
-         * <p>The last modifier ID.</p>
+         * <p>The ID of the last modifier.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -134,13 +134,49 @@ public class UpdateSkillResponseBody extends TeaModel {
         public String modifierId;
 
         /**
-         * <p>The Skill name.</p>
+         * <p>The name of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>my-skill</p>
          */
         @NameInMap("Name")
         public String name;
+
+        /**
+         * <p>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <code>PublishImmediately</code> is <code>true</code> and publishing succeeds, this field contains the version saved by this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("PublishedVersion")
+        public Integer publishedVersion;
+
+        /**
+         * <p>The stable resource identifier of the skill.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>skill_mj7a4p2x9k3q</p>
+         */
+        @NameInMap("SkillId")
+        public String skillId;
+
+        /**
+         * <p>The integer definition version saved in this request. You can use it as ExpectedVersion for concurrency control in subsequent updates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("SkillVersion")
+        public Integer skillVersion;
+
+        /**
+         * <p>The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check both SkillVersion and PublishedVersion to determine the status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PUBLISHED</p>
+         */
+        @NameInMap("Status")
+        public String status;
 
         /**
          * <p>The visibility level.</p>
@@ -216,6 +252,38 @@ public class UpdateSkillResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public UpdateSkillResponseBodySkill setPublishedVersion(Integer publishedVersion) {
+            this.publishedVersion = publishedVersion;
+            return this;
+        }
+        public Integer getPublishedVersion() {
+            return this.publishedVersion;
+        }
+
+        public UpdateSkillResponseBodySkill setSkillId(String skillId) {
+            this.skillId = skillId;
+            return this;
+        }
+        public String getSkillId() {
+            return this.skillId;
+        }
+
+        public UpdateSkillResponseBodySkill setSkillVersion(Integer skillVersion) {
+            this.skillVersion = skillVersion;
+            return this;
+        }
+        public Integer getSkillVersion() {
+            return this.skillVersion;
+        }
+
+        public UpdateSkillResponseBodySkill setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
         public UpdateSkillResponseBodySkill setVisibility(String visibility) {

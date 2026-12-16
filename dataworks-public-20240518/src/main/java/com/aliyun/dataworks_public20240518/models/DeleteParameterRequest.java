@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteParameterRequest extends TeaModel {
     /**
-     * <p>The ID of the parameter.</p>
+     * <p>The ID of the parameter to delete. You can obtain the ID from the <code>PagingInfo.Parameters[].Id</code> field returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters">ListParameters</a> operation. Before deletion, you must remove task references to this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

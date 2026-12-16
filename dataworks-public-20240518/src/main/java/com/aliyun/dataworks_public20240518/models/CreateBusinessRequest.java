@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateBusinessRequest extends TeaModel {
     /**
-     * <p>The name of the business process. The name must be unique within the same workspace.</p>
+     * <p>The name of the workflow. The name must be unique within the same workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateBusinessRequest extends TeaModel {
     public String businessName;
 
     /**
-     * <p>The description of the business process.</p>
+     * <p>The description of the workflow.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -24,7 +24,7 @@ public class CreateBusinessRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The Alibaba Cloud account ID of the owner of the business process. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and hover over the profile picture in the upper-right corner of the top navigation bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.</p>
+     * <p>The Alibaba Cloud account ID of the workflow owner. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and move the pointer over the profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>1000000000001</p>
@@ -33,7 +33,7 @@ public class CreateBusinessRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to view the ID.</p>
+     * <p>The DataWorks workspace ID. You can find it on the workspace management page in the DataWorks console.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -42,7 +42,7 @@ public class CreateBusinessRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The unique identifier of the DataWorks workspace, which is the English identifier displayed in the workspace switcher at the top of the Data Studio page. You must specify either this parameter or ProjectId to determine the DataWorks workspace on which the API operation is performed.</p>
+     * <p>The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>
@@ -51,11 +51,7 @@ public class CreateBusinessRequest extends TeaModel {
     public String projectIdentifier;
 
     /**
-     * <p>The functional module to which the business process belongs. Valid values:</p>
-     * <ul>
-     * <li>NORMAL: Data Studio.</li>
-     * <li>MANUAL_BIZ: Manual business process.</li>
-     * </ul>
+     * <p>The functional module to which the workflow belongs. Valid values: <code>NORMAL</code> (Data Studio) and <code>MANUAL_BIZ</code> (manual workflow).</p>
      * 
      * <strong>example:</strong>
      * <p>NORMAL</p>

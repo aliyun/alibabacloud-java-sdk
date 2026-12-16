@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadAgentSessionFileShrinkRequest extends TeaModel {
     /**
-     * <p>The JSON-RPC correlation identifier for the current request. The Id in the response returns this value as is to correlate the request and response.</p>
+     * <p>The JSON-RPC correlation ID for the current request. The Id in the response returns this value exactly as passed to correlate the request and response.</p>
      * 
      * <strong>example:</strong>
      * <p>attachment-rpc-001</p>
@@ -23,7 +23,7 @@ public class UploadAgentSessionFileShrinkRequest extends TeaModel {
     public String jsonrpc;
 
     /**
-     * <p>The parameter object for the upload stage. The prepare step issues the upload URL, and the complete step confirms that the file has been written to the target session instance.</p>
+     * <p>The parameter object for the upload stage. The prepare stage issues an upload URL, and the complete stage confirms that the file is written to the target session instance.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Params")

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSkillRequest extends TeaModel {
     /**
-     * <p>The downloadable URL (HTTP or HTTPS) of the bundle.zip file. This parameter and SkillMdOverride are mutually exclusive.</p>
+     * <p>The <strong>download URL of bundle.zip</strong> (HTTP or HTTPS). This parameter and SkillMdOverride are mutually exclusive.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/skill.zip">https://example.com/skill.zip</a></p>
@@ -14,7 +14,7 @@ public class CreateSkillRequest extends TeaModel {
     public String bundleUrl;
 
     /**
-     * <p>The description of the skill.</p>
+     * <p>The <strong>skill description</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>Data analytics skill</p>
@@ -32,7 +32,7 @@ public class CreateSkillRequest extends TeaModel {
     public java.util.Map<String, ?> extra;
 
     /**
-     * <p>The name of the skill. The name must be unique within the current account.</p>
+     * <p>The <strong>skill name</strong>, which must be unique within the current account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,16 @@ public class CreateSkillRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The body of the SKILL.md file. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only the SKILL.md file.</p>
+     * <p>Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If the publication fails, the saved draft is retained and the original error is returned. Call GetSkill to read the data back before retrying.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("PublishImmediately")
+    public Boolean publishImmediately;
+
+    /**
+     * <p>The body of SKILL.md. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only SKILL.md.</p>
      * 
      * <strong>example:</strong>
      * <hr>
@@ -55,7 +64,7 @@ public class CreateSkillRequest extends TeaModel {
     public String skillMdOverride;
 
     /**
-     * <p>The release notes of the version.</p>
+     * <p>The <strong>version note</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>Initial version</p>
@@ -64,7 +73,7 @@ public class CreateSkillRequest extends TeaModel {
     public String versionNote;
 
     /**
-     * <p>The visibility level. Valid values: TENANT: visible within the account. PROJECT: visible to specified projects. USER: visible to specified users.</p>
+     * <p>The <strong>visibility level</strong>. TENANT: visible to the tenant. PROJECT: visible to specified projects. USER: visible to specified users.</p>
      * 
      * <strong>example:</strong>
      * <p>TENANT</p>
@@ -73,7 +82,7 @@ public class CreateSkillRequest extends TeaModel {
     public String visibility;
 
     /**
-     * <p>The visibility scope. Specify the corresponding field based on the value of Visibility.</p>
+     * <p>The visibility scope. The corresponding field is used based on the value of Visibility.</p>
      */
     @NameInMap("VisibilityScope")
     public CreateSkillRequestVisibilityScope visibilityScope;
@@ -115,6 +124,14 @@ public class CreateSkillRequest extends TeaModel {
         return this.name;
     }
 
+    public CreateSkillRequest setPublishImmediately(Boolean publishImmediately) {
+        this.publishImmediately = publishImmediately;
+        return this;
+    }
+    public Boolean getPublishImmediately() {
+        return this.publishImmediately;
+    }
+
     public CreateSkillRequest setSkillMdOverride(String skillMdOverride) {
         this.skillMdOverride = skillMdOverride;
         return this;
@@ -149,13 +166,13 @@ public class CreateSkillRequest extends TeaModel {
 
     public static class CreateSkillRequestVisibilityScope extends TeaModel {
         /**
-         * <p>The IDs of the projects in which the skill is visible. This field takes effect when Visibility is set to PROJECT.</p>
+         * <p>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<String> projectIds;
 
         /**
-         * <p>The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.</p>
+         * <p>The list of visible user IDs. This parameter takes effect when Visibility is set to USER.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;

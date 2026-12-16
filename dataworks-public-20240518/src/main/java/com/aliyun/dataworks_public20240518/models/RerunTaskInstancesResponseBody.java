@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RerunTaskInstancesResponseBody extends TeaModel {
     /**
-     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A1****</p>
@@ -14,7 +14,7 @@ public class RerunTaskInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The results of the batch operation. The structure is a map where the key is the task instance ID and the value is the result information.</p>
+     * <p>The results of the batch operation, with the task instance ID as the key. The Success field in each item indicates whether the rerun operation for the instance succeeded. If the operation fails, you can view the Message field for details.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The instance does not exist.&quot;}}</p>

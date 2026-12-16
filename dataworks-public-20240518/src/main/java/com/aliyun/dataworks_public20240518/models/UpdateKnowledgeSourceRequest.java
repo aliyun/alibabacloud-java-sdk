@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateKnowledgeSourceRequest extends TeaModel {
     /**
-     * <p>The complete configuration for Type=DATA_SOURCE.</p>
+     * <p>The full configuration for Type=DATA_SOURCE.</p>
      */
     @NameInMap("DataSource")
     public UpdateKnowledgeSourceRequestDataSource dataSource;
@@ -20,7 +20,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.</p>
+     * <p>The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.</p>
      */
     @NameInMap("Document")
     public UpdateKnowledgeSourceRequestDocument document;
@@ -45,13 +45,13 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The complete configuration for Type=PROJECT.</p>
+     * <p>The full configuration for Type=PROJECT.</p>
      */
     @NameInMap("Project")
     public UpdateKnowledgeSourceRequestProject project;
 
     /**
-     * <p>The source ID.</p>
+     * <p>The ID of the source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -123,7 +123,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestDataSource extends TeaModel {
         /**
-         * <p>The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
+         * <p>The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -148,7 +148,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestDocumentDingTalk extends TeaModel {
         /**
-         * <p>The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.</p>
+         * <p>The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>
@@ -187,7 +187,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestDocumentFeishu extends TeaModel {
         /**
-         * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+         * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
          * 
          * <strong>example:</strong>
          * <p>app-001</p>
@@ -196,7 +196,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
         public String appId;
 
         /**
-         * <p>The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.</p>
+         * <p>The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>
@@ -243,7 +243,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestDocumentLark extends TeaModel {
         /**
-         * <p>The application ID of Feishu or Lark. This is not the AppSecret.</p>
+         * <p>The ID of the Feishu or Lark application. This is not the AppSecret.</p>
          * 
          * <strong>example:</strong>
          * <p>app-001</p>
@@ -252,7 +252,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
         public String appId;
 
         /**
-         * <p>The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.</p>
+         * <p>The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>
@@ -299,7 +299,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestDocumentWeCom extends TeaModel {
         /**
-         * <p>The WeCom bot ID.</p>
+         * <p>The ID of the WeCom bot.</p>
          * 
          * <strong>example:</strong>
          * <p>bot-001</p>
@@ -308,7 +308,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
         public String botId;
 
         /**
-         * <p>The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.</p>
+         * <p>The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>
@@ -370,7 +370,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
         public java.util.List<String> sourceUrls;
 
         /**
-         * <p>The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.</p>
+         * <p>The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>
@@ -433,7 +433,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestDocument extends TeaModel {
         /**
-         * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.</p>
+         * <p>The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>WECOM</p>
@@ -442,31 +442,31 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
         public String connectorType;
 
         /**
-         * <p>The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.</p>
+         * <p>Present only when the connector type is DingTalk.</p>
          */
         @NameInMap("DingTalk")
         public UpdateKnowledgeSourceRequestDocumentDingTalk dingTalk;
 
         /**
-         * <p>The Feishu configuration. This parameter is present only when the connector type is FEISHU.</p>
+         * <p>Present only when the connector type is Feishu.</p>
          */
         @NameInMap("Feishu")
         public UpdateKnowledgeSourceRequestDocumentFeishu feishu;
 
         /**
-         * <p>The Lark configuration. This parameter is present only when the connector type is LARK.</p>
+         * <p>Present only when the connector type is Lark.</p>
          */
         @NameInMap("Lark")
         public UpdateKnowledgeSourceRequestDocumentLark lark;
 
         /**
-         * <p>The WeCom configuration. This parameter is present only when the connector type is WECOM.</p>
+         * <p>Present only when the connector type is WeCom.</p>
          */
         @NameInMap("WeCom")
         public UpdateKnowledgeSourceRequestDocumentWeCom weCom;
 
         /**
-         * <p>The Yuque configuration. This parameter is present only when the connector type is YUQUE.</p>
+         * <p>Present only when the connector type is Yuque.</p>
          */
         @NameInMap("Yuque")
         public UpdateKnowledgeSourceRequestDocumentYuque yuque;
@@ -528,7 +528,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSourceRequestProject extends TeaModel {
         /**
-         * <p>Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.</p>
+         * <p>Optional. Restricts reads to <code>Dev</code> or <code>Prod</code>. If this field is omitted, the caller still needs authorization to read either environment.</p>
          * 
          * <strong>example:</strong>
          * <p>Prod</p>
@@ -537,7 +537,7 @@ public class UpdateKnowledgeSourceRequest extends TeaModel {
         public String envType;
 
         /**
-         * <p>The DataWorks workspace ID, which is used to locate the source.</p>
+         * <p>The ID of the DataWorks workspace. This field is used to locate the source.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>

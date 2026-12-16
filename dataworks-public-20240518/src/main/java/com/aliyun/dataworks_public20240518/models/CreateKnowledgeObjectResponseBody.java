@@ -90,7 +90,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataContentDocument extends TeaModel {
         /**
-         * <p>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</p>
+         * <p>Required when Text is present. Valid values: MARKDOWN or TEXT.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKDOWN</p>
@@ -99,10 +99,10 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String contentFormat;
 
         /**
-         * <p>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</p>
+         * <p>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</p>
          * 
          * <strong>example:</strong>
-         * <p>Updated full text</p>
+         * <p>Updated full body</p>
          */
         @NameInMap("Text")
         public String text;
@@ -132,7 +132,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields extends TeaModel {
         /**
-         * <p>The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.</p>
+         * <p>The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>BIGINT</p>
@@ -141,7 +141,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String dataType;
 
         /**
-         * <p>The description. This field is editable. Pass an empty string to clear the description.</p>
+         * <p>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -150,7 +150,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
+         * <p>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -191,7 +191,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets extends TeaModel {
         /**
-         * <p>The description. This field is editable. Pass an empty string to clear the description.</p>
+         * <p>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -200,7 +200,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.</p>
+         * <p>The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -215,7 +215,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public java.util.List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields> fields;
 
         /**
-         * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
+         * <p>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -224,7 +224,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.</p>
+         * <p>The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.</p>
          */
         @NameInMap("PrimaryKey")
         public java.util.List<String> primaryKey;
@@ -320,7 +320,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression extends TeaModel {
         /**
-         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.</p>
+         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.</p>
          */
         @NameInMap("Dialects")
         public java.util.List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpressionDialects> dialects;
@@ -342,7 +342,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics extends TeaModel {
         /**
-         * <p>The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.</p>
+         * <p>The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -351,7 +351,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String datasetName;
 
         /**
-         * <p>The description. This field is editable. Pass an empty string to clear the description.</p>
+         * <p>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -360,13 +360,13 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The executable expression. It must include at least one dialect version and is not auto-completed by the model.</p>
+         * <p>The executable expression. It must include at least one dialect version and is not auto-generated by the model.</p>
          */
         @NameInMap("Expression")
         public CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression expression;
 
         /**
-         * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
+         * <p>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -441,7 +441,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String fromField;
 
         /**
-         * <p>The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</p>
+         * <p>The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>id</p>
@@ -474,7 +474,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships extends TeaModel {
         /**
-         * <p>The SemanticDataset.Name of the starting point.</p>
+         * <p>The name of the starting SemanticDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -489,7 +489,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public java.util.List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationshipsJoinKeys> joinKeys;
 
         /**
-         * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
+         * <p>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -498,7 +498,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The SemanticDataset.Name of the ending point.</p>
+         * <p>The name of the destination SemanticDataset.</p>
          * 
          * <strong>example:</strong>
          * <p>customers</p>
@@ -559,7 +559,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public java.util.List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics> metrics;
 
         /**
-         * <p>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.</p>
+         * <p>The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.</p>
          */
         @NameInMap("Relationships")
         public java.util.List<CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships> relationships;
@@ -603,7 +603,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public CreateKnowledgeObjectResponseBodyDataContentDocument document;
 
         /**
-         * <p>The semantic model. This field exists only when Type is set to SEMANTIC_MODEL.</p>
+         * <p>The semantic model structure. This field exists only when Type is set to SEMANTIC_MODEL.</p>
          */
         @NameInMap("SemanticModel")
         public CreateKnowledgeObjectResponseBodyDataContentSemanticModel semanticModel;
@@ -675,7 +675,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
 
     public static class CreateKnowledgeObjectResponseBodyDataSourceReferences extends TeaModel {
         /**
-         * <p>The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.</p>
+         * <p>The source ID registered in the knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.</p>
          * 
          * <strong>example:</strong>
          * <p>src-001</p>
@@ -723,7 +723,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public CreateKnowledgeObjectResponseBodyDataContent content;
 
         /**
-         * <p>The time when the object was first created.</p>
+         * <p>The time when the object was first created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200800000</p>
@@ -732,7 +732,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The description. This field is editable. Pass an empty string to clear the description.</p>
+         * <p>The description of the knowledge object. This field is editable. Pass an empty string to clear the description.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales metrics and policy document</p>
@@ -747,7 +747,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public java.util.List<CreateKnowledgeObjectResponseBodyDataDownloadFiles> downloadFiles;
 
         /**
-         * <p>The temporary download URL for the original uploaded file of the DOCUMENT or the current specification YAML of the SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.</p>
+         * <p>The temporary download URL for the uploaded original file of a DOCUMENT or the current specification YAML of a SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></p>
@@ -756,13 +756,13 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String downloadUrl;
 
         /**
-         * <p>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.</p>
+         * <p>Indicates whether the caller has full editing permissions for the content. The value is true for <code>OWNER</code> and <code>ADMIN</code>, and false for <code>VIEWER</code>. The service checks authorization again for write operations.</p>
          */
         @NameInMap("Editable")
         public Boolean editable;
 
         /**
-         * <p>The validity period of the download URL, in seconds. This field is returned together with DownloadUrl.</p>
+         * <p>The validity period of the download URL in seconds. This field is returned together with DownloadUrl.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -789,7 +789,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.</p>
+         * <p>The ID used to look up the knowledge object. For a semantic model, use the <code>modelId</code> from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.</p>
          * 
          * <strong>example:</strong>
          * <p>obj-document-001</p>
@@ -798,7 +798,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String knowledgeObjectId;
 
         /**
-         * <p>The time when the object was last modified, in milliseconds. This value is used for conditional updates of the DOCUMENT body. This field does not indicate that optimistic locking updates are supported for semantic models.</p>
+         * <p>The time when the object was last modified. The value is a UNIX timestamp in milliseconds. This value is used for conditional updates of DOCUMENT content. This field does not indicate that optimistic locking updates are supported for semantic models.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200800000</p>
@@ -807,7 +807,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public Long modifyTime;
 
         /**
-         * <p>The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
+         * <p>The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.</p>
          * 
          * <strong>example:</strong>
          * <p>Business description</p>
@@ -816,7 +816,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body.</p>
+         * <p>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited content.</p>
          * 
          * <strong>example:</strong>
          * <p>10240</p>
@@ -831,7 +831,7 @@ public class CreateKnowledgeObjectResponseBody extends TeaModel {
         public java.util.List<CreateKnowledgeObjectResponseBodyDataSourceReferences> sourceReferences;
 
         /**
-         * <p>The object type. The value is fixed to DOCUMENT.</p>
+         * <p>The type of the knowledge object. The value is fixed to DOCUMENT.</p>
          * 
          * <strong>example:</strong>
          * <p>DOCUMENT</p>

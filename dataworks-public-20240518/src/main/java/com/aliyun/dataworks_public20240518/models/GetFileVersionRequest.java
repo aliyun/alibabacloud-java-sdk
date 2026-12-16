@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetFileVersionRequest extends TeaModel {
     /**
-     * <p>The ID of the file. You can call <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> to query the file ID.</p>
+     * <p>The ID of the file. You can call the <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> operation to query the ID of the file.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetFileVersionRequest extends TeaModel {
     public Long fileId;
 
     /**
-     * <p>The version of the file to query.</p>
+     * <p>The file version to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetFileVersionRequest extends TeaModel {
     public Integer fileVersion;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can click the small wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.</p>
+     * <p>The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.</p>
      * 
      * <strong>example:</strong>
      * <p>1000011</p>
@@ -34,8 +34,8 @@ public class GetFileVersionRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The unique identifier of the DataWorks workspace, which is the English identifier displayed at the top of the Data Studio page for switching workspaces.</p>
-     * <p>You must set either this parameter or ProjectId to determine the DataWorks workspace for this API call.</p>
+     * <p>The unique identifier of the DataWorks workspace. It is the English identifier displayed when you switch workspaces at the top of the DataStudio page.</p>
+     * <p>You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>

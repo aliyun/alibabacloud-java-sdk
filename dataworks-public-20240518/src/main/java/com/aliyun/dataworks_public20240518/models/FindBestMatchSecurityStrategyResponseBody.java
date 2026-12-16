@@ -93,7 +93,7 @@ public class FindBestMatchSecurityStrategyResponseBody extends TeaModel {
         public String displayNameEn;
 
         /**
-         * <p>Indicates whether the control item is <strong>enabled</strong>.</p>
+         * <p><strong>Indicates whether</strong> the control item is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -147,7 +147,7 @@ public class FindBestMatchSecurityStrategyResponseBody extends TeaModel {
         public java.util.List<Integer> standardEditionIntervalValue;
 
         /**
-         * <p>The <strong>user-configured value. The data type depends on the ControllerValueType</strong>.</p>
+         * <p>The <strong>user-configured value</strong>. The data type depends on ControllerValueType.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -313,7 +313,7 @@ public class FindBestMatchSecurityStrategyResponseBody extends TeaModel {
          * <p>The <strong>display name</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>Data Analysis</p>
+         * <p>DataAnalysis</p>
          */
         @NameInMap("DisplayName")
         public String displayName;
@@ -346,7 +346,7 @@ public class FindBestMatchSecurityStrategyResponseBody extends TeaModel {
         public String systemPolicyDisplayName;
 
         /**
-         * <p>The system policy name. If this parameter is not empty, automatic creation of a default policy is triggered.</p>
+         * <p>The system policy name. If this parameter is not empty, automatic creation of a default policy is performed.</p>
          * 
          * <strong>example:</strong>
          * <p>SYSTEM_GENERATE_DEFAULT_DATA_QUERY</p>
@@ -489,13 +489,13 @@ public class FindBestMatchSecurityStrategyResponseBody extends TeaModel {
          * <p>The <strong>policy description</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>Controls the security behavior of query results in the Data Analysis module</p>
+         * <p>Controls the security behavior of query results in the DataAnalysis module</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>Indicates whether the policy is <strong>enabled</strong>.</p>
+         * <p><strong>Indicates whether</strong> the policy is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -516,7 +516,7 @@ public class FindBestMatchSecurityStrategyResponseBody extends TeaModel {
          * <p>The <strong>policy name</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>Default Data Analysis policy</p>
+         * <p>Default DataAnalysis policy</p>
          */
         @NameInMap("Name")
         public String name;

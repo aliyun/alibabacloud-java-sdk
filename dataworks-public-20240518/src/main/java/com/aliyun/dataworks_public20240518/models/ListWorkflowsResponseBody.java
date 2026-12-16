@@ -11,7 +11,7 @@ public class ListWorkflowsResponseBody extends TeaModel {
     public ListWorkflowsResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A17XXXX</p>
@@ -94,7 +94,7 @@ public class ListWorkflowsResponseBody extends TeaModel {
 
         /**
          * <p>The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.</p>
-         * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+         * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>9999-01-01 00:00:00</code>. This example does not include a time zone identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>9999-01-01 00:00:00</p>
@@ -103,7 +103,7 @@ public class ListWorkflowsResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
+         * <p>The running mode of the workflow when it is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:</p>
          * <ul>
          * <li>Pause: Paused.</li>
          * <li>Skip: Dry run.</li>
@@ -117,8 +117,8 @@ public class ListWorkflowsResponseBody extends TeaModel {
         public String recurrence;
 
         /**
-         * <p>The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.</p>
-         * <p>The format is <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example does not include a time zone identifier.</p>
+         * <p>The time when the periodic trigger becomes active. This field applies only when <code>Type</code> is set to <code>Scheduler</code>.</p>
+         * <p>Use the format <code>yyyy-MM-dd HH:mm:ss</code>, such as <code>1970-01-01 00:00:00</code>. The example contains no time zone identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>1970-01-01 00:00:00</p>
@@ -188,7 +188,7 @@ public class ListWorkflowsResponseBody extends TeaModel {
 
     public static class ListWorkflowsResponseBodyPagingInfoWorkflows extends TeaModel {
         /**
-         * <p>The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.</p>
+         * <p>The client unique code of the workflow. This code is used to implement asynchronous processing and idempotence. If you do not specify this code when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this code when updating or deleting a resource, it must match the client unique code used during creation.</p>
          * 
          * <strong>example:</strong>
          * <p>Workflow_0bc5213917368545132902xxxxxxxx</p>
@@ -302,7 +302,7 @@ public class ListWorkflowsResponseBody extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The task tags.</p>
+         * <p>The node tags.</p>
          */
         @NameInMap("Tags")
         public java.util.List<ListWorkflowsResponseBodyPagingInfoWorkflowsTags> tags;

@@ -14,7 +14,7 @@ public class SubmitFileRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The file ID. You can call the <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> operation to obtain the ID.</p>
+     * <p>The ID of the file. You can call the <a href="https://help.aliyun.com/document_detail/173942.html">ListFiles</a> operation to query the ID of the file.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class SubmitFileRequest extends TeaModel {
     public Long fileId;
 
     /**
-     * <p>The DataWorks workspace ID. You can log on to the DataWorks console and go to the workspace configuration page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace on which the API operation is performed.</p>
      * 
      * <strong>example:</strong>
      * <p>100001</p>
@@ -33,7 +33,7 @@ public class SubmitFileRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The name of the DataWorks workspace. You can log on to the DataWorks console and go to the workspace configuration page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.</p>
+     * <p>The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace on which the API operation is performed.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>
@@ -42,12 +42,10 @@ public class SubmitFileRequest extends TeaModel {
     public String projectIdentifier;
 
     /**
-     * <p>Whether to skip the pre-deployment check after the file is submitted:</p>
+     * <p>Specifies whether to skip the pre-publish check after the file is submitted. Valid values:</p>
      * <ul>
-     * <li><p>false: Do not skip. After the file is submitted, the system automatically triggers the pre-deployment check. The file becomes available for deployment only after the check is passed.</p>
-     * </li>
-     * <li><p>true: Skip. After the file is submitted, the system does not trigger the pre-deployment check. The file can proceed directly to deployment.</p>
-     * </li>
+     * <li>false: Does not skip the check. After the file is submitted, the pre-publish check is automatically triggered. The file enters the publishable state only after it passes the check.</li>
+     * <li>true: Skips the check. After the file is submitted, the pre-publish check is not triggered, and the file can directly enter the publishing process.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class StartWorkflowInstancesShrinkRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The list of workflow instance IDs.</p>
+     * <p>The IDs of the workflow instances to start. You can obtain the IDs from the <code>PagingInfo.WorkflowInstances[].Id</code> field in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowInstances">ListWorkflowInstances</a> operation.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Ids")

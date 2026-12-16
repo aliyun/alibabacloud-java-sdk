@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFoldersResponseBody extends TeaModel {
     /**
-     * <p>The list of folders that meet the specified conditions.</p>
+     * <p>The list of folders that meet the query conditions.</p>
      */
     @NameInMap("Data")
     public ListFoldersResponseBodyData data;
@@ -38,7 +38,7 @@ public class ListFoldersResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. You can use the ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0000-ABCD-****</p>

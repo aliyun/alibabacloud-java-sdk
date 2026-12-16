@@ -8,13 +8,13 @@ public class UpdateDataQualityAlertRuleShrinkRequest extends TeaModel {
      * <p>The alert condition of the data quality monitoring alert rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>results.any { r -&gt; r.status == \&quot;fail\&quot; &amp;&amp; r.rule.severity == \&quot;High\&quot; }</p>
+     * <p>results.any { r -&gt; r.status == &quot;fail&quot; &amp;&amp; r.rule.severity == &quot;High&quot; }</p>
      */
     @NameInMap("Condition")
     public String condition;
 
     /**
-     * <p>The ID of the alert rule.</p>
+     * <p>The ID of the data quality monitoring alert rule. You can obtain the ID from the <code>PageInfo.DataQualityAlertRules[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules">ListDataQualityAlertRules</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>105412</p>
@@ -29,7 +29,7 @@ public class UpdateDataQualityAlertRuleShrinkRequest extends TeaModel {
     public String notificationShrink;
 
     /**
-     * <p>The ID of the project.</p>
+     * <p>The ID of the DataWorks workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

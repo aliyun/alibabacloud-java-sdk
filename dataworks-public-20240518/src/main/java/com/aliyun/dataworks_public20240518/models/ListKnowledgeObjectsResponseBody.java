@@ -107,7 +107,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjectsContentDocument extends TeaModel {
         /**
-         * <p>The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.</p>
+         * <p>The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKDOWN</p>
@@ -116,10 +116,10 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String contentFormat;
 
         /**
-         * <p>The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.</p>
+         * <p>The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.</p>
          * 
          * <strong>example:</strong>
-         * <p>Updated full body text</p>
+         * <p>Updated full text</p>
          */
         @NameInMap("Text")
         public String text;
@@ -217,7 +217,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The metadata entity ID returned by Data Map. Clients must pass this value as is and must not concatenate it.</p>
+         * <p>The metadata entity ID returned by Data Map. Clients must pass this value as-is and must not concatenate it.</p>
          * 
          * <strong>example:</strong>
          * <p>maxcompute-table:::project_name:schema_name:table_name</p>
@@ -337,7 +337,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpression extends TeaModel {
         /**
-         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects are not duplicated.</p>
+         * <p>The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.</p>
          */
         @NameInMap("Dialects")
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpressionDialects> dialects;
@@ -359,7 +359,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics extends TeaModel {
         /**
-         * <p>The name of the semantic dataset to which the metric belongs. This value must be locatable in the Datasets of the current model.</p>
+         * <p>The name of the semantic dataset to which the metric belongs. This name must be locatable in the Datasets of the current model.</p>
          * 
          * <strong>example:</strong>
          * <p>orders</p>
@@ -500,7 +500,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String fromDataset;
 
         /**
-         * <p>The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired one by one.</p>
+         * <p>The equi-join key pairs for the fields at both ends of the relationship. For composite relationships, fields are paired one by one.</p>
          */
         @NameInMap("JoinKeys")
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationshipsJoinKeys> joinKeys;
@@ -564,19 +564,19 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModel extends TeaModel {
         /**
-         * <p>The logical datasets included in the model. An empty array is returned if no public datasets are available.</p>
+         * <p>The logical datasets contained in the model. An empty array is returned if no public datasets are available.</p>
          */
         @NameInMap("Datasets")
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelDatasets> datasets;
 
         /**
-         * <p>The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.</p>
+         * <p>The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.</p>
          */
         @NameInMap("Metrics")
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics> metrics;
 
         /**
-         * <p>The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships are available. Relationships are not inferred from graph paths.</p>
+         * <p>The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not inferred from graph paths.</p>
          */
         @NameInMap("Relationships")
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationships> relationships;
@@ -650,7 +650,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles extends TeaModel {
         /**
-         * <p>The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.</p>
+         * <p>The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></p>
@@ -692,7 +692,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences extends TeaModel {
         /**
-         * <p>The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.</p>
+         * <p>The ID of the knowledge source registered in the current knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.</p>
          * 
          * <strong>example:</strong>
          * <p>src-001</p>
@@ -734,13 +734,13 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
 
     public static class ListKnowledgeObjectsResponseBodyDataObjects extends TeaModel {
         /**
-         * <p>The typed content of the knowledge object. The semantic model content or document content is returned based on the Type.</p>
+         * <p>The typed content of the knowledge object. Returns semantic model content or document content based on the Type.</p>
          */
         @NameInMap("Content")
         public ListKnowledgeObjectsResponseBodyDataObjectsContent content;
 
         /**
-         * <p>The time when the object was first created.</p>
+         * <p>The time when the object was first created, in Unix milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200800000</p>
@@ -764,7 +764,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles> downloadFiles;
 
         /**
-         * <p>The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.</p>
+         * <p>The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.invalid/short-lived-result-download">https://example.invalid/short-lived-result-download</a></p>
@@ -773,13 +773,13 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String downloadUrl;
 
         /**
-         * <p>Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.</p>
+         * <p>Indicates whether the caller has full editing permissions for the content. The value is true for <code>OWNER</code> and <code>ADMIN</code>, and false for <code>VIEWER</code>. The service checks authorization again for write operations.</p>
          */
         @NameInMap("Editable")
         public Boolean editable;
 
         /**
-         * <p>The validity period of the knowledge object download URL in seconds. The current value is 300 seconds.</p>
+         * <p>The validity period of the download URL for the knowledge object, in seconds. The current value is 300 seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -797,7 +797,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The knowledge base to which the object belongs.</p>
+         * <p>The ID of the knowledge base to which the object belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -806,7 +806,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.</p>
+         * <p>The ID used to look up the knowledge object. For a semantic model, use the <code>modelId</code> from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.</p>
          * 
          * <strong>example:</strong>
          * <p>obj-001</p>
@@ -815,7 +815,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String knowledgeObjectId;
 
         /**
-         * <p>The time when the current content was last updated.</p>
+         * <p>The time when the current content was last updated, in Unix milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790200800000</p>
@@ -833,7 +833,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body text.</p>
+         * <p>The size of the original uploaded file in bytes. This field is read-only and does not represent the length of the edited text.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -848,7 +848,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public java.util.List<ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences> sourceReferences;
 
         /**
-         * <p>The knowledge object type. The current values are SEMANTIC_MODEL and DOCUMENT. More types may be added in the future.</p>
+         * <p>The type of the object. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible in the future.</p>
          * 
          * <strong>example:</strong>
          * <p>DOCUMENT</p>
@@ -857,7 +857,7 @@ public class ListKnowledgeObjectsResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.</p>
+         * <p>The current version of the semantic model being read. Pass this value when updating content. The version can be edited in place.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

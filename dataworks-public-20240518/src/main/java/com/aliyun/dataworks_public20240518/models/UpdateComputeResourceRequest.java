@@ -23,7 +23,8 @@ public class UpdateComputeResourceRequest extends TeaModel {
     public String connectionProperties;
 
     /**
-     * <p>The category of the added compute resource. Different types have different subtypes, which correspond to different parameter schema constraints. Examples: InstanceMode for instance mode and UrlMode for connection string mode.</p>
+     * <p>The connection configuration mode of the compute resource. This parameter is required when you call this operation. Select a supported mode based on the compute resource type, such as <code>InstanceMode</code> (instance mode), <code>UrlMode</code> (connection string mode), or <code>CdhMode</code> (CDH mode), and specify <code>ConnectionProperties</code> based on the selected mode.</p>
+     * <p>To use an existing connection mode, call <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetComputeResource">GetComputeResource</a> with the same <code>ProjectId</code> and compute resource <code>Id</code> to obtain the value of <code>ComputeResource.ConnectionPropertiesMode</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>InstanceMode</p>

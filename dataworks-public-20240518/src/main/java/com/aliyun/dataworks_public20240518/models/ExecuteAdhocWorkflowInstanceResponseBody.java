@@ -14,7 +14,7 @@ public class ExecuteAdhocWorkflowInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The workflow instance ID.</p>
+     * <p>The ID of the temporary workflow instance created by this execution. You can pass this ID to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance">GetWorkflowInstance</a> to query the instance details.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>

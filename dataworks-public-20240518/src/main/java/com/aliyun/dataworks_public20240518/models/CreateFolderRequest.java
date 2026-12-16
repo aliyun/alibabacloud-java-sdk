@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFolderRequest extends TeaModel {
     /**
-     * <p>The path of the folder.</p>
+     * <p>The full path of the folder to be created, separated by forward slashes (<code>/</code>). When you create a subfolder under a category directory in a business flow, you can call the <code>ListFolders</code> operation of the same version to query existing directories in the same workspace. Use the returned <code>Data.Folders[].FolderPath</code> as the parent directory path, and append a forward slash (<code>/</code>) and the new folder name. Example: <code>Business_process/System_Data/MaxCompute/import_layer</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateFolderRequest extends TeaModel {
     public String folderPath;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can obtain the workspace ID from the workspace configuration page in the DataWorks console. Either this parameter or <strong>ProjectIdentifier</strong> must be specified to determine which DataWorks workspace this API call operates on.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the <strong>ProjectIdentifier</strong> parameter to determine the DataWorks workspace for the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -24,7 +24,7 @@ public class CreateFolderRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The name of the DataWorks workspace. You can obtain the workspace name from the workspace configuration page in the DataWorks console. Either this parameter or <strong>ProjectId</strong> must be specified to determine which DataWorks workspace this API call operates on.</p>
+     * <p>The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the <strong>ProjectId</strong> parameter to determine the DataWorks workspace for the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>dw_project</p>

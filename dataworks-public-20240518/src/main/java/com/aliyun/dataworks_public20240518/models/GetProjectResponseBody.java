@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetProjectResponseBody extends TeaModel {
     /**
-     * <p>The details of the workspace.</p>
+     * <p>The workspace details.</p>
      */
     @NameInMap("Project")
     public GetProjectResponseBodyProject project;
 
     /**
-     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>22C97E95-F023-56B5-8852-B1A77A1****</p>
@@ -99,7 +99,7 @@ public class GetProjectResponseBody extends TeaModel {
         public java.util.List<GetProjectResponseBodyProjectAliyunResourceTags> aliyunResourceTags;
 
         /**
-         * <p>The description of the workspace.</p>
+         * <p>The workspace description.</p>
          * 
          * <strong>example:</strong>
          * <p>Financial analysis group project data development</p>
@@ -108,9 +108,9 @@ public class GetProjectResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the development environment is enabled. Valid values:</p>
+         * <p>Specifies whether the development environment is enabled. Valid values:</p>
          * <ul>
-         * <li><p>true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.</p>
+         * <li><p>true: The development environment is enabled for the workspace. This supports isolation between the development and production environments.</p>
          * </li>
          * <li><p>false: Only the production environment is used.</p>
          * </li>
@@ -123,7 +123,7 @@ public class GetProjectResponseBody extends TeaModel {
         public Boolean devEnvironmentEnabled;
 
         /**
-         * <p>Indicates whether the development role is disabled. Valid values:</p>
+         * <p>Specifies whether the development role is disabled. Valid values:</p>
          * <ul>
          * <li><p>false: The development role is enabled.</p>
          * </li>
@@ -150,7 +150,7 @@ public class GetProjectResponseBody extends TeaModel {
          * <p>The workspace ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>28477242</p>
+         * <p>123456</p>
          */
         @NameInMap("Id")
         public Long id;
@@ -174,9 +174,9 @@ public class GetProjectResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>Indicates whether PAI task scheduling is enabled. Valid values:</p>
+         * <p>Specifies whether Machine Learning Platform for AI (PAI) task scheduling is enabled. Valid values:</p>
          * <ul>
-         * <li><p>true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.</p>
+         * <li><p>true: PAI task scheduling is enabled. You can create PAI nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.</p>
          * </li>
          * <li><p>false: PAI task scheduling is disabled.</p>
          * </li>
@@ -193,13 +193,13 @@ public class GetProjectResponseBody extends TeaModel {
          * <ul>
          * <li>Available: The workspace is running normally.</li>
          * <li>Initializing: The workspace is being initialized.</li>
-         * <li>InitFailed: The workspace failed to be initialized.</li>
+         * <li>InitFailed: The workspace initialization failed.</li>
          * <li>Forbidden: The workspace is manually disabled.</li>
          * <li>Deleting: The workspace is being deleted.</li>
-         * <li>DeleteFailed: The workspace failed to be deleted.</li>
-         * <li>Frozen: The workspace is frozen due to overdue payment.</li>
+         * <li>DeleteFailed: The workspace deletion failed.</li>
+         * <li>Frozen: The workspace is frozen due to an overdue payment.</li>
          * <li>Updating: The workspace is being updated.</li>
-         * <li>UpdateFailed: The workspace failed to be updated.</li>
+         * <li>UpdateFailed: The workspace update failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

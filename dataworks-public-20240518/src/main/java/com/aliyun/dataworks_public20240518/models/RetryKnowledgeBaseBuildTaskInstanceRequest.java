@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetryKnowledgeBaseBuildTaskInstanceRequest extends TeaModel {
     /**
-     * <p>The idempotency key for the retry operation. Keep the original value when you resend the same request, and use a new token when you initiate another retry.</p>
+     * <p>The idempotency token for this retry operation. To resend the same request, reuse the token. For a new retry, use a new token.</p>
      * 
      * <strong>example:</strong>
      * <p>retry-001</p>
@@ -14,7 +14,7 @@ public class RetryKnowledgeBaseBuildTaskInstanceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the knowledge base.</p>
+     * <p>The ID of the associated knowledge base.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

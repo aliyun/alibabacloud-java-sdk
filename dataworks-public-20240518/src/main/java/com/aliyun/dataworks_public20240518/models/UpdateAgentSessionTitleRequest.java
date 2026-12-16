@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAgentSessionTitleRequest extends TeaModel {
     /**
-     * <p>The JSON-RPC correlation ID for the current request. It is specified by the caller and used to correlate the request and response.</p>
+     * <p>The JSON-RPC correlation ID for the current request. This ID is specified by the caller and used to associate the request with the response.</p>
      * 
      * <strong>example:</strong>
      * <p>updateagentsessiontitle-rpc-001</p>
@@ -14,7 +14,7 @@ public class UpdateAgentSessionTitleRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The JSON-RPC protocol version. Set the value to 2.0.</p>
+     * <p>The JSON-RPC protocol version. Valid value: 2.0.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0</p>
@@ -69,7 +69,7 @@ public class UpdateAgentSessionTitleRequest extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The new title. The length must be 1 to 512 characters after leading and trailing whitespaces are removed.</p>
+         * <p>The new title. The length must be 1 to 512 characters after leading and trailing whitespace is removed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

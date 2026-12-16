@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTaskInstanceLogRequest extends TeaModel {
     /**
-     * <p>The instance ID.</p>
+     * <p>The ID of the task instance. You can obtain the ID from the <code>PagingInfo.TaskInstances[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetTaskInstanceLogRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The sequence number of an instance run. Minimum value: 1. By default, the latest run is used.</p>
+     * <p>The sequence number of the run to query. The value starts from <code>1</code>. You can call the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances">ListTaskInstances</a> operation by specifying the instance <code>Id</code> and obtain the sequence number from the <code>PagingInfo.TaskInstances[].RunNumber</code> parameter in the response. By default, the most recent run is queried.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
