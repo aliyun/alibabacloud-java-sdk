@@ -20,6 +20,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("ap-northeast-2", "metrics.ap-northeast-2.aliyuncs.com"),
             new TeaPair("ap-northeast-1", "metrics.ap-northeast-1.aliyuncs.com"),
             new TeaPair("ap-southeast-1", "metrics.ap-southeast-1.aliyuncs.com"),
+            new TeaPair("ap-southeast-2", "metrics.ap-southeast-2.aliyuncs.com"),
             new TeaPair("ap-southeast-3", "metrics.ap-southeast-3.aliyuncs.com"),
             new TeaPair("ap-southeast-5", "metrics.ap-southeast-5.aliyuncs.com"),
             new TeaPair("ap-southeast-6", "metrics.ap-southeast-6.aliyuncs.com"),
@@ -32,6 +33,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-shanghai", "metrics.cn-shanghai.aliyuncs.com"),
             new TeaPair("cn-hongkong", "metrics.cn-hongkong.aliyuncs.com"),
             new TeaPair("cn-shenzhen", "metrics.cn-shenzhen.aliyuncs.com"),
+            new TeaPair("cn-nanjing", "metrics.cn-nanjing.aliyuncs.com"),
+            new TeaPair("cn-fuzhou", "metrics.cn-fuzhou.aliyuncs.com"),
             new TeaPair("cn-chengdu", "metrics.cn-chengdu.aliyuncs.com"),
             new TeaPair("cn-guangzhou", "metrics.cn-guangzhou.aliyuncs.com"),
             new TeaPair("cn-huhehaote", "metrics.cn-huhehaote.aliyuncs.com"),
@@ -39,8 +42,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("us-southeast-1", "metrics.us-southeast-1.aliyuncs.com"),
             new TeaPair("eu-west-1", "metrics.eu-west-1.aliyuncs.com"),
             new TeaPair("eu-west-2", "metrics.eu-west-2.aliyuncs.com"),
+            new TeaPair("eu-west-3", "metrics.eu-west-3.aliyuncs.com"),
             new TeaPair("eu-central-1", "metrics.eu-central-1.aliyuncs.com"),
             new TeaPair("us-east-1", "metrics.us-east-1.aliyuncs.com"),
+            new TeaPair("sa-east-1", "metrics.sa-east-1.aliyuncs.com"),
             new TeaPair("us-west-1", "metrics.us-west-1.aliyuncs.com"),
             new TeaPair("na-south-1", "metrics.na-south-1.aliyuncs.com"),
             new TeaPair("me-east-1", "metrics.me-east-1.aliyuncs.com"),
@@ -1971,7 +1976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporteroutput</p>
+     * <p>Deletes a monitoring data export configuration.</p>
      * 
      * @deprecated OpenAPI DeleteExporterOutput is deprecated
      * 
@@ -2007,7 +2012,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporteroutput</p>
+     * <p>Deletes a monitoring data export configuration.</p>
      * 
      * @deprecated OpenAPI DeleteExporterOutput is deprecated
      * 
@@ -2819,7 +2824,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
+     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a specified process monitoring task on a specified host.</p>
@@ -2862,7 +2867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
+     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a specified process monitoring task on a specified host.</p>
@@ -4161,7 +4166,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporteroutput</p>
+     * <p>Queries the monitoring data export list.</p>
      * 
      * @deprecated OpenAPI DescribeExporterOutputList is deprecated
      * 
@@ -4201,7 +4206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporteroutput</p>
+     * <p>Queries the monitoring data export list.</p>
      * 
      * @deprecated OpenAPI DescribeExporterOutputList is deprecated
      * 
@@ -4217,7 +4222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <code>Rule_01</code> and the ID is <code>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</code>.</p>
+     * <p>This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named <code>Rule_01</code> with the ID <code>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of data export rules.</p>
@@ -4260,7 +4265,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <code>Rule_01</code> and the ID is <code>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</code>.</p>
+     * <p>This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named <code>Rule_01</code> with the ID <code>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of data export rules.</p>
@@ -5687,6 +5692,43 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeMetricTopResponse describeMetricTop(DescribeMetricTopRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeMetricTopWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries all metric units.</p>
+     * 
+     * @param request DescribeMetricUnitListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeMetricUnitListResponse
+     */
+    public DescribeMetricUnitListResponse describeMetricUnitListWithOptions(DescribeMetricUnitListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeMetricUnitList"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeMetricUnitListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries all metric units.</p>
+     * 
+     * @param request DescribeMetricUnitListRequest
+     * @return DescribeMetricUnitListResponse
+     */
+    public DescribeMetricUnitListResponse describeMetricUnitList(DescribeMetricUnitListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeMetricUnitListWithOptions(request, runtime);
     }
 
     /**
@@ -9467,7 +9509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the PutExporterRule API operation to create or modify data export rules.</p>
+     * <p>Invokes the PutExporterRule operation to create or modify export rules.</p>
      * 
      * @deprecated OpenAPI PutExporterRule is deprecated
      * 
@@ -9523,7 +9565,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the PutExporterRule API operation to create or modify data export rules.</p>
+     * <p>Invokes the PutExporterRule operation to create or modify export rules.</p>
      * 
      * @deprecated OpenAPI PutExporterRule is deprecated
      * 

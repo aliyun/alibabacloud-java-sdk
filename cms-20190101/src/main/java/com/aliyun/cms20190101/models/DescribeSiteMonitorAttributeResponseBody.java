@@ -1896,6 +1896,12 @@ public class DescribeSiteMonitorAttributeResponseBody extends TeaModel {
         public DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonSteps steps;
 
         /**
+         * <p>Specifies whether page elements are allowed to fail to load. Valid values:</p>
+         * <ul>
+         * <li><code>false</code>: Page elements are allowed to fail to load.</li>
+         * <li><code>true</code>: Page elements are not allowed to fail to load.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
