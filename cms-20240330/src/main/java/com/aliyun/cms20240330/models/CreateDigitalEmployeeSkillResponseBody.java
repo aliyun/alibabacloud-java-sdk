@@ -14,7 +14,7 @@ public class CreateDigitalEmployeeSkillResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The skill name.</p>
+     * <p>The name of the skill.</p>
      * 
      * <strong>example:</strong>
      * <p>skill</p>

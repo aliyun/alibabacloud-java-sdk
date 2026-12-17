@@ -14,7 +14,7 @@ public class CreateIntegrationPolicyResponseBody extends TeaModel {
     public Boolean created;
 
     /**
-     * <p>The policy.</p>
+     * <p>The uploaded policy.</p>
      */
     @NameInMap("policy")
     public CreateIntegrationPolicyResponseBodyPolicy policy;
@@ -95,7 +95,7 @@ public class CreateIntegrationPolicyResponseBody extends TeaModel {
         public String policyType;
 
         /**
-         * <p>The region ID.</p>
+         * <p>The region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-heyuan</p>

@@ -40,7 +40,7 @@ public class UpdateDigitalEmployeeSkillRequest extends TeaModel {
     public java.util.List<UpdateDigitalEmployeeSkillRequestFiles> files;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>remark</p>

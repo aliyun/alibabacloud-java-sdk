@@ -11,7 +11,7 @@ public class CreateNotifyStrategyRequest extends TeaModel {
     public NotifyStrategyForModify body;
 
     /**
-     * <p>The name of the workspace.</p>
+     * <p>The workspace name.</p>
      * 
      * <strong>example:</strong>
      * <p>workspace-test</p>

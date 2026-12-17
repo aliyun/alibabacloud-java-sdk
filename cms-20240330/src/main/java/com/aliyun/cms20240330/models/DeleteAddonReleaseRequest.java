@@ -5,13 +5,22 @@ import com.aliyun.tea.*;
 
 public class DeleteAddonReleaseRequest extends TeaModel {
     /**
-     * <p>The addon name. If AddonName is specified, the ReleaseName parameter is ignored and all AddonRelease instances that belong to the same addon are uninstalled in a batch.</p>
+     * <p>The Addon name. When AddonName is specified, the ReleaseName parameter is ignored, and all AddonReleases belonging to the same Addon are uninstalled in bulk.</p>
      * 
      * <strong>example:</strong>
      * <p>cs-gpu</p>
      */
     @NameInMap("addonName")
     public String addonName;
+
+    /**
+     * <p>Specifies whether to perform only pre-checks. Default value: false. If set to true, parameter, permission, and resource read checks are performed, but the Release or associated resources are not deleted, no data is written to the business database, and no uninstallation task is delivered. Deletion is not executed even if force is set to true. If this parameter is not specified or is set to false, the normal process is executed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("dryRun")
+    public Boolean dryRun;
 
     /**
      * <p>Specifies whether to force delete the addon release. Default value: false.</p>
@@ -43,6 +52,14 @@ public class DeleteAddonReleaseRequest extends TeaModel {
     }
     public String getAddonName() {
         return this.addonName;
+    }
+
+    public DeleteAddonReleaseRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     @Deprecated

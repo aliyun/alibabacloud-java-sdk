@@ -25,7 +25,7 @@ public class ListWorkspaceAddonReleasesRequest extends TeaModel {
     public String envType;
 
     /**
-     * <p>The maximum number of releases to return per page. If this parameter is omitted or set to 0, the default value 100 is used. The maximum value is 1000.</p>
+     * <p>The maximum number of releases to return on each page. If this parameter is omitted or set to 0, the default value 100 is used. The maximum value is 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -34,7 +34,7 @@ public class ListWorkspaceAddonReleasesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the nextToken value returned from the previous page. An empty response indicates that no more pages are available. The example shows the format only. Do not construct the token manually.</p>
+     * <p>The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the nextToken value returned from the previous page. An empty response indicates that no more pages are available. The example only shows the format. Do not construct the token manually.</p>
      * 
      * <strong>example:</strong>
      * <p>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w</p>

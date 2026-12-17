@@ -5,13 +5,22 @@ import com.aliyun.tea.*;
 
 public class CreateIntegrationPolicyRequest extends TeaModel {
     /**
-     * <p>The policy creation version. Valid values: v1 and v2. If you do not specify this parameter or leave it empty, v2 is used. If you specify v1, a v1-compatible environment is created for ECS and Cloud.</p>
+     * <p>The policy creation version. Valid values: v1 and v2. If this parameter is not specified or is left empty, v2 is used. If v1 is specified, a v1-compatible environment is created for ECS and Cloud.</p>
      * 
      * <strong>example:</strong>
      * <p>v2</p>
      */
     @NameInMap("apiVersion")
     public String apiVersion;
+
+    /**
+     * <p>Specifies whether to perform only pre-checks. Default value: false. If this parameter is set to true, parameter, permission, and resource read checks are retained, but no policy or dependent resources are created, no data is written to the business database, and no asynchronous tasks are submitted. If this parameter is not specified or is set to false, the normal process is executed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("dryRun")
+    public Boolean dryRun;
 
     /**
      * <p>The entity group used to create the policy. You can quickly create the policy by using the entity group. The clusterId and vpcId parameters are independent of each other.</p>
@@ -29,7 +38,7 @@ public class CreateIntegrationPolicyRequest extends TeaModel {
     public String policyName;
 
     /**
-     * <p>The policy type, such as CS, ECS, or Cloud.</p>
+     * <p>The policy type. Valid values: CS, ECS, and Cloud.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +63,7 @@ public class CreateIntegrationPolicyRequest extends TeaModel {
     public java.util.List<CreateIntegrationPolicyRequestTags> tags;
 
     /**
-     * <p>The workspace. If you do not specify this parameter, a default workspace is created or used.</p>
+     * <p>The workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>prometheus</p>
@@ -73,6 +82,14 @@ public class CreateIntegrationPolicyRequest extends TeaModel {
     }
     public String getApiVersion() {
         return this.apiVersion;
+    }
+
+    public CreateIntegrationPolicyRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public CreateIntegrationPolicyRequest setEntityGroup(CreateIntegrationPolicyRequestEntityGroup entityGroup) {
@@ -152,7 +169,7 @@ public class CreateIntegrationPolicyRequest extends TeaModel {
         public String clusterNamespace;
 
         /**
-         * <p>Specifies whether to disable unique policy binding. If this feature is enabled, you can create multiple policies for a single container cluster.</p>
+         * <p>Specifies whether to disable the unique binding of the policy. If this parameter is set to true, you can create multiple policies for a single container cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -252,7 +269,7 @@ public class CreateIntegrationPolicyRequest extends TeaModel {
 
     public static class CreateIntegrationPolicyRequestTags extends TeaModel {
         /**
-         * <p>The tag key.</p>
+         * <p>The key of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>use</p>
@@ -261,7 +278,7 @@ public class CreateIntegrationPolicyRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value.</p>
+         * <p>The value of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>database</p>

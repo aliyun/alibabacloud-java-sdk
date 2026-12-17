@@ -40,7 +40,109 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public static class GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess extends TeaModel {
+        /**
+         * <p>The access control type of the Classic Load Balancer (CLB) listener. Valid values:</p>
+         * <ul>
+         * <li>off: Disabled.</li>
+         * <li>white: Whitelist.</li>
+         * <li>black: Blacklist.
+         * This field is omitted for Network Load Balancer (NLB) instances.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        @NameInMap("aclType")
+        public String aclType;
+
+        /**
+         * <p>Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("controlPlaneAccessible")
+        public Boolean controlPlaneAccessible;
+
+        /**
+         * <p>Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("dataPlaneAccessible")
+        public Boolean dataPlaneAccessible;
+
+        /**
+         * <p>The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.</p>
+         */
+        @NameInMap("entries")
+        public java.util.List<String> entries;
+
+        /**
+         * <p>The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lb-bp1example123456789</p>
+         */
+        @NameInMap("loadBalancerId")
+        public String loadBalancerId;
+
+        public static GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess build(java.util.Map<String, ?> map) throws Exception {
+            GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess self = new GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess();
+            return TeaModel.build(map, self);
+        }
+
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess setAclType(String aclType) {
+            this.aclType = aclType;
+            return this;
+        }
+        public String getAclType() {
+            return this.aclType;
+        }
+
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess setControlPlaneAccessible(Boolean controlPlaneAccessible) {
+            this.controlPlaneAccessible = controlPlaneAccessible;
+            return this;
+        }
+        public Boolean getControlPlaneAccessible() {
+            return this.controlPlaneAccessible;
+        }
+
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess setDataPlaneAccessible(Boolean dataPlaneAccessible) {
+            this.dataPlaneAccessible = dataPlaneAccessible;
+            return this;
+        }
+        public Boolean getDataPlaneAccessible() {
+            return this.dataPlaneAccessible;
+        }
+
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess setEntries(java.util.List<String> entries) {
+            this.entries = entries;
+            return this;
+        }
+        public java.util.List<String> getEntries() {
+            return this.entries;
+        }
+
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess setLoadBalancerId(String loadBalancerId) {
+            this.loadBalancerId = loadBalancerId;
+            return this;
+        }
+        public String getLoadBalancerId() {
+            return this.loadBalancerId;
+        }
+
+    }
+
     public static class GetIntegrationPolicyResponseBodyPolicyBindResource extends TeaModel {
+        /**
+         * <p>The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.</p>
+         */
+        @NameInMap("apiServerAccess")
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess apiServerAccess;
+
         /**
          * <p>The cluster ID.</p>
          * 
@@ -60,7 +162,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public String clusterType;
 
         /**
-         * <p>The UID of the actual owner of the bound resource in cross-account scenarios.</p>
+         * <p>The actual owner UID of the bound resource in cross-account scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>12xxxx</p>
@@ -89,6 +191,14 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public static GetIntegrationPolicyResponseBodyPolicyBindResource build(java.util.Map<String, ?> map) throws Exception {
             GetIntegrationPolicyResponseBodyPolicyBindResource self = new GetIntegrationPolicyResponseBodyPolicyBindResource();
             return TeaModel.build(map, self);
+        }
+
+        public GetIntegrationPolicyResponseBodyPolicyBindResource setApiServerAccess(GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess apiServerAccess) {
+            this.apiServerAccess = apiServerAccess;
+            return this;
+        }
+        public GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess getApiServerAccess() {
+            return this.apiServerAccess;
         }
 
         public GetIntegrationPolicyResponseBodyPolicyBindResource setClusterId(String clusterId) {
@@ -135,7 +245,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
 
     public static class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations extends TeaModel {
         /**
-         * <p>The operation performed.</p>
+         * <p>The operation to perform.</p>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -200,13 +310,13 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public String fieldKey;
 
         /**
-         * <p>The field content.</p>
+         * <p>The field values.</p>
          */
         @NameInMap("fieldValues")
         public java.util.List<String> fieldValues;
 
         /**
-         * <p>The operation performed.</p>
+         * <p>The operation to perform.</p>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -256,7 +366,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public String ipCidr;
 
         /**
-         * <p>The key of the IP address field.</p>
+         * <p>The key of the IP field.</p>
          * 
          * <strong>example:</strong>
          * <p>test-key</p>
@@ -289,7 +399,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
 
     public static class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels extends TeaModel {
         /**
-         * <p>The operation performed.</p>
+         * <p>The operation to perform.</p>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -345,7 +455,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
 
     public static class GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesTags extends TeaModel {
         /**
-         * <p>The operation performed.</p>
+         * <p>The operation to perform.</p>
          * 
          * <strong>example:</strong>
          * <p>add</p>
@@ -413,7 +523,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public java.util.List<String> entityTypes;
 
         /**
-         * <p>The list of property rules.</p>
+         * <p>The list of field rules.</p>
          */
         @NameInMap("fieldRules")
         public java.util.List<GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesFieldRules> fieldRules;
@@ -425,7 +535,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public java.util.List<String> instanceIds;
 
         /**
-         * <p>The IP address matching rule.</p>
+         * <p>The IP match rule.</p>
          */
         @NameInMap("ipMatchRule")
         public GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatchRule ipMatchRule;
@@ -571,7 +681,7 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules entityRules;
 
         /**
-         * <p>The query condition.</p>
+         * <p>Used for queries.</p>
          * 
          * <strong>example:</strong>
          * <p>status: 200 AND totalTime &gt; 0.5</p>
@@ -778,13 +888,13 @@ public class GetIntegrationPolicyResponseBody extends TeaModel {
         public String apiVersion;
 
         /**
-         * <p>The bound resource information.</p>
+         * <p>The information about the bound resources.</p>
          */
         @NameInMap("bindResource")
         public GetIntegrationPolicyResponseBodyPolicyBindResource bindResource;
 
         /**
-         * <p>The installation status of umodel in the container environment.</p>
+         * <p>The umodel installation status in the container environment.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

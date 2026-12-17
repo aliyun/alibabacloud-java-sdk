@@ -17,7 +17,7 @@ public class ResolveIncidentRequest extends TeaModel {
      * <p>The name of the operator.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhang San</p>
+     * <p>John Doe</p>
      */
     @NameInMap("operatorName")
     public String operatorName;
@@ -32,10 +32,10 @@ public class ResolveIncidentRequest extends TeaModel {
     public String rootCauseCategory;
 
     /**
-     * <p>The description of the Solutions.</p>
+     * <p>The Solutions description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Normal operation restored after restarting the service</p>
+     * <p>Recovered to normal after restarting the service</p>
      */
     @NameInMap("solution")
     public String solution;
