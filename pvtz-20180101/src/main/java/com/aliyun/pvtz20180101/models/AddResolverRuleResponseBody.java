@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddResolverRuleResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>725B8BED-901F-480C-BBAC-FA59A18580C1</p>

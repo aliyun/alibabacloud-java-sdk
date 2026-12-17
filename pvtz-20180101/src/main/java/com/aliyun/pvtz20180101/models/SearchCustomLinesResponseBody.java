@@ -8,7 +8,7 @@ public class SearchCustomLinesResponseBody extends TeaModel {
     public SearchCustomLinesResponseBodyCustomLines customLines;
 
     /**
-     * <p>The page number. The default value is 1.</p>
+     * <p>The current page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class SearchCustomLinesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. The maximum value is <strong>100</strong>. The default value is <strong>10</strong>.</p>
+     * <p>The settings for the number of entries to return on each page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

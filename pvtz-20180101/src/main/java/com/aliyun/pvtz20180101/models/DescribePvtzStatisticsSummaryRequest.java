@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     /**
-     * <p>The sort order. Valid values: ASC and DESC.</p>
+     * <p>The sort direction (ASC, DESC).</p>
      * 
      * <strong>example:</strong>
      * <p>ASC</p>
@@ -23,7 +23,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end of the time range to query, specified as a UNIX timestamp in milliseconds.</p>
+     * <p>The end time (UNIX timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1571673600000</p>
@@ -32,7 +32,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String endTimestamp;
 
     /**
-     * <p>Specifies the type of change in request volume to report. Valid values: up (request spikes) and down (request drops).</p>
+     * <p>The report on subdomains with sudden increases or decreases in request volume.</p>
      * 
      * <strong>example:</strong>
      * <p>up</p>
@@ -41,10 +41,11 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String growType;
 
     /**
-     * <p>The statistics module. Valid values: AUTHORITY, AUTH_FAST, AUTH_SLOW, GLOBAL, CACHE, FORWARD, and RECURSION.</p>
+     * <p>The statistics module.</p>
      * 
      * <strong>example:</strong>
-     * <p>AUTH_FAST</p>
+     * <p>AUTHORITY
+     * Statistics module (AUTH_FAST, AUTH_SLOW, GLOBAL, CACHE, FORWARD, RECURSION)</p>
      */
     @NameInMap("Module")
     public String module;
@@ -56,7 +57,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public java.util.List<DescribePvtzStatisticsSummaryRequestNetworkParams> networkParams;
 
     /**
-     * <p>The field by which to sort the results. To sort by fluctuation ratio, set this parameter to fluctuation_ratio.</p>
+     * <p>The sort field. Sort by fluctuation rate: fluctuation_ratio.</p>
      * 
      * <strong>example:</strong>
      * <p>fluctuation_ratio</p>
@@ -65,7 +66,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The page number to return.</p>
+     * <p>The page number of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -83,7 +84,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The time granularity for the statistics.</p>
+     * <p>The statistical period.</p>
      * 
      * <strong>example:</strong>
      * <p>day</p>
@@ -101,7 +102,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String rcode;
 
     /**
-     * <p>The region.</p>
+     * <p>The service region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -110,7 +111,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String serverRegion;
 
     /**
-     * <p>The beginning of the time range to query, specified as a UNIX timestamp in milliseconds.</p>
+     * <p>The start time (UNIX timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1571587200000</p>
@@ -119,22 +120,20 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
     public String startTimestamp;
 
     /**
-     * <p>The type of statistics to collect. Valid values: QTYPE_RATIO: The ratio of DNS request record types. NEGATIVE_RCODE: Statistics on negative DNS responses. RCODE_DOMAIN: The top domain names that receive negative responses. RCODE_SOURCE_IP: The top source IP addresses for requests to a specified domain name that receive negative responses. REQUEST_ZONE: The top zones by request volume. REQUEST_DOMAIN: The top subdomains by request volume. VPC_RATIO: The ratio of request sources. SOURCE_VPC: Analysis of high-traffic source networks. SOURCE_IP: Statistics on source IP addresses. LINE_RATIO: The percentage of traffic per resolution line. LINE_HIT: Details about resolution line hits.</p>
+     * <p>The collection statistics type.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li>QTYPE_RATIO: Distribution ratio of DNS request record types.</li>
-     * <li>NEGATIVE_RCODE: Negative DNS response type statistics.</li>
-     * <li>RCODE_DOMAIN: Top domains by negative response count</li>
-     * <li>RCODE_SOURCE_IP: Top source IP addresses requesting a specific domain with negative responses.</li>
-     * <li>REQUEST_ZONE: Domain request volume ranking (zone level).</li>
-     * <li>REQUEST_DOMAIN: Subdomain request volume ranking (domain name level).</li>
-     * <li>VPC_RATIO: Request source distribution ratio.</li>
-     * <li>SOURCE_VPC: Hot source network analysis for requests.</li>
-     * <li>SOURCE_IP: Request source IP address statistics.</li>
-     * <li>LINE_RATIO: Traffic distribution ratio by resolution line.</li>
-     * <li>LINE_HIT: Resolution line hit details.</li>
-     * </ul>
+     * <p>QTYPE_RATIO: Ratio of DNS request record types
+     * NEGATIVE_RCODE: Statistics on DNS negative response types
+     * RCODE_DOMAIN: Top ranking of negative response domain names
+     * RCODE_SOURCE_IP: Top ranking of request source addresses for a specific negative response domain name
+     * REQUEST_ZONE: Domain name request volume ranking (zone level)
+     * REQUEST_DOMAIN: Subdomain request volume ranking (domain name level)
+     * VPC_RATIO: Request source ratio
+     * SOURCE_VPC: Request hotspot source network analysis
+     * SOURCE_IP: Request source address statistics
+     * LINE_RATIO: Resolution line traffic ratio
+     * LINE_HIT: Resolution line hit details</p>
      */
     @NameInMap("StatisticalType")
     public String statisticalType;
@@ -275,7 +274,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
 
     public static class DescribePvtzStatisticsSummaryRequestNetworkParams extends TeaModel {
         /**
-         * <p>The ID of the region where the VPC is deployed.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -284,7 +283,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the VPC.</p>
+         * <p>VPC ID。</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1uvv79h1t8unnzdh3nq</p>
@@ -293,7 +292,7 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that owns the VPC.</p>
+         * <p>The VPC owner.</p>
          * 
          * <strong>example:</strong>
          * <p>1256177436790486</p>
@@ -302,11 +301,11 @@ public class DescribePvtzStatisticsSummaryRequest extends TeaModel {
         public String vpcOwner;
 
         /**
-         * <p>The type of the VPC.</p>
+         * <p>The VPC type. Valid values:</p>
          * <ul>
-         * <li><p>STANDARD: A standard VPC.</p>
+         * <li><p>STANDARD: Standard VPC.</p>
          * </li>
-         * <li><p>EDS: A VPC for Elastic Desktop Service (EDS).</p>
+         * <li><p>EDS: WUYING Workspace VPC.</p>
          * </li>
          * </ul>
          * 

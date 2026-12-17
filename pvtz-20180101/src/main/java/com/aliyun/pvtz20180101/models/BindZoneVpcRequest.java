@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BindZoneVpcRequest extends TeaModel {
     /**
-     * <p>A client-generated token that is used to ensure the idempotence of the request. You can use the client to generate a unique token for the request. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. Generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>6447728c8578e66aacf062d2df4446dc</p>
@@ -16,12 +16,12 @@ public class BindZoneVpcRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p><code>zh</code>: Chinese.</p>
+     * <li><p>zh: Chinese.</p>
      * </li>
-     * <li><p><code>en</code>: English.</p>
+     * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: <code>en</code>.</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -30,7 +30,7 @@ public class BindZoneVpcRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The IP address of the client.</p>
+     * <p>The user IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.XX.XX</p>
@@ -39,16 +39,16 @@ public class BindZoneVpcRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The VPCs.</p>
+     * <p>The list of VPCs.</p>
      * <blockquote>
-     * <p>If you leave this parameter empty, all VPCs bound to the zone are unbound.</p>
+     * <p>If this parameter is left empty, all VPCs are dissociated.</p>
      * </blockquote>
      */
     @NameInMap("Vpcs")
     public java.util.List<BindZoneVpcRequestVpcs> vpcs;
 
     /**
-     * <p>The unique ID of the zone.</p>
+     * <p>The ID of the zone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class BindZoneVpcRequest extends TeaModel {
 
     public static class BindZoneVpcRequestVpcs extends TeaModel {
         /**
-         * <p>The ID of the region where the VPC is located.</p>
+         * <p>The region ID of the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -113,7 +113,7 @@ public class BindZoneVpcRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the VPC.</p>
+         * <p>The ID of the VPC. If the zone is already associated with a VPC and this parameter is not specified, the zone is dissociated from the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-f8zvrvr1payllgz38****</p>
@@ -124,9 +124,9 @@ public class BindZoneVpcRequest extends TeaModel {
         /**
          * <p>The type of the VPC. Valid values:</p>
          * <ul>
-         * <li><p><strong>STANDARD</strong>: a standard VPC.</p>
+         * <li><p><strong>STANDARD</strong>: standard VPC.</p>
          * </li>
-         * <li><p><strong>EDS</strong>: an Elastic Desktop Service VPC.</p>
+         * <li><p><strong>EDS</strong>: EDS workspace VPC.</p>
          * </li>
          * </ul>
          * 

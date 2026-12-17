@@ -14,7 +14,7 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end of the query time range. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time (timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1571673600000</p>
@@ -26,7 +26,7 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
      * <p>The statistics module.</p>
      * 
      * <strong>example:</strong>
-     * <p>AUTH</p>
+     * <p>Statistics module (AUTH\FORWARD)</p>
      */
     @NameInMap("Module")
     public String module;
@@ -56,7 +56,7 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
     public String serverRegion;
 
     /**
-     * <p>The start of the query time range. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time (timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1516779348000</p>
@@ -65,19 +65,17 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
     public String startTimestamp;
 
     /**
-     * <p>The type of statistics to collect.</p>
+     * <p>The collection statistics type.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li>PROTOCOL: DNS request statistics by UDP and TCP protocol (global domain statistics only).</li>
-     * <li>FORWARD: Forwarding resolution volume, including successful resolutions, failed resolutions, and total resolutions.</li>
-     * <li>RECURSION: Recursive resolution volume, including successful resolutions, failed resolutions, and total resolutions.</li>
-     * <li>QTYPE: Distribution of DNS request record types, such as A, AAAA, CNAME, and MX.</li>
-     * <li>RCODE: Negative DNS response statistics.</li>
-     * <li>SUCCESS_RATIO: Average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).</li>
-     * <li>LATENCY: Average DNS resolution latency (ms), which is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query to when it generates and returns a response.</li>
-     * <li>REQUEST: DNS request volume statistics, showing QPS query trends.</li>
-     * </ul>
+     * <p>PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics).
+     * FORWARD: forwarded resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+     * RECURSION: recursive resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
+     * QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
+     * RCODE: statistics on DNS negative responses.
+     * SUCCESS_RATIO: average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
+     * LATENCY: average DNS resolution latency (ms), which refers to the average time taken by Alibaba Cloud DNS servers from receiving a DNS query request to generating and returning a resolution response.
+     * REQUEST: statistics on DNS request volume, showing the QPS query trend</p>
      */
     @NameInMap("StatisticalType")
     public String statisticalType;
@@ -179,7 +177,7 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the VPC.</p>
+         * <p>The VPC ID. The unique identifier of the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1hneq5pcy2gv87op0uf</p>
@@ -188,7 +186,7 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The ID of the VPC owner.</p>
+         * <p>The VPC owner.</p>
          * 
          * <strong>example:</strong>
          * <p>1634808626233933</p>
@@ -199,9 +197,9 @@ public class DescribePvtzStatisticsHistoryRequest extends TeaModel {
         /**
          * <p>The VPC type. Valid values:</p>
          * <ul>
-         * <li><p><code>STANDARD</code>: Standard VPC.</p>
+         * <li><p>STANDARD: standard VPC.</p>
          * </li>
-         * <li><p><code>EDS</code>: Elastic Desktop Service VPC.</p>
+         * <li><p>EDS: EDS workspace VPC.</p>
          * </li>
          * </ul>
          * 

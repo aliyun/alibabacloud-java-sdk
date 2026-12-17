@@ -1,3 +1,12 @@
+2026-12-17 Version: 1.8.0
+- Support API AddInboundEndpoint.
+- Support API DeleteInboundEndpoint.
+- Support API DescribeInboundEndpoint.
+- Support API DescribeInboundEndpoints.
+- Support API UpdateInboundEndpoint.
+- Support API UpdatePvtzGlobalAlert.
+
+
 2026-08-20 Version: 1.7.0
 - Support API SetZoneLbaStatus.
 - Support API UpdateZoneRecordWeight.

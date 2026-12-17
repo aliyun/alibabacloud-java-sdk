@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeZoneRecordsResponseBody extends TeaModel {
     /**
-     * <p>The page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeZoneRecordsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -26,7 +26,7 @@ public class DescribeZoneRecordsResponseBody extends TeaModel {
     public DescribeZoneRecordsResponseBodyRecords records;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7B07FBC3-3A53-4939-A3C6-2BDFE407BAB2</p>

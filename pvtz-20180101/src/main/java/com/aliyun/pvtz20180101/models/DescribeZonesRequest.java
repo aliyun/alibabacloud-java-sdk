@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeZonesRequest extends TeaModel {
     /**
-     * <p>The keyword of the zone name. The search is not case-sensitive. You can set the SearchMode parameter to switch between exact search and fuzzy search. The default mode is fuzzy search.</p>
+     * <p>The keyword of the zone name. The keyword is case-insensitive. You can set the SearchMode parameter to specify exact search or fuzzy search. By default, fuzzy search is used.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,7 +14,7 @@ public class DescribeZonesRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned values. Valid values:</p>
      * <ul>
      * <li><p>zh: Chinese.</p>
      * </li>
@@ -30,7 +30,7 @@ public class DescribeZonesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. Pages start from page 1. Default value: 1.</p>
+     * <p>The page number Settings for paging in a paged query. The starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -39,7 +39,7 @@ public class DescribeZonesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries per page Settings for paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -48,7 +48,7 @@ public class DescribeZonesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID of the VPC that is associated with the zone.</p>
+     * <p>The region ID of the VPC associated with the zone.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -57,7 +57,7 @@ public class DescribeZonesRequest extends TeaModel {
     public String queryRegionId;
 
     /**
-     * <p>The ID of the VPC that is associated with the zone.</p>
+     * <p>The ID of the VPC associated with the zone.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-f8zvrvr1payllgz38****</p>
@@ -75,18 +75,16 @@ public class DescribeZonesRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The resource tags that are added to the zone.</p>
+     * <p>The resource tags associated with the zone.</p>
      */
     @NameInMap("ResourceTag")
     public java.util.List<DescribeZonesRequestResourceTag> resourceTag;
 
     /**
-     * <p>The search mode. This parameter takes effect only when the Keyword parameter is specified. Valid values:</p>
+     * <p>The search mode that applies to the Keyword parameter. Valid values:</p>
      * <ul>
-     * <li><p><strong>LIKE</strong>: fuzzy search (default)</p>
-     * </li>
-     * <li><p><strong>EXACT</strong>: exact search</p>
-     * </li>
+     * <li><strong>LIKE</strong>: fuzzy search (default).</li>
+     * <li><strong>EXACT</strong>: exact search.</li>
      * </ul>
      * <p>Default value: <strong>LIKE</strong>.</p>
      * 
@@ -98,20 +96,15 @@ public class DescribeZonesRequest extends TeaModel {
 
     /**
      * <p>The list of cloud service types.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>BLINK</p>
      */
     @NameInMap("ZoneTag")
     public java.util.List<String> zoneTag;
 
     /**
-     * <p>The type of the zones to query. Valid values:</p>
+     * <p>The type of zones to query. Valid values:</p>
      * <ul>
-     * <li><p><strong>AUTH_ZONE</strong>: authoritative zones.</p>
-     * </li>
-     * <li><p><strong>CLOUD_PRODUCT_ZONE</strong>: zones for cloud services.</p>
-     * </li>
+     * <li><strong>AUTH_ZONE</strong>: authoritative zones.</li>
+     * <li><strong>CLOUD_PRODUCT_ZONE</strong>: zones used by cloud services.</li>
      * </ul>
      * <p>Default value: <strong>AUTH_ZONE</strong>.</p>
      * 

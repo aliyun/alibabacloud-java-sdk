@@ -11,7 +11,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public DescribeZoneInfoResponseBodyBindVpcs bindVpcs;
 
     /**
-     * <p>The time when the zone was created.</p>
+     * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-07-15T09:40Z</p>
@@ -20,7 +20,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The timestamp that indicates when the zone was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1721036404000</p>
@@ -47,12 +47,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String creatorType;
 
     /**
-     * <p>The DNS group. Valid values:</p>
+     * <p>The built-in authoritative zone group. Valid values:</p>
      * <ul>
-     * <li><p><strong>NORMAL_ZONE</strong>: Regular group</p>
-     * </li>
-     * <li><p><strong>FAST_ZONE</strong>: Fast group</p>
-     * </li>
+     * <li><strong>NORMAL_ZONE</strong>: Standard zone group.</li>
+     * <li><strong>FAST_ZONE</strong>: Fast zone group.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,12 +60,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String dnsGroup;
 
     /**
-     * <p>The status of switching the DNS group for the zone. You can switch a zone between the regular and fast groups. Valid values:</p>
+     * <p>Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:</p>
      * <ul>
-     * <li><p>true: The DNS group is being switched.</p>
-     * </li>
-     * <li><p>false: The DNS group is not being switched.</p>
-     * </li>
+     * <li>true: Switching.</li>
+     * <li>false: Not switching.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,10 +75,8 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the zone is a reverse lookup zone. Valid values:</p>
      * <ul>
-     * <li><p>true: The zone is a reverse lookup zone.</p>
-     * </li>
-     * <li><p>false: The zone is not a reverse lookup zone.</p>
-     * </li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,11 +86,11 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public Boolean isPtr;
 
     /**
-     * <p>Indicates whether the recursive proxy for subdomains is enabled.</p>
+     * <p>Indicates whether recursive proxying for subdomains is enabled. Description:</p>
      * <ul>
-     * <li><p>ZONE: Disabled. If a non-existent subdomain is resolved, an NXDOMAIN response is returned to indicate that the subdomain does not exist.</p>
+     * <li><p>ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.</p>
      * </li>
-     * <li><p>RECORD: Enabled. If a non-existent subdomain is resolved, the system queries the forwarding and recursion modules in sequence and uses the final result to respond to the DNS query.</p>
+     * <li><p>RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.</p>
      * </li>
      * </ul>
      * 
@@ -107,7 +101,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String proxyPattern;
 
     /**
-     * <p>The total number of DNS records in the zone.</p>
+     * <p>The total number of DNS records configured for the zone.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -116,7 +110,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public Integer recordCount;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -125,7 +119,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String remark;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F73F41A3-B6DD-42CA-A793-FFF93277835D</p>
@@ -143,12 +137,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Indicates whether secondary DNS is enabled. Valid values:</p>
+     * <p>Indicates whether Secondary DNS is enabled. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Enabled</p>
-     * </li>
-     * <li><p><strong>false</strong>: Disabled</p>
-     * </li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -158,7 +150,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public Boolean slaveDns;
 
     /**
-     * <p>The time when the zone was last updated.</p>
+     * <p>The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-07-22T09:39Z</p>
@@ -167,7 +159,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The timestamp that indicates when the zone was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1721641148000</p>
@@ -176,7 +168,7 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public Long updateTimestamp;
 
     /**
-     * <p>The unique ID of the zone.</p>
+     * <p>The ID of the zone.</p>
      * 
      * <strong>example:</strong>
      * <p>df2d03865266bd9842306db586d3****</p>
@@ -203,12 +195,10 @@ public class DescribeZoneInfoResponseBody extends TeaModel {
     public String zoneTag;
 
     /**
-     * <p>The type of the zone. Valid values:</p>
+     * <p>The zone type. Valid values:</p>
      * <ul>
-     * <li><p><strong>AUTH_ZONE</strong>: Authoritative zone.</p>
-     * </li>
-     * <li><p><strong>CLOUD_PRODUCT_ZONE</strong>: Authoritative zone for a cloud product.</p>
-     * </li>
+     * <li><strong>AUTH_ZONE</strong>: Authoritative zone.</li>
+     * <li><strong>CLOUD_PRODUCT_ZONE</strong>: Cloud product authoritative zone.</li>
      * </ul>
      * 
      * <strong>example:</strong>

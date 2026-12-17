@@ -14,7 +14,7 @@ public class DescribeResolverRulesRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The keyword for the name of the forwarding rule. The search is case-insensitive and supports fuzzy match.</p>
+     * <p>The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -30,7 +30,7 @@ public class DescribeResolverRulesRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -39,12 +39,10 @@ public class DescribeResolverRulesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether to return the list of virtual private clouds (VPCs) that are associated with the forwarding rule. Valid values:</p>
+     * <p>Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:</p>
      * <ul>
-     * <li><p>true: returns the list.</p>
-     * </li>
-     * <li><p>false: does not return the list.</p>
-     * </li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -55,7 +53,7 @@ public class DescribeResolverRulesRequest extends TeaModel {
     public Boolean needDetailAttributes;
 
     /**
-     * <p>The number of the page to return. The start value is 1. Default value: 1.</p>
+     * <p>The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -64,7 +62,7 @@ public class DescribeResolverRulesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

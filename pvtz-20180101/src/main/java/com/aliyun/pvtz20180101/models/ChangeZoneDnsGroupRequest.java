@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeZoneDnsGroupRequest extends TeaModel {
     /**
-     * <p>A client token that is used to ensure the idempotence of the request. Generate a unique value for this parameter on your client. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate the parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.</p>
      * 
      * <strong>example:</strong>
      * <p>85456erer657cfgfg3437</p>
@@ -14,17 +14,14 @@ public class ChangeZoneDnsGroupRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The built-in authoritative DNS group.</p>
+     * <p>The built-in authoritative location zone. Valid values:</p>
      * <ul>
-     * <li><p>Standard zone group: NORMAL_ZONE</p>
-     * </li>
-     * <li><p>Acceleration zone group: FAST_ZONE</p>
+     * <li>NORMAL_ZONE: Normal zone.</li>
+     * <li>FAST_ZONE: Accelerated zone.<blockquote>
+     * <p>&lt;props=&quot;china&quot;&gt;Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone create a zone, the zone is set to an accelerated zone by default.</p>
+     * </blockquote>
      * </li>
      * </ul>
-     * <p>&lt;props=&quot;china&quot;&gt;</p>
-     * <blockquote>
-     * <p>Starting from April 30, 2025 (UTC+8), when new users of Alibaba Cloud DNS PrivateZone create a zone, the zone is set to an acceleration zone by default.</p>
-     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

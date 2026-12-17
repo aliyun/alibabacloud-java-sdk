@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateZoneRecordWeightRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the system automatically generates a value. To ensure uniqueness across different requests, the value cannot exceed 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the server generates a random value. The token must be unique across different requests and can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>210bc45716943908285687176dcf0a</p>
@@ -33,7 +33,7 @@ public class UpdateZoneRecordWeightRequest extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The updated weight value <code>[0,100]</code>.</p>
+     * <p>The updated weight. Valid values: 0 to 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

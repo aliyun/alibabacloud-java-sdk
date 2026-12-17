@@ -5,16 +5,14 @@ import com.aliyun.tea.*;
 
 public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The supported language. Valid values:</p>
      * <ul>
-     * <li><p><code>zh-CN</code>: Chinese</p>
-     * </li>
-     * <li><p><code>en-US</code>: English</p>
-     * </li>
+     * <li>zh-CN: Chinese</li>
+     * <li>en-US: English</li>
      * </ul>
-     * <p>Default value: <code>en-US</code>.</p>
+     * <p>Default value: en-US.</p>
      * <blockquote>
-     * <p>This parameter takes precedence over the <code>Lang</code> parameter.</p>
+     * <p>This parameter takes precedence over Lang.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,7 +22,7 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>A client token to ensure request idempotence. Your client must generate a unique token for each request. The token can contain only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>234534535432323...</p>
@@ -33,7 +31,7 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The statistical module.</p>
+     * <p>The statistics module.</p>
      * 
      * <strong>example:</strong>
      * <p>AUTHORITY</p>
@@ -51,13 +49,14 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
      * <p>The statistical period.</p>
      * 
      * <strong>example:</strong>
-     * <p>DAY</p>
+     * <p>DAY
+     * The statistical period (DAY, WEEK, MONTH)</p>
      */
     @NameInMap("OverviewPeriod")
     public String overviewPeriod;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The service region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -129,7 +128,7 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the VPC.</p>
+         * <p>VPC ID。</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-uf68l2l04nqoyg7ie1kaw</p>
@@ -138,7 +137,7 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the VPC belongs.</p>
+         * <p>The VPC owner.</p>
          * 
          * <strong>example:</strong>
          * <p>5209821778041881</p>
@@ -147,11 +146,11 @@ public class DescribePvtzStatisticsZoneOverviewRequest extends TeaModel {
         public String vpcOwner;
 
         /**
-         * <p>The type of the VPC. Valid values:</p>
+         * <p>The VPC type. Valid values:</p>
          * <ul>
-         * <li><p><code>STANDARD</code>: standard VPC</p>
+         * <li><p>STANDARD: standard VPC.</p>
          * </li>
-         * <li><p><code>EDS</code>: Elastic Desktop Service (EDS) VPC</p>
+         * <li><p>EDS: Wuying Workspace VPC.</p>
          * </li>
          * </ul>
          * 

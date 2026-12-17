@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeResolverEndpointsRequest extends TeaModel {
     /**
-     * <p>The keyword for the endpoint name. A fuzzy search is performed.</p>
+     * <p>The keyword of the endpoint name. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>Endpoint-test</p>
@@ -21,7 +21,7 @@ public class DescribeResolverEndpointsRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -30,7 +30,7 @@ public class DescribeResolverEndpointsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number for a paged query. The value starts from 1. The default value is 1.</p>
+     * <p>The paging settings for the page number in a paged query. The starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -39,7 +39,7 @@ public class DescribeResolverEndpointsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. The maximum value is 100. The default value is 20.</p>
+     * <p>The paging settings for the data volume per page in a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -50,21 +50,15 @@ public class DescribeResolverEndpointsRequest extends TeaModel {
     /**
      * <p>The status of the endpoint. Valid values:</p>
      * <ul>
-     * <li><p>SUCCESS: The endpoint is working as expected.</p>
-     * </li>
-     * <li><p>INIT: The endpoint is being created.</p>
-     * </li>
-     * <li><p>FAILED: The endpoint failed to be created.</p>
-     * </li>
-     * <li><p>CHANGE_INIT: The endpoint is being modified.</p>
-     * </li>
-     * <li><p>CHANGE_FAILED: The endpoint failed to be modified.</p>
-     * </li>
-     * <li><p>EXCEPTION: The endpoint is not working as expected.</p>
-     * </li>
+     * <li>SUCCESS: Normal.</li>
+     * <li>INIT: Creating.</li>
+     * <li>FAILED: Creation failed.</li>
+     * <li>CHANGE_INIT: Updating.</li>
+     * <li>CHANGE_FAILED: Update failed.</li>
+     * <li>EXCEPTION: Abnormal.</li>
      * </ul>
      * <blockquote>
-     * <p>If you do not specify this parameter, endpoints in all states are returned. If you specify this parameter, only endpoints in the specified state are returned.</p>
+     * <p>If this parameter is not specified, all endpoints are queried. If this parameter is specified, only endpoints in the specified status are queried.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,7 +68,7 @@ public class DescribeResolverEndpointsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The ID of the region where the outbound virtual private cloud (VPC) is located.</p>
+     * <p>The region ID of the outbound VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-zhangjiakou</p>

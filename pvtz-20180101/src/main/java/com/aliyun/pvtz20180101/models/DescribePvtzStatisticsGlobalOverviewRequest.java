@@ -11,7 +11,7 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends TeaModel {
     public java.util.List<DescribePvtzStatisticsGlobalOverviewRequestNetworkParams> networkParams;
 
     /**
-     * <p>The statistical period. Valid values: <code>DAY</code>, <code>WEEK</code>, and <code>MONTH</code>.</p>
+     * <p>The statistical period.</p>
      * 
      * <strong>example:</strong>
      * <p>DAY, WEEK, MONTH</p>
@@ -20,7 +20,7 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends TeaModel {
     public String overviewPeriod;
 
     /**
-     * <p>The region.</p>
+     * <p>The service region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -68,7 +68,7 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>VPC ID。</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1y5y4wk5810n50cx765</p>
@@ -77,7 +77,7 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the VPC belongs.</p>
+         * <p>The VPC owner.</p>
          * 
          * <strong>example:</strong>
          * <p>5924158341670144</p>
@@ -86,11 +86,12 @@ public class DescribePvtzStatisticsGlobalOverviewRequest extends TeaModel {
         public String vpcOwner;
 
         /**
-         * <p>The type of the VPC. Valid values:</p>
+         * <p>The VPC type.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li><p><strong>STANDARD</strong>: standard VPC</p>
+         * <li><p><strong>STANDARD</strong>: standard VPC.</p>
          * </li>
-         * <li><p><strong>EDS</strong>: Elastic Desktop Service (EDS) VPC</p>
+         * <li><p><strong>EDS</strong>: Elastic Desktop Service workspace VPC.</p>
          * </li>
          * </ul>
          * 

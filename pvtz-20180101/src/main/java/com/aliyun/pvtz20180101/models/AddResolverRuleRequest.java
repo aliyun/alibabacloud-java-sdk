@@ -4,11 +4,14 @@ package com.aliyun.pvtz20180101.models;
 import com.aliyun.tea.*;
 
 public class AddResolverRuleRequest extends TeaModel {
+    /**
+     * <p>The list of self-managed DNS clusters associated with the forwarding rule.</p>
+     */
     @NameInMap("EdgeDnsClusters")
     public java.util.List<AddResolverRuleRequestEdgeDnsClusters> edgeDnsClusters;
 
     /**
-     * <p>The ID of the outbound endpoint. The outbound endpoint forwards DNS queries to the specified destination IP addresses.</p>
+     * <p>The ID of the outbound endpoint. The outbound endpoint is used to forward DNS query traffic to the IP addresses specified in the destination IP address list.</p>
      * 
      * <strong>example:</strong>
      * <p>hr****</p>
@@ -17,9 +20,9 @@ public class AddResolverRuleRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The IP addresses and ports of the destination servers in the external DNS system to which DNS queries are forwarded. You can specify up to <strong>6</strong> destination servers. Both private and public IP addresses are supported.</p>
+     * <p>The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to <strong>6</strong> IP addresses and ports. Both private and private IP addresses are supported.</p>
      * <blockquote>
-     * <p>If you specify public IP addresses for the external DNS servers, and the Elastic Compute Service (ECS) instances in the VPC of the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure SNAT entries.</p>
+     * <p>If the external DNS server you specify uses a private IP address and the ECS instances in the VPC of the outbound endpoint do not have private IP addresses, activate a NAT gateway and configure SNAT entries for the VPC NAT gateway.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -43,7 +46,7 @@ public class AddResolverRuleRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the forwarding rule. Name the rule as needed.</p>
+     * <p>The name of the forwarding rule. Specify a name based on your business requirements and the business meaning.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -52,10 +55,13 @@ public class AddResolverRuleRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The type of the forwarding rule. The only valid value is OUTBOUND. This value indicates that DNS queries are forwarded to an external IP address.</p>
-     * <blockquote>
+     * <p>The type of the forwarding rule. Valid values:</p>
+     * <ul>
+     * <li>OUTBOUND: Forwards DNS queries to external IP addresses. Currently, this is the only supported value.<blockquote>
      * <p>You cannot change this value after the forwarding rule is created.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>OUTBOUND</p>
@@ -63,11 +69,14 @@ public class AddResolverRuleRequest extends TeaModel {
     @NameInMap("Type")
     public String type;
 
+    /**
+     * <p>The list of VPCs associated with the forwarding rule.</p>
+     */
     @NameInMap("Vpcs")
     public java.util.List<AddResolverRuleRequestVpcs> vpcs;
 
     /**
-     * <p>The domain name (zone) for which you want to forward DNS queries.</p>
+     * <p>The domain name (zone) for which DNS resolution requests need to be forwarded.</p>
      * <blockquote>
      * <p>You cannot change this value after the forwarding rule is created.</p>
      * </blockquote>
@@ -149,6 +158,12 @@ public class AddResolverRuleRequest extends TeaModel {
     }
 
     public static class AddResolverRuleRequestEdgeDnsClusters extends TeaModel {
+        /**
+         * <p>The ID of the self-managed DNS cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ec-1234567890123456789</p>
+         */
         @NameInMap("ClusterId")
         public String clusterId;
 
@@ -169,9 +184,9 @@ public class AddResolverRuleRequest extends TeaModel {
 
     public static class AddResolverRuleRequestForwardIp extends TeaModel {
         /**
-         * <p>The IP address of the destination server.</p>
+         * <p>The IP address of the forwarding destination.</p>
          * <blockquote>
-         * <p>The IP addresses in the following ranges are reserved by the system and cannot be used as the IP addresses of external DNS systems: 100.100.2.136 to 100.100.2.138 and 100.100.2.116 to 100.100.2.118.</p>
+         * <p>IP addresses in the following CIDR blocks are reserved for the system and cannot be configured as IP addresses of the external DNS system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -182,7 +197,7 @@ public class AddResolverRuleRequest extends TeaModel {
         public String ip;
 
         /**
-         * <p>The port number of the destination server.</p>
+         * <p>The port number of the forwarding destination.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -215,15 +230,39 @@ public class AddResolverRuleRequest extends TeaModel {
     }
 
     public static class AddResolverRuleRequestVpcs extends TeaModel {
+        /**
+         * <p>The ID of the region where the VPC resides.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-shenzhen</p>
+         */
         @NameInMap("RegionId")
         public String regionId;
 
+        /**
+         * <p>The ID of the VPC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-bp1abcdefghijklmno</p>
+         */
         @NameInMap("VpcId")
         public String vpcId;
 
+        /**
+         * <p>The type of the VPC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>STANDARD</p>
+         */
         @NameInMap("VpcType")
         public String vpcType;
 
+        /**
+         * <p>The ID of the user to which the VPC belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1344387</p>
+         */
         @NameInMap("VpcUserId")
         public Long vpcUserId;
 

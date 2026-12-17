@@ -12,7 +12,7 @@ public class UpdateSyncEcsHostTaskRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -21,19 +21,17 @@ public class UpdateSyncEcsHostTaskRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The regions for synchronization.</p>
+     * <p>The list of regions to synchronize.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Region")
     public java.util.List<UpdateSyncEcsHostTaskRequestRegion> region;
 
     /**
-     * <p>The status of the ECS hostname sync task. Valid values:</p>
+     * <p>The status of the hostname synchronization task. Valid values:</p>
      * <ul>
-     * <li><p>ON: enables the task.</p>
-     * </li>
-     * <li><p>OFF: disables the task.</p>
-     * </li>
+     * <li>ON: Enabled.</li>
+     * <li>OFF: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -44,7 +42,7 @@ public class UpdateSyncEcsHostTaskRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The unique ID of the zone.</p>
+     * <p>The zone ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -101,7 +99,7 @@ public class UpdateSyncEcsHostTaskRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the user who owns the region. This parameter is used for cross-account synchronization.</p>
+         * <p>The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>141339776561****</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeResolverEndpointResponseBody extends TeaModel {
     /**
-     * <p>The time when the endpoint was created.</p>
+     * <p>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-07-13 10:45:56</p>
@@ -14,7 +14,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the endpoint was created. This is a UNIX timestamp.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1594608356000</p>
@@ -32,7 +32,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     public String id;
 
     /**
-     * <p>A list of IP address configurations for the outbound traffic source.</p>
+     * <p>The list of source IP configurations for outbound traffic.</p>
      */
     @NameInMap("IpConfigs")
     public java.util.List<DescribeResolverEndpointResponseBodyIpConfigs> ipConfigs;
@@ -47,7 +47,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>45020ED9-6319-4CA7-9475-6E8D6446E84F</p>
@@ -56,7 +56,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the security group. The rules in the security group are applied to the outbound VPC.</p>
+     * <p>The ID of the security group whose rules are applied to the outbound VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>sg-8vb3sigz86xc-group-****</p>
@@ -67,18 +67,12 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     /**
      * <p>The status of the endpoint. Valid values:</p>
      * <ul>
-     * <li><p>SUCCESS: The endpoint works as expected.</p>
-     * </li>
-     * <li><p>INIT: The endpoint is being created.</p>
-     * </li>
-     * <li><p>FAILED: The endpoint failed to be created.</p>
-     * </li>
-     * <li><p>CHANGE_INIT: The endpoint is being modified.</p>
-     * </li>
-     * <li><p>CHANGE_FAILED: The endpoint failed to be modified.</p>
-     * </li>
-     * <li><p>EXCEPTION: An exception occurred on the endpoint.</p>
-     * </li>
+     * <li>SUCCESS: The endpoint is working properly.</li>
+     * <li>INIT: The endpoint is being created.</li>
+     * <li>FAILED: The endpoint failed to be created.</li>
+     * <li>CHANGE_INIT: The endpoint is being modified.</li>
+     * <li>CHANGE_FAILED: The endpoint failed to be modified.</li>
+     * <li>EXCEPTION: The endpoint is working abnormally.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -88,7 +82,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The time when the endpoint was last updated.</p>
+     * <p>The update time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-07-13 10:48:39</p>
@@ -97,7 +91,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The time when the endpoint was last updated. This is a UNIX timestamp.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1594608519000</p>
@@ -260,7 +254,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
 
     public static class DescribeResolverEndpointResponseBodyIpConfigs extends TeaModel {
         /**
-         * <p>The ID of the zone where the vSwitch is located.</p>
+         * <p>The ID of the zone to which the vSwitch belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-a</p>
@@ -269,7 +263,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
         public String azId;
 
         /**
-         * <p>The IPv4 CIDR block of the vSwitch.</p>
+         * <p>The subnet mask, which is the IPv4 CIDR block of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.XX.XX/24</p>
@@ -278,7 +272,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
         public String cidrBlock;
 
         /**
-         * <p>An IP address within the specified CIDR block. If you leave this parameter empty, the system automatically assigns an IP address.</p>
+         * <p>The IP address within the range specified by the subnet mask. If this parameter is left empty, the system automatically assigns an IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.XX.XX</p>
@@ -287,7 +281,7 @@ public class DescribeResolverEndpointResponseBody extends TeaModel {
         public String ip;
 
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-0jlgeyq4oazkh5xue****</p>

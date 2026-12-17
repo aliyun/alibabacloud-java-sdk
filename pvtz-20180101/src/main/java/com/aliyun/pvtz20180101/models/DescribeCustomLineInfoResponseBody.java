@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCustomLineInfoResponseBody extends TeaModel {
     /**
-     * <p>The creation time.</p>
+     * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-01-23T03:15Z</p>
@@ -14,7 +14,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The creation timestamp in milliseconds.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1516775741000</p>
@@ -32,16 +32,12 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     public String creator;
 
     /**
-     * <p>The subtype of the creator. Valid values:</p>
+     * <p>The type of the creator. Valid values:</p>
      * <ul>
-     * <li><p><code>CUSTOM</code>: Alibaba Cloud account</p>
-     * </li>
-     * <li><p><code>SUB</code>: RAM user</p>
-     * </li>
-     * <li><p><code>STS</code>: assumed role</p>
-     * </li>
-     * <li><p><code>OTHER</code>: other roles</p>
-     * </li>
+     * <li>CUSTOM: Alibaba Cloud account</li>
+     * <li>SUB: RAM user</li>
+     * <li>STS: role assumption</li>
+     * <li>OTHER: other roles</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,12 +47,10 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     public String creatorSubType;
 
     /**
-     * <p>The creator type. Valid values:</p>
+     * <p>The role of the creator. Valid values:</p>
      * <ul>
-     * <li><p><code>USER</code>: user</p>
-     * </li>
-     * <li><p><code>SYSTEM</code>: system</p>
-     * </li>
+     * <li>USER: user</li>
+     * <li>SYSTEM: system</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,11 +59,17 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     @NameInMap("CreatorType")
     public String creatorType;
 
+    /**
+     * <p>The network type. Valid values: INTERNET (public network) and INTRANET (internal network).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>INTRANET</p>
+     */
     @NameInMap("Dnscategory")
     public String dnscategory;
 
     /**
-     * <p>A list of IPv4 address segments.</p>
+     * <p>The list of IPv4 CIDR blocks.</p>
      */
     @NameInMap("Ipv4s")
     public java.util.List<String> ipv4s;
@@ -84,7 +84,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     public String lineId;
 
     /**
-     * <p>The custom line name.</p>
+     * <p>The name of the custom line.</p>
      * 
      * <strong>example:</strong>
      * <p>Test</p>
@@ -102,7 +102,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The last update time.</p>
+     * <p>The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-01-24T06:35Z</p>
@@ -111,7 +111,7 @@ public class DescribeCustomLineInfoResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The last update timestamp in milliseconds.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1516775741000</p>

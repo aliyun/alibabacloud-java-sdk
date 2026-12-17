@@ -21,7 +21,7 @@ public class BindResolverRuleVpcRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The forwarding rule ID.</p>
+     * <p>The ID of the forwarding rule.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class BindResolverRuleVpcRequest extends TeaModel {
     public String ruleId;
 
     /**
-     * <p>The VPCs to associate.</p>
+     * <p>The list of VPCs to associate.</p>
      */
     @NameInMap("Vpc")
     public java.util.List<BindResolverRuleVpcRequestVpc> vpc;

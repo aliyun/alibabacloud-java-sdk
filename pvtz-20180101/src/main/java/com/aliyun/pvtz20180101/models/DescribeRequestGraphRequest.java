@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeRequestGraphRequest extends TeaModel {
     /**
-     * <p>The data ID. This parameter is used with BizType.</p>
+     * <p>The data ID. This parameter is used together with BizType:</p>
      * <ul>
-     * <li><p>If BizType is set to AUTH_ZONE, set this parameter to the zone ID.</p>
-     * </li>
-     * <li><p>If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.</p>
-     * </li>
+     * <li>If BizType is set to AUTH_ZONE, set this parameter to the zone ID.</li>
+     * <li>If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,10 +20,8 @@ public class DescribeRequestGraphRequest extends TeaModel {
     /**
      * <p>The business type. Valid values:</p>
      * <ul>
-     * <li><p>AUTH_ZONE: An authoritative zone.</p>
-     * </li>
-     * <li><p>RESOLVER_RULE: A forwarding rule.</p>
-     * </li>
+     * <li>AUTH_ZONE: Authoritative zone.</li>
+     * <li>RESOLVER_RULE: Forwarding rule.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +31,7 @@ public class DescribeRequestGraphRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The end of the time range to query. This is a UNIX timestamp.</p>
+     * <p>The end time (timestamp).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +41,7 @@ public class DescribeRequestGraphRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned values. Valid values:</p>
      * <ul>
      * <li><p>zh: Chinese.</p>
      * </li>
@@ -61,7 +57,7 @@ public class DescribeRequestGraphRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The start of the time range to query. This is a UNIX timestamp.</p>
+     * <p>The start time (timestamp).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -71,7 +67,7 @@ public class DescribeRequestGraphRequest extends TeaModel {
     public Long startTimestamp;
 
     /**
-     * <p>The user\&quot;s IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>
@@ -80,7 +76,7 @@ public class DescribeRequestGraphRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The ID of the Virtual Private Cloud (VPC).</p>
+     * <p>The VPC ID.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-f8zvrvr1payllgz38****</p>
@@ -91,7 +87,7 @@ public class DescribeRequestGraphRequest extends TeaModel {
     /**
      * <p>The zone ID.</p>
      * <blockquote>
-     * <p>To query the number of requests for a zone, specify either ZoneId or both BizType and BizId.</p>
+     * <p>When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

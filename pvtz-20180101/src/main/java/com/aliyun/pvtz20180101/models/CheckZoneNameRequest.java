@@ -7,12 +7,12 @@ public class CheckZoneNameRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
+     * <li><p>zh: Chinese.</p>
      * </li>
-     * <li><p>en: English</p>
+     * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>

@@ -61,7 +61,7 @@ public class UpdateZoneRecordRequest extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The host record. This is the prefix of a domain name. Common examples include www, @, \* (for wildcard DNS), and mail (for mailboxes).</p>
+     * <p>The host record. This is the prefix of a domain name. Common examples include www, @, * (for wildcard DNS), and mail (for mailboxes).</p>
      * <p>For example, to resolve @.example.com, set the host record to &quot;@&quot;, not an empty string.</p>
      * <p>This parameter is required.</p>
      * 

@@ -14,7 +14,7 @@ public class UpdateZoneRecordWeightResponseBody extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>39CB16E5-4180-49F2-A060-23C0ECEB80D9</p>

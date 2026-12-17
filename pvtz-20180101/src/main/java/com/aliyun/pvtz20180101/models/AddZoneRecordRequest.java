@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddZoneRecordRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. A client generates this value to ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>6447728c8578e66aacf062d2df4446dc</p>
@@ -21,7 +21,7 @@ public class AddZoneRecordRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -30,23 +30,19 @@ public class AddZoneRecordRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The source of the DNS resolution request. Valid values:</p>
+     * <p>The source of the DNS query. Valid values:</p>
      * <ul>
-     * <li><p>default: The default line. This is equivalent to a global line. Configure a default line to ensure that a DNS record is returned even if no smart line is hit.</p>
-     * </li>
-     * <li><p>Alibaba Cloud line: The DNS resolution request comes from Alibaba Cloud, including Public Cloud, Alibaba Finance Cloud, and Alibaba Gov Cloud.</p>
-     * </li>
-     * <li><p>Custom line: Customize internal domain name resolution to return a specific IP address for DNS query requests from a specific IP address segment.</p>
-     * </li>
+     * <li>default: The default DNS line, which is equivalent to a global line. We recommend that you configure the default line as a fallback to ensure that a DNS record is returned when no intelligent line is matched.</li>
+     * <li>Alibaba Cloud line: Indicates that the DNS query originates from Alibaba Cloud, including the public cloud, Finance Cloud, and Gov Cloud.</li>
+     * <li>Custom line: Allows you to customize internal domain name resolution to return specific IP addresses for DNS queries from a specific CIDR block.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li><p>Only zones in built-in authoritative acceleration regions support adding DNS resolution request source lines.</p>
-     * </li>
-     * <li><p>To use the default line, enter &quot;default&quot;. For Alibaba Cloud lines and custom lines, enter the specified line code. Example: aliyun_r_cn-beijing-a</p>
-     * </li>
+     * <li>Only domain names in built-in authoritative accelerated zones support adding DNS query source lines.</li>
+     * <li>To select the default resolution, enter default. For the Alibaba Cloud line and custom lines, you must enter the specified line code.</li>
      * </ul>
      * </blockquote>
+     * <p>Example: aliyun_r_cn-beijing-a.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -55,7 +51,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public String line;
 
     /**
-     * <p>The priority of the MX record. A smaller value indicates a higher priority. Valid values: <strong>[1, 99]</strong>.</p>
+     * <p>The priority of the MX record. A smaller value indicates a higher priority. Valid values: <strong>[1,99]</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -64,7 +60,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -73,8 +69,8 @@ public class AddZoneRecordRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The host record. A host record is the prefix of a domain name. Common host records include www, @, \* (for wildcard DNS), and mail (for mailboxes).</p>
-     * <p>For example, to resolve @.example.com, set the host record to &quot;@&quot;, not an empty string.</p>
+     * <p>The hostname record. The hostname record is the prefix of the domain name. Common values include www, @, * (wildcard DNS record), and mail (commonly used for email).</p>
+     * <p>For example, to resolve @.example.com, set the hostname record to @ instead of leaving it empty.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -84,7 +80,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public String rr;
 
     /**
-     * <p>The time to live (TTL). The unit is seconds (s). Valid values are 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (1 day). The default value is 60.</p>
+     * <p>The local cache time-to-live (TTL). Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Unit: seconds. Default value: 60.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -93,25 +89,18 @@ public class AddZoneRecordRequest extends TeaModel {
     public Integer ttl;
 
     /**
-     * <p>The type of the DNS record. The following types are supported:</p>
+     * <p>The type of the DNS record. Valid values:</p>
      * <ul>
-     * <li><p><strong>A</strong>: Maps a domain name to an IPv4 address in dotted decimal notation.</p>
-     * </li>
-     * <li><p><strong>AAAA</strong>: Maps a domain name to an IPv6 address.</p>
-     * </li>
-     * <li><p><strong>CNAME</strong>: Maps a domain name to another domain name.</p>
-     * </li>
-     * <li><p><strong>TXT</strong>: A text record. The text can be up to 255 characters in length. TXT records are often used for Sender Policy Framework (SPF) records to prevent spam.</p>
-     * </li>
-     * <li><p><strong>MX</strong>: Maps a domain name to the domain name of a mail server.</p>
-     * </li>
-     * <li><p><strong>PTR</strong>: Maps an IP address to a domain name.</p>
-     * </li>
-     * <li><p><strong>SRV</strong>: Specifies the server for a specific service. The format is: Priority Weight Port Target. Separate each value with a space.</p>
-     * </li>
+     * <li><strong>A</strong>: Maps the domain name to an IPv4 address in dotted-decimal format.</li>
+     * <li><strong>AAAA</strong>: Maps the domain name to an IPv6 address.</li>
+     * <li><strong>CNAME</strong>: Maps the domain name to another domain name.</li>
+     * <li><strong>TXT</strong>: Specifies a text string up to 255 characters in length. It is typically used for Sender Policy Framework (SPF) records to prevent spam.</li>
+     * <li><strong>MX</strong>: Maps the domain name to the domain name of a mail server.</li>
+     * <li><strong>PTR</strong>: Maps an IP address to a domain name.</li>
+     * <li><strong>SRV</strong>: Records the server that provides a specific service. The format is priority weight port target address, with each item separated by a space.</li>
      * </ul>
      * <blockquote>
-     * <p>Before adding a PTR record, configure a reverse lookup zone. For more information, see <a href="https://help.aliyun.com/document_detail/2592976.html">Reverse DNS lookups and PTR records</a>.</p>
+     * <p>Before adding a PTR record, you must configure a reverse resolution zone. For more information, see <a href="https://help.aliyun.com/document_detail/2592976.html">Reverse resolution and PTR records</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -122,7 +111,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The IP address of the client.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.XX.XX</p>
@@ -131,7 +120,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The record value. Enter a value based on the DNS record type.</p>
+     * <p>The record value. Specify the record value based on the DNS record type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -141,7 +130,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public String value;
 
     /**
-     * <p>The weight. Valid values are integers from 1 to 100. The default value is 1. Set different weights for each address to return addresses based on the weight ratio for DNS queries.</p>
+     * <p>The weight value. The value must be an integer from 1 to 100. Default value: 1. You can set different weight values for each address so that DNS queries return addresses based on the weight ratio.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -150,7 +139,7 @@ public class AddZoneRecordRequest extends TeaModel {
     public Integer weight;
 
     /**
-     * <p>The ID of the zone. This is the unique identifier of the zone.</p>
+     * <p>The zone ID, which is the unique identifier of the zone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

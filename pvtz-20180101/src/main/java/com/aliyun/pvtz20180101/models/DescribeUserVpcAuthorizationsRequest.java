@@ -7,10 +7,8 @@ public class DescribeUserVpcAuthorizationsRequest extends TeaModel {
     /**
      * <p>The authorization type. Valid values:</p>
      * <ul>
-     * <li><p>NORMAL: A regular authorization.</p>
-     * </li>
-     * <li><p>CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.</p>
-     * </li>
+     * <li>NORMAL: Regular authorization.</li>
+     * <li>CLOUD_PRODUCT: Cloud service authorization.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DescribeUserVpcAuthorizationsRequest extends TeaModel {
     public String authType;
 
     /**
-     * <p>The ID of the Alibaba Cloud account that owns the authorized resources.</p>
+     * <p>The ID of the Alibaba Cloud account to which the authorized resources belong.</p>
      * 
      * <strong>example:</strong>
      * <p>141339776561****</p>
@@ -29,7 +27,7 @@ public class DescribeUserVpcAuthorizationsRequest extends TeaModel {
     public Long authorizedUserId;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +36,7 @@ public class DescribeUserVpcAuthorizationsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. The maximum value is 100. The default value is 20.</p>
+     * <p>The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

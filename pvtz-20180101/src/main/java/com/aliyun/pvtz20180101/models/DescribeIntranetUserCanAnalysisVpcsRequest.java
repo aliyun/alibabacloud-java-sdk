@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     /**
-     * <p>The network type.</p>
+     * <p>The query type.</p>
      * 
      * <strong>example:</strong>
      * <p>CLOUD</p>
@@ -14,7 +14,7 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     public String networkType;
 
     /**
-     * <p>The page number.</p>
+     * <p>The current page number of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -32,7 +32,7 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The level in the query hierarchy. For example, you can query for VPCs that belong to a specific cloud account.</p>
+     * <p>The query level, such as a specific VPC under an account.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     public Integer queryTreeLevel;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID, returned when the query level is region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -50,7 +50,7 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The owner of the VPC.</p>
+     * <p>The VPC owner.</p>
      * 
      * <strong>example:</strong>
      * <p>1204673843521685</p>
@@ -59,7 +59,7 @@ public class DescribeIntranetUserCanAnalysisVpcsRequest extends TeaModel {
     public Long vpcOwner;
 
     /**
-     * <p>The VPC type.</p>
+     * <p>The VPC type, returned when the query level is VPC type.</p>
      * 
      * <strong>example:</strong>
      * <p>STANDARD</p>

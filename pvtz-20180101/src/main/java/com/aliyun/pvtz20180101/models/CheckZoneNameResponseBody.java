@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class CheckZoneNameResponseBody extends TeaModel {
     /**
-     * <p>The result of the check. Valid values:</p>
+     * <p>The check result. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The zone name can be added.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The zone name cannot be added.</p>
-     * </li>
+     * <li><strong>true</strong>: The zone can be added.</li>
+     * <li><strong>false</strong>: The zone cannot be added.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class CheckZoneNameResponseBody extends TeaModel {
     public Boolean check;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CA29B88F-A571-4123-80D5-768AC2F7F806</p>

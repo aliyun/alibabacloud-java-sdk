@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
     /**
-     * <p>The page number of the returned data.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>46973D4C-E3E4-4ABA-9190-9A9DE406C7E</p>
@@ -50,7 +50,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
     public Integer totalPages;
 
     /**
-     * <p>The information about the Alibaba Cloud accounts that own the authorized resources.</p>
+     * <p>The information about the Alibaba Cloud accounts to which the authorized resources belong.</p>
      */
     @NameInMap("Users")
     public java.util.List<DescribeUserVpcAuthorizationsResponseBodyUsers> users;
@@ -112,10 +112,8 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         /**
          * <p>The authorization type. Valid values:</p>
          * <ul>
-         * <li><p>NORMAL: A regular authorization.</p>
-         * </li>
-         * <li><p>CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.</p>
-         * </li>
+         * <li>NORMAL: Regular authorization.</li>
+         * <li>CLOUD_PRODUCT: Cloud service authorization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -125,7 +123,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         public String authType;
 
         /**
-         * <p>The name of the Alibaba Cloud account that owns the authorized resources.</p>
+         * <p>The name of the Alibaba Cloud account to which the authorized resources belong.</p>
          * 
          * <strong>example:</strong>
          * <p>alidn****@test.com</p>
@@ -134,7 +132,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         public String authorizedAliyunId;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that owns the authorized resources.</p>
+         * <p>The ID of the Alibaba Cloud account to which the authorized resources belong.</p>
          * 
          * <strong>example:</strong>
          * <p>141339776561****</p>
@@ -143,7 +141,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         public Long authorizedUserId;
 
         /**
-         * <p>The time when the authorization was created.</p>
+         * <p>The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-08T02:31Z</p>
@@ -152,7 +150,7 @@ public class DescribeUserVpcAuthorizationsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The timestamp that indicates when the authorization was created.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1672740294000</p>

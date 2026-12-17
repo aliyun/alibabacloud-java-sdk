@@ -21,7 +21,7 @@ public class DescribeStatisticSummaryRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The user\&quot;s IP address.</p>
+     * <p>The user&quot;s IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.XX.XX</p>

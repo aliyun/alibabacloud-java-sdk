@@ -14,7 +14,7 @@ public class DeleteZoneRecordResponseBody extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0B7AD377-7E86-44A8-B9A8-53E8666E72FE</p>

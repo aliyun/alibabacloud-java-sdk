@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateRecordRemarkResponseBody extends TeaModel {
     /**
-     * <p>The ID of the DNS record.</p>
+     * <p>The DNS record ID.</p>
      * 
      * <strong>example:</strong>
      * <p>202991****</p>
@@ -14,7 +14,7 @@ public class UpdateRecordRemarkResponseBody extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0B7AD377-7E86-44A8-B9A8-53E8666E72FE</p>

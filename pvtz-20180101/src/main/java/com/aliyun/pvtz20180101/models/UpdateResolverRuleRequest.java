@@ -14,9 +14,9 @@ public class UpdateResolverRuleRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The IP addresses and ports of external DNS servers. DNS queries are forwarded to these servers. You can specify up to six servers. Both private and public IP addresses are supported.</p>
+     * <p>The list of IP addresses and ports of external DNS servers. These are the IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to six destination servers. Both private and public IP addresses are supported.</p>
      * <blockquote>
-     * <p>If you specify a public IP address for an external DNS server, and the Elastic Compute Service (ECS) instances in the virtual private cloud (VPC) for the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure Source Network Address Translation (SNAT) entries for it.</p>
+     * <p>If the specified external DNS server uses a public IP address and the ECS instances in the VPC of your outbound endpoint are not assigned public IP addresses, activate NAT Gateway and create and manage SNAT entries for the VPC NAT gateway.</p>
      * </blockquote>
      */
     @NameInMap("ForwardIp")
@@ -25,12 +25,10 @@ public class UpdateResolverRuleRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese.</p>
-     * </li>
-     * <li><p>en: English.</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.
+     * Default value: en.</li>
      * </ul>
-     * <p>Default value: en</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -42,11 +40,14 @@ public class UpdateResolverRuleRequest extends TeaModel {
      * <p>The name of the forwarding rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>Forwarding rule-test</p>
+     * <p>ForwardingRule-test</p>
      */
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The list of priority forwarding configurations.</p>
+     */
     @NameInMap("PriorityForwardConfigs")
     public java.util.List<UpdateResolverRuleRequestPriorityForwardConfigs> priorityForwardConfigs;
 
@@ -115,11 +116,11 @@ public class UpdateResolverRuleRequest extends TeaModel {
 
     public static class UpdateResolverRuleRequestForwardIp extends TeaModel {
         /**
-         * <p>The IP address of the destination server.</p>
+         * <p>The destination IP address for forwarding.</p>
          * <blockquote>
-         * <p>The IP addresses in the following ranges are reserved by the system and cannot be used for external DNS servers:
-         * 100.100.2.136-100.100.2.138
-         * 100.100.2.116-100.100.2.118</p>
+         * <p>IP addresses in the following ranges are reserved for the system and cannot be configured as IP addresses of the external DNS system:
+         *  100.100.2.136-100.100.2.138
+         *  100.100.2.116-100.100.2.118</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -129,7 +130,7 @@ public class UpdateResolverRuleRequest extends TeaModel {
         public String ip;
 
         /**
-         * <p>The port number of the destination server.</p>
+         * <p>The port number of the destination IP address for forwarding.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -161,18 +162,46 @@ public class UpdateResolverRuleRequest extends TeaModel {
     }
 
     public static class UpdateResolverRuleRequestPriorityForwardConfigs extends TeaModel {
+        /**
+         * <p>The list of DNS over HTTPS (DoH) service addresses provided by Alibaba Cloud DNS.</p>
+         */
         @NameInMap("AlidnsServiceAddresses")
         public java.util.List<String> alidnsServiceAddresses;
 
+        /**
+         * <p>The list of custom DoH service addresses.</p>
+         */
         @NameInMap("CustomAddresses")
         public java.util.List<String> customAddresses;
 
+        /**
+         * <p>The enabling status of the priority forwarding configuration. Valid values:</p>
+         * <ul>
+         * <li>enable: Enabled.</li>
+         * <li>disable: Disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>enable</p>
+         */
         @NameInMap("EnableStatus")
         public String enableStatus;
 
+        /**
+         * <p>The priority of the priority forwarding configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Priority")
         public Integer priority;
 
+        /**
+         * <p>The protocol used for priority forwarding.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>doh</p>
+         */
         @NameInMap("Protocol")
         public String protocol;
 

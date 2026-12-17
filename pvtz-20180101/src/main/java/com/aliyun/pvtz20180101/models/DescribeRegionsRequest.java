@@ -7,10 +7,8 @@ public class DescribeRegionsRequest extends TeaModel {
     /**
      * <p>The supported language. Valid values:</p>
      * <ul>
-     * <li><p>zh-CN: Chinese</p>
-     * </li>
-     * <li><p>en-US: English</p>
-     * </li>
+     * <li>zh-CN: Chinese.</li>
+     * <li>en-US: English.</li>
      * </ul>
      * <p>Default value: en-US.</p>
      * <blockquote>
@@ -24,7 +22,7 @@ public class DescribeRegionsRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The ID of the Alibaba Cloud account to which the authorized resources belong.</p>
+     * <p>The ID of the Alibaba Cloud account to which the authorized resource belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>141339776561****</p>
@@ -54,12 +52,9 @@ public class DescribeRegionsRequest extends TeaModel {
     /**
      * <p>The scenario. Valid values:</p>
      * <ul>
-     * <li><p>AUTH: built-in authoritative server</p>
-     * </li>
-     * <li><p>FWD: forwarding management</p>
-     * </li>
-     * <li><p>RA: traffic analysis</p>
-     * </li>
+     * <li>AUTH: built-in authoritative DNS.</li>
+     * <li>FWD: forwarding management.</li>
+     * <li>RA: network traffic analysis.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,11 +73,12 @@ public class DescribeRegionsRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The type of the VPC. Valid values:</p>
+     * <p>The VPC type. Valid values:</p>
      * <ul>
      * <li><p>STANDARD: standard VPC.</p>
      * </li>
-     * <li><p>EDS: Elastic Desktop Service (EDS) VPC.</p>
+     * <li><p>EDS: EDS workspace VPC.
+     * Default value: STANDARD.</p>
      * </li>
      * </ul>
      * 

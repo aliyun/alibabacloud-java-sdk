@@ -11,7 +11,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
     public java.util.List<DescribeResolverEndpointsResponseBodyEndpoints> endpoints;
 
     /**
-     * <p>The page number of the returned data.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>83D1682B-B69A-4060-9FA8-2907C2A35600</p>
@@ -47,7 +47,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
     public Integer totalItems;
 
     /**
-     * <p>The total number of pages returned.</p>
+     * <p>The total number of pages.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -110,7 +110,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
 
     public static class DescribeResolverEndpointsResponseBodyEndpointsIpConfigs extends TeaModel {
         /**
-         * <p>The ID of the zone where the vSwitch is located.</p>
+         * <p>The zone ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-zhangjiakou-a</p>
@@ -119,7 +119,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String azId;
 
         /**
-         * <p>The subnet mask, which is the IPv4 CIDR block of the vSwitch.</p>
+         * <p>The subnet mask and IPv4 CIDR block of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.XX.XX/24</p>
@@ -128,7 +128,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String cidrBlock;
 
         /**
-         * <p>The IP address within the CIDR block.</p>
+         * <p>The IP address within the subnet mask range.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.XX.XX</p>
@@ -137,7 +137,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String ip;
 
         /**
-         * <p>The ID of the vSwitch.</p>
+         * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-0jlgeyq4oazkh5xue****</p>
@@ -186,7 +186,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
 
     public static class DescribeResolverEndpointsResponseBodyEndpoints extends TeaModel {
         /**
-         * <p>The time when the endpoint was created.</p>
+         * <p>The creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-13 10:36:26</p>
@@ -195,7 +195,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The time when the endpoint was created. This is a UNIX timestamp.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1594607786000</p>
@@ -237,20 +237,14 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The status of the endpoint. Description:</p>
+         * <p>The status of the endpoint. Valid values:</p>
          * <ul>
-         * <li><p>SUCCESS: The endpoint is working as expected.</p>
-         * </li>
-         * <li><p>INIT: The endpoint is being created.</p>
-         * </li>
-         * <li><p>FAILED: The endpoint failed to be created.</p>
-         * </li>
-         * <li><p>CHANGE_INIT: The endpoint is being modified.</p>
-         * </li>
-         * <li><p>CHANGE_FAILED: The endpoint failed to be modified.</p>
-         * </li>
-         * <li><p>EXCEPTION: The endpoint is not working as expected.</p>
-         * </li>
+         * <li>SUCCESS: Normal.</li>
+         * <li>INIT: Creating.</li>
+         * <li>FAILED: Creation failed.</li>
+         * <li>CHANGE_INIT: Updating.</li>
+         * <li>CHANGE_FAILED: Update failed.</li>
+         * <li>EXCEPTION: Abnormal.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,7 +254,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the endpoint was last updated.</p>
+         * <p>The update time. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-13 10:38:24</p>
@@ -269,7 +263,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>The time when the endpoint was last updated. This is a UNIX timestamp.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1594607904000</p>
@@ -278,7 +272,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public Long updateTimestamp;
 
         /**
-         * <p>The ID of the outbound VPC. All outbound DNS query traffic from the Resolver is forwarded through this VPC.</p>
+         * <p>The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-0jlxhpfnj5bfu0bsd****</p>
@@ -296,7 +290,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String vpcName;
 
         /**
-         * <p>The ID of the region where the outbound VPC is located.</p>
+         * <p>The region ID of the outbound VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-zhangjiakou</p>
@@ -305,7 +299,7 @@ public class DescribeResolverEndpointsResponseBody extends TeaModel {
         public String vpcRegionId;
 
         /**
-         * <p>The name of the region where the outbound VPC is located.</p>
+         * <p>The region name of the outbound VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou VPC test</p>

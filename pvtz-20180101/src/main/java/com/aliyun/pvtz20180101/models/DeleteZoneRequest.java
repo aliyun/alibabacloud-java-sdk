@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteZoneRequest extends TeaModel {
     /**
-     * <p>A client token to ensure the idempotence of the request. Generate a unique value from your client for this parameter. The token must contain only ASCII characters and be no more than 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. You can generate a value from your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>21079fa016944979537637959d09bc</p>
@@ -21,7 +21,7 @@ public class DeleteZoneRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default: en.</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -30,7 +30,7 @@ public class DeleteZoneRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The IP address of the client.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.XX.XX</p>
@@ -39,9 +39,9 @@ public class DeleteZoneRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The unique ID of the zone.</p>
+     * <p>The zone ID, which uniquely identifies the zone.</p>
      * <blockquote>
-     * <p>You must dissociate a built-in authoritative domain name from its scope before you delete it.</p>
+     * <p>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -8,23 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
-        this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("ap-northeast-1", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-hangzhou", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-qingdao", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-zhangjiakou", "pvtz.aliyuncs.com"),
-            new TeaPair("eu-west-1", "pvtz.aliyuncs.com"),
-            new TeaPair("us-east-1", "pvtz.aliyuncs.com"),
-            new TeaPair("us-west-1", "pvtz.aliyuncs.com"),
-            new TeaPair("ap-south-1", "pvtz.aliyuncs.com"),
-            new TeaPair("me-east-1", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-beijing-finance-1", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-hangzhou-finance", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-north-2-gov-1", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-shanghai-finance-1", "pvtz.aliyuncs.com"),
-            new TeaPair("cn-shenzhen-finance-1", "pvtz.aliyuncs.com")
-        );
+        this._productId = "pvtz";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
+        this._endpointRule = "central";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("pvtz", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -103,8 +90,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates an inbound endpoint for PrivateZone.</p>
+     * 
      * <b>summary</b> : 
-     * <p>You can call this operation to add an endpoint.</p>
+     * <p>Creates an inbound endpoint.</p>
+     * 
+     * @param request AddInboundEndpointRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddInboundEndpointResponse
+     */
+    public AddInboundEndpointResponse addInboundEndpointWithOptions(AddInboundEndpointRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ipConfig)) {
+            query.put("IpConfig", request.ipConfig);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.securityGroupId)) {
+            query.put("SecurityGroupId", request.securityGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.specVersion)) {
+            query.put("SpecVersion", request.specVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcId)) {
+            query.put("VpcId", request.vpcId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcRegionId)) {
+            query.put("VpcRegionId", request.vpcRegionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddInboundEndpoint"),
+            new TeaPair("version", "2018-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddInboundEndpointResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an inbound endpoint for PrivateZone.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an inbound endpoint.</p>
+     * 
+     * @param request AddInboundEndpointRequest
+     * @return AddInboundEndpointResponse
+     */
+    public AddInboundEndpointResponse addInboundEndpoint(AddInboundEndpointRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addInboundEndpointWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an outbound endpoint.</p>
      * 
      * @param request AddResolverEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -156,7 +221,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call this operation to add an endpoint.</p>
+     * <p>Creates an outbound endpoint.</p>
      * 
      * @param request AddResolverEndpointRequest
      * @return AddResolverEndpointResponse
@@ -168,10 +233,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.</p>
+     * <h4><strong>Precautions</strong></h4>
+     * <p>If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a forwarding rule.</p>
+     * <p>Creates a forwarding rule.</p>
      * 
      * @param request AddResolverRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -231,10 +297,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.</p>
+     * <h4><strong>Precautions</strong></h4>
+     * <p>If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a forwarding rule.</p>
+     * <p>Creates a forwarding rule.</p>
      * 
      * @param request AddResolverRuleRequest
      * @return AddResolverRuleResponse
@@ -320,10 +387,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, <a href="https://help.aliyun.com/document_detail/2592999.html">enable NSCD for your ECS instances</a>.</p>
+     * <p>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in parse requests caused by the lack of local cache.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.</p>
+     * <p>Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.</p>
      * 
      * @param request AddZoneRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -383,10 +450,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, <a href="https://help.aliyun.com/document_detail/2592999.html">enable NSCD for your ECS instances</a>.</p>
+     * <p>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in parse requests caused by the lack of local cache.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.</p>
+     * <p>Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.</p>
      * 
      * @param request AddZoneRequest
      * @return AddZoneResponse
@@ -398,7 +465,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.</p>
+     * <p>Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.</p>
      * 
      * @param request AddZoneRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -474,7 +541,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.</p>
+     * <p>Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.</p>
      * 
      * @param request AddZoneRecordRequest
      * @return AddZoneRecordResponse
@@ -487,12 +554,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: 
-     * This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.</p>
+     * <p>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).</p>
+     * <p>Associates a forwarding rule with a VPC.</p>
      * 
      * @param request BindResolverRuleVpcRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -533,12 +599,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: 
-     * This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.</p>
+     * <p>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).</p>
+     * <p>Associates a forwarding rule with a VPC.</p>
      * 
      * @param request BindResolverRuleVpcRequest
      * @return BindResolverRuleVpcResponse
@@ -550,14 +615,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h5>Notes</h5>
-     * <p>We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.</p>
+     * <h5>Precautions:</h5>
+     * <p>Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.</p>
      * <blockquote>
-     * <p>Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.</p>
+     * <p>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.</p>
+     * <p>Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.</p>
      * 
      * @param request BindZoneVpcRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -605,14 +670,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h5>Notes</h5>
-     * <p>We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.</p>
+     * <h5>Precautions:</h5>
+     * <p>Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.</p>
      * <blockquote>
-     * <p>Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.</p>
+     * <p>Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.</p>
+     * <p>Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.</p>
      * 
      * @param request BindZoneVpcRequest
      * @return BindZoneVpcResponse
@@ -624,10 +689,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. &lt;props=&quot;china&quot;&gt;Starting October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in DNS requests caused by the lack of a local cache.</p>
+     * <p>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. <a href="https://help.aliyun.com/document_detail/2592999.html">Enable NSCD for ECS</a> to reduce the increase in parse requests caused by the absence of a local cache.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modify the location of a ZONE.</p>
+     * <p>Modifies the location zone of a zone.</p>
      * 
      * @param request ChangeZoneDnsGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -667,10 +732,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. &lt;props=&quot;china&quot;&gt;Starting October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable <a href="https://help.aliyun.com/document_detail/2592999.html">NSCD for ECS</a> to reduce the increase in DNS requests caused by the lack of a local cache.</p>
+     * <p>Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting &lt;props=&quot;china&quot;&gt;October 30, 2025 (UTC+8)&lt;props=&quot;intl&quot;&gt;April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. <a href="https://help.aliyun.com/document_detail/2592999.html">Enable NSCD for ECS</a> to reduce the increase in parse requests caused by the absence of a local cache.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modify the location of a ZONE.</p>
+     * <p>Modifies the location zone of a zone.</p>
      * 
      * @param request ChangeZoneDnsGroupRequest
      * @return ChangeZoneDnsGroupResponse
@@ -682,7 +747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the CheckZoneName operation to check whether a zone name is available.</p>
+     * <p>Checks whether a zone name can be added based on rules.</p>
      * 
      * @param request CheckZoneNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -722,7 +787,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the CheckZoneName operation to check whether a zone name is available.</p>
+     * <p>Checks whether a zone name can be added based on rules.</p>
      * 
      * @param request CheckZoneNameRequest
      * @return CheckZoneNameResponse
@@ -781,8 +846,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an inbound endpoint.</p>
+     * 
      * <b>summary</b> : 
-     * <p>You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.</p>
+     * <p>Deletes an inbound endpoint.</p>
+     * 
+     * @param request DeleteInboundEndpointRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteInboundEndpointResponse
+     */
+    public DeleteInboundEndpointResponse deleteInboundEndpointWithOptions(DeleteInboundEndpointRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointId)) {
+            query.put("EndpointId", request.endpointId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteInboundEndpoint"),
+            new TeaPair("version", "2018-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteInboundEndpointResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes an inbound endpoint.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an inbound endpoint.</p>
+     * 
+     * @param request DeleteInboundEndpointRequest
+     * @return DeleteInboundEndpointResponse
+     */
+    public DeleteInboundEndpointResponse deleteInboundEndpoint(DeleteInboundEndpointRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteInboundEndpointWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes an endpoint based on the endpoint ID.</p>
      * 
      * @param request DeleteResolverEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -818,7 +941,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.</p>
+     * <p>Deletes an endpoint based on the endpoint ID.</p>
      * 
      * @param request DeleteResolverEndpointRequest
      * @return DeleteResolverEndpointResponse
@@ -878,7 +1001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a cross-account authorization based on a specified account ID and authorization type.</p>
+     * <p>Deletes cross-account authorization based on the account ID and authorization type.</p>
      * 
      * @param request DeleteUserVpcAuthorizationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -914,7 +1037,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a cross-account authorization based on a specified account ID and authorization type.</p>
+     * <p>Deletes cross-account authorization based on the account ID and authorization type.</p>
      * 
      * @param request DeleteUserVpcAuthorizationRequest
      * @return DeleteUserVpcAuthorizationResponse
@@ -926,11 +1049,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h4>Notes</h4>
-     * <p>You must dissociate a zone from its scope before you delete it.</p>
+     * <h4>Precautions</h4>
+     * <p>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an idle zone (built-in authoritative domain name).</p>
+     * <p>Deletes an idle built-in authoritative zone.</p>
      * 
      * @param request DeleteZoneRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -974,11 +1097,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h4>Notes</h4>
-     * <p>You must dissociate a zone from its scope before you delete it.</p>
+     * <h4>Precautions</h4>
+     * <p>If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an idle zone (built-in authoritative domain name).</p>
+     * <p>Deletes an idle built-in authoritative zone.</p>
      * 
      * @param request DeleteZoneRequest
      * @return DeleteZoneResponse
@@ -990,11 +1113,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h4><strong>Notes</strong></h4>
-     * <p>This operation is irreversible. Deleted records cannot be recovered.</p>
+     * <h4><strong>Precautions</strong></h4>
+     * <p>Deleted records cannot be recovered. Proceed with caution.</p>
      * 
      * <b>summary</b> : 
-     * <p>The DeleteZoneRecord operation deletes a DNS record by its ID.</p>
+     * <p>Deletes a DNS record based on the record ID.</p>
      * 
      * @param request DeleteZoneRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1038,11 +1161,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h4><strong>Notes</strong></h4>
-     * <p>This operation is irreversible. Deleted records cannot be recovered.</p>
+     * <h4><strong>Precautions</strong></h4>
+     * <p>Deleted records cannot be recovered. Proceed with caution.</p>
      * 
      * <b>summary</b> : 
-     * <p>The DeleteZoneRecord operation deletes a DNS record by its ID.</p>
+     * <p>Deletes a DNS record based on the record ID.</p>
      * 
      * @param request DeleteZoneRecordRequest
      * @return DeleteZoneRecordResponse
@@ -1055,10 +1178,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4><strong>Limits</strong></h4>
-     * <p>You can query operation logs for a private zone generated within the last six months.</p>
+     * <p>The time limit for querying internal DNS operation logs is 6 months.</p>
      * 
      * <b>summary</b> : 
-     * <p>You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.</p>
+     * <p>Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.</p>
      * 
      * @param request DescribeChangeLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1123,10 +1246,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4><strong>Limits</strong></h4>
-     * <p>You can query operation logs for a private zone generated within the last six months.</p>
+     * <p>The time limit for querying internal DNS operation logs is 6 months.</p>
      * 
      * <b>summary</b> : 
-     * <p>You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.</p>
+     * <p>Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.</p>
      * 
      * @param request DescribeChangeLogsRequest
      * @return DescribeChangeLogsResponse
@@ -1138,7 +1261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a custom line.</p>
+     * <p>Queries the details of a custom line.</p>
      * 
      * @param request DescribeCustomLineInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1174,7 +1297,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a custom line.</p>
+     * <p>Queries the details of a custom line.</p>
      * 
      * @param request DescribeCustomLineInfoRequest
      * @return DescribeCustomLineInfoResponse
@@ -1186,7 +1309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of custom lines.</p>
+     * <p>Queries the list of custom lines.</p>
      * 
      * @param request DescribeCustomLinesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1226,7 +1349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of custom lines.</p>
+     * <p>Queries the list of custom lines.</p>
      * 
      * @param request DescribeCustomLinesRequest
      * @return DescribeCustomLinesResponse
@@ -1238,10 +1361,122 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not recommended due to its low performance. To retrieve a list of zones, call the <code>DescribeZones</code> operation. To get details about a VPC in a specific zone, call <code>DescribeZoneInfo</code> and specify the <code>zoneId</code>.</p>
+     * <p>Retrieves the inbound endpoint.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of VPCs that a user can analyze.</p>
+     * <p>Retrieves the inbound endpoint.</p>
+     * 
+     * @param request DescribeInboundEndpointRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeInboundEndpointResponse
+     */
+    public DescribeInboundEndpointResponse describeInboundEndpointWithOptions(DescribeInboundEndpointRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointId)) {
+            query.put("EndpointId", request.endpointId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeInboundEndpoint"),
+            new TeaPair("version", "2018-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeInboundEndpointResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the inbound endpoint.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the inbound endpoint.</p>
+     * 
+     * @param request DescribeInboundEndpointRequest
+     * @return DescribeInboundEndpointResponse
+     */
+    public DescribeInboundEndpointResponse describeInboundEndpoint(DescribeInboundEndpointRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeInboundEndpointWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the list of inbound endpoints.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of inbound endpoints.</p>
+     * 
+     * @param request DescribeInboundEndpointsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeInboundEndpointsResponse
+     */
+    public DescribeInboundEndpointsResponse describeInboundEndpointsWithOptions(DescribeInboundEndpointsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeInboundEndpoints"),
+            new TeaPair("version", "2018-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeInboundEndpointsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the list of inbound endpoints.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of inbound endpoints.</p>
+     * 
+     * @param request DescribeInboundEndpointsRequest
+     * @return DescribeInboundEndpointsResponse
+     */
+    public DescribeInboundEndpointsResponse describeInboundEndpoints(DescribeInboundEndpointsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeInboundEndpointsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the list of VPCs that the user can analyze.</p>
      * 
      * @param request DescribeIntranetUserCanAnalysisVpcsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1297,10 +1532,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not recommended due to its low performance. To retrieve a list of zones, call the <code>DescribeZones</code> operation. To get details about a VPC in a specific zone, call <code>DescribeZoneInfo</code> and specify the <code>zoneId</code>.</p>
+     * <p>This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of VPCs that a user can analyze.</p>
+     * <p>Retrieves the list of VPCs that the user can analyze.</p>
      * 
      * @param request DescribeIntranetUserCanAnalysisVpcsRequest
      * @return DescribeIntranetUserCanAnalysisVpcsResponse
@@ -1312,11 +1547,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h4><strong>Usage notes</strong></h4>
-     * <p>This operation queries tag information only for zone resources.</p>
+     * <h4><strong>Limits</strong></h4>
+     * <ul>
+     * <li>Currently, only label information of zone resources can be queried.</li>
+     * <li>This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves global DNS resolution statistics for PrivateZone.</p>
+     * <p>Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.</p>
      * 
      * @param request DescribePvtzStatisticsGlobalOverviewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1356,11 +1594,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h4><strong>Usage notes</strong></h4>
-     * <p>This operation queries tag information only for zone resources.</p>
+     * <h4><strong>Limits</strong></h4>
+     * <ul>
+     * <li>Currently, only label information of zone resources can be queried.</li>
+     * <li>This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves global DNS resolution statistics for PrivateZone.</p>
+     * <p>Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.</p>
      * 
      * @param request DescribePvtzStatisticsGlobalOverviewRequest
      * @return DescribePvtzStatisticsGlobalOverviewResponse
@@ -1373,10 +1614,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4><strong>Limits</strong></h4>
-     * <p>Currently, you can only query tags for availability zone resources.</p>
+     * <ul>
+     * <li>Currently, only the tag information of zone resources can be queried.</li>
+     * <li>This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>PrivateZone Resolution Trends</p>
+     * <p>Queries the trends of PrivateZone resolution statistics.</p>
      * 
      * @param request DescribePvtzStatisticsHistoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1441,10 +1685,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4><strong>Limits</strong></h4>
-     * <p>Currently, you can only query tags for availability zone resources.</p>
+     * <ul>
+     * <li>Currently, only the tag information of zone resources can be queried.</li>
+     * <li>This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>PrivateZone Resolution Trends</p>
+     * <p>Queries the trends of PrivateZone resolution statistics.</p>
      * 
      * @param request DescribePvtzStatisticsHistoryRequest
      * @return DescribePvtzStatisticsHistoryResponse
@@ -1457,10 +1704,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4><strong>Limits</strong></h4>
-     * <p>You can only query tags for zone resources.</p>
+     * <ul>
+     * <li>Currently, only label information of Zone resources can be queried.</li>
+     * <li>This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or <a href="~~recent~~">submit a ticket</a> to request whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>PrivateZone Resolution Statistics Summary</p>
+     * <p>Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.</p>
      * 
      * @param request DescribePvtzStatisticsSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1549,10 +1799,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4><strong>Limits</strong></h4>
-     * <p>You can only query tags for zone resources.</p>
+     * <ul>
+     * <li>Currently, only label information of Zone resources can be queried.</li>
+     * <li>This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or <a href="~~recent~~">submit a ticket</a> to request whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>PrivateZone Resolution Statistics Summary</p>
+     * <p>Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.</p>
      * 
      * @param request DescribePvtzStatisticsSummaryRequest
      * @return DescribePvtzStatisticsSummaryResponse
@@ -1564,10 +1817,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.</p>
+     * <ul>
+     * <li>This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.</li>
+     * <li>This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides an overview of resolution statistics for zones in PrivateZone.</p>
+     * <p>Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.</p>
      * 
      * @param request DescribePvtzStatisticsZoneOverviewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1619,10 +1875,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.</p>
+     * <ul>
+     * <li>This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.</li>
+     * <li>This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides an overview of resolution statistics for zones in PrivateZone.</p>
+     * <p>Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.</p>
      * 
      * @param request DescribePvtzStatisticsZoneOverviewRequest
      * @return DescribePvtzStatisticsZoneOverviewResponse
@@ -1634,7 +1893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.</p>
+     * <p>Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.</p>
      * 
      * @param request DescribeRegionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1686,7 +1945,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.</p>
+     * <p>Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.</p>
      * 
      * @param request DescribeRegionsRequest
      * @return DescribeRegionsResponse
@@ -1698,7 +1957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries details about the number of requests based on conditions such as a time range.</p>
+     * <p>Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.</p>
      * 
      * @param request DescribeRequestGraphRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1758,7 +2017,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries details about the number of requests based on conditions such as a time range.</p>
+     * <p>Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.</p>
      * 
      * @param request DescribeRequestGraphRequest
      * @return DescribeRequestGraphResponse
@@ -1822,7 +2081,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.</p>
+     * <p>Retrieves the details of an endpoint based on the endpoint ID.</p>
      * 
      * @param request DescribeResolverEndpointRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1858,7 +2117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.</p>
+     * <p>Retrieves the details of an endpoint based on the endpoint ID.</p>
      * 
      * @param request DescribeResolverEndpointRequest
      * @return DescribeResolverEndpointResponse
@@ -1870,7 +2129,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call DescribeResolverEndpoints to retrieve a list of endpoints.</p>
+     * <p>Queries a list of endpoints.</p>
      * 
      * @param request DescribeResolverEndpointsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1922,7 +2181,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call DescribeResolverEndpoints to retrieve a list of endpoints.</p>
+     * <p>Queries a list of endpoints.</p>
      * 
      * @param request DescribeResolverEndpointsRequest
      * @return DescribeResolverEndpointsResponse
@@ -1934,7 +2193,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.</p>
+     * <p>Queries the details of a forwarding rule by forwarding rule ID.</p>
      * 
      * @param request DescribeResolverRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1970,7 +2229,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.</p>
+     * <p>Queries the details of a forwarding rule by forwarding rule ID.</p>
      * 
      * @param request DescribeResolverRuleRequest
      * @return DescribeResolverRuleResponse
@@ -1982,7 +2241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes one or more forwarding rules.</p>
+     * <p>Queries a list of forwarding rules.</p>
      * 
      * @param request DescribeResolverRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2034,7 +2293,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes one or more forwarding rules.</p>
+     * <p>Queries a list of forwarding rules.</p>
      * 
      * @param request DescribeResolverRulesRequest
      * @return DescribeResolverRulesResponse
@@ -2250,7 +2509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.</p>
+     * <p>Queries the cross-account authorizations.</p>
      * 
      * @param request DescribeUserVpcAuthorizationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2294,7 +2553,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.</p>
+     * <p>Queries the cross-account authorizations.</p>
      * 
      * @param request DescribeUserVpcAuthorizationsRequest
      * @return DescribeUserVpcAuthorizationsResponse
@@ -2306,7 +2565,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.</p>
+     * <p>Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.</p>
      * 
      * @param request DescribeZoneInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2342,7 +2601,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.</p>
+     * <p>Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.</p>
      * 
      * @param request DescribeZoneInfoRequest
      * @return DescribeZoneInfoResponse
@@ -2398,7 +2657,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call DescribeZoneRecords to query DNS records for a zone.</p>
+     * <p>Queries the DNS records.</p>
      * 
      * @param request DescribeZoneRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2458,7 +2717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call DescribeZoneRecords to query DNS records for a zone.</p>
+     * <p>Queries the DNS records.</p>
      * 
      * @param request DescribeZoneRecordsRequest
      * @return DescribeZoneRecordsResponse
@@ -2524,7 +2783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the DescribeZones operation to query a list of zones available to your account.</p>
+     * <p>Queries the zones of the current user.</p>
      * 
      * @param request DescribeZonesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2596,7 +2855,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the DescribeZones operation to query a list of zones available to your account.</p>
+     * <p>Queries the zones of the current user.</p>
      * 
      * @param request DescribeZonesRequest
      * @return DescribeZonesResponse
@@ -2744,7 +3003,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for custom access control lists (ACLs).</p>
+     * <p>Searches for custom lines.</p>
      * 
      * @param request SearchCustomLinesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2812,7 +3071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for custom access control lists (ACLs).</p>
+     * <p>Searches for custom lines.</p>
      * 
      * @param request SearchCustomLinesRequest
      * @return SearchCustomLinesResponse
@@ -2885,10 +3144,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4>Precautions</h4>
-     * <p>Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.</p>
+     * <p>You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sets the weight enabling status.</p>
+     * <p>Sets the weight enablement status.</p>
      * 
      * @param request SetZoneLbaStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2949,10 +3208,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h4>Precautions</h4>
-     * <p>Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.</p>
+     * <p>You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sets the weight enabling status.</p>
+     * <p>Sets the weight enablement status.</p>
      * 
      * @param request SetZoneLbaStatusRequest
      * @return SetZoneLbaStatusResponse
@@ -3219,8 +3478,142 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h4><strong>Precautions</strong></h4>
+     * <p>Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.</p>
+     * 
      * <b>summary</b> : 
-     * <p>You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.</p>
+     * <p>Modifies an inbound endpoint.</p>
+     * 
+     * @param request UpdateInboundEndpointRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateInboundEndpointResponse
+     */
+    public UpdateInboundEndpointResponse updateInboundEndpointWithOptions(UpdateInboundEndpointRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointId)) {
+            query.put("EndpointId", request.endpointId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ipConfig)) {
+            query.put("IpConfig", request.ipConfig);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateInboundEndpoint"),
+            new TeaPair("version", "2018-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateInboundEndpointResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h4><strong>Precautions</strong></h4>
+     * <p>Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies an inbound endpoint.</p>
+     * 
+     * @param request UpdateInboundEndpointRequest
+     * @return UpdateInboundEndpointResponse
+     */
+    public UpdateInboundEndpointResponse updateInboundEndpoint(UpdateInboundEndpointRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateInboundEndpointWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the global alert configuration for private DNS resolution.</p>
+     * 
+     * @param tmpReq UpdatePvtzGlobalAlertRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdatePvtzGlobalAlertResponse
+     */
+    public UpdatePvtzGlobalAlertResponse updatePvtzGlobalAlertWithOptions(UpdatePvtzGlobalAlertRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdatePvtzGlobalAlertShrinkRequest request = new UpdatePvtzGlobalAlertShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.alertConfig)) {
+            request.alertConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.alertConfig, "AlertConfig", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.alertGroup)) {
+            request.alertGroupShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.alertGroup, "AlertGroup", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.acceptLanguage)) {
+            query.put("AcceptLanguage", request.acceptLanguage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.alertConfigShrink)) {
+            query.put("AlertConfig", request.alertConfigShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.alertGroupShrink)) {
+            query.put("AlertGroup", request.alertGroupShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdatePvtzGlobalAlert"),
+            new TeaPair("version", "2018-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdatePvtzGlobalAlertResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the global alert configuration for private DNS resolution.</p>
+     * 
+     * @param request UpdatePvtzGlobalAlertRequest
+     * @return UpdatePvtzGlobalAlertResponse
+     */
+    public UpdatePvtzGlobalAlertResponse updatePvtzGlobalAlert(UpdatePvtzGlobalAlertRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updatePvtzGlobalAlertWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the remark of a DNS record based on the DNS record ID.</p>
      * 
      * @param request UpdateRecordRemarkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3264,7 +3657,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.</p>
+     * <p>Updates the remark of a DNS record based on the DNS record ID.</p>
      * 
      * @param request UpdateRecordRemarkRequest
      * @return UpdateRecordRemarkResponse
@@ -3396,7 +3789,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.</p>
+     * <p>Creates or updates a hostname synchronization task.</p>
      * 
      * @param request UpdateSyncEcsHostTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3440,7 +3833,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.</p>
+     * <p>Creates or updates a hostname synchronization task.</p>
      * 
      * @param request UpdateSyncEcsHostTaskRequest
      * @return UpdateSyncEcsHostTaskResponse
@@ -3544,10 +3937,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
+     * <p>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
+     * <p>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
      * 
      * @param request UpdateZoneRecordWeightRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3591,10 +3984,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
+     * <p>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
+     * <p>Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.</p>
      * 
      * @param request UpdateZoneRecordWeightRequest
      * @return UpdateZoneRecordWeightResponse

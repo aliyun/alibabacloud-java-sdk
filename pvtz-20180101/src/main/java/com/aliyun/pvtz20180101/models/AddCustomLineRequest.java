@@ -14,7 +14,7 @@ public class AddCustomLineRequest extends TeaModel {
     public String dnsCategory;
 
     /**
-     * <p>The list of IPv4 address segments.</p>
+     * <p>The list of IPv4 CIDR blocks.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Ipv4s")
@@ -34,7 +34,7 @@ public class AddCustomLineRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Custom Route-test</p>
+     * <p>CustomLine-test</p>
      */
     @NameInMap("Name")
     public String name;

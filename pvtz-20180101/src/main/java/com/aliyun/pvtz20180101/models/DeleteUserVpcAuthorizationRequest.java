@@ -7,12 +7,10 @@ public class DeleteUserVpcAuthorizationRequest extends TeaModel {
     /**
      * <p>The authorization type. Valid values:</p>
      * <ul>
-     * <li><p>NORMAL: Standard authorization.</p>
-     * </li>
-     * <li><p>CLOUD_PRODUCT: Cloud product authorization.</p>
-     * </li>
+     * <li>NORMAL: standard authorization.</li>
+     * <li>CLOUD_PRODUCT: cloud service authorization.</li>
      * </ul>
-     * <p>Default value: NORMAL</p>
+     * <p>Default value: NORMAL.</p>
      * 
      * <strong>example:</strong>
      * <p>NORMAL</p>

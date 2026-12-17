@@ -8,7 +8,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
     public DescribeChangeLogsResponseBodyChangeLogs changeLogs;
 
     /**
-     * <p>The page number of the returned data.</p>
+     * <p>The current page number of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,7 +35,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of logs.</p>
+     * <p>The total number of log entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,7 +44,7 @@ public class DescribeChangeLogsResponseBody extends TeaModel {
     public Integer totalItems;
 
     /**
-     * <p>The total number of pages returned.</p>
+     * <p>The total number of pages.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

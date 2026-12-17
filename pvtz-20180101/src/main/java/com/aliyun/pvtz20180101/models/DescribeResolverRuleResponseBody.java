@@ -4,17 +4,20 @@ package com.aliyun.pvtz20180101.models;
 import com.aliyun.tea.*;
 
 public class DescribeResolverRuleResponseBody extends TeaModel {
+    /**
+     * <p>The list of associated self-managed DNS clusters.</p>
+     */
     @NameInMap("BindEdgeDnsClusters")
     public java.util.List<DescribeResolverRuleResponseBodyBindEdgeDnsClusters> bindEdgeDnsClusters;
 
     /**
-     * <p>A list of Virtual Private Clouds (VPCs) that are associated with the forwarding rule.</p>
+     * <p>The list of VPCs associated with the forwarding rule.</p>
      */
     @NameInMap("BindVpcs")
     public java.util.List<DescribeResolverRuleResponseBodyBindVpcs> bindVpcs;
 
     /**
-     * <p>The time when the rule was created.</p>
+     * <p>The creation time. The format is yyyy-MM-dd HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-07-13 10:51:44</p>
@@ -23,7 +26,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The timestamp that indicates when the rule was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1594608704000</p>
@@ -32,7 +35,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The endpoint ID.</p>
+     * <p>The ID of the endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>hr****</p>
@@ -50,13 +53,13 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public String endpointName;
 
     /**
-     * <p>A list of destination IP addresses.</p>
+     * <p>The list of destination IP addresses.</p>
      */
     @NameInMap("ForwardIps")
     public java.util.List<DescribeResolverRuleResponseBodyForwardIps> forwardIps;
 
     /**
-     * <p>The forwarding rule ID.</p>
+     * <p>The ID of the forwarding rule.</p>
      * 
      * <strong>example:</strong>
      * <p>hr****</p>
@@ -74,7 +77,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>13D5113B-7E34-407F-A9C1-D96CD2B04277</p>
@@ -83,8 +86,8 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The type of the forwarding rule. The only valid value is OUTBOUND, which indicates that traffic is forwarded to an external IP address.</p>
-     * <p>OUTBOUND: Forwards to an external IP.</p>
+     * <p>The type of the forwarding rule. Only forwarding to external IP addresses is supported. Valid values:</p>
+     * <p>OUTBOUND: forwards traffic to external IP addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>OUTBOUND</p>
@@ -93,7 +96,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>The time when the rule was last updated.</p>
+     * <p>The update time. The format is yyyy-MM-dd HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-07-13 10:51:44</p>
@@ -102,7 +105,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The timestamp that indicates when the rule was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1594608704000</p>
@@ -237,12 +240,30 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
     }
 
     public static class DescribeResolverRuleResponseBodyBindEdgeDnsClusters extends TeaModel {
+        /**
+         * <p>The ID of the self-managed DNS cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1344387</p>
+         */
         @NameInMap("ClusterId")
         public String clusterId;
 
+        /**
+         * <p>The name of the self-managed DNS cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test 1</p>
+         */
         @NameInMap("ClusterName")
         public String clusterName;
 
+        /**
+         * <p>The ID of the owner of the self-managed DNS cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>52352345</p>
+         */
         @NameInMap("ClusterUserId")
         public Long clusterUserId;
 
@@ -279,7 +300,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
 
     public static class DescribeResolverRuleResponseBodyBindVpcs extends TeaModel {
         /**
-         * <p>The region ID.</p>
+         * <p>The ID of the region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -306,7 +327,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The VPC name.</p>
+         * <p>The name of the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-name-test</p>
@@ -317,9 +338,9 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         /**
          * <p>The type of the VPC. Valid values:</p>
          * <ul>
-         * <li><p>STANDARD: A standard VPC.</p>
+         * <li><p>STANDARD: standard VPC.</p>
          * </li>
-         * <li><p>EDS: An Elastic Desktop Service (EDS) workspace VPC.</p>
+         * <li><p>EDS: Elastic Desktop Service (EDS) workspace VPC.</p>
          * </li>
          * </ul>
          * 
@@ -330,7 +351,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         public String vpcType;
 
         /**
-         * <p>The ID of the user to which the VPC belongs.</p>
+         * <p>The ID of the VPC owner.</p>
          * 
          * <strong>example:</strong>
          * <p>32454****</p>
@@ -404,7 +425,7 @@ public class DescribeResolverRuleResponseBody extends TeaModel {
         public String ip;
 
         /**
-         * <p>The destination port.</p>
+         * <p>The destination port number.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>

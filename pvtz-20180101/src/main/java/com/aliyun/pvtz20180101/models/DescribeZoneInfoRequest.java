@@ -12,7 +12,7 @@ public class DescribeZoneInfoRequest extends TeaModel {
      * <li><p><strong>en</strong>: English.</p>
      * </li>
      * </ul>
-     * <p>Default: <strong>en</strong></p>
+     * <p>Default value: <strong>en</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -21,7 +21,7 @@ public class DescribeZoneInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The unique ID of the zone.</p>
+     * <p>The ID of the zone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

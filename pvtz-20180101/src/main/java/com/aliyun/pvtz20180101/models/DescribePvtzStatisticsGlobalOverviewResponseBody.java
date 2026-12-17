@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
     /**
-     * <p>The statistical results.</p>
+     * <p>The statistics result.</p>
      */
     @NameInMap("Data")
     public DescribePvtzStatisticsGlobalOverviewResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>0B7AD377-7E86-44A8-B9A8-53E8666E72FE</p>
@@ -42,7 +42,7 @@ public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
 
     public static class DescribePvtzStatisticsGlobalOverviewResponseBodyData extends TeaModel {
         /**
-         * <p>The average resolution latency for all VPCs with traffic analysis enabled. The average resolution latency is the average time from when an Alibaba Cloud DNS server receives a DNS query to when it returns a response.</p>
+         * <p>The average resolution latency across all VPCs that have network traffic analysis enabled. The average resolution latency is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query request to when it generates and returns a resolution response.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -51,7 +51,7 @@ public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
         public Long avgResolveLatency;
 
         /**
-         * <p>The trend in the average resolution latency for all VPCs with traffic analysis enabled.</p>
+         * <p>The trend of the average resolution latency across all VPCs that have network traffic analysis enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>-2</p>
@@ -60,7 +60,7 @@ public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
         public Long avgResolveLatencyTrend;
 
         /**
-         * <p>The average resolution success rate for all VPCs with traffic analysis enabled.</p>
+         * <p>The average resolution success rate across all VPCs that have network traffic analysis enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>98</p>
@@ -69,7 +69,7 @@ public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
         public Long avgSuccessRatio;
 
         /**
-         * <p>The trend in the average resolution success rate for all VPCs with traffic analysis enabled.</p>
+         * <p>The trend of the average resolution success rate across all VPCs that have network traffic analysis enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -78,7 +78,7 @@ public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
         public Long avgSuccessRatioTrend;
 
         /**
-         * <p>The total number of resolutions for all VPCs with traffic analysis enabled.</p>
+         * <p>The total number of DNS resolutions across all VPCs that have network traffic analysis enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>
@@ -87,7 +87,7 @@ public class DescribePvtzStatisticsGlobalOverviewResponseBody extends TeaModel {
         public Long totalResolveCount;
 
         /**
-         * <p>The trend in the resolution volume for all VPCs with traffic analysis enabled.</p>
+         * <p>The trend of DNS resolution volume across all VPCs that have network traffic analysis enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

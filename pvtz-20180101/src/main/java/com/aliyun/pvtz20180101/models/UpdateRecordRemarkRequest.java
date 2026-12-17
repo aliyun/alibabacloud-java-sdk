@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateRecordRemarkRequest extends TeaModel {
     /**
-     * <p>A client token used to ensure the idempotence of a request. The client generates this value, which must be unique across different requests. The token can be up to 64 ASCII characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>6447728c8578e66aacf062d2df4446dc</p>
@@ -30,7 +30,7 @@ public class UpdateRecordRemarkRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the DNS record.</p>
+     * <p>The DNS record ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class UpdateRecordRemarkRequest extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark. The value can be up to 50 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>test record</p>

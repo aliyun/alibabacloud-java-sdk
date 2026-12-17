@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteResolverEndpointRequest extends TeaModel {
     /**
-     * <p>The unique ID of the endpoint.</p>
+     * <p>The endpoint ID, which is the unique identifier of the endpoint.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteResolverEndpointRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>Specifies the language of the response. Valid values:</p>
      * <ul>
      * <li><p>zh: Chinese.</p>
      * </li>

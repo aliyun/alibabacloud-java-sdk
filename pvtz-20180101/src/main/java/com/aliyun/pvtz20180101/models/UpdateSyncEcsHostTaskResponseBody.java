@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSyncEcsHostTaskResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>test-FC9A-4595-8D96-089D73D7A63D</p>
@@ -14,12 +14,10 @@ public class UpdateSyncEcsHostTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>True: The request succeeded.</p>
-     * </li>
-     * <li><p>False: The request failed.</p>
-     * </li>
+     * <li>True: Successful.</li>
+     * <li>False: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

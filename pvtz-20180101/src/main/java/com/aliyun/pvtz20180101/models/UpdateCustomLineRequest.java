@@ -4,18 +4,24 @@ package com.aliyun.pvtz20180101.models;
 import com.aliyun.tea.*;
 
 public class UpdateCustomLineRequest extends TeaModel {
+    /**
+     * <p>The network category. Valid values: INTERNET (public network) and INTRANET (internal network).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>INTRANET</p>
+     */
     @NameInMap("DnsCategory")
     public String dnsCategory;
 
     /**
-     * <p>An array of IPv4 address ranges for the custom line. Specify each range in the <code>StartIP-EndIP</code> format.</p>
+     * <p>The list of IPv4 CIDR blocks.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Ipv4s")
     public java.util.List<String> ipv4s;
 
     /**
-     * <p>The language of the response. Valid values: <code>en</code> and <code>zh</code>. Default value: <code>en</code>.</p>
+     * <p>The language.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>

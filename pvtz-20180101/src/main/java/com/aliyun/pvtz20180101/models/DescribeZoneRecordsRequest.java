@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeZoneRecordsRequest extends TeaModel {
     /**
-     * <p>The keyword for the hostname. The search is not case-sensitive. Use the SearchMode parameter to switch between a fuzzy search and an exact search. The default is an exact search.</p>
+     * <p>The keyword for the hostname record. The keyword is case-insensitive. You can set SearchMode to switch between fuzzy match and exact match. The default search mode is exact match.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -16,9 +16,9 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese.</p>
+     * <li><p>zh: Chinese</p>
      * </li>
-     * <li><p>en: English.</p>
+     * <li><p>en: English</p>
      * </li>
      * </ul>
      * <p>Default value: en.</p>
@@ -30,7 +30,7 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. Pages start from 1. The default value is 1.</p>
+     * <p>Settings for paging in a paged query: the page number. The starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -39,7 +39,7 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. The maximum value is 100. The default value is 20.</p>
+     * <p>Settings for paging in a paged query: the data volume per page. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -50,12 +50,10 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     /**
      * <p>The search mode. Valid values:</p>
      * <ul>
-     * <li><p><strong>LIKE</strong>: fuzzy search</p>
-     * </li>
-     * <li><p><strong>EXACT</strong>: exact search (default)</p>
-     * </li>
+     * <li><strong>LIKE</strong>: fuzzy match</li>
+     * <li><strong>EXACT</strong>: exact match (default)</li>
      * </ul>
-     * <p>This parameter is used with the Keyword parameter.</p>
+     * <p>This parameter takes effect only on the Keyword field.</p>
      * 
      * <strong>example:</strong>
      * <p>EXACT</p>
@@ -66,10 +64,8 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     /**
      * <p>The tag. Valid values:</p>
      * <ul>
-     * <li><p>ecs: Queries the hostnames that are synchronized from ECS instances to the zone.</p>
-     * </li>
-     * <li><p>If you do not specify this parameter, all DNS records in the zone are queried.</p>
-     * </li>
+     * <li>ecs: Queries the ECS hostname records synchronized to the current zone.</li>
+     * <li>Empty: Queries the DNS records of the current zone.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,7 +75,7 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     public String tag;
 
     /**
-     * <p>The client IP address of the user.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.XX.XX</p>
@@ -88,7 +84,7 @@ public class DescribeZoneRecordsRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The unique ID of the zone.</p>
+     * <p>The zone ID, which is the unique identifier of the zone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
     public Integer curPage;
 
     /**
-     * <p>The number of entries returned per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The total number of pages of the queried workspaces.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -49,9 +49,6 @@ public class DescribeIntranetUserCanAnalysisVpcsResponseBody extends TeaModel {
     @NameInMap("TotalSize")
     public Integer totalSize;
 
-    /**
-     * <p>A list of VPCs that the user can analyze.</p>
-     */
     @NameInMap("UserCanAnalysisVpcsPopResults")
     public DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults userCanAnalysisVpcsPopResults;
 

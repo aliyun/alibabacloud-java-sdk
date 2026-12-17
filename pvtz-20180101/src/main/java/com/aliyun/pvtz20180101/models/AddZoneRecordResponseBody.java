@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddZoneRecordResponseBody extends TeaModel {
     /**
-     * <p>The ID of the DNS record.</p>
+     * <p>The DNS record ID.</p>
      * 
      * <strong>example:</strong>
      * <p>429570****</p>
@@ -14,7 +14,7 @@ public class AddZoneRecordResponseBody extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0B7AD377-7E86-44A8-B9A8-53E8666E72FE</p>
@@ -23,7 +23,7 @@ public class AddZoneRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

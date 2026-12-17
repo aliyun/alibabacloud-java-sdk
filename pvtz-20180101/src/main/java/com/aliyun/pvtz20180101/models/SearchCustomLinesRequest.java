@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchCustomLinesRequest extends TeaModel {
     /**
-     * <p>The end of the creation time range. This value is a UNIX timestamp.</p>
+     * <p>The end of the creation time range. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1672136518234</p>
@@ -14,7 +14,7 @@ public class SearchCustomLinesRequest extends TeaModel {
     public Long createTimestampEnd;
 
     /**
-     * <p>The start of the creation time range. This value is a UNIX timestamp.</p>
+     * <p>The start of the creation time range. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1672136518123</p>
@@ -47,7 +47,7 @@ public class SearchCustomLinesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the custom ACL.</p>
+     * <p>The name of the custom line.</p>
      * 
      * <strong>example:</strong>
      * <p>Test</p>
@@ -56,7 +56,7 @@ public class SearchCustomLinesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -65,7 +65,7 @@ public class SearchCustomLinesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. The maximum value is <strong>100</strong>. The default value is <strong>10</strong>.</p>
+     * <p>The settings for the number of entries to return on each page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -74,7 +74,7 @@ public class SearchCustomLinesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The end of the update time range. This value is a UNIX timestamp.</p>
+     * <p>The end of the update time range. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1672136518000</p>
@@ -83,7 +83,7 @@ public class SearchCustomLinesRequest extends TeaModel {
     public Long updateTimestampEnd;
 
     /**
-     * <p>The start of the update time range. This value is a UNIX timestamp.</p>
+     * <p>The start of the update time range. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1672136515000</p>

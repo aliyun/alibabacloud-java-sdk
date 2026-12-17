@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeChangeLogsRequest extends TeaModel {
     /**
-     * <p>The end time. This value is a UNIX timestamp.</p>
+     * <p>The end time (UNIX timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>2516779348000</p>
@@ -14,25 +14,18 @@ public class DescribeChangeLogsRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>The type of log to obtain. Valid values:</p>
+     * <p>The log type to retrieve. Valid values:</p>
      * <ul>
-     * <li><p><strong>PV_ZONE</strong>: operation logs of built-in authoritative zones.</p>
-     * </li>
-     * <li><p><strong>PV_RECORD</strong>: operation logs of DNS records.</p>
-     * </li>
-     * <li><p><strong>RESOLVER_RULE</strong>: operation logs of forwarding rules.</p>
-     * </li>
-     * <li><p><strong>CUSTOM_LINE</strong>: operation logs of custom lines.</p>
-     * </li>
-     * <li><p><strong>RESOLVER_ENDPOINT</strong>: operation logs of outbound endpoints.</p>
-     * </li>
-     * <li><p><strong>INBOUND_ENDPOINT</strong>: operation logs of inbound endpoints.</p>
-     * </li>
-     * <li><p><strong>CACHE_RESERVE_DOMAIN</strong>: operation logs of domains for which cache is retained.</p>
-     * </li>
+     * <li><strong>PV_ZONE</strong>: Operation logs for built-in authoritative zones.</li>
+     * <li><strong>PV_RECORD</strong>: Operation logs for DNS records.</li>
+     * <li><strong>RESOLVER_RULE</strong>: Operation logs for forwarding rules.</li>
+     * <li><strong>CUSTOM_LINE</strong>: Operation logs for custom lines.</li>
+     * <li><strong>RESOLVER_ENDPOINT</strong>: Operation logs for outbound endpoints.</li>
+     * <li><strong>INBOUND_ENDPOINT</strong>: Operation logs for inbound endpoints.</li>
+     * <li><strong>CACHE_RESERVE_DOMAIN</strong>: Operation logs for cache-reserved domain names.</li>
      * </ul>
      * <blockquote>
-     * <p>If you specify another value, this parameter is ignored and logs of all types are returned.</p>
+     * <p>Other values are ignored, and logs of all types are retrieved.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -42,7 +35,7 @@ public class DescribeChangeLogsRequest extends TeaModel {
     public String entityType;
 
     /**
-     * <p>The keyword, such as a behavior or content. Fuzzy search is supported. The keyword is not case-sensitive.</p>
+     * <p>The keyword, such as an action or content. Fuzzy match is supported and is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -58,7 +51,7 @@ public class DescribeChangeLogsRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -67,7 +60,7 @@ public class DescribeChangeLogsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.</p>
+     * <p>The page number for a paged query. The starting value is 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -76,7 +69,7 @@ public class DescribeChangeLogsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -85,7 +78,7 @@ public class DescribeChangeLogsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start time. This value is a UNIX timestamp.</p>
+     * <p>The start time (UNIX timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1516779348000</p>
@@ -103,12 +96,10 @@ public class DescribeChangeLogsRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The ID of the zone.</p>
+     * <p>The zone ID. </p>
      * <ul>
-     * <li><p>If you specify this parameter, the operation returns the change logs of DNS records for the specified zone.<br></p>
-     * </li>
-     * <li><p>If you leave this parameter empty, the operation returns the change logs of all zones and DNS records that belong to the current account.</p>
-     * </li>
+     * <li>If ZoneId is not empty, the change logs of DNS records for the specified zone are retrieved.<br></li>
+     * <li>If ZoneId is empty, the operation logs for all zones and the change logs of DNS records for all zones under the current account are retrieved.</li>
      * </ul>
      * 
      * <strong>example:</strong>

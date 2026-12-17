@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddResolverEndpointRequest extends TeaModel {
     /**
-     * <p>The list of source IP addresses for outbound traffic. You must add at least two IP addresses. You can add up to six IP addresses.</p>
+     * <p>The list of source IP addresses for outbound traffic. You must add at least 2 and at most 6 IP addresses.</p>
      * <blockquote>
-     * <p>To ensure high availability (HA), add at least two source IP addresses for the outbound endpoint. We recommend that you allocate these IP addresses in different zones. You can add a maximum of six source IP addresses.</p>
+     * <p>To ensure high availability, an outbound endpoint requires at least two outbound source IP addresses. Assign these two IP addresses to different zones. You can add up to six outbound source IP addresses for an outbound endpoint.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -22,7 +22,7 @@ public class AddResolverEndpointRequest extends TeaModel {
      * <li><p>en: English.</p>
      * </li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -31,7 +31,7 @@ public class AddResolverEndpointRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the endpoint. The name can be up to 20 characters long. An error is reported if the limit is exceeded.</p>
+     * <p>The name of the endpoint. The name can be up to 20 characters in length. An error is returned if the limit is exceeded.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class AddResolverEndpointRequest extends TeaModel {
     /**
      * <p>The ID of the security group. The rules in the security group are applied to the outbound VPC.</p>
      * <blockquote>
-     * <p>To prevent service interruptions, you cannot change this value after you create the outbound endpoint.</p>
+     * <p>To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -56,7 +56,7 @@ public class AddResolverEndpointRequest extends TeaModel {
     /**
      * <p>The ID of the outbound virtual private cloud (VPC). All outbound DNS query traffic from the Resolver is forwarded through this VPC.</p>
      * <blockquote>
-     * <p>To prevent service interruptions, you cannot change this value after you create the outbound endpoint.</p>
+     * <p>To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -131,7 +131,7 @@ public class AddResolverEndpointRequest extends TeaModel {
 
     public static class AddResolverEndpointRequestIpConfig extends TeaModel {
         /**
-         * <p>The ID of the zone where the vSwitch resides.</p>
+         * <p>The zone ID of the vSwitch.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class AddResolverEndpointRequest extends TeaModel {
         public String azId;
 
         /**
-         * <p>The IPv4 CIDR block of the vSwitch.</p>
+         * <p>The subnet mask, which is the IPv4 CIDR block of the vSwitch.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -151,7 +151,7 @@ public class AddResolverEndpointRequest extends TeaModel {
         public String cidrBlock;
 
         /**
-         * <p>The IP address. The IP address must be within the specified CIDR block. If you leave this parameter empty, the system automatically assigns an IP address.</p>
+         * <p>The IP address within the range specified by the subnet mask. If left empty, the system automatically assigns an IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.XX.XX</p>

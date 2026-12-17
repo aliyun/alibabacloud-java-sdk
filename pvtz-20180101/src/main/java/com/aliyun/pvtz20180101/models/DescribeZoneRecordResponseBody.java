@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeZoneRecordResponseBody extends TeaModel {
     /**
-     * <p>The time when the record was created.</p>
+     * <p>The creation time in UTC. Format: yyyy-MM-ddTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-01-23T03:15Z</p>
@@ -14,7 +14,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The timestamp that indicates when the record was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1516775741000</p>
@@ -23,7 +23,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The DNS resolution line.</p>
+     * <p>The DNS line.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -32,7 +32,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public String line;
 
     /**
-     * <p>The priority of the mail exchange (MX) record.</p>
+     * <p>The priority of the MX record.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -50,7 +50,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public Long recordId;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test record</p>
@@ -68,7 +68,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The host record.</p>
+     * <p>The hostname record.</p>
      * 
      * <strong>example:</strong>
      * <p>www</p>
@@ -79,10 +79,8 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     /**
      * <p>The status of the DNS record. Valid values:</p>
      * <ul>
-     * <li><p><strong>ENABLE</strong>: The DNS record is enabled.</p>
-     * </li>
-     * <li><p><strong>DISABLE</strong>: The DNS record is paused.</p>
-     * </li>
+     * <li><strong>ENABLE</strong>: Enabled.                                 </li>
+     * <li><strong>DISABLE</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,7 +90,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The time to live (TTL).</p>
+     * <p>The time-to-live (TTL).</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -110,7 +108,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>The time when the record was last updated.</p>
+     * <p>The update time in UTC. Format: yyyy-MM-ddTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-01-24T06:35Z</p>
@@ -119,7 +117,7 @@ public class DescribeZoneRecordResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The timestamp that indicates when the record was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1516775741000</p>
