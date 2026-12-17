@@ -93,7 +93,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
 
     public static class GetTranslationTaskResponseBodyDataConfig extends TeaModel {
         /**
-         * <p>The security level.</p>
+         * <p>The confidentiality level. Valid values:</p>
          * <ul>
          * <li>public: Standard confidentiality.</li>
          * </ul>
@@ -105,7 +105,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String securityLevel;
 
         /**
-         * <p>The source file language.</p>
+         * <p>The source language of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -114,10 +114,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String sourceLanguage;
 
         /**
-         * <p>The translation style. This parameter takes effect only when the translation file is a PPT file.</p>
+         * <p>The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:</p>
          * <ul>
-         * <li>normal: Standard. The original information is fully preserved.</li>
-         * <li>minimal: More concise information with a more visually appealing layout.</li>
+         * <li>normal: Standard. Complete original information is preserved.</li>
+         * <li>minimal: Minimalist. Information is more concise and the layout is more visually appealing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -136,9 +136,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String targetLanguage;
 
         /**
-         * <p>The translation template.</p>
+         * <p>The translation template. Valid values:</p>
          * <ul>
-         * <li>common: General-purpose.</li>
+         * <li>common: General.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String sourceTerm;
 
         /**
-         * <p>The translated term.</p>
+         * <p>The target term.</p>
          * 
          * <strong>example:</strong>
          * <p>dog</p>
@@ -238,7 +238,34 @@ public class GetTranslationTaskResponseBody extends TeaModel {
 
     public static class GetTranslationTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.</p>
+         * <p>The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587</p>
+         */
+        @NameInMap("AgentRequestId")
+        public String agentRequestId;
+
+        /**
+         * <p>The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>word-62199-1797410206185</p>
+         */
+        @NameInMap("AgentSessionId")
+        public String agentSessionId;
+
+        /**
+         * <p>The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cc8e9885-a08c-393a-b9cf-eea9a37a0f74</p>
+         */
+        @NameInMap("AgentTraceId")
+        public String agentTraceId;
+
+        /**
+         * <p>The ID of the original translation task. This field is returned when a translation task is resubmitted.</p>
          * 
          * <strong>example:</strong>
          * <p>f9c35b0453b</p>
@@ -253,7 +280,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public GetTranslationTaskResponseBodyDataConfig config;
 
         /**
-         * <p>The credits consumed by this task.</p>
+         * <p>The number of credits consumed by the task.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5510</p>
@@ -271,7 +298,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public Long costTime;
 
         /**
-         * <p>The error message when the task fails.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>error</p>
@@ -280,7 +307,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The estimated credits to be consumed.</p>
+         * <p>The estimated number of credits to be consumed.</p>
          * 
          * <strong>example:</strong>
          * <p>2.5510</p>
@@ -298,7 +325,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public Long estimatedTime;
 
         /**
-         * <p>The terms used in this task.</p>
+         * <p>The terms used in the task.</p>
          */
         @NameInMap("ExtractedTerms")
         public java.util.List<GetTranslationTaskResponseBodyDataExtractedTerms> extractedTerms;
@@ -313,7 +340,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String fileFormat;
 
         /**
-         * <p>The file name.</p>
+         * <p>The name of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>translated_a_file.pptx</p>
@@ -322,7 +349,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The task completion time, expressed as a 13-digit timestamp.</p>
+         * <p>The time when the task was completed. The value is a 13-digit timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1774147442</p>
@@ -331,7 +358,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String finishedAt;
 
         /**
-         * <p>The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.</p>
+         * <p>The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -366,7 +393,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public java.util.Map<String, java.util.List<String>> fonts;
 
         /**
-         * <p>The organization ID.</p>
+         * <p>The ID of the organization to which the task belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>org_e5b74*****9c94209</p>
@@ -375,7 +402,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String orgId;
 
         /**
-         * <p>The source file address.</p>
+         * <p>The URL of the source file.</p>
          * 
          * <strong>example:</strong>
          * <p>translated_a_file.pptx</p>
@@ -393,7 +420,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public Long pageCount;
 
         /**
-         * <p>The progress, expressed as a percentage number.</p>
+         * <p>The progress of the task, represented as a percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -402,7 +429,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public Integer progress;
 
         /**
-         * <p>The task status.</p>
+         * <p>The status of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>PROCESSING</p>
@@ -411,7 +438,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The translation task ID.</p>
+         * <p>The ID of the translation task.</p>
          * 
          * <strong>example:</strong>
          * <p>f9c35b0453b</p>
@@ -420,9 +447,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The task type.</p>
+         * <p>The type of the task. Valid values:</p>
          * <ul>
-         * <li>DOCUMENT: Document type.</li>
+         * <li>DOCUMENT: Document.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -441,7 +468,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public Long wordCount;
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace to which the task belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>c2b898f******c985c</p>
@@ -452,6 +479,30 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         public static GetTranslationTaskResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetTranslationTaskResponseBodyData self = new GetTranslationTaskResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public GetTranslationTaskResponseBodyData setAgentRequestId(String agentRequestId) {
+            this.agentRequestId = agentRequestId;
+            return this;
+        }
+        public String getAgentRequestId() {
+            return this.agentRequestId;
+        }
+
+        public GetTranslationTaskResponseBodyData setAgentSessionId(String agentSessionId) {
+            this.agentSessionId = agentSessionId;
+            return this;
+        }
+        public String getAgentSessionId() {
+            return this.agentSessionId;
+        }
+
+        public GetTranslationTaskResponseBodyData setAgentTraceId(String agentTraceId) {
+            this.agentTraceId = agentTraceId;
+            return this;
+        }
+        public String getAgentTraceId() {
+            return this.agentTraceId;
         }
 
         public GetTranslationTaskResponseBodyData setBaseTaskId(String baseTaskId) {

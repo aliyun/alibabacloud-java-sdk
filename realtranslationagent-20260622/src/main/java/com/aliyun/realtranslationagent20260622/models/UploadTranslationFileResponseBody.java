@@ -145,6 +145,35 @@ public class UploadTranslationFileResponseBody extends TeaModel {
          * <ul>
          * <li>Currently supported fonts include: English, French, Indonesian, and Japanese.</li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;default&quot;: [
+         *         &quot;Arial&quot;,
+         *         &quot;Calibri&quot;,
+         *         &quot;Times New Roman&quot;
+         *     ],
+         *     &quot;ja&quot;: [
+         *         &quot;MS Mincho&quot;,
+         *         &quot;Yu Mincho&quot;,
+         *         &quot;Meiryo&quot;
+         *     ],
+         *     &quot;en&quot;: [
+         *         &quot;Times New Roman&quot;,
+         *         &quot;Calibri&quot;,
+         *         &quot;Arial&quot;
+         *     ],
+         *     &quot;id&quot;: [
+         *         &quot;Arial&quot;,
+         *         &quot;Calibri&quot;,
+         *         &quot;Times New Roman&quot;
+         *     ],
+         *     &quot;fr&quot;: [
+         *         &quot;Calibri&quot;,
+         *         &quot;Arial&quot;,
+         *         &quot;Marianne&quot;
+         *     ]
+         * }</p>
          */
         @NameInMap("Fonts")
         public java.util.Map<String, java.util.List<String>> fonts;
