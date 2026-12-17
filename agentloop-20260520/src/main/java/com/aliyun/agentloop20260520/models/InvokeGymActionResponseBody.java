@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InvokeGymActionResponseBody extends TeaModel {
     /**
-     * <p>The name of the accepted gym action.</p>
+     * <p>Accepted gym action name</p>
      * 
      * <strong>example:</strong>
      * <p>smoke</p>
@@ -14,13 +14,13 @@ public class InvokeGymActionResponseBody extends TeaModel {
     public String action;
 
     /**
-     * <p>The snapshot of the gym resource after the action is accepted. The assets are omitted.</p>
+     * <p>Gym resource snapshot after accepting the action (assets omitted)</p>
      */
     @NameInMap("gym")
     public Gym gym;
 
     /**
-     * <p>The request ID.</p>
+     * <p>Request ID</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A</p>
@@ -29,7 +29,7 @@ public class InvokeGymActionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.</p>
+     * <p>Trigger ID for this action, used to correlate and query execution results in gym.actions of the GetGym response</p>
      * 
      * <strong>example:</strong>
      * <p>smoke-001</p>

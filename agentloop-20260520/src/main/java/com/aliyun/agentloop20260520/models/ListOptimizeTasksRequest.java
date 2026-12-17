@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListOptimizeTasksRequest extends TeaModel {
     /**
+     * <p>Specifies whether to query only tasks with active runs. If you set this parameter to true, only optimization tasks with queued or running instances are returned, including instances that are being published or automatically applied. If this parameter is omitted, tasks are not filtered by run status. The value false is not supported.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("hasActiveRun")
+    public Boolean hasActiveRun;
+
+    /**
      * <p>The maximum number of entries to return. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
@@ -12,6 +21,15 @@ public class ListOptimizeTasksRequest extends TeaModel {
      */
     @NameInMap("maxResults")
     public Integer maxResults;
+
+    /**
+     * <p>The prefix of the task name used for exact match. The match is case-sensitive and supports up to 128 characters. Underscores and percent signs are matched as literal characters. If this parameter is omitted, no filtering is applied.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>opt_my_project_</p>
+     */
+    @NameInMap("namePrefix")
+    public String namePrefix;
 
     /**
      * <p>The pagination token.</p>
@@ -23,7 +41,7 @@ public class ListOptimizeTasksRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Filters the results by status.</p>
+     * <p>The task status used to filter results.</p>
      * 
      * <strong>example:</strong>
      * <p>Enabled</p>
@@ -32,7 +50,7 @@ public class ListOptimizeTasksRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>Filters the results by task type.</p>
+     * <p>The task type used to filter results.</p>
      * 
      * <strong>example:</strong>
      * <p>EfficiencyAnalysis</p>
@@ -45,12 +63,28 @@ public class ListOptimizeTasksRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public ListOptimizeTasksRequest setHasActiveRun(Boolean hasActiveRun) {
+        this.hasActiveRun = hasActiveRun;
+        return this;
+    }
+    public Boolean getHasActiveRun() {
+        return this.hasActiveRun;
+    }
+
     public ListOptimizeTasksRequest setMaxResults(Integer maxResults) {
         this.maxResults = maxResults;
         return this;
     }
     public Integer getMaxResults() {
         return this.maxResults;
+    }
+
+    public ListOptimizeTasksRequest setNamePrefix(String namePrefix) {
+        this.namePrefix = namePrefix;
+        return this;
+    }
+    public String getNamePrefix() {
+        return this.namePrefix;
     }
 
     public ListOptimizeTasksRequest setNextToken(String nextToken) {

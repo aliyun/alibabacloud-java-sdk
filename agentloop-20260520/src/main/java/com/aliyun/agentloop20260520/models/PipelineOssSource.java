@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PipelineOssSource extends TeaModel {
     /**
-     * <p>The OSS data format. LeRobot identifies the data version from meta/info.json and supports v2.1 in the initial release. MCAP imports exact objects or directories.</p>
+     * <p>The OSS data format. <code>media</code> represents audio and video, and <code>mcap</code> represents MCAP. Each file generates one record. <code>lerobot</code> represents LeRobot. Each episode generates one record. The server identifies v2.1 or v3.0 based on <code>codebase_version</code> in <code>meta/info.json</code> and supports mixed import of both versions.</p>
      * 
      * <strong>example:</strong>
      * <p>lerobot</p>
@@ -14,18 +14,7 @@ public class PipelineOssSource extends TeaModel {
     public String format;
 
     /**
-     * <p>Optional. If omitted or set to {}, the default configurations are used.</p>
-     * <p>The following example shows the structure of mcap_mapping, where the key is the camera view and the value is the MCAP topic path.</p>
-     * <pre><code class="language-json">{
-     *   &quot;formatOptions&quot;: {
-     *     &quot;mcap_mapping&quot;: {
-     *       &quot;video_camera_right&quot;: &quot;/example/camera/right&quot;,
-     *       &quot;video_camera_left&quot;: &quot;/example/camera/left&quot;,
-     *       &quot;video_camera_head&quot;: &quot;/example/camera/head&quot;
-     *     }
-     *   }
-     * }
-     * </code></pre>
+     * <p>Optional. All formats currently use the default import rules. Omit <code>formatOptions</code> or pass an empty object <code>{}</code>. Passing a non-empty object or other JSON type returns a parameter error. Query pipelines omit empty configurations.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -34,7 +23,7 @@ public class PipelineOssSource extends TeaModel {
     public java.util.Map<String, ?> formatOptions;
 
     /**
-     * <p>The region where the OSS bucket is located.</p>
+     * <p>The region where the OSS bucket resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -52,7 +41,11 @@ public class PipelineOssSource extends TeaModel {
     public String roleArn;
 
     /**
-     * <p>The OSS URI in the format of oss://<bucket>/<path>. LeRobot accepts package directories or parent directories, and the batch scope includes direct candidate packages in the first batch of OSS list results. MCAP accepts exact object keys ending with .mcap or directories ending with /, where directories match only direct .mcap objects.</p>
+     * <p>The OSS address in the format <code>oss://&lt;bucket&gt;/&lt;path&gt;</code>.</p>
+     * <ul>
+     * <li><code>media</code> and <code>mcap</code> support a single file or a directory ending with <code>/</code>. Directories match only files at the current level and do not recursively scan subdirectories. Audio and video addresses must not contain <code>?</code> or <code>#</code>. File extensions are case-insensitive. MCAP file names must end with lowercase <code>.mcap</code>.</li>
+     * <li><code>lerobot</code> supports a single dataset package directory or a parent directory. When a parent directory is specified, only dataset packages in its immediate subdirectories are checked.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>oss://example-bucket/robot-datasets/example/</p>

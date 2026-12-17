@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPipelineDraftResponseBody extends TeaModel {
     /**
-     * <p>The time when the draft was created, in UTC RFC 3339 format.</p>
+     * <p>The creation time of the draft in UTC RFC 3339 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-12-10T02:00:00Z</p>
@@ -32,7 +32,7 @@ public class GetPipelineDraftResponseBody extends TeaModel {
     public String draftType;
 
     /**
-     * <p>The full JSON content of the draft, used to restore the editing state.</p>
+     * <p>The full JSON content of the draft, which is used to restore the editing state.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;version&quot;:1,&quot;taskId&quot;:&quot;task-uuid-1&quot;,&quot;scope&quot;:{&quot;regionId&quot;:&quot;cn-hangzhou&quot;,&quot;agentSpaceName&quot;:&quot;my-agent-space&quot;,&quot;sourceProject&quot;:&quot;demo-project&quot;,&quot;sourceLogstore&quot;:&quot;demo-logstore&quot;,&quot;modeKey&quot;:&quot;create&quot;},&quot;rowModel&quot;:&quot;trace&quot;,&quot;fieldRecords&quot;:{},&quot;createdAt&quot;:1796868000000,&quot;updatedAt&quot;:1796868300000}</p>
@@ -41,7 +41,7 @@ public class GetPipelineDraftResponseBody extends TeaModel {
     public Object payload;
 
     /**
-     * <p>The name of the associated pipeline. An empty string is returned for new drafts.</p>
+     * <p>The name of the associated pipeline. An empty string is returned for newly created drafts.</p>
      * 
      * <strong>example:</strong>
      * <p>my-pipeline</p>
@@ -50,7 +50,7 @@ public class GetPipelineDraftResponseBody extends TeaModel {
     public String pipelineName;
 
     /**
-     * <p>The request ID used to trace this call.</p>
+     * <p>The request ID used to trace the call.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-4D4E-8F60-0123456789AB</p>
@@ -59,7 +59,7 @@ public class GetPipelineDraftResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and timestamps.</p>
+     * <p>The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and time.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;rowModel&quot;:&quot;trace&quot;,&quot;sourceProject&quot;:&quot;demo-project&quot;,&quot;sourceLogstore&quot;:&quot;demo-logstore&quot;,&quot;modeKey&quot;:&quot;create&quot;,&quot;totalFields&quot;:0,&quot;pickerRecordCount&quot;:0,&quot;previewNames&quot;:&quot;&quot;,&quot;hasEntryState&quot;:false,&quot;createdAt&quot;:1796868000000,&quot;updatedAt&quot;:1796868300000}</p>
@@ -68,7 +68,7 @@ public class GetPipelineDraftResponseBody extends TeaModel {
     public Object summary;
 
     /**
-     * <p>The time when the draft was last saved, in UTC RFC 3339 format.</p>
+     * <p>The time when the draft was last saved in UTC RFC 3339 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-12-10T02:05:00Z</p>

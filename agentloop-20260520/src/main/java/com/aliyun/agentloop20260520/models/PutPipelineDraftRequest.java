@@ -14,7 +14,7 @@ public class PutPipelineDraftRequest extends TeaModel {
     public String draftType;
 
     /**
-     * <p>The full JSON content of the draft used to restore the edit state. Maximum size: 2 MiB.</p>
+     * <p>The full JSON content of the draft used to restore the editing state. Maximum size: 2 MiB.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;version&quot;:1,&quot;taskId&quot;:&quot;task-uuid-1&quot;,&quot;scope&quot;:{&quot;regionId&quot;:&quot;cn-hangzhou&quot;,&quot;agentSpaceName&quot;:&quot;my-agent-space&quot;,&quot;sourceProject&quot;:&quot;demo-project&quot;,&quot;sourceLogstore&quot;:&quot;demo-logstore&quot;,&quot;modeKey&quot;:&quot;create&quot;},&quot;rowModel&quot;:&quot;trace&quot;,&quot;fieldRecords&quot;:{},&quot;createdAt&quot;:1796868000000,&quot;updatedAt&quot;:1796868300000}</p>
@@ -23,7 +23,7 @@ public class PutPipelineDraftRequest extends TeaModel {
     public Object payload;
 
     /**
-     * <p>The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or set to an empty string for DRAFT.</p>
+     * <p>The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or left as an empty string for DRAFT.</p>
      * 
      * <strong>example:</strong>
      * <p>my-pipeline</p>

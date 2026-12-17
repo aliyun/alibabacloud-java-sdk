@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListOptimizeRunsRequest extends TeaModel {
     /**
+     * <p>The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;runScope&quot;:&quot;full&quot;}</p>
+     */
+    @NameInMap("filters")
+    public java.util.Map<String, String> filters;
+
+    /**
      * <p>The maximum number of entries to return. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
@@ -23,7 +32,7 @@ public class ListOptimizeRunsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The status used to filter results.</p>
+     * <p>Filters the results by status.</p>
      * 
      * <strong>example:</strong>
      * <p>Succeeded</p>
@@ -52,6 +61,14 @@ public class ListOptimizeRunsRequest extends TeaModel {
     public static ListOptimizeRunsRequest build(java.util.Map<String, ?> map) throws Exception {
         ListOptimizeRunsRequest self = new ListOptimizeRunsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListOptimizeRunsRequest setFilters(java.util.Map<String, String> filters) {
+        this.filters = filters;
+        return this;
+    }
+    public java.util.Map<String, String> getFilters() {
+        return this.filters;
     }
 
     public ListOptimizeRunsRequest setMaxResults(Integer maxResults) {

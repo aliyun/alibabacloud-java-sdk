@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListOptimizeRunsResponseBody extends TeaModel {
     /**
+     * <p>The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;latestFullRunId&quot;:&quot;or-20261215-0001&quot;}</p>
+     */
+    @NameInMap("extra")
+    public java.util.Map<String, ?> extra;
+
+    /**
      * <p>The maximum number of entries per page.</p>
      * 
      * <strong>example:</strong>
@@ -49,6 +58,14 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
     public static ListOptimizeRunsResponseBody build(java.util.Map<String, ?> map) throws Exception {
         ListOptimizeRunsResponseBody self = new ListOptimizeRunsResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public ListOptimizeRunsResponseBody setExtra(java.util.Map<String, ?> extra) {
+        this.extra = extra;
+        return this;
+    }
+    public java.util.Map<String, ?> getExtra() {
+        return this.extra;
     }
 
     public ListOptimizeRunsResponseBody setMaxResults(Integer maxResults) {
@@ -111,7 +128,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The current execution stage.</p>
+         * <p>The current run stage.</p>
          * 
          * <strong>example:</strong>
          * <p>attribution</p>
@@ -138,7 +155,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.</p>
+         * <p>The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -189,7 +206,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         public String optimizeTaskName;
 
         /**
-         * <p>The current execution progress. The fields are defined by the task type.</p>
+         * <p>The current run progress. The fields are defined by the task type.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -212,7 +229,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The execution status.</p>
+         * <p>The run status.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>
@@ -221,7 +238,7 @@ public class ListOptimizeRunsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The number of analyzed trajectories.</p>
+         * <p>The number of analysis trajectories.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

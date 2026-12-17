@@ -76,7 +76,7 @@ public class ListPipelineDraftsResponseBody extends TeaModel {
 
     public static class ListPipelineDraftsResponseBodyDrafts extends TeaModel {
         /**
-         * <p>The time when the draft was created. The time is in the UTC RFC 3339 format.</p>
+         * <p>The time when the draft was created. The time is in UTC RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-10T02:00:00Z</p>
@@ -85,7 +85,7 @@ public class ListPipelineDraftsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The unique identifier of the draft. For published snapshots, the value is in the published:<pipelineName> format.</p>
+         * <p>The unique identifier of the draft. For published snapshots, the format is published:<pipelineName>.</p>
          * 
          * <strong>example:</strong>
          * <p>published:my-pipeline</p>
@@ -121,7 +121,7 @@ public class ListPipelineDraftsResponseBody extends TeaModel {
         public Object summary;
 
         /**
-         * <p>The time when the draft was last saved. The time is in the UTC RFC 3339 format.</p>
+         * <p>The time when the draft was last saved. The time is in UTC RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-10T02:05:00Z</p>

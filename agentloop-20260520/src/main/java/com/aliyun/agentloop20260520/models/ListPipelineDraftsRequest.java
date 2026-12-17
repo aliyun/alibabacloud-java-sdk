@@ -14,7 +14,7 @@ public class ListPipelineDraftsRequest extends TeaModel {
     public String draftType;
 
     /**
-     * <p>The maximum number of drafts to return in this request. Default value: 20. Maximum value: 50. If you set this parameter to 0, the default value is used. If you set this parameter to a value greater than 50, the maximum value 50 is used.</p>
+     * <p>The maximum number of drafts to return in this request. Default value: 20. Maximum value: 50. If you set this parameter to 0, the default value is used. If you specify a value greater than 50, a maximum of 50 results are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

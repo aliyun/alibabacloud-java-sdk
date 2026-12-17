@@ -1097,6 +1097,77 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an optimization project.</p>
+     * 
+     * @param request CreateOptimizationProjectRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateOptimizationProjectResponse
+     */
+    public CreateOptimizationProjectResponse createOptimizationProjectWithOptions(String agentSpace, CreateOptimizationProjectRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("clientToken", request.clientToken);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.config)) {
+            body.put("config", request.config);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            body.put("projectName", request.projectName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateOptimizationProject"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/optimizationprojects"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateOptimizationProjectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an optimization project.</p>
+     * 
+     * @param request CreateOptimizationProjectRequest
+     * @return CreateOptimizationProjectResponse
+     */
+    public CreateOptimizationProjectResponse createOptimizationProject(String agentSpace, CreateOptimizationProjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createOptimizationProjectWithOptions(agentSpace, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.</p>
      * 
@@ -1222,10 +1293,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>OSS import</h2>
      * <ul>
-     * <li>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</li>
-     * <li>sink.type must be dataset, and sink.dataset must point to an existing dataset.</li>
-     * <li>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
-     * <li>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</li>
+     * <li>Set <code>source.type</code> to <code>oss</code>, and specify <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code>. Omit <code>source.inputFields</code>. For <code>formatOptions</code>, you can only omit it or pass an empty object <code>{}</code>.</li>
+     * <li>Valid values for <code>format</code>: <code>media</code> (audio and video), <code>mcap</code> (MCAP), and <code>lerobot</code> (LeRobot). To import data directly, set <code>pipeline.nodes</code> to <code>[]</code>. Audio and video (<code>media</code>) and MCAP (<code>mcap</code>) only support the <code>where</code>, <code>extend</code>, and <code>project</code> row-by-row processing nodes. The <code>id</code> of each node must be non-empty and unique within the same pipeline.</li>
+     * <li>Set <code>sink.type</code> to <code>dataset</code>, and specify an existing dataset in the same agent space by using <code>sink.dataset</code>. The destination dataset must contain all output fields, and the field types must be compatible. You can call <code>PreviewPipeline</code> to view the output fields first.</li>
+     * <li>Set <code>executePolicy.mode</code> to <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS import ignores time windows. If a time field is passed, the value must be an integer.</li>
+     * <li>The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.</li>
+     * <li>A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call <code>ListPipelineRuns</code> to query the import progress and results.</li>
      * </ul>
      * <h3>Sample OSS creation request</h3>
      * <pre><code class="language-json">{
@@ -1238,7 +1311,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Creates a pipeline.</p>
+     * <p>Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.</p>
      * 
      * @param request CreatePipelineRequest
      * @param headers map
@@ -1304,10 +1377,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>OSS import</h2>
      * <ul>
-     * <li>When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.</li>
-     * <li>sink.type must be dataset, and sink.dataset must point to an existing dataset.</li>
-     * <li>executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.</li>
-     * <li>A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.</li>
+     * <li>Set <code>source.type</code> to <code>oss</code>, and specify <code>format</code>, <code>region</code>, <code>roleArn</code>, and <code>uri</code> in <code>source.oss</code>. Omit <code>source.inputFields</code>. For <code>formatOptions</code>, you can only omit it or pass an empty object <code>{}</code>.</li>
+     * <li>Valid values for <code>format</code>: <code>media</code> (audio and video), <code>mcap</code> (MCAP), and <code>lerobot</code> (LeRobot). To import data directly, set <code>pipeline.nodes</code> to <code>[]</code>. Audio and video (<code>media</code>) and MCAP (<code>mcap</code>) only support the <code>where</code>, <code>extend</code>, and <code>project</code> row-by-row processing nodes. The <code>id</code> of each node must be non-empty and unique within the same pipeline.</li>
+     * <li>Set <code>sink.type</code> to <code>dataset</code>, and specify an existing dataset in the same agent space by using <code>sink.dataset</code>. The destination dataset must contain all output fields, and the field types must be compatible. You can call <code>PreviewPipeline</code> to view the output fields first.</li>
+     * <li>Set <code>executePolicy.mode</code> to <code>RunOnce</code>. You can omit <code>runOnce</code>. OSS import ignores time windows. If a time field is passed, the value must be an integer.</li>
+     * <li>The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.</li>
+     * <li>A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call <code>ListPipelineRuns</code> to query the import progress and results.</li>
      * </ul>
      * <h3>Sample OSS creation request</h3>
      * <pre><code class="language-json">{
@@ -1320,7 +1395,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Creates a pipeline.</p>
+     * <p>Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.</p>
      * 
      * @param request CreatePipelineRequest
      * @return CreatePipelineResponse
@@ -1878,6 +1953,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an optimization project.</p>
+     * 
+     * @param request DeleteOptimizationProjectRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteOptimizationProjectResponse
+     */
+    public DeleteOptimizationProjectResponse deleteOptimizationProjectWithOptions(String agentSpace, String projectName, DeleteOptimizationProjectRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.retainData)) {
+            query.put("retainData", request.retainData);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteOptimizationProject"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/optimizationprojects/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteOptimizationProjectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an optimization project.</p>
+     * 
+     * @param request DeleteOptimizationProjectRequest
+     * @return DeleteOptimizationProjectResponse
+     */
+    public DeleteOptimizationProjectResponse deleteOptimizationProject(String agentSpace, String projectName, DeleteOptimizationProjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Deletes an optimization task in a specified AgentSpace.</p>
      * 
@@ -1967,7 +2095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</p>
+     * <p>Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a historical user pipeline draft.</p>
@@ -1998,7 +2126,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.</p>
+     * <p>Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a historical user pipeline draft.</p>
@@ -2717,6 +2845,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries an optimization project.</p>
+     * 
+     * @param request GetOptimizationProjectRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetOptimizationProjectResponse
+     */
+    public GetOptimizationProjectResponse getOptimizationProjectWithOptions(String agentSpace, String projectName, GetOptimizationProjectRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetOptimizationProject"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/optimizationprojects/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetOptimizationProjectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries an optimization project.</p>
+     * 
+     * @param request GetOptimizationProjectRequest
+     * @return GetOptimizationProjectResponse
+     */
+    public GetOptimizationProjectResponse getOptimizationProject(String agentSpace, String projectName, GetOptimizationProjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.</p>
      * 
@@ -2841,7 +3016,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</p>
+     * <p>Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a single pipeline draft, including the full payload.</p>
@@ -2872,7 +3047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</p>
+     * <p>Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a single pipeline draft, including the full payload.</p>
@@ -2998,7 +3173,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Triggers a gym action.</p>
+     * <p>Invoke a gym action</p>
      * 
      * @param request InvokeGymActionRequest
      * @param headers map
@@ -3046,7 +3221,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Triggers a gym action.</p>
+     * <p>Invoke a gym action</p>
      * 
      * @param request InvokeGymActionRequest
      * @return InvokeGymActionResponse
@@ -3850,17 +4025,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>summary</b> : 
-     * <p>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</p>
+     * <b>description</b> :
+     * <p>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</p>
      * 
-     * @param request ListOptimizeRunsRequest
+     * <b>summary</b> : 
+     * <p>Lists optimization projects.</p>
+     * 
+     * @param request ListOptimizationProjectsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListOptimizationProjectsResponse
+     */
+    public ListOptimizationProjectsResponse listOptimizationProjectsWithOptions(String agentSpace, ListOptimizationProjectsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListOptimizationProjects"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/optimizationprojects"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListOptimizationProjectsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists optimization projects.</p>
+     * 
+     * @param request ListOptimizationProjectsRequest
+     * @return ListOptimizationProjectsResponse
+     */
+    public ListOptimizationProjectsResponse listOptimizationProjects(String agentSpace, ListOptimizationProjectsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listOptimizationProjectsWithOptions(agentSpace, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.</p>
+     * 
+     * @param tmpReq ListOptimizeRunsRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListOptimizeRunsResponse
      */
-    public ListOptimizeRunsResponse listOptimizeRunsWithOptions(String agentSpace, String optimizeTaskName, ListOptimizeRunsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public ListOptimizeRunsResponse listOptimizeRunsWithOptions(String agentSpace, String optimizeTaskName, ListOptimizeRunsRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListOptimizeRunsShrinkRequest request = new ListOptimizeRunsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filters)) {
+            request.filtersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "filters", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filtersShrink)) {
+            query.put("filters", request.filtersShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
             query.put("maxResults", request.maxResults);
         }
@@ -3901,7 +4143,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</p>
+     * <p>Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.</p>
      * 
      * @param request ListOptimizeRunsRequest
      * @return ListOptimizeRunsResponse
@@ -3914,7 +4156,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</p>
+     * <p>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.</p>
      * 
      * @param request ListOptimizeTasksRequest
      * @param headers map
@@ -3924,8 +4166,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListOptimizeTasksResponse listOptimizeTasksWithOptions(String agentSpace, ListOptimizeTasksRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.hasActiveRun)) {
+            query.put("hasActiveRun", request.hasActiveRun);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
             query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namePrefix)) {
+            query.put("namePrefix", request.namePrefix);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
@@ -3960,7 +4210,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</p>
+     * <p>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.</p>
      * 
      * @param request ListOptimizeTasksRequest
      * @return ListOptimizeTasksResponse
@@ -3976,7 +4226,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.</p>
+     * <p>Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.</p>
      * 
      * @param request ListPipelineDraftsRequest
      * @param headers map
@@ -4025,7 +4275,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.</p>
+     * <p>Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.</p>
      * 
      * @param request ListPipelineDraftsRequest
      * @return ListPipelineDraftsResponse
@@ -4307,10 +4557,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>agentSpace must be an AgentSpace created under the current account.</li>
-     * <li>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
-     * <li>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</li>
-     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</li>
-     * <li>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</li>
+     * <li>source.type supports <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. If you select <code>logstore</code>, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If you select <code>oss</code>, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to <code>[]</code>. Audio, video (<code>media</code>), and MCAP (<code>mcap</code>) support only the <code>where</code>, <code>extend</code>, and <code>project</code> row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.</li>
+     * <li>When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.</li>
+     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.</li>
+     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4363,10 +4614,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>agentSpace must be an AgentSpace created under the current account.</li>
-     * <li>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
-     * <li>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</li>
-     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</li>
-     * <li>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</li>
+     * <li>source.type supports <code>logstore</code>, <code>dataset</code>, <code>trace</code>, and <code>oss</code>. If you select <code>logstore</code>, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</li>
+     * <li>If you select <code>oss</code>, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to <code>[]</code>. Audio, video (<code>media</code>), and MCAP (<code>mcap</code>) support only the <code>where</code>, <code>extend</code>, and <code>project</code> row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.</li>
+     * <li>When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.</li>
+     * <li>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.</li>
+     * <li>The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5651,6 +5903,73 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates an optimization project.</p>
+     * 
+     * @param request UpdateOptimizationProjectRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateOptimizationProjectResponse
+     */
+    public UpdateOptimizationProjectResponse updateOptimizationProjectWithOptions(String agentSpace, String projectName, UpdateOptimizationProjectRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("clientToken", request.clientToken);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.config)) {
+            body.put("config", request.config);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateOptimizationProject"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/agentspace/" + com.aliyun.openapiutil.Client.getEncodeParam(agentSpace) + "/optimizationprojects/" + com.aliyun.openapiutil.Client.getEncodeParam(projectName) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateOptimizationProjectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates an optimization project.</p>
+     * 
+     * @param request UpdateOptimizationProjectRequest
+     * @return UpdateOptimizationProjectResponse
+     */
+    public UpdateOptimizationProjectResponse updateOptimizationProject(String agentSpace, String projectName, UpdateOptimizationProjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateOptimizationProjectWithOptions(agentSpace, projectName, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.</p>
      * 
@@ -5709,7 +6028,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status and type-related configurations of a specified optimization task.</p>
+     * <p>Updates the status and type-specific configurations of a specified optimization task.</p>
      * 
      * @param request UpdateOptimizeTaskRequest
      * @param headers map
@@ -5726,6 +6045,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.config)) {
             body.put("config", request.config);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedUpdateTime)) {
+            body.put("expectedUpdateTime", request.expectedUpdateTime);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.status)) {
@@ -5753,7 +6076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status and type-related configurations of a specified optimization task.</p>
+     * <p>Updates the status and type-specific configurations of a specified optimization task.</p>
      * 
      * @param request UpdateOptimizeTaskRequest
      * @return UpdateOptimizeTaskResponse
