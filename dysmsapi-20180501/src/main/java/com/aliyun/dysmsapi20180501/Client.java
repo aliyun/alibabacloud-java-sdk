@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Dysmsapi";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("ap-southeast-1", "dysmsapi.ap-southeast-1.aliyuncs.com"),
@@ -36,16 +39,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
      * <ul>
-     * <li>You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.</li>
-     * <li>You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.</li>
-     * <li>To ensure that messages can be sent on time, call the <a href="https://help.aliyun.com/document_detail/406238.html">SendMessageToGlobe</a> operation.</li>
-     * <li>In each request, you can send messages to up to 1,000 mobile phone numbers.</li>
+     * <li>This operation does not support sending text messages to the Chinese mainland.</li>
+     * <li>The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.</li>
+     * <li>If you have requirements for text message timeliness, use the <a href="https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe">SendMessageToGlobe</a> operation.</li>
+     * <li>In a single request, you can send text messages to up to 1,000 mobile phone numbers.</li>
      * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to multiple recipients in countries or regions outside the Chinese mainland.</p>
+     * <p>Sends text messages in batches to destinations outside the Chinese mainland.</p>
      * 
      * @param request BatchSendMessageToGlobeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -101,16 +105,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
      * <ul>
-     * <li>You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.</li>
-     * <li>You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.</li>
-     * <li>To ensure that messages can be sent on time, call the <a href="https://help.aliyun.com/document_detail/406238.html">SendMessageToGlobe</a> operation.</li>
-     * <li>In each request, you can send messages to up to 1,000 mobile phone numbers.</li>
+     * <li>This operation does not support sending text messages to the Chinese mainland.</li>
+     * <li>The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.</li>
+     * <li>If you have requirements for text message timeliness, use the <a href="https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe">SendMessageToGlobe</a> operation.</li>
+     * <li>In a single request, you can send text messages to up to 1,000 mobile phone numbers.</li>
      * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to multiple recipients in countries or regions outside the Chinese mainland.</p>
+     * <p>Sends text messages in batches to destinations outside the Chinese mainland.</p>
      * 
      * @param request BatchSendMessageToGlobeRequest
      * @return BatchSendMessageToGlobeResponse
@@ -122,15 +127,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric descriptions:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.</li>
+     * <li>OTP sent: The number of OTP messages sent.</li>
+     * <li>OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+     * Conversion rate = OTP conversions / OTP sent.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>This API, sends conversion data to the Alibaba SMS service.</p>
+     * <p>Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.</p>
      * 
      * @param request ConversionDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -166,15 +171,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric descriptions:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.</li>
+     * <li>OTP sent: The number of OTP messages sent.</li>
+     * <li>OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+     * Conversion rate = OTP conversions / OTP sent.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>This API, sends conversion data to the Alibaba SMS service.</p>
+     * <p>Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.</p>
      * 
      * @param request ConversionDataRequest
      * @return ConversionDataResponse
@@ -186,11 +191,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.</p>
+     * <h3>QPS limits</h3>
+     * <p>The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the delivery report of a message.</p>
+     * <p>Queries the SMS delivery records by using the message ID.</p>
      * 
      * @param request QueryMessageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -222,11 +227,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.</p>
+     * <h3>QPS limits</h3>
+     * <p>The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the delivery report of a message.</p>
+     * <p>Queries the SMS delivery records by using the message ID.</p>
      * 
      * @param request QueryMessageRequest
      * @return QueryMessageResponse
@@ -238,13 +243,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
-     * <p>The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.</p>
-     * <h3><a href="#qps-"></a>QPS limit</h3>
-     * <p>You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.</p>
+     * <ul>
+     * <li>You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the <a href="https://sms.console.alibabacloud.com/batch">Send node</a> interface.</li>
+     * <li>This operation does not support sending text messages to the Chinese mainland.</li>
+     * <li>Resource plans cannot be used when your account has an overdue payment. Check your <a href="https://home.console.alibabacloud.com/home/dashboard/ProductAndService">account balance</a> and <a href="https://sms-intl.console.aliyun.com/expense">resource plan balance</a> before you invoke this operation.</li>
+     * <li>Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates &quot;failed&quot;. For details about resource plans and the pay-as-you-go billing method, see <a href="https://www.alibabacloud.com/help/zh/sms/product-overview/pricing">Billing</a>.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to regions outside the Chinese mainland.</p>
+     * <p>Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.</p>
      * 
      * @param request SendMessageToGlobeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -300,13 +309,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
-     * <p>The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.</p>
-     * <h3><a href="#qps-"></a>QPS limit</h3>
-     * <p>You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.</p>
+     * <ul>
+     * <li>You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the <a href="https://sms.console.alibabacloud.com/batch">Send node</a> interface.</li>
+     * <li>This operation does not support sending text messages to the Chinese mainland.</li>
+     * <li>Resource plans cannot be used when your account has an overdue payment. Check your <a href="https://home.console.alibabacloud.com/home/dashboard/ProductAndService">account balance</a> and <a href="https://sms-intl.console.aliyun.com/expense">resource plan balance</a> before you invoke this operation.</li>
+     * <li>Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates &quot;failed&quot;. For details about resource plans and the pay-as-you-go billing method, see <a href="https://www.alibabacloud.com/help/zh/sms/product-overview/pricing">Billing</a>.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to regions outside the Chinese mainland.</p>
+     * <p>Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.</p>
      * 
      * @param request SendMessageToGlobeRequest
      * @return SendMessageToGlobeResponse
@@ -319,10 +332,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
-     * <p>You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.</p>
+     * <p>The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to the Chinese mainland by using a message template.</p>
+     * <p>Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.</p>
      * 
      * @param request SendMessageWithTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -379,10 +392,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
-     * <p>You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.</p>
+     * <p>The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message to the Chinese mainland by using a message template.</p>
+     * <p>Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.</p>
      * 
      * @param request SendMessageWithTemplateRequest
      * @return SendMessageWithTemplateResponse
@@ -393,23 +406,83 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>国际RCS消息受理</p>
+     * 
+     * @param tmpReq SendRcsMessageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SendRcsMessageResponse
+     */
+    public SendRcsMessageResponse sendRcsMessageWithOptions(SendRcsMessageRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SendRcsMessageShrinkRequest request = new SendRcsMessageShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.content)) {
+            request.contentShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.content, "Content", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentId)) {
+            query.put("AgentId", request.agentId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contentShrink)) {
+            query.put("Content", request.contentShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extra)) {
+            query.put("Extra", request.extra);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recipient)) {
+            query.put("Recipient", request.recipient);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SendRcsMessage"),
+            new TeaPair("version", "2018-05-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SendRcsMessageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>国际RCS消息受理</p>
+     * 
+     * @param request SendRcsMessageRequest
+     * @return SendRcsMessageResponse
+     */
+    public SendRcsMessageResponse sendRcsMessage(SendRcsMessageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.sendRcsMessageWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric description:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.<blockquote>
-     * <p>If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:</p>
-     * <ul>
-     * <li>Call the SmsConversion operation in an asynchronous manner by configuring queues or events.</li>
-     * <li>Manually degrade your services or use a circuit breaker to automatically degrade services.</li>
-     * </ul>
+     * <li>OTP sent: The number of verification codes sent.</li>
+     * <li>OTP conversions: The number of verification codes successfully received and reported back by users.
+     * Conversion rate = OTP conversions / OTP sent.<blockquote>
+     * <p>The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:</p>
      * </blockquote>
      * </li>
+     * <li>Use an asynchronous mode, such as a queue or event-driven approach, to call the API.</li>
+     * <li>Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.</p>
+     * <p>Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.</p>
      * 
      * @param request SmsConversionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -453,22 +526,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Metrics:</p>
+     * <p>Metric description:</p>
      * <ul>
-     * <li>Requested OTP messages</li>
-     * <li>Verified OTP messages
-     * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.<blockquote>
-     * <p>If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:</p>
-     * <ul>
-     * <li>Call the SmsConversion operation in an asynchronous manner by configuring queues or events.</li>
-     * <li>Manually degrade your services or use a circuit breaker to automatically degrade services.</li>
-     * </ul>
+     * <li>OTP sent: The number of verification codes sent.</li>
+     * <li>OTP conversions: The number of verification codes successfully received and reported back by users.
+     * Conversion rate = OTP conversions / OTP sent.<blockquote>
+     * <p>The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:</p>
      * </blockquote>
      * </li>
+     * <li>Use an asynchronous mode, such as a queue or event-driven approach, to call the API.</li>
+     * <li>Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.</p>
+     * <p>Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.</p>
      * 
      * @param request SmsConversionRequest
      * @return SmsConversionResponse

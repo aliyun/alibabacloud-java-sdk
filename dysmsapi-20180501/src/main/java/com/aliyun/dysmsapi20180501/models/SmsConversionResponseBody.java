@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SmsConversionResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8D****</p>
@@ -14,7 +14,7 @@ public class SmsConversionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status code. If OK is returned, the request is successful. For more information, see <a href="https://help.aliyun.com/document_detail/180674.html">Error codes</a>.</p>
+     * <p>The status code. A value of OK indicates that the request is successful. For other error codes, see <a href="https://www.alibabacloud.com/help/zh/doc-detail/180674.html">Error codes</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

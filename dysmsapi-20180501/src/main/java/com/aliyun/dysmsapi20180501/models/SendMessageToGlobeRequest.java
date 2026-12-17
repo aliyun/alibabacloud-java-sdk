@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendMessageToGlobeRequest extends TeaModel {
     /**
-     * <p>The ID of the channel.</p>
+     * <p>The channel ID.</p>
      * 
      * <strong>example:</strong>
      * <p>3790</p>
@@ -14,7 +14,7 @@ public class SendMessageToGlobeRequest extends TeaModel {
     public String channelId;
 
     /**
-     * <p>The mobile phone number of the sender. You can also specify a sender ID. The sender ID can contain both letters and digits. If it does, the ID must be between 1 to 11 characters in length. If the sender ID contains only digits, it must be 1 to 15 characters in length.</p>
+     * <p>The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>Alicloud321</p>
@@ -23,7 +23,7 @@ public class SendMessageToGlobeRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The content of the message.</p>
+     * <p>The content of the text message.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class SendMessageToGlobeRequest extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.</p>
+     * <p>The task ID. The ID can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.</p>
      * 
      * <strong>example:</strong>
      * <p>123****789</p>
@@ -42,10 +42,10 @@ public class SendMessageToGlobeRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The mobile phone number to which the message is sent. You must add the dialing code to the beginning of the mobile phone number. Example: 8521245567\<em>\</em>\<em>\</em>.</p>
-     * <p>For more information, see <a href="https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.48b940a1PFYRMz">Dialing codes</a>.</p>
+     * <p>The recipient phone number. Format: <code>Country code+Phone number</code>. Example: 8521245567****.</p>
+     * <p>For more information about country codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes">Dialing codes</a>.</p>
      * <blockquote>
-     * <p> You cannot call the SendMessageToGlobe operation to send messages to the Chinese mainland.</p>
+     * <p>The SendMessageToGlobe operation does not support sending text messages to the Chinese mainland.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -55,11 +55,22 @@ public class SendMessageToGlobeRequest extends TeaModel {
     @NameInMap("To")
     public String to;
 
+    /**
+     * <p>The message type. Valid values:</p>
+     * <ul>
+     * <li>OTP: verification code message.</li>
+     * <li>NOTIFY: notification message.</li>
+     * <li>MKT: promotional message.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>NOTIFY</p>
+     */
     @NameInMap("Type")
     public String type;
 
     /**
-     * <p>The validity period of the message. Unit: seconds.</p>
+     * <p>The validity period of the text message. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>600</p>

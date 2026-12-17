@@ -14,7 +14,7 @@ public class ConversionDataResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Status code. Returning OK means the request was successful. For other error codes, please refer to the <a href="https://help.aliyun.com/document_detail/180674.html">Error codes</a> list.</p>
+     * <p>The status code. A value of OK indicates that the request is successful. For other error codes, see <a href="https://www.alibabacloud.com/help/zh/doc-detail/180674.html">Error codes</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

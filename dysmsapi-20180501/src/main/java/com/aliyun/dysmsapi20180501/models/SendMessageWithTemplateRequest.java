@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendMessageWithTemplateRequest extends TeaModel {
     /**
-     * <p>The ID of the channel.</p>
+     * <p>The channel ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5739</p>
@@ -14,7 +14,7 @@ public class SendMessageWithTemplateRequest extends TeaModel {
     public String channelId;
 
     /**
-     * <p>The signature. To query the signature, log on to the <a href="https://sms-intl.console.aliyun.com/overview">Short Message Service (SMS) console</a> and navigate to the <strong>Signatures</strong> tab of the <strong>Go China</strong> page.</p>
+     * <p>The sender identifier. Specify the name of the text message signature. You can log on to the <a href="https://sms-intl.console.aliyun.com/overview">Short Message Service console</a>, choose <strong>Send to Chinese Mainland</strong> &gt; <strong>Signatures</strong>, and view the signature name in the signature list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class SendMessageWithTemplateRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The extension code of the MO message.</p>
+     * <p>The extension code for upstream text messages.</p>
      * 
      * <strong>example:</strong>
      * <p>90999</p>
@@ -33,7 +33,7 @@ public class SendMessageWithTemplateRequest extends TeaModel {
     public String smsUpExtendCode;
 
     /**
-     * <p>The code of the message template. To query the code, log on to the <a href="https://sms-intl.console.aliyun.com/overview">SMS console</a> and navigate to the <strong>Templates</strong> tab of the <strong>Go China</strong> page.</p>
+     * <p>The code of the text message template. You can log on to the <a href="https://sms-intl.console.aliyun.com/overview">Short Message Service console</a>, choose <strong>Send to Chinese Mainland</strong> &gt; <strong>Message Templates</strong>, and view the template code in the template list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class SendMessageWithTemplateRequest extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The value of the variable in the message template. If a variable exists in the template, the parameter is required.</p>
+     * <p>The actual values of the variables in the text message template. This parameter is required if the template contains variables.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;code&quot;:&quot;1234&quot;,&quot;product&quot;:&quot;ytx&quot;}</p>
@@ -52,8 +52,8 @@ public class SendMessageWithTemplateRequest extends TeaModel {
     public String templateParam;
 
     /**
-     * <p>The mobile phone number to which the message is sent. You must add the country code to the beginning of the mobile phone number. Example: 861503871\<em>\</em>\<em>\</em>.</p>
-     * <p>For more information, see <a href="https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.367279cbwQFoeM">Dialing codes</a>.</p>
+     * <p>The phone number of the recipient. Format: country code + phone number. Example: 861503871****.</p>
+     * <p>For more information about country codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes">Dialing codes</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class SendMessageWithTemplateRequest extends TeaModel {
     public String to;
 
     /**
-     * <p>The validity period of the message.</p>
+     * <p>The validity period of the text message.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

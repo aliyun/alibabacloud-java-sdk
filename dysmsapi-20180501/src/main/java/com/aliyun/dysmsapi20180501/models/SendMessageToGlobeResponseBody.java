@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendMessageToGlobeResponseBody extends TeaModel {
     /**
-     * <p>The sender ID returned.</p>
+     * <p>The sender ID. The value is the sender ID that you specified in the request.</p>
      * 
      * <strong>example:</strong>
      * <p>Alicloud321</p>
@@ -14,7 +14,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
     public String from;
 
     /**
-     * <p>The ID of the message.</p>
+     * <p>The message ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1008030300****</p>
@@ -23,13 +23,13 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
     public String messageId;
 
     /**
-     * <p>The details about the mobile phone number of the recipient.</p>
+     * <p>The details of the phone number.</p>
      */
     @NameInMap("NumberDetail")
     public SendMessageToGlobeResponseBodyNumberDetail numberDetail;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8DE990</p>
@@ -38,7 +38,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status code of the delivery request.</p>
+     * <p>The submit status code of the text message.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -47,7 +47,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
     public String responseCode;
 
     /**
-     * <p>The description of the delivery request status.</p>
+     * <p>The description of the submit status code.</p>
      * 
      * <strong>example:</strong>
      * <p>The SMS Send Request was accepted</p>
@@ -56,7 +56,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
     public String responseDescription;
 
     /**
-     * <p>The number of messages that incurred fees.</p>
+     * <p>The number of billed message segments.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -65,7 +65,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
     public String segments;
 
     /**
-     * <p>The mobile phone number to which the message was sent.</p>
+     * <p>The recipient phone number.</p>
      * 
      * <strong>example:</strong>
      * <p>1380000****</p>
@@ -144,7 +144,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
 
     public static class SendMessageToGlobeResponseBodyNumberDetail extends TeaModel {
         /**
-         * <p>The carrier that owns the mobile phone number.</p>
+         * <p>The carrier network to which the phone number belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>CMI</p>
@@ -153,7 +153,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
         public String carrier;
 
         /**
-         * <p>The country to which the mobile phone number belongs.</p>
+         * <p>The country to which the phone number belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>China</p>
@@ -162,7 +162,7 @@ public class SendMessageToGlobeResponseBody extends TeaModel {
         public String country;
 
         /**
-         * <p>The region to which the mobile phone number belongs.</p>
+         * <p>The region to which the phone number belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>HongKong</p>

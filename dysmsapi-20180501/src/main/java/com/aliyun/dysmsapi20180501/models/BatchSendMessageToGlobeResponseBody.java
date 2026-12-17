@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     /**
-     * <p>The list of the mobile phone numbers that failed to receive the messages.</p>
+     * <p>The list of numbers to which the text messages failed to be sent.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;931520581****&quot;,&quot;931530581****&quot;]</p>
@@ -14,7 +14,7 @@ public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     public String failedList;
 
     /**
-     * <p>The sender ID that was returned. The API operation returns the sender ID that you have specified in the request parameters.</p>
+     * <p>The sender ID. The value is the sender ID that you specified in the request.</p>
      * 
      * <strong>example:</strong>
      * <p>Alicloud321</p>
@@ -23,7 +23,7 @@ public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     public String from;
 
     /**
-     * <p>The ID of the sent message.</p>
+     * <p>The IDs of the messages that were successfully sent.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;123****&quot;,&quot;124****&quot;]</p>
@@ -32,7 +32,7 @@ public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     public String messageIdList;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8D28D3</p>
@@ -41,7 +41,7 @@ public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The HTTP status code. If OK is returned, the request is successful. For more information, see <a href="https://help.aliyun.com/document_detail/180674.html">Error codes</a>.</p>
+     * <p>The response code. A value of OK indicates that the request is successful. For other error codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/error-codes">Error codes</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -50,7 +50,7 @@ public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     public String responseCode;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The description of the response code.</p>
      * 
      * <strong>example:</strong>
      * <p>The SMS Send Request was accepted</p>
@@ -59,7 +59,7 @@ public class BatchSendMessageToGlobeResponseBody extends TeaModel {
     public String responseDescription;
 
     /**
-     * <p>The number of sent messages.</p>
+     * <p>The number of text messages that were successfully sent.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

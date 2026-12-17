@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryMessageResponseBody extends TeaModel {
     /**
-     * <p>The status code of the message.</p>
+     * <p>The delivery status code of the SMS message.</p>
      * 
      * <strong>example:</strong>
      * <p>DELIVERED</p>
@@ -14,7 +14,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The description of the SMS delivery status code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -23,7 +23,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String errorDescription;
 
     /**
-     * <p>The content of the message.</p>
+     * <p>The content of the SMS message.</p>
      * 
      * <strong>example:</strong>
      * <p>Hello!</p>
@@ -32,7 +32,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the message.</p>
+     * <p>The message ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1008030xxx3003</p>
@@ -41,13 +41,13 @@ public class QueryMessageResponseBody extends TeaModel {
     public String messageId;
 
     /**
-     * <p>The details about the mobile phone number.</p>
+     * <p>The number details.</p>
      */
     @NameInMap("NumberDetail")
     public QueryMessageResponseBodyNumberDetail numberDetail;
 
     /**
-     * <p>The time when the delivery receipt was received from the carrier.</p>
+     * <p>The time when the carrier receipt is received for the sent SMS message.</p>
      * 
      * <strong>example:</strong>
      * <p>Mon, 24 Dec 2018 16:58:22 +0800</p>
@@ -56,7 +56,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String receiveDate;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F655A8D5-B967-440B-8683-DAD6FF8D28D0</p>
@@ -65,7 +65,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status code of the delivery request.</p>
+     * <p>The submission status of the SMS message.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -74,7 +74,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String responseCode;
 
     /**
-     * <p>The description of the delivery request status.</p>
+     * <p>The detailed description of the SMS submission status.</p>
      * 
      * <strong>example:</strong>
      * <p>The SMS Send Request was accepted</p>
@@ -83,7 +83,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String responseDescription;
 
     /**
-     * <p>The time when the message was sent to the carrier.</p>
+     * <p>The time when the SMS message is forwarded to the carrier.</p>
      * 
      * <strong>example:</strong>
      * <p>Mon, 24 Dec 2018 16:58:22 +0800</p>
@@ -92,11 +92,11 @@ public class QueryMessageResponseBody extends TeaModel {
     public String sendDate;
 
     /**
-     * <p>The delivery status of the message.</p>
+     * <p>The delivery status of the SMS message. Valid values:</p>
      * <ul>
-     * <li>1: The message was sent.</li>
-     * <li>2: The message failed to be sent.</li>
-     * <li>3: The message is being sent.</li>
+     * <li>1: Delivered.</li>
+     * <li>2: Delivery failed. </li>
+     * <li>3: Delivering.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class QueryMessageResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The mobile phone number to which the message was sent.</p>
+     * <p>The recipient number.</p>
      * 
      * <strong>example:</strong>
      * <p>6581xxx810</p>
@@ -217,7 +217,7 @@ public class QueryMessageResponseBody extends TeaModel {
 
     public static class QueryMessageResponseBodyNumberDetail extends TeaModel {
         /**
-         * <p>The carrier that owns the mobile phone number.</p>
+         * <p>The carrier network to which the number belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>CMI</p>
@@ -226,7 +226,7 @@ public class QueryMessageResponseBody extends TeaModel {
         public String carrier;
 
         /**
-         * <p>The country to which the mobile phone number belongs.</p>
+         * <p>The country to which the number belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>China</p>
@@ -235,7 +235,7 @@ public class QueryMessageResponseBody extends TeaModel {
         public String country;
 
         /**
-         * <p>The region to which the mobile phone number belongs.</p>
+         * <p>The region to which the number belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>HongKong</p>

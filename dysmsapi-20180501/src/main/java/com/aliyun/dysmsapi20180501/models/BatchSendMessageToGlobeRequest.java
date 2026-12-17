@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchSendMessageToGlobeRequest extends TeaModel {
     /**
-     * <p>The ID of the delivery channel.</p>
+     * <p>The ID of the text message channel.</p>
      * 
      * <strong>example:</strong>
      * <p>sms-djnfjn344</p>
@@ -14,7 +14,7 @@ public class BatchSendMessageToGlobeRequest extends TeaModel {
     public String channelId;
 
     /**
-     * <p>The mobile phone number of the sender. You can specify the sender ID when you call the API operation. The sender ID can contain only digits and letters. If the sender ID contains letters, it can be a maximum of 11 characters in length. If the sender ID contains only digits, it can be a maximum of 15 characters in length.</p>
+     * <p>The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>Alicloud321</p>
@@ -23,17 +23,17 @@ public class BatchSendMessageToGlobeRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The content of the message.</p>
+     * <p>The message content.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;message to 931520581****\&quot;,\&quot;message to 931530581****\&quot;,\&quot;message to 931540581****\&quot;,\&quot;message to 931550581****\&quot;]</p>
+     * <p>[&quot;message to 931520581****&quot;,&quot;message to 931530581****&quot;,&quot;message to 931540581****&quot;,&quot;message to 931550581****&quot;]</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.</p>
+     * <p>The task ID. The value can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.</p>
      * 
      * <strong>example:</strong>
      * <p>123789****</p>
@@ -42,21 +42,23 @@ public class BatchSendMessageToGlobeRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The mobile phone number of the recipient. You must add the dialing code to the beginning of each mobile phone number.</p>
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/158400.html">Dialing codes</a>.</p>
+     * <p>The recipient number. The number format is: country code + phone number.</p>
+     * <p>For more information about country codes, see <a href="https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes">Dialing codes</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;931520581****\&quot;,\&quot;931530581****\&quot;,\&quot;931540581****\&quot;,\&quot;931550581****\&quot;]</p>
+     * <p>[&quot;931520581****&quot;,&quot;931530581****&quot;,&quot;931540581****&quot;,&quot;931550581****&quot;]</p>
      */
     @NameInMap("To")
     public String to;
 
     /**
-     * <p>The type of the message. Valid values:</p>
+     * <p>The message type. Valid values:</p>
      * <ul>
-     * <li><strong>NOTIFY</strong>: notification</li>
-     * <li><strong>MKT</strong>: promotional message</li>
+     * <li><p><strong>NOTIFY</strong>: notification message.</p>
+     * </li>
+     * <li><p><strong>MKT</strong>: promotional message.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +68,7 @@ public class BatchSendMessageToGlobeRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The validity period of the message. Unit: seconds.</p>
+     * <p>The validity period of the text message. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>600</p>

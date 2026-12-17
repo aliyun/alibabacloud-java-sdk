@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class SmsConversionRequest extends TeaModel {
     /**
-     * <p>The time when the OTP message was delivered. The value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The timestamp when the message was delivered to the recipient. The value must be a UNIX timestamp in milliseconds.</p>
      * <ul>
-     * <li>If you leave the parameter empty, the current timestamp is specified by default.</li>
-     * <li>If you specify the parameter, the timestamp must be greater than the message sending time and less than the current timestamp.</li>
+     * <li><p>If you do not specify this parameter, the current timestamp is used by default.</p>
+     * </li>
+     * <li><p>If you specify this parameter, the timestamp must be later than the time when the message was sent and earlier than the current timestamp.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +20,7 @@ public class SmsConversionRequest extends TeaModel {
     public Long conversionTime;
 
     /**
-     * <p>Specifies whether customers replied to the OTP message. Valid values: true and false.</p>
+     * <p>Specifies whether the user replied to the message you sent. Set this parameter to true if the user replied to the message. Otherwise, set this parameter to false.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +30,7 @@ public class SmsConversionRequest extends TeaModel {
     public Boolean delivered;
 
     /**
-     * <p>The ID of the OTP message.</p>
+     * <p>The message ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1008030300****</p>
@@ -37,8 +39,7 @@ public class SmsConversionRequest extends TeaModel {
     public String messageId;
 
     /**
-     * <p>The mobile phone number of the recipient. You must add the dialing code to the beginning of the mobile phone number.</p>
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/158400.html">Dialing codes</a>.</p>
+     * <p>The phone number of the recipient. The number must be in the format of country code + phone number. For more information about country codes, see <a href="https://help.aliyun.com/document_detail/158400.html">Country codes</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>8521245567****</p>
