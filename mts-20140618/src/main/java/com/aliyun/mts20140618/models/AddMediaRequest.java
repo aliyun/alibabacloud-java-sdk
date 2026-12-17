@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddMediaRequest extends TeaModel {
     /**
-     * <p>The ID of the category to which the media file belongs. The value cannot be negative.</p>
+     * <p>The ID of the category to which the media file belongs. The ID cannot be a negative number.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -14,10 +14,10 @@ public class AddMediaRequest extends TeaModel {
     public Long cateId;
 
     /**
-     * <p>The URL of the thumbnail. To obtain the URL, you can log on to the <strong>MPS console</strong> and choose <strong>Workflows</strong> &gt; <strong>Media Buckets</strong>. Alternatively, you can log on to the <strong>OSS console</strong> and click <strong>My OSS Paths</strong>.</p>
+     * <p>The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the URL by choosing <strong>MPS Console</strong> &gt; <strong>Workflows</strong> &gt; <strong>Media Buckets</strong> or <strong>OSS Console</strong> &gt; <strong>My Access Paths</strong>.</p>
      * <ul>
-     * <li>The value can be up to 3,200 bytes in length.</li>
-     * <li>The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
+     * <li>The URL cannot exceed 3,200 bytes in length.</li>
+     * <li>The URL must comply with RFC 2396 and be encoded in UTF-8 and URL-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,10 +27,10 @@ public class AddMediaRequest extends TeaModel {
     public String coverURL;
 
     /**
-     * <p>The description of the media file.</p>
+     * <p>The description.</p>
      * <ul>
-     * <li>The description can be up to 1,024 bytes in length.</li>
-     * <li>The value must be encoded in UTF-8.</li>
+     * <li>The description cannot exceed 1,024 bytes in length.</li>
+     * <li>The description must be encoded in UTF-8.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,11 +40,11 @@ public class AddMediaRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The URL of the input file. You can obtain the URL in the MPS or OSS console. For more information, see the <strong>Triggering and matching rule for a workflow</strong> section of this topic.</p>
+     * <p>The path of the input file. You can obtain the path from the MPS or OSS console. For detailed trigger rules, see <strong>Workflow trigger matching rules</strong> below.</p>
      * <ul>
-     * <li>Only OSS HTTP URLs are supported. Alibaba Cloud CDN URLs and HTTPS URLs are not supported.</li>
-     * <li>The value can be up to 3,200 bytes in size.</li>
-     * <li>The URL complies with RFC 2396 and is encoded in UTF-8. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
+     * <li>Only OSS HTTP URLs are supported. CDN URLs and HTTPS URLs are not supported.</li>
+     * <li>The URL cannot exceed 3,200 bytes in length.</li>
+     * <li>The URL must comply with RFC 2396 and be encoded in UTF-8 and URL-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -55,10 +55,12 @@ public class AddMediaRequest extends TeaModel {
     public String fileURL;
 
     /**
-     * <p>Specifies whether to check if the media workflow supports the specified input path. We recommend that you set this parameter to true to prevent errors that may result from invalid paths. Valid values:</p>
+     * <p>Specifies whether to check whether the specified workflow supports the input path. We recommend that you set this parameter to true to avoid errors caused by incorrect paths. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: checks whether the workflow supports the specified input path.</li>
-     * <li><strong>false</strong>: does not check whether the workflow supports the specified input path.</li>
+     * <li><p><strong>true</strong>: checks the input path.</p>
+     * </li>
+     * <li><p><strong>false</strong>: does not check the input path.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,7 +70,12 @@ public class AddMediaRequest extends TeaModel {
     public Boolean inputUnbind;
 
     /**
-     * <p>The ID of the media workflow that you want to run for the media file. To query the ID of a media workflow, you can log on to the MPS console or call the <a href="https://help.aliyun.com/document_detail/44437.html">AddMediaWorkflow</a> operation.</p>
+     * <p>The ID of the media workflow. You can obtain the ID from the MPS console or by calling the <a href="https://help.aliyun.com/document_detail/44437.html">Add a media workflow</a> operation.</p>
+     * <blockquote>
+     * <ul>
+     * <li>The task for this parameter is an <a href="https://help.aliyun.com/document_detail/3027615.html">asynchronous task</a>. After the task is submitted, it is not completed immediately but queued for asynchronous execution in the background.</li>
+     * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>07da6c65da7f458997336e0de192****</p>
@@ -77,10 +84,10 @@ public class AddMediaRequest extends TeaModel {
     public String mediaWorkflowId;
 
     /**
-     * <p>The custom data of the media workflow.</p>
+     * <p>The custom user data of the media workflow.</p>
      * <ul>
-     * <li>The value can be up to 1,024 bytes in length.</li>
-     * <li>The value must be encoded in UTF-8.</li>
+     * <li>The data cannot exceed 1,024 bytes in length.</li>
+     * <li>The data must be encoded in UTF-8.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -90,10 +97,10 @@ public class AddMediaRequest extends TeaModel {
     public String mediaWorkflowUserData;
 
     /**
-     * <p>The subtitle settings that are used to overwrite the original settings.</p>
+     * <p>The override parameters.</p>
      * <ul>
-     * <li>Example 1: Use <code>{&quot;WebVTTSubtitleOverrides&quot;,[{&quot;RefActivityName&quot;:&quot;subtitleNode&quot;,&quot;WebVTTSubtitleURL&quot;:&quot;http://test.oss-cn-hangzhou.aliyuncs.com/example1.vtt&quot;}]}</code> to overwrite the original subtitle settings during HTTP Live Streaming (HLS) packaging.</li>
-     * <li>Example 2: Use <code>{&quot;subtitleTransNodeName&quot;:{&quot;InputConfig&quot;:{&quot;Format&quot;:&quot;stl&quot;,&quot;InputFile&quot;:{&quot;URL&quot;:&quot;http://subtitleBucket.oss-cn-hangzhou.aliyuncs.com/package/example/CENG.stl&quot;}}}}</code> to overwrite the original subtitle settings during Dynamic Adaptive Streaming over HTTP (DASH) packaging.</li>
+     * <li>Example 1: Override subtitles for HLS packaging: <code>{&quot;WebVTTSubtitleOverrides&quot;,[{&quot;RefActivityName&quot;:&quot;subtitleNode&quot;,&quot;WebVTTSubtitleURL&quot;:&quot;http://test.oss-cn-hangzhou.aliyuncs.com/example1.vtt&quot;}]}</code>.</li>
+     * <li>Example 2: Override subtitles for DASH packaging: <code>{&quot;subtitleTransNodeName&quot;:{&quot;InputConfig&quot;:{&quot;Format&quot;:&quot;stl&quot;,&quot;InputFile&quot;:{&quot;URL&quot;:&quot;http://subtitleBucket.oss-cn-hangzhou.aliyuncs.com/package/example/CENG.stl&quot;}}}}</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,14 +122,17 @@ public class AddMediaRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tags that you want to add to the media file.</p>
+     * <p>The list of tags.</p>
      * <blockquote>
-     * <p>In MPS, each tag that is specified for a media file is independent. You can search for all the media files that have the same tags in the Media Library.</p>
+     * <p>In ApsaraVideo Media Processing, each tag of a media file is independent. You can search the Media Library to find all media files that have the same tag.</p>
      * </blockquote>
      * <ul>
-     * <li>You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).</li>
-     * <li>Each tag can be up to 32 bytes in size</li>
-     * <li>The value must be encoded in UTF-8.</li>
+     * <li><p>Separate multiple tags with commas (,). You can specify up to 16 tags.</p>
+     * </li>
+     * <li><p>A single tag cannot exceed 32 bytes in length.</p>
+     * </li>
+     * <li><p>The tags must be encoded in UTF-8.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -134,8 +144,8 @@ public class AddMediaRequest extends TeaModel {
     /**
      * <p>The title of the media file.</p>
      * <ul>
-     * <li>The title can be up to 128 bytes in length.</li>
-     * <li>The value must be encoded in UTF-8.</li>
+     * <li>The title cannot exceed 128 bytes in length.</li>
+     * <li>The title must be encoded in UTF-8.</li>
      * </ul>
      * 
      * <strong>example:</strong>

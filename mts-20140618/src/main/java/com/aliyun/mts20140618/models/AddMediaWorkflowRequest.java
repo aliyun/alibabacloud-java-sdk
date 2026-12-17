@@ -7,10 +7,10 @@ public class AddMediaWorkflowRequest extends TeaModel {
     /**
      * <p>The name of the media workflow.</p>
      * <ul>
-     * <li>The value cannot be empty.</li>
-     * <li>The name cannot be the same as that of an existing media workflow within the current Alibaba Cloud account.</li>
-     * <li>The name can be up to 64 characters in length.</li>
-     * <li>The value must be encoded in the UTF-8 format.</li>
+     * <li>It cannot be an empty string.</li>
+     * <li>Workflow names must be unique within the same account.</li>
+     * <li>It can be up to 64 characters in length.</li>
+     * <li>It must be encoded in UTF-8.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -33,9 +33,9 @@ public class AddMediaWorkflowRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The topology of the media workflow. The value must be a JSON object that contains the activities and activity dependencies. For more information, see the <strong>Sample topology</strong> section of this topic.</p>
+     * <p>The topology of the media workflow. The value is a JSON object that includes the activity list and activity dependencies. For more information, see the <strong>Topology example</strong> section below. </p>
      * <blockquote>
-     * <p> The Object Storage Service (OSS) bucket must reside in the same region as your MPS service.</p>
+     * <p>The region of OSS must be the same as the region of ApsaraVideo Media Processing.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -43,10 +43,12 @@ public class AddMediaWorkflowRequest extends TeaModel {
     public String topology;
 
     /**
-     * <p>The triggering mode of the media workflow. Valid values:</p>
+     * <p>The trigger mode. Valid values:</p>
      * <ul>
-     * <li><strong>OssAutoTrigger</strong>: The media workflow is automatically triggered.</li>
-     * <li><strong>NotInAuto</strong>: The media workflow is not automatically triggered.</li>
+     * <li><p><strong>OssAutoTrigger</strong>: automatically triggered.</p>
+     * </li>
+     * <li><p><strong>NotInAuto</strong>: not automatically triggered.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

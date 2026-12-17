@@ -4,10 +4,15 @@ package com.aliyun.mts20140618.models;
 import com.aliyun.tea.*;
 
 public class SubmitCopyrightExtractJobResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public SubmitCopyrightExtractJobResponseBodyData data;
 
     /**
+     * <p>The returned message.</p>
+     * 
      * <strong>example:</strong>
      * <p>ok</p>
      */
@@ -24,6 +29,8 @@ public class SubmitCopyrightExtractJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The status code.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -69,6 +76,8 @@ public class SubmitCopyrightExtractJobResponseBody extends TeaModel {
 
     public static class SubmitCopyrightExtractJobResponseBodyData extends TeaModel {
         /**
+         * <p>The job ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>ebbfe90c63b54ed4b61acb2f6c44****</p>
          */

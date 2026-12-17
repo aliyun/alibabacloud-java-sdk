@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMediaWorkflowTriggerModeRequest extends TeaModel {
     /**
-     * <p>The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong> in the left-side navigation pane.</p>
+     * <p>The ID of the media workflow to be updated. You can obtain the ID by choosing <strong>MPS Console</strong> &gt; <strong>Workflow Management</strong> &gt; <strong>Workflow Settings</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,10 +27,12 @@ public class UpdateMediaWorkflowTriggerModeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The trigger mode of the media workflow. Valid values:</p>
+     * <p>The trigger mode. Valid values:</p>
      * <ul>
-     * <li><strong>OssAutoTrigger</strong>: automatically triggers the media workflow.</li>
-     * <li><strong>NotInAuto</strong>: does not automatically trigger the media workflow.</li>
+     * <li><p><strong>OssAutoTrigger</strong>: Automatically triggered.</p>
+     * </li>
+     * <li><p><strong>NotInAuto</strong>: Not automatically triggered.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySmarttagTemplateListResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5210DBB0-E327-4D45-ADBC-0B83C8796E26</p>

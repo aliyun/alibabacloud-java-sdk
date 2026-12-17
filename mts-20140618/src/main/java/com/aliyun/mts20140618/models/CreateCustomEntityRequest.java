@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateCustomEntityRequest extends TeaModel {
     /**
+     * <p>The custom type. Valid values:</p>
+     * <ul>
+     * <li><p>landmark: custom landmark.</p>
+     * </li>
+     * <li><p>object: custom object.</p>
+     * </li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +21,8 @@ public class CreateCustomEntityRequest extends TeaModel {
     public String algorithm;
 
     /**
+     * <p>The additional information about the custom entity. The value is a JSON string and can be up to 256 bytes in length.</p>
+     * 
      * <strong>example:</strong>
      * <p>{ &quot;finegrainName&quot;:&quot;examplName&quot; }</p>
      */
@@ -21,12 +30,17 @@ public class CreateCustomEntityRequest extends TeaModel {
     public String customEntityInfo;
 
     /**
+     * <p>The name of the custom entity. The name can be up to 64 bytes in length.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Custom Library Entity Name</p>
      */
     @NameInMap("CustomEntityName")
     public String customEntityName;
 
     /**
+     * <p>The ID of the custom library.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

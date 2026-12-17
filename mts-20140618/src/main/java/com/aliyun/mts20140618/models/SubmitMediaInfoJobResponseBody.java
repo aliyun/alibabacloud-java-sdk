@@ -11,7 +11,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
     public SubmitMediaInfoJobResponseBodyMediaInfoJob mediaInfoJob;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>62D9BE16-B7D5-550C-A482-7A0F60E09877</p>
@@ -42,7 +42,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
 
     public static class SubmitMediaInfoJobResponseBodyMediaInfoJobInput extends TeaModel {
         /**
-         * <p>The name of the OSS bucket in which the input media file is stored.</p>
+         * <p>The OSS bucket of the input file.</p>
          * 
          * <strong>example:</strong>
          * <p>example-bucket</p>
@@ -51,7 +51,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String bucket;
 
         /**
-         * <p>The region in which the OSS bucket that stores the input media file resides.</p>
+         * <p>The OSS region of the input file.</p>
          * 
          * <strong>example:</strong>
          * <p>example-location</p>
@@ -60,7 +60,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String location;
 
         /**
-         * <p>The name of the OSS object that is used as the input media file.</p>
+         * <p>The OSS object of the input file.</p>
          * 
          * <strong>example:</strong>
          * <p>example.flv</p>
@@ -101,16 +101,16 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
 
     public static class SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult extends TeaModel {
         /**
-         * <p>The error code that is returned if the job fails. This parameter is not returned if the job is successful.</p>
+         * <p>The error code returned when the job fails. This parameter is not returned if the job succeeds.</p>
          * 
          * <strong>example:</strong>
-         * <p>The parameter \&quot;Input\&quot; does not conform to the JSON Object specification</p>
+         * <p>The parameter &quot;Input&quot; does not conform to the JSON Object specification</p>
          */
         @NameInMap("ErrorCode")
         public String errorCode;
 
         /**
-         * <p>The error message that is returned if the job fails. This parameter is not returned if the job is successful.</p>
+         * <p>The error message returned when the job fails. This parameter is not returned if the job succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter.JsonObjectFormatInvalid</p>
@@ -119,7 +119,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The ID of the message that is returned if the job is successful. This parameter is not returned if the job fails.</p>
+         * <p>The message ID returned when the job succeeds. This parameter is not returned if the job fails.</p>
          * 
          * <strong>example:</strong>
          * <p>16f01ad6175e4230ac42bb5182cd****</p>
@@ -160,7 +160,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
 
     public static class SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat extends TeaModel {
         /**
-         * <p>The total bitrate. Unit: Kbit/s.</p>
+         * <p>The total bitrate, in Kbps.</p>
          * 
          * <strong>example:</strong>
          * <p>1630.045</p>
@@ -169,7 +169,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The duration of the input media file. Unit: seconds.</p>
+         * <p>The total duration, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>17.226000</p>
@@ -178,7 +178,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String duration;
 
         /**
-         * <p>The full name of the container format.</p>
+         * <p>The long name of the container or wrapper format.</p>
          * 
          * <strong>example:</strong>
          * <p>QuickTime/MOV</p>
@@ -187,7 +187,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String formatLongName;
 
         /**
-         * <p>The short name of the container format. For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</p>
+         * <p>The short name of the container or wrapper format. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>mov</p>
@@ -214,7 +214,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String numStreams;
 
         /**
-         * <p>The size of the file. Unit: bytes.</p>
+         * <p>The size of the file, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>3509895</p>
@@ -223,7 +223,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String size;
 
         /**
-         * <p>The start time.</p>
+         * <p>The start time, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.000000</p>
@@ -231,6 +231,12 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         @NameInMap("StartTime")
         public String startTime;
 
+        /**
+         * <p>The tag information of the media file format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;majorBrand&quot;:&quot;isom&quot;,&quot;minorVersion&quot;:&quot;512&quot;,&quot;compatibleBrands&quot;:&quot;isomiso2avc1mp41&quot;,&quot;encoder&quot;:&quot;Lavf58.76.100&quot;}</p>
+         */
         @NameInMap("Tags")
         public java.util.Map<String, ?> tags;
 
@@ -353,6 +359,13 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         @NameInMap("NumFrames")
         public String numFrames;
 
+        /**
+         * <strong>example:</strong>
+         * <p>aac_he</p>
+         */
+        @NameInMap("Profile")
+        public String profile;
+
         @NameInMap("SampleFmt")
         public String sampleFmt;
 
@@ -472,6 +485,14 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         }
         public String getNumFrames() {
             return this.numFrames;
+        }
+
+        public SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream setProfile(String profile) {
+            this.profile = profile;
+            return this;
+        }
+        public String getProfile() {
+            return this.profile;
         }
 
         public SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream setSampleFmt(String sampleFmt) {
@@ -1124,7 +1145,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
 
     public static class SubmitMediaInfoJobResponseBodyMediaInfoJobProperties extends TeaModel {
         /**
-         * <p>The bitrate. Unit: Kbit/s.</p>
+         * <p>The bitrate, in Kbps.</p>
          * 
          * <strong>example:</strong>
          * <p>1630.045</p>
@@ -1133,7 +1154,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The duration of the input media file. Unit: seconds.</p>
+         * <p>The total duration, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>17.226000</p>
@@ -1142,7 +1163,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String duration;
 
         /**
-         * <p>The format of the input media file.</p>
+         * <p>The file format.</p>
          * 
          * <strong>example:</strong>
          * <p>QuickTime/MOV</p>
@@ -1151,7 +1172,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String fileFormat;
 
         /**
-         * <p>The size of the file. Unit: bytes.</p>
+         * <p>The size of the file, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>3509895</p>
@@ -1175,7 +1196,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String fps;
 
         /**
-         * <p>The height of the video. Unit: pixel.</p>
+         * <p>The height of the video, in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>1080</p>
@@ -1183,17 +1204,23 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         @NameInMap("Height")
         public String height;
 
+        /**
+         * <p>The MD5 checksum of the media file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ad195fd1317a761d4425232867759d1e</p>
+         */
         @NameInMap("MD5")
         public String MD5;
 
         /**
-         * <p>The media streams that are contained in the input media file.</p>
+         * <p>The stream information.</p>
          */
         @NameInMap("Streams")
         public SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreams streams;
 
         /**
-         * <p>The width of the video. Unit: pixel.</p>
+         * <p>The width of the video, in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>1920</p>
@@ -1290,7 +1317,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
 
     public static class SubmitMediaInfoJobResponseBodyMediaInfoJob extends TeaModel {
         /**
-         * <p>Indicates whether the job is run in asynchronous mode.</p>
+         * <p>Specifies whether the job is asynchronous.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1299,7 +1326,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public Boolean async;
 
         /**
-         * <p>The error code returned if the job fails.</p>
+         * <p>The error code returned when the media information analysis fails.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter.JsonObjectFormatInvalid</p>
@@ -1308,7 +1335,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The time when the job was created.</p>
+         * <p>The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2014-01-10T12:00:00Z</p>
@@ -1317,13 +1344,13 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The information about the input media file.</p>
+         * <p>The job input.</p>
          */
         @NameInMap("Input")
         public SubmitMediaInfoJobResponseBodyMediaInfoJobInput input;
 
         /**
-         * <p>The ID of the job.</p>
+         * <p>The ID of the media information analysis job.</p>
          * 
          * <strong>example:</strong>
          * <p>23ca1d184c0e4341e5b665e2a12****</p>
@@ -1332,13 +1359,13 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String jobId;
 
         /**
-         * <p>The message sent by Message Service (MNS) to notify users of the job result.</p>
+         * <p>The result of the MNS notification sent upon job completion.</p>
          */
         @NameInMap("MNSMessageResult")
         public SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult MNSMessageResult;
 
         /**
-         * <p>The error message returned if the job fails.</p>
+         * <p>The error message returned when the media information analysis fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The parameter ”*” does not conform to the JSON Object specification</p>
@@ -1347,7 +1374,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The ID of the MPS queue to which the analysis job is submitted.</p>
+         * <p>The ID of the MPS queue.</p>
          * 
          * <strong>example:</strong>
          * <p>88c6ca184c0e432bbf5b665e2a15****</p>
@@ -1356,7 +1383,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String pipelineId;
 
         /**
-         * <p>The properties of the input media file.</p>
+         * <p>The properties of the media file.</p>
          */
         @NameInMap("Properties")
         public SubmitMediaInfoJobResponseBodyMediaInfoJobProperties properties;
@@ -1364,9 +1391,9 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         /**
          * <p>The status of the job. Valid values:</p>
          * <ul>
-         * <li><strong>Success</strong>: The job is successful.</li>
-         * <li><strong>Fail</strong>: The job fails.</li>
-         * <li><strong>Analyzing</strong>: The job is being run.</li>
+         * <li><strong>Success</strong>: The job succeeded.</li>
+         * <li><strong>Fail</strong>: The job failed.</li>
+         * <li><strong>Analyzing</strong>: The job is being analyzed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1376,7 +1403,7 @@ public class SubmitMediaInfoJobResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The custom data.</p>
+         * <p>The custom user data.</p>
          * 
          * <strong>example:</strong>
          * <p>testid-001</p>

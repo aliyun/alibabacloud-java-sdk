@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteCustomGroupResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request. This parameter is unique.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5</p>

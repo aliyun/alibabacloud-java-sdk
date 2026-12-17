@@ -4,6 +4,12 @@ package com.aliyun.mts20140618.models;
 import com.aliyun.tea.*;
 
 public class UpdatePipelineRequest extends TeaModel {
+    /**
+     * <p>Extension configuration</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;IsBoostNew&quot;:true,&quot;MultiSpeedDowngradePolicy&quot;:&quot;NormalSpeed&quot;,&quot;MaxMultiSpeed&quot;:20}</p>
+     */
     @NameInMap("ExtendConfig")
     public String extendConfig;
 

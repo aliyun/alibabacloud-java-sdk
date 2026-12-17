@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ImportFpShotJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the import job. We recommend that you save this ID for subsequent operations.</p>
+     * <p>The ID of the batch import job. Save this ID for use in subsequent API calls.</p>
      * 
      * <strong>example:</strong>
      * <p>c074b118ace44395a02063a5ab94****</p>

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class QueryIProductionJobRequest extends TeaModel {
     /**
+     * <p>The ID of the intelligent production job that you want to query. You can obtain the job ID from the response of the <a href="https://help.aliyun.com/document_detail/170216.html">SubmitMediaProducingJob</a> operation.</p>
+     * 
      * <strong>example:</strong>
      * <p>88c6ca184c0e432bbf5b665e2a15****</p>
      */

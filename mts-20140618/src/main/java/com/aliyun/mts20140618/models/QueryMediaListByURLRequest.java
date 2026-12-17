@@ -5,10 +5,12 @@ import com.aliyun.tea.*;
 
 public class QueryMediaListByURLRequest extends TeaModel {
     /**
-     * <p>The OSS URLs of the media files. To obtain the OSS URL of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose <strong>Media Management</strong> &gt; <strong>Media List</strong>. Find the media file whose OSS URL you want to view and click <strong>Manage</strong> in the <strong>Actions</strong> column. The OSS URL of the media file is displayed on the <strong>Obtain Encoding URL</strong> tab. Separate multiple URLs with commas (,). You can query up to 10 media files at a time.</p>
+     * <p>The URLs of the media files to be queried. You can log on to the MPS console, choose <strong>Media management</strong> &gt; <strong>Media list</strong> to find the media file to be queried, click <strong>Manage</strong> in the <strong>Actions</strong> column, and obtain the media file URL on the <strong>Obtain transcoding URL</strong> tab. Separate multiple URLs with commas (,). You can query up to 10 URLs at a time.</p>
      * <ul>
-     * <li>The URL complies with RFC 3986 and is encoded in UTF-8, with reserved characters being percent-encoded. The value can be up to 3,200 bytes in size. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
-     * <li>Only OSS HTTP URLs are supported. Alibaba Cloud CDN URLs and HTTPS URLs are not supported.</li>
+     * <li><p>The URL must comply with RFC 3986. It must be UTF-8 encoded, and reserved characters must be URL-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>. The URL cannot exceed 3,200 bytes in length.</p>
+     * </li>
+     * <li><p>Only OSS HTTP URLs are supported. CDN URLs and HTTPS URLs are not supported.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,16 +21,15 @@ public class QueryMediaListByURLRequest extends TeaModel {
     public String fileURLs;
 
     /**
-     * <p>Specifies whether to include media information in the returned result.</p>
+     * <p>Specifies whether the response includes media information.
+     * Valid values:</p>
      * <ul>
-     * <li><p>Valid values: true and false.</p>
-     * </li>
-     * <li><p>Default value: <strong>false</strong>.</p>
-     * </li>
+     * <li>true: Included.</li>
+     * <li>false: Not included.</li>
      * </ul>
-     * <blockquote>
-     * <p>To obtain detailed information about the media files, set this parameter to true.</p>
-     * </blockquote>
+     * <p>Default value: <strong>false</strong>.</p>
+     * <pre><code>&gt; To obtain detailed media information, set this parameter to true.
+     * </code></pre>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -37,11 +38,13 @@ public class QueryMediaListByURLRequest extends TeaModel {
     public Boolean includeMediaInfo;
 
     /**
-     * <p>Specifies whether to include playback information in the returned result.</p>
+     * <p>Specifies whether the response includes playback information.</p>
+     * <p>Valid values:</p>
      * <ul>
-     * <li>Valid values: true and false.</li>
-     * <li>Default value: <strong>false</strong>.</li>
+     * <li>true: Included.</li>
+     * <li>false: Not included.</li>
      * </ul>
+     * <p>Default value: <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -50,11 +53,13 @@ public class QueryMediaListByURLRequest extends TeaModel {
     public Boolean includePlayList;
 
     /**
-     * <p>Specifies whether to include snapshot information in the returned result.</p>
+     * <p>Specifies whether the response includes snapshot information.
+     * Valid values:</p>
      * <ul>
-     * <li>Valid values: true and false.</li>
-     * <li>Default value: <strong>false</strong>.</li>
+     * <li>true: Included.</li>
+     * <li>false: Not included.</li>
      * </ul>
+     * <p>Default value: <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -63,11 +68,13 @@ public class QueryMediaListByURLRequest extends TeaModel {
     public Boolean includeSnapshotList;
 
     /**
-     * <p>Specifies whether to include summaries in the returned result.</p>
+     * <p>Specifies whether the response includes the summary list.
+     * Valid values:</p>
      * <ul>
-     * <li>Valid values: true and false.</li>
-     * <li>Default value: <strong>false</strong>.</li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
+     * <p>Default value: <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

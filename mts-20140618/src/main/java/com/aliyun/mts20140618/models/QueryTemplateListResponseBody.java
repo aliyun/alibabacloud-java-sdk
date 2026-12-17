@@ -8,7 +8,7 @@ public class QueryTemplateListResponseBody extends TeaModel {
     public QueryTemplateListResponseBodyNonExistTids nonExistTids;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>BC860F04-778A-472F-AB39-E1BF329C1EA8</p>

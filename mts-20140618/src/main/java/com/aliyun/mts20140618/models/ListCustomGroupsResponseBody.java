@@ -8,6 +8,8 @@ public class ListCustomGroupsResponseBody extends TeaModel {
     public ListCustomGroupsResponseBodyCustomGroups customGroups;
 
     /**
+     * <p>The page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -15,6 +17,8 @@ public class ListCustomGroupsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
+     * <p>The number of entries per page.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -22,6 +26,8 @@ public class ListCustomGroupsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The unique request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5</p>
      */
@@ -29,6 +35,8 @@ public class ListCustomGroupsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The total number of entries.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */

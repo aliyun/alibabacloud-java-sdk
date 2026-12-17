@@ -4,10 +4,15 @@ package com.aliyun.mts20140618.models;
 import com.aliyun.tea.*;
 
 public class SubmitTraceAbJobResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public SubmitTraceAbJobResponseBodyData data;
 
     /**
+     * <p>The response message.</p>
+     * 
      * <strong>example:</strong>
      * <p>ok</p>
      */
@@ -15,7 +20,7 @@ public class SubmitTraceAbJobResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>030E2671-806A-52AF-A93C-DA8E308603A6</p>
@@ -24,6 +29,8 @@ public class SubmitTraceAbJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The status code.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -69,6 +76,8 @@ public class SubmitTraceAbJobResponseBody extends TeaModel {
 
     public static class SubmitTraceAbJobResponseBodyData extends TeaModel {
         /**
+         * <p>The job ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>bfb786c639894f4d80648792021e****</p>
          */
@@ -76,6 +85,8 @@ public class SubmitTraceAbJobResponseBody extends TeaModel {
         public String jobId;
 
         /**
+         * <p>The media file ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>437bd2b516ffda105d07b12a9a82****</p>
          */

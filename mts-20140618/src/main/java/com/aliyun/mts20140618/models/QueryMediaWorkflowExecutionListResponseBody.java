@@ -11,7 +11,7 @@ public class QueryMediaWorkflowExecutionListResponseBody extends TeaModel {
     public QueryMediaWorkflowExecutionListResponseBodyNonExistRunIds nonExistRunIds;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>D1D5C080-8E2F-5030-8AB4-13092F17631B</p>

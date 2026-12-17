@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitFpFileDeleteJobRequest extends TeaModel {
     /**
-     * <p>The IDs of the media files that you want to delete. Separate multiple file IDs with commas (,). You can delete up to 200 media files at a time. You can obtain media file IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/209266.html">ListFpShotFiles</a> operation.</p>
+     * <p>The IDs of the files to be deleted. Separate multiple IDs with commas (,). You can delete up to 200 files at a time. You can obtain the IDs from the response parameters of <a href="https://help.aliyun.com/document_detail/209266.html">Query the file list of a DNA library</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>41e6536e4f2250e2e9bf26cdea19****</p>
@@ -14,7 +14,7 @@ public class SubmitFpFileDeleteJobRequest extends TeaModel {
     public String fileIds;
 
     /**
-     * <p>The ID of the media fingerprint library. You can obtain the library ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">CreateFpShotDB</a> operation.</p>
+     * <p>The ID of the DNA library. You can obtain the ID from the response parameters of <a href="https://help.aliyun.com/document_detail/170149.html">Submit a DNA library creation job</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class SubmitFpFileDeleteJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the ApsaraVideo Media Processing (MPS) queue to which the job is submitted. The MPS queue is bound with a notification method. To view the MPS queue ID, log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>MPS queue and Callback</strong> in the left-side navigation pane.</p>
+     * <p>The ID of the MPS queue, which is used to bind message notifications. You can obtain the ID by navigating to <strong>MPS Console</strong> &gt; <strong>Global Settings</strong> &gt; <strong>MPS Queues</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>ed450ea0bfbd41e29f80a401fb4d****</p>
@@ -39,9 +39,9 @@ public class SubmitFpFileDeleteJobRequest extends TeaModel {
     public String pipelineId;
 
     /**
-     * <p>The primary keys of the files to be deleted. Separate multiple primary keys with commas (,). You can delete up to 200 primary keys at a time. You can obtain the primary keys of media files from the response parameters of the <a href="https://help.aliyun.com/document_detail/209266.html">ListFpShotFiles</a> operation.</p>
+     * <p>The primary keys of the files to be deleted. Separate multiple primary keys with commas (,). You can delete up to 200 files at a time. You can obtain the primary keys from the response parameters of <a href="https://help.aliyun.com/document_detail/209266.html">Query the file list of a DNA library</a>.</p>
      * <blockquote>
-     * <p> This parameter is available only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.</p>
+     * <p>This parameter is currently supported only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class SubmitFpFileDeleteJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The custom data. The value can contain letters and digits and can be up to 128 bytes in length.</p>
+     * <p>The custom user data, which supports Chinese and English characters and digits. The maximum length is 128 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>example data</p>

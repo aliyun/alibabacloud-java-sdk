@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMediaWorkflowExecutionsRequest extends TeaModel {
     /**
-     * <p>The Object Storage Service (OSS) URL of the input file of the media workflow. The URL complies with RFC 3986 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</p>
+     * <p>The OSS bucket of the input file specified for the media workflow. The URL must follow RFC 3986 (UTF-8 encoded and URL-encoded for reserved characters). For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://example-****.cn-hangzhou.aliyuncs.com/test****.flv">http://example-****.cn-hangzhou.aliyuncs.com/test****.flv</a></p>
@@ -23,7 +23,7 @@ public class ListMediaWorkflowExecutionsRequest extends TeaModel {
     public Long maximumPageSize;
 
     /**
-     * <p>The ID of the media workflow whose execution instances you want to query. To obtain the workflow ID, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong>.</p>
+     * <p>The ID of the media workflow for which you want to query execution instances. You can obtain the ID from the <strong>MPS console</strong> &gt; <strong>Workflow Management</strong> &gt; <strong>Workflow Settings</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>43b7335a4b1d4fe883670036affb****</p>
@@ -32,7 +32,7 @@ public class ListMediaWorkflowExecutionsRequest extends TeaModel {
     public String mediaWorkflowId;
 
     /**
-     * <p>The name of the media workflow. To obtain the workflow name, you can log on to the <strong>MPS console</strong> and choose <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong>.</p>
+     * <p>The name of the media workflow. You can obtain the name from the <strong>MPS console</strong> &gt; <strong>Workflow Management</strong> &gt; <strong>Workflow Settings</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>example-mediaworkflow-****</p>
@@ -41,7 +41,7 @@ public class ListMediaWorkflowExecutionsRequest extends TeaModel {
     public String mediaWorkflowName;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. The value is a UUID that contains 32 characters. When you request the first page of query results, leave the NextPageToken parameter empty. When you request more query results, specify the value of the NextPageToken parameter returned in the query results on the previous page.</p>
+     * <p>The token used to return the next page. The token is a 32-bit UUID. When you request the first page, leave NextPageToken empty. When you request subsequent pages, pass the NextPageToken value returned from the previous page.</p>
      * 
      * <strong>example:</strong>
      * <p>39f8e0bc005e4f309379701645f4****</p>

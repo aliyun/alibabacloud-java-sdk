@@ -17,7 +17,7 @@ public class DeleteSmarttagTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the template that you want to delete. You can obtain the template ID from the response of the <a href="https://help.aliyun.com/document_detail/187759.html">AddSmarttagTemplate</a> operation.</p>
+     * <p>The ID of the template to delete. You can obtain the template ID from the response parameters of <a href="https://help.aliyun.com/document_detail/187759.html">Add a template</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

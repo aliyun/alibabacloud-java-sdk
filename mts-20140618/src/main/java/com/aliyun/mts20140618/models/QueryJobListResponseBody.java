@@ -11,7 +11,7 @@ public class QueryJobListResponseBody extends TeaModel {
     public QueryJobListResponseBodyNonExistJobIds nonExistJobIds;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>197ADF44-104C-514C-9F92-D8924CB34E2A</p>

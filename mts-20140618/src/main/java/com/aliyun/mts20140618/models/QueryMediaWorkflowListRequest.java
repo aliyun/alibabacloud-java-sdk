@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryMediaWorkflowListRequest extends TeaModel {
     /**
-     * <p>The IDs of the media workflows that you want to query. To obtain the IDs of the media workflows, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong> in the left-side navigation pane. You can query up to 10 media workflows at a time. Separate multiple IDs of media workflows with commas (,).</p>
+     * <p>The IDs of the media workflows. You can obtain the IDs by choosing <strong>MPS console</strong> &gt; <strong>Workflow management</strong> &gt; <strong>Workflow settings</strong>. Separate multiple IDs with commas (,). You can query up to 10 media workflows at a time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

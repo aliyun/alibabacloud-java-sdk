@@ -4,10 +4,15 @@ package com.aliyun.mts20140618.models;
 import com.aliyun.tea.*;
 
 public class QueryCopyrightJobResponseBody extends TeaModel {
+    /**
+     * <p>The response data.</p>
+     */
     @NameInMap("Data")
     public java.util.List<QueryCopyrightJobResponseBodyData> data;
 
     /**
+     * <p>The response message.</p>
+     * 
      * <strong>example:</strong>
      * <p>ok</p>
      */
@@ -24,6 +29,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The status code.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -69,6 +76,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
 
     public static class QueryCopyrightJobResponseBodyData extends TeaModel {
         /**
+         * <p>The callback URL.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="http://callbacktest.com/callback">http://callbacktest.com/callback</a></p>
          */
@@ -76,6 +85,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String callback;
 
         /**
+         * <p>The creation time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1627357322</p>
          */
@@ -83,6 +94,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public Long gmtCreate;
 
         /**
+         * <p>The update time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1627357328</p>
          */
@@ -90,6 +103,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public Long gmtModified;
 
         /**
+         * <p>The input video for watermarking.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;gambling.mp4&quot;}</p>
          */
@@ -97,6 +112,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String input;
 
         /**
+         * <p>The job ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>bfb786c639894f4d80648792021e****</p>
          */
@@ -104,6 +121,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String jobId;
 
         /**
+         * <p>The watermark level.</p>
+         * 
          * <strong>example:</strong>
          * <p>2</p>
          */
@@ -111,13 +130,17 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public Long level;
 
         /**
+         * <p>The watermark information.</p>
+         * 
          * <strong>example:</strong>
-         * <p>平头哥半导体(上海)</p>
+         * <p>T-Head Semiconductor(Shanghai)</p>
          */
         @NameInMap("Message")
         public String message;
 
         /**
+         * <p>The output video with the watermark.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;out.mp4&quot;}</p>
          */
@@ -125,6 +148,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String output;
 
         /**
+         * <p>The task result.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;Code&quot;:&quot;success&quot;,&quot;Message&quot;:&quot;ok&quot;}</p>
          */
@@ -132,6 +157,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String result;
 
         /**
+         * <p>The status.</p>
+         * 
          * <strong>example:</strong>
          * <p>success</p>
          */
@@ -139,6 +166,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The user data.</p>
+         * 
          * <strong>example:</strong>
          * <p>123</p>
          */
@@ -146,6 +175,8 @@ public class QueryCopyrightJobResponseBody extends TeaModel {
         public String userData;
 
         /**
+         * <p>The user ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>1346693***</p>
          */

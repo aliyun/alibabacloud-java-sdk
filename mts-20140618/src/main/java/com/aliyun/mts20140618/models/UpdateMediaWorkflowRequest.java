@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMediaWorkflowRequest extends TeaModel {
     /**
-     * <p>The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Workflows</strong> &gt; <strong>Workflow Settings</strong> in the left-side navigation pane.</p>
+     * <p>The ID of the media workflow to be updated. You can obtain the ID by choosing <strong>MPS console</strong> &gt; <strong>Workflow management</strong> &gt; <strong>Workflow settings</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +14,18 @@ public class UpdateMediaWorkflowRequest extends TeaModel {
     @NameInMap("MediaWorkflowId")
     public String mediaWorkflowId;
 
+    /**
+     * <p>The name of the media workflow.</p>
+     * <ul>
+     * <li>The name cannot be an empty string.</li>
+     * <li>The name must be unique within the same account.</li>
+     * <li>The name can be up to 64 characters in length.</li>
+     * <li>The name must be encoded in UTF-8.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>mediaworkflow-example</p>
+     */
     @NameInMap("Name")
     public String name;
 
@@ -30,9 +42,9 @@ public class UpdateMediaWorkflowRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The new topology of the media workflow. The value is a JSON object that contains the activity list and activity dependencies.</p>
+     * <p>The updated topology of the media workflow. The value is a JSON object that includes the list of activities and activity dependencies. </p>
      * <blockquote>
-     * <p>The Object Storage Service (OSS) bucket must reside in the same region as your MPS service.</p>
+     * <p>The region of the OSS bucket must be the same as the region where MPS is deployed.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -42,7 +54,7 @@ public class UpdateMediaWorkflowRequest extends TeaModel {
      *             &quot;Act-Start&quot;: {
      *                   &quot;Parameters&quot;: {
      *                         &quot;PipelineId&quot;: &quot;130266f58161436a80bf07cb12c8****&quot;,
-     *                         &quot;InputFile&quot;: &quot;{\&quot;Bucket\&quot;: \&quot;example-bucket-<strong><strong>\&quot;,\&quot;Location\&quot;: \&quot;cn-shanghai\&quot;}&quot;
+     *                         &quot;InputFile&quot;: &quot;{&quot;Bucket&quot;: &quot;example-bucket-<strong><strong>&quot;,&quot;Location&quot;: &quot;cn-shanghai&quot;}&quot;
      *                   },
      *                   &quot;Type&quot;: &quot;Start&quot;
      *             },
@@ -52,7 +64,7 @@ public class UpdateMediaWorkflowRequest extends TeaModel {
      *             },
      *             &quot;Act-Transcode-M3U8&quot;: {
      *                   &quot;Parameters&quot;: {
-     *                         &quot;Outputs&quot;: &quot;[{\&quot;Object\&quot;:\&quot;transcode/{ObjectPrefix}{FileName}\&quot;,\&quot;TemplateId\&quot;: \&quot;957d1719ee85ed6527b90cf62726</strong></strong>\&quot;}]&quot;,
+     *                         &quot;Outputs&quot;: &quot;[{&quot;Object&quot;:&quot;transcode/{ObjectPrefix}{FileName}&quot;,&quot;TemplateId&quot;: &quot;957d1719ee85ed6527b90cf62726</strong></strong>&quot;}]&quot;,
      *                         &quot;OutputBucket&quot;: &quot;example-bucket-****&quot;,
      *                         &quot;OutputLocation&quot;: &quot;cn-shanghai&quot;
      *                   },
@@ -73,6 +85,16 @@ public class UpdateMediaWorkflowRequest extends TeaModel {
     @NameInMap("Topology")
     public String topology;
 
+    /**
+     * <p>The trigger mode. Valid values:</p>
+     * <ul>
+     * <li>OssAutoTrigger: Automatically triggers the workflow.</li>
+     * <li>NotInAuto: Does not automatically trigger the workflow.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>OssAutoTrigger</p>
+     */
     @NameInMap("TriggerMode")
     public String triggerMode;
 

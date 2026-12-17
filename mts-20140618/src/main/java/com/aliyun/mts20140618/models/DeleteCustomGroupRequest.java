@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteCustomGroupRequest extends TeaModel {
     /**
-     * <p>The custom type of the image library. Valid values:</p>
+     * <p>The type of the custom library. Valid values:</p>
      * <ul>
-     * <li>landmark: custom landmarks.</li>
-     * <li>object: custom objects.</li>
+     * <li>landmark: custom landmark</li>
+     * <li>object: custom object</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,7 +19,7 @@ public class DeleteCustomGroupRequest extends TeaModel {
     public String algorithm;
 
     /**
-     * <p>The ID of the custom image library.</p>
+     * <p>The ID of the custom library.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -11,7 +11,7 @@ public class QueryMediaInfoJobListResponseBody extends TeaModel {
     public QueryMediaInfoJobListResponseBodyNonExistMediaInfoJobIds nonExistMediaInfoJobIds;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>46A04AA5-B119-41BB-B750-7C5327AC3E7A</p>
@@ -277,6 +277,13 @@ public class QueryMediaInfoJobListResponseBody extends TeaModel {
         @NameInMap("NumFrames")
         public String numFrames;
 
+        /**
+         * <strong>example:</strong>
+         * <p>aac_he</p>
+         */
+        @NameInMap("Profile")
+        public String profile;
+
         @NameInMap("SampleFmt")
         public String sampleFmt;
 
@@ -396,6 +403,14 @@ public class QueryMediaInfoJobListResponseBody extends TeaModel {
         }
         public String getNumFrames() {
             return this.numFrames;
+        }
+
+        public QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream setProfile(String profile) {
+            this.profile = profile;
+            return this;
+        }
+        public String getProfile() {
+            return this.profile;
         }
 
         public QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream setSampleFmt(String sampleFmt) {

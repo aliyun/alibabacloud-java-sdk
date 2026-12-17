@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query. Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The end time of the time range during which the transcoding jobs were created. Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2014-01-11T12:00:00Z</p>
@@ -14,10 +14,10 @@ public class ListJobRequest extends TeaModel {
     public String endOfJobCreatedTimeRange;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of media workflow execution instances to return on a single page.</p>
      * <ul>
      * <li>Default value: <strong>10</strong>.</li>
-     * <li>Valid values: <strong>1 to 100</strong>.</li>
+     * <li>Valid values: <strong>1</strong> to <strong>100</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListJobRequest extends TeaModel {
     public Long maximumPageSize;
 
     /**
-     * <p>The token that is used to retrieve the next page of the query results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextPageToken.</p>
+     * <p>The token for the next page. You do not need to specify this parameter in the first request. The service returns this token, and you can use it in the subsequent request.</p>
      * 
      * <strong>example:</strong>
      * <p>16f01ad6175e4230ac42bb5182cd****</p>
@@ -42,7 +42,7 @@ public class ListJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue to which the job is submitted. To obtain the ID of an MPS queue, you can log on to the <a href="https://mps.console.aliyun.com/overview">MPS console</a> and choose <strong>Global Settings</strong> &gt; <strong>MPS Queue and Callback</strong> in the left-side navigation pane.</p>
+     * <p>The ID of the MPS queue. You can query the ID by choosing <strong>Global Settings</strong> &gt; <strong>MPS Queues and Callbacks</strong> in the <a href="https://mps.console.aliyun.com/overview">MPS console</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>88c6ca184c0e424d5w5b665e2a12****</p>
@@ -57,7 +57,7 @@ public class ListJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The beginning of the time range to query. Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The start time of the time range during which the transcoding jobs were created. Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2014-01-10T12:00:00Z</p>
@@ -66,14 +66,14 @@ public class ListJobRequest extends TeaModel {
     public String startOfJobCreatedTimeRange;
 
     /**
-     * <p>The state of the transcoding job. Default value: <strong>All</strong>. Valid values:</p>
+     * <p>The status of the transcoding job. Default value: <strong>All</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>All</strong></li>
-     * <li><strong>Submitted</strong></li>
-     * <li><strong>Transcoding</strong></li>
-     * <li><strong>TranscodeSuccess</strong></li>
-     * <li><strong>TranscodeFail</strong></li>
-     * <li><strong>TranscodeCancelled</strong></li>
+     * <li><strong>All</strong>: All statuses.</li>
+     * <li><strong>Submitted</strong>: The job is submitted.</li>
+     * <li><strong>Transcoding</strong>: The job is being transcoded.</li>
+     * <li><strong>TranscodeSuccess</strong>: Transcoding succeeded.</li>
+     * <li><strong>TranscodeFail</strong>: Transcoding failed.</li>
+     * <li><strong>TranscodeCancelled</strong>: Transcoding canceled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

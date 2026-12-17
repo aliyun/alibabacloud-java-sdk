@@ -8,7 +8,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
     public ListMediaWorkflowExecutionsResponseBodyMediaWorkflowExecutionList mediaWorkflowExecutionList;
 
     /**
-     * <p>The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.</p>
+     * <p>The token used to return the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>39f8e0bc005e4f309379701645f4****</p>
@@ -17,7 +17,7 @@ public class ListMediaWorkflowExecutionsResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>D1D5C080-8E2F-5030-8AB4-13092F17631B</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SubmitAnalysisJobResponseBody extends TeaModel {
     /**
-     * <p>The information about the preset template analysis job that was submitted.</p>
+     * <p>The template analysis job for system preset templates.</p>
      */
     @NameInMap("AnalysisJob")
     public SubmitAnalysisJobResponseBodyAnalysisJob analysisJob;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B52658D4-07AB-43CD-82B0-210958A65E23</p>
@@ -42,9 +42,9 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop extends TeaModel {
         /**
-         * <p>The height of the video after the margins were cropped out.</p>
+         * <p>The height after cropping.</p>
          * <blockquote>
-         * <p>This parameter is invalid if the <strong>Mode</strong> parameter is set to Auto or None.</p>
+         * <p>If <strong>Mode</strong> is set to Auto or None, this value does not take effect.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -54,9 +54,9 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String height;
 
         /**
-         * <p>The left margin that was cropped out.</p>
+         * <p>The left margin for cropping.</p>
          * <blockquote>
-         * <p>This parameter is invalid if the <strong>Mode</strong> parameter is set to Auto or None.</p>
+         * <p>If <strong>Mode</strong> is set to Auto or None, this value does not take effect.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -66,11 +66,11 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String left;
 
         /**
-         * <p>The cropping mode. Valid values:</p>
+         * <p>The cropping method. Valid values:</p>
          * <ul>
-         * <li><strong>Auto</strong>: Cropping was automatically run. This is the default value.</li>
-         * <li><strong>Force</strong>: Cropping was forced to run.</li>
-         * <li><strong>None</strong>: Cropping was forced not to run.</li>
+         * <li><strong>Auto</strong>: Automatic. This is the default value.</li>
+         * <li><strong>Force</strong>: Forced.</li>
+         * <li><strong>None</strong>: No forced cropping.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -80,9 +80,9 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The top margin that was cropped out.</p>
+         * <p>The top margin for cropping.</p>
          * <blockquote>
-         * <p>This parameter is invalid if the <strong>Mode</strong> parameter is set to Auto or None.</p>
+         * <p>If <strong>Mode</strong> is set to Auto or None, this value does not take effect.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -92,9 +92,9 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String top;
 
         /**
-         * <p>The width of the video after the margins were cropped out.</p>
+         * <p>The width after cropping.</p>
          * <blockquote>
-         * <p>This parameter is invalid if the <strong>Mode</strong> parameter is set to Auto or None.</p>
+         * <p>If <strong>Mode</strong> is set to Auto or None, this value does not take effect.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -152,17 +152,17 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl extends TeaModel {
         /**
-         * <p>The cropping configurations of video images.</p>
+         * <p>The video cropping configuration.</p>
          */
         @NameInMap("Crop")
         public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop crop;
 
         /**
-         * <p>Indicates whether deinterlacing was forced to run. Valid values:</p>
+         * <p>The forced scan mode determination. Valid values:</p>
          * <ul>
-         * <li><strong>Auto</strong>: Deinterlacing was automatically run.</li>
-         * <li><strong>Force</strong>: Deinterlacing was forced to run.</li>
-         * <li><strong>None</strong>: Deinterlacing was forced not to run.</li>
+         * <li><strong>Auto</strong>: Automatic.</li>
+         * <li><strong>Force</strong>: Forced deinterlacing.</li>
+         * <li><strong>None</strong>: No forced deinterlacing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -196,11 +196,11 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl extends TeaModel {
         /**
-         * <p>The playback mode. Valid values:</p>
+         * <p>The playback method. Valid values:</p>
          * <ul>
-         * <li><strong>network</strong>: online playback</li>
-         * <li><strong>local</strong>: playback on local devices</li>
-         * <li>Default value: <strong>network</strong>.</li>
+         * <li><strong>network</strong>: Online.</li>
+         * <li><strong>local</strong>: Local.
+         * Default value: <strong>network</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String methodStreaming;
 
         /**
-         * <p>The quality level of the output file.</p>
+         * <p>The output quality level.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -243,13 +243,13 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig extends TeaModel {
         /**
-         * <p>The control on the attributes of the job output.</p>
+         * <p>The property control.</p>
          */
         @NameInMap("PropertiesControl")
         public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl propertiesControl;
 
         /**
-         * <p>The quality control on the job output.</p>
+         * <p>The output quality control.</p>
          */
         @NameInMap("QualityControl")
         public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl qualityControl;
@@ -279,7 +279,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJobInputFile extends TeaModel {
         /**
-         * <p>The name of the OSS bucket.</p>
+         * <p>The OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>example-bucket</p>
@@ -288,7 +288,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String bucket;
 
         /**
-         * <p>The ID of the OSS region.</p>
+         * <p>The OSS region.</p>
          * 
          * <strong>example:</strong>
          * <p>oss-cn-hangzhou</p>
@@ -297,7 +297,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String location;
 
         /**
-         * <p>The name of the OSS object that is used as the input file.</p>
+         * <p>The OSS object.</p>
          * 
          * <strong>example:</strong>
          * <p>example.flv</p>
@@ -338,7 +338,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult extends TeaModel {
         /**
-         * <p>The error code returned if the job failed. This parameter is not returned if the job was successful.</p>
+         * <p>The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter.ResourceNotFound</p>
@@ -347,16 +347,16 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned if the job failed. This parameter is not returned if the job was successful.</p>
+         * <p>The error message returned when the analysis fails. This parameter is not returned when the analysis is successful.</p>
          * 
          * <strong>example:</strong>
-         * <p>The resource operated \&quot;PipelineId\&quot; cannot be found</p>
+         * <p>The resource operated &quot;PipelineId&quot; cannot be found</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
         /**
-         * <p>The ID of the message returned if the job was successful. This parameter is not returned if the job failed.</p>
+         * <p>The message ID returned when the analysis is successful. This parameter is not returned when the analysis fails.</p>
          * 
          * <strong>example:</strong>
          * <p>3ca84a39a9024f19853b21be9cf9****</p>
@@ -917,13 +917,13 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
 
     public static class SubmitAnalysisJobResponseBodyAnalysisJob extends TeaModel {
         /**
-         * <p>The job configurations.</p>
+         * <p>The job configuration.</p>
          */
         @NameInMap("AnalysisConfig")
         public SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig analysisConfig;
 
         /**
-         * <p>The error code returned if the job failed. This parameter is not returned if the job was successful.</p>
+         * <p>The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter.ResourceNotFound</p>
@@ -932,7 +932,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The time when the job was created.</p>
+         * <p>The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2014-01-10T12:00:00Z</p>
@@ -941,7 +941,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The ID of the template analysis job.</p>
+         * <p>The template analysis job ID.</p>
          * 
          * <strong>example:</strong>
          * <p>57f6aa3f84824309bcba67231b40****</p>
@@ -950,22 +950,22 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The information about the job input.</p>
+         * <p>The job input.</p>
          */
         @NameInMap("InputFile")
         public SubmitAnalysisJobResponseBodyAnalysisJobInputFile inputFile;
 
         /**
-         * <p>The message sent by MNS to notify users of the job result.</p>
+         * <p>The result of the MNS notification sent to the user when the job is completed.</p>
          */
         @NameInMap("MNSMessageResult")
         public SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult MNSMessageResult;
 
         /**
-         * <p>The error message returned if the job failed.</p>
+         * <p>The error message returned when the analysis fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>The resource operated \&quot;PipelineId\&quot; cannot be found</p>
+         * <p>The resource operated &quot;PipelineId&quot; cannot be found</p>
          */
         @NameInMap("Message")
         public String message;
@@ -980,7 +980,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public Long percent;
 
         /**
-         * <p>The ID of the MPS queue to which the analysis job was submitted.</p>
+         * <p>The MPS queue ID.</p>
          * 
          * <strong>example:</strong>
          * <p>bb558c1cc25b45309aab5be44d19****</p>
@@ -989,9 +989,9 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String pipelineId;
 
         /**
-         * <p>The priority of the job in the MPS queue to which the job was submitted.</p>
+         * <p>The priority of the job in the corresponding MPS queue.</p>
          * <ul>
-         * <li>Valid values: <strong>1 to 10</strong>. A value of 10 indicates the highest priority.</li>
+         * <li>Valid values: <strong>[1,10]</strong>. A value of 10 indicates the highest priority.</li>
          * <li>Default value: <strong>10</strong>.</li>
          * </ul>
          * 
@@ -1002,12 +1002,12 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public String priority;
 
         /**
-         * <p>The status of the job. Valid values:</p>
+         * <p>The job status. Valid values:</p>
          * <ul>
          * <li><strong>Submitted</strong>: The job is submitted.</li>
-         * <li><strong>Analyzing</strong>: The job is being run.</li>
-         * <li><strong>Success</strong>: The job is successful.</li>
-         * <li><strong>Fail</strong>: The job fails.</li>
+         * <li><strong>Analyzing</strong>: The job is being analyzed.</li>
+         * <li><strong>Success</strong>: The analysis succeeded.</li>
+         * <li><strong>Fail</strong>: The analysis failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1020,7 +1020,7 @@ public class SubmitAnalysisJobResponseBody extends TeaModel {
         public SubmitAnalysisJobResponseBodyAnalysisJobTemplateList templateList;
 
         /**
-         * <p>The custom data.</p>
+         * <p>The user-defined data.</p>
          * 
          * <strong>example:</strong>
          * <p>testid-001</p>

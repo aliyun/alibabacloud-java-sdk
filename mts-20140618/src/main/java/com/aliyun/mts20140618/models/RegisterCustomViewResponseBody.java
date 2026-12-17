@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class RegisterCustomViewResponseBody extends TeaModel {
     /**
+     * <p>The ID of the view image for the custom entity.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -12,6 +14,8 @@ public class RegisterCustomViewResponseBody extends TeaModel {
     public String customViewId;
 
     /**
+     * <p>The unique ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5</p>
      */

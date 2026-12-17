@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySnapshotJobListResponseBody extends TeaModel {
     /**
-     * <p>The OSS object that is used as the input file.</p>
+     * <p>The token for the next page, which is a 32-character UUID. This parameter is returned and updated for each query when the query results exceed one page.</p>
      * 
      * <strong>example:</strong>
      * <p>b11c171cced04565b1f38f1ecc39****</p>
@@ -17,7 +17,7 @@ public class QuerySnapshotJobListResponseBody extends TeaModel {
     public QuerySnapshotJobListResponseBodyNonExistSnapshotJobIds nonExistSnapshotJobIds;
 
     /**
-     * <p>The ID of the snapshot job.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>34BCAB31-2833-43A7-9FBD-B34302AB23EQ</p>

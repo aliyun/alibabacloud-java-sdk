@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateMediaRequest extends TeaModel {
     /**
-     * <p>The ID of the category to which the media file belongs. The value must be an integer.</p>
+     * <p>The category ID. The value must be an integer.</p>
      * <ul>
-     * <li>If you do not specify this parameter, the value is NULL.</li>
-     * <li>The value cannot be negative.</li>
+     * <li>If you do not specify this parameter, the field is cleared.</li>
+     * <li>The value cannot be a negative number.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class UpdateMediaRequest extends TeaModel {
     public Long cateId;
 
     /**
-     * <p>The URL of the thumbnail. This parameter is used to specify the storage location of the thumbnail. To obtain the URL, you can log on to the <strong>MPS console</strong> and choose <strong>Workflows</strong> &gt; <strong>Media Buckets</strong> in the left-side navigation pane. Alternatively, you can log on to the <strong>OSS console</strong> and click <strong>Buckets</strong> in the left-side navigation pane.</p>
+     * <p>The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the address from the <strong>MPS console</strong> &gt; <strong>workflow management</strong> &gt; <strong>media bucket</strong> or the <strong>OSS console</strong> &gt; <strong>my access paths</strong>.</p>
      * <ul>
-     * <li>The value can be up to 3,200 bytes in length.</li>
-     * <li>The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding</a>.</li>
+     * <li>The value can be up to 3,200 bytes in size.</li>
+     * <li>The URL must comply with RFC 2396 (UTF-8 encoded and URL-encoded). For more information, see <a href="https://help.aliyun.com/document_detail/423796.html">URL encoding description</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,10 +31,10 @@ public class UpdateMediaRequest extends TeaModel {
     public String coverURL;
 
     /**
-     * <p>The description of the media file. Multiple character types, such as letters and digits, are supported.</p>
+     * <p>The description of the media file. Chinese characters, English letters, and digits are supported.</p>
      * <ul>
-     * <li>If you do not specify this parameter, the value is NULL.</li>
-     * <li>The value is encoded in UTF-8 and can be up to 1,024 bytes in length.</li>
+     * <li>If you do not specify this parameter, the field is cleared.</li>
+     * <li>The value must be UTF-8 encoded and can be up to 1,024 bytes in size.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class UpdateMediaRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the media file whose basic information you want to update. To obtain the ID of the media file, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Media Management</strong> &gt; <strong>Media List</strong> in the left-side navigation pane.</p>
+     * <p>The ID of the media file whose basic information you want to update. You can obtain the ID from the <strong>MPS console</strong> &gt; <strong>media management</strong> &gt; <strong>media list</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -66,11 +66,11 @@ public class UpdateMediaRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tags that you want to add to the media file.</p>
+     * <p>The list of tags.</p>
      * <ul>
-     * <li>You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).</li>
-     * <li>Each tag can be up to 32 bytes in length.</li>
-     * <li>The value is encoded in UTF-8.</li>
+     * <li>Separate multiple tags with commas (,). You can specify up to 16 tags.</li>
+     * <li>Each tag can be up to 32 bytes in size.</li>
+     * <li>The value must be UTF-8 encoded.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,10 +80,10 @@ public class UpdateMediaRequest extends TeaModel {
     public String tags;
 
     /**
-     * <p>The title of the media file. Multiple character types, such as letters and digits, are supported.</p>
+     * <p>The title of the media file. Chinese characters, English letters, and digits are supported.</p>
      * <ul>
-     * <li>If you do not specify this parameter, the value is NULL.</li>
-     * <li>The value is encoded in UTF-8 and can be up to 128 bytes in length.</li>
+     * <li>If you do not specify this parameter, the field is cleared.</li>
+     * <li>The value must be UTF-8 encoded and can be up to 128 bytes in size.</li>
      * </ul>
      * 
      * <strong>example:</strong>

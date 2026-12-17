@@ -11,7 +11,7 @@ public class SearchMediaWorkflowRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -22,8 +22,10 @@ public class SearchMediaWorkflowRequest extends TeaModel {
     /**
      * <p>The number of entries to return on each page.</p>
      * <ul>
-     * <li>A maximum of <strong>100</strong> entries can be returned on each page.</li>
-     * <li>Default value: <strong>10</strong>.</li>
+     * <li><p>Maximum value: <strong>100</strong>.</p>
+     * </li>
+     * <li><p>Default value: <strong>10</strong>.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,11 +41,14 @@ public class SearchMediaWorkflowRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The status of the media workflows that you want to query. You can specify multiple states. Separate multiple states with commas (,). Default value: <strong>Inactive,Active,Deleted</strong>. Valid values:</p>
+     * <p>The list of media workflow states. You can specify multiple states and separate them with commas (,). Default value: <strong>Inactive,Active,Deleted</strong>, which indicates all states. Valid values:</p>
      * <ul>
-     * <li><strong>Inactive</strong>: Deactivated media workflows are queried.</li>
-     * <li><strong>Active</strong>: Activated media workflows are queried.</li>
-     * <li><strong>Deleted</strong>: Deleted media workflows are queried.</li>
+     * <li><p><strong>Inactive</strong>: Inactive.</p>
+     * </li>
+     * <li><p><strong>Active</strong>: Active.</p>
+     * </li>
+     * <li><p><strong>Deleted</strong>: Deleted.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

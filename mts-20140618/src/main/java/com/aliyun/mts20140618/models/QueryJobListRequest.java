@@ -5,9 +5,13 @@ import com.aliyun.tea.*;
 
 public class QueryJobListRequest extends TeaModel {
     /**
-     * <p>The IDs of transcoding jobs. Separate multiple IDs with commas (,). You can query a maximum of 10 transcoding jobs at a time. You can log on to the <a href="https://mps.console.aliyun.com/overview">ApsaraVideo Media Processing (MPS) console</a> and click <strong>Tasks</strong> in the left-side navigation pane to obtain job IDs. Alternatively, you can obtain job IDs from the response to the <a href="https://help.aliyun.com/document_detail/29226.html">SubmitJobs</a> operation.</p>
+     * <p>The IDs of the transcoding jobs.</p>
+     * <ul>
+     * <li>You can specify up to 10 IDs at a time. Separate multiple IDs with commas (,).</li>
+     * <li>You can obtain the IDs from <strong>Job Management</strong> in the <a href="https://mps.console.aliyun.com/overview">ApsaraVideo Media Processing console</a> or from the response parameters of the <a href="https://help.aliyun.com/document_detail/29226.html">Submit a transcoding job</a> operation.</li>
+     * </ul>
      * <blockquote>
-     * <p> If you do not set the JobIds parameter, the <code>InvalidParameter</code> error code is returned.</p>
+     * <p>If you do not specify this parameter, the <code>InvalidParameter</code> error code is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

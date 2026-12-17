@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SubmitMediaInfoJobRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the asynchronous mode for the job. We recommend that you set this parameter to true. Valid values:</p>
+     * <p>Specifies whether to submit an asynchronous job. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables the asynchronous mode.</li>
-     * <li><strong>false</strong>: does not enable the asynchronous mode.</li>
+     * <li><strong>true</strong>: submits an asynchronous job. This value is recommended.</li>
+     * <li><strong>false</strong>: does not submit an asynchronous job.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -17,14 +17,25 @@ public class SubmitMediaInfoJobRequest extends TeaModel {
     @NameInMap("Async")
     public Boolean async;
 
+    /**
+     * <p>The additional configuration for media information analysis, which is a JSON string. Currently, only the needMd5 field (Boolean) is supported. This field specifies whether to calculate and return the MD5 hash value of the input media file. This field takes effect only for asynchronous jobs (when Async is set to <strong>true</strong>). If this field is not configured, the MD5 hash value is not calculated.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;needMd5&quot;:true}</p>
+     */
     @NameInMap("Config")
     public String config;
 
     /**
-     * <p>The information about the input media file. The value is a JSON string. You must perform the following operations to add the OSS bucket in which the input media file is stored as a media bucket: Log on to the <strong>MPS console</strong>, choose <strong>Workflows</strong> &gt; <strong>Media Buckets</strong> in the left-side navigation pane, and then click <strong>Add Bucket</strong>. After you add the OSS bucket as a media bucket, you must perform URL encoding for the OSS object. For example, <code>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;example-location&quot;,&quot;Object&quot;:&quot;example%2Fexample.flv&quot;}</code> indicates the <code>example-bucket.example-location.aliyuncs.com/example/example.flv</code> file.</p>
+     * <p>The job input. For more information, see <a href="~~29253#section-f3p-d24-y2b~~">Input details</a>.</p>
      * <blockquote>
-     * <p>The OSS bucket must reside in the same region as your MPS service.</p>
+     * <ul>
+     * <li>In ApsaraVideo Media Processing API operations, the Object parameter must be <a href="https://help.aliyun.com/document_detail/423796.html">URL-encoded</a> based on UTF-8 before use.</li>
+     * </ul>
      * </blockquote>
+     * <ul>
+     * <li>The region of the OSS bucket must be the same as the region where MPS is deployed.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,10 +51,10 @@ public class SubmitMediaInfoJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue to which the job was submitted. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</p>
+     * <p>The ID of the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</p>
      * <ul>
-     * <li>To view the ID of the MPS queue, log on to the <a href="https://mps.console.aliyun.com/overview">MPS console</a> and choose <strong>Global Settings</strong> &gt; <strong>MPS queue and Callback</strong> in the left-side navigation pane. On the MPS queue and Callback page, you can view the ID of an MPS queue or create an MPS queue.</li>
-     * <li>If you want to receive asynchronous message notifications, associate an MNS queue or topic with the MPS queue. For more information, see <a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Receive message notifications</a>.</li>
+     * <li>Valid values: You can query and create MPS queues in the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <strong>Global Settings</strong> &gt; <strong>MPS Queues</strong>.</li>
+     * <li>If you need asynchronous notifications, attach an MNS message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Accept message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca">Accept message notifications</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -59,7 +70,7 @@ public class SubmitMediaInfoJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The custom data. The custom data can contain letters, digits, and hyphens (-), and can be up to 1,024 bytes in length. The custom data cannot start with a special character.</p>
+     * <p>The custom user data. It can contain letters, digits, and hyphens (-), and cannot start with a special character. The maximum length is 1,024 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>testid-001</p>

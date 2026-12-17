@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class QueryAnalysisJobListRequest extends TeaModel {
     /**
-     * <p>The template analysis job ID list.</p>
+     * <p>The IDs of the template analysis jobs.</p>
+     * <ul>
+     * <li>You can query up to 10 jobs at a time.</li>
+     * <li>Separate multiple IDs with commas (,).</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

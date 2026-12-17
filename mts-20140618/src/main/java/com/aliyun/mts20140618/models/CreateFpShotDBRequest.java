@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFpShotDBRequest extends TeaModel {
     /**
-     * <p>The configurations of the media fingerprint library. By default, this parameter is left empty. You can customize the configurations based on your business requirements. The value must be a string in the JSON format.</p>
+     * <p>The configuration of the fingerprint library. Default value: empty. You can customize the configuration. The value is a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -14,25 +14,35 @@ public class CreateFpShotDBRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>The description of the media fingerprint library.</p>
+     * <p>The description of the DNA library.</p>
      * 
      * <strong>example:</strong>
-     * <p>The library is a text fingerprint library.</p>
+     * <p>This is a text DNA library</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The model ID of the media fingerprint library. To create a text fingerprint library, set the parameter to <strong>11</strong>. To create a video fingerprint library, set the parameter to <strong>12</strong>. To create an audio fingerprint library, set the parameter to <strong>13</strong>. To create an image fingerprint library, set the parameter to <strong>14</strong>.</p>
+     * <p>The model ID of the DNA library.</p>
+     * <ul>
+     * <li><p>The model ID for text DNA is <strong>11</strong> (deprecated).</p>
+     * </li>
+     * <li><p>The model ID for video DNA is <strong>12</strong>.</p>
+     * </li>
+     * <li><p>The model ID for audio DNA is <strong>13</strong>.</p>
+     * </li>
+     * <li><p>The model ID for image DNA is <strong>14</strong> (deprecated).</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
-     * <p>11</p>
+     * <p>12</p>
      */
     @NameInMap("ModelId")
     public Integer modelId;
 
     /**
-     * <p>The name of the media fingerprint library.</p>
+     * <p>The name of the DNA library.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddTemplateRequest extends TeaModel {
     /**
-     * <p>The audio stream settings. The value must be a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Audio</a>.</p>
+     * <p>The audio stream configurations. The value is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Audio details</a>.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, output files do not contain audio streams. This parameter is required if you want to retain the audio streams.</p>
+     * <p>If you do not configure the Audio parameter, the transcoded output does not include the audio stream. To retain the audio stream, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,26 +17,25 @@ public class AddTemplateRequest extends TeaModel {
     public String audio;
 
     /**
-     * <p>The container format. The value must be a JSON object that contains the Format parameter. If you do not specify this parameter, the transcoded media file is in MP4 format by default. This parameter is required if you want to use the transcoding template to generate media files in other formats. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Container</a>.</p>
+     * <p>The container. The value is a JSON object that contains the Format parameter, which specifies the container format. If you do not configure the Container parameter, the default output format is MP4. To use other formats, you must configure this parameter. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Container details</a>.</p>
      * <ul>
-     * <li>Default value: MP4.</li>
-     * <li>Video transcoding supports the following formats: FLV, MP4, HLS (M3U8 + TS), and MPEG-DASH (MPD + fMP4).</li>
+     * <li><p>Default value: MP4.</p>
+     * </li>
+     * <li><p>Video transcoding supports FLV, MP4, HLS (M3U8+TS), and MPEG-DASH (MPD+fMP4).</p>
+     * </li>
      * </ul>
      * <blockquote>
      * <p>If the container format is FLV, the video codec cannot be set to H.265.</p>
      * </blockquote>
      * <ul>
-     * <li>Audio transcoding supports the following formats: MP3, MP4, OGG, FLAC, and M4A.</li>
-     * <li>Image transcoding supports the GIF and WebP formats.</li>
+     * <li><p>Audio transcoding supports MP3, MP4, OGG, FLAC, and M4A.</p>
+     * </li>
+     * <li><p>Images support GIF and WebP.</p>
+     * </li>
      * </ul>
      * <blockquote>
+     * <p>If the container format is GIF, the video codec can only be set to GIF. If the container format is WebP, the video codec can only be set to WebP.</p>
      * </blockquote>
-     * <ul>
-     * <li><p>If the container format is GIF, the video codec must be set to GIF.</p>
-     * </li>
-     * <li><p>If the container format is WebP, the video codec must be set to WebP.</p>
-     * </li>
-     * </ul>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Format&quot;:&quot;mp4&quot;}</p>
@@ -45,7 +44,7 @@ public class AddTemplateRequest extends TeaModel {
     public String container;
 
     /**
-     * <p>The segment settings. The value must be a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">MuxConfig</a>. If you do not specify this parameter, media segment files are not generated. This parameter is required if you want to generate media segment files.</p>
+     * <p>The segment configurations. The value is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">MuxConfig details</a>. If you do not configure the MuxConfig parameter, the transcoded output is not segmented. To segment the output, you must configure this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Segment&quot;:{&quot;Duration&quot;:&quot;10&quot;}}</p>
@@ -54,7 +53,7 @@ public class AddTemplateRequest extends TeaModel {
     public String muxConfig;
 
     /**
-     * <p>The name of the transcoding template. The name can be up to 128 bytes in length.</p>
+     * <p>The name of the template. The maximum length is 128 bytes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -76,7 +75,7 @@ public class AddTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The general transcoding settings. The value must be a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">TransConfig</a>. If you do not specify this parameter, the default settings are used. This parameter is required if the default settings cannot meet your business requirements.</p>
+     * <p>The general transcoding configurations. The value is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">TransConfig details</a>. If you do not configure the TransConfig parameter, all transcoding configurations use default values. If the default values do not meet your transcoding requirements, you must configure this parameter as needed.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;TransMode&quot;:&quot;onepass&quot;}</p>
@@ -85,9 +84,9 @@ public class AddTemplateRequest extends TeaModel {
     public String transConfig;
 
     /**
-     * <p>The video stream settings. The value must be a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Video</a>.</p>
+     * <p>The video stream configurations. The value is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Video details</a>.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, output files do not contain video streams. This parameter is required if you want to retain the video streams.</p>
+     * <p>If you do not configure the Video parameter, the transcoded output does not include the video stream. To retain the video stream, you must configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

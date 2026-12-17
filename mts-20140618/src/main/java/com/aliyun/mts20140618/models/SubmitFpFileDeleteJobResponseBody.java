@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitFpFileDeleteJobResponseBody extends TeaModel {
     /**
-     * <p>The job ID.</p>
+     * <p>The ID of the DNA file deletion job.</p>
      * 
      * <strong>example:</strong>
      * <p>39f8e0bc005e4f309379701645f4****</p>
@@ -14,7 +14,7 @@ public class SubmitFpFileDeleteJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D127C68E-F1A1-4CE5-A874-8FF724881A12</p>

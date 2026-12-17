@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitFpShotJobRequest extends TeaModel {
     /**
-     * <p>The configurations of the media fingerprint analysis job. The value is a JSON object. For more information, see the &quot;FpShotConfig&quot; section of the <a href="https://help.aliyun.com/document_detail/93568.html">Parameter details</a> topic.</p>
+     * <p>The video fingerprinting configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/93568.html">FpShotConfig details</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,9 +19,17 @@ public class SubmitFpShotJobRequest extends TeaModel {
     public String fpShotConfig;
 
     /**
-     * <p>The OSS URL of the job input. The value is a JSON object. You can query the OSS URL in the OSS or MPS console.</p>
+     * <p>The job input file URL. OSS URLs, HTTP URLs, and ApsaraVideo VOD media asset URLs are supported.</p>
+     * <ul>
+     * <li><p>OSS URL: an OSS triplet in JSON string format. Example: {&quot;Bucket&quot;:&quot;test-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;test.mp4&quot;}.</p>
+     * </li>
+     * <li><p>HTTP URL: a publicly downloadable URL. Example: <a href="http://example-test-****.mp4">http://example-test-****.mp4</a>.</p>
+     * </li>
+     * <li><p>ApsaraVideo VOD media asset URL: a media asset ID in JSON string format. Example: {&quot;MediaId&quot;:&quot;99238***321&quot;}.</p>
+     * </li>
+     * </ul>
      * <blockquote>
-     * <p>The OSS bucket must reside in the same region as your MPS service.</p>
+     * <p>The region of the OSS bucket and the storage region of the media asset must be the same as the region of ApsaraVideo Media Processing (MPS).</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -38,7 +46,7 @@ public class SubmitFpShotJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue. This ID can be used to associate the job with a notification method. To view the ID of the MPS queue, perform the following steps: Log on to the <strong>MPS console</strong>. In the left-side navigation pane, choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong>.</p>
+     * <p>The ID of the MPS queue. It is used to bind message notifications. You can obtain the ID by choosing <strong>ApsaraVideo Media Processing console</strong> &gt; <strong>Global Settings</strong> &gt; <strong>MPS Queues</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>88c6ca184c0e47098a5b665e2a12****</p>
@@ -53,7 +61,7 @@ public class SubmitFpShotJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The custom data. The value can be up to 128 bytes in length and cannot start with a special character.</p>
+     * <p>The custom user data. The maximum length is 128 bytes. It cannot start with a special character.</p>
      * 
      * <strong>example:</strong>
      * <p>testid-****</p>

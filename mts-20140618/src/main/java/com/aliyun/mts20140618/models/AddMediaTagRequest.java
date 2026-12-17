@@ -30,7 +30,10 @@ public class AddMediaTagRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The tag that you want to add to the medial file. The value is encoded in UTF-8 and can be up to 32 bytes in length.</p>
+     * <p>The tag that you want to add to the media file. The value is encoded in UTF-8 and can be up to 32 bytes in length.</p>
+     * <blockquote>
+     * <p>Only one tag can be added at a time. To add multiple tags at a time, you can call the <a href="https://help.aliyun.com/document_detail/44464.html">Update media basic information</a> operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>tag1</p>

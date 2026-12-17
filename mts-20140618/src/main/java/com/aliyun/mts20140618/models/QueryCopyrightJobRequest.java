@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class QueryCopyrightJobRequest extends TeaModel {
     /**
+     * <p>The end creation time, in the UNIX timestamp format.</p>
+     * 
      * <strong>example:</strong>
      * <p>1627357325</p>
      */
@@ -12,6 +14,8 @@ public class QueryCopyrightJobRequest extends TeaModel {
     public Long createTimeEnd;
 
     /**
+     * <p>The start creation time, in the UNIX timestamp format.</p>
+     * 
      * <strong>example:</strong>
      * <p>1627357322</p>
      */
@@ -19,6 +23,8 @@ public class QueryCopyrightJobRequest extends TeaModel {
     public Long createTimeStart;
 
     /**
+     * <p>The job ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>2a0697e35a7342859f733a9190c4****</p>
      */
@@ -26,6 +32,8 @@ public class QueryCopyrightJobRequest extends TeaModel {
     public String jobId;
 
     /**
+     * <p>The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -33,6 +41,8 @@ public class QueryCopyrightJobRequest extends TeaModel {
     public Long level;
 
     /**
+     * <p>The page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -40,6 +50,8 @@ public class QueryCopyrightJobRequest extends TeaModel {
     public Long pageNumber;
 
     /**
+     * <p>The number of entries per page.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */

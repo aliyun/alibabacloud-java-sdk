@@ -8,7 +8,7 @@ public class ListJobResponseBody extends TeaModel {
     public ListJobResponseBodyJobList jobList;
 
     /**
-     * <p>The pagination token. It can be used in the next request to retrieve a new page of results.</p>
+     * <p>The token for the next page. Record this token and pass it in the next request.</p>
      * 
      * <strong>example:</strong>
      * <p>16f01ad6175e4230ac42bb5182cd****</p>

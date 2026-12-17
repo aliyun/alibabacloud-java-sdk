@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryFpFileDeleteJobListRequest extends TeaModel {
     /**
-     * <p>The IDs of the jobs of deleting media files from a media fingerprint library. You can obtain the job IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/209274.html">SubmitFpFileDeleteJob</a> operation. Separate multiple job IDs with commas (,). If you leave this parameter empty, the system returns the latest 20 jobs that are submitted.</p>
+     * <p>The IDs of the DNA deletion jobs. You can obtain the IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/209274.html">Submit a DNA file deletion job</a> operation. Separate multiple IDs with commas (,). If this parameter is left empty, a list of the 20 most recent jobs is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>d98459323c024947a104f6a50cbf****,c2dc694696f1441591c5012a73c1****</p>

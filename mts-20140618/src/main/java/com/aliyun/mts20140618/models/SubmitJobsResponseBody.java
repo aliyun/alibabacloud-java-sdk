@@ -8,7 +8,7 @@ public class SubmitJobsResponseBody extends TeaModel {
     public SubmitJobsResponseBodyJobResultList jobResultList;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>25818875-5F78-4A45S71F6-D73936451234</p>

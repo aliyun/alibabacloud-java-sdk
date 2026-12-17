@@ -5,10 +5,15 @@ import com.aliyun.tea.*;
 
 public class SubmitSnapshotJobRequest extends TeaModel {
     /**
-     * <p>The information about the job input. The value must be a JSON object. You must add the Object Storage Service (OSS) bucket that stores the OSS object to be used as the job input as a media bucket in the MPS console. To add an OSS bucket as a media bucket, you can log on to the MPS console, choose Workflows &gt; Media Buckets in the left-side navigation pane, and then click Add Bucket. After the OSS bucket is added as a media bucket, you must perform URL encoding for the OSS object. Example: <code>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;example-location&quot;,&quot;Object&quot;:&quot;example%2Ftest.flv&quot;}</code>. This example indicates the <code>&quot;example-bucket.example-location.aliyuncs.com/example/test.flv&quot;</code> object.</p>
+     * <p>The job input. For more information, see <a href="~~29253#section-f3p-d24-y2b~~">Input details</a>.</p>
      * <blockquote>
-     * <p>The OSS bucket must reside in the same region as your MPS service.</p>
+     * <ul>
+     * <li>In ApsaraVideo Media Processing API operations, the Object parameter must be <a href="https://help.aliyun.com/document_detail/423796.html">URL-encoded</a> based on UTF-8.</li>
+     * </ul>
      * </blockquote>
+     * <ul>
+     * <li>The OSS region must be the same as the region where MPS resides.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,10 +29,11 @@ public class SubmitSnapshotJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue to which you want to submit the snapshot job. To obtain the ID, you can log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong> in the left-side navigation pane.</p>
-     * <blockquote>
-     * <p>Make sure that an available Message Service (MNS) topic is bound to the specified MPS queue. Otherwise, the relevant messages may fail to be sent as expected.</p>
-     * </blockquote>
+     * <p>The MPS queue ID. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</p>
+     * <ul>
+     * <li>Valid values: You can query and create MPS queues by choosing <strong>Global Settings</strong> &gt; <strong>MPS queues</strong> in the <a href="https://mps.console.aliyun.com/overview">MPS console</a>.</li>
+     * <li>If you require asynchronous notifications, attach an MNS message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">accept message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">accept message notifications</a>.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>dd3dae411e704030b921e52698e5****</p>
@@ -42,10 +48,7 @@ public class SubmitSnapshotJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The snapshot configurations. For more information, see the &quot;AliyunSnapshotConfig&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Data types</a> topic.</p>
-     * <blockquote>
-     * <p>If you set the Interval parameter that is nested under SnapshotConfig, snapshots are captured at the specified intervals. The default value of the Interval parameter is 10, in seconds. If an input video is short but you specify large values for both the Num and Interval parameters, the actual number of snapshots captured may be smaller than the specified number. For example, if you set the Num parameter to 5 and the Interval parameter to 3 for a video of 10 seconds, the number of snapshots captured cannot reach 5.</p>
-     * </blockquote>
+     * <p>The snapshot configuration. For more information, see <a href="~~29253#section-zh2-324-y2b~~">SnapshotConfig parameters</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -55,7 +58,7 @@ public class SubmitSnapshotJobRequest extends TeaModel {
     public String snapshotConfig;
 
     /**
-     * <p>The custom data. The custom data can contain letters, digits, and hyphens (-) and be up to 1,024 bytes in size. The custom data cannot start with a special character.</p>
+     * <p>The custom user data. The value can contain Chinese and English characters, digits, and hyphens (-), and cannot start with a special character. The maximum length is 1,024 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>testid-001</p>

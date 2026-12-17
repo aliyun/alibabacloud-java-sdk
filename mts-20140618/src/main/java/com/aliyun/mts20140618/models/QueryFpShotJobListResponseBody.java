@@ -8,7 +8,7 @@ public class QueryFpShotJobListResponseBody extends TeaModel {
     public QueryFpShotJobListResponseBodyFpShotJobList fpShotJobList;
 
     /**
-     * <p>The token that is used to retrieve the next page of the query results. The value is a 32-bit UUID. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.</p>
+     * <p>The token for the next page. Record this token and use it in the next request.</p>
      * 
      * <strong>example:</strong>
      * <p>b11c171cced04565b1f38f1ecc39****</p>

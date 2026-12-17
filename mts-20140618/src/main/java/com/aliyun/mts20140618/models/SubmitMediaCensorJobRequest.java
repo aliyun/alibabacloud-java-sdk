@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitMediaCensorJobRequest extends TeaModel {
     /**
-     * <p>The live comments.</p>
+     * <p>The string.</p>
      * 
      * <strong>example:</strong>
      * <p>hello world</p>
@@ -14,15 +14,16 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public String barrages;
 
     /**
-     * <p>The OSS URL of the image file that is used as the thumbnail. To view the OSS URL of the image file, you can log on to the <strong>MPS console</strong> and choose <strong>Media Management</strong> &gt; <strong>Media List</strong> in the left-side navigation pane. You can specify up to five thumbnails in a JSON array.</p>
+     * <p>The OSS files of cover images. You can obtain the files from <strong>ApsaraVideo Media Processing console</strong> &gt; <strong>Media Management</strong> &gt; <strong>Media Library</strong>. A maximum of five cover images are supported. This is a JSON array.</p>
      * <ul>
-     * <li><p>Bucket: the name of the OSS bucket that stores the input file.</p>
+     * <li><p>Bucket: The name of the OSS bucket for the input file.</p>
      * </li>
-     * <li><p>Location: the OSS region. The OSS region must be the same as the region in which your MPS service is activated.</p>
+     * <li><p>Location: The OSS region, which must be the same as the region of the ApsaraVideo Media Processing service.</p>
      * </li>
-     * <li><p>Object: the OSS object to be moderated.</p>
-     * <p>**</p>
-     * <p><strong>Note</strong>The name of the object cannot start with a forward slash (/). Otherwise, the operation fails to be called.</p>
+     * <li><p>Object: The OSS object to be moderated.</p>
+     * <blockquote>
+     * <p>The Object value cannot start with a forward slash (/). Otherwise, the API call fails.</p>
+     * </blockquote>
      * </li>
      * </ul>
      * 
@@ -33,7 +34,7 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public String coverImages;
 
     /**
-     * <p>The description of the video. The value can be up to 128 bytes in size.</p>
+     * <p>The video description. The maximum length is 128 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>example description</p>
@@ -48,15 +49,16 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public String externalUrl;
 
     /**
-     * <p>The Object Storage Service (OSS) URL of the media file to be moderated. To view the OSS URL of the media file, you can log on to the <strong>MPS console</strong> and choose <strong>Media Management</strong> &gt; <strong>Media List</strong> in the left-side navigation pane. To moderate an image file, use the <code>CoverImage</code> parameter to specify the OSS URL of the image file. The value is a JSON object. For more information, see the &quot;Input&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+     * <p>The OSS address of the media file to be moderated. Video files and audio files are supported. You can obtain the address from <strong>ApsaraVideo Media Processing console</strong> &gt; <strong>Media Management</strong> &gt; <strong>Media Library</strong>. To moderate image files, use the <code>CoverImage</code> parameter. This is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Input</a>.</p>
      * <ul>
-     * <li><p>Bucket: the name of the OSS bucket that stores the input file.</p>
+     * <li><p>Bucket: The name of the OSS bucket for the input file.</p>
      * </li>
-     * <li><p>Location: the OSS region. The OSS region must be the same as the region in which your MPS service is activated.</p>
+     * <li><p>Location: The OSS region, which must be the same as the region of the ApsaraVideo Media Processing service.</p>
      * </li>
-     * <li><p>Object: the OSS object to be moderated.</p>
-     * <p>**</p>
-     * <p><strong>Note</strong>The name of the object cannot start with a forward slash (/). Otherwise, the operation fails to be called.</p>
+     * <li><p>Object: The OSS object to be moderated.</p>
+     * <blockquote>
+     * <p>The Object value cannot start with a forward slash (/). Otherwise, the API call fails.</p>
+     * </blockquote>
      * </li>
      * </ul>
      * 
@@ -73,9 +75,9 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue. This ID can be used to associate the job with a notification method. To view the ID of the MPS queue, you can log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong> in the left-side navigation pane. An empty string (&quot;&quot;) indicates that the default MPS queue is used to run the job. By default, an MPS queue can process a maximum of 10 concurrent content moderation jobs. To increase the limit, <a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.ditem-sub.35da7bbcitpQnr#/ticket/createIndex">submit a ticket</a>.</p>
+     * <p>The MPS queue ID, which is used to bindmessage notifications. You can obtain the ID from <strong>ApsaraVideo Media Processing console</strong> &gt; <strong>Global Settings</strong> &gt; <strong>MPS Queue</strong>. If you leave this parameter empty, the default MPS queue is used to run the task. The default MPS queue supports a concurrency of 10. To increase the concurrency, &lt;props=&quot;china&quot;&gt;<a href="https://selfservice.console.aliyun.com/ticket/category/mts/recommend/1186">submit a ticket</a>&lt;props=&quot;intl&quot;&gt;<a href="https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.ditem-sub.35da7bbcitpQnr#/ticket/createIndex">submit a ticket</a>.</p>
      * <blockquote>
-     * <p>MPS queues are automatically created by the system. For more information about how to query and update MPS queues, see the <a href="https://help.aliyun.com/document_detail/188374.html">UpdatePipeline</a> topic.</p>
+     * <p>MPS queues can be created only in the backend. For related query and update operations, see <a href="https://help.aliyun.com/document_detail/188374.html">UpdatePipeline</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -91,7 +93,7 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The title of the video. The value can be up to 64 bytes in size.</p>
+     * <p>The video title. The maximum length is 64 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>Hello World</p>
@@ -100,7 +102,7 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public String title;
 
     /**
-     * <p>The custom data. The value can be up to 128 bytes in size.</p>
+     * <p>The custom user data. The maximum length is 128 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>UserDatatestid-001-****</p>
@@ -109,35 +111,42 @@ public class SubmitMediaCensorJobRequest extends TeaModel {
     public String userData;
 
     /**
-     * <p>The video moderation configurations and the OSS URLs of the output snapshots. To view the OSS URL of the media file, you can log on to the <strong>MPS console</strong> and choose <strong>Media Management</strong> &gt; <strong>Media List</strong> in the left-side navigation pane.</p>
-     * <p>The value is a JSON object.</p>
+     * <p>The video moderation configuration and the OSS address for output snapshots. You can obtain the address from <strong>ApsaraVideo Media Processing console</strong> &gt; <strong>Media Management</strong> &gt; <strong>Media Library</strong>.</p>
+     * <p>JSON object.</p>
      * <ul>
      * <li><p>OutputFile:</p>
      * <ul>
-     * <li>Bucket: the name of the OSS bucket that stores the output file.</li>
-     * <li>Location: the OSS region. The OSS region must be the same as the region in which your MPS service is activated.</li>
-     * <li>Object: the OSS object to be generated. In the value, {Count} indicates the sequence number of the frame snapshot.</li>
+     * <li>Bucket: The name of the OSS bucket for the output file.</li>
+     * <li>Location: The OSS region, which must be the same as the region of the ApsaraVideo Media Processing service.</li>
+     * <li>Object: The OSS object to be moderated. {Count} is the placeholder for the sequence number of captured frames.</li>
      * </ul>
+     * <p> The detailed moderation results are saved in the same folder as OutputFile, named {jobId}.output. For the specific field format of the output file, see <a href="https://help.aliyun.com/document_detail/609186.html">Content moderation result file fields</a>.</p>
      * </li>
-     * <li><p>StoreVideoTimeline: specifies whether to generate the <code>{jobId}.video_timeline</code> file. The file is stored in OSS. A value of true indicates that the file is generated. A value of false indicates that the file is not generated. If you do not specify this parameter, the file is not generated by default. For more information about the format of the file, see the &quot;VideoTimelines&quot; parameter in the <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail</a> topic.</p>
+     * <li><p>StoreVideoTimeline: Specifies whether to output a <code>{jobId}.video_timeline</code> file and store it in OSS. Set the value to true to output the file or false to skip the output. If you leave this parameter empty, the file is not output by default. For the file format, see <a href="https://help.aliyun.com/document_detail/91779.html">QueryMediaCensorJobDetail (videoTimeline example)</a>.</p>
      * </li>
-     * <li><p>SaveType: the output mode. A value of abnormal indicates that snapshots are generated only for illegal frames. A value of all indicates that snapshots are generated for all frames.</p>
+     * <li><p>SaveType: The output mode. Set the value to abnormal to output only problematic frames, or all to output all frames.</p>
      * </li>
-     * <li><p>Biztype: the moderation template. If you do not specify this parameter or set the value to common, the default template is used. You can submit a ticket to create a custom moderation template. Then, set this parameter to your user ID to use the custom moderation template.</p>
+     * <li><p>Biztype: The moderation template. The default template is common. If you leave this parameter empty, common is used by default. To customize a moderation template, submit a ticket and then enter the user UID in this field.</p>
      * </li>
-     * <li><p>Scenes: the moderation scenarios. You can specify the moderation scenarios that you want to use. If you do not specify this parameter, the terrorism and porn moderation scenarios are used by default. Valid values:</p>
+     * <li><p>Scene: The detection scenario. You can select detection scenarios. If you leave this parameter empty, terrorism and pornography detection are used by default. Available scenarios:</p>
      * <ul>
-     * <li>porn: pornographic content detection</li>
-     * <li>terrorism: terrorist content detection</li>
-     * <li>ad: ad violation detection</li>
-     * <li>live: undesirable scene detection</li>
-     * <li>logo: special logo detection</li>
-     * <li>audio: audio anti-spam</li>
+     * <li><p>porn: Pornography detection</p>
+     * </li>
+     * <li><p>terrorism: Terrorism detection</p>
+     * </li>
+     * <li><p>ad: Image and text violation detection</p>
+     * </li>
+     * <li><p>live: Undesirable scene detection</p>
+     * </li>
+     * <li><p>logo: Logo detection</p>
+     * </li>
+     * <li><p>audio: Audio anti-spam detection</p>
+     * </li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If the input file contains audio tracks and the audio moderation scenario is specified, the audio tracks are moderated. If the input file does not contain audio tracks, you do not need to specify the audio moderation scenario.</p>
+     * <p>For input files with audio tracks, the audio scenario performs audio moderation. Do not specify audio for input files without audio tracks.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

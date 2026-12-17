@@ -5,27 +5,27 @@ import com.aliyun.tea.*;
 
 public class SubmitJobsRequest extends TeaModel {
     /**
-     * <p>The information about the input file. For more information, see the &quot;Input&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+     * <p>The job input. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Input details</a>.</p>
      * <blockquote>
+     * <ul>
+     * <li>In ApsaraVideo Media Processing (MPS) API operations, an object must be URL-encoded in UTF-8 before it is used.</li>
+     * </ul>
      * </blockquote>
      * <ul>
-     * <li><p>The path of an Object Storage Service (OSS) object must be URL-encoded in UTF-8 before you use the path in MPS.</p>
-     * </li>
-     * <li><p>The OSS bucket must reside in the same region as your MPS service.</p>
-     * </li>
+     * <li>The region of the OSS bucket must be the same as the region where MPS is deployed.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>a/b/c/test-cn.srt</p>
+     * <p>{&quot;Bucket&quot;:&quot;exampleBucket&quot;,&quot;Location&quot;:&quot;oss-cn-hangzhou&quot;,&quot;Object&quot;:&quot;example.flv&quot;,&quot;Referer&quot;: &quot;OSS anti-theft chain parameters set by the user in the OSS console&quot;}</p>
      */
     @NameInMap("Input")
     public String input;
 
     /**
-     * <p>The name of the OSS bucket that stores the output file.</p>
+     * <p>The OSS bucket where the output file is stored.</p>
      * <ul>
-     * <li>For more information about the term bucket, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</li>
+     * <li>The bucket must comply with OSS bucket definitions. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -36,10 +36,10 @@ public class SubmitJobsRequest extends TeaModel {
     public String outputBucket;
 
     /**
-     * <p>The region in which the OSS bucket that stores the output file resides.</p>
+     * <p>The region (OSS region) of the OSS bucket where the output file is stored.</p>
      * <ul>
-     * <li>The OSS bucket must reside in the same region as MPS.</li>
-     * <li>For more information about the term bucket, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</li>
+     * <li>The OSS bucket must be in the same region as ApsaraVideo Media Processing.</li>
+     * <li>The bucket must comply with OSS bucket definitions. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,9 +49,9 @@ public class SubmitJobsRequest extends TeaModel {
     public String outputLocation;
 
     /**
-     * <p>The job output configurations. For more information, see the &quot;Output&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+     * <p>The job output configurations. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Output details</a>.</p>
      * <ul>
-     * <li>Specify the value in a JSON array of Output objects. You can specify up to 30 Output objects.</li>
+     * <li>Outputs is a JSON array of Output objects. The maximum size is 30.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -68,10 +68,12 @@ public class SubmitJobsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</p>
+     * <p>The ApsaraVideo Media Processing (MPS) queue ID. For more information, see <a href="https://help.aliyun.com/document_detail/31827.html">Terms</a>.</p>
      * <ul>
-     * <li>To obtain the ID of an MPS queue, you can log on to the <a href="https://mps.console.aliyun.com/overview">MPS console</a> and choose <strong>Global Settings</strong> &gt; <strong>MPS Queue and Callback</strong> in the left-side navigation pane.</li>
-     * <li>If you want to receive asynchronous message notifications, associate an MNS queue or topic with the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/42618.html">Receive notifications</a>.</li>
+     * <li><p>You can view the ID in the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <strong>Global Settings</strong> &gt; <strong>MPS queues and callbacks</strong>.</p>
+     * </li>
+     * <li><p>If you need asynchronous notifications, attach a Message Service (MNS) message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

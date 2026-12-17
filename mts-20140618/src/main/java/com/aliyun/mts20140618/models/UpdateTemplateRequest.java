@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTemplateRequest extends TeaModel {
     /**
-     * <p>The transmuxing configurations. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">MuxConfig</a> parameter of the &quot;Parameter details&quot; topic.</p>
+     * <p>The audio stream configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Audio details</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Codec&quot;:&quot;aac&quot;,&quot;Samplerate&quot;:&quot;44100&quot;,&quot;Bitrate&quot;:&quot;500&quot;,&quot;Channels&quot;:&quot;2&quot;}</p>
@@ -14,7 +14,16 @@ public class UpdateTemplateRequest extends TeaModel {
     public String audio;
 
     /**
-     * <p>The configurations of the video stream. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">Video</a> parameter of the &quot;Parameter details&quot; topic.</p>
+     * <p>The container format. It is a JSON object. Default value: <strong>mp4</strong>.</p>
+     * <ul>
+     * <li><p>Video transcoding supports FLV, MP4, HLS (M3U8+TS), and MPEG-DASH (MPD+fMP4).</p>
+     * </li>
+     * <li><p>Audio transcoding supports MP3, MP4, OGG, FLAC, and M4A.</p>
+     * </li>
+     * <li><p>Image formats support GIF and WebP.</p>
+     * </li>
+     * </ul>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Container details</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Format&quot;:&quot;mp4&quot;}</p>
@@ -23,7 +32,7 @@ public class UpdateTemplateRequest extends TeaModel {
     public String container;
 
     /**
-     * <p>The general transcoding configurations. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">TransConfig</a> parameter of the &quot;Parameter details&quot; topic.</p>
+     * <p>The muxing configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">MuxConfig details</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Segment&quot;:{&quot;Duration&quot;:&quot;10&quot;}}</p>
@@ -32,13 +41,7 @@ public class UpdateTemplateRequest extends TeaModel {
     public String muxConfig;
 
     /**
-     * <p>The container format. The value is a JSON object. Default format: <strong>MP4</strong>.</p>
-     * <ul>
-     * <li>Video formats: FLV, MP4, HLS (M3U8 + TS), and MPEG-DASH (MPD + fMP4)</li>
-     * <li>Audio formats: MP3, MP4, OGG, FLAC, and M4A</li>
-     * <li>Images formats: GIF and WebP</li>
-     * </ul>
-     * <p>For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">Container</a> parameter of the &quot;Parameter details&quot; topic.</p>
+     * <p>The name of the template. The maximum length is 128 bytes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +63,7 @@ public class UpdateTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The name of the template. The name can be up to 128 bytes in length.</p>
+     * <p>The ID of the template. You can obtain the ID from the response parameters of <a href="https://help.aliyun.com/document_detail/213306.html">Create a custom transcoding template</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,7 +73,7 @@ public class UpdateTemplateRequest extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The general transcoding configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">TransConfig</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;TransMode&quot;:&quot;onepass&quot;}</p>
@@ -79,7 +82,7 @@ public class UpdateTemplateRequest extends TeaModel {
     public String transConfig;
 
     /**
-     * <p>The configurations of the audio stream. The value is a JSON object. For more information, see the <a href="https://help.aliyun.com/document_detail/29253.html">Audio</a> parameter of the &quot;Parameter details&quot; topic.</p>
+     * <p>The video stream configuration. It is a JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Video details</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Codec&quot;:&quot;H.264&quot;,&quot;Profile&quot;:&quot;high&quot;,&quot;Bitrate&quot;:&quot;500&quot;,&quot;Crf&quot;:&quot;15&quot;,&quot;Width&quot;:&quot;256&quot;,&quot;Height&quot;:&quot;800&quot;,&quot;Fps&quot;:&quot;25&quot;,&quot;Gop&quot;:&quot;10&quot;}</p>

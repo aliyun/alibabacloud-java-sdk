@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ListFpShotImportJobResponseBody extends TeaModel {
     /**
-     * <p>The jobs of importing text files to a text fingerprint library.</p>
+     * <p>The text fingerprint import jobs.</p>
      */
     @NameInMap("FpShotImportJobList")
     public java.util.List<ListFpShotImportJobResponseBodyFpShotImportJobList> fpShotImportJobList;
 
     /**
-     * <p>The job IDs that do not exist. This parameter is not returned if all specified job IDs exist.</p>
+     * <p>The list of non-existent job IDs. This parameter is not returned if no data is found.</p>
      */
     @NameInMap("NonExistIds")
     public java.util.List<String> nonExistIds;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>
@@ -56,7 +56,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
 
     public static class ListFpShotImportJobResponseBodyFpShotImportJobList extends TeaModel {
         /**
-         * <p>The error code returned when the job fails.</p>
+         * <p>The error code of the import job.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -65,7 +65,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The time when the job was created.</p>
+         * <p>The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-06-30T00:33:18Z</p>
@@ -74,7 +74,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The time when the job was completed.</p>
+         * <p>The time when the job was completed. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-06-30T00:34:02Z</p>
@@ -83,7 +83,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The ID of the text fingerprint library.</p>
+         * <p>The ID of the fingerprint library.</p>
          * 
          * <strong>example:</strong>
          * <p>2288c6ca184c0e47098a5b665e2a12****</p>
@@ -92,7 +92,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String fpDBId;
 
         /**
-         * <p>The import configuration.</p>
+         * <p>The import configurations.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -101,7 +101,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String fpImportConfig;
 
         /**
-         * <p>The job ID.</p>
+         * <p>The ID of the import job.</p>
          * 
          * <strong>example:</strong>
          * <p>25bacf2824614bcf9273dc0744db****</p>
@@ -113,13 +113,13 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
          * <p>The input file.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Bucket\&quot;:\&quot;mts-example****\&quot;,\&quot;Location\&quot;:\&quot;oss-cn-shanghai\&quot;,\&quot;Object\&quot;:\&quot;test-0828/video/test.mp4\&quot;}</p>
+         * <p>{&quot;Bucket&quot;:&quot;mts-example****&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;test-0828/video/test.mp4&quot;}</p>
          */
         @NameInMap("Input")
         public String input;
 
         /**
-         * <p>The error message returned when the job fails.</p>
+         * <p>The error message of the import job.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -128,7 +128,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The ID of the ApsaraVideo Media Processing (MPS) queue to which the job is submitted.</p>
+         * <p>The ID of the MPS queue.</p>
          * 
          * <strong>example:</strong>
          * <p>ebb51ee30f0b49aba959823fa991****</p>
@@ -137,7 +137,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String pipelineId;
 
         /**
-         * <p>The processing information of the job.</p>
+         * <p>The processing message of the import job.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://testbucket.oss-cn-shanghai.aliyuncs.com/932ajjw***32ssoj_importResult.txt">http://testbucket.oss-cn-shanghai.aliyuncs.com/932ajjw***32ssoj_importResult.txt</a></p>
@@ -146,11 +146,14 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String processMessage;
 
         /**
-         * <p>The status of the job. Valid values:</p>
+         * <p>The status of the import job. Valid values:</p>
          * <ul>
-         * <li>Processing: The job is in progress.</li>
-         * <li>Fail: The job fails.</li>
-         * <li>Success: The job is successful.</li>
+         * <li><p>Processing: The job is being processed.</p>
+         * </li>
+         * <li><p>Fail: The job failed.</p>
+         * </li>
+         * <li><p>Success: The job succeeded.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -160,7 +163,7 @@ public class ListFpShotImportJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The user-defined data.</p>
+         * <p>The custom user data.</p>
          * 
          * <strong>example:</strong>
          * <p>001</p>

@@ -4,10 +4,15 @@ package com.aliyun.mts20140618.models;
 import com.aliyun.tea.*;
 
 public class QueryTraceExtractJobResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public QueryTraceExtractJobResponseBodyData data;
 
     /**
+     * <p>The returned message.</p>
+     * 
      * <strong>example:</strong>
      * <p>ok</p>
      */
@@ -24,6 +29,8 @@ public class QueryTraceExtractJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The status code.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -69,6 +76,8 @@ public class QueryTraceExtractJobResponseBody extends TeaModel {
 
     public static class QueryTraceExtractJobResponseBodyData extends TeaModel {
         /**
+         * <p>The tracing watermark information.</p>
+         * 
          * <strong>example:</strong>
          * <p>example water mark</p>
          */

@@ -11,13 +11,7 @@ public class QueryAnalysisJobListResponseBody extends TeaModel {
     public QueryAnalysisJobListResponseBodyNonExistAnalysisJobIds nonExistAnalysisJobIds;
 
     /**
-     * <p>The status of the job. Valid values:</p>
-     * <ul>
-     * <li><strong>Submitted</strong>: The job has been submitted.</li>
-     * <li><strong>Analyzing</strong>: The job is being run.</li>
-     * <li><strong>Success</strong>: The job is successful.</li>
-     * <li><strong>Fail</strong>: The job fails.</li>
-     * </ul>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5CA6E020-4102-4FFF-AA56-5ED7ECD811A1</p>

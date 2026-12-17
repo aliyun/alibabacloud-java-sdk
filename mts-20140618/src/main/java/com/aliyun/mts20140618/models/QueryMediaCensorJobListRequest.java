@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryMediaCensorJobListRequest extends TeaModel {
     /**
-     * <p>The end of the time range within which the jobs to be queried were created.</p>
+     * <p>The latest time when the job was created.</p>
      * <ul>
-     * <li>Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</li>
-     * <li>The time must be in UTC.</li>
+     * <li>Specify the time in the ISO 8601 standard. The time must be in UTC.</li>
+     * <li>Format: YYYY-MM-DDThh:mm:ssZ.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class QueryMediaCensorJobListRequest extends TeaModel {
     public String endOfJobCreatedTimeRange;
 
     /**
-     * <p>The ID of the content moderation job. You can call the <a href="https://help.aliyun.com/document_detail/91779.html">SubmitMediaCensorJob</a> operation to query the ID of the content moderation job. Separate multiple IDs with commas (,).</p>
+     * <p>The IDs of the content moderation jobs. You can obtain the IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/91779.html">Submit content moderation jobs</a> operation. Separate multiple IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>fa9c34be3bcf42919ac4d1775239****,78dc866518b843259669df58ed30****</p>
@@ -27,7 +27,7 @@ public class QueryMediaCensorJobListRequest extends TeaModel {
     public String jobIds;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of entries to return per page.</p>
      * <ul>
      * <li>Default value: <strong>30</strong>.</li>
      * <li>Valid values: <strong>1 to 300</strong>.</li>
@@ -40,7 +40,7 @@ public class QueryMediaCensorJobListRequest extends TeaModel {
     public Long maximumPageSize;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.</p>
+     * <p>The token used to retrieve the next page. Leave this parameter empty for the first request. The token is returned after the first query.</p>
      * 
      * <strong>example:</strong>
      * <p>79aff3eee82242e092899db5f669****</p>
@@ -55,7 +55,7 @@ public class QueryMediaCensorJobListRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the ApsaraVideo Media Processing (MPS) queue that is used to run the job. To obtain the ID of the MPS queue, perform the following steps: Log on to the <a href="https://mps.console.aliyun.com/overview"><strong>MPS console</strong></a>. In the left-side navigation pane, choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong>.</p>
+     * <p>The ID of the MPS queue. You can obtain the ID by choosing <strong>Global Settings</strong> &gt; <strong>MPS Queues and Callbacks</strong> in the <a href="https://mps.console.aliyun.com/overview"><strong>ApsaraVideo Media Processing console</strong></a>.</p>
      * 
      * <strong>example:</strong>
      * <p>c5b30b7c0d0e4a0abde1d5f9e751****</p>
@@ -70,10 +70,10 @@ public class QueryMediaCensorJobListRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The beginning of the time range within which the jobs to be queried were created.</p>
+     * <p>The earliest time when the job was created.</p>
      * <ul>
-     * <li>Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.</li>
-     * <li>The time must be in UTC.</li>
+     * <li>Specify the time in the ISO 8601 standard. The time must be in UTC.</li>
+     * <li>Format: YYYY-MM-DDThh:mm:ssZ.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,13 +83,18 @@ public class QueryMediaCensorJobListRequest extends TeaModel {
     public String startOfJobCreatedTimeRange;
 
     /**
-     * <p>The status of the jobs to be queried. Valid values:</p>
+     * <p>The status of the jobs to query. Valid values:</p>
      * <ul>
-     * <li><strong>All</strong>: all jobs.</li>
-     * <li><strong>Queuing</strong>: the jobs that are being queued.</li>
-     * <li><strong>Analysing</strong>: the jobs that are in progress.</li>
-     * <li><strong>Fail</strong>: failed jobs.</li>
-     * <li><strong>Success</strong>: successful jobs.</li>
+     * <li><p><strong>All</strong>: All statuses.</p>
+     * </li>
+     * <li><p><strong>Queuing</strong>: Queuing.</p>
+     * </li>
+     * <li><p><strong>Analysing</strong>: Analyzing.</p>
+     * </li>
+     * <li><p><strong>Fail</strong>: Failed.</p>
+     * </li>
+     * <li><p><strong>Success</strong>: Succeeded.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

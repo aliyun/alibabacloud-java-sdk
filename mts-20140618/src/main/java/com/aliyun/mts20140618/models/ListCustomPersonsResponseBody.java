@@ -8,7 +8,7 @@ public class ListCustomPersonsResponseBody extends TeaModel {
     public ListCustomPersonsResponseBodyCategories categories;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>FD4DED6B-0C26-5A8B-A6BE-4FA542AE4D57</p>

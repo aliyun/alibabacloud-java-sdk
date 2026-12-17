@@ -11,7 +11,7 @@ public class QueryMediaListResponseBody extends TeaModel {
     public QueryMediaListResponseBodyNonExistMediaIds nonExistMediaIds;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>283DC68C-146F-4489-A2A1-2F88F1472A56</p>

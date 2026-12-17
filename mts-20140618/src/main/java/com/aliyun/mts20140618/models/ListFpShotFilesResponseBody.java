@@ -8,7 +8,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
     public ListFpShotFilesResponseBodyFpShotFileList fpShotFileList;
 
     /**
-     * <p>The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.</p>
+     * <p>The token for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>ae0fd49c0840e14daf0d66a75b83****</p>
@@ -17,7 +17,7 @@ public class ListFpShotFilesResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>

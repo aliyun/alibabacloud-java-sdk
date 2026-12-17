@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMediaResponseBody extends TeaModel {
     /**
-     * <p>The information about the media file.</p>
+     * <p>The media information.</p>
      */
     @NameInMap("Media")
     public UpdateMediaResponseBodyMedia media;
@@ -42,10 +42,12 @@ public class UpdateMediaResponseBody extends TeaModel {
 
     public static class UpdateMediaResponseBodyMediaFile extends TeaModel {
         /**
-         * <p>The state of the input file. Valid values:</p>
+         * <p>The status of the file. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: The input file is normal.</li>
-         * <li><strong>Deleted</strong>: The input file is deleted.</li>
+         * <li><p><strong>Normal</strong>: normal.</p>
+         * </li>
+         * <li><p><strong>Deleted</strong>: deleted.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -55,7 +57,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The name of the OSS bucket in which the input media file is stored.</p>
+         * <p>The OSS bucket of the input file.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com//example-****.mp4">http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com//example-****.mp4</a></p>
@@ -126,7 +128,7 @@ public class UpdateMediaResponseBody extends TeaModel {
 
     public static class UpdateMediaResponseBodyMedia extends TeaModel {
         /**
-         * <p>The bitrate of the media file.</p>
+         * <p>The bitrate.</p>
          * 
          * <strong>example:</strong>
          * <p>2659.326</p>
@@ -135,7 +137,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The ID of the category to which the media file belongs.</p>
+         * <p>The category ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -144,10 +146,12 @@ public class UpdateMediaResponseBody extends TeaModel {
         public Long cateId;
 
         /**
-         * <p>The review state of the media file. Valid values:</p>
+         * <p>The content moderation status of the video. Valid values:</p>
          * <ul>
-         * <li><strong>Initiated</strong>: The media file is uploaded but not reviewed.</li>
-         * <li><strong>Pass</strong>: The media file is uploaded and passes the review.</li>
+         * <li><p><strong>Initiated</strong>: The video is uploaded, but moderation is not completed.</p>
+         * </li>
+         * <li><p><strong>Pass</strong>: The video is uploaded and has passed moderation.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -157,7 +161,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String censorState;
 
         /**
-         * <p>The URL of the thumbnail.</p>
+         * <p>The URL of the cover image.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/example-****.jpg">http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/example-****.jpg</a></p>
@@ -166,7 +170,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String coverURL;
 
         /**
-         * <p>The time when the media file was created.</p>
+         * <p>The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2016-09-14T08:30:33Z</p>
@@ -184,7 +188,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The duration of the media file.</p>
+         * <p>The duration.</p>
          * 
          * <strong>example:</strong>
          * <p>7.965000</p>
@@ -193,13 +197,13 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String duration;
 
         /**
-         * <p>The information about the input file.</p>
+         * <p>The source file.</p>
          */
         @NameInMap("File")
         public UpdateMediaResponseBodyMediaFile file;
 
         /**
-         * <p>The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.</p>
+         * <p>The format. Supported formats: mov, mp4, m4a, 3gp, 3g2, and mj2.</p>
          * 
          * <strong>example:</strong>
          * <p>mov</p>
@@ -208,7 +212,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String format;
 
         /**
-         * <p>The frame rate of the media file.</p>
+         * <p>The frame rate.</p>
          * 
          * <strong>example:</strong>
          * <p>25.0</p>
@@ -235,12 +239,12 @@ public class UpdateMediaResponseBody extends TeaModel {
         public String mediaId;
 
         /**
-         * <p>The publishing state of the media file. Valid values:</p>
+         * <p>The publish status of the media file, which indicates whether the media file is published. Valid values:</p>
          * <ul>
-         * <li><strong>Initiated</strong>: The media file is in the initial state.</li>
-         * <li><strong>UnPublish</strong>: The media file has not been published, and the playback permission on the OSS object is Private.</li>
-         * <li><strong>Published</strong>: The media file has been published, and the playback permission on the OSS object is Default.</li>
-         * <li><strong>Deleted</strong>: The media file is deleted.</li>
+         * <li><strong>Initiated</strong>: initial state.</li>
+         * <li><strong>UnPublish</strong>: unpublished. The playback permission of the OSS file is Private.</li>
+         * <li><strong>Published</strong>: published. The playback permission of the OSS file is Default.</li>
+         * <li><strong>Deleted</strong>: deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -265,7 +269,7 @@ public class UpdateMediaResponseBody extends TeaModel {
         public UpdateMediaResponseBodyMediaTags tags;
 
         /**
-         * <p>The title of the media file.</p>
+         * <p>The title.</p>
          * 
          * <strong>example:</strong>
          * <p>hello</p>

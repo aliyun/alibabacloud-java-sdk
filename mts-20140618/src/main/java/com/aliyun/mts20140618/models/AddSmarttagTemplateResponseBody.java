@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class AddSmarttagTemplateResponseBody extends TeaModel {
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>7B117AF5-2A16-412C-B127-FA6175EDAS3Q</p>
      */
@@ -12,6 +14,8 @@ public class AddSmarttagTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The template ID. We recommend that you save this ID for subsequent calls to other related operations.</p>
+     * 
      * <strong>example:</strong>
      * <p>05de22f255284c7a8d2aab535dde****</p>
      */

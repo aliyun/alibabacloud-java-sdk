@@ -11,7 +11,7 @@ public class QueryPipelineListResponseBody extends TeaModel {
     public QueryPipelineListResponseBodyPipelineList pipelineList;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1C538EAA-ACAF-5AD8-B091-A72C63007149</p>

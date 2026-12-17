@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTemplateResponseBody extends TeaModel {
     /**
-     * <p>The type of the transcoding template.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5E4FB22E-B9EA-4E24-8FFC-B407EA71QW21</p>
@@ -14,7 +14,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The type of the transcoding template.</p>
+     * <p>The transcoding template type.</p>
      */
     @NameInMap("Template")
     public UpdateTemplateResponseBodyTemplate template;
@@ -42,10 +42,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateAudioVolume extends TeaModel {
         /**
-         * <p>The expected volume.</p>
+         * <p>The target integrated loudness.</p>
          * <ul>
-         * <li>This parameter takes effect only if the value of Method is dynamic.</li>
-         * <li>Unit: decibel.</li>
+         * <li>This parameter takes effect only when Method is set to dynamic.</li>
+         * <li>Unit: dB.</li>
          * <li>Valid values: [-70,-5].</li>
          * <li>Default value: -6.</li>
          * </ul>
@@ -57,12 +57,12 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String integratedLoudnessTarget;
 
         /**
-         * <p>The increased volume relative to the volume of the input audio.</p>
+         * <p>The volume increase relative to the input audio.</p>
          * <ul>
-         * <li>This parameter takes effect only if the value of Method is linear.</li>
-         * <li>Unit: decibel.</li>
-         * <li>Valid values: less than or equal to 20.</li>
-         * <li>Default value: -20.</li>
+         * <li>This parameter takes effect only when Method is set to linear.</li>
+         * <li>Unit: dB.</li>
+         * <li>Valid values: up to 20 dB.</li>
+         * <li>Default value: -20 dB.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -72,10 +72,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String level;
 
         /**
-         * <p>The range of the volume relative to the expected volume.</p>
+         * <p>The loudness range relative to the target volume.</p>
          * <ul>
-         * <li>This parameter takes effect only if the value of Method is dynamic.</li>
-         * <li>Unit: decibel.</li>
+         * <li>This parameter takes effect only when Method is set to dynamic.</li>
+         * <li>Unit: dB.</li>
          * <li>Valid values: [1,20].</li>
          * <li>Default value: 8.</li>
          * </ul>
@@ -89,9 +89,12 @@ public class UpdateTemplateResponseBody extends TeaModel {
         /**
          * <p>The volume adjustment method. Valid values:</p>
          * <ul>
-         * <li><strong>auto</strong></li>
-         * <li><strong>dynamic</strong></li>
-         * <li><strong>linear</strong></li>
+         * <li><p><strong>auto</strong>: automatic adjustment.</p>
+         * </li>
+         * <li><p><strong>dynamic</strong>: dynamic adjustment.</p>
+         * </li>
+         * <li><p><strong>linear</strong>: linear adjustment.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -102,7 +105,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
         /**
          * <p>The volume adjustment coefficient.</p>
-         * <p>This parameter takes effect only if the value of Method is adaptive.</p>
+         * <p>This parameter takes effect only when Method is set to adaptive.</p>
          * <p>Valid values: [0,1].</p>
          * <p>Default value: 0.9.</p>
          * 
@@ -115,8 +118,8 @@ public class UpdateTemplateResponseBody extends TeaModel {
         /**
          * <p>The peak volume.</p>
          * <ul>
-         * <li>This parameter takes effect only if the value of Method is dynamic.</li>
-         * <li>Unit: decibel.</li>
+         * <li>This parameter takes effect only when Method is set to dynamic.</li>
+         * <li>Unit: dB.</li>
          * <li>Valid values: [-9,0].</li>
          * <li>Default value: -1.</li>
          * </ul>
@@ -184,7 +187,12 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateAudio extends TeaModel {
         /**
-         * <p>The ID of the transcoding template.</p>
+         * <p>The audio bitrate of the output file.</p>
+         * <ul>
+         * <li>Valid values: <strong>[8,1000]</strong>.</li>
+         * <li>Unit: Kbps.</li>
+         * <li>Default value: <strong>128</strong>.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -193,12 +201,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The audio bitrate of the output file.</p>
-         * <ul>
-         * <li>Valid values: 8 to 1000.****</li>
-         * <li>Unit: Kbit/s.</li>
-         * <li>Default value: <strong>128</strong>.</li>
-         * </ul>
+         * <p>The number of audio channels. Default value: <strong>2</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -207,10 +210,16 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String channels;
 
         /**
-         * <p>The sampling rate.</p>
+         * <p>The audio codec format. Default value: <strong>aac</strong>. Valid values:</p>
          * <ul>
-         * <li>Unit: Hz.</li>
-         * <li>Default value: <strong>44100</strong>.</li>
+         * <li><p><strong>aac</strong></p>
+         * </li>
+         * <li><p><strong>mp3</strong></p>
+         * </li>
+         * <li><p><strong>vorbis</strong></p>
+         * </li>
+         * <li><p><strong>flac</strong></p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,11 +229,18 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String codec;
 
         /**
-         * <p>Indicates whether the audio stream is deleted.</p>
+         * <p>The audio encoding preset. Valid values when <strong>Codec</strong> is set to <strong>aac</strong>:</p>
          * <ul>
-         * <li><strong>true</strong>: The audio stream is deleted.</li>
-         * <li><strong>false</strong>: The audio stream is retained.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li><p><strong>aac_low</strong></p>
+         * </li>
+         * <li><p><strong>aac_he</strong></p>
+         * </li>
+         * <li><p><strong>aac_he_v2</strong></p>
+         * </li>
+         * <li><p><strong>aac_ld</strong></p>
+         * </li>
+         * <li><p><strong>aac_eld</strong></p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,7 +250,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String profile;
 
         /**
-         * <p>The number of sound channels. Default value: <strong>2</strong>.</p>
+         * <p>The intensity of the independent denoising algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -243,12 +259,11 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String qscale;
 
         /**
-         * <p>The audio codec format. Default value: <strong>aac</strong>. Valid values:</p>
+         * <p>Specifies whether to delete the audio stream.</p>
          * <ul>
-         * <li><strong>aac</strong></li>
-         * <li><strong>mp3</strong></li>
-         * <li><strong>vorbis</strong></li>
-         * <li><strong>flac</strong></li>
+         * <li><strong>true</strong>: Deletes the audio stream.</li>
+         * <li><strong>false</strong>: Retains the audio stream.</li>
+         * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,7 +273,11 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String remove;
 
         /**
-         * <p>The level of the independent denoising algorithm.</p>
+         * <p>The sampling rate.</p>
+         * <ul>
+         * <li>Unit: Hz.</li>
+         * <li>Default value: <strong>44100</strong>.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>44100</p>
@@ -267,7 +286,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String samplerate;
 
         /**
-         * <p>The volume control configurations.</p>
+         * <p>The volume control settings.</p>
          */
         @NameInMap("Volume")
         public UpdateTemplateResponseBodyTemplateAudioVolume volume;
@@ -370,7 +389,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateMuxConfigGif extends TeaModel {
         /**
-         * <p>The loop count.</p>
+         * <p>The palette color dithering method. Valid values for the dithering algorithm: sierra and bayer.</p>
          * 
          * <strong>example:</strong>
          * <p>bayer</p>
@@ -379,7 +398,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String ditherMode;
 
         /**
-         * <p>The color dithering algorithm of the palette. Valid values: sierra and bayer.</p>
+         * <p>The pause duration of the last frame. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -388,7 +407,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String finalDelay;
 
         /**
-         * <p>The segment configurations.</p>
+         * <p>The custom palette feature.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -397,7 +416,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCustomPalette;
 
         /**
-         * <p>Indicates whether the custom palette is used.</p>
+         * <p>The number of loops.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -446,7 +465,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateMuxConfigSegment extends TeaModel {
         /**
-         * <p>The name of the template.</p>
+         * <p>The segment duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -471,7 +490,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateMuxConfigWebp extends TeaModel {
         /**
-         * <p>The transmuxing configurations for GIF.</p>
+         * <p>The number of loops.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -496,19 +515,19 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateMuxConfig extends TeaModel {
         /**
-         * <p>The duration for which the final frame is paused. Unit: milliseconds.</p>
+         * <p>The muxing configuration for GIF.</p>
          */
         @NameInMap("Gif")
         public UpdateTemplateResponseBodyTemplateMuxConfigGif gif;
 
         /**
-         * <p>The length of the segment. Unit: seconds.</p>
+         * <p>The segment configuration.</p>
          */
         @NameInMap("Segment")
         public UpdateTemplateResponseBodyTemplateMuxConfigSegment segment;
 
         /**
-         * <p>The loop count.</p>
+         * <p>The muxing configuration for WebP.</p>
          */
         @NameInMap("Webp")
         public UpdateTemplateResponseBodyTemplateMuxConfigWebp webp;
@@ -546,11 +565,14 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateTransConfig extends TeaModel {
         /**
-         * <p>Indicates whether the video bitrate is checked. If this parameter is set to true and the system detects that the video bitrate of the output file is greater than that of the input file, the video bitrate of the input file is retained after transcoding. Valid values:</p>
+         * <p>The resolution rewriting method. Default value: <strong>none</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The video bitrate is checked.</li>
-         * <li><strong>false</strong>: The video bitrate is not checked.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li><p>rescale: range stretching</p>
+         * </li>
+         * <li><p>crop: batch cropping</p>
+         * </li>
+         * <li><p>none: no change.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -560,11 +582,15 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String adjDarMethod;
 
         /**
-         * <p>The transcoding mode. Default value: <strong>onepass</strong>. Valid values:</p>
+         * <p>Specifies whether to check the audio bitrate. If the output audio bitrate is greater than the source audio bitrate, the output audio bitrate is considered equal to the source audio bitrate, and the specified audio bitrate parameter does not take effect. The priority of this parameter is lower than that of IsCheckAudioBitrateFail.</p>
          * <ul>
-         * <li><strong>onepass</strong></li>
-         * <li><strong>twopass</strong></li>
-         * <li><strong>CBR</strong></li>
+         * <li><strong>true</strong>: Checks the audio bitrate.</li>
+         * <li><strong>false</strong>: Does not check the audio bitrate.</li>
+         * <li>Default value:<ul>
+         * <li>If the parameter is empty and the codec is different from that of the input source: false.</li>
+         * <li>If the parameter is empty and the codec is the same as that of the input source: true.</li>
+         * </ul>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -574,10 +600,11 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCheckAudioBitrate;
 
         /**
-         * <p>The status of the template. Valid values:</p>
+         * <p>Specifies whether to check the audio bitrate. The priority of this parameter is higher than that of IsCheckAudioBitrate.</p>
          * <ul>
-         * <li><strong>Normal</strong>: The template is normal.</li>
-         * <li><strong>Deleted</strong>: The template is deleted.</li>
+         * <li><strong>true</strong>: Checks the audio bitrate.</li>
+         * <li><strong>false</strong>: Does not check the audio bitrate.</li>
+         * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -587,10 +614,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCheckAudioBitrateFail;
 
         /**
-         * <p>Indicates whether the video bitrate is checked. This parameter has a higher priority than the IsCheckVideoBitrate parameter. Valid values:</p>
+         * <p>Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), the output resolution is set to the input resolution.</p>
          * <ul>
-         * <li><strong>true</strong>: The video bitrate is checked</li>
-         * <li><strong>false</strong>: The video bitrate is not checked.</li>
+         * <li><strong>true</strong>: Checks the resolution.</li>
+         * <li><strong>false</strong>: Does not check the resolution.</li>
          * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
@@ -601,10 +628,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCheckReso;
 
         /**
-         * <p>Indicates whether the audio bitrate is checked. This parameter has a higher priority than the IsCheckAudioBitrate parameter. Valid values:</p>
+         * <p>Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), a transcoding failure is returned.</p>
          * <ul>
-         * <li><strong>true</strong>: The audio bitrate is checked.</li>
-         * <li><strong>false</strong>: The audio bitrate is not checked.</li>
+         * <li><strong>true</strong>: Checks the resolution.</li>
+         * <li><strong>false</strong>: Does not check the resolution.</li>
          * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
@@ -615,10 +642,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCheckResoFail;
 
         /**
-         * <p>Indicates whether the resolution is checked. If this parameter is set to true and the system detects that the resolution of the output file is higher than that of the input file based on the width or height, an error that indicates a transcoding failure is returned. Valid values:</p>
+         * <p>Specifies whether to check the video bitrate. If the output video bitrate is greater than the input video bitrate, the output video bitrate is set to the input video bitrate.</p>
          * <ul>
-         * <li><strong>true</strong>: The resolution is checked.</li>
-         * <li><strong>false</strong>: The resolution is not checked.</li>
+         * <li><strong>true</strong>: Checks the video bitrate.</li>
+         * <li><strong>false</strong>: Does not check the video bitrate.</li>
          * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
@@ -629,11 +656,11 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCheckVideoBitrate;
 
         /**
-         * <p>The method of resolution adjustment. Default value: <strong>none</strong>. Valid values:</p>
+         * <p>Specifies whether to check the video bitrate. The priority of this parameter is higher than that of IsCheckVideoBitrate.</p>
          * <ul>
-         * <li>rescale: The input video is rescaled.</li>
-         * <li>crop: The input video is cropped.</li>
-         * <li>none: No change is made.</li>
+         * <li><strong>true</strong>: Checks the video bitrate.</li>
+         * <li><strong>false</strong>: Does not check the video bitrate.</li>
+         * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -643,11 +670,14 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String isCheckVideoBitrateFail;
 
         /**
-         * <p>Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, the input resolution is retained after transcoding. Valid values:</p>
+         * <p>The transcoding mode. Default value: <strong>onepass</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The resolution is checked.</li>
-         * <li><strong>false</strong>: The resolution is not checked.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li><p><strong>onepass</strong></p>
+         * </li>
+         * <li><p><strong>twopass</strong></p>
+         * </li>
+         * <li><p><strong>CBR</strong></p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -729,7 +759,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateVideoBitrateBnd extends TeaModel {
         /**
-         * <p>The lower limit of the total bitrate. Unit: Kbit/s.</p>
+         * <p>The maximum total bitrate. Unit: Kbps.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -738,7 +768,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String max;
 
         /**
-         * <p>The pixel format. Valid values: standard pixel formats such as yuv420p and yuvj420p.</p>
+         * <p>The minimum total bitrate. Unit: Kbps.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -771,7 +801,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateVideoNarrowBand extends TeaModel {
         /**
-         * <p>The upper limit of the dynamic bitrate. If this parameter is set, the average bitrate is in the range of (0, 1000000].</p>
+         * <p>The maximum dynamic bitrate. After this parameter is specified, the average bitrate ranges within (0, 1000000].</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -780,7 +810,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public Float abrmax;
 
         /**
-         * <p>The maximum ratio of the upper limit of dynamic bitrate. If this parameter is set, the value of Abrmax does not exceed x times of the source video bitrate. Valid values: (0,1.0].</p>
+         * <p>The maximum multiplier for the upper bitrate limit. After this parameter is specified, the abrmax value does not exceed X times the bitrate of the source video. Valid values: (0, 1.0].</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -789,7 +819,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public Float maxAbrRatio;
 
         /**
-         * <p>The Narrowband HD version. Only 1.0 may be returned.</p>
+         * <p>The Narrowband HD version. Valid values: 1.0.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -830,7 +860,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplateVideo extends TeaModel {
         /**
-         * <p>The maximum bitrate of the video. Unit: Kbit/s.</p>
+         * <p>The average video bitrate. Unit: Kbps.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -839,13 +869,17 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The upper limit of the total bitrate. Unit: Kbit/s.</p>
+         * <p>The average video bitrate range.</p>
          */
         @NameInMap("BitrateBnd")
         public UpdateTemplateResponseBodyTemplateVideoBitrateBnd bitrateBnd;
 
         /**
-         * <p>The level of quality control on the video.</p>
+         * <p>The buffer size.</p>
+         * <ul>
+         * <li>Unit: Kb.</li>
+         * <li>Default value: <strong>6000</strong>.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>6000</p>
@@ -854,11 +888,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String bufsize;
 
         /**
-         * <p>The height of the output video.</p>
-         * <ul>
-         * <li>Unit: pixel.</li>
-         * <li>Default value: the height of the input video.</li>
-         * </ul>
+         * <p>The codec format. Default value: <strong>H.264</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>H.264</p>
@@ -867,11 +897,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String codec;
 
         /**
-         * <p>Indicates whether the video stream is deleted. Valid values:</p>
+         * <p>The constant rate factor (CRF) for bitrate and quality control.</p>
          * <ul>
-         * <li><strong>true</strong>: The video stream is deleted.</li>
-         * <li><strong>false</strong>: The video stream is retained.</li>
-         * <li>Default value: <strong>false</strong>.</li>
+         * <li>Default value: If the encoding format is H.264, the default value is <strong>23</strong>. If the encoding format is H.265, the default value is <strong>26</strong>.</li>
+         * <li>If Crf is specified, the Bitrate parameter becomes invalid.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -881,7 +910,11 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String crf;
 
         /**
-         * <p>The average bitrate of the video. Unit: Kbit/s.</p>
+         * <p>The video cropping mode. Two modes are supported:</p>
+         * <ul>
+         * <li><strong>Automatic black border detection and cropping</strong>: Set the value to &quot;border&quot;.</li>
+         * <li><strong>Custom cropping</strong>: Crop the video by using a custom format. Parameter format: width:height:left:top. Example: 1280:800:0:140.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>border</p>
@@ -890,7 +923,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String crop;
 
         /**
-         * <p>The average bitrate range of the video.</p>
+         * <p>The video quality control level.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -899,13 +932,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String degrain;
 
         /**
-         * <p>The preset video algorithm. Default value: <strong>medium</strong>. Valid values:</p>
+         * <p>The frame rate.</p>
          * <ul>
-         * <li><strong>veryfast</strong></li>
-         * <li><strong>fast</strong></li>
-         * <li><strong>medium</strong></li>
-         * <li><strong>slow</strong></li>
-         * <li><strong>slower</strong></li>
+         * <li>If the frame rate of the input file exceeds 60, the value 60 is used.</li>
+         * <li>Default value: <strong>the frame rate of the input file</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -915,11 +945,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String fps;
 
         /**
-         * <p>The width of the video.</p>
-         * <ul>
-         * <li>Unit: pixel.</li>
-         * <li>Default value: <strong>the width of the input video</strong>.</li>
-         * </ul>
+         * <p>The maximum number of frames between keyframes. Default value: <strong>250</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -928,7 +954,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String gop;
 
         /**
-         * <p>Indicates whether the HDR2SDR conversion feature is enabled. If this feature is enabled, high dynamic range (HDR) videos are transcoded to standard dynamic range (SDR) videos.</p>
+         * <p>Specifies whether to enable the HDR to SDR conversion feature. When enabled, HDR videos are converted to SDR videos.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -937,7 +963,11 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String hdr2sdr;
 
         /**
-         * <p>The level of the independent denoising algorithm.</p>
+         * <p>The height.</p>
+         * <ul>
+         * <li>Unit: px.</li>
+         * <li>Default value: <strong>the original height of the video</strong>.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>800</p>
@@ -946,10 +976,12 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String height;
 
         /**
-         * <p>The size of the buffer.</p>
+         * <p>Specifies whether to enable the adaptive landscape and portrait mode (long and short edge mode).</p>
          * <ul>
-         * <li>Unit: KB.</li>
-         * <li>Default value: <strong>6000</strong>.</li>
+         * <li>The width of the transcoded output corresponds to the long edge of the input video (the height for portrait videos), and the height corresponds to the short edge (the width for portrait videos).</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
+         * <li>Default value: <strong>false</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -959,13 +991,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String longShortMode;
 
         /**
-         * <p>The encoding profile. Valid values:</p>
-         * <ul>
-         * <li><strong>baseline</strong>: applicable to mobile devices.</li>
-         * <li><strong>main</strong>: applicable to standard-definition devices.</li>
-         * <li><strong>high</strong>: applicable to high-definition devices.</li>
-         * <li>Default value: <strong>high</strong>.</li>
-         * </ul>
+         * <p>The maximum frame rate.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -974,7 +1000,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String maxFps;
 
         /**
-         * <p>The maximum frame rate.</p>
+         * <p>The peak video bitrate. Unit: Kbps.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -989,7 +1015,13 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public UpdateTemplateResponseBodyTemplateVideoNarrowBand narrowBand;
 
         /**
-         * <p>The video codec. Default value: <strong>H.264</strong>.</p>
+         * <p>The black border padding for the video.  </p>
+         * <ul>
+         * <li><p>Parameter format: width:height:left:top.</p>
+         * </li>
+         * <li><p>Example: 1280:800:0:140.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1280:800:0:140</p>
@@ -998,11 +1030,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String pad;
 
         /**
-         * <p>The black borders added to the video.</p>
-         * <ul>
-         * <li>Format: width:height:left:top.</li>
-         * <li>Example: 1280:800:0:140.</li>
-         * </ul>
+         * <p>The video color format. Valid values: standard color formats such as yuv420p and yuvj420p.</p>
          * 
          * <strong>example:</strong>
          * <p>yuv420p</p>
@@ -1011,10 +1039,18 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String pixFmt;
 
         /**
-         * <p>The scan mode. Valid values:</p>
+         * <p>The video algorithm preset. Default value: <strong>medium</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>interlaced</strong>: An interlaced scan is performed.</li>
-         * <li><strong>progressive</strong>: A progressive scan is performed.</li>
+         * <li><p><strong>veryfast</strong>: ultra fast.</p>
+         * </li>
+         * <li><p><strong>fast</strong>: fast.</p>
+         * </li>
+         * <li><p><strong>medium</strong>: medium.</p>
+         * </li>
+         * <li><p><strong>slow</strong>: slow.</p>
+         * </li>
+         * <li><p><strong>slower</strong>: ultra slow.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1024,10 +1060,12 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String preset;
 
         /**
-         * <p>The bitrate quality control factor.</p>
+         * <p>The encoding profile.</p>
          * <ul>
-         * <li>Default value if the Codec parameter is set to H.264: <strong>23</strong>. Default value if the Codec parameter is set to H.265: <strong>26</strong>.</li>
-         * <li>If this parameter is returned, the setting of the Bitrate parameter is invalid.</li>
+         * <li><strong>baseline</strong>: For mobile devices.</li>
+         * <li><strong>main</strong>: For standard-resolution devices.</li>
+         * <li><strong>high</strong>: For high-resolution devices.</li>
+         * <li>Default value: <strong>high</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1037,11 +1075,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String profile;
 
         /**
-         * <p>The method used to crop the video.</p>
-         * <ul>
-         * <li><strong>border</strong>: automatically detects and removes borders.</li>
-         * <li>Value in the width:height:left:top format: crops the video based on custom settings.**** Example: 1280:800:0:140.</li>
-         * </ul>
+         * <p>The intensity of the independent denoising algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1050,7 +1084,12 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String qscale;
 
         /**
-         * <p>The maximum number of frames between two keyframes. Default value: <strong>250</strong>.</p>
+         * <p>Specifies whether to delete the video stream.	</p>
+         * <ul>
+         * <li><strong>true</strong>: Deletes the video stream.</li>
+         * <li><strong>false</strong>: Retains the video stream.</li>
+         * <li>Default value: <strong>false</strong>.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1059,7 +1098,7 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String remove;
 
         /**
-         * <p>The general transcoding configurations.</p>
+         * <p>The resolution adjustment priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1068,7 +1107,13 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String resoPriority;
 
         /**
-         * <p>The policy of resolution adjustment.</p>
+         * <p>The scan mode. Valid values:</p>
+         * <ul>
+         * <li><p><strong>interlaced</strong>: interlaced scan.</p>
+         * </li>
+         * <li><p><strong>progressive</strong>: progressive scan.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>interlaced</p>
@@ -1077,10 +1122,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String scanMode;
 
         /**
-         * <p>The frame rate.</p>
+         * <p>The video width.</p>
          * <ul>
-         * <li>A value of 60 is returned if the frame rate of the input video exceeds 60.</li>
-         * <li>Default value: the frame rate of the input video.</li>
+         * <li>Unit: px.</li>
+         * <li>Default value: <strong>the original width of the video</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1290,19 +1335,19 @@ public class UpdateTemplateResponseBody extends TeaModel {
 
     public static class UpdateTemplateResponseBodyTemplate extends TeaModel {
         /**
-         * <p>The audio codec settings.</p>
+         * <p>The audio codec configuration.</p>
          */
         @NameInMap("Audio")
         public UpdateTemplateResponseBodyTemplateAudio audio;
 
         /**
-         * <p>The container format.</p>
+         * <p>The container.</p>
          */
         @NameInMap("Container")
         public UpdateTemplateResponseBodyTemplateContainer container;
 
         /**
-         * <p>The container configurations.</p>
+         * <p>The transcoding template ID.</p>
          * 
          * <strong>example:</strong>
          * <p>16f01ad6175e4230ac42bb5182cd****</p>
@@ -1311,13 +1356,13 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The transmuxing configurations for WebP.</p>
+         * <p>The transcoding muxing configuration.</p>
          */
         @NameInMap("MuxConfig")
         public UpdateTemplateResponseBodyTemplateMuxConfig muxConfig;
 
         /**
-         * <p>The audio codec configurations.</p>
+         * <p>The template name.</p>
          * 
          * <strong>example:</strong>
          * <p>MPS-example</p>
@@ -1326,7 +1371,13 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The transmuxing configurations.</p>
+         * <p>The status of the template.</p>
+         * <ul>
+         * <li><p><strong>Normal</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>Deleted</strong>: Deleted.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>
@@ -1335,25 +1386,13 @@ public class UpdateTemplateResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>Indicates whether the audio bitrate is checked. If the bitrate of the output audio is greater than the bitrate of the input audio, the bitrate of the input audio is retained after transcoding. In this case, the specified audio bitrate does not take effect. This parameter has a lower priority than the IsCheckAudioBitrateFail parameter. Valid values:</p>
-         * <ul>
-         * <li><p><strong>true</strong>: The audio bitrate is checked.</p>
-         * </li>
-         * <li><p><strong>false</strong>: The audio bitrate is not checked.</p>
-         * </li>
-         * <li><p>Default value:</p>
-         * <ul>
-         * <li>If the parameter is left empty and the codec of the output audio is different from that of the input audio, the default value is false.</li>
-         * <li>If the parameter is left empty and the codec of the output audio is the same as that of the input audio, the default value is true.</li>
-         * </ul>
-         * </li>
-         * </ul>
+         * <p>The general transcoding configuration.</p>
          */
         @NameInMap("TransConfig")
         public UpdateTemplateResponseBodyTemplateTransConfig transConfig;
 
         /**
-         * <p>The video codec configurations.</p>
+         * <p>The video codec configuration.</p>
          */
         @NameInMap("Video")
         public UpdateTemplateResponseBodyTemplateVideo video;

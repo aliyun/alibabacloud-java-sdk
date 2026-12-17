@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListCustomEntitiesRequest extends TeaModel {
     /**
+     * <p>The custom type. Valid values:</p>
+     * <ul>
+     * <li><p>landmark: Custom landmark.</p>
+     * </li>
+     * <li><p>object: Custom object.</p>
+     * </li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +21,7 @@ public class ListCustomEntitiesRequest extends TeaModel {
     public String algorithm;
 
     /**
+     * <p>The ID of the custom library.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,6 +37,7 @@ public class ListCustomEntitiesRequest extends TeaModel {
     public Long ownerId;
 
     /**
+     * <p>The page number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,6 +47,7 @@ public class ListCustomEntitiesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
+     * <p>The number of entries per page. Maximum value: 50.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

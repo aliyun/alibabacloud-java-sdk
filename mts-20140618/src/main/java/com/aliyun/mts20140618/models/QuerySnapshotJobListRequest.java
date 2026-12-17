@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class QuerySnapshotJobListRequest extends TeaModel {
     /**
-     * <p>The snapshot configuration.</p>
+     * <p>The latest time when the snapshot job was created.</p>
+     * <ul>
+     * <li>Specify the time in the ISO 8601 standard. The time must be in UTC.</li>
+     * <li>Format: YYYY-MM-DDThh:mm:ssZ.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>2014-01-12T12:00:00Z</p>
@@ -14,7 +18,11 @@ public class QuerySnapshotJobListRequest extends TeaModel {
     public String endOfJobCreatedTimeRange;
 
     /**
-     * <p>The ID of the MPS queue to which the snapshot jobs that you want to query are submitted. To obtain the ID, you can log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong> in the left-side navigation pane.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
+     * <ul>
+     * <li>Valid values: <strong>[1,300]</strong>.</li>
+     * <li>Default value: <strong>30</strong>.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -23,10 +31,9 @@ public class QuerySnapshotJobListRequest extends TeaModel {
     public Long maximumPageSize;
 
     /**
-     * <p>The end of the time range within which the creation time of snapshot jobs to be queried is.</p>
+     * <p>The token for the next page, which is a 32-character UUID.</p>
      * <ul>
-     * <li>Specify the time in the ISO 8601 standard in the</li>
-     * <li>YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.</li>
+     * <li>If the query results exceed one page, the NextPageToken parameter is returned and updated for each query. Use the returned token in the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +49,11 @@ public class QuerySnapshotJobListRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The start time for taking snapshots. Unit: milliseconds.</p>
+     * <p>The ID of the MPS queue. For more information, see <a href="https://help.aliyun.com/document_detail/29197.html">Terms</a>.</p>
+     * <ul>
+     * <li>Valid values: You can query and create MPS queues from the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <strong>Global Settings</strong> &gt; <strong>Pipelines</strong>.</li>
+     * <li>If you require asynchronous notifications, bind an MNS message to the MPS queue. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/42618.html">Receive message notifications</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications">Receive message notifications</a>.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>b11c171cced04565b1f38f1ecc39****</p>
@@ -57,10 +68,10 @@ public class QuerySnapshotJobListRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The beginning of the time range within which the creation time of snapshot jobs to be queried is.</p>
+     * <p>The list of snapshot job IDs.</p>
      * <ul>
-     * <li>Specify the time in the ISO 8601 standard in the</li>
-     * <li>YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.</li>
+     * <li>You can query up to <strong>10</strong> snapshot jobs at a time. Separate multiple IDs with commas (,). </li>
+     * <li>You can obtain the IDs from the <a href="https://mps.console.aliyun.com/overview">MPS console</a> by choosing <strong>Job Management</strong> &gt; <strong>Snapshots</strong>, or from the response parameters of the <a href="https://help.aliyun.com/document_detail/602857.html">Submit a snapshot job</a> operation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,7 +81,11 @@ public class QuerySnapshotJobListRequest extends TeaModel {
     public String snapshotJobIds;
 
     /**
-     * <p>The time when the job was created.</p>
+     * <p>The earliest time when the snapshot job was created.</p>
+     * <ul>
+     * <li>Specify the time in the ISO 8601 standard. The time must be in UTC.</li>
+     * <li>Format: YYYY-MM-DDThh:mm:ssZ.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>2014-01-10T12:00:00Z</p>
@@ -79,7 +94,13 @@ public class QuerySnapshotJobListRequest extends TeaModel {
     public String startOfJobCreatedTimeRange;
 
     /**
-     * <p>The information about the snapshot jobs.</p>
+     * <p>The snapshot status to query. Valid values:</p>
+     * <ul>
+     * <li><strong>Submitted</strong>: submitted</li>
+     * <li><strong>Snapshoting</strong>: in progress</li>
+     * <li><strong>Success</strong>: successful</li>
+     * <li><strong>Fail</strong>: failed</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Snapshoting</p>

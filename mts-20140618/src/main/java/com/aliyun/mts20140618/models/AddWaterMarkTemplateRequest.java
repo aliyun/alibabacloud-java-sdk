@@ -7,7 +7,7 @@ public class AddWaterMarkTemplateRequest extends TeaModel {
     /**
      * <p>The configuration of the watermark template. The value is a JSON object. For more information, see the &quot;WaterMarks&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
      * <blockquote>
-     * <p>If you do not require a positive correlation between the size of text in the watermark and the resolution, you can enable adaptation for the watermark. To do so, add <code>[\\&quot;adaptive\\&quot;]=true</code> to the TextWaterMark parameter.</p>
+     * <p>If you do not require a positive correlation between the size of text in the watermark and the resolution, you can enable adaptation for the watermark. To do so, add <code>[\&quot;adaptive\&quot;]=true</code> to the TextWaterMark parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

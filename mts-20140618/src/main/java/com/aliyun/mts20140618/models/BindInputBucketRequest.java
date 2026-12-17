@@ -25,6 +25,12 @@ public class BindInputBucketRequest extends TeaModel {
 
     /**
      * <p>The settings of Object Storage Service (OSS) hotlink protection. For more information, see <a href="https://help.aliyun.com/document_detail/31869.html">Hotlink protection</a>.</p>
+     * <blockquote>
+     * <ul>
+     * <li>The hotlink protection settings of MPS do not take effect on the hotlink protection of OSS files. If hotlink protection is not configured for OSS, you do not need to configure hotlink protection for MPS.</li>
+     * <li>The Referer that you specify must be included in the Referers configured for hotlink protection in OSS. If multiple Referers are configured for OSS, you need to specify only one Referer in MPS.</li>
+     * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">http://www.example.com</a></p>

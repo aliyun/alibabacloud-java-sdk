@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitFpDBDeleteJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the job. We recommend that you keep this ID for subsequent operation calls.</p>
+     * <p>The ID of the job that clears or deletes the DNA library. Save this ID for use in subsequent API calls.</p>
      * 
      * <strong>example:</strong>
      * <p>d98459323c024947a104f6a50cbf****</p>
@@ -14,7 +14,7 @@ public class SubmitFpDBDeleteJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4247B23C-26DE-529F-8D9F-FD6811AE979B</p>

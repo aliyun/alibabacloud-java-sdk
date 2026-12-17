@@ -7,9 +7,12 @@ public class SubmitFpDBDeleteJobRequest extends TeaModel {
     /**
      * <p>The operation type. Valid values:</p>
      * <ul>
-     * <li><strong>Purge</strong>: clears the media fingerprint library. The content in the library is deleted, but the library is not deleted.</li>
-     * <li><strong>Delete</strong>: deletes the media fingerprint library. Both the library and its content are deleted.</li>
-     * <li>Default value: <strong>Purge</strong>.</li>
+     * <li><p><strong>Purge</strong>: clears the DNA library. This removes all content in the DNA library without deleting the library itself.</p>
+     * </li>
+     * <li><p><strong>Delete</strong>: deletes the DNA library. New fingerprint libraries with a modelId in the range of [11, 14] only support this operation.</p>
+     * </li>
+     * <li><p>Default value: <strong>Purge</strong>.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +22,7 @@ public class SubmitFpDBDeleteJobRequest extends TeaModel {
     public String delType;
 
     /**
-     * <p>The ID of the media fingerprint library. You can obtain the library ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">CreateFpShotDB</a> operation.</p>
+     * <p>The ID of the DNA library. You can obtain the ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">Submit a DNA library creation job</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +38,7 @@ public class SubmitFpDBDeleteJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the ApsaraVideo Media Processing (MPS) queue. This ID can be used to associate the job with a notification method. To view the MPS queue ID, log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong> in the left-side navigation pane.</p>
+     * <p>The ID of the MPS queue, which is used to bind message notifications. You can obtain the ID by choosing <strong>MPS console</strong> &gt; <strong>Global settings</strong> &gt; <strong>MPS queues</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>fb712a6890464059b1b2ea7c8647****</p>
@@ -50,7 +53,7 @@ public class SubmitFpDBDeleteJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The custom data. The value can contain letters and digits and can be up to 128 bytes in length.</p>
+     * <p>The custom data. It supports Chinese and English characters, digits, and other characters, and can be up to 128 bytes in length.</p>
      * 
      * <strong>example:</strong>
      * <p>example data</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class AddMediaResponseBody extends TeaModel {
     /**
-     * <p>The detailed information about the media file.</p>
+     * <p>The media information.</p>
      */
     @NameInMap("Media")
     public AddMediaResponseBodyMedia media;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>05F8B913-E9F3-4A6F-9922-48CADA0FFAAD</p>
@@ -42,7 +42,7 @@ public class AddMediaResponseBody extends TeaModel {
 
     public static class AddMediaResponseBodyMediaFile extends TeaModel {
         /**
-         * <p>The status of the file. The default value is <strong>Normal</strong>.</p>
+         * <p>The file status. Default value: <strong>Normal</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Normal</p>
@@ -51,7 +51,7 @@ public class AddMediaResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The URL of the media file.</p>
+         * <p>The file URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://bucket.oss-cn-hangzhou.aliyuncs.com/A/B/C/test.mp4">http://bucket.oss-cn-hangzhou.aliyuncs.com/A/B/C/test.mp4</a></p>
@@ -131,7 +131,7 @@ public class AddMediaResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The ID of the category to which the media file belongs.</p>
+         * <p>The category ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -140,10 +140,12 @@ public class AddMediaResponseBody extends TeaModel {
         public Long cateId;
 
         /**
-         * <p>The review status of the media file. Valid values:</p>
+         * <p>The content moderation status of the video. Valid values:</p>
          * <ul>
-         * <li><strong>Initiated</strong>: The media file is uploaded but not reviewed.</li>
-         * <li><strong>Pass</strong>: The media file is uploaded and passes the review.</li>
+         * <li><p><strong>Initiated</strong>: The video is uploaded but the moderation is not completed.</p>
+         * </li>
+         * <li><p><strong>Pass</strong>: The video is uploaded and passed the moderation.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -153,7 +155,7 @@ public class AddMediaResponseBody extends TeaModel {
         public String censorState;
 
         /**
-         * <p>The URL of the thumbnail.</p>
+         * <p>The URL of the cover image.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://bucket.oss-cn-hangzhou.aliyuncs.com/example/1.png">http://bucket.oss-cn-hangzhou.aliyuncs.com/example/1.png</a></p>
@@ -162,7 +164,7 @@ public class AddMediaResponseBody extends TeaModel {
         public String coverURL;
 
         /**
-         * <p>The time when the media file was created.</p>
+         * <p>The time when the media file was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2016-09-20T03:02:40Z</p>
@@ -171,7 +173,7 @@ public class AddMediaResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The description of the media file. The description can be up to 1,024 bytes in length.</p>
+         * <p>The description. The description cannot exceed 1,024 bytes in length.</p>
          * 
          * <strong>example:</strong>
          * <p>A test video</p>
@@ -189,13 +191,13 @@ public class AddMediaResponseBody extends TeaModel {
         public String duration;
 
         /**
-         * <p>The information about the input file.</p>
+         * <p>The original file.</p>
          */
         @NameInMap("File")
         public AddMediaResponseBodyMediaFile file;
 
         /**
-         * <p>The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.</p>
+         * <p>The format. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.</p>
          * 
          * <strong>example:</strong>
          * <p>mp4</p>
@@ -222,7 +224,7 @@ public class AddMediaResponseBody extends TeaModel {
         public String height;
 
         /**
-         * <p>The ID of the media file.</p>
+         * <p>The media ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3e6149d5a8c944c09b1a8d2dc3e4****</p>
@@ -231,11 +233,11 @@ public class AddMediaResponseBody extends TeaModel {
         public String mediaId;
 
         /**
-         * <p>The publishing status of the media file. Valid values:</p>
+         * <p>The publish status of the media file, which indicates whether the media file is published. Valid values:</p>
          * <ul>
          * <li><strong>Initiated</strong>: The media file is in the initial state.</li>
-         * <li><strong>UnPublish</strong>: The media file has not been published, and the playback permission on the OSS object is Private.</li>
-         * <li><strong>Published</strong>: The media file has been published, and the playback permission on the OSS object is Default.</li>
+         * <li><strong>UnPublish</strong>: The media file is not published. The playback permission of the OSS file is Private.</li>
+         * <li><strong>Published</strong>: The media file is published. The playback permission of the OSS file is Default.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,7 +262,7 @@ public class AddMediaResponseBody extends TeaModel {
         public AddMediaResponseBodyMediaTags tags;
 
         /**
-         * <p>The title of the media file. The title can be up to 128 bytes in length.</p>
+         * <p>The title of the media file. The title cannot exceed 128 bytes in length.</p>
          * 
          * <strong>example:</strong>
          * <p>mytest.mp4</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitAnalysisJobRequest extends TeaModel {
     /**
-     * <p>The job configurations. Set this parameter as required. For more information, see the &quot;AnalysisConfig&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+     * <p>The configuration of the template analysis job. Set the parameters as needed. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;QualityControl&quot;:{&quot;RateQuality&quot;:25,&quot;MethodStreaming&quot;:&quot;network&quot;}}</p>
@@ -14,9 +14,9 @@ public class SubmitAnalysisJobRequest extends TeaModel {
     public String analysisConfig;
 
     /**
-     * <p>The input information about the preset template analysis job to be submitted. The value must be a JSON object. You must log on to the Object Storage Service (OSS) console to grant the read permissions on the specified OSS bucket to MPS. For more information, see the &quot;Input&quot; section of the <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a> topic.</p>
+     * <p>The job input, which is a JSON object. You must grant the read permissions on the bucket to ApsaraVideo Media Processing on the bucket authorization page in the OSS console. For more information, see <a href="https://help.aliyun.com/document_detail/29253.html">Parameter details</a>.</p>
      * <blockquote>
-     * <p>The OSS bucket must reside in the same region as your MPS service.</p>
+     * <p>The region of the OSS bucket must be the same as the region of MPS.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -33,7 +33,7 @@ public class SubmitAnalysisJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the MPS queue to which the job is submitted. To view the ID of the MPS queue, log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong> in the left-side navigation pane. If you want to enable asynchronous notifications, make sure that the MPS queue is bound to a Message Service (MNS) topic.</p>
+     * <p>The ID of the MPS queue. You can view the ID by choosing <strong>MPS Console</strong> &gt; <strong>Global Settings</strong> &gt; <strong>Pipelines</strong>. If asynchronous notification is required, make sure that an available message topic is bound to this MPS queue.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,9 +43,9 @@ public class SubmitAnalysisJobRequest extends TeaModel {
     public String pipelineId;
 
     /**
-     * <p>The priority of the job in the MPS queue to which the job is submitted.</p>
+     * <p>The transcoding priority of the job in its corresponding MPS queue.</p>
      * <ul>
-     * <li>Valid values: <strong>1 to 10</strong>. A value of 10 indicates the highest priority.</li>
+     * <li>Valid values: <strong>[1,10]</strong>. A value of 10 indicates the highest priority.</li>
      * <li>Default value: <strong>6</strong>.</li>
      * </ul>
      * 
@@ -62,7 +62,7 @@ public class SubmitAnalysisJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The custom data. The custom data can contain letters, digits, and hyphens (-), and can be up to 1,024 bytes in length. The custom data cannot start with a special character.</p>
+     * <p>The custom user data. It can contain Chinese and English characters, digits, and hyphens (-). It cannot start with a special character. The maximum length is 1,024 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>testid-001</p>

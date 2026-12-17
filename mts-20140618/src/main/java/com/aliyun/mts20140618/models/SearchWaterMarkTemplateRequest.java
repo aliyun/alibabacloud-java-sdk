@@ -20,9 +20,9 @@ public class SearchWaterMarkTemplateRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size Settings for paging in a paged query.</p>
      * <ul>
-     * <li>A maximum of <strong>100</strong> entries can be returned on each page.</li>
+     * <li>Maximum value: <strong>100</strong>.</li>
      * <li>Default value: <strong>10</strong>.</li>
      * </ul>
      * 
@@ -39,11 +39,11 @@ public class SearchWaterMarkTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The state of the watermark templates that you want to query. Valid values:</p>
+     * <p>The status of the watermark template. Valid values:</p>
      * <ul>
-     * <li><strong>All (default)</strong></li>
-     * <li><strong>Normal</strong></li>
-     * <li><strong>Deleted</strong></li>
+     * <li><strong>All</strong>: all templates. This is the default value.</li>
+     * <li><strong>Normal</strong>: normal templates.</li>
+     * <li><strong>Deleted</strong>: deleted templates.</li>
      * </ul>
      * 
      * <strong>example:</strong>

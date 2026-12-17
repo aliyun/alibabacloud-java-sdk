@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class SubmitTraceExtractJobRequest extends TeaModel {
     /**
+     * <p>The callback URL for job results. Only HTTP URLs are supported.</p>
+     * 
      * <strong>example:</strong>
      * <p><a href="http://example.com/callback">http://example.com/callback</a></p>
      */
@@ -12,6 +14,8 @@ public class SubmitTraceExtractJobRequest extends TeaModel {
     public String callBack;
 
     /**
+     * <p>The OSS address of the input file for trace watermark extraction.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;Bucket&quot;:&quot;example&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.mp4&quot;}</p>
      */
@@ -19,6 +23,18 @@ public class SubmitTraceExtractJobRequest extends TeaModel {
     public String input;
 
     /**
+     * <p>Parameters for the extraction job, specified as a JSON string. The following parameter is supported:</p>
+     * <ul>
+     * <li><p>m3u8Type: The algorithm type. Default: v1.</p>
+     * <ul>
+     * <li><p>v1: Extracts an M3U8 file with an absolute path.</p>
+     * </li>
+     * <li><p>v2: Extracts an M3U8 file with a relative path.</p>
+     * </li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;m3u8Type&quot;:&quot;v1&quot;}</p>
      */
@@ -26,6 +42,8 @@ public class SubmitTraceExtractJobRequest extends TeaModel {
     public String params;
 
     /**
+     * <p>A publicly accessible URL of the video file. If specified, this URL is used as the job input and takes precedence over the Input parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com/video/test.mp4">http://www.example.com/video/test.mp4</a></p>
      */
@@ -33,6 +51,8 @@ public class SubmitTraceExtractJobRequest extends TeaModel {
     public String url;
 
     /**
+     * <p>User-defined data. Maximum length: 1,024 bytes.</p>
+     * 
      * <strong>example:</strong>
      * <p>123</p>
      */

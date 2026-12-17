@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ActivateMediaWorkflowRequest extends TeaModel {
     /**
-     * <p>The ID of the media workflow. You can obtain the ID from the response of the <a href="https://help.aliyun.com/document_detail/44437.html">AddMediaWorkflow</a> operation.</p>
+     * <p>The ID of the media workflow. You can obtain this parameter from the response parameters of <a href="https://help.aliyun.com/document_detail/44437.html">Create a media workflow</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -17,7 +17,7 @@ public class QueryMediaWorkflowExecutionListRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The IDs of the media workflow execution instances. To obtain the instance ID, log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Workflows</strong> &gt; <strong>Execution Instances</strong> in the left-side navigation pane. Separate multiple IDs with commas (,). You can query a maximum of 10 media workflow execution instances at a time.</p>
+     * <p>The list of media workflow execution instance IDs. You can obtain the IDs by choosing <strong>MPS console</strong> &gt; <strong>Workflow management</strong> &gt; <strong>Execution instances</strong>. Separate multiple IDs with commas (,). You can query up to 10 IDs at a time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

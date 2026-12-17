@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryCopyrightExtractJobRequest extends TeaModel {
     /**
+     * <p>The job ID. You can obtain the ID from the response parameters of the operation that submits a copyright watermark extraction job.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ImportFpShotJobRequest extends TeaModel {
     /**
-     * <p>The ID of the text fingerprint library to which the text file is imported. You can specify only one job of importing text files to a text fingerprint library at a time. You can obtain the library ID from the response parameters of the <a href="https://help.aliyun.com/document_detail/170149.html">CreateFpShotDB</a> operation.</p>
+     * <p>The ID of the DNA library. It is used to import text features in batches. A library can process only one import job in parallel. You can obtain the ID from the response parameters of <a href="https://help.aliyun.com/document_detail/170149.html">Submit a DNA library creation job</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,12 @@ public class ImportFpShotJobRequest extends TeaModel {
     public String fpDBId;
 
     /**
-     * <p>The job configurations. The value must be a JSON object. Example: <code>{&quot;SaveType&quot;:&quot;onlysave&quot;}</code>. The <code>SaveType</code> field indicates the storage type. Valid values of the SaveType field:</p>
+     * <p>The import configuration. The value is a JSON object. Example: <code>{&quot;SaveType&quot;:&quot;onlysave&quot;}</code>. The <code>SaveType</code> field specifies the storage type. Valid values:</p>
      * <ul>
-     * <li><strong>save</strong>: The fingerprints of the text file are saved to the text fingerprint library only if the text file is not duplicated with content in the text fingerprint library.</li>
-     * <li><strong>onlysave</strong>: The fingerprints of the text file are saved to the text fingerprint library.</li>
+     * <li><p><strong>save</strong>: Deduplicates and imports data.</p>
+     * </li>
+     * <li><p><strong>onlysave</strong>: Imports data without deduplication.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -29,14 +31,14 @@ public class ImportFpShotJobRequest extends TeaModel {
     public String fpImportConfig;
 
     /**
-     * <p>The Object Storage Service (OSS) URL of the text file to be imported to the text fingerprint library. The value must be a JSON object. Example: {&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.flv&quot;}.</p>
+     * <p>The OSS address of the import file. The value is a JSON object. Example: <code>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.txt&quot;}</code>.</p>
      * <blockquote>
-     * <p>The OSS bucket must reside in the same region as your MPS service.</p>
+     * <p>The region of the OSS bucket must be the same as the region where ApsaraVideo Media Processing (MPS) is deployed.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{“Bucket”:”example-bucket”,“Location”:”oss-cn-shanghai”,“Object”:”example.txt”}</p>
+     * <p>{&quot;Bucket&quot;:&quot;example-bucket&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;example.txt&quot;}</p>
      */
     @NameInMap("Input")
     public String input;
@@ -48,7 +50,7 @@ public class ImportFpShotJobRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the ApsaraVideo Media Processing (MPS) queue. To view the ID of the MPS queue, perform the following steps: Log on to the <strong>MPS console</strong>. In the left-side navigation pane, choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong>. The MPS queue is associated with a specified Message Service (MNS) topic. You can submit jobs for different services to different MPS queues. If you do not specify this parameter, the job is submitted to the default MPS queue and no MNS topic is associated with the MPS queue.</p>
+     * <p>The ID of the MPS queue. You can obtain the ID from the <strong>MPS console</strong> &gt; <strong>Global Settings</strong> &gt; <strong>MPS Queues</strong> page. It is used to distinguish business and bind message notifications. If this parameter is not specified, the default MPS queue is used and no message notification is bound.</p>
      * 
      * <strong>example:</strong>
      * <p>ae687c02fe944327ba9631e50da2****</p>
@@ -63,7 +65,7 @@ public class ImportFpShotJobRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The user-defined data. The value can contain letters, digits, and special characters. The value can be up to 128 bytes in length.</p>
+     * <p>The custom user data. It supports Chinese characters, English letters, digits, and special characters. The maximum length is 128 bytes.</p>
      */
     @NameInMap("UserData")
     public String userData;

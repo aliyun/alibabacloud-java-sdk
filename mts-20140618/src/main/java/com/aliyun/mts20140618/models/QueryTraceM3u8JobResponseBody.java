@@ -4,10 +4,15 @@ package com.aliyun.mts20140618.models;
 import com.aliyun.tea.*;
 
 public class QueryTraceM3u8JobResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public java.util.List<QueryTraceM3u8JobResponseBodyData> data;
 
     /**
+     * <p>The returned message.</p>
+     * 
      * <strong>example:</strong>
      * <p>ok</p>
      */
@@ -24,6 +29,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The status code.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -69,6 +76,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
 
     public static class QueryTraceM3u8JobResponseBodyData extends TeaModel {
         /**
+         * <p>The creation time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1627357322</p>
          */
@@ -76,6 +85,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public Long gmtCreate;
 
         /**
+         * <p>The update time.</p>
+         * 
          * <strong>example:</strong>
          * <p>1627357327</p>
          */
@@ -83,6 +94,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public Long gmtModified;
 
         /**
+         * <p>The job ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>88c6ca184c0e47098a5b665e2a12****</p>
          */
@@ -90,6 +103,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public String jobId;
 
         /**
+         * <p>The media ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>437bd2b516ffda105d07b12a9a82****</p>
          */
@@ -97,6 +112,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public String mediaId;
 
         /**
+         * <p>The watermarked video output.</p>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;Bucket&quot;:&quot;ivison-test&quot;,&quot;Location&quot;:&quot;oss-cn-shanghai&quot;,&quot;Object&quot;:&quot;out.mp4&quot;}</p>
          */
@@ -104,6 +121,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public String output;
 
         /**
+         * <p>The status.</p>
+         * 
          * <strong>example:</strong>
          * <p>success</p>
          */
@@ -111,13 +130,17 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The watermark information.</p>
+         * 
          * <strong>example:</strong>
-         * <p>平头哥半导体(上海)</p>
+         * <p>T-Head Semiconductor(Shanghai)</p>
          */
         @NameInMap("Trace")
         public String trace;
 
         /**
+         * <p>The user data.</p>
+         * 
          * <strong>example:</strong>
          * <p>123</p>
          */
@@ -125,6 +148,8 @@ public class QueryTraceM3u8JobResponseBody extends TeaModel {
         public String userData;
 
         /**
+         * <p>The user ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>13466****</p>
          */

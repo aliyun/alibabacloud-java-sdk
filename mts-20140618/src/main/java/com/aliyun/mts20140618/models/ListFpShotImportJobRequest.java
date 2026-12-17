@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFpShotImportJobRequest extends TeaModel {
     /**
-     * <p>The job IDs. You can obtain the job IDs from the response to the <a href="https://help.aliyun.com/document_detail/312262.html">ImportFpShotJob</a> operation. You can specify a maximum of 10 job IDs in a request. Separate multiple job IDs with commas (,).</p>
+     * <p>The list of job IDs. You can obtain the job IDs from the response parameters of <a href="https://help.aliyun.com/document_detail/312262.html">Submit a text fingerprint import job</a>. You can query up to 10 job IDs at a time. Separate multiple job IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

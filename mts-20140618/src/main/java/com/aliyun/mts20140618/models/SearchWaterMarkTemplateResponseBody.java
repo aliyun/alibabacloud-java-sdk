@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchWaterMarkTemplateResponseBody extends TeaModel {
     /**
-     * <p>The width of the watermark image in the output video. The value can be an integer or a decimal.</p>
-     * <ul>
-     * <li><strong>Integer</strong>: the width of the watermark image. This indicates the absolute position. Unit: pixel.</li>
-     * <li><strong>Decimal</strong>: the ratio of the width of the watermark image to the width of the output video. The ratio varies based on the size of the video. Four decimal places are supported, such as 0.9999. More decimal places are discarded.</li>
-     * </ul>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -18,13 +14,7 @@ public class SearchWaterMarkTemplateResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The values of the Height, Width, Dx, and Dy parameters relative to the reference edges. If the values of the Height, Width, Dx, and Dy parameters are decimals between 0 and 1, the values are calculated by referring to the following edges in sequence:</p>
-     * <ul>
-     * <li><strong>Width</strong>: the width edge.</li>
-     * <li><strong>Height</strong>: the height edge.</li>
-     * <li><strong>Long</strong>: the long edge.</li>
-     * <li><strong>Short</strong>: the short edge.</li>
-     * </ul>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -33,7 +23,7 @@ public class SearchWaterMarkTemplateResponseBody extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>FC029D04-8F47-57FF-A759-23383C15617D</p>
@@ -42,14 +32,7 @@ public class SearchWaterMarkTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The type of the watermark. Valid values:</p>
-     * <ul>
-     * <li>Image: an image watermark.</li>
-     * <li>Text: a text watermark.</li>
-     * </ul>
-     * <blockquote>
-     * <p> Only watermarks of the <strong>Image</strong> types are supported.</p>
-     * </blockquote>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

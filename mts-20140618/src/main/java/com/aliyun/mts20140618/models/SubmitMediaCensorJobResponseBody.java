@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitMediaCensorJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the content moderation job. We recommend that you keep this ID for subsequent operation calls.</p>
+     * <p>The content moderation job ID. Save this ID for use when calling other operations.</p>
      * 
      * <strong>example:</strong>
      * <p>88c6ca184c0e47098a5b665e2****</p>
@@ -14,7 +14,7 @@ public class SubmitMediaCensorJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>

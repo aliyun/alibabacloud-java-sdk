@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class SubmitSmarttagJobResponseBody extends TeaModel {
     /**
+     * <p>The ID of the smart tagging job. Save this ID for use in subsequent API calls.</p>
+     * 
      * <strong>example:</strong>
      * <p>39f8e0bc005e4f309379701645f4****</p>
      */
@@ -12,6 +14,8 @@ public class SubmitSmarttagJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>7B117AF5-2A16-412C-B127-FA6175ED1AD0</p>
      */

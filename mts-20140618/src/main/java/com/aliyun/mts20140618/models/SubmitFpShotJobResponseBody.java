@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitFpShotJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the media fingerprint analysis job. We recommend that you keep this ID for subsequent operation calls.</p>
+     * <p>The ID of the video fingerprinting job. Save this ID for subsequent calls to other related operations.</p>
      * 
      * <strong>example:</strong>
      * <p>2a0697e35a7342859f733a9190c4****</p>
@@ -14,7 +14,7 @@ public class SubmitFpShotJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>25818875-5F78-4A13-BEF6-D7393642CA58</p>

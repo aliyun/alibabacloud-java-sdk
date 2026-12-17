@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ImAuditRequest extends TeaModel {
     /**
-     * <p>The business type. By default, the public business type is used.</p>
+     * <p>The business type. Default value: public configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>139440480445****</p>
@@ -14,7 +14,7 @@ public class ImAuditRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The custom text entries. You can specify up to 5 text entries. The value must be a JSON array. You must specify at least one of the Images and Contents parameters.</p>
+     * <p>The JSON array of text content. This is a user-defined array. By default, a maximum of five text segments are processed. Each text segment can contain up to 10,000 characters, including punctuation marks. Specify at least one of the Images and Contents parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;Hello&quot;,&quot;Who are you&quot;,&quot;Where am I&quot;]</p>
@@ -23,14 +23,13 @@ public class ImAuditRequest extends TeaModel {
     public String contents;
 
     /**
-     * <p>The image URLs. You can specify up to 5 image URLs. The value must be a JSON array. To view the URLs of the images, you can log on to the <strong>ApsaraVideo Media Processing (MPS) console</strong> and choose <strong>Media Management</strong> &gt; <strong>Media List</strong> in the left-side navigation pane. You must set at least one of the Images and Contents parameters. The image to be moderated must meet the following limits. Otherwise, the moderation task may fail.</p>
+     * <p>The JSON array of image URLs. By default, a maximum of five images are processed. You can obtain the URLs by choosing <strong>MPS console</strong> &gt; <strong>media management</strong> &gt; <strong>media list</strong>. Specify at least one of the Images and Contents parameters. The image files to be moderated must meet the following limits. Otherwise, the job may fail:</p>
      * <ul>
-     * <li>The image size cannot exceed 20 MB, the height or width of the image cannot exceed 30,000 pixels, and the image cannot exceed 0.25 billion pixels.</li>
-     * <li>We recommend that you upload images of at least 256 × 256 pixels to ensure required moderation result.</li>
+     * <li><p>The size of an image does not exceed 20 MB, the height or width does not exceed 30,000 pixels, and the total number of pixels does not exceed 250 million.</p>
+     * </li>
+     * <li><p>(Recommended) The resolution of an image is no less than 256 × 256 pixels. A low resolution may affect the moderation results.</p>
+     * </li>
      * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;http://<code>127.66.**.**</code>/image.jpeg&quot;,&quot;http://<code>127.66.**.**</code>/photo.jpeg&quot;]</p>
      */
     @NameInMap("Images")
     public String images;
@@ -45,15 +44,22 @@ public class ImAuditRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The moderation scenarios. Separate multiple scenarios with commas (,). For example, if you specify {&quot;porn&quot;,&quot;terrorism&quot;} for this parameter, both pornographic content detection and terrorist content detection are performed on the images and text. Valid values:</p>
+     * <p>The moderation scenarios. You can specify multiple scenarios and separate them with commas (,). For example, {&quot;porn&quot;,&quot;terrorism&quot;} indicates that the images are moderated for both pornographic content and terrorist and political content. Valid values:</p>
      * <ul>
-     * <li>porn: pornography</li>
-     * <li>terrorism: terrorist content</li>
-     * <li>ad: ad violation</li>
-     * <li>qrcode: QR code</li>
-     * <li>live: undesirable scene</li>
-     * <li>logo: special logo</li>
-     * <li>antispam: text anti-spam (valid only for text)</li>
+     * <li><p>porn: intelligent detection of pornographic content in images.</p>
+     * </li>
+     * <li><p>terrorism: detection of terrorist and political content in images.</p>
+     * </li>
+     * <li><p>ad: detection of ad violations in images and text.</p>
+     * </li>
+     * <li><p>qrcode: detection of QR codes in images.</p>
+     * </li>
+     * <li><p>live: detection of undesirable scenes in images.</p>
+     * </li>
+     * <li><p>logo: detection of logos in images.</p>
+     * </li>
+     * <li><p>antispam: text anti-spam. This value applies only to text.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -11,7 +11,7 @@ public class QueryPipelineListRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The IDs of the MPS queues that you want to query. To view the IDs, you can log on to the <strong>MPS console</strong> and choose <strong>Global Settings</strong> &gt; <strong>Pipelines</strong> in the left-side navigation pane. You can query up to 10 MPS queues at a time. Separate multiple IDs of MPS queues with commas (,).</p>
+     * <p>The IDs of the MPS queues to query. You can obtain the IDs by choosing <strong>MPS Console</strong> &gt; <strong>Global Settings</strong> &gt; <strong>MPS Queues</strong> in the console. You can query up to 10 MPS queues at a time. Separate multiple IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

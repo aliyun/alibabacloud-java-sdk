@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class RegisterCustomViewRequest extends TeaModel {
     /**
+     * <p>The custom type. Valid values:</p>
+     * <ul>
+     * <li>landmark: custom landmark.</li>
+     * <li>object: custom object.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +19,7 @@ public class RegisterCustomViewRequest extends TeaModel {
     public String algorithm;
 
     /**
+     * <p>The ID of the custom entity.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +29,7 @@ public class RegisterCustomViewRequest extends TeaModel {
     public String customEntityId;
 
     /**
+     * <p>The ID of the custom library.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,12 +39,17 @@ public class RegisterCustomViewRequest extends TeaModel {
     public String customGroupId;
 
     /**
-     * <strong>example:</strong>
-     * <p>http://<code>127.66.**.**</code>/image.jpeg</p>
+     * <p>The URL of the image.</p>
      */
     @NameInMap("ImageUrl")
     public String imageUrl;
 
+    /**
+     * <p>The custom label text prompt.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Little sister to the mobile phone live</p>
+     */
     @NameInMap("LabelPrompt")
     public String labelPrompt;
 

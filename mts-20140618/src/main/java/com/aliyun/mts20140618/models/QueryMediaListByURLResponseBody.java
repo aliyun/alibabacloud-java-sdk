@@ -11,7 +11,7 @@ public class QueryMediaListByURLResponseBody extends TeaModel {
     public QueryMediaListByURLResponseBodyNonExistFileURLs nonExistFileURLs;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1C8A0AEB-4321-485B-B4CB-DA4E9E6C9B42</p>

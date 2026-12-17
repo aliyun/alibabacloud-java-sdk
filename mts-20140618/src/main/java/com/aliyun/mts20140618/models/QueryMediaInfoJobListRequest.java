@@ -7,11 +7,11 @@ public class QueryMediaInfoJobListRequest extends TeaModel {
     /**
      * <p>The IDs of the media information analysis jobs.</p>
      * <ul>
-     * <li>You can query up to 10 jobs at a time. Separate multiple IDs with commas (,).</li>
-     * <li>You can obtain the details from the response parameters of the <a href="https://help.aliyun.com/document_detail/602827.html">SubmitMediaInfoJob</a> operation.</li>
+     * <li>You can specify up to 10 IDs at a time. Separate multiple IDs with commas (,).</li>
+     * <li>You can obtain the IDs from the response parameters of the <a href="https://help.aliyun.com/document_detail/602827.html">Submit a media information analysis job</a> operation.</li>
      * </ul>
      * <blockquote>
-     * <p> If you do not specify the JobIds parameter, the <strong>InvalidParameter</strong> error code is returned.</p>
+     * <p>If you do not specify this parameter, the <strong>InvalidParameter</strong> error code is returned.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
