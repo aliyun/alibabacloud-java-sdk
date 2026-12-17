@@ -73,7 +73,7 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String channels;
 
         /**
-         * <p>The long name of the codec format.</p>
+         * <p>The full name of the codec format.</p>
          * 
          * <strong>example:</strong>
          * <p>AAC (Advanced Audio Coding)</p>
@@ -172,7 +172,7 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String sampleRate;
 
         /**
-         * <p>The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+         * <p>The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-01-11T12:00:00Z</p>
@@ -344,7 +344,7 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The long name of the codec format.</p>
+         * <p>The full name of the codec format.</p>
          * 
          * <strong>example:</strong>
          * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
@@ -515,7 +515,7 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String sar;
 
         /**
-         * <p>The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+         * <p>The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-01-11T12:00:00Z</p>
@@ -757,7 +757,7 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The time when the file was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+         * <p>The time when the file was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-11-14T09:15:50Z</p>
@@ -776,6 +776,9 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
 
         /**
          * <p>The MD5 hash of the source file.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b</p>
          */
         @NameInMap("FileMD5")
         public String fileMD5;
@@ -817,13 +820,13 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public Long height;
 
         /**
-         * <p>The output URL type. Valid values:</p>
+         * <p>The type of the output URL. Valid values:</p>
          * <ul>
          * <li><strong>oss</strong>: the back-to-origin URL.</li>
          * <li><strong>cdn</strong> (default): the accelerated URL.</li>
          * </ul>
          * <blockquote>
-         * <p>Only OSS URLs for MP4 playback are supported.</p>
+         * <p>Only OSS URLs for MP4 files are supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -835,10 +838,10 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         /**
          * <p>The preprocessing status. Valid values:</p>
          * <ul>
-         * <li><strong>UnPreprocess</strong>: Not preprocessed.</li>
-         * <li><strong>Preprocessing</strong>: Being preprocessed.</li>
-         * <li><strong>PreprocessSucceed</strong>: Preprocessed.</li>
-         * <li><strong>PreprocessFailed</strong>: Preprocessing failed.</li>
+         * <li><strong>UnPreprocess</strong>: The file is not preprocessed.</li>
+         * <li><strong>Preprocessing</strong>: The file is being preprocessed.</li>
+         * <li><strong>PreprocessSucceed</strong>: The file is preprocessed.</li>
+         * <li><strong>PreprocessFailed</strong>: The file fails to be preprocessed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -857,11 +860,11 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String restoreExpiration;
 
         /**
-         * <p>The media asset restoration status. Valid values:</p>
+         * <p>The restoration status of the media asset. Valid values:</p>
          * <ul>
          * <li><strong>Processing</strong>: Restoring.</li>
          * <li><strong>Success</strong>: Restored.</li>
-         * <li><strong>Failed</strong>: Restoration failed.</li>
+         * <li><strong>Failed</strong>: The restoration failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -895,13 +898,13 @@ public class GetMezzanineInfoResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The media asset storage class. Valid values:</p>
+         * <p>The storage class of the media asset. Valid values:</p>
          * <ul>
          * <li><strong>Standard</strong>: Standard.</li>
-         * <li><strong>IA</strong>: Infrequent Access for media assets.</li>
+         * <li><strong>IA</strong>: Infrequent access for media assets.</li>
          * <li><strong>Archive</strong>: Archive for media assets.</li>
          * <li><strong>ColdArchive</strong>: Cold Archive for media assets.</li>
-         * <li><strong>SourceIA</strong>: Infrequent Access for source files.</li>
+         * <li><strong>SourceIA</strong>: Infrequent access for source files.</li>
          * <li><strong>SourceArchive</strong>: Archive for source files.</li>
          * <li><strong>SourceColdArchive</strong>: Cold Archive for source files.</li>
          * <li><strong>Changing</strong>: The storage class of the media asset is being changed.</li>

@@ -8,7 +8,7 @@ public class GenerateDownloadSecretKeyResponseBody extends TeaModel {
      * <p>The generated secure download key.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>3f8a1c9d7b2e4a6f05c8d91b7e3a2f60</p>
      */
     @NameInMap("AppEncryptKey")
     public String appEncryptKey;

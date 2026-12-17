@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobDetailResponseBody extends TeaModel {
     /**
-     * <p>The details of the AI task. This field has a value only when TaskType is AI.</p>
+     * <p>The detailed information about the AI task. This field has a value only when TaskType is set to AI.</p>
      */
     @NameInMap("AIJobDetail")
     public GetJobDetailResponseBodyAIJobDetail AIJobDetail;
@@ -20,7 +20,7 @@ public class GetJobDetailResponseBody extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6708D849-F109-1A6C-AC91-************</p>
@@ -29,19 +29,19 @@ public class GetJobDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The details of the snapshot task. This field has a value only when JobType is Snapshot.</p>
+     * <p>The detailed information about the snapshot task. This field has a value only when JobType is set to Snapshot.</p>
      */
     @NameInMap("SnapshotJobDetail")
     public GetJobDetailResponseBodySnapshotJobDetail snapshotJobDetail;
 
     /**
-     * <p>The details of the transcoding task. This field has a value only when JobType is Transcode.</p>
+     * <p>The detailed information about the transcoding task. This field has a value only when JobType is set to Transcode.</p>
      */
     @NameInMap("TranscodeJobDetail")
     public GetJobDetailResponseBodyTranscodeJobDetail transcodeJobDetail;
 
     /**
-     * <p>The details of the workflow task. This field has a value only when TaskType is Workflow.</p>
+     * <p>The detailed information about the workflow task. This field has a value only when TaskType is set to Workflow.</p>
      */
     @NameInMap("WorkflowTaskDetail")
     public GetJobDetailResponseBodyWorkflowTaskDetail workflowTaskDetail;
@@ -119,7 +119,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The job ID.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5c9dff751ba**********59d50a967f5</p>
@@ -174,8 +174,8 @@ public class GetJobDetailResponseBody extends TeaModel {
         /**
          * <p>The trigger method. Valid values:</p>
          * <ul>
-         * <li>Auto: Automatically triggered by a workflow.</li>
-         * <li>Manual: Manually submitted.</li>
+         * <li>Auto: The task is automatically triggered by a workflow.</li>
+         * <li>Manual: The task is manually submitted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -292,7 +292,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The job ID.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>63df12s0**********4hdq249t82kr91</p>
@@ -335,8 +335,8 @@ public class GetJobDetailResponseBody extends TeaModel {
         /**
          * <p>The trigger method. Valid values:</p>
          * <ul>
-         * <li>Auto: Automatically triggered by a workflow.</li>
-         * <li>Manual: Manually submitted.</li>
+         * <li>Auto: The task is automatically triggered by a workflow.</li>
+         * <li>Manual: The task is manually submitted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -471,7 +471,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         public String definition;
 
         /**
-         * <p>The job ID.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2dc1634e**********3f1d22d1a0174e</p>
@@ -484,9 +484,9 @@ public class GetJobDetailResponseBody extends TeaModel {
          * <ul>
          * <li>Submitted: The task is submitted.</li>
          * <li>Transcoding: The task is being transcoded.</li>
-         * <li>TranscodeSuccess: Transcoding succeeded.</li>
-         * <li>TranscodeFail: Transcoding failed.</li>
-         * <li>TranscodeCancelled: Transcoding is canceled.</li>
+         * <li>TranscodeSuccess: The task is transcoded.</li>
+         * <li>TranscodeFail: The task failed to be transcoded.</li>
+         * <li>TranscodeCancelled: The transcoding task is canceled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -645,7 +645,10 @@ public class GetJobDetailResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The workflow type. By default, this field is not populated.</p>
+         * <p>The workflow type. This field is not populated by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Transcode</p>
          */
         @NameInMap("Type")
         public String type;
@@ -727,7 +730,7 @@ public class GetJobDetailResponseBody extends TeaModel {
          * <p>The processing results of each node in the workflow, in JSON format.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;VodSnapshot_123\&quot;:{\&quot;ActivityId\&quot;:\&quot;VodSnapshot\&quot;,\&quot;ActivityInstanceId\&quot;:\&quot;c8cf62d53bef4e04bf703976bae6d0b9\&quot;,\&quot;EndTime\&quot;:\&quot;2025-03-27T08:15:51Z\&quot;,\&quot;Result\&quot;:\&quot;{\\\&quot;RequestId\\\&quot;:\\\&quot;8B3649AF-5A6B-1099-BEB6-164D81067398\\\&quot;,\\\&quot;EventType\\\&quot;:\\\&quot;SnapshotComplete\\\&quot;,\\\&quot;UserId\\\&quot;:1797131669910763,\\\&quot;MessageBody\\\&quot;:{\\\&quot;Status\\\&quot;:\\\&quot;success\\\&quot;,\\\&quot;VideoId\\\&quot;:\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\&quot;,\\\&quot;EventType\\\&quot;:\\\&quot;SnapshotComplete\\\&quot;,\\\&quot;EventTime\\\&quot;:\\\&quot;2025-03-27T08:15:50Z\\\&quot;,\\\&quot;TriggerSource\\\&quot;:\\\&quot;{\\\\\\\&quot;ActivityInstanceId\\\\\\\&quot;:\\\\\\\&quot;c8cf62d53bef4e04bf703976bae6d0b9\\\\\\\&quot;,\\\\\\\&quot;BizType\\\\\\\&quot;:\\\\\\\&quot;ice-workflow\\\\\\\&quot;}\\\&quot;}}\&quot;,\&quot;StartTime\&quot;:\&quot;2025-03-27T08:15:47Z\&quot;,\&quot;Status\&quot;:\&quot;Succeed\&quot;},\&quot;Translate_zh_en\&quot;:{\&quot;ActivityId\&quot;:\&quot;VodTranslation\&quot;,\&quot;ActivityInstanceId\&quot;:\&quot;c043a872bb044763a3d293a5c2458b50\&quot;,\&quot;EndTime\&quot;:\&quot;2025-03-27T08:20:19Z\&quot;,\&quot;Result\&quot;:\&quot;{\\\&quot;Type\\\&quot;:\\\&quot;VideoTranslationAll\\\&quot;,\\\&quot;Success\\\&quot;:false}\&quot;,\&quot;StartTime\&quot;:\&quot;2025-03-27T08:15:46Z\&quot;,\&quot;Status\&quot;:\&quot;Failed\&quot;},\&quot;Act_Start\&quot;:{\&quot;ActivityId\&quot;:\&quot;start\&quot;,\&quot;ActivityInstanceId\&quot;:\&quot;8a9402f4ff064084bf496707fb2d664a\&quot;,\&quot;Result\&quot;:\&quot;{\\\&quot;Type\\\&quot;:\\\&quot;Media\\\&quot;,\\\&quot;bizType\\\&quot;:6,\\\&quot;Media\\\&quot;:\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\&quot;,\\\&quot;Title\\\&quot;:\\\&quot;2.mp4\\\&quot;,\\\&quot;taskInput\\\&quot;:\\\&quot;{\\\\\\\&quot;Type\\\\\\\&quot;:\\\\\\\&quot;Media\\\\\\\&quot;,\\\\\\\&quot;Media\\\\\\\&quot;:\\\\\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\\\\\&quot;}\\\&quot;,\\\&quot;userTaskInput\\\&quot;:\\\&quot;{\\\\\\\&quot;Type\\\\\\\&quot;:\\\\\\\&quot;Media\\\\\\\&quot;,\\\\\\\&quot;Media\\\\\\\&quot;:\\\\\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\\\\\&quot;,\\\\\\\&quot;Title\\\\\\\&quot;:\\\\\\\&quot;2.mp4\\\\\\\&quot;,\\\\\\\&quot;StorageLocation\\\\\\\&quot;:\\\\\\\&quot;yiming-pre.oss-cn-shanghai.aliyuncs.com\\\\\\\&quot;}\\\&quot;,\\\&quot;StorageLocation\\\&quot;:\\\&quot;yiming-pre.oss-cn-shanghai.aliyuncs.com\\\&quot;,\\\&quot;callerUid\\\&quot;:1797131669910763,\\\&quot;CUR_NODE_NAME\\\&quot;:\\\&quot;Act_Start\\\&quot;}\&quot;,\&quot;StartTime\&quot;:\&quot;2025-03-27T08:15:45Z\&quot;,\&quot;Status\&quot;:\&quot;Succeed\&quot;},\&quot;VodDynamicImage_123\&quot;:{\&quot;ActivityId\&quot;:\&quot;VodDynamicImage\&quot;,\&quot;ActivityInstanceId\&quot;:\&quot;26e8dab82ab84110b1150f146caf633c\&quot;,\&quot;EndTime\&quot;:\&quot;2025-03-27T08:15:55Z\&quot;,\&quot;Result\&quot;:\&quot;{\\\&quot;RequestId\\\&quot;:\\\&quot;7120B5D5-430F-14AD-8922-577F072DDD64\\\&quot;,\\\&quot;EventType\\\&quot;:\\\&quot;DynamicImageComplete\\\&quot;,\\\&quot;UserId\\\&quot;:1797131669910763,\\\&quot;MessageBody\\\&quot;:{\\\&quot;Status\\\&quot;:\\\&quot;success\\\&quot;,\\\&quot;VideoId\\\&quot;:\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\&quot;,\\\&quot;EventType\\\&quot;:\\\&quot;DynamicImageComplete\\\&quot;,\\\&quot;EventTime\\\&quot;:\\\&quot;2025-03-27T08:15:52Z\\\&quot;,\\\&quot;TriggerSource\\\&quot;:\\\&quot;{\\\\\\\&quot;ActivityInstanceId\\\\\\\&quot;:\\\\\\\&quot;26e8dab82ab84110b1150f146caf633c\\\\\\\&quot;,\\\\\\\&quot;BizType\\\\\\\&quot;:\\\\\\\&quot;ice-workflow\\\\\\\&quot;}\\\&quot;}}\&quot;,\&quot;StartTime\&quot;:\&quot;2025-03-27T08:15:47Z\&quot;,\&quot;Status\&quot;:\&quot;Succeed\&quot;}}</p>
+         * <p>{&quot;VodSnapshot_123&quot;:{&quot;ActivityId&quot;:&quot;VodSnapshot&quot;,&quot;ActivityInstanceId&quot;:&quot;c8cf62d53bef4e04bf703976bae6d0b9&quot;,&quot;EndTime&quot;:&quot;2025-03-27T08:15:51Z&quot;,&quot;Result&quot;:&quot;{\&quot;RequestId\&quot;:\&quot;8B3649AF-5A6B-1099-BEB6-164D81067398\&quot;,\&quot;EventType\&quot;:\&quot;SnapshotComplete\&quot;,\&quot;UserId\&quot;:1797131669910763,\&quot;MessageBody\&quot;:{\&quot;Status\&quot;:\&quot;success\&quot;,\&quot;VideoId\&quot;:\&quot;00f985a50ae371f0ad1c4106e0ea0102\&quot;,\&quot;EventType\&quot;:\&quot;SnapshotComplete\&quot;,\&quot;EventTime\&quot;:\&quot;2025-03-27T08:15:50Z\&quot;,\&quot;TriggerSource\&quot;:\&quot;{\\\&quot;ActivityInstanceId\\\&quot;:\\\&quot;c8cf62d53bef4e04bf703976bae6d0b9\\\&quot;,\\\&quot;BizType\\\&quot;:\\\&quot;ice-workflow\\\&quot;}\&quot;}}&quot;,&quot;StartTime&quot;:&quot;2025-03-27T08:15:47Z&quot;,&quot;Status&quot;:&quot;Succeed&quot;},&quot;Translate_zh_en&quot;:{&quot;ActivityId&quot;:&quot;VodTranslation&quot;,&quot;ActivityInstanceId&quot;:&quot;c043a872bb044763a3d293a5c2458b50&quot;,&quot;EndTime&quot;:&quot;2025-03-27T08:20:19Z&quot;,&quot;Result&quot;:&quot;{\&quot;Type\&quot;:\&quot;VideoTranslationAll\&quot;,\&quot;Success\&quot;:false}&quot;,&quot;StartTime&quot;:&quot;2025-03-27T08:15:46Z&quot;,&quot;Status&quot;:&quot;Failed&quot;},&quot;Act_Start&quot;:{&quot;ActivityId&quot;:&quot;start&quot;,&quot;ActivityInstanceId&quot;:&quot;8a9402f4ff064084bf496707fb2d664a&quot;,&quot;Result&quot;:&quot;{\&quot;Type\&quot;:\&quot;Media\&quot;,\&quot;bizType\&quot;:6,\&quot;Media\&quot;:\&quot;00f985a50ae371f0ad1c4106e0ea0102\&quot;,\&quot;Title\&quot;:\&quot;2.mp4\&quot;,\&quot;taskInput\&quot;:\&quot;{\\\&quot;Type\\\&quot;:\\\&quot;Media\\\&quot;,\\\&quot;Media\\\&quot;:\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\&quot;}\&quot;,\&quot;userTaskInput\&quot;:\&quot;{\\\&quot;Type\\\&quot;:\\\&quot;Media\\\&quot;,\\\&quot;Media\\\&quot;:\\\&quot;00f985a50ae371f0ad1c4106e0ea0102\\\&quot;,\\\&quot;Title\\\&quot;:\\\&quot;2.mp4\\\&quot;,\\\&quot;StorageLocation\\\&quot;:\\\&quot;yiming-pre.oss-cn-shanghai.aliyuncs.com\\\&quot;}\&quot;,\&quot;StorageLocation\&quot;:\&quot;yiming-pre.oss-cn-shanghai.aliyuncs.com\&quot;,\&quot;callerUid\&quot;:1797131669910763,\&quot;CUR_NODE_NAME\&quot;:\&quot;Act_Start\&quot;}&quot;,&quot;StartTime&quot;:&quot;2025-03-27T08:15:45Z&quot;,&quot;Status&quot;:&quot;Succeed&quot;},&quot;VodDynamicImage_123&quot;:{&quot;ActivityId&quot;:&quot;VodDynamicImage&quot;,&quot;ActivityInstanceId&quot;:&quot;26e8dab82ab84110b1150f146caf633c&quot;,&quot;EndTime&quot;:&quot;2025-03-27T08:15:55Z&quot;,&quot;Result&quot;:&quot;{\&quot;RequestId\&quot;:\&quot;7120B5D5-430F-14AD-8922-577F072DDD64\&quot;,\&quot;EventType\&quot;:\&quot;DynamicImageComplete\&quot;,\&quot;UserId\&quot;:1797131669910763,\&quot;MessageBody\&quot;:{\&quot;Status\&quot;:\&quot;success\&quot;,\&quot;VideoId\&quot;:\&quot;00f985a50ae371f0ad1c4106e0ea0102\&quot;,\&quot;EventType\&quot;:\&quot;DynamicImageComplete\&quot;,\&quot;EventTime\&quot;:\&quot;2025-03-27T08:15:52Z\&quot;,\&quot;TriggerSource\&quot;:\&quot;{\\\&quot;ActivityInstanceId\\\&quot;:\\\&quot;26e8dab82ab84110b1150f146caf633c\\\&quot;,\\\&quot;BizType\\\&quot;:\\\&quot;ice-workflow\\\&quot;}\&quot;}}&quot;,&quot;StartTime&quot;:&quot;2025-03-27T08:15:47Z&quot;,&quot;Status&quot;:&quot;Succeed&quot;}}</p>
          */
         @NameInMap("ActivityResults")
         public String activityResults;
@@ -768,7 +771,7 @@ public class GetJobDetailResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The job ID.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>46ecc024******92c8e26237e51</p>
@@ -780,7 +783,7 @@ public class GetJobDetailResponseBody extends TeaModel {
          * <p>The media asset information.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;Type\&quot;:\&quot;Media\&quot;,\&quot;Media\&quot;:\&quot;00f985a50ae371f0ad1c4106e0ea0102\&quot;,\&quot;Title\&quot;:\&quot;2.mp4\&quot;,\&quot;StorageLocation\&quot;:\&quot;yiming-pre.oss-cn-shanghai.aliyuncs.com\&quot;}</p>
+         * <p>{&quot;Type&quot;:&quot;Media&quot;,&quot;Media&quot;:&quot;00f985a50ae371f0ad1c4106e0ea0102&quot;,&quot;Title&quot;:&quot;2.mp4&quot;,&quot;StorageLocation&quot;:&quot;yiming-pre.oss-cn-shanghai.aliyuncs.com&quot;}</p>
          */
         @NameInMap("TaskInput")
         public String taskInput;

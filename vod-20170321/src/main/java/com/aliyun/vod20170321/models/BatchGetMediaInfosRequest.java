@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class BatchGetMediaInfosRequest extends TeaModel {
     /**
-     * <p>The media asset IDs, namely the audio or video IDs (VideoId). Separate multiple IDs with commas (,). A maximum of 20 IDs are supported. You can obtain the IDs by using one of the following methods:</p>
+     * <p>The media asset IDs, which are the audio or video IDs (VideoId). Separate multiple IDs with commas (,). You can specify up to 20 IDs. You can obtain the IDs by using one of the following methods:</p>
      * <ul>
-     * <li>For audio or video files uploaded through the console, log on to the ApsaraVideo VOD console and choose Media Library &gt; Audio/Video to view the audio or video IDs.</li>
-     * <li>When you call the operation to obtain the upload URL and credential for an audio or video file, the ID is the value of the VideoId response parameter.</li>
-     * <li>After an audio or video file is uploaded, you can call the operation to search for media asset information. The ID is the value of the VideoId response parameter.</li>
+     * <li>For audio and video files uploaded in the console, log on to the ApsaraVideo VOD console and choose Media Assets &gt; Audio and Video to view the audio or video IDs.</li>
+     * <li>When you call the operation to obtain the upload URL and credential for an audio or video file, the value of the VideoId response parameter is the media asset ID.</li>
+     * <li>After an audio or video file is uploaded, you can call the operation for searching media asset information to query the ID. The value of the VideoId response parameter is the media asset ID.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,7 +20,7 @@ public class BatchGetMediaInfosRequest extends TeaModel {
     public String mediaIds;
 
     /**
-     * <p>The custom ID list. It consists of one or more custom IDs. Separate multiple IDs with commas (,). A maximum of 20 IDs are supported.</p>
+     * <p>The list of custom IDs. Separate multiple IDs with commas (,). You can specify up to 20 IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>123-123,1234-1234</p>

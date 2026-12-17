@@ -51,7 +51,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <li><strong>terrorism</strong>: Terrorist content.</li>
          * <li><strong>abuse</strong>: Abuse.</li>
          * <li><strong>porn</strong>: Pornographic content.</li>
-         * <li><strong>flood</strong>: Flooding.</li>
+         * <li><strong>flood</strong>: Spam flooding.</li>
          * <li><strong>contraband</strong>: Contraband.</li>
          * <li><strong>meaningless</strong>: Meaningless.</li>
          * </ul>
@@ -81,10 +81,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String score;
 
         /**
-         * <p>The review suggestion. Valid values:</p>
+         * <p>The review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -152,9 +152,9 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <li><strong>weapon</strong>: Weapon.</li>
          * <li><strong>politics</strong>: Political content.</li>
          * <li><strong>violence</strong>: Violence.</li>
-         * <li><strong>crowd</strong>: Crowd.</li>
+         * <li><strong>crowd</strong>: Crowd gathering.</li>
          * <li><strong>parade</strong>: Parade.</li>
-         * <li><strong>carcrash</strong>: Car crash.</li>
+         * <li><strong>carcrash</strong>: Car crash scene.</li>
          * <li><strong>flag</strong>: Flag.</li>
          * <li><strong>location</strong>: Landmark.</li>
          * <li><strong>others</strong>: Others.</li>
@@ -184,7 +184,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <p>When the scene is <strong>logo</strong>, valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: Normal.</li>
-         * <li><strong>TV</strong>: Regulated logo included.</li>
+         * <li><strong>TV</strong>: Controlled logo included.</li>
          * <li><strong>trademark</strong>: Trademark included.</li>
          * </ul>
          * 
@@ -220,10 +220,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String score;
 
         /**
-         * <p>The review suggestion. Valid values:</p>
+         * <p>The review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -297,10 +297,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult> result;
 
         /**
-         * <p>The review suggestion. Valid values:</p>
+         * <p>The review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -391,7 +391,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <li><strong>spam</strong>: Spam content.</li>
          * <li><strong>ad</strong>: Ad.</li>
          * <li><strong>abuse</strong>: Abuse.</li>
-         * <li><strong>flood</strong>: Flooding.</li>
+         * <li><strong>flood</strong>: Spam flooding.</li>
          * <li><strong>contraband</strong>: Contraband.</li>
          * <li><strong>meaningless</strong>: Meaningless.</li>
          * <li><strong>normal</strong>: Normal.</li>
@@ -422,10 +422,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String score;
 
         /**
-         * <p>The review suggestion. Valid values:</p>
+         * <p>The review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -691,10 +691,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String maxScore;
 
         /**
-         * <p>The review suggestion. Valid values:</p>
+         * <p>The review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -705,7 +705,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The information about the video snapshots with the highest scores for the hit label.</p>
+         * <p>The information about the video snapshots with the highest scores under the hit label.</p>
          */
         @NameInMap("TopList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResultTopList> topList;
@@ -767,13 +767,19 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList extends TeaModel {
         /**
-         * <p>The number of video frames that correspond to the label.</p>
+         * <p>The number of video frames for the corresponding tag.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         @NameInMap("Count")
         public Integer count;
 
         /**
-         * <p>The moderation result label.</p>
+         * <p>The category of the moderation result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>porn</p>
          */
         @NameInMap("Label")
         public String label;
@@ -803,25 +809,37 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList extends TeaModel {
         /**
-         * <p>The moderation category.</p>
+         * <p>The category of the moderation result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>porn</p>
          */
         @NameInMap("Label")
         public String label;
 
         /**
-         * <p>The confidence score of the video snapshot that hits the label.</p>
+         * <p>The confidence score of the video snapshot that hit the label.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>99.5</p>
          */
         @NameInMap("Score")
         public String score;
 
         /**
          * <p>The position of the video snapshot in the video.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-01-02T03:04:05Z</p>
          */
         @NameInMap("Timestamp")
         public String timestamp;
 
         /**
          * <p>The URL of the video snapshot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/audit/snapshot-00001.jpg">https://example.com/audit/snapshot-00001.jpg</a></p>
          */
         @NameInMap("Url")
         public String url;
@@ -868,18 +886,21 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResult extends TeaModel {
         /**
          * <p>The average confidence score of the hit frames. This parameter is not returned if no frames are hit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>99.5</p>
          */
         @NameInMap("AverageScore")
         public String averageScore;
 
         /**
-         * <p>The aggregated count of violation labels, including Label (the Green label) and Count (the number of frames that hit the label).</p>
+         * <p>The aggregation of violation tag counts, including Label for the Green tag and Count for the number of hit frames for the tag.</p>
          */
         @NameInMap("CounterList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList> counterList;
 
         /**
-         * <p>The union of hit Green native labels, separated by commas, such as pornographic_adultContent_tii. If no labels are hit, the value is normal.</p>
+         * <p>The union of the hit native Green tags, which are concatenated by commas, such as pornographic_adultContent_tii. If no tags are hit, the value is normal.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
@@ -889,6 +910,9 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
         /**
          * <p>The highest confidence score of the hit frames. This parameter is not returned if no frames are hit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         @NameInMap("MaxScore")
         public String maxScore;
@@ -903,7 +927,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The details of the hit frames, sorted in descending order of confidence score.</p>
+         * <p>The details of the hit frames, sorted by confidence score in descending order.</p>
          */
         @NameInMap("TopList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList> topList;
@@ -974,13 +998,13 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The moderation category. Valid values:</p>
+         * <p>The category of the moderation result. Valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: normal</li>
-         * <li><strong>meaningless</strong>: the image contains no content, such as a black or white screen</li>
+         * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen</li>
          * <li><strong>PIP</strong>: Picture-in-Picture (PiP)</li>
          * <li><strong>smoking</strong>: smoking</li>
-         * <li><strong>drivelive</strong>: live streaming inside a vehicle</li>
+         * <li><strong>drivelive</strong>: in-car live streaming</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1014,13 +1038,13 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList extends TeaModel {
         /**
-         * <p>The moderation category. Valid values:</p>
+         * <p>The category of the moderation result. Valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: normal</li>
-         * <li><strong>meaningless</strong>: the image contains no content, such as a black or white screen</li>
+         * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen</li>
          * <li><strong>PIP</strong>: Picture-in-Picture (PiP)</li>
          * <li><strong>smoking</strong>: smoking</li>
-         * <li><strong>drivelive</strong>: live streaming inside a vehicle</li>
+         * <li><strong>drivelive</strong>: in-car live streaming</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1106,19 +1130,19 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String averageScore;
 
         /**
-         * <p>The moderation categories and the number of video snapshots for each category.</p>
+         * <p>The categories of the moderation result and the number of video snapshots for each category.</p>
          */
         @NameInMap("CounterList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultCounterList> counterList;
 
         /**
-         * <p>The moderation category. Valid values:</p>
+         * <p>The category of the moderation result. Valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: normal</li>
-         * <li><strong>meaningless</strong>: the image contains no content, such as a black or white screen</li>
+         * <li><strong>meaningless</strong>: no content in the image, such as a black or white screen</li>
          * <li><strong>PIP</strong>: Picture-in-Picture (PiP)</li>
          * <li><strong>smoking</strong>: smoking</li>
-         * <li><strong>drivelive</strong>: live streaming inside a vehicle</li>
+         * <li><strong>drivelive</strong>: in-car live streaming</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1137,11 +1161,11 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String maxScore;
 
         /**
-         * <p>The moderation suggestion. Valid values:</p>
+         * <p>The suggestion for the moderation result. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: The content violates regulations.</li>
-         * <li><strong>review</strong>: The content is suspected of violating regulations.</li>
-         * <li><strong>pass</strong>: The content passes the moderation.</li>
+         * <li><strong>review</strong>: The content is suspected of a violation.</li>
+         * <li><strong>pass</strong>: The content passed the moderation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1151,7 +1175,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The information about the video snapshots with the highest scores for the hit label.</p>
+         * <p>The information about the video snapshots with the highest scores under the hit label.</p>
          */
         @NameInMap("TopList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList> topList;
@@ -1222,11 +1246,11 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The logo moderation category. Valid values:</p>
+         * <p>The category of the logo moderation result. Valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: normal</li>
-         * <li><strong>TV</strong>: the image contains a regulated logo</li>
-         * <li><strong>trademark</strong>: the image contains a trademark</li>
+         * <li><strong>TV</strong>: contains a regulated logo</li>
+         * <li><strong>trademark</strong>: contains a trademark</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1260,11 +1284,11 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList extends TeaModel {
         /**
-         * <p>The logo moderation category. Valid values:</p>
+         * <p>The category of the logo moderation result. Valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: normal</li>
-         * <li><strong>TV</strong>: the image contains a regulated logo</li>
-         * <li><strong>trademark</strong>: the image contains a trademark</li>
+         * <li><strong>TV</strong>: contains a regulated logo</li>
+         * <li><strong>trademark</strong>: contains a trademark</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1350,17 +1374,17 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String averageScore;
 
         /**
-         * <p>The moderation categories and the number of video snapshots for each category.</p>
+         * <p>The categories of the moderation result and the number of video snapshots for each category.</p>
          */
         @NameInMap("CounterList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultCounterList> counterList;
 
         /**
-         * <p>The logo moderation category. Valid values:</p>
+         * <p>The category of the logo moderation result. Valid values:</p>
          * <ul>
          * <li><strong>normal</strong>: normal</li>
-         * <li><strong>TV</strong>: the image contains a regulated logo</li>
-         * <li><strong>trademark</strong>: the image contains a trademark</li>
+         * <li><strong>TV</strong>: contains a regulated logo</li>
+         * <li><strong>trademark</strong>: contains a trademark</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1379,11 +1403,11 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String maxScore;
 
         /**
-         * <p>The logo moderation suggestion. Valid values:</p>
+         * <p>The suggestion for the logo moderation. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: The content violates regulations.</li>
-         * <li><strong>review</strong>: The content is suspected of violating regulations.</li>
-         * <li><strong>pass</strong>: The content passes the moderation.</li>
+         * <li><strong>review</strong>: The content is suspected of a violation.</li>
+         * <li><strong>pass</strong>: The content passed the moderation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1393,7 +1417,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The information about the video snapshots with the highest scores for the hit label.</p>
+         * <p>The information about the video snapshots with the highest scores under the hit label.</p>
          */
         @NameInMap("TopList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList> topList;
@@ -1464,7 +1488,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The pornography detection result. Valid values:</p>
+         * <p>The pornography detection review result. Valid values:</p>
          * <ul>
          * <li><strong>porn</strong>: Pornographic.</li>
          * <li><strong>sexy</strong>: Sexy.</li>
@@ -1502,7 +1526,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList extends TeaModel {
         /**
-         * <p>The pornography detection result. Valid values:</p>
+         * <p>The pornography detection review result. Valid values:</p>
          * <ul>
          * <li><strong>porn</strong>: Pornographic.</li>
          * <li><strong>sexy</strong>: Sexy.</li>
@@ -1598,7 +1622,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultCounterList> counterList;
 
         /**
-         * <p>The pornography detection result. Valid values:</p>
+         * <p>The pornography detection review result. Valid values:</p>
          * <ul>
          * <li><strong>porn</strong>: Pornographic.</li>
          * <li><strong>sexy</strong>: Sexy.</li>
@@ -1621,10 +1645,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String maxScore;
 
         /**
-         * <p>The pornography detection suggestion. Valid values:</p>
+         * <p>The pornography detection review suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -1635,7 +1659,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The information about the video snapshots with the highest scores for the hit label.</p>
+         * <p>The information about the video snapshots with the highest scores under the hit label.</p>
          */
         @NameInMap("TopList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList> topList;
@@ -1716,9 +1740,9 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <li><strong>weapon</strong>: Weapon.</li>
          * <li><strong>politics</strong>: Political content.</li>
          * <li><strong>violence</strong>: Violence.</li>
-         * <li><strong>crowd</strong>: Crowd.</li>
+         * <li><strong>crowd</strong>: Crowd gathering.</li>
          * <li><strong>parade</strong>: Parade.</li>
-         * <li><strong>carcrash</strong>: Car crash.</li>
+         * <li><strong>carcrash</strong>: Car crash scene.</li>
          * <li><strong>flag</strong>: Flag.</li>
          * <li><strong>location</strong>: Landmark.</li>
          * <li><strong>others</strong>: Others.</li>
@@ -1765,9 +1789,9 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <li><strong>weapon</strong>: Weapon.</li>
          * <li><strong>politics</strong>: Political content.</li>
          * <li><strong>violence</strong>: Violence.</li>
-         * <li><strong>crowd</strong>: Crowd.</li>
+         * <li><strong>crowd</strong>: Crowd gathering.</li>
          * <li><strong>parade</strong>: Parade.</li>
-         * <li><strong>carcrash</strong>: Car crash.</li>
+         * <li><strong>carcrash</strong>: Car crash scene.</li>
          * <li><strong>flag</strong>: Flag.</li>
          * <li><strong>location</strong>: Landmark.</li>
          * <li><strong>others</strong>: Others.</li>
@@ -1872,9 +1896,9 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <li><strong>weapon</strong>: Weapon.</li>
          * <li><strong>politics</strong>: Political content.</li>
          * <li><strong>violence</strong>: Violence.</li>
-         * <li><strong>crowd</strong>: Crowd.</li>
+         * <li><strong>crowd</strong>: Crowd gathering.</li>
          * <li><strong>parade</strong>: Parade.</li>
-         * <li><strong>carcrash</strong>: Car crash.</li>
+         * <li><strong>carcrash</strong>: Car crash scene.</li>
          * <li><strong>flag</strong>: Flag.</li>
          * <li><strong>location</strong>: Landmark.</li>
          * <li><strong>others</strong>: Others.</li>
@@ -1899,7 +1923,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
          * <p>The terrorist and political content review suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -1910,7 +1934,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The information about the video snapshots with the highest scores for the hit label.</p>
+         * <p>The information about the video snapshots with the highest scores under the hit label.</p>
          */
         @NameInMap("TopList")
         public java.util.List<GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultTopList> topList;
@@ -1978,7 +2002,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult adResult;
 
         /**
-         * <p>The GreenEnhanced moderation result.</p>
+         * <p>The moderation result of the GreenEnhanced route.</p>
          */
         @NameInMap("GreenEnhancedResult")
         public GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResult greenEnhancedResult;
@@ -2013,16 +2037,16 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResult logoResult;
 
         /**
-         * <p>The pornography detection result.</p>
+         * <p>The pornography detection review result.</p>
          */
         @NameInMap("PornResult")
         public GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult pornResult;
 
         /**
-         * <p>The video review suggestion. Valid values:</p>
+         * <p>The video review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -2155,10 +2179,10 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String label;
 
         /**
-         * <p>The review suggestion. Valid values:</p>
+         * <p>The review result suggestion. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Violation.</li>
-         * <li><strong>review</strong>: Suspected violation.</li>
+         * <li><strong>review</strong>: Suspected.</li>
          * <li><strong>pass</strong>: Passed.</li>
          * </ul>
          * 
@@ -2245,7 +2269,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
 
     public static class GetAIMediaAuditJobResponseBodyMediaAuditJob extends TeaModel {
         /**
-         * <p>The job error code. Check this field when the job status is fail.</p>
+         * <p>The job error code. This field is applicable when the status is fail.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2296,7 +2320,7 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         public String mediaId;
 
         /**
-         * <p>The job error message. Check this field when the job status is fail.</p>
+         * <p>The job error message. This field is applicable when the status is fail.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -2307,8 +2331,8 @@ public class GetAIMediaAuditJobResponseBody extends TeaModel {
         /**
          * <p>The job status. Valid values:</p>
          * <ul>
-         * <li><strong>success</strong>: Succeeded.</li>
-         * <li><strong>fail</strong>: Failed.</li>
+         * <li><strong>success</strong>: Success.</li>
+         * <li><strong>fail</strong>: Failure.</li>
          * <li><strong>init</strong>: Initialized.</li>
          * <li><strong>processing</strong>: Processing.</li>
          * </ul>

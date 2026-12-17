@@ -4,15 +4,21 @@ package com.aliyun.vod20170321.models;
 import com.aliyun.tea.*;
 
 public class SubmitAIMediaAuditJobRequest extends TeaModel {
+    /**
+     * <p>The review engine. If this parameter is not specified, MTS review is used. If you set this parameter to <code>GreenEnhanced</code>, Alibaba Cloud Content Moderation Enhanced Edition is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>GreenEnhanced</p>
+     */
     @NameInMap("CensorProvider")
     public String censorProvider;
 
     /**
-     * <p>The configuration of the review job.</p>
+     * <p>The configuration information of the review job.</p>
      * <ul>
-     * <li>For other configuration items of the review job, only the ResourceType field is currently supported. This field controls the media file type, and you can adjust the review standards and rules for the specified type.</li>
-     * <li>To adjust the review standards and rules for a ResourceType, submit a ticket for technical support. For information about how to submit a ticket, refer to <a href="https://help.aliyun.com/document_detail/464625.html">Contact us</a>.</li>
-     * <li>Usage notes for ResourceType: Only letters, digits, and underscores (_) are allowed.</li>
+     * <li>For other configuration items of the review job, only the ResourceType field is currently supported. This field is used to control the media file type, and you can adjust the review standards and rules for this type.</li>
+     * <li>To adjust the review standards and rules for ResourceType, submit a ticket for technical support. For more information about how to submit a ticket, refer to <a href="https://help.aliyun.com/document_detail/464625.html">Contact us</a>.</li>
+     * <li>ResourceType usage instructions: Only letters, digits, and underscores (_) are allowed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,7 +28,7 @@ public class SubmitAIMediaAuditJobRequest extends TeaModel {
     public String mediaAuditConfiguration;
 
     /**
-     * <p>The audio or video ID. Log on to the <a href="https://vod.console.aliyun.com">ApsaraVideo VOD console</a> and choose <strong>Review Management</strong> &gt; <strong>Video Review</strong> to view the audio or video ID.</p>
+     * <p>The audio or video ID. You can log on to the <a href="https://vod.console.aliyun.com">ApsaraVideo VOD console</a> and choose <strong>Review Management</strong> &gt; <strong>Video Review</strong> to view the audio or video ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,14 +46,20 @@ public class SubmitAIMediaAuditJobRequest extends TeaModel {
     @NameInMap("MediaType")
     public String mediaType;
 
+    /**
+     * <p>The custom review parameters passed to Alibaba Cloud Content Moderation Enhanced Edition. The value is a JSON string. You can use <code>dataId</code> to mark the business data to be reviewed. The system automatically populates file addresses such as <code>url</code> and <code>imageUrl</code>, and overwrites the passed values with the same names. If JSON parsing fails, the system ignores this parameter. For available fields, refer to the documentation of the selected review service.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;dataId&quot;:&quot;media-audit-001&quot;}</p>
+     */
     @NameInMap("ServiceParameters")
     public String serviceParameters;
 
     /**
-     * <p>The AI template ID. You can obtain the ID by using one of the following methods:</p>
+     * <p>The ID of the AI template. You can obtain the ID by using one of the following methods:</p>
      * <ul>
-     * <li>When you call the <a href="https://help.aliyun.com/document_detail/102930.html">AddAITemplate</a> operation to add an AI template, the AI template ID is the value of the TemplateId response parameter.</li>
-     * <li>After the AI template is added, call the <a href="https://help.aliyun.com/document_detail/102936.html">ListAITemplate</a> operation to query the AI template ID, which is the value of the TemplateId response parameter.</li>
+     * <li>When you call the <a href="https://help.aliyun.com/document_detail/102930.html">Add an AI template</a> operation to add an AI template, the AI template ID is the value of the TemplateId response parameter.</li>
+     * <li>After the AI template is added, you can call the <a href="https://help.aliyun.com/document_detail/102936.html">Query AI templates</a> operation to query the AI template ID, which is the value of the TemplateId response parameter.</li>
      * </ul>
      * <blockquote>
      * <p>If you do not specify an AI template ID, the default AI template ID for automated review is used.</p>
@@ -62,7 +74,7 @@ public class SubmitAIMediaAuditJobRequest extends TeaModel {
     /**
      * <p>The custom settings. The value is a JSON string that supports settings such as message callbacks. For more information, refer to <a href="https://help.aliyun.com/document_detail/86952.html">UserData</a>.</p>
      * <blockquote>
-     * <p>To use message callbacks in this parameter, you must configure an HTTP callback URL and select the corresponding callback event types in the console. Otherwise, the callback settings do not take effect. For information about how to configure HTTP callbacks in the console, refer to <a href="https://help.aliyun.com/document_detail/86071.html">Callback settings</a>.</p>
+     * <p>To use message callbacks in this parameter, you must configure an HTTP callback URL and select the corresponding callback event types in the console. Otherwise, the callback settings do not take effect. For more information about how to configure HTTP callbacks in the console, refer to <a href="https://help.aliyun.com/document_detail/86071.html">Callback settings</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -71,9 +83,21 @@ public class SubmitAIMediaAuditJobRequest extends TeaModel {
     @NameInMap("UserData")
     public String userData;
 
+    /**
+     * <p>The name of the video review service when you use Alibaba Cloud Content Moderation Enhanced Edition for review. Default value: <code>videoDetection</code>. You can specify other supported service names.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>videoDetection</p>
+     */
     @NameInMap("VideoService")
     public String videoService;
 
+    /**
+     * <p>The name of the audio review service when you use Alibaba Cloud Content Moderation Enhanced Edition for review. Default value: <code>audio_media_detection</code>. You can specify other supported service names.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>audio_media_detection</p>
+     */
     @NameInMap("VoiceService")
     public String voiceService;
 

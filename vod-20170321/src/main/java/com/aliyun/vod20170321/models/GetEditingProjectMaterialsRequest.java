@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEditingProjectMaterialsRequest extends TeaModel {
     /**
-     * <p>The material type. Valid values:</p>
+     * <p>The type of the material. Valid values:</p>
      * <ul>
      * <li><strong>video</strong>: video</li>
      * <li><strong>audio</strong>: audio-only</li>
@@ -27,8 +27,8 @@ public class GetEditingProjectMaterialsRequest extends TeaModel {
     /**
      * <p>The ID of the online editing project. You can obtain the ID by using one of the following methods:</p>
      * <ul>
-     * <li>Log on to the <a href="https://vod.console.aliyun.com">ApsaraVideo VOD console</a>, choose <strong>Production center</strong> &gt; <strong>Video editing</strong>, and view the ID.</li>
-     * <li>The value of the ProjectId response parameter returned when you create a project by calling the <strong>Create an online editing project</strong> operation.</li>
+     * <li>Log on to the <a href="https://vod.console.aliyun.com">ApsaraVideo VOD console</a>, choose <strong>Production Center</strong> &gt; <strong>video editing</strong>, and view the ID.</li>
+     * <li>The value of the ProjectId response parameter returned when you call the <strong>Create an online editing project</strong> operation.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -45,7 +45,7 @@ public class GetEditingProjectMaterialsRequest extends TeaModel {
     public String resourceOwnerId;
 
     /**
-     * <p>The material type. Valid values:</p>
+     * <p>The type of the material. Valid values:</p>
      * <ul>
      * <li><strong>video</strong>: video</li>
      * <li><strong>audio</strong>: audio-only</li>

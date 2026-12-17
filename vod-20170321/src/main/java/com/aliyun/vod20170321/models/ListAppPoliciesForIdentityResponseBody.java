@@ -54,7 +54,7 @@ public class ListAppPoliciesForIdentityResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The time when the application policy was granted to the role. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>The time when the application policy granted to the role was created. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2019-01-01T01:01:01Z</p>
@@ -72,7 +72,7 @@ public class ListAppPoliciesForIdentityResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The time when the application policy granted to the role was last modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
+         * <p>The time when the application policy granted to the role was modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2019-01-01T01:08:01Z</p>
@@ -92,8 +92,8 @@ public class ListAppPoliciesForIdentityResponseBody extends TeaModel {
         /**
          * <p>The policy type. Valid values:</p>
          * <ul>
-         * <li><strong>System</strong>: system policy.</li>
-         * <li><strong>Custom</strong>: user-defined policy.</li>
+         * <li><strong>System</strong>: system policy</li>
+         * <li><strong>Custom</strong>: custom policy</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class ListAppPoliciesForIdentityResponseBody extends TeaModel {
          * <p>The policy value.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>{&quot;Version&quot;:1,&quot;Statement&quot;:[{&quot;Action&quot;:&quot;<em>&quot;,&quot;Resource&quot;:&quot;dnh:</em>&quot;,&quot;Effect&quot;:&quot;Vvxge&quot;}]}</p>
          */
         @NameInMap("PolicyValue")
         public String policyValue;

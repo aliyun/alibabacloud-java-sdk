@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AttachAppPolicyToIdentityResponseBody extends TeaModel {
     /**
-     * <p>The Policy Name of the failed policy.</p>
+     * <p>The failed policy names.</p>
      */
     @NameInMap("FailedPolicyNames")
     public java.util.List<String> failedPolicyNames;

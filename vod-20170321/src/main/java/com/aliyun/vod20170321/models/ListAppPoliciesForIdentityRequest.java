@@ -16,8 +16,8 @@ public class ListAppPoliciesForIdentityRequest extends TeaModel {
     /**
      * <p>The identity name.</p>
      * <ul>
-     * <li>If IdentityType is set to RamUser, specify the Resource Access Management (RAM) user ID.</li>
-     * <li>If IdentityType is set to RamRole, specify the role name.</li>
+     * <li>If the type is RamUser, specify the RAM user ID.</li>
+     * <li>If the type is RamRole, specify the role name.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,8 +29,8 @@ public class ListAppPoliciesForIdentityRequest extends TeaModel {
     /**
      * <p>The identity type. Valid values:</p>
      * <ul>
-     * <li><strong>RamUser</strong>: Resource Access Management (RAM) user.</li>
-     * <li><strong>RamRole</strong>: RAM role.</li>
+     * <li><strong>RamUser</strong>: RAM user</li>
+     * <li><strong>RamRole</strong>: RAM role</li>
      * </ul>
      * 
      * <strong>example:</strong>

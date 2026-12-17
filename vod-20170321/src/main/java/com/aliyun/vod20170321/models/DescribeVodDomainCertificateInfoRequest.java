@@ -14,6 +14,12 @@ public class DescribeVodDomainCertificateInfoRequest extends TeaModel {
     @NameInMap("DomainName")
     public String domainName;
 
+    /**
+     * <p>The internal version control parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>15682584300</p>
+     */
     @NameInMap("HeraApiAutoVersion")
     public String heraApiAutoVersion;
 

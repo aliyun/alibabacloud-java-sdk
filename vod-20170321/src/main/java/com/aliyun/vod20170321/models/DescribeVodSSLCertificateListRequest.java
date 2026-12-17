@@ -26,7 +26,7 @@ public class DescribeVodSSLCertificateListRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The page size. Valid values: any integer from 1 to 1000.</p>
+     * <p>The number of entries per page. Valid values: any integer from 1 to 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class DescribeVodSSLCertificateListRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The certificate name for fuzzy match.</p>
+     * <p>The keyword for fuzzy match of certificate names.</p>
      * 
      * <strong>example:</strong>
      * <p>certabc</p>

@@ -361,16 +361,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
      * <ul>
-     * <li>The <code>Name</code> parameter is required and must pass the <code>COMPLEX_STRING_SPACE_ALLOWED</code> format validation.</li>
-     * <li>Other parameters are optional, but if provided, they must meet the corresponding format requirements.</li>
-     * <li>The encryption type <code>EncryptType</code> supports a combination of multiple encryption methods. For more information, see the valid values.</li>
-     * <li>When HLS encryption is used, <code>EncryptConfig</code> must include information such as <code>DecryptKeyUri</code>, <code>KeyServiceType</code>, <code>CipherText</code>, and <code>MasterKeyId</code>.</li>
+     * <li>The <strong>Name</strong> parameter is required. It must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.</li>
+     * <li><strong>Templates</strong> is a list of track template configurations. You can specify up to three templates, and the <strong>Type</strong> values must be unique. If a track type (Video, Audio, or Subtitle) is not specified, a placeholder item in the disabled state is automatically added.</li>
+     * <li>Video and Audio tracks are matched with preset templates based on <strong>Definition</strong> and <strong>Container.Format</strong> (default: m3u8). If no match is found, a custom transcoding template for the MediaConvert pipeline is created. Subtitle tracks always reference preset templates.</li>
+     * <li>After the template is created, a template ID is returned. You can call the GetManifestEditTemplate operation to query the template or use the SubmitEditMediaManifestJob operation to consume the template.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on the template.</p>
+     * <p>Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on fixed template settings.</p>
      * 
      * @param request AddManifestEditTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -406,16 +405,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
      * <ul>
-     * <li>The <code>Name</code> parameter is required and must pass the <code>COMPLEX_STRING_SPACE_ALLOWED</code> format validation.</li>
-     * <li>Other parameters are optional, but if provided, they must meet the corresponding format requirements.</li>
-     * <li>The encryption type <code>EncryptType</code> supports a combination of multiple encryption methods. For more information, see the valid values.</li>
-     * <li>When HLS encryption is used, <code>EncryptConfig</code> must include information such as <code>DecryptKeyUri</code>, <code>KeyServiceType</code>, <code>CipherText</code>, and <code>MasterKeyId</code>.</li>
+     * <li>The <strong>Name</strong> parameter is required. It must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.</li>
+     * <li><strong>Templates</strong> is a list of track template configurations. You can specify up to three templates, and the <strong>Type</strong> values must be unique. If a track type (Video, Audio, or Subtitle) is not specified, a placeholder item in the disabled state is automatically added.</li>
+     * <li>Video and Audio tracks are matched with preset templates based on <strong>Definition</strong> and <strong>Container.Format</strong> (default: m3u8). If no match is found, a custom transcoding template for the MediaConvert pipeline is created. Subtitle tracks always reference preset templates.</li>
+     * <li>After the template is created, a template ID is returned. You can call the GetManifestEditTemplate operation to query the template or use the SubmitEditMediaManifestJob operation to consume the template.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on the template.</p>
+     * <p>Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on fixed template settings.</p>
      * 
      * @param request AddManifestEditTemplateRequest
      * @return AddManifestEditTemplateResponse
@@ -423,6 +421,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public AddManifestEditTemplateResponse addManifestEditTemplate(AddManifestEditTemplateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.addManifestEditTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Specify <strong>Name</strong> to create a new transcoding template group. Specify <strong>TranscodeTemplateGroupId</strong> to append transcoding template configurations to the specified transcoding template group. The total number of existing and new templates cannot exceed 20.</li>
+     * <li><strong>GroupConfig</strong> is not supported in append mode. To modify group-level configurations, call the UpdateMediaConvertTemplateGroup operation.</li>
+     * <li>Creating a transcoding template group requires a valid and available storage address. If no available storage address exists, template creation fails. You can activate the <strong>VOD system bucket</strong> to obtain an available storage address by navigating to <strong>ApsaraVideo VOD console &gt; Configuration Management &gt; Media Asset Management Settings &gt; Storage Management</strong>.</li>
+     * <li>The queries per second (QPS) limit per user is 5. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a MediaConvert transcoding template group, or appends transcoding template configurations to an existing MediaConvert transcoding template group.</p>
+     * 
+     * @param request AddMediaConvertTemplateGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddMediaConvertTemplateGroupResponse
+     */
+    public AddMediaConvertTemplateGroupResponse addMediaConvertTemplateGroupWithOptions(AddMediaConvertTemplateGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
+            query.put("AppId", request.appId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupConfig)) {
+            query.put("GroupConfig", request.groupConfig);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transcodeTemplateGroupId)) {
+            query.put("TranscodeTemplateGroupId", request.transcodeTemplateGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transcodeTemplateList)) {
+            query.put("TranscodeTemplateList", request.transcodeTemplateList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddMediaConvertTemplateGroup"),
+            new TeaPair("version", "2017-03-21"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddMediaConvertTemplateGroupResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Specify <strong>Name</strong> to create a new transcoding template group. Specify <strong>TranscodeTemplateGroupId</strong> to append transcoding template configurations to the specified transcoding template group. The total number of existing and new templates cannot exceed 20.</li>
+     * <li><strong>GroupConfig</strong> is not supported in append mode. To modify group-level configurations, call the UpdateMediaConvertTemplateGroup operation.</li>
+     * <li>Creating a transcoding template group requires a valid and available storage address. If no available storage address exists, template creation fails. You can activate the <strong>VOD system bucket</strong> to obtain an available storage address by navigating to <strong>ApsaraVideo VOD console &gt; Configuration Management &gt; Media Asset Management Settings &gt; Storage Management</strong>.</li>
+     * <li>The queries per second (QPS) limit per user is 5. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a MediaConvert transcoding template group, or appends transcoding template configurations to an existing MediaConvert transcoding template group.</p>
+     * 
+     * @param request AddMediaConvertTemplateGroupRequest
+     * @return AddMediaConvertTemplateGroupResponse
+     */
+    public AddMediaConvertTemplateGroupResponse addMediaConvertTemplateGroup(AddMediaConvertTemplateGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addMediaConvertTemplateGroupWithOptions(request, runtime);
     }
 
     /**
@@ -803,16 +877,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice:  You can grant a maximum of 10 application permissions to each Resource Access Management (RAM) user or RAM role.
-     * Notice:  You must have application administrator permissions to invoke this operation. We recommend that you use your Alibaba Cloud account to invoke this operation for the first time.</p>
-     * </blockquote>
+     * <p><notice>Each Resource Access Management (RAM) user or RAM role can be granted a maximum of 10 application permissions.</notice>
+     * <notice>To invoke this operation, you must have application administrator permissions. For the first invocation, use the Alibaba Cloud account.</notice></p>
      * <ul>
      * <li>If the policy name is VODAppAdministratorAccess, AppId is optional. For other policies, AppId is required.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invokes this operation to grant access permissions for ApsaraVideo VOD applications to a specified identity, such as a Resource Access Management (RAM) user or a RAM role.</p>
+     * <p>Invokes this operation to attach ApsaraVideo VOD application access permissions to a specified identity (Resource Access Management (RAM) user or RAM role).</p>
      * 
      * @param request AttachAppPolicyToIdentityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -856,16 +928,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <blockquote>
-     * <p>Notice:  You can grant a maximum of 10 application permissions to each Resource Access Management (RAM) user or RAM role.
-     * Notice:  You must have application administrator permissions to invoke this operation. We recommend that you use your Alibaba Cloud account to invoke this operation for the first time.</p>
-     * </blockquote>
+     * <p><notice>Each Resource Access Management (RAM) user or RAM role can be granted a maximum of 10 application permissions.</notice>
+     * <notice>To invoke this operation, you must have application administrator permissions. For the first invocation, use the Alibaba Cloud account.</notice></p>
      * <ul>
      * <li>If the policy name is VODAppAdministratorAccess, AppId is optional. For other policies, AppId is required.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invokes this operation to grant access permissions for ApsaraVideo VOD applications to a specified identity, such as a Resource Access Management (RAM) user or a RAM role.</p>
+     * <p>Invokes this operation to attach ApsaraVideo VOD application access permissions to a specified identity (Resource Access Management (RAM) user or RAM role).</p>
      * 
      * @param request AttachAppPolicyToIdentityRequest
      * @return AttachAppPolicyToIdentityResponse
@@ -879,11 +949,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>You can retrieve the information of up to 20 audio and video files at a time.</li>
-     * <li>After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure <a href="https://help.aliyun.com/document_detail/55627.html">event notifications</a> for <a href="https://help.aliyun.com/document_detail/99935.html">Audio and Video Analysis Completed</a>. After receiving the <a href="https://help.aliyun.com/document_detail/99935.html">Audio and Video Analysis Completed</a> event notification, call this operation to retrieve the audio and video information.</li>
+     * <li>After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure <a href="https://help.aliyun.com/document_detail/55627.html">event notifications</a> for <a href="https://help.aliyun.com/document_detail/99935.html">audio and video analysis completion</a>. After you receive the event notification for <a href="https://help.aliyun.com/document_detail/99935.html">audio and video analysis completion</a>, call this operation to retrieve the audio and video information.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the basic information and source file information of media assets in batches.</p>
+     * <p>Retrieves the basic information and source file information of media assets.</p>
      * 
      * @param request BatchGetMediaInfosRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -921,11 +991,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>You can retrieve the information of up to 20 audio and video files at a time.</li>
-     * <li>After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure <a href="https://help.aliyun.com/document_detail/55627.html">event notifications</a> for <a href="https://help.aliyun.com/document_detail/99935.html">Audio and Video Analysis Completed</a>. After receiving the <a href="https://help.aliyun.com/document_detail/99935.html">Audio and Video Analysis Completed</a> event notification, call this operation to retrieve the audio and video information.</li>
+     * <li>After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure <a href="https://help.aliyun.com/document_detail/55627.html">event notifications</a> for <a href="https://help.aliyun.com/document_detail/99935.html">audio and video analysis completion</a>. After you receive the event notification for <a href="https://help.aliyun.com/document_detail/99935.html">audio and video analysis completion</a>, call this operation to retrieve the audio and video information.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the basic information and source file information of media assets in batches.</p>
+     * <p>Retrieves the basic information and source file information of media assets.</p>
      * 
      * @param request BatchGetMediaInfosRequest
      * @return BatchGetMediaInfosResponse
@@ -2313,7 +2383,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>After deletion, the template and its track configurations cannot be recovered. Submitted jobs are not affected, but resubmitting a SubmitEditMediaManifestJob job with the deleted template ID will fail.</li>
-     * <li>The custom transcoding template configurations associated with the template in the MediaConvert pipeline will also be cleared (preset templates are not affected).</li>
+     * <li>The custom transcoding template configurations associated with the MediaConvert pipeline of the template are also cleared (preset templates are not affected).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2351,7 +2421,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>After deletion, the template and its track configurations cannot be recovered. Submitted jobs are not affected, but resubmitting a SubmitEditMediaManifestJob job with the deleted template ID will fail.</li>
-     * <li>The custom transcoding template configurations associated with the template in the MediaConvert pipeline will also be cleared (preset templates are not affected).</li>
+     * <li>The custom transcoding template configurations associated with the MediaConvert pipeline of the template are also cleared (preset templates are not affected).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2363,6 +2433,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteManifestEditTemplateResponse deleteManifestEditTemplate(DeleteManifestEditTemplateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteManifestEditTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>If <strong>ForceDelGroup</strong> is set to <strong>true</strong> (default), the entire transcoding template group is deleted. If it is set to <strong>false</strong>, you must specify the transcoding templates to delete by using <strong>TranscodeTemplateIdList</strong>.</li>
+     * <li>When deleting templates one by one, you cannot delete the last transcoding template in the group. To delete the entire template group, use the default value of ForceDelGroup.</li>
+     * <li>The deletion request returns a synchronous response, and template cleanup on the MediaConvert side is performed asynchronously.</li>
+     * <li>The per-user QPS limit is 5. Exceeding this limit triggers throttling, which may affect your services. Call this operation at a reasonable frequency.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a MediaConvert transcoding template group, or deletes specified transcoding templates in a template group.</p>
+     * 
+     * @param request DeleteMediaConvertTemplateGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteMediaConvertTemplateGroupResponse
+     */
+    public DeleteMediaConvertTemplateGroupResponse deleteMediaConvertTemplateGroupWithOptions(DeleteMediaConvertTemplateGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.forceDelGroup)) {
+            query.put("ForceDelGroup", request.forceDelGroup);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transcodeTemplateGroupId)) {
+            query.put("TranscodeTemplateGroupId", request.transcodeTemplateGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transcodeTemplateIdList)) {
+            query.put("TranscodeTemplateIdList", request.transcodeTemplateIdList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteMediaConvertTemplateGroup"),
+            new TeaPair("version", "2017-03-21"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteMediaConvertTemplateGroupResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>If <strong>ForceDelGroup</strong> is set to <strong>true</strong> (default), the entire transcoding template group is deleted. If it is set to <strong>false</strong>, you must specify the transcoding templates to delete by using <strong>TranscodeTemplateIdList</strong>.</li>
+     * <li>When deleting templates one by one, you cannot delete the last transcoding template in the group. To delete the entire template group, use the default value of ForceDelGroup.</li>
+     * <li>The deletion request returns a synchronous response, and template cleanup on the MediaConvert side is performed asynchronously.</li>
+     * <li>The per-user QPS limit is 5. Exceeding this limit triggers throttling, which may affect your services. Call this operation at a reasonable frequency.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a MediaConvert transcoding template group, or deletes specified transcoding templates in a template group.</p>
+     * 
+     * @param request DeleteMediaConvertTemplateGroupRequest
+     * @return DeleteMediaConvertTemplateGroupResponse
+     */
+    public DeleteMediaConvertTemplateGroupResponse deleteMediaConvertTemplateGroup(DeleteMediaConvertTemplateGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteMediaConvertTemplateGroupWithOptions(request, runtime);
     }
 
     /**
@@ -3418,11 +3556,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The service endpoint currently supports only <strong>China (Shanghai)</strong>.</li>
+     * <li>Currently, the service endpoint supports only <strong>China (Shanghai)</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the certificate list.</p>
+     * <p>Queries the certificate list information.</p>
      * 
      * @param request DescribeVodCertificateListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3463,11 +3601,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The service endpoint currently supports only <strong>China (Shanghai)</strong>.</li>
+     * <li>Currently, the service endpoint supports only <strong>China (Shanghai)</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the certificate list.</p>
+     * <p>Queries the certificate list information.</p>
      * 
      * @param request DescribeVodCertificateListRequest
      * @return DescribeVodCertificateListResponse
@@ -6527,10 +6665,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation currently supports only the <strong>China (Shanghai)</strong> region.</p>
+     * <p>This operation is currently supported only in the <strong>China (Shanghai)</strong> region.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries certificate list information by domain name.</p>
+     * <p>Queries the certificate list by domain name.</p>
      * 
      * @param request DescribeVodSSLCertificateListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6582,10 +6720,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation currently supports only the <strong>China (Shanghai)</strong> region.</p>
+     * <p>This operation is currently supported only in the <strong>China (Shanghai)</strong> region.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries certificate list information by domain name.</p>
+     * <p>Queries the certificate list by domain name.</p>
      * 
      * @param request DescribeVodSSLCertificateListRequest
      * @return DescribeVodSSLCertificateListResponse
@@ -7191,11 +7329,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>To use the secure download feature, you must first enable the download feature and set the download method to secure download in the ApsaraVideo VOD console. For more information, see <a href="https://help.aliyun.com/document_detail/86107.html">Download settings</a>.</li>
-     * <li>After generating a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see <a href="https://help.aliyun.com/document_detail/124735.html">Secure download</a>.</li>
+     * <li>After you generate a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see <a href="https://help.aliyun.com/document_detail/124735.html">Secure download</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos with a key file when they are downloaded to a local device. This ensures that the videos can only be decrypted and played by using the key file generated by a pre-bound unique app, which effectively protects video content and prevents downloaded videos from being maliciously played or distributed.</p>
+     * <p>Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos downloaded to local devices by using a key file. This ensures that the videos can only be decrypted and played by the uniquely bound app. This effectively protects video content and prevents downloaded videos from being maliciously played or distributed.</p>
      * 
      * @param request GenerateDownloadSecretKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7245,11 +7383,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>To use the secure download feature, you must first enable the download feature and set the download method to secure download in the ApsaraVideo VOD console. For more information, see <a href="https://help.aliyun.com/document_detail/86107.html">Download settings</a>.</li>
-     * <li>After generating a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see <a href="https://help.aliyun.com/document_detail/124735.html">Secure download</a>.</li>
+     * <li>After you generate a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see <a href="https://help.aliyun.com/document_detail/124735.html">Secure download</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos with a key file when they are downloaded to a local device. This ensures that the videos can only be decrypted and played by using the key file generated by a pre-bound unique app, which effectively protects video content and prevents downloaded videos from being maliciously played or distributed.</p>
+     * <p>Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos downloaded to local devices by using a key file. This ensures that the videos can only be decrypted and played by the uniquely bound app. This effectively protects video content and prevents downloaded videos from being maliciously played or distributed.</p>
      * 
      * @param request GenerateDownloadSecretKeyRequest
      * @return GenerateDownloadSecretKeyResponse
@@ -7394,11 +7532,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
      * <li>This operation is supported only in the Singapore region.</li>
-     * <li>Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. They are automatically deleted after two weeks.</li>
+     * <li>Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. After two weeks, they are automatically deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query the job information in real time.</p>
+     * <p>Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query job information in real time.</p>
      * 
      * @param request GetAIMediaAuditJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7433,11 +7571,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
      * <li>This operation is supported only in the Singapore region.</li>
-     * <li>Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. They are automatically deleted after two weeks.</li>
+     * <li>Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. After two weeks, they are automatically deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query the job information in real time.</p>
+     * <p>Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query job information in real time.</p>
      * 
      * @param request GetAIMediaAuditJobRequest
      * @return GetAIMediaAuditJobResponse
@@ -8127,7 +8265,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During the editing process, materials can be added to the timeline, but they are not necessarily fully used.</p>
+     * <p>During video editing, materials can be added to the timeline but may not be fully used.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of materials to be edited in an online editing project.</p>
@@ -8186,7 +8324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During the editing process, materials can be added to the timeline, but they are not necessarily fully used.</p>
+     * <p>During video editing, materials can be added to the timeline but may not be fully used.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of materials to be edited in an online editing project.</p>
@@ -8525,7 +8663,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Usage notes</h3>
      * <p>This operation is supported only in the Singapore region.</p>
      * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit per user for this operation is 20. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342790.html">QPS limits</a>.</p>
+     * <p>The QPS limit per user is 20 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342790.html">QPS limits</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the summary of automated review results.</p>
@@ -8564,7 +8702,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Usage notes</h3>
      * <p>This operation is supported only in the Singapore region.</p>
      * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit per user for this operation is 20. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342790.html">QPS limits</a>.</p>
+     * <p>The QPS limit per user is 20 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate. For more information, see <a href="https://help.aliyun.com/document_detail/342790.html">QPS limits</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the summary of automated review results.</p>
@@ -8697,6 +8835,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetMediaAuditResultTimelineResponse getMediaAuditResultTimeline(GetMediaAuditResultTimelineRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getMediaAuditResultTimelineWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This operation only supports querying custom transcoding template groups of the MC link created by calling AddMediaConvertTemplateGroup. If the queried template group does not exist or does not belong to the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.</li>
+     * <li>The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the configuration details of a specified MediaConvert (MC) transcoding template group, including the group information and the list of transcoding templates.</p>
+     * 
+     * @param request GetMediaConvertTemplateGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetMediaConvertTemplateGroupResponse
+     */
+    public GetMediaConvertTemplateGroupResponse getMediaConvertTemplateGroupWithOptions(GetMediaConvertTemplateGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.transcodeTemplateGroupId)) {
+            query.put("TranscodeTemplateGroupId", request.transcodeTemplateGroupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetMediaConvertTemplateGroup"),
+            new TeaPair("version", "2017-03-21"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetMediaConvertTemplateGroupResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This operation only supports querying custom transcoding template groups of the MC link created by calling AddMediaConvertTemplateGroup. If the queried template group does not exist or does not belong to the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.</li>
+     * <li>The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the configuration details of a specified MediaConvert (MC) transcoding template group, including the group information and the list of transcoding templates.</p>
+     * 
+     * @param request GetMediaConvertTemplateGroupRequest
+     * @return GetMediaConvertTemplateGroupResponse
+     */
+    public GetMediaConvertTemplateGroupResponse getMediaConvertTemplateGroup(GetMediaConvertTemplateGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getMediaConvertTemplateGroupWithOptions(request, runtime);
     }
 
     /**
@@ -10038,11 +10232,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>IdentityType</strong> and <strong>IdentityName</strong> parameters take effect only when the caller invokes this operation with administrator permissions. Otherwise, only the application access policies granted to the current account identity are returned.</li>
+     * <li>The <strong>IdentityType</strong> and <strong>IdentityName</strong> parameters are valid only when the API operation is invoked by an account identity with administrator permissions. Otherwise, only the application access policy granted to the current account identity is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invokes this operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).</p>
+     * <p>Invokes this API operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).</p>
      * 
      * @param request ListAppPoliciesForIdentityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10083,11 +10277,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>IdentityType</strong> and <strong>IdentityName</strong> parameters take effect only when the caller invokes this operation with administrator permissions. Otherwise, only the application access policies granted to the current account identity are returned.</li>
+     * <li>The <strong>IdentityType</strong> and <strong>IdentityName</strong> parameters are valid only when the API operation is invoked by an account identity with administrator permissions. Otherwise, only the application access policy granted to the current account identity is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invokes this operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).</p>
+     * <p>Invokes this API operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).</p>
      * 
      * @param request ListAppPoliciesForIdentityRequest
      * @return ListAppPoliciesForIdentityResponse
@@ -10271,10 +10465,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can retrieve up to 5,000 records that match the specified filter conditions.</p>
+     * <p>You can retrieve up to 5,000 records that meet the specified filter conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of Live to VOD videos.</p>
+     * <p>Queries the list of Live to VOD videos.</p>
      * 
      * @param request ListLiveRecordVideoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10334,10 +10528,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can retrieve up to 5,000 records that match the specified filter conditions.</p>
+     * <p>You can retrieve up to 5,000 records that meet the specified filter conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of Live to VOD videos.</p>
+     * <p>Queries the list of Live to VOD videos.</p>
      * 
      * @param request ListLiveRecordVideoRequest
      * @return ListLiveRecordVideoResponse
@@ -10349,7 +10543,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the created ManifestEdit track orchestration templates by paging.</p>
+     * <p>Invokes this API to perform a paged query on the list of created ManifestEdit track orchestration templates.</p>
      * 
      * @param request ListManifestEditTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10385,7 +10579,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the created ManifestEdit track orchestration templates by paging.</p>
+     * <p>Invokes this API to perform a paged query on the list of created ManifestEdit track orchestration templates.</p>
      * 
      * @param request ListManifestEditTemplateRequest
      * @return ListManifestEditTemplateResponse
@@ -10393,6 +10587,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListManifestEditTemplateResponse listManifestEditTemplate(ListManifestEditTemplateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listManifestEditTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Returns only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (you can specify an application). Preset template groups are not included.</li>
+     * <li>Results are sorted in ascending order by creation time. Pagination is implemented by using MaxResults and NextToken.</li>
+     * <li>The queries per second (QPS) limit for a single user is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of custom transcoding template groups in the MediaConvert (MC) pipeline by using paging.</p>
+     * 
+     * @param request ListMediaConvertTemplateGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListMediaConvertTemplateGroupResponse
+     */
+    public ListMediaConvertTemplateGroupResponse listMediaConvertTemplateGroupWithOptions(ListMediaConvertTemplateGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListMediaConvertTemplateGroup"),
+            new TeaPair("version", "2017-03-21"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListMediaConvertTemplateGroupResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Returns only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (you can specify an application). Preset template groups are not included.</li>
+     * <li>Results are sorted in ascending order by creation time. Pagination is implemented by using MaxResults and NextToken.</li>
+     * <li>The queries per second (QPS) limit for a single user is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of custom transcoding template groups in the MediaConvert (MC) pipeline by using paging.</p>
+     * 
+     * @param request ListMediaConvertTemplateGroupRequest
+     * @return ListMediaConvertTemplateGroupResponse
+     */
+    public ListMediaConvertTemplateGroupResponse listMediaConvertTemplateGroup(ListMediaConvertTemplateGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listMediaConvertTemplateGroupWithOptions(request, runtime);
     }
 
     /**
@@ -11777,7 +12033,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the default transcoding template group configuration.</p>
+     * <p>Sets the default transcoding template configuration.</p>
      * 
      * @param request SetDefaultTranscodeTemplateGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11786,6 +12042,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SetDefaultTranscodeTemplateGroupResponse setDefaultTranscodeTemplateGroupWithOptions(SetDefaultTranscodeTemplateGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
+            query.put("AppId", request.appId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.transcodeTemplateGroupId)) {
             query.put("TranscodeTemplateGroupId", request.transcodeTemplateGroupId);
         }
@@ -11809,7 +12069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the default transcoding template group configuration.</p>
+     * <p>Sets the default transcoding template configuration.</p>
      * 
      * @param request SetDefaultTranscodeTemplateGroupRequest
      * @return SetDefaultTranscodeTemplateGroupResponse
@@ -12016,11 +12276,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Currently, the service address supports only <strong>China (Shanghai)</strong>.</li>
+     * <li>The service endpoint is currently supported only in <strong>China (Shanghai)</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Configures whether the certificate feature is enabled for a specified domain name and modifies certificate information.</p>
+     * <p>Sets the status of the certificate feature for a domain name and updates the certificate information.</p>
      * 
      * @param request SetVodDomainCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12077,11 +12337,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Currently, the service address supports only <strong>China (Shanghai)</strong>.</li>
+     * <li>The service endpoint is currently supported only in <strong>China (Shanghai)</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Configures whether the certificate feature is enabled for a specified domain name and modifies certificate information.</p>
+     * <p>Sets the status of the certificate feature for a domain name and updates the certificate information.</p>
      * 
      * @param request SetVodDomainCertificateRequest
      * @return SetVodDomainCertificateResponse
@@ -12094,13 +12354,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation is currently supported only in the <strong>China (Shanghai)</strong> region.</li>
+     * <li>This operation is supported only in the <strong>China (Shanghai)</strong> region.</li>
      * <li>Rate limit per user: 30 calls per second.</li>
      * <li>Request method: POST.</li>
+     * <li>The DomainName parameter must be set to an accelerated domain name that is added to ApsaraVideo VOD within the current account. You can call the <a href="~~DescribeVodUserDomains~~">DescribeVodUserDomains</a> operation to query the domain name. If the domain name is not added, you must call the <a href="~~AddVodDomain~~">AddVodDomain</a> operation to add the domain name first. Before you add the domain name, you must complete the ICP filing and verify the ownership of the domain name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the certificate feature for a domain name and updates the certificate information.</p>
+     * <p>Sets whether to enable the certificate feature for a domain name and updates the certificate information.</p>
      * 
      * @param request SetVodDomainSSLCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12173,13 +12434,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation is currently supported only in the <strong>China (Shanghai)</strong> region.</li>
+     * <li>This operation is supported only in the <strong>China (Shanghai)</strong> region.</li>
      * <li>Rate limit per user: 30 calls per second.</li>
      * <li>Request method: POST.</li>
+     * <li>The DomainName parameter must be set to an accelerated domain name that is added to ApsaraVideo VOD within the current account. You can call the <a href="~~DescribeVodUserDomains~~">DescribeVodUserDomains</a> operation to query the domain name. If the domain name is not added, you must call the <a href="~~AddVodDomain~~">AddVodDomain</a> operation to add the domain name first. Before you add the domain name, you must complete the ICP filing and verify the ownership of the domain name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the certificate feature for a domain name and updates the certificate information.</p>
+     * <p>Sets whether to enable the certificate feature for a domain name and updates the certificate information.</p>
      * 
      * @param request SetVodDomainSSLCertificateRequest
      * @return SetVodDomainSSLCertificateResponse
@@ -12192,15 +12454,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you use this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;see <a href="~~188310#section-g7l-s3o-9ng~~">Automated review billing</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
-     * <li>&lt;props=&quot;china&quot;&gt;This operation is supported only in the <strong>China (Shanghai), China (Beijing), and Singapore</strong> regions.&lt;props=&quot;intl&quot;&gt;This operation is supported only in the Singapore region.</li>
-     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a task, the task ID is returned. At this point, the task is not complete and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review job</a> to query the task status.</li>
-     * <li>The size of a single image cannot exceed 20 MB. The height or width cannot exceed 30,000 px. The total number of pixels cannot exceed 250 million px.</li>
-     * <li>(Recommended) The image resolution is at least 256 × 256 px. A lower resolution may affect the review results.</li>
+     * <li><strong>Before calling this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;refer to <a href="~~188310#section-g7l-s3o-9ng~~">Billing of automated review</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
+     * <li>&lt;props=&quot;china&quot;&gt;This operation is currently supported only in the <strong>China (Shanghai), China (Beijing), and Singapore</strong> regions.&lt;props=&quot;intl&quot;&gt;This operation is supported only in the Singapore region.</li>
+     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After a task is submitted, a task ID is returned. The task is not yet completed and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review tasks</a> operation to query the task status.</li>
+     * <li>The size of a single image cannot exceed 20 MB, the height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million.</li>
+     * <li>(Recommended) The image resolution is at least 256 × 256 pixels. A lower resolution may affect the review results.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits an automated review task for an image. The task is asynchronously executed after it is submitted. The task may not be complete when the response is returned.</p>
+     * <p>Submits an automated review task for an image. The task runs asynchronously after submission, and may not be completed when the API returns a response.</p>
      * 
      * @param request SubmitAIImageAuditJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12269,15 +12531,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you use this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;see <a href="~~188310#section-g7l-s3o-9ng~~">Automated review billing</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
-     * <li>&lt;props=&quot;china&quot;&gt;This operation is supported only in the <strong>China (Shanghai), China (Beijing), and Singapore</strong> regions.&lt;props=&quot;intl&quot;&gt;This operation is supported only in the Singapore region.</li>
-     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a task, the task ID is returned. At this point, the task is not complete and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review job</a> to query the task status.</li>
-     * <li>The size of a single image cannot exceed 20 MB. The height or width cannot exceed 30,000 px. The total number of pixels cannot exceed 250 million px.</li>
-     * <li>(Recommended) The image resolution is at least 256 × 256 px. A lower resolution may affect the review results.</li>
+     * <li><strong>Before calling this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;refer to <a href="~~188310#section-g7l-s3o-9ng~~">Billing of automated review</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
+     * <li>&lt;props=&quot;china&quot;&gt;This operation is currently supported only in the <strong>China (Shanghai), China (Beijing), and Singapore</strong> regions.&lt;props=&quot;intl&quot;&gt;This operation is supported only in the Singapore region.</li>
+     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After a task is submitted, a task ID is returned. The task is not yet completed and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review tasks</a> operation to query the task status.</li>
+     * <li>The size of a single image cannot exceed 20 MB, the height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million.</li>
+     * <li>(Recommended) The image resolution is at least 256 × 256 pixels. A lower resolution may affect the review results.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits an automated review task for an image. The task is asynchronously executed after it is submitted. The task may not be complete when the response is returned.</p>
+     * <p>Submits an automated review task for an image. The task runs asynchronously after submission, and may not be completed when the API returns a response.</p>
      * 
      * @param request SubmitAIImageAuditJobRequest
      * @return SubmitAIImageAuditJobResponse
@@ -12464,15 +12726,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before using this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;refer to <a href="~~188310#section-g7l-s3o-9ng~~">Automated review billing</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
-     * <li>This operation currently supports only the <strong>Shanghai</strong>, <strong>Beijing</strong>, and <strong>Singapore</strong> regions.</li>
-     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review job</a> to query the task status.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;refer to <a href="~~188310#section-g7l-s3o-9ng~~">Automated review billing</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
+     * <li>This operation is currently supported only in the <strong>China (Shanghai)</strong>, <strong>China (Beijing)</strong>, and <strong>Singapore</strong> regions.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is notified through a callback. You can also call the <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review jobs</a> operation to actively query the job status.</li>
      * <li>For the development guide on submitting automated review jobs, refer to <a href="https://help.aliyun.com/document_detail/101148.html">Automated review</a>.</li>
-     * <li>After an automated review job is complete, the image resources generated during the job are retained for free for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The images are automatically deleted after two weeks.</li>
+     * <li>After an automated review job is completed, the image resources generated during the job are retained free of charge for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The resources are automatically deleted after two weeks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits an automated review job for audio and video files. The job is executed asynchronously after submission, and the job may not be complete when the response is returned.</p>
+     * <p>Submits an automated review job for audio and video files. The job is executed asynchronously after a successful submission, and the job may not be completed when the API response is returned.</p>
      * 
      * @param request SubmitAIMediaAuditJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12537,15 +12799,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before using this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;refer to <a href="~~188310#section-g7l-s3o-9ng~~">Automated review billing</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
-     * <li>This operation currently supports only the <strong>Shanghai</strong>, <strong>Beijing</strong>, and <strong>Singapore</strong> regions.</li>
-     * <li>This is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review job</a> to query the task status.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, &lt;props=&quot;china&quot;&gt;refer to <a href="~~188310#section-g7l-s3o-9ng~~">Automated review billing</a>.&lt;props=&quot;intl&quot;&gt;submit a ticket or contact your Alibaba Cloud account manager.</strong></li>
+     * <li>This operation is currently supported only in the <strong>China (Shanghai)</strong>, <strong>China (Beijing)</strong>, and <strong>Singapore</strong> regions.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is notified through a callback. You can also call the <a href="https://help.aliyun.com/document_detail/454959.html">Query automated review jobs</a> operation to actively query the job status.</li>
      * <li>For the development guide on submitting automated review jobs, refer to <a href="https://help.aliyun.com/document_detail/101148.html">Automated review</a>.</li>
-     * <li>After an automated review job is complete, the image resources generated during the job are retained for free for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The images are automatically deleted after two weeks.</li>
+     * <li>After an automated review job is completed, the image resources generated during the job are retained free of charge for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The resources are automatically deleted after two weeks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits an automated review job for audio and video files. The job is executed asynchronously after submission, and the job may not be complete when the response is returned.</p>
+     * <p>Submits an automated review job for audio and video files. The job is executed asynchronously after a successful submission, and the job may not be completed when the API response is returned.</p>
      * 
      * @param request SubmitAIMediaAuditJobRequest
      * @return SubmitAIMediaAuditJobResponse
@@ -12720,11 +12982,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation incrementally edits the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.</li>
-     * <li><code>VideoId</code> and <code>JobId</code> are required parameters used for authentication isolation and consistency verification.</li>
+     * <li><code>VideoId</code> and <code>JobId</code> are required parameters for authentication isolation and consistency verification.</li>
      * <li>You can specify <code>TemplateId</code> to apply a predefined manifest editing template.</li>
-     * <li>This operation supports appending, removing, and replacing audio, subtitle, and video tracks.</li>
-     * <li>The <code>OutputConfig</code> parameter specifies the storage location of the edited manifest.</li>
-     * <li>You can pass custom data in <code>UserData</code> as pass-through information.</li>
+     * <li>Adding, removing, and replacing audio, subtitle, and video tracks are supported.</li>
+     * <li>The output configuration <code>OutputConfig</code> specifies the storage location of the edited manifest.</li>
+     * <li>You can pass custom data <code>UserData</code> as pass-through information.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12795,11 +13057,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation incrementally edits the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.</li>
-     * <li><code>VideoId</code> and <code>JobId</code> are required parameters used for authentication isolation and consistency verification.</li>
+     * <li><code>VideoId</code> and <code>JobId</code> are required parameters for authentication isolation and consistency verification.</li>
      * <li>You can specify <code>TemplateId</code> to apply a predefined manifest editing template.</li>
-     * <li>This operation supports appending, removing, and replacing audio, subtitle, and video tracks.</li>
-     * <li>The <code>OutputConfig</code> parameter specifies the storage location of the edited manifest.</li>
-     * <li>You can pass custom data in <code>UserData</code> as pass-through information.</li>
+     * <li>Adding, removing, and replacing audio, subtitle, and video tracks are supported.</li>
+     * <li>The output configuration <code>OutputConfig</code> specifies the storage location of the edited manifest.</li>
+     * <li>You can pass custom data <code>UserData</code> as pass-through information.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13150,13 +13412,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, automated review, and other services. For more information about billing, see <a href="https://help.aliyun.com/document_detail/188307.html">Billing overview of ApsaraVideo VOD</a>.</strong></li>
-     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2861326.html">Get job details</a> operation to query the job status.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, and automated review. For more information about billing, see <a href="https://help.aliyun.com/document_detail/188307.html">Billing overview of ApsaraVideo VOD</a>.</strong></li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2861326.html">Get job details</a> operation to query the job status.</li>
      * <li>You can call this operation to initiate a workflow processing job for a video. For more information about workflows, see <a href="https://help.aliyun.com/document_detail/115347.html">Workflows</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a VOD workflow for a video.</p>
+     * <p>Initiates an ApsaraVideo VOD workflow for a video.</p>
      * 
      * @param request SubmitWorkflowJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13197,13 +13459,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, automated review, and other services. For more information about billing, see <a href="https://help.aliyun.com/document_detail/188307.html">Billing overview of ApsaraVideo VOD</a>.</strong></li>
-     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2861326.html">Get job details</a> operation to query the job status.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, and automated review. For more information about billing, see <a href="https://help.aliyun.com/document_detail/188307.html">Billing overview of ApsaraVideo VOD</a>.</strong></li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027551.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call the <a href="https://help.aliyun.com/document_detail/2861326.html">Get job details</a> operation to query the job status.</li>
      * <li>You can call this operation to initiate a workflow processing job for a video. For more information about workflows, see <a href="https://help.aliyun.com/document_detail/115347.html">Workflows</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a VOD workflow for a video.</p>
+     * <p>Initiates an ApsaraVideo VOD workflow for a video.</p>
      * 
      * @param request SubmitWorkflowJobRequest
      * @return SubmitWorkflowJobResponse

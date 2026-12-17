@@ -81,7 +81,7 @@ public class SubmitSnapshotJobRequest extends TeaModel {
      * <p>The sprite configuration. If this parameter is not empty, a sprite is generated. For more information about the parameter structure, see <a href="https://help.aliyun.com/document_detail/86952.html">SpriteSnapshotConfig</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;CellWidth\&quot;: 120, \&quot;CellHeight\&quot;: 68, \&quot;Columns\&quot;: 3,\&quot;Lines\&quot;: 10, \&quot;Padding\&quot;: 20, \&quot;Margin\&quot;: 50}</p>
+     * <p>{&quot;CellWidth&quot;: 120, &quot;CellHeight&quot;: 68, &quot;Columns&quot;: 3,&quot;Lines&quot;: 10, &quot;Padding&quot;: 20, &quot;Margin&quot;: 50}</p>
      */
     @NameInMap("SpriteSnapshotConfig")
     public String spriteSnapshotConfig;

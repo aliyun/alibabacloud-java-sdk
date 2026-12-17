@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListLiveRecordVideoRequest extends TeaModel {
     /**
-     * <p>The application name used for recording.</p>
+     * <p>The application name used during recording.</p>
      * 
      * <strong>example:</strong>
      * <p>testApp</p>
@@ -14,7 +14,7 @@ public class ListLiveRecordVideoRequest extends TeaModel {
     public String appName;
 
     /**
-     * <p>The live streaming domain name used for recording.</p>
+     * <p>The live domain name used during recording.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -23,7 +23,7 @@ public class ListLiveRecordVideoRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end time of the recording operation. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+     * <p>The end time of the recording operation, which is when the live program recording ends. The end time must be later than the start time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-01-11T13:00:00Z</p>
@@ -63,7 +63,7 @@ public class ListLiveRecordVideoRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The start time of the recording operation, which is when the live program recording starts. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+     * <p>The start time of the recording operation, which is when the live program recording starts. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-01-11T12:00:00Z</p>
@@ -72,7 +72,7 @@ public class ListLiveRecordVideoRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The name of the live stream used for recording.</p>
+     * <p>The name of the live stream used during recording.</p>
      * 
      * <strong>example:</strong>
      * <p>live-test</p>

@@ -158,7 +158,7 @@ public class DescribeVodSSLCertificateListResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The current page number. The start value is 1. Default value: 1.</p>
+         * <p>The current page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -167,7 +167,7 @@ public class DescribeVodSSLCertificateListResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The page size. Valid values: any integer from 1 to 1000.</p>
+         * <p>The number of entries per page. Valid values: any integer from 1 to 1000.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class AddManifestEditTemplateResponseBody extends TeaModel {
     /**
-     * <p><strong>The request ID.</strong></p>
+     * <p><strong>The ID of the request.</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>req-001</p>
+     * <p>25818875-5F78-4AF6-D7393642CA58****</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -17,7 +17,7 @@ public class AddManifestEditTemplateResponseBody extends TeaModel {
      * <p><strong>The ID of the new template.</strong></p>
      * 
      * <strong>example:</strong>
-     * <p>met-abc123</p>
+     * <p>9c6581d59240de5e258ffa4c71a3e01b</p>
      */
     @NameInMap("TemplateId")
     public String templateId;

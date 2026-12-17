@@ -7,7 +7,7 @@ public class AttachAppPolicyToIdentityRequest extends TeaModel {
     /**
      * <p>The application ID. Default value: <strong>app-1000000</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/113600.html">Multiple applications</a>.</p>
      * <blockquote>
-     * <p>If the policy name is VODAppAdministratorAccess, this parameter is optional. For other policies, this parameter is required.</p>
+     * <p>If the policy name is VODAppAdministratorAccess, this field is optional. For other policies, this field is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class AttachAppPolicyToIdentityRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>635851491083835335</p>
      */
     @NameInMap("IdentityName")
     public String identityName;
@@ -47,9 +47,9 @@ public class AttachAppPolicyToIdentityRequest extends TeaModel {
     /**
      * <p>The policy names. Separate multiple names with commas (,). Currently, only system policies are supported. Valid values:</p>
      * <ul>
-     * <li><strong>VODAppFullAccess</strong>: the permissions to manage and operate all resources under the application.</li>
-     * <li><strong>VODAppReadOnlyAccess</strong>: the read-only permissions on all resources under the application.</li>
-     * <li><strong>VODAppAdministratorAccess</strong>: the application administrator permissions.</li>
+     * <li><strong>VODAppFullAccess</strong>: Permissions to manage and operate all resources in the application.</li>
+     * <li><strong>VODAppReadOnlyAccess</strong>: Read-only permissions for all resources in the application.</li>
+     * <li><strong>VODAppAdministratorAccess</strong>: Application administrator permissions.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

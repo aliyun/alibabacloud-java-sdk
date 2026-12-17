@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class SetDefaultTranscodeTemplateGroupRequest extends TeaModel {
     /**
-     * <p>The transcoding template group ID.</p>
+     * <p>The application ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>app-*</p>
+     */
+    @NameInMap("AppId")
+    public String appId;
+
+    /**
+     * <p>The ID of the transcoding template group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,6 +26,14 @@ public class SetDefaultTranscodeTemplateGroupRequest extends TeaModel {
     public static SetDefaultTranscodeTemplateGroupRequest build(java.util.Map<String, ?> map) throws Exception {
         SetDefaultTranscodeTemplateGroupRequest self = new SetDefaultTranscodeTemplateGroupRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SetDefaultTranscodeTemplateGroupRequest setAppId(String appId) {
+        this.appId = appId;
+        return this;
+    }
+    public String getAppId() {
+        return this.appId;
     }
 
     public SetDefaultTranscodeTemplateGroupRequest setTranscodeTemplateGroupId(String transcodeTemplateGroupId) {

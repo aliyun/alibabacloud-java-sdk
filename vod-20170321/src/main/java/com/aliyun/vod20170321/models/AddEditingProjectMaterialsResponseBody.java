@@ -113,9 +113,9 @@ public class AddEditingProjectMaterialsResponseBody extends TeaModel {
         /**
          * <p>The type of the media asset. Valid values:</p>
          * <ul>
-         * <li><strong>video</strong>: video</li>
-         * <li><strong>audio</strong>: audio-only</li>
-         * <li><strong>image</strong>: image</li>
+         * <li><strong>video</strong>: video.</li>
+         * <li><strong>audio</strong>: audio-only.</li>
+         * <li><strong>image</strong>: image.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -143,22 +143,22 @@ public class AddEditingProjectMaterialsResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The array of snapshot URLs for the media asset.</p>
+         * <p>The URLs of the media asset snapshots.</p>
          */
         @NameInMap("Snapshots")
         public java.util.List<String> snapshots;
 
         /**
-         * <p>The sprite configuration.</p>
+         * <p>The sprite configurations.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>{&quot;pad&quot;:&quot;1&quot;,&quot;color&quot;:&quot;kqpde&quot;,&quot;num&quot;:&quot;74&quot;,&quot;tm&quot;:&quot;21&quot;,&quot;mgin&quot;:&quot;9&quot;,&quot;lines&quot;:&quot;91&quot;,&quot;cols&quot;:&quot;95&quot;,&quot;wd&quot;:&quot;904&quot;,&quot;hg&quot;:&quot;57&quot;}</p>
          */
         @NameInMap("SpriteConfig")
         public String spriteConfig;
 
         /**
-         * <p>The array of sprite URLs for the media asset.</p>
+         * <p>The URLs of the media asset sprites.</p>
          */
         @NameInMap("Sprites")
         public java.util.List<String> sprites;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitAIImageAuditJobResponseBody extends TeaModel {
     /**
-     * <p>The image review task ID.</p>
+     * <p>The ID of the image review task.</p>
      * 
      * <strong>example:</strong>
      * <p>b1aa3024aee64*****6dc8ca20dbc328</p>

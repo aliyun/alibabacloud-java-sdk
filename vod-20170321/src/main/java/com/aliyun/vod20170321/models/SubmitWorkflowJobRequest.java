@@ -4,6 +4,12 @@ package com.aliyun.vod20170321.models;
 import com.aliyun.tea.*;
 
 public class SubmitWorkflowJobRequest extends TeaModel {
+    /**
+     * <p>Passes custom inputs to the workflow. Specify the key-value pairs as a JSON object and pass it as a string. The workflow merges these key-value pairs. If a key has the same name as an existing key, the value in ExtraInputs prevails. For example, you can pass Title to override the system-generated title. If the JSON format is invalid, the operation returns InvalidParameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;CustomParam&quot;:&quot;customValue&quot;,&quot;Title&quot;:&quot;MyCustomTitle&quot;}</p>
+     */
     @NameInMap("ExtraInputs")
     public String extraInputs;
 
@@ -11,8 +17,8 @@ public class SubmitWorkflowJobRequest extends TeaModel {
      * <p>The media asset ID, which is the video ID. You can obtain the ID by using one of the following methods:</p>
      * <ul>
      * <li>For videos uploaded through the console, log on to the <a href="https://vod.console.aliyun.com">ApsaraVideo VOD console</a> and choose <strong>Media Assets</strong> &gt; <strong>Audio/Video</strong> to view the video ID.</li>
-     * <li>When you call the <a href="https://help.aliyun.com/document_detail/55407.html">Get the upload URL and credential for a video</a> operation to obtain the upload URL and credential, the video ID is the value of the VideoId response parameter.</li>
-     * <li>After a video is uploaded, you can call the <a href="https://help.aliyun.com/document_detail/86044.html">Search for media information</a> operation to query the video ID. The video ID is the value of the VideoId response parameter.</li>
+     * <li>When you call the <a href="https://help.aliyun.com/document_detail/55407.html">Obtain the upload URL and credential for a video</a> operation to obtain the upload URL and credential, the video ID is the value of the VideoId response parameter.</li>
+     * <li>After a video is uploaded, you can call the <a href="https://help.aliyun.com/document_detail/86044.html">Search for media asset information</a> operation to query the video ID. The video ID is the value of the VideoId response parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>
