@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAppDatabaseRecordRequest extends TeaModel {
     /**
-     * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.</p>
+     * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.</p>
      * 
      * <strong>example:</strong>
      * <p>WS20261215090000000001</p>
@@ -14,7 +14,7 @@ public class DeleteAppDatabaseRecordRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.</p>
+     * <p>Specifies whether to check reference relationships. This parameter must be set to true when you delete categories or single pages.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class DeleteAppDatabaseRecordRequest extends TeaModel {
     public Boolean checkReferences;
 
     /**
-     * <p>Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.</p>
+     * <p>Required when modifying a record that has a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -41,7 +41,7 @@ public class DeleteAppDatabaseRecordRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.</p>
+     * <p>The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents commodities.</p>
      * 
      * <strong>example:</strong>
      * <p>products</p>

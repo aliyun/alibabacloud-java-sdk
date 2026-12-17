@@ -14,7 +14,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The aggregation results of the site content records.</p>
+     * <p>The results of aggregating site content records.</p>
      */
     @NameInMap("Data")
     public AggregateAppDatabaseRecordsResponseBodyData data;
@@ -23,13 +23,13 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
      * <p>The error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
-     * <p>You do not have permissions to access the target site</p>
+     * <p>You do not have permission to access the target site</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -93,13 +93,13 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
 
     public static class AggregateAppDatabaseRecordsResponseBodyData extends TeaModel {
         /**
-         * <p>The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.</p>
+         * <p>The grouping and aggregation results. Each row contains the grouping fields and metrics named by their aliases.</p>
          */
         @NameInMap("Rows")
         public java.util.List<java.util.Map<String, ?>> rows;
 
         /**
-         * <p>The list of available values summarized by product specification name.</p>
+         * <p>The list of available values summarized by item specification name.</p>
          */
         @NameInMap("Specs")
         public java.util.List<java.util.Map<String, ?>> specs;

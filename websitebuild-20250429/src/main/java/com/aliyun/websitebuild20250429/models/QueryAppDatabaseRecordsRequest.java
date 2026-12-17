@@ -14,22 +14,19 @@ public class QueryAppDatabaseRecordsRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The starting point for cursor pagination. Do not specify this parameter for the first query. For subsequent queries, pass the NextCursor value returned from the previous page exactly as it is, retaining the six decimal places for the UTC time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;UpdatedAt&quot;:&quot;2026-12-15T08:30:20.123456Z&quot;,&quot;Id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;}</p>
+     * <p>The cursor object that consists of UpdatedAt and Id.</p>
      */
     @NameInMap("Cursor")
     public java.util.Map<String, ?> cursor;
 
     /**
-     * <p>The list of filter conditions. Each condition specifies a field, an operator, and a comparison value.</p>
+     * <p>The array of filters.</p>
      */
     @NameInMap("Filters")
     public java.util.List<java.util.Map<String, ?>> filters;
 
     /**
-     * <p>The associated data to return together with the main records. For products, you can expand product_skus and product_category_links.</p>
+     * <p>The array of relations to expand.</p>
      */
     @NameInMap("Include")
     public java.util.List<String> include;
@@ -53,7 +50,7 @@ public class QueryAppDatabaseRecordsRequest extends TeaModel {
     public Boolean includeDeletedChildren;
 
     /**
-     * <p>Specifies whether to calculate the total number of records that match the filter conditions. By default, this is calculated for offset pagination but not for cursor pagination.</p>
+     * <p>Specifies whether to calculate the total number of records that meet the filter conditions. By default, standard pagination calculates the total number, whereas cursor pagination does not.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -62,13 +59,13 @@ public class QueryAppDatabaseRecordsRequest extends TeaModel {
     public Boolean needTotal;
 
     /**
-     * <p>The sorting rules for offset paging. The Direction property can be set to asc or desc. Cursor paging always sorts records by update time and primary key in ascending order.</p>
+     * <p>The sort array.</p>
      */
     @NameInMap("OrderBy")
     public java.util.List<java.util.Map<String, ?>> orderBy;
 
     /**
-     * <p>The page number for offset pagination. Pages start from 1.</p>
+     * <p>The page number for standard pagination. The value starts from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -77,7 +74,7 @@ public class QueryAppDatabaseRecordsRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The number of records per page. Default value: 20. The maximum value is 200 for offset pagination and 500 for cursor pagination.</p>
+     * <p>The number of records per page. Default value: 20. The maximum value is 200 for standard pagination and 500 for cursor pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -86,7 +83,7 @@ public class QueryAppDatabaseRecordsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The pagination mode. Set the value to offset to query by page number, or cursor to query by cursor. Default value: offset.</p>
+     * <p>The pagination mode. offset queries by page number, and cursor queries by cursor. Default value: offset.</p>
      * 
      * <strong>example:</strong>
      * <p>offset</p>
@@ -95,13 +92,13 @@ public class QueryAppDatabaseRecordsRequest extends TeaModel {
     public String paginationMode;
 
     /**
-     * <p>The list of field names to return. When synchronizing versioned records, include id, revision, and updated_at.</p>
+     * <p>The array of public API field projections.</p>
      */
     @NameInMap("Select")
     public java.util.List<String> select;
 
     /**
-     * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
+     * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents items.</p>
      * 
      * <strong>example:</strong>
      * <p>products</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAppDatabaseRecordRequest extends TeaModel {
     /**
-     * <p>The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.</p>
+     * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and that is initialized with the standard CMS.</p>
      * 
      * <strong>example:</strong>
      * <p>WS20261215090000000001</p>
@@ -14,7 +14,7 @@ public class GetAppDatabaseRecordRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The UUID of the record. If you specify Id, you cannot specify LookupKey at the same time.</p>
+     * <p>The UUID of the record. You cannot specify both Id and LookupKey.</p>
      * 
      * <strong>example:</strong>
      * <p>c45ac3e8-e885-4b8f-91c9-b5b9a3103c21</p>
@@ -23,7 +23,7 @@ public class GetAppDatabaseRecordRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The associated data to return at the same time. For products, you can expand product_skus and product_category_links.</p>
+     * <p>The array of allowed expanded association aliases.</p>
      */
     @NameInMap("Include")
     public java.util.List<String> include;
@@ -47,16 +47,13 @@ public class GetAppDatabaseRecordRequest extends TeaModel {
     public Boolean includeDeletedChildren;
 
     /**
-     * <p>Looks up a record by business key. You can query products by Slug or ExternalSyncKey. For categories, you must specify both CategoryType and Slug. You cannot specify this parameter and Id at the same time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;Slug&quot;:&quot;paper-bag&quot;}</p>
+     * <p>The unique business key in JSON format. Specify at least one of Id and LookupKey.</p>
      */
     @NameInMap("LookupKey")
     public java.util.Map<String, ?> lookupKey;
 
     /**
-     * <p>The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents products.</p>
+     * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
      * 
      * <strong>example:</strong>
      * <p>products</p>

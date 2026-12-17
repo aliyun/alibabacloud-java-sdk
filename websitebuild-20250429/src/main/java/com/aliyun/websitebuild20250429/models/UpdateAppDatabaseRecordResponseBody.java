@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAppDatabaseRecordResponseBody extends TeaModel {
     /**
-     * <p>The error code returned when the request fails.</p>
+     * <p>The error code returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>SITE_ACCESS_DENIED</p>
@@ -20,16 +20,16 @@ public class UpdateAppDatabaseRecordResponseBody extends TeaModel {
     public UpdateAppDatabaseRecordResponseBodyData data;
 
     /**
-     * <p>The error message returned when the request fails.</p>
+     * <p>The error message returned if the request fails.</p>
      * 
      * <strong>example:</strong>
-     * <p>No permission to access the target site</p>
+     * <p>You are not authorized to access the destination site</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -38,7 +38,7 @@ public class UpdateAppDatabaseRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.</p>
+     * <p>Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,16 +93,16 @@ public class UpdateAppDatabaseRecordResponseBody extends TeaModel {
 
     public static class UpdateAppDatabaseRecordResponseBodyData extends TeaModel {
         /**
-         * <p>The record returned by this operation. The fields depend on the target table.</p>
+         * <p>The record returned by the operation. The fields depend on the destination table.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;,&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;,&quot;revision&quot;:3}</p>
+         * <p>{&quot;id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;,&quot;title&quot;:&quot;Recycled paper bags&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;,&quot;revision&quot;:3}</p>
          */
         @NameInMap("Record")
         public java.util.Map<String, ?> record;
 
         /**
-         * <p>Indicates whether the record was updated by this request.</p>
+         * <p>Indicates whether the record was updated by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
