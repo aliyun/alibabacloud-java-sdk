@@ -4,9 +4,25 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeOperateInfoRequest extends TeaModel {
+    /**
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <ul>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1.2.XXX.XXX</p>
+     */
     @NameInMap("SourceIp")
     public String sourceIp;
 

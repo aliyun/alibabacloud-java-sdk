@@ -7,10 +7,10 @@ public class DescribeAiBomSummaryRequest extends TeaModel {
     /**
      * <p>The business type. Valid values:</p>
      * <ul>
-     * <li><strong>ai_bom</strong>: AI-BOM.</li>
+     * <li><strong>ai_bom</strong>: AI Bill of Materials.</li>
      * <li><strong>ai_bom_risk</strong>: AI asset risk trend.</li>
-     * <li><strong>secret_key</strong>: Secret key asset.</li>
-     * <li><strong>exposure</strong>: Exposed asset. The match is case-insensitive. Invalid values are processed as <strong>ai_bom</strong>.</li>
+     * <li><strong>secret_key</strong>: Key asset.</li>
+     * <li><strong>exposure</strong>: Exposed asset. The match is case-insensitive. Invalid values are processed as ai_bom.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +21,7 @@ public class DescribeAiBomSummaryRequest extends TeaModel {
     public String bizType;
 
     /**
-     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to <strong>ai_bom_risk</strong>. The time range between StartTime and this parameter must not exceed 20 data points per day, and you can query data for up to the last 8 days.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to ai_bom_risk. The interval between StartTime and EndTime must not exceed 20 data points per day, and you can query data for up to the last 8 days.</p>
      * 
      * <strong>example:</strong>
      * <p>1657331224669</p>
@@ -30,7 +30,7 @@ public class DescribeAiBomSummaryRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The extended parameter. This parameter is required when BizType is set to <strong>secret_key</strong>.</p>
+     * <p>The extended parameter. This parameter is required when BizType is set to secret_key.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs</p>
@@ -39,7 +39,7 @@ public class DescribeAiBomSummaryRequest extends TeaModel {
     public String extend;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -52,7 +52,7 @@ public class DescribeAiBomSummaryRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to <strong>ai_bom_risk</strong>.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to ai_bom_risk.</p>
      * 
      * <strong>example:</strong>
      * <p>1657244824669</p>

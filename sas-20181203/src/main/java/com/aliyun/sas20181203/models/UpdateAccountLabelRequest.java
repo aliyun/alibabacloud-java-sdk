@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UpdateAccountLabelRequest extends TeaModel {
     /**
-     * <p>The label series (label key). Known valid values:</p>
+     * <p>The label series, which serves as the label key. Known valid values:</p>
      * <ul>
-     * <li><strong>SasTest</strong>: the label series for users in the public preview of Attack Surface Management.</li>
-     * <li><strong>CaasmTask</strong>: the label series for users who have run CAASM.
-     * The set of valid values is managed through dynamic configuration. The actual values are subject to the server.</li>
+     * <li><strong>SasTest</strong>: The label series for users in the public preview of attack surface management.</li>
+     * <li><strong>CaasmTask</strong>: The label series for users who have run CAASM tasks.
+     * The set of valid values is managed by dynamic configurations. The actual values are subject to the server.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,7 +20,7 @@ public class UpdateAccountLabelRequest extends TeaModel {
     public String labelSeries;
 
     /**
-     * <p>The list of label values. This parameter is used in conjunction with LabelSeries. You can specify up to 100 values.</p>
+     * <p>The list of label values. This parameter is used together with LabelSeries. You can specify up to 100 label values.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("LabelTypes")
@@ -31,7 +31,7 @@ public class UpdateAccountLabelRequest extends TeaModel {
      * <ul>
      * <li><strong>create</strong>: Creates a label.</li>
      * <li><strong>delete</strong>: Deletes a label.
-     * The values are case-insensitive. Other values return an invalid parameter error.</li>
+     * The values are case-insensitive. If you specify other values, an invalid parameter error is returned.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

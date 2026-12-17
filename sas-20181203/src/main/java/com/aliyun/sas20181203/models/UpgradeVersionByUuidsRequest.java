@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeVersionByUuidsRequest extends TeaModel {
     /**
-     * <p>The target version to which you want to upgrade.</p>
+     * <p>The target version to which the agent is upgraded.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpgradeVersionByUuidsRequest extends TeaModel {
     public String upgradeVersion;
 
     /**
-     * <p>The list of UUIDs of the assets to be checked.</p>
+     * <p>The UUIDs of the assets to be checked.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("UuidList")

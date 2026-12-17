@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddImageEventOperationRequest extends TeaModel {
     /**
-     * <p>The rule conditions. The value is in JSON format. Valid keys:</p>
+     * <p>The rule conditions in JSON format. Valid keys:</p>
      * <ul>
      * <li><strong>condition</strong>: The matching condition.</li>
      * <li><strong>type</strong>: The matching type.</li>
@@ -19,7 +19,7 @@ public class AddImageEventOperationRequest extends TeaModel {
     public String conditions;
 
     /**
-     * <p>The alert metric keyword.</p>
+     * <p>The alert item keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>PEM</p>
@@ -28,7 +28,7 @@ public class AddImageEventOperationRequest extends TeaModel {
     public String eventKey;
 
     /**
-     * <p>The alert metric name.</p>
+     * <p>The alert item name.</p>
      * 
      * <strong>example:</strong>
      * <p>PEM</p>
@@ -37,9 +37,9 @@ public class AddImageEventOperationRequest extends TeaModel {
     public String eventName;
 
     /**
-     * <p>The Alarm Metric for alerting. Valid values:</p>
+     * <p>The alerting type. Valid values:</p>
      * <ul>
-     * <li><strong>sensitiveFile</strong>: Sensitive file.</li>
+     * <li><strong>sensitiveFile</strong>: Sensitive files.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class AddImageEventOperationRequest extends TeaModel {
     public String eventType;
 
     /**
-     * <p>The note to add.</p>
+     * <p>The note to be added.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -70,11 +70,11 @@ public class AddImageEventOperationRequest extends TeaModel {
     public String operationCode;
 
     /**
-     * <p>The rule scope. The value is in JSON format. Valid keys:</p>
+     * <p>The rule scope in JSON format. Valid keys:</p>
      * <ul>
      * <li><strong>type</strong>: The scope type.</li>
      * <li><strong>value</strong>: The scope value.<blockquote>
-     * <p>This parameter and <strong>Source</strong> cannot be empty at the same time. If <strong>Source</strong> is set to <strong>agentless</strong>, this parameter does not take effect.</p>
+     * <p>This parameter and <strong>Source</strong> cannot be left empty at the same time. If <strong>Source</strong> is set to <strong>agentless</strong>, this parameter is invalid.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -90,7 +90,7 @@ public class AddImageEventOperationRequest extends TeaModel {
      * <ul>
      * <li><strong>image</strong>: Image.</li>
      * <li><strong>agentless</strong>: Agentless detection.<blockquote>
-     * <p>This parameter and <strong>Scenarios</strong> cannot be empty at the same time. If this parameter is set to <strong>agentless</strong>, the <strong>Scenarios</strong> parameter does not take effect.</p>
+     * <p>This parameter and <strong>Scenarios</strong> cannot be left empty at the same time. If this parameter is set to <strong>agentless</strong>, the <strong>Scenarios</strong> parameter is invalid.</p>
      * </blockquote>
      * </li>
      * </ul>

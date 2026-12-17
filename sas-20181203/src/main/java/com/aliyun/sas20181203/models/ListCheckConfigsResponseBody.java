@@ -86,7 +86,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public String configId;
 
         /**
-         * <p>The specific days of the month for monthly reminders. Valid values: 1 to 31.</p>
+         * <p>The specific days of the month for reminders. Valid values: 1 to 31.</p>
          * 
          * <strong>example:</strong>
          * <p>[1,2]</p>
@@ -97,13 +97,13 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         /**
          * <p>The check cycle. You can specify multiple days, separated by commas. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Monday.</li>
-         * <li><strong>2</strong>: Tuesday.</li>
-         * <li><strong>3</strong>: Wednesday.</li>
-         * <li><strong>4</strong>: Thursday.</li>
-         * <li><strong>5</strong>: Friday.</li>
-         * <li><strong>6</strong>: Saturday.</li>
-         * <li><strong>7</strong>: Sunday.</li>
+         * <li><strong>1</strong>: Monday</li>
+         * <li><strong>2</strong>: Tuesday</li>
+         * <li><strong>3</strong>: Wednesday</li>
+         * <li><strong>4</strong>: Thursday</li>
+         * <li><strong>5</strong>: Friday</li>
+         * <li><strong>6</strong>: Saturday</li>
+         * <li><strong>7</strong>: Sunday</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public Boolean enableAutoCheck;
 
         /**
-         * <p>The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Valid values:</p>
+         * <p>The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Unit: hours. Valid values:</p>
          * <ul>
          * <li><strong>6</strong>: The check ends between 00:00 and 06:00.</li>
          * <li><strong>12</strong>: The check ends between 06:00 and 12:00.</li>
@@ -150,13 +150,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public Integer endTimeSeconds;
 
         /**
-         * <p>The frequency type. Valid values:</p>
-         * <ul>
-         * <li>DAILY: Daily.</li>
-         * <li>WEEKLY: Weekly.</li>
-         * <li>MONTHLY: Monthly.</li>
-         * <li>6HOURLY: Every 6 hours.</li>
-         * </ul>
+         * <p>The frequency type. Valid values: DAILY: daily, WEEKLY: weekly, MONTHLY: monthly, 6HOURLY: every 6 hours.</p>
          * 
          * <strong>example:</strong>
          * <p>6HOURLY</p>
@@ -185,7 +179,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public String gmtModifiedTime;
 
         /**
-         * <p>Specifies whether the policy is the default policy.</p>
+         * <p>Indicates whether the policy is the default policy.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -194,7 +188,7 @@ public class ListCheckConfigsResponseBody extends TeaModel {
         public Boolean isDefault;
 
         /**
-         * <p>The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:</p>
+         * <p>The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Unit: hours. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: The check starts between 00:00 and 06:00.</li>
          * <li><strong>6</strong>: The check starts between 06:00 and 12:00.</li>

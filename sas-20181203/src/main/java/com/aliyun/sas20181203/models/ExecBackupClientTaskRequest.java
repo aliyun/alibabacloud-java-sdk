@@ -18,9 +18,9 @@ public class ExecBackupClientTaskRequest extends TeaModel {
     public String execType;
 
     /**
-     * <p>The ID of the policy for which the task is to be executed.</p>
+     * <p>The ID of the policy for which you want to execute the task.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>Call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class ExecBackupClientTaskRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>The list of UUIDs of the servers on which to execute the task.</p>
+     * <p>The list of UUIDs of the servers on which you want to execute the task.</p>
      * <blockquote>
      * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>

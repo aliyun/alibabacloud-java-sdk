@@ -7,8 +7,8 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether the configuration applies to all assets. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no. The configuration applies only to the assets specified by Uuids.</li>
-     * <li><strong>1</strong>: yes.</li>
+     * <li><strong>0</strong>: No. The configuration applies only to the assets specified by Uuids.</li>
+     * <li><strong>1</strong>: Yes.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -39,8 +39,8 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether the automatic fix configuration is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: disabled</li>
-     * <li><strong>1</strong>: enabled</li>
+     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Enabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -53,9 +53,9 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     /**
      * <p>The priority levels of the vulnerabilities to be fixed. Separate multiple levels with commas (,). Valid values:</p>
      * <ul>
-     * <li><strong>asap</strong>: high</li>
-     * <li><strong>later</strong>: medium</li>
-     * <li><strong>nntf</strong>: low</li>
+     * <li><strong>asap</strong>: High priority.</li>
+     * <li><strong>later</strong>: Medium priority.</li>
+     * <li><strong>nntf</strong>: Low priority.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,8 +67,8 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether to create a snapshot before the fix. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no</li>
-     * <li><strong>1</strong>: yes</li>
+     * <li><strong>0</strong>: Do not create a snapshot.</li>
+     * <li><strong>1</strong>: Create a snapshot.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -81,9 +81,8 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     /**
      * <p>The unit of the fix cycle. Valid values:</p>
      * <ul>
-     * <li><strong>day</strong>: days</li>
-     * <li><strong>week</strong>: weeks
-     * Default value: day.</li>
+     * <li><strong>day</strong>: Day.</li>
+     * <li><strong>week</strong>: Week. Default value: day.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -111,7 +110,7 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     public String snapshotName;
 
     /**
-     * <p>The retention period in days for the snapshot created before the fix.</p>
+     * <p>The retention period of the snapshot created before the fix. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -129,7 +128,7 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24.</p>
+     * <p>The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24. Unit: hours.</p>
      * 
      * <strong>example:</strong>
      * <p>24</p>
@@ -149,8 +148,8 @@ public class AddOrUpdateAutoFixConfigRequest extends TeaModel {
     /**
      * <p>The type of the automatic fix task. Valid values:</p>
      * <ul>
-     * <li><strong>cron</strong>: periodic task</li>
-     * <li><strong>once</strong>: one-time task</li>
+     * <li><strong>cron</strong>: Periodic task.</li>
+     * <li><strong>once</strong>: One-time task.</li>
      * </ul>
      * 
      * <strong>example:</strong>

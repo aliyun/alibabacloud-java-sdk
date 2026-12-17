@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateHybridProxyClusterResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CDCB0BBB-CFB2-5D38-BB49-500E2A21xxxx</p>

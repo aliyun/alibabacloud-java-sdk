@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPluginSupportKernelStatusResponseBody extends TeaModel {
     /**
-     * <p>The list of information about kernels supported by plugins.</p>
+     * <p>The list of information about the kernels supported by the plugin.</p>
      */
     @NameInMap("List")
     public java.util.List<ListPluginSupportKernelStatusResponseBodyList> list;
@@ -46,7 +46,7 @@ public class ListPluginSupportKernelStatusResponseBody extends TeaModel {
          * <ul>
          * <li><strong>alihips</strong>: Executes the virus and trojan protection feature.</li>
          * <li><strong>alisecguard</strong>: Executes the attack prevention feature.</li>
-         * <li><strong>alinet</strong>: Protects servers against network attacks.</li>
+         * <li><strong>alinet</strong>: Protects servers against network-side attacks.</li>
          * <li><strong>aliwebguard</strong>: Executes the file tamper-proofing feature.</li>
          * </ul>
          * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeContainerAppsRequest extends TeaModel {
     /**
-     * <p>The ID of the container cluster. Note: This parameter is required. If this parameter is not specified, the service returns a 400 error.</p>
+     * <p>The ID of the container cluster. Note: This parameter is required. If it is not provided, the service returns a 400 error.</p>
      * 
      * <strong>example:</strong>
      * <p>ca0a686115432429ca26cf780f5e9fff5</p>
@@ -14,7 +14,7 @@ public class DescribeContainerAppsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number for a paged query.</p>
+     * <p>The page number for paging.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeContainerAppsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The application value to query. Fuzzy match is supported.</p>
+     * <p>The application value to query. Fuzzy matching is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>cas-adad-qeqwe</p>
@@ -33,10 +33,7 @@ public class DescribeContainerAppsRequest extends TeaModel {
     public String fieldValue;
 
     /**
-     * <p>The maximum number of entries per page for a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned.</p>
-     * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
-     * </blockquote>
+     * <p>The maximum number of entries to return per page during paging. The default value is 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

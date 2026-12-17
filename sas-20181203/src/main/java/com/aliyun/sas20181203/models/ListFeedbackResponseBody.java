@@ -56,7 +56,7 @@ public class ListFeedbackResponseBody extends TeaModel {
 
     public static class ListFeedbackResponseBodyFeedbacks extends TeaModel {
         /**
-         * <p>The time when the feedback ticket was created.</p>
+         * <p>The time when the feedback ticket was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1773215949000</p>
@@ -175,7 +175,7 @@ public class ListFeedbackResponseBody extends TeaModel {
 
     public static class ListFeedbackResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page.</p>
+         * <p>The number of entries on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -184,9 +184,9 @@ public class ListFeedbackResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page in a paged query. This parameter applies to standard paging.</p>
+         * <p>The page number of the current page displayed in a paged query when using paging.</p>
          * <blockquote>
-         * <p>This parameter is not returned when <strong>UseNextToken</strong> is set to <strong>true</strong>.</p>
+         * <p>This parameter is not returned if <strong>UseNextToken</strong> is set to <strong>true</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class ListFeedbackResponseBody extends TeaModel {
         /**
          * <p>The NextToken value returned when the NextToken method is used.</p>
          * <blockquote>
-         * <p>This parameter is returned when the NextToken method is used. If this parameter is empty, no more data is available.</p>
+         * <p>This parameter is returned only when the NextToken method is used. If this parameter is empty, no more data is available.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

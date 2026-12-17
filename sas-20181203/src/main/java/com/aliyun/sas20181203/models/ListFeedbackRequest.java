@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFeedbackRequest extends TeaModel {
     /**
-     * <p>The current page number in a paged query. If no paging Settings are specified, page 1 is displayed by default.</p>
+     * <p>The number of the current page displayed in a paged query. When using paging, if no Settings are specified, page 1 is displayed by default.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -27,7 +27,7 @@ public class ListFeedbackRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries to return per page. Valid values: 1 to 100. Default value: 10.</p>
+     * <p>The number of entries to return per page in a paginated query. Valid values: 1 to 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListFeedbackRequest extends TeaModel {
     /**
      * <p>The token that specifies the position from which to start reading. If you leave this parameter empty, the query starts from the beginning.</p>
      * <blockquote>
-     * <p>You do not need to specify this parameter in the first call. The response to the first call includes the NextToken value for the second call. The response to each subsequent call includes the NextToken value for the next call.</p>
+     * <p>You do not need to specify this parameter in the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class ListFeedbackRequest extends TeaModel {
     public Integer readStatus;
 
     /**
-     * <p>Specifies whether to use the NextToken method to retrieve data. Default value: <strong>false</strong>. Valid values:</p>
+     * <p>Specifies whether to use the NextToken method to retrieve the feedback ticket list. Default value: <strong>false</strong>. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Use the NextToken method.</li>
      * <li><strong>false</strong>: Do not use the NextToken method.</li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAssetSelectionTargetSupportStatusRequest extends TeaModel {
     /**
-     * <p>The business type of asset selection. Valid values:</p>
+     * <p>The business type for asset selection. Valid values:</p>
      * <ul>
      * <li><strong>TEST</strong>: Testing.</li>
      * <li><strong>AGENTLESS_CYCLE_CONFIG</strong>: Agentless periodic scan configuration.</li>
@@ -15,11 +15,11 @@ public class ListAssetSelectionTargetSupportStatusRequest extends TeaModel {
      * <li><strong>VIRUS_SCAN_ONCE_TASK</strong>: One-time virus scan task.</li>
      * <li><strong>COMMON_GT_BASIC_ONCE_SELECTION</strong>: General paid asset selection.</li>
      * <li><strong>FILE_PROTECT_RULE_SWITCH_TYPE_[ID]</strong>: Core file monitoring.</li>
-     * <li><strong>AGENTLESS_SCAN_CYCLE_CONFIG_INSTANCE</strong>: Agentless detection configuration.</li>
+     * <li><strong>AGENTLESS_SCAN_CYCLE_CONFIG_INSTANCE</strong>: Agentless scan configuration.</li>
      * <li><strong>CSPM_CHECK_SCOPE_CONFIG</strong>: Cloud Security Posture Management (CSPM) check scope configuration.</li>
-     * <li><strong>AGENTLESS_SCAN_ONCE_TASK_[ID]</strong>: One-time agentless detection task.</li>
+     * <li><strong>AGENTLESS_SCAN_ONCE_TASK_[ID]</strong>: One-time agentless scan task.</li>
      * <li><strong>UNKNOWN_THREAT_DETECT_CONFIG_[ID]</strong>: Unknown threat detection (EDR) configuration.
-     * For values with [ID], append the specific configuration ID. Currently, support verification applies only to the UNKNOWN_THREAT_DETECT_CONFIG_ prefix. All other types are supported by default.</li>
+     * For values with [ID], append the specific configuration ID. Currently, support verification applies only to the UNKNOWN_THREAT_DETECT_CONFIG_ prefix. All other types return supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>

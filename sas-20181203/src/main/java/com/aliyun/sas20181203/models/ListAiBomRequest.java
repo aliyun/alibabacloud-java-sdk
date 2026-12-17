@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAiBomRequest extends TeaModel {
     /**
-     * <p>The BOM asset name, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, this parameter specifies the specific service or tool name.</p>
+     * <p>The name of the BOM asset, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, specify the specific service or tool name.</p>
      * 
      * <strong>example:</strong>
      * <p>ecsInstance</p>
@@ -80,11 +80,11 @@ public class ListAiBomRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Specifies whether to filter by risk status. Valid values:</p>
+     * <p>Specifies whether to filter records by risk status. Valid values:</p>
      * <ul>
      * <li><strong>YES</strong>: Returns only records with risks.</li>
      * <li><strong>NO</strong>: Returns only records without risks.
-     * If you do not specify this parameter, no filtering is applied.</li>
+     * If you do not specify this parameter, no filtering is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAttackSurfacePathEventRequest extends TeaModel {
     /**
-     * <p>The region ID of the asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.</p>
+     * <p>The region ID of the asset. This parameter is required. If it is left empty, an invalid parameter error is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -14,11 +14,11 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
     public String assetRegionId;
 
     /**
-     * <p>The subtype encoding of the cloud service asset, which is interpreted together with AssetType. Valid values:</p>
+     * <p>The asset subtype encoding of the cloud service asset, interpreted together with AssetType. Valid values:</p>
      * <ul>
-     * <li>When AssetType is <strong>0</strong> (ECS): <strong>100</strong>.</li>
-     * <li>When AssetType is <strong>1</strong> (load balancing): <strong>0</strong> for CLB, <strong>1</strong> for ALB, and <strong>3</strong> for NLB.</li>
-     * <li>When AssetType is <strong>9</strong> (VPC): <strong>0</strong> for NAT and <strong>1</strong> for EIP.
+     * <li>When AssetType is 0 (ECS): <strong>100</strong>.</li>
+     * <li>When AssetType is 1 (load balancing): <strong>0</strong> for CLB, <strong>1</strong> for ALB, and <strong>3</strong> for NLB.</li>
+     * <li>When AssetType is 9 (VPC): <strong>0</strong> for NAT gateway and <strong>1</strong> for EIP.
      * This parameter is required.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -34,21 +34,21 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
      * <ul>
      * <li><strong>0</strong>: ECS.</li>
      * <li><strong>1</strong>: load balancing (CLB/ALB/NLB).</li>
-     * <li><strong>3</strong>: ApsaraDB RDS.</li>
-     * <li><strong>4</strong>: ApsaraDB for MongoDB.</li>
-     * <li><strong>5</strong>: ApsaraDB for Redis.</li>
+     * <li><strong>3</strong>: RDS.</li>
+     * <li><strong>4</strong>: MongoDB.</li>
+     * <li><strong>5</strong>: Redis.</li>
      * <li><strong>9</strong>: VPC (NAT/EIP).</li>
-     * <li><strong>12</strong>: Alibaba Cloud CDN.</li>
-     * <li><strong>13</strong>: Certificate.</li>
+     * <li><strong>12</strong>: CDN.</li>
+     * <li><strong>13</strong>: certificate.</li>
      * <li><strong>17</strong>: WAF.</li>
      * <li><strong>18</strong>: OSS.</li>
      * <li><strong>30</strong>: API Gateway.</li>
      * <li><strong>38</strong>: ECI.</li>
      * <li><strong>40</strong>: Function Compute.</li>
-     * <li><strong>50</strong>: Domain name.</li>
+     * <li><strong>50</strong>: domain name.</li>
      * <li><strong>53</strong>: PAI.</li>
-     * <li><strong>71</strong>: ApsaraDB for Memcache.
-     * This parameter is required and used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.</li>
+     * <li><strong>71</strong>: Memcache.
+     * This parameter is required and is used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -59,7 +59,7 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
     public Integer assetType;
 
     /**
-     * <p>The advanced filter conditions in JSON string format. The structure is {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;filter key&quot;,&quot;operator&quot;:&quot;operator&quot;,&quot;value&quot;:&quot;filter value&quot;}]}. The rules can be nested. Supported filter keys:</p>
+     * <p>The advanced filter conditions, specified as a JSON string. The structure is {&quot;combinator&quot;:&quot;AND or OR&quot;,&quot;rules&quot;:[{&quot;name&quot;:&quot;filter key&quot;,&quot;operator&quot;:&quot;operator&quot;,&quot;value&quot;:&quot;filter value&quot;}]}. The rules can be nested. Supported filter keys:</p>
      * <ul>
      * <li><strong>pathName</strong>: Fuzzy match by path name description.</li>
      * <li><strong>pathVerifyStatus</strong>: The path verification status. If the operator is <strong>NE</strong>, it means not equal to; otherwise, it means equal to. Valid values: <strong>NOT_TRIGGERED</strong> (verification not triggered), <strong>PROCESSING</strong> (verifying), <strong>COMPLETED</strong> (completed), <strong>FAILED</strong> (failed), and <strong>TIMEOUT</strong> (timed out).</li>
@@ -81,7 +81,7 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The instance ID of the destination asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.</p>
+     * <p>The instance ID of the destination asset. This parameter is required. If it is left empty, an invalid parameter error is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1g6wxdwps7s9dz****</p>
@@ -90,7 +90,7 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The rendering language for the path name and path type descriptions. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language used to render the path name and path type descriptions. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -103,7 +103,7 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: <strong>10</strong>. Maximum value: 200.</p>
+     * <p>The maximum number of entries to return on each page. Default value: <strong>10</strong>. Maximum value: 200.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -121,7 +121,7 @@ public class ListAttackSurfacePathEventRequest extends TeaModel {
      * <li><strong>7</strong>: AWS.</li>
      * <li><strong>14</strong>: Volcengine.</li>
      * <li><strong>16</strong>: GCP.
-     * This parameter is required and used to locate the destination asset of the path.</li>
+     * This parameter is required and is used to locate the destination asset of the path.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

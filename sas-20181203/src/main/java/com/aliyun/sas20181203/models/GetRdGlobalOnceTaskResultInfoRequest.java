@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRdGlobalOnceTaskResultInfoRequest extends TeaModel {
     /**
-     * <p>The task name. This is the name passed when the global task is initiated and is used to match the most recent root task record. Valid values:</p>
+     * <p>The task name. This is the task name passed when the global task is initiated and is used to match the most recent root task record. Valid values:</p>
      * <ul>
      * <li><strong>RefreshAssets</strong>: Synchronize assets.</li>
      * <li><strong>CreateOrUpdateAssetGroup</strong>: Create or update an asset group.</li>
@@ -13,7 +13,7 @@ public class GetRdGlobalOnceTaskResultInfoRequest extends TeaModel {
      * <li><strong>ModifyAssetImportant</strong>: Modify asset importance.</li>
      * <li><strong>ModifyTagWithUuid</strong>: Modify asset tags.</li>
      * <li><strong>DeleteTagWithUuid</strong>: Delete asset tags.</li>
-     * <li><strong>ModifyPushAllTask</strong>: Dispatch a plug-in task.
+     * <li><strong>ModifyPushAllTask</strong>: Deliver a plug-in task.
      * Other names are passed through as one-time task names.</li>
      * </ul>
      * <p>This parameter is required.</p>

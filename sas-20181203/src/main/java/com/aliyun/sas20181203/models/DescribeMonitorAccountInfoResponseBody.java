@@ -8,7 +8,7 @@ public class DescribeMonitorAccountInfoResponseBody extends TeaModel {
      * <p>The multi-account control pattern of the current account. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Custom policy.</li>
-     * <li><strong>1</strong>: Inherits the policy of the management account.</li>
+     * <li><strong>1</strong>: Inherited management account policy.</li>
      * </ul>
      * 
      * <strong>example:</strong>

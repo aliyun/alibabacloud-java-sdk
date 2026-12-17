@@ -5,23 +5,35 @@ import com.aliyun.tea.*;
 
 public class CreateFileDetectCustomRuleRequest extends TeaModel {
     /**
+     * <p>The asset scope. Valid values:</p>
+     * <ul>
+     * <li><strong>all_bucket</strong>: All assets.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>all_bucket</p>
      */
     @NameInMap("AssetSelectionFlag")
     public String assetSelectionFlag;
 
+    /**
+     * <p>The list of buckets to which the rule applies.</p>
+     */
     @NameInMap("BucketList")
     public java.util.List<String> bucketList;
 
     /**
+     * <p>The alert description.</p>
+     * 
      * <strong>example:</strong>
-     * <p>检测到核心业务目录下的可疑脚本文件</p>
+     * <p>Suspicious script file detected in the core business directory</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
+     * <p>The name of the threat tag.</p>
+     * 
      * <strong>example:</strong>
      * <p>WEBSHELL</p>
      */
@@ -29,23 +41,45 @@ public class CreateFileDetectCustomRuleRequest extends TeaModel {
     public String eventName;
 
     /**
+     * <p>The remark.</p>
+     * 
      * <strong>example:</strong>
-     * <p>核心业务目录检测规则</p>
+     * <p>Detection rule for core business directories</p>
      */
     @NameInMap("Remark")
     public String remark;
 
     /**
+     * <p>The risk level. Valid values:</p>
+     * <ul>
+     * <li><p><strong>high</strong>: High risk.</p>
+     * </li>
+     * <li><p><strong>medium</strong>: Medium risk.</p>
+     * </li>
+     * <li><p><strong>low</strong>: Low risk.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>high</p>
      */
     @NameInMap("RiskLevel")
     public String riskLevel;
 
+    /**
+     * <p>The rule content.</p>
+     */
     @NameInMap("RuleContent")
     public java.util.List<CreateFileDetectCustomRuleRequestRuleContent> ruleContent;
 
     /**
+     * <p>The type of the service to which the rule applies. Valid values:</p>
+     * <ul>
+     * <li><strong>OSS</strong>: Object Storage Service (OSS).</li>
+     * <li><strong>NAS</strong>: File Storage NAS.</li>
+     * </ul>
+     * <p>If you do not specify this parameter, the rule applies to file detection events of all service types.</p>
+     * 
      * <strong>example:</strong>
      * <p>OSS</p>
      */
@@ -53,6 +87,12 @@ public class CreateFileDetectCustomRuleRequest extends TeaModel {
     public String source;
 
     /**
+     * <p>The enabling status of the rule. Valid values:</p>
+     * <ul>
+     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Enabled.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -138,6 +178,13 @@ public class CreateFileDetectCustomRuleRequest extends TeaModel {
 
     public static class CreateFileDetectCustomRuleRequestRuleContent extends TeaModel {
         /**
+         * <p>The type of the matching item. Valid values:</p>
+         * <ul>
+         * <li><strong>md5</strong>: The MD5 hash of the file.</li>
+         * <li><strong>sha256</strong>: The SHA-256 hash of the file.</li>
+         * <li><strong>path</strong>: The file path.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>PATH</p>
          */
@@ -145,6 +192,8 @@ public class CreateFileDetectCustomRuleRequest extends TeaModel {
         public String itemType;
 
         /**
+         * <p>The value of the matching item.</p>
+         * 
          * <strong>example:</strong>
          * <p>/root/1.sh</p>
          */
@@ -152,6 +201,15 @@ public class CreateFileDetectCustomRuleRequest extends TeaModel {
         public String itemValue;
 
         /**
+         * <p>The matching operator. Valid values:</p>
+         * <ul>
+         * <li><strong>str_equal</strong>: Equal to.</li>
+         * <li><strong>str_not_equal</strong>: Not equal to.</li>
+         * <li><strong>contains</strong>: Contains.</li>
+         * <li><strong>not_contains</strong>: Does not contain.</li>
+         * <li><strong>regex</strong>: Regular expression match.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>contains</p>
          */

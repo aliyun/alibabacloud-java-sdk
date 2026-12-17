@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSuspEventExportInfoResponseBody extends TeaModel {
     /**
-     * <p>The processing status of suspicious events. Valid values:</p>
+     * <p>The processing status of the suspicious events. Valid values:</p>
      * <ul>
      * <li><strong>exporting</strong>: Processing.</li>
      * <li><strong>success</strong>: Succeeded.</li>
@@ -65,7 +65,7 @@ public class DescribeSuspEventExportInfoResponseBody extends TeaModel {
     public String link;
 
     /**
-     * <p>The export progress percentage of suspicious events.</p>
+     * <p>The export progress percentage of the suspicious events.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

@@ -4,12 +4,27 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeAttestorRequest extends TeaModel {
+    /**
+     * <p>The name of the attestor.</p>
+     * <blockquote>
+     * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>attestor-auto-ad5316</p>
+     */
     @NameInMap("Name")
     public String name;
 
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
+    /**
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1.2.XXX.XXX</p>
+     */
     @NameInMap("SourceIp")
     public String sourceIp;
 

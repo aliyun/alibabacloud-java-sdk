@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddImageEventOperationResponseBody extends TeaModel {
     /**
-     * <p>The status code returned.</p>
+     * <p>The status code returned by the API request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
     public AddImageEventOperationResponseBodyData data;
 
     /**
-     * <p>The message returned.</p>
+     * <p>The message returned by the API request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0C8487EF-50C2-54BB-8634-10F8C35D****</p>
@@ -38,9 +38,9 @@ public class AddImageEventOperationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Indicates whether the API call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call succeeded.</li>
+     * <li><strong>true</strong>: The API call was successful.</li>
      * <li><strong>false</strong>: The API call failed.</li>
      * </ul>
      * 
@@ -97,7 +97,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
 
     public static class AddImageEventOperationResponseBodyData extends TeaModel {
         /**
-         * <p>The rule conditions. The value is in JSON format. Valid keys:</p>
+         * <p>The rule conditions in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>condition</strong>: The matching condition.</li>
          * <li><strong>type</strong>: The matching type.</li>
@@ -111,7 +111,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String conditions;
 
         /**
-         * <p>The alert metric keyword.</p>
+         * <p>The alert item keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -120,7 +120,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String eventKey;
 
         /**
-         * <p>The alert metric name.</p>
+         * <p>The alert item name.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -129,9 +129,9 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String eventName;
 
         /**
-         * <p>The Alarm Metric for alerting. Valid values:</p>
+         * <p>The alerting type. Valid values:</p>
          * <ul>
-         * <li><strong>sensitiveFile</strong>: Sensitive file.</li>
+         * <li><strong>sensitiveFile</strong>: Sensitive files.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,7 +162,7 @@ public class AddImageEventOperationResponseBody extends TeaModel {
         public String operationCode;
 
         /**
-         * <p>The rule scope. The value is in JSON format. Valid keys:</p>
+         * <p>The rule scope in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>type</strong>: The scope type.</li>
          * <li><strong>value</strong>: The scope value.</li>

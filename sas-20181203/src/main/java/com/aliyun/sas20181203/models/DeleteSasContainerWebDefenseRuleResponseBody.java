@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteSasContainerWebDefenseRuleResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7532B7EE-7CE7-5F4D-BF04-B12447DDCAE1</p>

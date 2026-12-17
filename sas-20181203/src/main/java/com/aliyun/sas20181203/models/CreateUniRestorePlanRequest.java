@@ -14,9 +14,9 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String database;
 
     /**
-     * <p>The unique identifier of the database backup client on the destination server for restoration.</p>
+     * <p>The unique identifier of the database backup client on the target server for recovery.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,16 +28,16 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     /**
      * <p>The ID of the database anti-ransomware backup policy.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
      * </blockquote>
-     * <p>Before calling this operation, complete the following steps in order:</p>
+     * <p>Before you call this operation, complete the following steps in sequence:</p>
      * <ol>
      * <li>Install the Security Center agent on the ECS instance and deploy a MySQL, Oracle, or MSSQL database.</li>
-     * <li>Call the StartDiscoverDatabaseTask operation to discover databases.</li>
+     * <li>Call the StartDiscoverDatabaseTask operation to discover the database.</li>
      * <li>Call the CreateUniBackupPolicy operation to create a backup policy and obtain the PolicyId.</li>
      * <li>Wait for the policy to complete at least one successful backup.</li>
      * </ol>
-     * <p>Dependency order: Database and agent preparation → Database discovery → Create backup policy → Successful backup → Create restoration task.</p>
+     * <p>Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Recovery plan creation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,9 +47,9 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>The <strong>reset_scn</strong> value of the selected record from the recoverable points in time when you query backups for an Oracle database.</p>
+     * <p>The <strong>reset_scn</strong> value of the selected record among the queried recoverable points in time for an Oracle database backup.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -59,9 +59,9 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String resetScn;
 
     /**
-     * <p>The <strong>reset_time</strong> value of the selected record from the recoverable points in time when you query backups for an Oracle database.</p>
+     * <p>The <strong>reset_time</strong> value of the selected record among the queried recoverable points in time for an Oracle database backup.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter. Format: YYYY-MM-DD HH:mm:ss.</p>
+     * <p>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -71,11 +71,11 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String resetTime;
 
     /**
-     * <p>The database restoration information when the database type is MSSQL. The value is a JSON string. Valid values:</p>
+     * <p>The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:</p>
      * <ul>
      * <li><strong>name</strong>: the name of the database.</li>
-     * <li><strong>files</strong>: the file path of the database.<blockquote>
-     * <p>Call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</p>
+     * <li><strong>files</strong>: the path of the database files.<blockquote>
+     * <p>You can call the <a href="~~DescribeUniRecoverableList~~">DescribeUniRecoverableList</a> operation to obtain this parameter.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -88,9 +88,9 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     public String restoreInfo;
 
     /**
-     * <p>The point in time to which you want to restore the database.</p>
+     * <p>The recovery point in time.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeRestorePlans~~">DescribeRestorePlans</a> operation to obtain this parameter. The value is a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>You can call the <a href="~~DescribeRestorePlans~~">DescribeRestorePlans</a> operation to obtain this parameter. The value is a UNIX timestamp in milliseconds.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

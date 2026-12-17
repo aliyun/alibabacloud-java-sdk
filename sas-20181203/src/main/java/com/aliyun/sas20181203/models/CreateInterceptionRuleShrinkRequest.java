@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the container cluster to query.</p>
+     * <p>Specifies the ID of the container cluster to query.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
-     * <p>This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</p>
+     * <p>This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     public String dstTargetListShrink;
 
     /**
-     * <p>The block mode. Valid values:</p>
+     * <p>The interception mode. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Block mode.</li>
      * <li><strong>2</strong>: Alert mode.</li>
@@ -85,7 +85,7 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>Specifies whether the rule is enabled. Valid values:</p>
+     * <p>Specifies whether to enable the rule. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Disabled.</li>
      * <li><strong>1</strong>: Enabled.</li>

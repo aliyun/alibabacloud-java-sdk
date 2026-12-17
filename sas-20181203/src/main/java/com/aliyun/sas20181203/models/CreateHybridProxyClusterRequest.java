@@ -5,32 +5,32 @@ import com.aliyun.tea.*;
 
 public class CreateHybridProxyClusterRequest extends TeaModel {
     /**
-     * <p>The name of the cluster.</p>
+     * <p>The cluster name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Chester-Test</p>
+     * <p>hybrid-proxy-cluster-01</p>
      */
     @NameInMap("ClusterName")
     public String clusterName;
 
     /**
-     * <p>The endpoint of the cluster.</p>
+     * <p>The access address of the cluster.</p>
      * <blockquote>
-     * <p> You can specify an IP address or a domain name</p>
+     * <p>The access IP address or domain name.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>192.168.xx.xx</p>
+     * <p>117.71.xx.xx</p>
      */
     @NameInMap("Ip")
     public String ip;
 
     /**
-     * <p>The description of the cluster.</p>
+     * <p>The cluster remark.</p>
      * 
      * <strong>example:</strong>
-     * <p>remark test</p>
+     * <p>testRemark</p>
      */
     @NameInMap("Remark")
     public String remark;

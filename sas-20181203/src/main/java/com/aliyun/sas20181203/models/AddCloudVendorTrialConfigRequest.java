@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddCloudVendorTrialConfigRequest extends TeaModel {
     /**
-     * <p>The unique ID of the AccessKey pair.</p>
+     * <p>The unique ID of the AccessKey.</p>
      * <blockquote>
-     * <h2>You can call <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> to obtain the AuthId.</h2>
+     * <h2>You can call <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> to retrieve the AuthId.</h2>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -20,8 +20,8 @@ public class AddCloudVendorTrialConfigRequest extends TeaModel {
     /**
      * <p>The multi-cloud configuration information:</p>
      * <ul>
-     * <li><em>AWS</em>: Input parameters sqsQueueName and sqsRegion.</li>
-     * <li><em>Tencent</em>: Input parameters kafkaUserName, kafkaBootstrapServers, and kafkaTopic.</li>
+     * <li><em>AWS</em>: Specify the sqsQueueName and sqsRegion parameters.</li>
+     * <li><em>Tencent</em>: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -34,15 +34,15 @@ public class AddCloudVendorTrialConfigRequest extends TeaModel {
     /**
      * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
-     * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-     * <li><strong>Azure</strong>: Azure.</li>
-     * <li><strong>AWS</strong>: AWS.</li>
-     * <li><strong>VOLCENGINE</strong>: Volcengine.</li>
-     * <li><strong>google</strong>: Google Cloud.</li>
-     * <li><strong>CHAITIN</strong>: Chaitin Technology.</li>
-     * <li><strong>FORTINET</strong>: Fortinet.</li>
-     * <li><strong>THREATBOOK</strong>: ThreatBook.</li>
+     * <li><strong>Tencent</strong>: Tencent Cloud</li>
+     * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
+     * <li><strong>Azure</strong>: Azure</li>
+     * <li><strong>AWS</strong>: AWS</li>
+     * <li><strong>VOLCENGINE</strong>: Volcengine</li>
+     * <li><strong>google</strong>: Google Cloud</li>
+     * <li><strong>CHAITIN</strong>: Chaitin Tech</li>
+     * <li><strong>FORTINET</strong>: Fortinet</li>
+     * <li><strong>THREATBOOK</strong>: ThreatBook</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

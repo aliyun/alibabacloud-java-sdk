@@ -14,10 +14,10 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String accesskeyId;
 
     /**
-     * <p>The platform where the asset resides. The value is fixed as <strong>Cloud Platform</strong>.</p>
+     * <p>The platform where the asset resides. Valid value: <strong>Cloud platform</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <p>Cloud Platform</p>
+     * <p>Cloud platform</p>
      */
     @NameInMap("Asset")
     public String asset;
@@ -32,7 +32,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The time when the AccessKey pair leak event was handled. The value is in the YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The time when the AccessKey leak event was handled. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-17 15:47:08</p>
@@ -41,12 +41,12 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String dealTime;
 
     /**
-     * <p>The handling method of the AccessKey pair leak event. Valid values:</p>
+     * <p>The method used to handle the AccessKey leak event. Valid values:</p>
      * <ul>
-     * <li><strong>manual</strong>: Confirmed manual deletion.</li>
+     * <li><strong>manual</strong>: Manually deleted after confirmation.</li>
      * <li><strong>disable</strong>: Manually disabled.</li>
      * <li><strong>add-whitelist</strong>: Added to the whitelist.</li>
-     * <li><strong>pending</strong>: Not handled.</li>
+     * <li><strong>pending</strong>: Unhandled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String dealType;
 
     /**
-     * <p>The GitHub file name.</p>
+     * <p>The name of the GitHub file.</p>
      * 
      * <strong>example:</strong>
      * <p>testAkLeak</p>
@@ -65,7 +65,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String githubFileName;
 
     /**
-     * <p>The GitHub file type. Valid values:</p>
+     * <p>The type of the GitHub file. Valid values:</p>
      * <ul>
      * <li>Python</li>
      * <li>XML</li>
@@ -83,7 +83,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String githubFileType;
 
     /**
-     * <p>The time when the GitHub file was updated. The value is in the YYYY-MM-DDTHH:mm:ss format.</p>
+     * <p>The time when the GitHub file was updated. The time is in the YYYY-MM-DDTHH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-07-06T09:49:33</p>
@@ -101,7 +101,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String githubFileUrl;
 
     /**
-     * <p>The GitHub repository name.</p>
+     * <p>The name of the GitHub repository.</p>
      * 
      * <strong>example:</strong>
      * <p>ExamOnline</p>
@@ -110,7 +110,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String githubRepoName;
 
     /**
-     * <p>The GitHub repository URL.</p>
+     * <p>The URL of the GitHub repository.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://github.com/Blue00Blue/ExamOn">https://github.com/Blue00Blue/ExamOn</a>****</p>
@@ -128,7 +128,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String githubUser;
 
     /**
-     * <p>The profile picture URL of the GitHub user.</p>
+     * <p>The URL of the GitHub user&quot;s avatar.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://avatars.githubusercontent.com/u/26296896?s=48&v=">https://avatars.githubusercontent.com/u/26296896?s=48&amp;v=</a>****</p>
@@ -137,7 +137,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String githubUserPicUrl;
 
     /**
-     * <p>The time when the AccessKey pair leak event was first discovered.</p>
+     * <p>The time when the AccessKey leak event was first detected.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-07-06 17:49:41</p>
@@ -146,7 +146,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The most recent discovery time of the leak event.</p>
+     * <p>The time when the leak event was last detected.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-07-06 17:49:39</p>
@@ -155,7 +155,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The remarks of the AccessKey pair leak event.</p>
+     * <p>The remarks of the AccessKey leak event.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -164,7 +164,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String remark;
 
     /**
-     * <p>The request ID. Alibaba Cloud generates a unique identifier for each API request. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>79CFF74D-E967-5407-8A78-EE03B925FDAA</p>
@@ -173,7 +173,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The intelligence source of the AccessKey pair leak event.</p>
+     * <p>The intelligence source of the AccessKey leak event.</p>
      * 
      * <strong>example:</strong>
      * <p>GitHub</p>
@@ -182,9 +182,9 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String source;
 
     /**
-     * <p>The validity of the key associated with the AccessKey pair. Valid values:</p>
+     * <p>The validity status of the key associated with the AccessKey. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: To be confirmed.</li>
+     * <li><strong>0</strong>: Pending confirmation.</li>
      * <li><strong>1</strong>: Valid.</li>
      * <li><strong>2</strong>: Invalid.</li>
      * </ul>
@@ -196,7 +196,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public Integer tokenValid;
 
     /**
-     * <p>The type of the leaked information. The value is fixed as <strong>AccessKey</strong>.</p>
+     * <p>The type of the leaked information. Valid value: <strong>AccessKey</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>AccessKey</p>
@@ -205,7 +205,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>Indicates whether the AccessKey pair leak event is added to the whitelist. Valid values:</p>
+     * <p>Indicates whether the AccessKey leak event is added to the whitelist. Valid values:</p>
      * <ul>
      * <li><strong>no</strong>: Not added to the whitelist.</li>
      * <li><strong>yes</strong>: Added to the whitelist.</li>
@@ -218,7 +218,7 @@ public class DescribeAccessKeyLeakDetailResponseBody extends TeaModel {
     public String whitelistStatus;
 
     /**
-     * <p>The time when the AccessKey pair was added to the whitelist. Unit: milliseconds.</p>
+     * <p>The time when the AccessKey was added to the whitelist. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1689172004478</p>

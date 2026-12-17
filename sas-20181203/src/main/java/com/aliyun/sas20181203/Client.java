@@ -484,7 +484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds multi-cloud asset configuration information.</p>
+     * <p>Creates multi-cloud asset configuration information.</p>
      * 
      * @param request AddCloudVendorAccountAKRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -568,7 +568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds multi-cloud asset configuration information.</p>
+     * <p>Creates multi-cloud asset configuration information.</p>
      * 
      * @param request AddCloudVendorAccountAKRequest
      * @return AddCloudVendorAccountAKResponse
@@ -580,7 +580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an audit log access configuration for third-party cloud assets.</p>
+     * <p>Adds the ingestion configuration for third-party cloud asset audit logs.</p>
      * 
      * @param request AddCloudVendorTrialConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -620,7 +620,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an audit log access configuration for third-party cloud assets.</p>
+     * <p>Adds the ingestion configuration for third-party cloud asset audit logs.</p>
      * 
      * @param request AddCloudVendorTrialConfigRequest
      * @return AddCloudVendorTrialConfigResponse
@@ -830,10 +830,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Security Center allows you to create an IDC probe only on servers on which the Security Center agent is installed.</p>
+     * <p>Security Center supports adding IDC probes only on IDC servers where the agent is installed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IDC probe to add assets in a data center to Security Center and manage the assets by using the Security Center console.</p>
+     * <p>Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center, allowing unified management of IDC asset information through the Security Center console.</p>
      * 
      * @param request AddIdcProbeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -893,10 +893,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Security Center allows you to create an IDC probe only on servers on which the Security Center agent is installed.</p>
+     * <p>Security Center supports adding IDC probes only on IDC servers where the agent is installed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IDC probe to add assets in a data center to Security Center and manage the assets by using the Security Center console.</p>
+     * <p>Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center, allowing unified management of IDC asset information through the Security Center console.</p>
      * 
      * @param request AddIdcProbeRequest
      * @return AddIdcProbeResponse
@@ -1112,7 +1112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.</p>
+     * <p>Creates or updates the automatic vulnerability fix configuration in Security Center. You can configure the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.</p>
      * 
      * @param request AddOrUpdateAutoFixConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1196,7 +1196,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.</p>
+     * <p>Creates or updates the automatic vulnerability fix configuration in Security Center. You can configure the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.</p>
      * 
      * @param request AddOrUpdateAutoFixConfigRequest
      * @return AddOrUpdateAutoFixConfigResponse
@@ -1354,10 +1354,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call GetCurrentVersionPublish to check the account eligibility. You can call this operation only when the returned BigCustomer parameter is true, which indicates that the account is a premium customer.</p>
+     * <p>Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a release batch for Security Center upgrades.</p>
+     * <p>Creates an upgrade release batch for Security Center.</p>
      * 
      * @param request AddPublishBatchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1401,10 +1401,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call GetCurrentVersionPublish to check the account eligibility. You can call this operation only when the returned BigCustomer parameter is true, which indicates that the account is a premium customer.</p>
+     * <p>Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a release batch for Security Center upgrades.</p>
+     * <p>Creates an upgrade release batch for Security Center.</p>
      * 
      * @param request AddPublishBatchRequest
      * @return AddPublishBatchResponse
@@ -4348,7 +4348,51 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建文件检测自定义规则</p>
+     * <p>Creates a custom threat tag.</p>
+     * 
+     * @param request CreateFileDetectCustomEventNameRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateFileDetectCustomEventNameResponse
+     */
+    public CreateFileDetectCustomEventNameResponse createFileDetectCustomEventNameWithOptions(CreateFileDetectCustomEventNameRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.eventName)) {
+            query.put("EventName", request.eventName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateFileDetectCustomEventName"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateFileDetectCustomEventNameResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a custom threat tag.</p>
+     * 
+     * @param request CreateFileDetectCustomEventNameRequest
+     * @return CreateFileDetectCustomEventNameResponse
+     */
+    public CreateFileDetectCustomEventNameResponse createFileDetectCustomEventName(CreateFileDetectCustomEventNameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createFileDetectCustomEventNameWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a custom rule for file detection.</p>
      * 
      * @param request CreateFileDetectCustomRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4412,7 +4456,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建文件检测自定义规则</p>
+     * <p>Creates a custom rule for file detection.</p>
      * 
      * @param request CreateFileDetectCustomRuleRequest
      * @return CreateFileDetectCustomRuleResponse
@@ -5058,7 +5102,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a hybrid-cloud proxy cluster.</p>
+     * <p>Creates a hybrid cloud proxy cluster.</p>
      * 
      * @param request CreateHybridProxyClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5098,7 +5142,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a hybrid-cloud proxy cluster.</p>
+     * <p>Creates a hybrid cloud proxy cluster.</p>
      * 
      * @param request CreateHybridProxyClusterRequest
      * @return CreateHybridProxyClusterResponse
@@ -5110,7 +5154,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a micro-segmentation interception rule.</p>
+     * <p>Creates a microsegmentation interception rule.</p>
      * 
      * @param tmpReq CreateInterceptionRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5184,7 +5228,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a micro-segmentation interception rule.</p>
+     * <p>Creates a microsegmentation interception rule.</p>
      * 
      * @param request CreateInterceptionRuleRequest
      * @return CreateInterceptionRuleResponse
@@ -6834,7 +6878,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a recovery task for database anti-ransomware.</p>
+     * <p>Creates a database anti-ransomware recovery task.</p>
      * 
      * @param request CreateUniRestorePlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6890,7 +6934,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a recovery task for database anti-ransomware.</p>
+     * <p>Creates a database anti-ransomware recovery task.</p>
      * 
      * @param request CreateUniRestorePlanRequest
      * @return CreateUniRestorePlanResponse
@@ -7066,7 +7110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.</p>
+     * <p>Generates a ticket for password-free access to Simple Log Service (SLS) logs to view the SLS logs of member accounts without logging on in multi-account (resource directory) scenarios.</p>
      * 
      * @param request CreateUserTicketRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7091,7 +7135,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.</p>
+     * <p>Generates a ticket for password-free access to Simple Log Service (SLS) logs to view the SLS logs of member accounts without logging on in multi-account (resource directory) scenarios.</p>
      * 
      * @param request CreateUserTicketRequest
      * @return CreateUserTicketResponse
@@ -8185,7 +8229,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an epoch-based scan node, including image scans, emergency vulnerability scanning, and virus scans.</p>
+     * <p>Deletes epoch scan nodes, including image scanning, emergency vulnerability scanning, and virus scanning.</p>
      * 
      * @param request DeleteCycleTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8217,7 +8261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an epoch-based scan node, including image scans, emergency vulnerability scanning, and virus scans.</p>
+     * <p>Deletes epoch scan nodes, including image scanning, emergency vulnerability scanning, and virus scanning.</p>
      * 
      * @param request DeleteCycleTaskRequest
      * @return DeleteCycleTaskResponse
@@ -8269,6 +8313,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteDingTalkResponse deleteDingTalk(DeleteDingTalkRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteDingTalkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes custom threat labels.</p>
+     * 
+     * @param request DeleteFileDetectCustomEventNameRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteFileDetectCustomEventNameResponse
+     */
+    public DeleteFileDetectCustomEventNameResponse deleteFileDetectCustomEventNameWithOptions(DeleteFileDetectCustomEventNameRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.idList)) {
+            query.put("IdList", request.idList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteFileDetectCustomEventName"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteFileDetectCustomEventNameResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes custom threat labels.</p>
+     * 
+     * @param request DeleteFileDetectCustomEventNameRequest
+     * @return DeleteFileDetectCustomEventNameResponse
+     */
+    public DeleteFileDetectCustomEventNameResponse deleteFileDetectCustomEventName(DeleteFileDetectCustomEventNameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteFileDetectCustomEventNameWithOptions(request, runtime);
     }
 
     /**
@@ -8779,7 +8867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an IDC probe that is created in the IDC probe feature of Security Center.</p>
+     * <p>Deletes an existing IDC probe in Security Center.</p>
      * 
      * @param request DeleteIdcProbeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8811,7 +8899,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an IDC probe that is created in the IDC probe feature of Security Center.</p>
+     * <p>Deletes an existing IDC probe in Security Center.</p>
      * 
      * @param request DeleteIdcProbeRequest
      * @return DeleteIdcProbeResponse
@@ -9977,7 +10065,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>sasClaw删除</p>
+     * <p>Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.</p>
      * 
      * @param request DeleteUserClawRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10009,7 +10097,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>sasClaw删除</p>
+     * <p>Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.</p>
      * 
      * @param request DeleteUserClawRequest
      * @return DeleteUserClawResponse
@@ -10213,7 +10301,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an AccessKey pair leak event.</p>
+     * <p>Retrieves the details of an AccessKey leak event.</p>
      * 
      * @param request DescribeAccessKeyLeakDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10249,7 +10337,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an AccessKey pair leak event.</p>
+     * <p>Retrieves the details of an AccessKey leak event.</p>
      * 
      * @param request DescribeAccessKeyLeakDetailRequest
      * @return DescribeAccessKeyLeakDetailResponse
@@ -10605,7 +10693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.</p>
+     * <p>Queries the overview information of the AI Bill of Materials (AI-BOM) and returns asset names, counts, and extended information by business type.</p>
      * 
      * @param request DescribeAiBomSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10653,7 +10741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.</p>
+     * <p>Queries the overview information of the AI Bill of Materials (AI-BOM) and returns asset names, counts, and extended information by business type.</p>
      * 
      * @param request DescribeAiBomSummaryRequest
      * @return DescribeAiBomSummaryResponse
@@ -11507,7 +11595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询证明者</p>
+     * <p>Queries the details of a specified attestor in the container image signing feature and returns the attestor name, remarks, and bound KMS key information, including the key ID, region, and key version. If the attestor does not exist, AttestorNotExists is returned.</p>
      * 
      * @param request DescribeAttestorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11547,7 +11635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询证明者</p>
+     * <p>Queries the details of a specified attestor in the container image signing feature and returns the attestor name, remarks, and bound KMS key information, including the key ID, region, and key version. If the attestor does not exist, AttestorNotExists is returned.</p>
      * 
      * @param request DescribeAttestorRequest
      * @return DescribeAttestorResponse
@@ -11663,7 +11751,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.</p>
+     * <p>Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix cycle, execution time window, fix scope, and snapshot settings.</p>
      * 
      * @param request DescribeAutoFixConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11699,7 +11787,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.</p>
+     * <p>Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix cycle, execution time window, fix scope, and snapshot settings.</p>
      * 
      * @param request DescribeAutoFixConfigRequest
      * @return DescribeAutoFixConfigResponse
@@ -12217,7 +12305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询策略</p>
+     * <p>Queries the details of a specified binary security policy for container image signing and verification. Returns the policy name, status, policy content, remarks, and effective namespaces. Returns PolicyNotExists if the policy does not exist.</p>
      * 
      * @param request DescribeBinarySecurityPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12257,7 +12345,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询策略</p>
+     * <p>Queries the details of a specified binary security policy for container image signing and verification. Returns the policy name, status, policy content, remarks, and effective namespaces. Returns PolicyNotExists if the policy does not exist.</p>
      * 
      * @param request DescribeBinarySecurityPolicyRequest
      * @return DescribeBinarySecurityPolicyResponse
@@ -14357,7 +14445,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of apps in a cluster.</p>
+     * <p>Retrieves the list of applications in a cluster.</p>
      * 
      * @param request DescribeContainerAppsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14401,7 +14489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of apps in a cluster.</p>
+     * <p>Retrieves the list of applications in a cluster.</p>
      * 
      * @param request DescribeContainerAppsRequest
      * @return DescribeContainerAppsResponse
@@ -21672,7 +21760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询运营信息</p>
+     * <p>Queries operational information.</p>
      * 
      * @param request DescribeOperateInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21708,7 +21796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询运营信息</p>
+     * <p>Queries operational information.</p>
      * 
      * @param request DescribeOperateInfoRequest
      * @return DescribeOperateInfoResponse
@@ -23002,7 +23090,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.</p>
+     * <p>Queries the global multi-account configurations in a resource folder (RD). This operation retrieves the global configuration values saved at the administrator account dimension based on a configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If no Settings are configured for this configuration, an empty Config object is returned.</p>
      * 
      * @param request DescribeRdGlobalConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23042,7 +23130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.</p>
+     * <p>Queries the global multi-account configurations in a resource folder (RD). This operation retrieves the global configuration values saved at the administrator account dimension based on a configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If no Settings are configured for this configuration, an empty Config object is returned.</p>
      * 
      * @param request DescribeRdGlobalConfigRequest
      * @return DescribeRdGlobalConfigResponse
@@ -23050,6 +23138,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeRdGlobalConfigResponse describeRdGlobalConfig(DescribeRdGlobalConfigRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeRdGlobalConfigWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查看地域对应的endpoint</p>
+     * 
+     * @param request DescribeRegionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeRegionsResponse
+     */
+    public DescribeRegionsResponse describeRegionsWithOptions(DescribeRegionsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aliUid)) {
+            query.put("AliUid", request.aliUid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bizType)) {
+            query.put("BizType", request.bizType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.queryRegion)) {
+            query.put("QueryRegion", request.queryRegion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeRegions"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeRegionsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查看地域对应的endpoint</p>
+     * 
+     * @param request DescribeRegionsRequest
+     * @return DescribeRegionsResponse
+     */
+    public DescribeRegionsResponse describeRegions(DescribeRegionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeRegionsWithOptions(request, runtime);
     }
 
     /**
@@ -23838,7 +23978,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询健康状况</p>
+     * <p>Queries the left-side filter conditions of the asset list in Security Center. Returns the value identifiers, display names, and corresponding asset counts for each filter option based on the filter condition type (ConditionType), and supports additional filtering by using FilterConditions.</p>
      * 
      * @param request DescribeSasLeftConditionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -23882,7 +24022,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询健康状况</p>
+     * <p>Queries the left-side filter conditions of the asset list in Security Center. Returns the value identifiers, display names, and corresponding asset counts for each filter option based on the filter condition type (ConditionType), and supports additional filtering by using FilterConditions.</p>
      * 
      * @param request DescribeSasLeftConditionRequest
      * @return DescribeSasLeftConditionResponse
@@ -26628,7 +26768,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an anti-ransomware backup policy for databases.</p>
+     * <p>Queries the details of a database anti-ransomware backup policy.</p>
      * 
      * @param request DescribeUniBackupPolicyDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26660,7 +26800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an anti-ransomware backup policy for databases.</p>
+     * <p>Queries the details of a database anti-ransomware backup policy.</p>
      * 
      * @param request DescribeUniBackupPolicyDetailRequest
      * @return DescribeUniBackupPolicyDetailResponse
@@ -27406,7 +27546,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.</p>
+     * <p>Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and name.</p>
      * 
      * @param request DescribeVulAiAssessmentResultsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27442,7 +27582,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.</p>
+     * <p>Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and name.</p>
      * 
      * @param request DescribeVulAiAssessmentResultsRequest
      * @return DescribeVulAiAssessmentResultsResponse
@@ -28452,7 +28592,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询防止篡改事件</p>
+     * <p>Queries a list of web tamper-proofing exception events by page. You can filter events by event name, vulnerability priority, processing status, asset name, asset tag, and asset group. The response includes event details and affected asset information. By default, 10 entries are returned per page and sorted in descending order of event time.</p>
      * 
      * @param request DescribeWebLockEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28568,7 +28708,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询防止篡改事件</p>
+     * <p>Queries a list of web tamper-proofing exception events by page. You can filter events by event name, vulnerability priority, processing status, asset name, asset tag, and asset group. The response includes event details and affected asset information. By default, 10 entries are returned per page and sorted in descending order of event time.</p>
      * 
      * @param request DescribeWebLockEventsRequest
      * @return DescribeWebLockEventsResponse
@@ -32128,7 +32268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.</p>
+     * <p>Queries the statistics information of the asset overview for attack surface management, and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.</p>
      * 
      * @param request GetAttackSurfaceStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32164,7 +32304,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.</p>
+     * <p>Queries the statistics information of the asset overview for attack surface management, and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.</p>
      * 
      * @param request GetAttackSurfaceStatisticsRequest
      * @return GetAttackSurfaceStatisticsResponse
@@ -32484,6 +32624,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetCanTrySasResponse getCanTrySas(GetCanTrySasRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getCanTrySasWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the AI analysis results of a specified check item in Cloud Security Posture Management (CSPM) and returns check item interpretations, remediation policy recommendations, and check reports by type.</p>
+     * 
+     * @param request GetCheckAiAnalysisRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetCheckAiAnalysisResponse
+     */
+    public GetCheckAiAnalysisResponse getCheckAiAnalysisWithOptions(GetCheckAiAnalysisRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.checkId)) {
+            query.put("CheckId", request.checkId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.types)) {
+            query.put("Types", request.types);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetCheckAiAnalysis"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetCheckAiAnalysisResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the AI analysis results of a specified check item in Cloud Security Posture Management (CSPM) and returns check item interpretations, remediation policy recommendations, and check reports by type.</p>
+     * 
+     * @param request GetCheckAiAnalysisRequest
+     * @return GetCheckAiAnalysisResponse
+     */
+    public GetCheckAiAnalysisResponse getCheckAiAnalysis(GetCheckAiAnalysisRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getCheckAiAnalysisWithOptions(request, runtime);
     }
 
     /**
@@ -34066,7 +34254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics information of feedback tickets.</p>
+     * <p>Queries feedback ticket statistics information.</p>
      * 
      * @param request GetFeedbackSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -34091,7 +34279,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics information of feedback tickets.</p>
+     * <p>Queries feedback ticket statistics information.</p>
      * 
      * @param request GetFeedbackSummaryRequest
      * @return GetFeedbackSummaryResponse
@@ -36526,7 +36714,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.</p>
+     * <p>Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). This operation queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batches across all managed member accounts. The multi-account management feature must be enabled.</p>
      * 
      * @param request GetRdGlobalOnceTaskResultInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -36562,7 +36750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.</p>
+     * <p>Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). This operation queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batches across all managed member accounts. The multi-account management feature must be enabled.</p>
      * 
      * @param request GetRdGlobalOnceTaskResultInfoRequest
      * @return GetRdGlobalOnceTaskResultInfoResponse
@@ -38333,7 +38521,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.</p>
+     * <p>Initializes the business module configurations of Security Center, such as the weak password baseline and Cloud Security Posture Management (CSPM) check items, binds pay-as-you-go authorizations to hosts for a specified list of assets, and supports trial activation and automatic binding settings for new assets.</p>
      * 
      * @param request InitSasModuleRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -38373,7 +38561,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.</p>
+     * <p>Initializes the business module configurations of Security Center, such as the weak password baseline and Cloud Security Posture Management (CSPM) check items, binds pay-as-you-go authorizations to hosts for a specified list of assets, and supports trial activation and automatic binding settings for new assets.</p>
      * 
      * @param request InitSasModuleRuleRequest
      * @return InitSasModuleRuleResponse
@@ -38385,7 +38573,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.</p>
+     * <p>Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, and initializes business module configurations. It supports specifying an asset list, trial activation, and automatic binding of new assets.</p>
      * 
      * @param request InitSasPostPaidAsyncRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -38429,7 +38617,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.</p>
+     * <p>Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, and initializes business module configurations. It supports specifying an asset list, trial activation, and automatic binding of new assets.</p>
      * 
      * @param request InitSasPostPaidAsyncRequest
      * @return InitSasPostPaidAsyncResponse
@@ -39449,7 +39637,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.</p>
+     * <p>Queries the AI Bill of Materials (AI-BOM) list for a user, filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.</p>
      * 
      * @param request ListAiBomRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -39509,7 +39697,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.</p>
+     * <p>Queries the AI Bill of Materials (AI-BOM) list for a user, filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.</p>
      * 
      * @param request ListAiBomRequest
      * @return ListAiBomResponse
@@ -39777,7 +39965,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.</p>
+     * <p>Queries whether specified server assets can be selected for a specified business type. If an asset cannot be selected, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.</p>
      * 
      * @param request ListAssetSelectionTargetSupportStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -39817,7 +40005,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.</p>
+     * <p>Queries whether specified server assets can be selected for a specified business type. If an asset cannot be selected, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.</p>
      * 
      * @param request ListAssetSelectionTargetSupportStatusRequest
      * @return ListAssetSelectionTargetSupportStatusResponse
@@ -40045,7 +40233,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.</p>
+     * <p>Queries a paginated list of attack surface path events that end at a specified cloud service asset. The destination asset is located by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.</p>
      * 
      * @param request ListAttackSurfacePathEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -40109,7 +40297,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.</p>
+     * <p>Queries a paginated list of attack surface path events that end at a specified cloud service asset. The destination asset is located by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.</p>
      * 
      * @param request ListAttackSurfacePathEventRequest
      * @return ListAttackSurfacePathEventResponse
@@ -40403,10 +40591,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).</p>
+     * <p>Queries the list of cloud platform check policies under the current account by page. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, including the system default policy. Therefore, the threshold for graying out the create button is 20, and you do not need to subtract one from TotalCount. The minimum value of PageNumber is 1, and the value range of PageSize is 1 to 20. If the limit is exceeded, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds. For multiple policies, the original database values are passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current run of some policies and will not execute them later on the same day. Callers with strong consistency requirements for the execution time should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If it is not specified, no filtering is performed by type, and all policies under the account are returned. It is also used as an output parameter of CheckConfigs and passed through from the original database column. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the cloud platform configuration check policies.</p>
+     * <p>Queries the cloud platform check policies.</p>
      * 
      * @param request ListCheckConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -40454,10 +40642,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).</p>
+     * <p>Queries the list of cloud platform check policies under the current account by page. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, including the system default policy. Therefore, the threshold for graying out the create button is 20, and you do not need to subtract one from TotalCount. The minimum value of PageNumber is 1, and the value range of PageSize is 1 to 20. If the limit is exceeded, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds. For multiple policies, the original database values are passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current run of some policies and will not execute them later on the same day. Callers with strong consistency requirements for the execution time should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If it is not specified, no filtering is performed by type, and all policies under the account are returned. It is also used as an output parameter of CheckConfigs and passed through from the original database column. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the cloud platform configuration check policies.</p>
+     * <p>Queries the cloud platform check policies.</p>
      * 
      * @param request ListCheckConfigsRequest
      * @return ListCheckConfigsResponse
@@ -41237,7 +41425,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.</p>
+     * <p>Performs a paged query to retrieve the list of choke points in attack surface management, and returns the paging results, including the node type, name, details, number of attack paths passing through the node, and number of sensitive assets.</p>
      * 
      * @param request ListChokePointNodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -41277,7 +41465,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.</p>
+     * <p>Performs a paged query to retrieve the list of choke points in attack surface management, and returns the paging results, including the node type, name, details, number of attack paths passing through the node, and number of sensitive assets.</p>
      * 
      * @param request ListChokePointNodeRequest
      * @return ListChokePointNodeResponse
@@ -42165,10 +42353,106 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.</p>
+     * <h2>Request description</h2>
+     * <p>This API operation retrieves the history of CSPM AI-generated reports based on specified conditions. You can set different filter parameters to precisely find the required report information, such as report status, generation mode, and cloud provider. In addition, you can search by creation time range and keywords.</p>
+     * <ul>
+     * <li>The <strong>StartTime</strong> and <strong>EndTime</strong> parameters require UNIX timestamps in milliseconds.</li>
+     * <li>The <strong>Keyword</strong> parameter supports fuzzy matching for report names or ReportId.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.</p>
+     * <p>Queries the history of Cloud Security Posture Management (CSPM) AI-generated reports. Supports filtering by status, generation mode, cloud provider, creation time range, and keywords, and returns paginated report task records.</p>
+     * 
+     * @param request ListCspmAiReportHistoryRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCspmAiReportHistoryResponse
+     */
+    public ListCspmAiReportHistoryResponse listCspmAiReportHistoryWithOptions(ListCspmAiReportHistoryRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
+            query.put("CurrentPage", request.currentPage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("Keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mode)) {
+            query.put("Mode", request.mode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vendor)) {
+            query.put("Vendor", request.vendor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCspmAiReportHistory"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListCspmAiReportHistoryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <p>This API operation retrieves the history of CSPM AI-generated reports based on specified conditions. You can set different filter parameters to precisely find the required report information, such as report status, generation mode, and cloud provider. In addition, you can search by creation time range and keywords.</p>
+     * <ul>
+     * <li>The <strong>StartTime</strong> and <strong>EndTime</strong> parameters require UNIX timestamps in milliseconds.</li>
+     * <li>The <strong>Keyword</strong> parameter supports fuzzy matching for report names or ReportId.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the history of Cloud Security Posture Management (CSPM) AI-generated reports. Supports filtering by status, generation mode, cloud provider, creation time range, and keywords, and returns paginated report task records.</p>
+     * 
+     * @param request ListCspmAiReportHistoryRequest
+     * @return ListCspmAiReportHistoryResponse
+     */
+    public ListCspmAiReportHistoryResponse listCspmAiReportHistory(ListCspmAiReportHistoryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listCspmAiReportHistoryWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The paginated list of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain historical category semantics. For domain name details and the pagination of applications, endpoints, URLs, APIs, and certificates, use GetDiscoveryAsset. This operation does not support Category values from 20 to 24.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paged query for paging the Attack Surface Management (CAASM) asset discovery checklist and returns discovered assets that expose the attack surface along with their ownership status, sources, and statistics information by category, such as subdomains, IP addresses, certificates, cloud resources, and websites.</p>
      * 
      * @param request ListDiscoveryAssetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -42220,10 +42504,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.</p>
+     * <p>The paginated list of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain historical category semantics. For domain name details and the pagination of applications, endpoints, URLs, APIs, and certificates, use GetDiscoveryAsset. This operation does not support Category values from 20 to 24.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.</p>
+     * <p>Performs a paged query for paging the Attack Surface Management (CAASM) asset discovery checklist and returns discovered assets that expose the attack surface along with their ownership status, sources, and statistics information by category, such as subdomains, IP addresses, certificates, cloud resources, and websites.</p>
      * 
      * @param request ListDiscoveryAssetsRequest
      * @return ListDiscoveryAssetsResponse
@@ -42399,6 +42683,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListFileDetectCustomEventNameResponse listFileDetectCustomEventName(ListFileDetectCustomEventNameRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listFileDetectCustomEventNameWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries custom file detection rules.</p>
+     * 
+     * @param request ListFileDetectCustomRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListFileDetectCustomRuleResponse
+     */
+    public ListFileDetectCustomRuleResponse listFileDetectCustomRuleWithOptions(ListFileDetectCustomRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
+            query.put("CurrentPage", request.currentPage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.eventName)) {
+            query.put("EventName", request.eventName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idList)) {
+            query.put("IdList", request.idList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.riskLevel)) {
+            query.put("RiskLevel", request.riskLevel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            query.put("Source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListFileDetectCustomRule"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListFileDetectCustomRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries custom file detection rules.</p>
+     * 
+     * @param request ListFileDetectCustomRuleRequest
+     * @return ListFileDetectCustomRuleResponse
+     */
+    public ListFileDetectCustomRuleResponse listFileDetectCustomRule(ListFileDetectCustomRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listFileDetectCustomRuleWithOptions(request, runtime);
     }
 
     /**
@@ -45004,7 +45356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of kernels supported by plugins.</p>
+     * <p>Queries the list of kernels supported by the plugin.</p>
      * 
      * @param request ListPluginSupportKernelStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -45040,7 +45392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of kernels supported by plugins.</p>
+     * <p>Queries the list of kernels supported by the plugin.</p>
      * 
      * @param request ListPluginSupportKernelStatusRequest
      * @return ListPluginSupportKernelStatusResponse
@@ -45356,7 +45708,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.</p>
+     * <p>Queries the list of risky assets in the attack surface by using paging. Risky assets are cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic asset information, the number of reachable attack paths, and statistics on path risk levels.</p>
      * 
      * @param request ListRiskAttackSurfaceAssetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -45412,7 +45764,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.</p>
+     * <p>Queries the list of risky assets in the attack surface by using paging. Risky assets are cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic asset information, the number of reachable attack paths, and statistics on path risk levels.</p>
      * 
      * @param request ListRiskAttackSurfaceAssetsRequest
      * @return ListRiskAttackSurfaceAssetsResponse
@@ -46952,10 +47304,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>An HTTP 200 status code only indicates that the request was accepted, not that the record was actually modified. Call <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> to query and verify the operation result.</p>
+     * <p>An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Handles AccessKey leak records.</p>
+     * <p>Processes AccessKey leak records.</p>
      * 
      * @param request ModifyAccessKeyLeakDealRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -46999,10 +47351,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>An HTTP 200 status code only indicates that the request was accepted, not that the record was actually modified. Call <a href="~~DescribeAccesskeyLeakList~~">DescribeAccesskeyLeakList</a> to query and verify the operation result.</p>
+     * <p>An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Handles AccessKey leak records.</p>
+     * <p>Processes AccessKey leak records.</p>
      * 
      * @param request ModifyAccessKeyLeakDealRequest
      * @return ModifyAccessKeyLeakDealResponse
@@ -48848,6 +49200,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Toggles the hybrid billing switch.</p>
+     * 
+     * @param request ModifyHybridPaidModuleSwitchRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyHybridPaidModuleSwitchResponse
+     */
+    public ModifyHybridPaidModuleSwitchResponse modifyHybridPaidModuleSwitchWithOptions(ModifyHybridPaidModuleSwitchRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.hybridSwitch)) {
+            query.put("HybridSwitch", request.hybridSwitch);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyHybridPaidModuleSwitch"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyHybridPaidModuleSwitchResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Toggles the hybrid billing switch.</p>
+     * 
+     * @param request ModifyHybridPaidModuleSwitchRequest
+     * @return ModifyHybridPaidModuleSwitchResponse
+     */
+    public ModifyHybridPaidModuleSwitchResponse modifyHybridPaidModuleSwitch(ModifyHybridPaidModuleSwitchRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyHybridPaidModuleSwitchWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Modifies the remarks of a proxy cluster.</p>
      * 
      * @param request ModifyHybridProxyClusterRequest
@@ -49564,7 +49964,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>修改模块配置</p>
+     * <p>Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.</p>
      * 
      * @param request ModifyModuleConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -49608,7 +50008,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>修改模块配置</p>
+     * <p>Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.</p>
      * 
      * @param request ModifyModuleConfigRequest
      * @return ModifyModuleConfigResponse
@@ -50126,7 +50526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.</p>
+     * <p>Configures the global settings for multi-account management in a resource directory (RD). This operation saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.</p>
      * 
      * @param request ModifyRdGlobalConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -50170,7 +50570,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.</p>
+     * <p>Configures the global settings for multi-account management in a resource directory (RD). This operation saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.</p>
      * 
      * @param request ModifyRdGlobalConfigRequest
      * @return ModifyRdGlobalConfigResponse
@@ -51984,7 +52384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>开通后付费免费试用套餐 </p>
+     * <p>Activates the pay-as-you-go free trial plan for Security Center. The automatic deactivation behavior after the trial expires is controlled by the AutoCloseSwitch parameter.</p>
      * 
      * @param request OpenTrialPackageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -52016,7 +52416,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>开通后付费免费试用套餐 </p>
+     * <p>Activates the pay-as-you-go free trial plan for Security Center. The automatic deactivation behavior after the trial expires is controlled by the AutoCloseSwitch parameter.</p>
      * 
      * @param request OpenTrialPackageRequest
      * @return OpenTrialPackageResponse
@@ -52278,7 +52678,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.</p>
+     * <p>Configures the general switches for feature modules based on the type, such as image scanning, endpoint engine detection, container network visualization, and container escape prevention.</p>
      * 
      * @param request OperateCommonTargetConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -52334,7 +52734,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.</p>
+     * <p>Configures the general switches for feature modules based on the type, such as image scanning, endpoint engine detection, container network visualization, and container escape prevention.</p>
      * 
      * @param request OperateCommonTargetConfigRequest
      * @return OperateCommonTargetConfigResponse
@@ -52585,8 +52985,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).</p>
+     * 
      * <b>summary</b> : 
-     * <p>Changes the status of a container file defense rule.</p>
+     * <p>Modifies the status of a container file defense rule.</p>
      * 
      * @param request OperateSwitchStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -52621,8 +53024,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).</p>
+     * 
      * <b>summary</b> : 
-     * <p>Changes the status of a container file defense rule.</p>
+     * <p>Modifies the status of a container file defense rule.</p>
      * 
      * @param request OperateSwitchStatusRequest
      * @return OperateSwitchStatusResponse
@@ -55842,6 +56248,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Submits a feedback ticket.</p>
+     * 
+     * @param request SubmitFeedbackRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitFeedbackResponse
+     */
+    public SubmitFeedbackResponse submitFeedbackWithOptions(SubmitFeedbackRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.userAttachments)) {
+            query.put("UserAttachments", request.userAttachments);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userContent)) {
+            query.put("UserContent", request.userContent);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitFeedback"),
+            new TeaPair("version", "2018-12-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitFeedbackResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits a feedback ticket.</p>
+     * 
+     * @param request SubmitFeedbackRequest
+     * @return SubmitFeedbackResponse
+     */
+    public SubmitFeedbackResponse submitFeedback(SubmitFeedbackRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitFeedbackWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.</p>
      * 
      * @param request SubmitOperationTaskRequest
@@ -56293,7 +56747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).</p>
+     * <p>Creates or deletes account labels of a specified series for an Alibaba Cloud account. This operation supports batch input of label values and applies to user tagging scenarios such as the public preview of attack surface management (CAASM).</p>
      * 
      * @param request UpdateAccountLabelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -56333,7 +56787,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).</p>
+     * <p>Creates or deletes account labels of a specified series for an Alibaba Cloud account. This operation supports batch input of label values and applies to user tagging scenarios such as the public preview of attack surface management (CAASM).</p>
      * 
      * @param request UpdateAccountLabelRequest
      * @return UpdateAccountLabelResponse
@@ -56635,7 +57089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.</p>
+     * <p>Updates the ownership status of domain name, IP address, and certificate assets in batches in Attack Surface Management (Asset Discovery). For domain names, this operation also maintains ownership information such as the business system, owner department, and exclusion reason, and can synchronously process associated IP assets.</p>
      * 
      * @param request UpdateCaasmAssetStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -56703,7 +57157,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.</p>
+     * <p>Updates the ownership status of domain name, IP address, and certificate assets in batches in Attack Surface Management (Asset Discovery). For domain names, this operation also maintains ownership information such as the business system, owner department, and exclusion reason, and can synchronously process associated IP assets.</p>
      * 
      * @param request UpdateCaasmAssetStatusRequest
      * @return UpdateCaasmAssetStatusResponse
@@ -59179,7 +59633,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>更新sasClaw相关配置</p>
+     * <p>Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.</p>
      * 
      * @param request UpdateUserClawRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -59227,7 +59681,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>更新sasClaw相关配置</p>
+     * <p>Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.</p>
      * 
      * @param request UpdateUserClawRequest
      * @return UpdateUserClawResponse
@@ -59517,7 +59971,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Manually upgrades the client of an asset.</p>
+     * <p>Manually upgrades the agent for an asset.</p>
      * 
      * @param request UpgradeVersionByUuidsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -59553,7 +60007,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Manually upgrades the client of an asset.</p>
+     * <p>Manually upgrades the agent for an asset.</p>
      * 
      * @param request UpgradeVersionByUuidsRequest
      * @return UpgradeVersionByUuidsResponse

@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeUniBackupPolicyDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the anti-ransomware backup policy for databases.</p>
+     * <p>The ID of the database anti-ransomware backup policy.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
-     * <p>If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first, make sure that the Security Center agent is installed on the ECS instance and the database has been discovered, and then call CreateUniBackupPolicy to create a backup policy.</p>
+     * <p>If DescribeUniBackupPolicies returns an empty list, activate the anti-ransomware feature of Security Center first. Make sure that the Security Center agent is installed on the ECS instance and the database is discovered. Then, call CreateUniBackupPolicy to create a backup policy.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

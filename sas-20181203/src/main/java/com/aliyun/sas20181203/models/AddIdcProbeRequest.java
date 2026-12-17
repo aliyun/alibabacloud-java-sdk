@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddIdcProbeRequest extends TeaModel {
     /**
-     * <p>The name of the data center.</p>
+     * <p>The name of the IDC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AddIdcProbeRequest extends TeaModel {
     public String idcName;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class AddIdcProbeRequest extends TeaModel {
     public Integer intervalPeriod;
 
     /**
-     * <p>The settings of the CIDR block.</p>
+     * <p>The CIDR block settings.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,8 +57,8 @@ public class AddIdcProbeRequest extends TeaModel {
     /**
      * <p>The unit of the scan interval. Valid values:</p>
      * <ul>
-     * <li><strong>day</strong></li>
-     * <li><strong>hour</strong></li>
+     * <li><strong>day</strong>: Day.</li>
+     * <li><strong>hour</strong>: Hour.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -69,9 +69,9 @@ public class AddIdcProbeRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The UUID of the server. Separate multiple UUIDs with commas (,).</p>
+     * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
