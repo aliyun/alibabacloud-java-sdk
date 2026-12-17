@@ -20,7 +20,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
     public String modelTemplateId;
 
     /**
-     * <p>To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.</p>
+     * <p>To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing (the LlmCode of each item is RouterModelId). In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.</p>
      * 
      * <strong>example:</strong>
      * <p>wuying-routing</p>
@@ -29,7 +29,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
     public String providerName;
 
     /**
-     * <p>The ID of the associated model provider template.</p>
+     * <p>The ID of the model provider template.</p>
      * 
      * <strong>example:</strong>
      * <p>mpt-xxxx</p>
@@ -76,7 +76,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
 
     public static class BatchCreateLlmTemplatesRequestLlmTemplateItems extends TeaModel {
         /**
-         * <p>The JSON object for the model configuration.</p>
+         * <p>The JSON object for model configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -119,7 +119,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
         public Boolean isDefaultModel;
 
         /**
-         * <p>The model code, which must be unique under the same provider.</p>
+         * <p>The model code. The code must be unique under the same provider.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3.6-plus</p>

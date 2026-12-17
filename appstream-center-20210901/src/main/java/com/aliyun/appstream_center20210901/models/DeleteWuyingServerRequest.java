@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class DeleteWuyingServerRequest extends TeaModel {
     /**
+     * <p>The product type of the workstation. If this parameter is omitted, it is treated as WuyingServer. For an AI model workstation, set this parameter to WuyingModelServer.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WuyingModelServer</p>
+     */
+    @NameInMap("ProductType")
+    public String productType;
+
+    /**
      * <p>The ID of the workstation.</p>
      * <p>This parameter is required.</p>
      * 
@@ -17,6 +26,14 @@ public class DeleteWuyingServerRequest extends TeaModel {
     public static DeleteWuyingServerRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteWuyingServerRequest self = new DeleteWuyingServerRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteWuyingServerRequest setProductType(String productType) {
+        this.productType = productType;
+        return this;
+    }
+    public String getProductType() {
+        return this.productType;
     }
 
     public DeleteWuyingServerRequest setWuyingServerId(String wuyingServerId) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWuyingServerShrinkRequest extends TeaModel {
     /**
-     * <p>The number of workstations to create. Default value: <code>1</code>. Valid values: 1 to 100.</p>
+     * <p>The number of workstations to create. Default value: 1. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,12 +14,12 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public Integer amount;
 
     /**
-     * <p>Specifies whether to enable automatic payment. Default value: <code>false</code>.</p>
+     * <p>Specifies whether to enable automatic payment. Default value: false.</p>
      * <ul>
-     * <li><code>true</code>: attempts to automatically pay when the order is placed.</li>
-     * <li><code>false</code>: requires manual payment after the order is created.</li>
+     * <li>true: The system attempts to automatically pay the order when it is placed.</li>
+     * <li>false: You must manually pay the order after it is created.</li>
      * </ul>
-     * <p>A returned workstation ID does not indicate that the resource has been created. You must still confirm that the order payment is completed and query the workstation status.</p>
+     * <p>A returned workstation ID does not indicate that the resource has been created. You must still confirm that the order payment is complete and query the workstation status.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -28,10 +28,10 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to enable auto-renewal. Default value: <code>false</code>.</p>
+     * <p>Specifies whether to enable auto-renewal. Default value: false.</p>
      * <ul>
-     * <li><code>true</code>: enables auto-renewal.</li>
-     * <li><code>false</code>: disables auto-renewal.</li>
+     * <li>true: Auto-renewal is enabled.</li>
+     * <li>false: Auto-renewal is not enabled.</li>
      * </ul>
      * <p>Whether this parameter can be configured depends on the sales rules of the selected billing method.</p>
      * 
@@ -43,7 +43,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
 
     /**
      * <p>The bandwidth. Unit: Mbit/s. If this parameter is specified, the value must be greater than 0 and cannot exceed 1000.</p>
-     * <p>This parameter is required when <code>NetworkStrategyType</code> is set to <code>DirectIp</code>. The value must also meet the actual available configurations of the target region and office network.</p>
+     * <p>This parameter is required when NetworkStrategyType is set to DirectIp. The value must also meet the actual available configurations of the target region and office network.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -61,10 +61,10 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String bizRegionId;
 
     /**
-     * <p>The billing method. <strong>This parameter is required.</strong> If this parameter is not specified or an unrecognized value is specified, <code>InvalidParameter.chargeType</code> is returned.</p>
+     * <p>The billing method. <strong>This parameter is required.</strong> If this parameter is not specified or an unrecognized value is specified, InvalidParameter.chargeType is returned.</p>
      * <ul>
-     * <li><code>PrePaid</code>: subscription. You must specify both <code>Period</code> and <code>PeriodUnit</code>, and use the matching <code>SubPayType=prePaid</code>.</li>
-     * <li><code>PostPaid</code>: pay-as-you-go. The sub-billing method and specification must support the corresponding sales method.</li>
+     * <li>PrePaid: subscription. You must also specify Period and PeriodUnit, and use the matching SubPayType value prePaid.</li>
+     * <li>PostPaid: pay-as-you-go. The sub-billing type and specification must support the corresponding sales method.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -74,16 +74,16 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The list of data cloud disks. This parameter is optional. You can configure up to 16 data cloud disks, and the number cannot exceed the maximum number supported by the selected workstation specification. The data cloud disk types and performance levels in the same request must be the same. The capacity of each data cloud disk is verified separately.</p>
+     * <p>The list of data cloud disks. This parameter is optional. You can specify up to 16 data cloud disks, and the number cannot exceed the maximum number supported by the selected workstation specification. The data cloud disk type and performance level in the same request must be the same. The capacity of each data cloud disk is verified separately.</p>
      */
     @NameInMap("DataDisk")
     public java.util.List<CreateWuyingServerShrinkRequestDataDisk> dataDisk;
 
     /**
-     * <p>Specifies whether to enable the dedicated eRDMA NIC.</p>
+     * <p>Specifies whether to enable the dedicated eRDMA network interface. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: enabled.</li>
-     * <li><code>false</code>: disabled.</li>
+     * <li><code>true</code>: Enabled.</li>
+     * <li><code>false</code>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -104,31 +104,31 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     /**
      * <p>The hostname. The limits are as follows:</p>
      * <ul>
-     * <li><p>The hostname cannot start or end with a period (.) or a hyphen (-). Consecutive periods or hyphens are not allowed.</p>
+     * <li><p>A half-width period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.</p>
      * </li>
-     * <li><p>Windows workstation: The hostname must be 2 to 15 characters in length. Periods (.) are not supported. Consecutive hyphens are not allowed. The hostname cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</p>
+     * <li><p>Windows workstation: The hostname must be 2 to 15 characters in length. Half-width periods (.) are not supported. Hyphens cannot be used consecutively, and the hostname cannot contain only digits. The hostname can contain uppercase letters, lowercase letters, digits, and hyphens (-).</p>
      * </li>
      * <li><p>Linux workstation:</p>
      * <ul>
-     * <li><p>The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</p>
+     * <li><p>The hostname must be 2 to 64 characters in length. Multiple half-width periods (.) are supported. The hostname is divided into segments by periods, and each segment can contain uppercase letters, lowercase letters, digits, and hyphens (-).</p>
      * </li>
-     * <li><p>You can use the <code>${instance_id}</code> placeholder to write the instance ID into the <code>HostName</code> parameter. For example, if <code>HostName</code> is set to <code>k8s-${instance_id}</code> and the created ECS instance ID is <code>i-123abc****</code>, the hostname of the instance is <code>k8s-i-123abc****</code>.</p>
-     * </li>
-     * </ul>
-     * </li>
-     * <li><p>When you create multiple workstation instances at a time, you can use the <code>name_prefix[begin_number,bits]name_suffix</code> naming format to uniformly name the workstations. For example, if <code>HostName</code> is set to <code>ecd-[1,4]-test</code>, the hostname of the first workstation is <code>ecd-0001-test</code>, the hostname of the second workstation is <code>ecd-0002-test</code>, and so on.</p>
-     * <ul>
-     * <li><p><code>name_prefix</code>: the prefix of the hostname.</p>
-     * </li>
-     * <li><p><code>[begin_number,bits]</code>: the sequential number in the hostname.</p>
-     * <ul>
-     * <li><p><code>begin_number</code>: the starting number. Valid values: 0 to 999999. Default value: 0. If the specified value is invalid, it is set to 0.</p>
-     * </li>
-     * <li><p><code>bits</code>: the number of digits. Valid values: 1 to 6. Default value: 6. If the specified value is invalid, it is set to 6.</p>
+     * <li><p>You can use the ${instance_id} placeholder to write the instance ID into the HostName parameter. For example, if HostName is set to k8s-${instance_id} and the created ECS instance ID is i-123abc****, the hostname of the instance is k8s-i-123abc****.</p>
      * </li>
      * </ul>
      * </li>
-     * <li><p><code>name_suffix</code>: the suffix of the hostname.</p>
+     * <li><p>When you create multiple workstation instances at a time, you can use the name_prefix[begin_number,bits]name_suffix naming format to uniformly name the workstations. For example, if HostName is set to ecd-[1,4]-test, the hostname of the first workstation is ecd-0001-test, the hostname of the second workstation is ecd-0002-test, and so on.</p>
+     * <ul>
+     * <li><p>name_prefix: the prefix of the hostname.</p>
+     * </li>
+     * <li><p>[begin_number,bits]: the sequential number in the hostname.</p>
+     * <ul>
+     * <li><p>begin_number: the starting number. Valid values: 0 to 999999. Default value: 0. If the value is invalid, it is set to 0.</p>
+     * </li>
+     * <li><p>bits: the number of digits. Valid values: 1 to 6. Default value: 6. If the value is invalid, it is set to 6.</p>
+     * </li>
+     * </ul>
+     * </li>
+     * <li><p>name_suffix: the suffix of the hostname.</p>
      * </li>
      * </ul>
      * </li>
@@ -141,7 +141,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String hostName;
 
     /**
-     * <p>The idempotence token that ensures the uniqueness of the operation.</p>
+     * <p>The idempotency token that ensures the uniqueness of the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>6a1b8c3d</p>
@@ -150,7 +150,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String idempotenceToken;
 
     /**
-     * <p>The ID of the workstation image. <strong>This parameter is required when you create a workstation by calling this operation.</strong> If this parameter is not specified, <code>InvalidParameter.imageId</code> is returned.</p>
+     * <p>The ID of the workstation image. <strong>This parameter is required when you create a workstation by calling this operation.</strong> If this parameter is not specified, InvalidParameter.imageId is returned.</p>
      * <p>You can call <a href="~~ListImage~~">ListImage</a> to obtain the image ID applicable to the target workstation.</p>
      * 
      * <strong>example:</strong>
@@ -160,7 +160,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The maximum bid for a preemptible workstation. This parameter is required when <code>ChargeType</code> is set to <code>PostPaid</code> and <code>SubPayType</code> is set to <code>spot</code>. If this parameter is not specified, <code>InvalidParameter.maxPrice</code> is returned. The final availability depends on the preemptible sales rules of the target specification.</p>
+     * <p>The maximum price for a preemptible workstation. This parameter is required when ChargeType is set to PostPaid and SubPayType is set to spot. If this parameter is not specified, InvalidParameter.maxPrice is returned. The final availability for purchase depends on the preemptible sales rules of the target specification.</p>
      * 
      * <strong>example:</strong>
      * <p>0.05</p>
@@ -169,7 +169,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public Float maxPrice;
 
     /**
-     * <p>The model configuration of the model workstation. This parameter is required when <code>ProductType</code> is set to <code>WuyingModelServer</code>. It includes the model identifier, access method, and runtime configuration.</p>
+     * <p>The model configuration for a model workstation. This parameter is required when ProductType is set to WuyingModelServer. It includes the model identifier, access method, and runtime configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ModelId&quot;:&quot;demo-model&quot;,&quot;ModelAccessMethod&quot;:&quot;Lan&quot;,&quot;ServerRunConfig&quot;:{&quot;SettingMode&quot;:&quot;Basic&quot;,&quot;MaxModelLen&quot;:16384,&quot;MaxNumSeqs&quot;:4}}</p>
@@ -198,11 +198,11 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String officeSiteId;
 
     /**
-     * <p>The logon password of the workstation. <strong>This parameter is required when you create a workstation by calling this operation.</strong> If this parameter is not specified, <code>InvalidParameter.password</code> is returned.</p>
+     * <p>The logon password of the workstation. <strong>This parameter is required when you create a workstation by calling this operation.</strong> If this parameter is not specified, InvalidParameter.password is returned.</p>
      * <p>The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Spaces, Chinese characters, backslashes, and double quotation marks are not supported. The supported special characters are:</p>
      * <pre><code class="language-text">()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
      * </code></pre>
-     * <p>The password of a Windows workstation cannot start with a forward slash <code>/</code>.</p>
+     * <p>The password of a Windows workstation cannot start with a forward slash /.</p>
      * 
      * <strong>example:</strong>
      * <p>YourPassword123</p>
@@ -211,9 +211,9 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>The numeric part of the subscription duration. This parameter is used together with <code>PeriodUnit</code>.</p>
-     * <p><strong>This parameter is required when <code>ChargeType</code> is set to <code>PrePaid</code>, and <code>PeriodUnit</code> must also be specified. This parameter has no default value.</strong> If this parameter is not specified, <code>InvalidParameter.period</code> is returned (HTTP status code: 400). For example, <code>Period=1</code> and <code>PeriodUnit=Month</code> indicate a subscription duration of one month.</p>
-     * <p>The numeric value and unit are verified based on the requested combination and are not automatically converted to other periods. The subscription duration must comply with the sales rules of the target workstation product. If the order verification determines that the combination exceeds the allowed range, <code>OrderPeriod.Invalid</code> is returned (HTTP status code: 400).</p>
+     * <p>The numeric part of the subscription duration. This parameter is used together with PeriodUnit.</p>
+     * <p><strong>This parameter is required when ChargeType is set to PrePaid, and you must also specify PeriodUnit. This parameter does not have a default value.</strong> If this parameter is not specified, InvalidParameter.period is returned (HTTP status code: 400). For example, Period=1 and PeriodUnit=Month indicate a subscription duration of one month.</p>
+     * <p>The numeric value and unit are verified as a combination based on the request and are not automatically converted to other periods. The subscription duration must comply with the sales rules of the target workstation product. If the order verification determines that the combination exceeds the allowed range, OrderPeriod.Invalid is returned (HTTP status code: 400).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -222,17 +222,17 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The unit of the subscription duration. This parameter is used together with <code>Period</code>.</p>
-     * <p><strong>This parameter is required when <code>ChargeType</code> is set to <code>PrePaid</code>, and <code>Period</code> must also be specified.</strong> If this parameter is not specified or an unrecognized unit is specified, <code>InvalidParameter.periodUnit</code> is returned (HTTP status code: 400). The value is case-sensitive.</p>
+     * <p>The unit of the subscription duration. This parameter is used together with Period.</p>
+     * <p><strong>This parameter is required when ChargeType is set to PrePaid, and you must also specify Period.</strong> If this parameter is not specified or an unrecognized unit is specified, InvalidParameter.periodUnit is returned (HTTP status code: 400). The value is case-sensitive.</p>
      * <p>The following units are recognized by this operation:</p>
      * <ul>
-     * <li><code>Hour</code>: hour.</li>
-     * <li><code>Day</code>: day.</li>
-     * <li><code>Week</code>: week.</li>
-     * <li><code>Month</code>: month.</li>
-     * <li><code>Year</code>: year.</li>
+     * <li>Hour: hour.</li>
+     * <li>Day: day.</li>
+     * <li>Week: week.</li>
+     * <li>Month: month.</li>
+     * <li>Year: year.</li>
      * </ul>
-     * <p>The actual combination of unit and numeric value that can be purchased must comply with the sales rules of the target workstation product. A recognized unit does not mean that the combination can definitely be purchased.</p>
+     * <p>The actual combinations of units and numeric values that can be purchased must comply with the sales rules of the target workstation product. The fact that a unit is recognized does not mean that the combination can definitely be purchased.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -241,7 +241,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The product type. For a model creation workstation, set this parameter to <code>WuyingModelServer</code>.</p>
+     * <p>The product type. For model creation workstations, set this parameter to WuyingModelServer.</p>
      * 
      * <strong>example:</strong>
      * <p>WuyingModelServer</p>
@@ -252,7 +252,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     /**
      * <p>The ID of the discount.</p>
      * <blockquote>
-     * <p>If <code>PromotionId</code> is specified, the system attempts to apply the corresponding discount.</p>
+     * <p>If PromotionId is specified, the system attempts to apply the corresponding discount.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -271,7 +271,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String savingPlanId;
 
     /**
-     * <p>The workstation specification. <strong>This parameter is required.</strong> If this parameter is not specified, <code>InvalidParameter.serverInstanceType</code> is returned.</p>
+     * <p>The workstation specification. <strong>This parameter is required.</strong> If this parameter is not specified, InvalidParameter.serverInstanceType is returned.</p>
      * <p>You can call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the specifications available for purchase in the target region and confirm that they support the selected billing method.</p>
      * 
      * <strong>example:</strong>
@@ -281,7 +281,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String serverInstanceType;
 
     /**
-     * <p>The range of service ports.</p>
+     * <p>The service port range.</p>
      * 
      * <strong>example:</strong>
      * <p>22/22</p>
@@ -290,21 +290,21 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String serverPortRange;
 
     /**
-     * <p>The sub-billing method. This parameter must match <code>ChargeType</code> and the sales method of the target specification.</p>
+     * <p>The sub-billing type. This parameter must match ChargeType and the sales method of the target specification.</p>
      * <p>Billing combinations for Enterprise Edition workstations:</p>
      * <ul>
-     * <li><code>ChargeType=PrePaid</code>: use <code>prePaid</code>, which indicates subscription. It cannot be used with <code>postPaid</code>.</li>
-     * <li><code>ChargeType=PostPaid</code>: usually use <code>postPaid</code>, which indicates pay-as-you-go. If you use <code>spot</code> for preemptible billing, you must also specify <code>MaxPrice</code>, and the target specification must support this method.</li>
+     * <li>ChargeType=PrePaid: Use prePaid to indicate subscription. You cannot use postPaid.</li>
+     * <li>ChargeType=PostPaid: Use postPaid to indicate pay-as-you-go. To use spot for preemptible billing, you must also specify MaxPrice, and the target specification must support this method.</li>
      * </ul>
-     * <p>If this parameter is not specified, the default value is <code>prePaid</code> for <code>PrePaid</code> and <code>postPaid</code> for <code>PostPaid</code>. Incompatible combinations may return <code>InvalidOrder.CommodityCodeNotMatch</code>.</p>
-     * <p>The enum values are as follows. The actual availability depends on the sales method of the target resource. You cannot arbitrarily combine different billing methods.</p>
+     * <p>If this parameter is not specified, the default value for PrePaid is prePaid, and the default value for PostPaid is postPaid. Incompatible combinations may return InvalidOrder.CommodityCodeNotMatch.</p>
+     * <p>The enum values are as follows. The actual availability is subject to the sales method of the target resource. You cannot arbitrarily combine different billing types.</p>
      * <ul>
-     * <li><code>prePaid</code>: subscription.</li>
-     * <li><code>postPaid</code>: pay-as-you-go.</li>
-     * <li><code>spot</code>: preemptible billing.</li>
-     * <li><code>duration</code>: duration package.</li>
-     * <li><code>mau</code>: pay-as-you-go based on monthly active users.</li>
-     * <li><code>monthPackage</code>: monthly subscription.</li>
+     * <li>prePaid: subscription.</li>
+     * <li>postPaid: pay-as-you-go.</li>
+     * <li>spot: preemptible billing.</li>
+     * <li>duration: duration package.</li>
+     * <li>mau: pay-as-you-go based on monthly active users.</li>
+     * <li>monthPackage: monthly package.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -314,15 +314,15 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String subPayType;
 
     /**
-     * <p>The type of the system cloud disk. Default value: <code>cloud_auto</code>.</p>
+     * <p>The type of the system cloud disk. Default value: cloud_auto.</p>
      * <ul>
-     * <li><code>cloud</code>: basic cloud disk.</li>
-     * <li><code>cloud_efficiency</code>: ultra disk.</li>
-     * <li><code>cloud_ssd</code>: standard SSD.</li>
-     * <li><code>cloud_essd</code>: ESSD.</li>
-     * <li><code>cloud_auto</code>: ESSD AutoPL disk.</li>
+     * <li>cloud: basic cloud disk.</li>
+     * <li>cloud_efficiency: ultra disk.</li>
+     * <li>cloud_ssd: standard SSD.</li>
+     * <li>cloud_essd: ESSD.</li>
+     * <li>cloud_auto: ESSD AutoPL disk.</li>
      * </ul>
-     * <p>If you set this parameter to <code>cloud_essd</code>, you must specify <code>SystemDiskPerformanceLevel</code>. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</p>
+     * <p>When you use cloud_essd, you must specify SystemDiskPerformanceLevel. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</p>
      * 
      * <strong>example:</strong>
      * <p>cloud_auto</p>
@@ -331,14 +331,14 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String systemDiskCategory;
 
     /**
-     * <p>The performance level of the ESSD system cloud disk. This parameter is required when <code>SystemDiskCategory</code> is set to <code>cloud_essd</code>.</p>
+     * <p>The performance level of the ESSD system cloud disk. This parameter is required when SystemDiskCategory is set to cloud_essd.</p>
      * <ul>
-     * <li><code>PL0</code>: ESSD performance level 0.</li>
-     * <li><code>PL1</code>: ESSD performance level 1.</li>
-     * <li><code>PL2</code>: ESSD performance level 2.</li>
-     * <li><code>PL3</code>: ESSD performance level 3.</li>
+     * <li>PL0: ESSD performance level 0.</li>
+     * <li>PL1: ESSD performance level 1.</li>
+     * <li>PL2: ESSD performance level 2.</li>
+     * <li>PL3: ESSD performance level 3.</li>
      * </ul>
-     * <p>The capacity must also meet the 10 GiB step size for system cloud disks: at least 20 GiB for PL0 and PL1, at least 470 GiB for PL2, and at least 1270 GiB for PL3.</p>
+     * <p>The capacity must also meet the 10 GiB step size for the system cloud disk: at least 20 GiB for PL0 and PL1, at least 470 GiB for PL2, and at least 1270 GiB for PL3.</p>
      * 
      * <strong>example:</strong>
      * <p>PL0</p>
@@ -347,8 +347,8 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String systemDiskPerformanceLevel;
 
     /**
-     * <p>The size of the system cloud disk. Unit: GiB. Default value: <code>200</code>. The value must be a multiple of 10. The general valid range is 20 to 65536. The value must also meet the capacity limits of the selected cloud disk type and performance level.</p>
-     * <p>The maximum size of a basic cloud disk is 2000 GiB. The maximum size of a standard SSD or ultra disk is 32768 GiB. If the system cloud disk capacity required by the selected image is greater than the requested value, the capacity required by the image is used during creation.</p>
+     * <p>The size of the system cloud disk. Unit: GiB. Default value: 200. The value must be a multiple of 10. The general valid range is 20 to 65536. The value must also meet the capacity limits of the selected cloud disk type and performance level.</p>
+     * <p>The size of a basic cloud disk cannot exceed 2000 GiB. The size of a standard SSD or ultra disk cannot exceed 32768 GiB. If the system cloud disk capacity required by the selected image is greater than the requested value, the capacity required by the image is used during creation.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -357,14 +357,14 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public Integer systemDiskSize;
 
     /**
-     * <p>The list of vSwitches in the office network.</p>
+     * <p>The list of office network vSwitches.</p>
      */
     @NameInMap("VSwitchIds")
     public java.util.List<String> vSwitchIds;
 
     /**
      * <p>The ID of the existing virtual node pool. This parameter is optional. If this parameter is specified, the node pool must exist and belong to the current account.</p>
-     * <p>This operation associates the workstation with an existing node pool and does not create a node pool. If this parameter is not specified, no association is established.</p>
+     * <p>This operation associates the workstation with an existing node pool and does not create a node pool. If this parameter is not specified, this association is not established.</p>
      * 
      * <strong>example:</strong>
      * <p>vnp-0b************gyw</p>
@@ -373,7 +373,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
     public String virtualNodePoolId;
 
     /**
-     * <p>The name of the workstation. A numeric suffix is automatically added when multiple workstations are created.</p>
+     * <p>The name of the workstation. If you create multiple workstations, a numeric suffix is automatically added.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleServerName</p>
@@ -638,13 +638,13 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
         /**
          * <p>The type of the data cloud disk.</p>
          * <ul>
-         * <li><code>cloud</code>: basic cloud disk.</li>
-         * <li><code>cloud_efficiency</code>: ultra disk.</li>
-         * <li><code>cloud_ssd</code>: standard SSD.</li>
-         * <li><code>cloud_essd</code>: ESSD.</li>
-         * <li><code>cloud_auto</code>: ESSD AutoPL disk.</li>
+         * <li>cloud: basic cloud disk.</li>
+         * <li>cloud_efficiency: ultra disk.</li>
+         * <li>cloud_ssd: standard SSD.</li>
+         * <li>cloud_essd: ESSD.</li>
+         * <li>cloud_auto: ESSD AutoPL disk.</li>
          * </ul>
-         * <p>If this parameter is not specified, <code>cloud</code> is used. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</p>
+         * <p>If this parameter is not specified, cloud is used. The final availability is subject to the limits of the specification, region, and cloud disk capacity.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_auto</p>
@@ -653,12 +653,12 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
         public String dataDiskCategory;
 
         /**
-         * <p>The performance level of the ESSD data cloud disk. This parameter takes effect when <code>cloud_essd</code> is used. Default value: <code>PL1</code>.</p>
+         * <p>The performance level of the ESSD data cloud disk. This parameter takes effect when cloud_essd is used. If this parameter is not specified, the default value PL1 is used.</p>
          * <ul>
-         * <li><code>PL0</code>: ESSD performance level 0.</li>
-         * <li><code>PL1</code>: ESSD performance level 1.</li>
-         * <li><code>PL2</code>: ESSD performance level 2.</li>
-         * <li><code>PL3</code>: ESSD performance level 3.</li>
+         * <li>PL0: ESSD performance level 0.</li>
+         * <li>PL1: ESSD performance level 1.</li>
+         * <li>PL2: ESSD performance level 2.</li>
+         * <li>PL3: ESSD performance level 3.</li>
          * </ul>
          * <p>Based on the 10 GiB step size for data cloud disks, the minimum capacity is 10 GiB for PL0, 20 GiB for PL1, 470 GiB for PL2, and 1270 GiB for PL3.</p>
          * 
@@ -670,7 +670,7 @@ public class CreateWuyingServerShrinkRequest extends TeaModel {
 
         /**
          * <p>The size of the data cloud disk. Unit: GiB. This parameter is required when you configure a data cloud disk. The value must be a positive integer and a multiple of 10, and cannot exceed 65536.</p>
-         * <p>The value must also fall within the capacity range of the selected cloud disk type: up to 2000 GiB for basic cloud disks, 20 to 32768 GiB for standard SSDs and ultra disks. ESSDs must also meet the minimum capacity requirements of the performance level.</p>
+         * <p>The value must also fall within the capacity range of the selected cloud disk type: a basic cloud disk cannot exceed 2000 GiB, a standard SSD or ultra disk must be 20 to 32768 GiB, and an ESSD must also meet the minimum capacity requirement of the performance level.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

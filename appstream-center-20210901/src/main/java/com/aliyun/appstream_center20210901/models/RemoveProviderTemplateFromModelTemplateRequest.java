@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveProviderTemplateFromModelTemplateRequest extends TeaModel {
     /**
-     * <p>The ID of the target model group. If both resources are valid and the association has been removed, repeated calls return a success response. The provider configuration and models are retained after the removal.</p>
+     * <p>The ID of the target model group. If both resources are valid and already dissociated, repeated calls return a success response. The provider configuration and models are retained after the removal.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RemoveProviderTemplateFromModelTemplateRequest extends TeaModel {
     public String modelTemplateId;
 
     /**
-     * <p>The ID of the third-party provider configuration selected by the current tenant. You can obtain this value from ListModelProviderTemplates.</p>
+     * <p>The ID of the third-party provider configuration selected by the current tenant. You can obtain this ID by calling the ListModelProviderTemplates operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

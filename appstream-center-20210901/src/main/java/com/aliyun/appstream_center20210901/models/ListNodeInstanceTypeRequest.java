@@ -14,7 +14,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public String bizRegionId;
 
     /**
-     * <p>The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.</p>
+     * <p>This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public Integer bizType;
 
     /**
-     * <p>The billing method.</p>
+     * <p>The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>PostPaid</p>
@@ -50,7 +50,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public Float gpu;
 
     /**
-     * <p>The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.</p>
+     * <p>The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.</p>
      * 
      * <strong>example:</strong>
      * <p>2048</p>
@@ -59,7 +59,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public Integer gpuMemory;
 
     /**
-     * <p>The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.</p>
+     * <p>The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.</p>
      * 
      * <strong>example:</strong>
      * <p>RTX 5880</p>
@@ -68,7 +68,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public String gpuSpec;
 
     /**
-     * <p>The current instance type of the instance to be modified.</p>
+     * <p>The current specification of the instance to be modified.</p>
      * 
      * <strong>example:</strong>
      * <p>eds.proworkstation_flagship_elite_ne.32c64g.48g1x</p>
@@ -95,7 +95,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public Integer memory;
 
     /**
-     * <p>The model ID. Specify this parameter when you configure a Wuying Model Server by model.</p>
+     * <p>The model ID. Specify this parameter when you configure WUYING Model Server by model.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-model</p>
@@ -149,7 +149,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public String osType;
 
     /**
-     * <p>The page number of the page to return.</p>
+     * <p>The page number of the returned results.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ListNodeInstanceTypeRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page. Valid values: 1 to 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

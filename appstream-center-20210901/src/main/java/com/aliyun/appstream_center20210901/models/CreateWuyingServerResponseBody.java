@@ -51,8 +51,8 @@ public class CreateWuyingServerResponseBody extends TeaModel {
         public String orderId;
 
         /**
-         * <p>The list of WUYING server IDs.</p>
-         * <p><strong>When AutoPay is set to false and the order is unpaid, these IDs are pre-allocated for the order. The actual WUYING servers are not yet created, and you cannot perform deletion or other resource operations based on these IDs.</strong> Pay the order corresponding to the returned OrderId first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to confirm that the WUYING servers are created and check their current status.</p>
+         * <p>The list of workspace IDs.</p>
+         * <p><strong>If <code>AutoPay</code> is set to <code>false</code> and the order is unpaid, these IDs are pre-allocated for the order. The actual workspaces are not yet created, and you cannot perform deletion or other resource operations based on these IDs.</strong> Pay the order corresponding to the returned <code>OrderId</code> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to confirm that the workspaces are created and check their current status.</p>
          */
         @NameInMap("WuyingServerIdList")
         public java.util.List<String> wuyingServerIdList;

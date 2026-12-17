@@ -31,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</p>
+     * <p>Adds a third-party access configuration of the current tenant to a self-managed model group within the same business. Supports both managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</p>
      * 
      * @param request AddProviderTemplateToModelTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -67,7 +67,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</p>
+     * <p>Adds a third-party access configuration of the current tenant to a self-managed model group within the same business. Supports both managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</p>
      * 
      * @param request AddProviderTemplateToModelTemplateRequest
      * @return AddProviderTemplateToModelTemplateResponse
@@ -466,11 +466,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
-     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
+     * <p>You can perform batch model creation for model templates under the model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates multiple LLM templates.</p>
+     * <p>Creates LLM templates in batches.</p>
      * 
      * @param request BatchCreateLlmTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -514,11 +513,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
-     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
+     * <p>You can perform batch model creation for model templates under the model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates multiple LLM templates.</p>
+     * <p>Creates LLM templates in batches.</p>
      * 
      * @param request BatchCreateLlmTemplatesRequest
      * @return BatchCreateLlmTemplatesResponse
@@ -1815,19 +1813,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates one or more workstations.</p>
      * <h3>Before you begin</h3>
      * <ol>
-     * <li>Determine the region where the workstation is located and specify <code>BizRegionId</code>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</li>
-     * <li>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <code>ImageId</code>.</li>
-     * <li>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <code>ServerInstanceType</code>, and confirm that the specification supports the selected billing method.</li>
-     * <li>To specify an office network, specify an available <code>OfficeSiteId</code> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <code>Password</code> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</li>
+     * <li>Determine the region for the workstation and specify BizRegionId. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</li>
+     * <li>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the ImageId.</li>
+     * <li>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</li>
+     * <li>To specify an office network, specify an available OfficeSiteId for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</li>
      * </ol>
      * <h3>Billing parameters</h3>
      * <ul>
-     * <li>To use the subscription billing method, set <code>ChargeType</code> to <code>PrePaid</code> and specify both <code>Period</code> and <code>PeriodUnit</code>. Set <code>SubPayType</code> to <code>prePaid</code>. If <code>SubPayType</code> is not specified, the corresponding value is selected based on the billing method.</li>
-     * <li>The combination of <code>Period</code> and <code>PeriodUnit</code> indicates the subscription duration. For example, <code>1</code> and <code>Month</code> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
+     * <li>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing type.</li>
+     * <li>The combination of Period and PeriodUnit indicates the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
      * </ul>
      * <h3>Creation results and subsequent operations</h3>
-     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If <code>AutoPay</code> is set to <code>false</code> and the order is unpaid, the returned <code>WuyingServerIdList</code> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <code>OrderId</code> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
-     * To associate the workstation with a virtual node pool, you must prepare an existing <code>VirtualNodePoolId</code> under the current account. This operation only associates existing node pools and does not create virtual node pools.</p>
+     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If AutoPay is set to false and the order has not been paid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to OrderId first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+     * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates the workstation with an existing node pool and does not create a virtual node pool.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates one or more workstations.</p>
@@ -1996,19 +1994,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates one or more workstations.</p>
      * <h3>Before you begin</h3>
      * <ol>
-     * <li>Determine the region where the workstation is located and specify <code>BizRegionId</code>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</li>
-     * <li>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <code>ImageId</code>.</li>
-     * <li>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <code>ServerInstanceType</code>, and confirm that the specification supports the selected billing method.</li>
-     * <li>To specify an office network, specify an available <code>OfficeSiteId</code> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <code>Password</code> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</li>
+     * <li>Determine the region for the workstation and specify BizRegionId. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</li>
+     * <li>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the ImageId.</li>
+     * <li>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</li>
+     * <li>To specify an office network, specify an available OfficeSiteId for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</li>
      * </ol>
      * <h3>Billing parameters</h3>
      * <ul>
-     * <li>To use the subscription billing method, set <code>ChargeType</code> to <code>PrePaid</code> and specify both <code>Period</code> and <code>PeriodUnit</code>. Set <code>SubPayType</code> to <code>prePaid</code>. If <code>SubPayType</code> is not specified, the corresponding value is selected based on the billing method.</li>
-     * <li>The combination of <code>Period</code> and <code>PeriodUnit</code> indicates the subscription duration. For example, <code>1</code> and <code>Month</code> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
+     * <li>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing type.</li>
+     * <li>The combination of Period and PeriodUnit indicates the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
      * </ul>
      * <h3>Creation results and subsequent operations</h3>
-     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If <code>AutoPay</code> is set to <code>false</code> and the order is unpaid, the returned <code>WuyingServerIdList</code> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <code>OrderId</code> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
-     * To associate the workstation with a virtual node pool, you must prepare an existing <code>VirtualNodePoolId</code> under the current account. This operation only associates existing node pools and does not create virtual node pools.</p>
+     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If AutoPay is set to false and the order has not been paid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to OrderId first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+     * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates the workstation with an existing node pool and does not create a virtual node pool.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates one or more workstations.</p>
@@ -2415,7 +2413,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+     * <p>You can delete a created model provider template under Model Templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
      * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
@@ -2451,7 +2449,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+     * <p>You can delete a created model provider template under Model Templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
      * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
@@ -2529,6 +2527,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteWuyingServerResponse deleteWuyingServerWithOptions(DeleteWuyingServerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.productType)) {
+            body.put("ProductType", request.productType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.wuyingServerId)) {
             body.put("WuyingServerId", request.wuyingServerId);
         }
@@ -7206,7 +7208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</p>
+     * <p>Queries the available third-party model providers based on the routing scenario. You can use the returned provider code to call ListModelsForRouting and query candidate models for the provider.</p>
      * 
      * @param request ListModelProvidersForRoutingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7238,7 +7240,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</p>
+     * <p>Queries the available third-party model providers based on the routing scenario. You can use the returned provider code to call ListModelsForRouting and query candidate models for the provider.</p>
      * 
      * @param request ListModelProvidersForRoutingRequest
      * @return ListModelProvidersForRoutingResponse
@@ -8385,7 +8387,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the list of WUYING workstations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of workstations.</p>
+     * <p>Queries a list of workstations.</p>
      * 
      * @param request ListWuyingServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8509,7 +8511,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the list of WUYING workstations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of workstations.</p>
+     * <p>Queries a list of workstations.</p>
      * 
      * @param request ListWuyingServerRequest
      * @return ListWuyingServerResponse
@@ -10747,7 +10749,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</p>
+     * <p>Removes a third-party integration configuration from the current model group. After the removal, the source configuration, models, and associations with other groups are retained. If the default model of the current group uses this configuration, change the default model first.</p>
      * 
      * @param request RemoveProviderTemplateFromModelTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10783,7 +10785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</p>
+     * <p>Removes a third-party integration configuration from the current model group. After the removal, the source configuration, models, and associations with other groups are retained. If the default model of the current group uses this configuration, change the default model first.</p>
      * 
      * @param request RemoveProviderTemplateFromModelTemplateRequest
      * @return RemoveProviderTemplateFromModelTemplateResponse
@@ -12012,7 +12014,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</p>
+     * <p>Tests whether the provider\&quot;s model list can be accessed by using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</p>
      * 
      * @param request TestModelProviderConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12044,7 +12046,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</p>
+     * <p>Tests whether the provider\&quot;s model list can be accessed by using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</p>
      * 
      * @param request TestModelProviderConnectionRequest
      * @return TestModelProviderConnectionResponse
