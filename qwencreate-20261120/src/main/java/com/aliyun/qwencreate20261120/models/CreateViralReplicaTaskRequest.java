@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateViralReplicaTaskRequest extends TeaModel {
     /**
-     * <p>The input materials and customization requirements for the replication task. You must provide a main reference video and product images. You can also add character materials, brand logos, other reference images, and text descriptions.</p>
+     * <p>The input materials and customization requirements for the replication task. A main reference video and product images are required. You can also add character materials, brand logos, other reference images, and text descriptions.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("input")
@@ -163,19 +163,19 @@ public class CreateViralReplicaTaskRequest extends TeaModel {
 
     public static class CreateViralReplicaTaskRequestInput extends TeaModel {
         /**
-         * <p>The optional brand logo image, provided through the url.</p>
+         * <p>The optional brand logo image, provided through url.</p>
          */
         @NameInMap("logoImage")
         public CreateViralReplicaTaskRequestInputLogoImage logoImage;
 
         /**
-         * <p>The optional other reference image, such as a scene image, provided through the url.</p>
+         * <p>The optional other reference image, such as a scene image, provided through url.</p>
          */
         @NameInMap("otherImage")
         public CreateViralReplicaTaskRequestInputOtherImage otherImage;
 
         /**
-         * <p>The list of product images to be displayed in the replicated video. This parameter is required. You can specify 1 to 5 images. For each item, provide the url of the image.</p>
+         * <p>The list of product images to be displayed in the replicated video. This parameter is required. Supports 1 to 5 images. Specify the url for each image.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("productImages")
@@ -191,7 +191,7 @@ public class CreateViralReplicaTaskRequest extends TeaModel {
         public String prompt;
 
         /**
-         * <p>The optional list of character reference materials. You can specify up to 3 items in total, including at most 1 video. The remaining items can be images.</p>
+         * <p>The optional list of character reference materials. A maximum of 3 items are allowed in total, including at most 1 video. The rest can be images.</p>
          */
         @NameInMap("roleMaterials")
         public java.util.List<CreateViralReplicaTaskRequestInputRoleMaterials> roleMaterials;
@@ -263,7 +263,7 @@ public class CreateViralReplicaTaskRequest extends TeaModel {
 
     public static class CreateViralReplicaTaskRequestParameters extends TeaModel {
         /**
-         * <p>Specifies whether to add an AI watermark to the output video. Set to true to enable this feature, or set to false or omit this parameter to disable it. This feature can be enabled simultaneously with brandWatermark.</p>
+         * <p>Specifies whether to add an AI watermark to the output video. Set to true to enable, or set to false or omit to disable. Can be enabled simultaneously with brandWatermark.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -272,7 +272,7 @@ public class CreateViralReplicaTaskRequest extends TeaModel {
         public Boolean aiWatermark;
 
         /**
-         * <p>Specifies whether to add a brand watermark to the output video. Set to true to enable this feature, or set to false or omit this parameter to disable it. This feature can be enabled simultaneously with aiWatermark.</p>
+         * <p>Specifies whether to add a brand watermark to the output video. Set to true to enable, or set to false or omit to disable. Can be enabled simultaneously with aiWatermark.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -281,7 +281,7 @@ public class CreateViralReplicaTaskRequest extends TeaModel {
         public Boolean brandWatermark;
 
         /**
-         * <p>The target video duration in seconds. Valid values: integers from 1 to 60. If this parameter is omitted, the duration of the main reference video is rounded up to the nearest whole second.</p>
+         * <p>The target video duration in seconds. Supports integers from 1 to 60. If omitted, the duration of the main reference video is rounded up to the nearest whole second.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>

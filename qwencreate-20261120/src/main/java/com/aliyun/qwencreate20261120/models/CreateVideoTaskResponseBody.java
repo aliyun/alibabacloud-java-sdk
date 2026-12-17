@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateVideoTaskResponseBody extends TeaModel {
     /**
-     * <p>The result code of the request processing. <code>OK</code> indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.</p>
+     * <p>The result code of the request. A value of OK indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,13 +14,13 @@ public class CreateVideoTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The video generation task information, including the task ID, task type, current status, and submission time. The value is <code>null</code> if the call fails.</p>
+     * <p>The video generation task information, including the task ID, task type, current status, and submission time. The value is null if the call fails.</p>
      */
     @NameInMap("data")
     public CreateVideoTaskResponseBodyData data;
 
     /**
-     * <p>The result description of the API call. The value is <code>SUCCESS</code> if the call is successful, or the cause of failure if the call fails.</p>
+     * <p>The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -29,7 +29,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.</p>
+     * <p>The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-request-001</p>
@@ -85,7 +85,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The task end time in ISO 8601 format with the time zone offset, such as <code>2026-11-20T20:01:00+08:00</code>. This parameter can be empty if the task has not ended.</p>
+         * <p>The task end time in ISO 8601 format with the time zone offset, such as 2026-11-20T20:01:00+08:00. This parameter is empty if the task has not ended.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-20T20:01:00+08:00</p>
@@ -103,7 +103,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as <code>2026-11-19T00:00:00+08:00</code>.</p>
+         * <p>The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as 2026-11-19T00:00:00+08:00.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-19T00:00:00+08:00</p>
@@ -112,7 +112,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
         public String submitTime;
 
         /**
-         * <p>The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.</p>
+         * <p>The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.</p>
          * 
          * <strong>example:</strong>
          * <p>tsk_8a7247f39b2c4d80a6e51c70fd93b142</p>
@@ -121,7 +121,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The task status. Valid values: <code>PENDING</code> for waiting to be processed, <code>RUNNING</code> for processing, <code>SUCCEEDED</code> for success, <code>FAILED</code> for failure, and <code>CANCELED</code> for canceled.</p>
+         * <p>The task status. Valid values: PENDING (waiting to be processed), RUNNING (being processed), SUCCEEDED (successful), FAILED (failed), and CANCELED (canceled).</p>
          * 
          * <strong>example:</strong>
          * <p>FAILED</p>
@@ -130,7 +130,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
         public String taskStatus;
 
         /**
-         * <p>The task type. For video generation tasks created by this operation, the value is <code>VIDEO_GENERATION</code>.</p>
+         * <p>The task type. For video generation tasks created by this operation, the value is VIDEO_GENERATION.</p>
          * 
          * <strong>example:</strong>
          * <p>VIDEO_GENERATION</p>

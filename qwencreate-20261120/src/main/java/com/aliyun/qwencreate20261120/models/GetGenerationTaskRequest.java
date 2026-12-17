@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetGenerationTaskRequest extends TeaModel {
     /**
-     * <p>The ID of the task to query. Obtain this value from the data.taskId field returned by the CreateVideoTask or CreateViralReplicaTask operation. Pass this value once as a URL query parameter. You can only query tasks that belong to the Alibaba Cloud account.</p>
+     * <p>The ID of the task to query. Obtain this value from the data.taskId field returned by the CreateVideoTask or CreateViralReplicaTask operation. This parameter is passed once as a URL query parameter. You can only query tasks that belong to the Alibaba Cloud account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
