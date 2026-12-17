@@ -5,6 +5,17 @@ import com.aliyun.tea.*;
 
 public class OutboundQueryRecordListRequest extends TeaModel {
     /**
+     * <p>The call status filter. Valid values:</p>
+     * <ul>
+     * <li>1: Waiting for answer.</li>
+     * <li>2: Connecting.</li>
+     * <li>3: Call completed.</li>
+     * <li>4: No answer.</li>
+     * <li>5: Rejected.</li>
+     * <li>6: Call failed.</li>
+     * <li>7: Canceled by agent.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>3</p>
      */
@@ -12,6 +23,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public Integer callStatus;
 
     /**
+     * <p>The end time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-11-18 23:59:59</p>
      */
@@ -19,6 +32,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public String callTimeEnd;
 
     /**
+     * <p>The start time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-11-18 00:00:00</p>
      */
@@ -26,20 +41,26 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public String callTimeStart;
 
     /**
+     * <p>The caller name for exact search.</p>
+     * 
      * <strong>example:</strong>
-     * <p>李四</p>
+     * <p>Li Si</p>
      */
     @NameInMap("CallerName")
     public String callerName;
 
     /**
+     * <p>The customer name for fuzzy search.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例科技有限公司</p>
+     * <p>Example Technology Co., Ltd</p>
      */
     @NameInMap("CustomerName")
     public String customerName;
 
     /**
+     * <p>The language code for display.</p>
+     * 
      * <strong>example:</strong>
      * <p>zh</p>
      */
@@ -47,13 +68,16 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public String language;
 
     /**
+     * <p>The lead name for fuzzy search.</p>
+     * 
      * <strong>example:</strong>
-     * <p>云服务器采购意向</p>
+     * <p>Cloud server purchase intention</p>
      */
     @NameInMap("LeadName")
     public String leadName;
 
     /**
+     * <p>The page number. Pages start from 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,6 +87,7 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public Integer pageNum;
 
     /**
+     * <p>The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,6 +97,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The last four digits of the phone number.</p>
+     * 
      * <strong>example:</strong>
      * <p>8000</p>
      */
@@ -79,6 +106,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public String phoneLast4;
 
     /**
+     * <p>The field used for sorting. Valid value: callStartTime.</p>
+     * 
      * <strong>example:</strong>
      * <p>callStartTime</p>
      */
@@ -86,6 +115,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public String sortField;
 
     /**
+     * <p>The sort order. Valid values: asc, desc.</p>
+     * 
      * <strong>example:</strong>
      * <p>desc</p>
      */
@@ -93,6 +124,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public String sortOrder;
 
     /**
+     * <p>The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.</p>
+     * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>
      */
@@ -100,6 +133,8 @@ public class OutboundQueryRecordListRequest extends TeaModel {
     public Long viewPartnerUid;
 
     /**
+     * <p>The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.</p>
+     * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>
      */

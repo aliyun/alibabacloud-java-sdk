@@ -213,7 +213,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the customer note list by using paging.</p>
+     * <p>Queries the list of customer notes by using paging.</p>
      * 
      * @param request CustomerNoteListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -253,7 +253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the customer note list by using paging.</p>
+     * <p>Queries the list of customer notes by using paging.</p>
      * 
      * @param request CustomerNoteListRequest
      * @return CustomerNoteListResponse
@@ -875,7 +875,557 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>外呼-分页查询外呼记录列表</p>
+     * <p>Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.</p>
+     * 
+     * @param request IntelligenceDetailRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return IntelligenceDetailResponse
+     */
+    public IntelligenceDetailResponse intelligenceDetailWithOptions(IntelligenceDetailRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
+            body.put("GroupId", request.groupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "IntelligenceDetail"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new IntelligenceDetailResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.</p>
+     * 
+     * @param request IntelligenceDetailRequest
+     * @return IntelligenceDetailResponse
+     */
+    public IntelligenceDetailResponse intelligenceDetail(IntelligenceDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.intelligenceDetailWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits batch feedback for intelligence groups.</p>
+     * 
+     * @param request IntelligenceFeedbackRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return IntelligenceFeedbackResponse
+     */
+    public IntelligenceFeedbackResponse intelligenceFeedbackWithOptions(IntelligenceFeedbackRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.feedbackInfo)) {
+            body.put("FeedbackInfo", request.feedbackInfo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.feedbackJson)) {
+            body.put("FeedbackJson", request.feedbackJson);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
+            body.put("GroupId", request.groupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opportunityId)) {
+            body.put("OpportunityId", request.opportunityId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opportunityName)) {
+            body.put("OpportunityName", request.opportunityName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetStatus)) {
+            body.put("TargetStatus", request.targetStatus);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "IntelligenceFeedback"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new IntelligenceFeedbackResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits batch feedback for intelligence groups.</p>
+     * 
+     * @param request IntelligenceFeedbackRequest
+     * @return IntelligenceFeedbackResponse
+     */
+    public IntelligenceFeedbackResponse intelligenceFeedback(IntelligenceFeedbackRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.intelligenceFeedbackWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the intelligence records grouped by customer.</p>
+     * 
+     * @param tmpReq IntelligenceListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return IntelligenceListResponse
+     */
+    public IntelligenceListResponse intelligenceListWithOptions(IntelligenceListRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        IntelligenceListShrinkRequest request = new IntelligenceListShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.intelligenceStatusList)) {
+            request.intelligenceStatusListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.intelligenceStatusList, "IntelligenceStatusList", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.accountName)) {
+            body.put("AccountName", request.accountName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessRelationType)) {
+            body.put("BusinessRelationType", request.businessRelationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerName)) {
+            body.put("CustomerName", request.customerName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.employeeAccountName)) {
+            body.put("EmployeeAccountName", request.employeeAccountName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.followDaysMax)) {
+            body.put("FollowDaysMax", request.followDaysMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.followDaysMin)) {
+            body.put("FollowDaysMin", request.followDaysMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtCreateEnd)) {
+            body.put("GmtCreateEnd", request.gmtCreateEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtCreateStart)) {
+            body.put("GmtCreateStart", request.gmtCreateStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.intelligenceName)) {
+            body.put("IntelligenceName", request.intelligenceName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.intelligenceStatusListShrink)) {
+            body.put("IntelligenceStatusList", request.intelligenceStatusListShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderDirection)) {
+            body.put("OrderDirection", request.orderDirection);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderField)) {
+            body.put("OrderField", request.orderField);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNo)) {
+            body.put("PageNo", request.pageNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "IntelligenceList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new IntelligenceListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the intelligence records grouped by customer.</p>
+     * 
+     * @param request IntelligenceListRequest
+     * @return IntelligenceListResponse
+     */
+    public IntelligenceListResponse intelligenceList(IntelligenceListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.intelligenceListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.</p>
+     * 
+     * @param request IntelligenceProcessRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return IntelligenceProcessRecordsResponse
+     */
+    public IntelligenceProcessRecordsResponse intelligenceProcessRecordsWithOptions(IntelligenceProcessRecordsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
+            body.put("GroupId", request.groupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "IntelligenceProcessRecords"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new IntelligenceProcessRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.</p>
+     * 
+     * @param request IntelligenceProcessRecordsRequest
+     * @return IntelligenceProcessRecordsResponse
+     */
+    public IntelligenceProcessRecordsResponse intelligenceProcessRecords(IntelligenceProcessRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.intelligenceProcessRecordsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a lead based on the lead ID.</p>
+     * 
+     * @param request LeadsDetailRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return LeadsDetailResponse
+     */
+    public LeadsDetailResponse leadsDetailWithOptions(LeadsDetailRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsId)) {
+            body.put("LeadsId", request.leadsId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "LeadsDetail"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new LeadsDetailResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a lead based on the lead ID.</p>
+     * 
+     * @param request LeadsDetailRequest
+     * @return LeadsDetailResponse
+     */
+    public LeadsDetailResponse leadsDetail(LeadsDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.leadsDetailWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.</p>
+     * 
+     * @param request LeadsListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return LeadsListResponse
+     */
+    public LeadsListResponse leadsListWithOptions(LeadsListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.assignedEmpId)) {
+            body.put("AssignedEmpId", request.assignedEmpId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessRelationType)) {
+            body.put("BusinessRelationType", request.businessRelationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerName)) {
+            body.put("CustomerName", request.customerName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtCreateEnd)) {
+            body.put("GmtCreateEnd", request.gmtCreateEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtCreateStart)) {
+            body.put("GmtCreateStart", request.gmtCreateStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtProtectionEndEnd)) {
+            body.put("GmtProtectionEndEnd", request.gmtProtectionEndEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gmtProtectionEndStart)) {
+            body.put("GmtProtectionEndStart", request.gmtProtectionEndStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsName)) {
+            body.put("LeadsName", request.leadsName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsStatus)) {
+            body.put("LeadsStatus", request.leadsStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsTag)) {
+            body.put("LeadsTag", request.leadsTag);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderDirection)) {
+            body.put("OrderDirection", request.orderDirection);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderField)) {
+            body.put("OrderField", request.orderField);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNo)) {
+            body.put("PageNo", request.pageNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "LeadsList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new LeadsListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.</p>
+     * 
+     * @param request LeadsListRequest
+     * @return LeadsListResponse
+     */
+    public LeadsListResponse leadsList(LeadsListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.leadsListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the feedback records for a lead by lead ID, sorted in descending order by time.</p>
+     * 
+     * @param request LeadsProcessRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return LeadsProcessRecordsResponse
+     */
+    public LeadsProcessRecordsResponse leadsProcessRecordsWithOptions(LeadsProcessRecordsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsId)) {
+            body.put("LeadsId", request.leadsId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "LeadsProcessRecords"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new LeadsProcessRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the feedback records for a lead by lead ID, sorted in descending order by time.</p>
+     * 
+     * @param request LeadsProcessRecordsRequest
+     * @return LeadsProcessRecordsResponse
+     */
+    public LeadsProcessRecordsResponse leadsProcessRecords(LeadsProcessRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.leadsProcessRecordsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the registration records of a lead customer based on the lead ID.</p>
+     * 
+     * @param request LeadsReportRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return LeadsReportRecordsResponse
+     */
+    public LeadsReportRecordsResponse leadsReportRecordsWithOptions(LeadsReportRecordsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsId)) {
+            body.put("LeadsId", request.leadsId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNo)) {
+            body.put("PageNo", request.pageNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "LeadsReportRecords"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new LeadsReportRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the registration records of a lead customer based on the lead ID.</p>
+     * 
+     * @param request LeadsReportRecordsRequest
+     * @return LeadsReportRecordsResponse
+     */
+    public LeadsReportRecordsResponse leadsReportRecords(LeadsReportRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.leadsReportRecordsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits lead feedback information.</p>
+     * 
+     * @param request LeadsSubmitFeedbackRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return LeadsSubmitFeedbackResponse
+     */
+    public LeadsSubmitFeedbackResponse leadsSubmitFeedbackWithOptions(LeadsSubmitFeedbackRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.feedbackInfo)) {
+            body.put("FeedbackInfo", request.feedbackInfo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.feedbackJson)) {
+            body.put("FeedbackJson", request.feedbackJson);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsId)) {
+            body.put("LeadsId", request.leadsId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.leadsStatus)) {
+            body.put("LeadsStatus", request.leadsStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.noIntentionReason)) {
+            body.put("NoIntentionReason", request.noIntentionReason);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "LeadsSubmitFeedback"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new LeadsSubmitFeedbackResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits lead feedback information.</p>
+     * 
+     * @param request LeadsSubmitFeedbackRequest
+     * @return LeadsSubmitFeedbackResponse
+     */
+    public LeadsSubmitFeedbackResponse leadsSubmitFeedback(LeadsSubmitFeedbackRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.leadsSubmitFeedbackWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.</p>
      * 
      * @param request OutboundQueryRecordListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -961,7 +1511,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>外呼-分页查询外呼记录列表</p>
+     * <p>Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.</p>
      * 
      * @param request OutboundQueryRecordListRequest
      * @return OutboundQueryRecordListResponse
