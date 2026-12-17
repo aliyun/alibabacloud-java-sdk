@@ -5,24 +5,27 @@ import com.aliyun.tea.*;
 
 public class SubmitVideoAutoFlipJobResponseBody extends TeaModel {
     /**
-     * <p>已受理的任务 ID。返回 ID 不代表处理完成，请通过 Get/List 查询结果。</p>
+     * <p>The ID of the accepted job. A returned ID does not indicate that processing is complete. Query the result by using the Get or List operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>vaf_4e1aa349c07c417fa307a8d0792ea6ee</p>
+     * <p>vaf_1e513a549c2e45d1abfd1c1493f524a0</p>
      */
     @NameInMap("JobId")
     public String jobId;
 
     /**
-     * <p>本次请求 ID，由平台生成并由后端回填。</p>
+     * <p>The ID of the request.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>88DA9D85-2BEE-57D2-896D-3D201B4F34DC</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>成功响应固定为 true</p>
+     * <p>Indicates whether the request is successful. The value is true if the request is successful.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Success")

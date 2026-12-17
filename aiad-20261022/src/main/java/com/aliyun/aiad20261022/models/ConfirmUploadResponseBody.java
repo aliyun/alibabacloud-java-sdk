@@ -5,57 +5,81 @@ import com.aliyun.tea.*;
 
 public class ConfirmUploadResponseBody extends TeaModel {
     /**
-     * <p>本次上传目标 Bucket；调用方使用签发结果，不自行指定。</p>
+     * <p>The destination bucket for the current upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>creative-assets-7c82a9</p>
      */
     @NameInMap("Bucket")
     public String bucket;
 
     /**
-     * <p>本次上传目标 OSS Endpoint。</p>
+     * <p>The destination OSS endpoint for the current upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://oss-cn-shanghai.aliyuncs.com">https://oss-cn-shanghai.aliyuncs.com</a></p>
      */
     @NameInMap("Endpoint")
     public String endpoint;
 
     /**
-     * <p>文件大小，字节。</p>
+     * <p>The file size, in bytes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>245760</p>
      */
     @NameInMap("FileSize")
     public Long fileSize;
 
     /**
-     * <p>媒资业务 ID。</p>
+     * <p>The media asset business ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>d493ec9b612371f1b3e6bb9d5492a201</p>
      */
     @NameInMap("MediaId")
     public String mediaId;
 
     /**
-     * <p>本次上传目标对象键。</p>
+     * <p>The destination object key for the current upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png</p>
      */
     @NameInMap("ObjectKey")
     public String objectKey;
 
     /**
-     * <p>本次请求标识。</p>
+     * <p>The ID of the request.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1F48455F-482B-5E6A-94DD-C633F3BB6629</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>状态；不同模块的枚举见状态说明。</p>
+     * <p>The current status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>REGISTERED</p>
      */
     @NameInMap("Status")
     public String status;
 
     /**
-     * <p>POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。</p>
+     * <p>Indicates whether the request is successful. A value of <code>true</code> indicates that the request is successful.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>上传记录业务句柄；值是服务端返回的字符串，不是自增主键。</p>
+     * <p>The upload record ID, which can be used to confirm the upload or reference the file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>upl_5811457b1f3949239c7183159b67a2ec</p>
      */
     @NameInMap("UploadRecordId")
     public String uploadRecordId;

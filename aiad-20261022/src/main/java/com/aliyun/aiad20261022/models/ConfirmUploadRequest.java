@@ -5,8 +5,11 @@ import com.aliyun.tea.*;
 
 public class ConfirmUploadRequest extends TeaModel {
     /**
-     * <p>上传记录业务句柄；值是服务端返回的字符串，不是自增主键。</p>
+     * <p>The upload record ID, which can be used to confirm the upload or reference the file.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>upl_5811457b1f3949239c7183159b67a2ec</p>
      */
     @NameInMap("UploadRecordId")
     public String uploadRecordId;

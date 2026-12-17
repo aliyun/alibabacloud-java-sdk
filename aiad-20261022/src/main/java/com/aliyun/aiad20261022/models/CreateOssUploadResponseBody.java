@@ -5,75 +5,108 @@ import com.aliyun.tea.*;
 
 public class CreateOssUploadResponseBody extends TeaModel {
     /**
-     * <p>本次上传专用 STS 临时 AccessKeyId；不得记录到日志。</p>
+     * <p>The temporary AccessKey ID for this upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>STS.ABC1****9XYZ</p>
      */
     @NameInMap("AccessKeyId")
     public String accessKeyId;
 
     /**
-     * <p>本次上传专用 STS 临时密钥；不得持久化或记录到日志。</p>
+     * <p>The temporary AccessKey secret for this upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>a6Ft****s8Qp</p>
      */
     @NameInMap("AccessKeySecret")
     public String accessKeySecret;
 
     /**
-     * <p>本次上传目标 Bucket；调用方使用签发结果，不自行指定。</p>
+     * <p>The destination bucket for this upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>creative-assets-7c82a9</p>
      */
     @NameInMap("Bucket")
     public String bucket;
 
     /**
-     * <p>本次上传目标 OSS Endpoint。</p>
+     * <p>The destination OSS endpoint for this upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://oss-cn-shanghai.aliyuncs.com">https://oss-cn-shanghai.aliyuncs.com</a></p>
      */
     @NameInMap("Endpoint")
     public String endpoint;
 
     /**
-     * <p>临时上传凭证过期时间。</p>
+     * <p>The expiration time of the temporary upload credential.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2030-01-07T04:00:00Z</p>
      */
     @NameInMap("Expiration")
     public String expiration;
 
     /**
-     * <p>本次上传目标对象键。</p>
+     * <p>The destination object key for this upload.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png</p>
      */
     @NameInMap("ObjectKey")
     public String objectKey;
 
     /**
-     * <p>预览临时地址，可能为空。</p>
+     * <p>The temporary URL for preview. This value may be empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://cdn.example.com/assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png">https://cdn.example.com/assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png</a></p>
      */
     @NameInMap("PreviewUrl")
     public String previewUrl;
 
     /**
-     * <p>临时凭证附带的区域，可能为空。</p>
+     * <p>The region associated with the temporary credentials. This value may be empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-shanghai</p>
      */
     @NameInMap("Region")
     public String region;
 
     /**
-     * <p>本次请求标识。</p>
+     * <p>The ID of the request.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>C7B3E87C-586C-5EB7-AEA8-5A5DFFD7F359</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>本次上传专用 STS SecurityToken。</p>
+     * <p>The security token that is used together with the temporary access key.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CAIS****9w==</p>
      */
     @NameInMap("SecurityToken")
     public String securityToken;
 
     /**
-     * <p>POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。</p>
+     * <p>Indicates whether the request was successful. The value is true if the request is successful.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>上传记录业务句柄；值是服务端返回的字符串，不是自增主键。</p>
+     * <p>The ID of the upload record. You can use this ID to confirm the upload or reference the file.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>upl_5811457b1f3949239c7183159b67a2ec</p>
      */
     @NameInMap("UploadRecordId")
     public String uploadRecordId;

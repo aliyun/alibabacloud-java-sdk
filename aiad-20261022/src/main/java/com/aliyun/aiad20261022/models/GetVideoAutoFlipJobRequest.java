@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class GetVideoAutoFlipJobRequest extends TeaModel {
     /**
-     * <p>Submit 返回的任务 ID，不能为空白或含控制字符。</p>
+     * <p>The task ID returned by the Submit operation. The ID cannot be empty or contain control characters. It must be 1 to 64 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>vaf_4e1aa349c07c417fa307a8d0792ea6ee</p>
+     * <p>vaf_1e513a549c2e45d1abfd1c1493f524a0</p>
      */
     @NameInMap("JobId")
     public String jobId;
 
     /**
-     * <p>可选的展示错误语言，例如 zh-CN、en-US；只影响展示文案，不改变错误码或任务状态。</p>
+     * <p>The optional language for displaying error messages, such as zh-CN or en-US. This parameter only affects the displayed text and does not change the error code or task status.</p>
      * 
      * <strong>example:</strong>
      * <p>zh-CN</p>

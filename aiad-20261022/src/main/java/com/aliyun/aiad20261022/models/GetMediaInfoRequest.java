@@ -5,8 +5,11 @@ import com.aliyun.tea.*;
 
 public class GetMediaInfoRequest extends TeaModel {
     /**
-     * <p>媒资业务 ID。</p>
+     * <p>The business ID of the media asset.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>d493ec9b612371f1b3e6bb9d5492a201</p>
      */
     @NameInMap("MediaId")
     public String mediaId;

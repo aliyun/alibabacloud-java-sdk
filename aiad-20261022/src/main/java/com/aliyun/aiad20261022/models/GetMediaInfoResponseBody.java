@@ -5,20 +5,23 @@ import com.aliyun.tea.*;
 
 public class GetMediaInfoResponseBody extends TeaModel {
     /**
-     * <p>媒资详情。</p>
+     * <p>The details of the media asset.</p>
      */
     @NameInMap("MediaInfo")
     public GetMediaInfoResponseBodyMediaInfo mediaInfo;
 
     /**
-     * <p>本次请求标识。</p>
+     * <p>The ID of the request.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>A799AB26-A957-53AB-8ECE-3EE8365A9759</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。</p>
+     * <p>Indicates whether the request is successful. The value is <code>true</code> if the request is successful.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Success")
@@ -55,85 +58,127 @@ public class GetMediaInfoResponseBody extends TeaModel {
 
     public static class GetMediaInfoResponseBodyMediaInfoWatermark extends TeaModel {
         /**
-         * <p>水印媒资封面地址，可能省略。</p>
+         * <p>The cover URL of the watermarked media asset. This may be omitted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://cdn.example.com/previews/fe3b2ee26aa271f1b3b1861cdce01201/cover.jpg">https://cdn.example.com/previews/fe3b2ee26aa271f1b3b1861cdce01201/cover.jpg</a></p>
          */
         @NameInMap("CoverUrl")
         public String coverUrl;
 
         /**
-         * <p>水印失败的展示错误信息。</p>
+         * <p>The display error message for watermark failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Resource not found</p>
          */
         @NameInMap("DisplayErrorMessage")
         public String displayErrorMessage;
 
         /**
-         * <p>时长，毫秒。水印媒资可用且对应信息存在时返回。</p>
+         * <p>The duration, in milliseconds. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5000</p>
          */
         @NameInMap("DurationMs")
         public Long durationMs;
 
         /**
-         * <p>水印失败的公共错误码，仅失败时返回。</p>
+         * <p>The common error code for watermark failure. This is returned only when the processing fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ResourceNotFound</p>
          */
         @NameInMap("ErrorCode")
         public String errorCode;
 
         /**
-         * <p>水印失败的公共英文错误信息。</p>
+         * <p>The common English error message for watermark failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>The requested resource was not found</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
         /**
-         * <p>水印媒资文件名。</p>
+         * <p>The file name of the watermarked media asset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>travel-cup.png</p>
          */
         @NameInMap("FileName")
         public String fileName;
 
         /**
-         * <p>文件大小，字节。水印媒资可用且对应信息存在时返回。</p>
+         * <p>The size of the file, in bytes. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>245760</p>
          */
         @NameInMap("FileSize")
         public Long fileSize;
 
         /**
-         * <p>水印文件临时访问地址，仅可用时返回，失效后重新查询。</p>
+         * <p>The temporary access URL of the watermarked file. This is returned only when the file is available. Query it again after it expires.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://cdn.example.com/assets/2030/01/07/08/image/fe3b2ee26aa271f1b3b1861cdce01201.png">https://cdn.example.com/assets/2030/01/07/08/image/fe3b2ee26aa271f1b3b1861cdce01201.png</a></p>
          */
         @NameInMap("FileUrl")
         public String fileUrl;
 
         /**
-         * <p>像素高度。水印媒资可用且对应信息存在时返回。</p>
+         * <p>The height in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
          */
         @NameInMap("Height")
         public Long height;
 
         /**
-         * <p>水印媒资 ID；仅水印任务成功且原始/水印媒资均可用时返回。</p>
+         * <p>The ID of the watermarked media asset. This is returned only when the watermark task is successful and both the original and watermarked media assets are available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fe3b2ee26aa271f1b3b1861cdce01201</p>
          */
         @NameInMap("MediaId")
         public String mediaId;
 
         /**
-         * <p>水印媒资类型，使用媒资服务的返回值。</p>
+         * <p>The media type of the watermarked version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>image</p>
          */
         @NameInMap("MediaType")
         public String mediaType;
 
         /**
-         * <p>水印交付状态：PROCESSING 处理中、SUCCESS 可用、FAILED 失败；与外层原始媒资状态独立。</p>
+         * <p>The watermark processing status. PROCESSING indicates that the watermark is being processed. SUCCESS indicates that the watermark is ready. FAILED indicates that the processing failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESS</p>
          */
         @NameInMap("Status")
         public String status;
 
         /**
-         * <p>水印媒资展示标题。</p>
+         * <p>The display title of the watermarked media asset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>New travel mug product display</p>
          */
         @NameInMap("Title")
         public String title;
 
         /**
-         * <p>像素宽度。水印媒资可用且对应信息存在时返回。</p>
+         * <p>The width in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
          */
         @NameInMap("Width")
         public Long width;
@@ -259,91 +304,133 @@ public class GetMediaInfoResponseBody extends TeaModel {
 
     public static class GetMediaInfoResponseBodyMediaInfo extends TeaModel {
         /**
-         * <p>封面临时访问地址。</p>
+         * <p>The temporary access URL of the cover image.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://cdn.example.com/previews/d493ec9b612371f1b3e6bb9d5492a201/cover.jpg">https://cdn.example.com/previews/d493ec9b612371f1b3e6bb9d5492a201/cover.jpg</a></p>
          */
         @NameInMap("CoverUrl")
         public String coverUrl;
 
         /**
-         * <p>创建时间，Unix 毫秒时间戳。 单位毫秒（宽高不在此列）。</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1894003200000</p>
          */
         @NameInMap("CreationTime")
         public Long creationTime;
 
         /**
-         * <p>媒体或灵感时长，毫秒。 单位毫秒（宽高不在此列）。</p>
+         * <p>The duration of the media or inspiration, in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5000</p>
          */
         @NameInMap("DurationMs")
         public Long durationMs;
 
         /**
-         * <p>可见动态元数据；默认仅允许的产品字段，不是任意内部元数据。</p>
+         * <p>The additional attributes of the media asset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("DynamicMetadata")
         public java.util.Map<String, String> dynamicMetadata;
 
         /**
-         * <p>文件名；媒资查询结果中为可下载名称。</p>
+         * <p>The file name. In the media asset query result, this is the downloadable name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>travel-cup.png</p>
          */
         @NameInMap("FileName")
         public String fileName;
 
         /**
-         * <p>文件大小，字节。</p>
+         * <p>The size of the file, in bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>245760</p>
          */
         @NameInMap("FileSize")
         public Long fileSize;
 
         /**
-         * <p>文件临时访问地址；不要视为永久 URL，失效后重新查询。</p>
+         * <p>The temporary access URL of the file. Do not treat this as a permanent URL. Query it again after it expires.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://cdn.example.com/assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png">https://cdn.example.com/assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png</a></p>
          */
         @NameInMap("FileUrl")
         public String fileUrl;
 
         /**
-         * <p>像素高度；尚未探测完成时可能为空。</p>
+         * <p>The height in pixels. This value may be empty if media probing is not completed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
          */
         @NameInMap("Height")
         public Long height;
 
         /**
-         * <p>媒资业务 ID。</p>
+         * <p>The business ID of the media asset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d493ec9b612371f1b3e6bb9d5492a201</p>
          */
         @NameInMap("MediaId")
         public String mediaId;
 
         /**
-         * <p>媒体类型；模型配置使用 image/video，媒资返回值以实际上游为准。</p>
+         * <p>The media type, such as <code>image</code> or <code>video</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>image</p>
          */
         @NameInMap("MediaType")
         public String mediaType;
 
         /**
-         * <p>来源类型；取值按对应模块定义。</p>
+         * <p>The source type. Valid values are defined by the corresponding module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LocalUpload</p>
          */
         @NameInMap("SourceType")
         public String sourceType;
 
         /**
-         * <p>状态；不同模块的枚举见状态说明。</p>
+         * <p>The current status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Normal</p>
          */
         @NameInMap("Status")
         public String status;
 
         /**
-         * <p>展示标题；媒资改名时不带扩展名。</p>
+         * <p>The display title. The file name extension is not included when the media asset is renamed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>New travel mug product display</p>
          */
         @NameInMap("Title")
         public String title;
 
         /**
-         * <p>独立水印处理信息。POP 保留外层原始媒资并附带本对象；水印功能关闭或没有映射记录时省略。本对象的成功或失败不改变原任务计费结算。</p>
+         * <p>The watermark processing status and available watermark version information. This is provided when watermark information is available. The outer <code>MediaId</code> identifies the original media asset.</p>
          */
         @NameInMap("Watermark")
         public GetMediaInfoResponseBodyMediaInfoWatermark watermark;
 
         /**
-         * <p>像素宽度；尚未探测完成时可能为空。</p>
+         * <p>The width in pixels. This value may be empty if media probing is not completed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
          */
         @NameInMap("Width")
         public Long width;
