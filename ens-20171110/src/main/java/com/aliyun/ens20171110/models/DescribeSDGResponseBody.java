@@ -14,7 +14,7 @@ public class DescribeSDGResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for the current query.</p>
+     * <p>The number of entries per page in the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -93,7 +93,7 @@ public class DescribeSDGResponseBody extends TeaModel {
 
     public static class DescribeSDGResponseBodySDGsAvaliableRegionIds extends TeaModel {
         /**
-         * <p>The creation time of the SDG in the edge zone.</p>
+         * <p>The time when the SDG was created in the edge zone. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-27 15:13:26</p>
@@ -122,9 +122,9 @@ public class DescribeSDGResponseBody extends TeaModel {
         /**
          * <p>The status of the SDG in the edge zone. Valid values:</p>
          * <ul>
-         * <li><strong>sdg_making</strong>: Being created.</li>
-         * <li><strong>sdg_saving</strong>: Being saved.</li>
-         * <li><strong>sdg_copying</strong>: Being synchronized across edge zones.</li>
+         * <li><strong>sdg_making</strong>: Creating.</li>
+         * <li><strong>sdg_saving</strong>: Saving.</li>
+         * <li><strong>sdg_copying</strong>: Synchronizing across edge zones.</li>
          * <li><strong>failed</strong>: Creation failed.</li>
          * <li><strong>success</strong>: Creation succeeded.</li>
          * </ul>
@@ -176,7 +176,7 @@ public class DescribeSDGResponseBody extends TeaModel {
 
     public static class DescribeSDGResponseBodySDGsPreloadInfos extends TeaModel {
         /**
-         * <p>The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The creation time. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-16T06:18:40Z</p>
@@ -185,7 +185,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The disk type of the redundant shared disks.</p>
+         * <p>The disk type of the redundant shared disk.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>
@@ -203,7 +203,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The number of redundant copies for fast shared mounting response.</p>
+         * <p>The number of redundant copies for fast response to shared disk mounting.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -221,7 +221,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The most recent status update time.</p>
+         * <p>The time of the latest status update. Format: yyyy-MM-ddTHH:mmZ (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-22T08:17Z</p>
@@ -286,7 +286,7 @@ public class DescribeSDGResponseBody extends TeaModel {
 
     public static class DescribeSDGResponseBodySDGs extends TeaModel {
         /**
-         * <p>The list of edge zones where SDG snapshots exist.</p>
+         * <p>The list of edge zones where the SDG has snapshots.</p>
          */
         @NameInMap("AvaliableRegionIds")
         public java.util.List<DescribeSDGResponseBodySDGsAvaliableRegionIds> avaliableRegionIds;
@@ -301,7 +301,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String billingCycle;
 
         /**
-         * <p>The billing type.</p>
+         * <p>The billing method.</p>
          * 
          * <strong>example:</strong>
          * <p>Open</p>
@@ -310,7 +310,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String billingType;
 
         /**
-         * <p>The disk type of the source disk used to create the SDG.</p>
+         * <p>The disk type of the base disk used to create the SDG.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>
@@ -319,7 +319,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String creationDiskType;
 
         /**
-         * <p>The instance ID of the instance from which the SDG was created.</p>
+         * <p>The instance ID used to create the SDG.</p>
          * 
          * <strong>example:</strong>
          * <p>aic-5x20dyeos****</p>
@@ -337,7 +337,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String creationRegionId;
 
         /**
-         * <p>The time when the SDG was first created.</p>
+         * <p>The time when the SDG was first created. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-27 15:07:21</p>
@@ -355,7 +355,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The ID of the source SDG for incremental creation. This is the FromSDGId parameter specified when you called <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</p>
+         * <p>The ID of the source SDG for incremental creation, which is the <strong>FromSDGId</strong> passed when calling <a href="https://help.aliyun.com/document_detail/608128.html">CreateSDG</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>sdg-xxxxx</p>
@@ -399,8 +399,8 @@ public class DescribeSDGResponseBody extends TeaModel {
         /**
          * <p>The creation status of the SDG. Valid values:</p>
          * <ul>
-         * <li><strong>sdg_making</strong>: Being created.</li>
-         * <li><strong>sdg_saving</strong>: Being saved.</li>
+         * <li><strong>sdg_making</strong>: Creating.</li>
+         * <li><strong>sdg_saving</strong>: Saving.</li>
          * <li><strong>failed</strong>: Creation failed.</li>
          * <li><strong>success</strong>: Creation succeeded.</li>
          * </ul>
@@ -412,7 +412,7 @@ public class DescribeSDGResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the SDG was last updated.</p>
+         * <p>The time when the SDG was last updated. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-27 16:04:39</p>

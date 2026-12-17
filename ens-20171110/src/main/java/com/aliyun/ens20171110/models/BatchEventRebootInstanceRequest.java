@@ -25,7 +25,7 @@ public class BatchEventRebootInstanceRequest extends TeaModel {
 
     public static class BatchEventRebootInstanceRequestEventInfos extends TeaModel {
         /**
-         * <p>The system event ID.</p>
+         * <p>The ID of the system event.</p>
          * 
          * <strong>example:</strong>
          * <p>e-4452cec5a8f8eb9b2879a054207687d6</p>
@@ -34,11 +34,11 @@ public class BatchEventRebootInstanceRequest extends TeaModel {
         public String eventId;
 
         /**
-         * <p>The O&amp;M task type. Valid values:</p>
+         * <p>The type of the O&amp;M task. Valid values:</p>
          * <ul>
-         * <li><p>immediate: immediate execution.</p>
+         * <li><p>immediate: Executes the task immediately.</p>
          * </li>
-         * <li><p>scheduled: scheduled execution.</p>
+         * <li><p>scheduled: Executes the task on a schedule.</p>
          * </li>
          * </ul>
          * 
@@ -49,7 +49,7 @@ public class BatchEventRebootInstanceRequest extends TeaModel {
         public String opsType;
 
         /**
-         * <p>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.</p>
+         * <p>The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated.</p>
          * 
          * <strong>example:</strong>
          * <p>1742452232000</p>
@@ -57,11 +57,17 @@ public class BatchEventRebootInstanceRequest extends TeaModel {
         @NameInMap("PlanTime")
         public Long planTime;
 
+        /**
+         * <p>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-03-20T15:42:09Z</p>
+         */
         @NameInMap("PlanUtcTime")
         public String planUtcTime;
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The ID of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>n-54hi3ffi63zrjt4wzx9mepeyh</p>

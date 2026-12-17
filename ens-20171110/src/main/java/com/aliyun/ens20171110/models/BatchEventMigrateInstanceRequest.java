@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchEventMigrateInstanceRequest extends TeaModel {
     /**
-     * <p>The list of events.</p>
+     * <p>The event list.</p>
      */
     @NameInMap("EventInfos")
     public java.util.List<BatchEventMigrateInstanceRequestEventInfos> eventInfos;
@@ -28,8 +28,8 @@ public class BatchEventMigrateInstanceRequest extends TeaModel {
          * <p>The data migration policy. Valid values:</p>
          * <ul>
          * <li>abandon: Does not migrate data. This is the default value.</li>
-         * <li>force_transfer: Performs forcible migration of EPS resource data.</li>
-         * <li>try_transfer: Migrates data on a best-effort basis.</li>
+         * <li>force_transfer: Performs forcible migration of EPS resource.</li>
+         * <li>try_transfer: Attempts to migrate data.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class BatchEventMigrateInstanceRequest extends TeaModel {
         public String dataPolicy;
 
         /**
-         * <p>The event ID, in the format of e-*.</p>
+         * <p>The event ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -51,8 +51,8 @@ public class BatchEventMigrateInstanceRequest extends TeaModel {
         /**
          * <p>The O&amp;M task type. Valid values:</p>
          * <ul>
-         * <li>immediate: immediate execution.</li>
-         * <li>scheduled: scheduled execution.</li>
+         * <li>immediate: Executes the task immediately.</li>
+         * <li>scheduled: Executes the task at a scheduled time.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -63,9 +63,7 @@ public class BatchEventMigrateInstanceRequest extends TeaModel {
         public String opsType;
 
         /**
-         * <p>The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.</p>
-         * <p>The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.</p>
-         * <p>Note: Password specification is not supported for scheduled execution.</p>
+         * <p>The instance password. This parameter is optional. If you do not specify this parameter, a random password is used. The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits. Note: You cannot specify a password for scheduled execution.</p>
          * 
          * <strong>example:</strong>
          * <p>AAaa1234</p>
@@ -74,8 +72,7 @@ public class BatchEventMigrateInstanceRequest extends TeaModel {
         public String password;
 
         /**
-         * <p>The scheduled execution time. The value is a timestamp in milliseconds.
-         * This parameter is required when OpsType is set to scheduled.</p>
+         * <p>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.</p>
          * 
          * <strong>example:</strong>
          * <p>1742452232000</p>
@@ -83,11 +80,17 @@ public class BatchEventMigrateInstanceRequest extends TeaModel {
         @NameInMap("PlanTime")
         public Long planTime;
 
+        /**
+         * <p>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-03-20T15:42:09Z</p>
+         */
         @NameInMap("PlanUtcTime")
         public String planUtcTime;
 
         /**
-         * <p>The resource ID, in the format of i-*.</p>
+         * <p>The resource ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

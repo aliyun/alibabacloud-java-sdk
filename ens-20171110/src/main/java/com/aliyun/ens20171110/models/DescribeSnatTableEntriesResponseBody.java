@@ -100,7 +100,7 @@ public class DescribeSnatTableEntriesResponseBody extends TeaModel {
          * <li><p><strong>1</strong>: yes</p>
          * </li>
          * </ul>
-         * <p>\<em>\</em></p>
+         * <p>**</p>
          * <p><strong>Description</strong> After you enable EIP affinity, if multiple EIPs are associated with an SNAT entry, each client uses one EIP to access the Internet. If EIP affinity is disabled, each client uses a random EIP to access the Internet.</p>
          * 
          * <strong>example:</strong>

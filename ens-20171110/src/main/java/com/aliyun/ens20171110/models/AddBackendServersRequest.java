@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddBackendServersRequest extends TeaModel {
     /**
-     * <p>The list of backend servers to add. You can add up to 20 backend servers per invoke.</p>
+     * <p>The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.</p>
      * <blockquote>
-     * <p>Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.</p>
+     * <p>A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -59,7 +59,7 @@ public class AddBackendServersRequest extends TeaModel {
          * <p>The backend port used by the load balancing instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>3309</p>
+         * <p>0</p>
          */
         @NameInMap("Port")
         public Integer port;
@@ -78,7 +78,7 @@ public class AddBackendServersRequest extends TeaModel {
          * <p>The backend server type. Valid values:</p>
          * <ul>
          * <li><strong>ens</strong>: ENS instance.</li>
-         * <li><strong>eni</strong>: network interface controller (NIC) instance.</li>
+         * <li><strong>eni</strong>: network interface controller (NIC).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class AddBackendServersRequest extends TeaModel {
         /**
          * <p>The weight of the backend server. Default value: 100. Valid values: <strong>0</strong> to <strong>100</strong>.</p>
          * <blockquote>
-         * <p>A value of 0 indicates that no requests are forwarded to the backend server.</p>
+         * <p>A value of 0 indicates that requests are not forwarded to the backend server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

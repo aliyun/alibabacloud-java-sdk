@@ -16,6 +16,10 @@ public class CreateARMServerInstancesRequest extends TeaModel {
 
     /**
      * <p>Specifies whether to enable auto-renewal.</p>
+     * <ul>
+     * <li>true</li>
+     * <li>false (default)</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -24,7 +28,13 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>Specifies whether to use coupons. Valid values:</p>
+     * <p>Specifies whether to use vouchers. Valid values:</p>
+     * <ul>
+     * <li><p>true: Uses vouchers.</p>
+     * </li>
+     * <li><p>false (default): Does not use vouchers.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -33,7 +43,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public Boolean autoUseCoupon;
 
     /**
-     * <p>The IPv4 CIDR block used by the instance, in CIDR notation.</p>
+     * <p>The IPv4 CIDR block used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>10.0.0.0/24</p>
@@ -52,7 +62,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String ensRegionId;
 
     /**
-     * <p>One or more environment variables to set during EAIS instance initialization.</p>
+     * <p>Sets one or more environment variables when the EAIS instance is initialized.</p>
      * 
      * <strong>example:</strong>
      * <p>[object Object]</p>
@@ -61,7 +71,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String environmentVar;
 
     /**
-     * <p>The refresh rate, in Hz. Valid values: 30 and 60.</p>
+     * <p>The refresh rate. Unit: Hz. Valid values: 30 and 60.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -80,11 +90,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The instance billing cycle. Valid values:</p>
-     * <ul>
-     * <li>Hour</li>
-     * <li>Day</li>
-     * </ul>
+     * <p>The billing cycle of the instance. Valid values: Hour and Day.</p>
      * 
      * <strong>example:</strong>
      * <p>Hour</p>
@@ -93,7 +99,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String instanceBillingCycle;
 
     /**
-     * <p>The instance type of the AIC container instance. Valid values:</p>
+     * <p>The AIC container instance specifications. Valid values:</p>
      * <ul>
      * <li><p>aic.cf52r.c1.np</p>
      * </li>
@@ -147,7 +153,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The key pair name.</p>
+     * <p>The name of the key pair.</p>
      * 
      * <strong>example:</strong>
      * <p>TestKeyPairName</p>
@@ -165,7 +171,10 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String nameSpace;
 
     /**
-     * <p>The billing type. Valid values: <strong>PrePaid</strong> (subscription).</p>
+     * <p>The billing method. Valid values: <strong>PrePaid</strong> (subscription).</p>
+     * <blockquote>
+     * <p>Only subscription is currently supported.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -175,9 +184,9 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The duration for which you want to purchase the resource.</p>
+     * <p>The subscription duration of the resource.</p>
      * <ul>
-     * <li>If you do not specify PeriodUnit, the resource is purchased on a monthly basis by default. Currently, only Days and Month are supported.</li>
+     * <li>If you do not specify PeriodUnit, the default billing cycle is month. Only Day and Month are supported.</li>
      * <li>If PeriodUnit is set to Day, Period can only be set to 3.</li>
      * <li>If PeriodUnit is set to Month, Period can be set to 1 to 9 or 12.</li>
      * </ul>
@@ -189,7 +198,12 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The unit of the purchase duration.</p>
+     * <p>The unit of the subscription duration.</p>
+     * <ul>
+     * <li>If you do not specify PeriodUnit, the default billing cycle is month. Only Day and Month are supported.</li>
+     * <li>If PeriodUnit is set to Day, Period can only be set to 3.</li>
+     * <li>If PeriodUnit is set to Month, Period can be set to 1 to 9 or 12.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -235,7 +249,7 @@ public class CreateARMServerInstancesRequest extends TeaModel {
     public String serverName;
 
     /**
-     * <p>The ARM board specification. Valid values:</p>
+     * <p>The ARM board specifications. Valid values:</p>
      * <ul>
      * <li>cas.cf53r</li>
      * <li>cas.cf52r</li>

@@ -14,7 +14,7 @@ public class BatchEventMigrateInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of results.</p>
+     * <p>The result list.</p>
      */
     @NameInMap("Results")
     public java.util.List<BatchEventMigrateInstanceResponseBodyResults> results;
@@ -60,7 +60,7 @@ public class BatchEventMigrateInstanceResponseBody extends TeaModel {
         public String eventId;
 
         /**
-         * <p>The error message returned when Code is not 200.</p>
+         * <p>The specific error message returned when Code is not 200.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

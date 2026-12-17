@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteNetworkPeerConnectionRequest extends TeaModel {
     /**
-     * <p>The instance ID of the network peer connection to delete.</p>
+     * <p>The instance ID of the network peering connection to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

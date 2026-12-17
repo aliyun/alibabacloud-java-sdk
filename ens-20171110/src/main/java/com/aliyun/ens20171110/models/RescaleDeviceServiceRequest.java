@@ -62,7 +62,7 @@ public class RescaleDeviceServiceRequest extends TeaModel {
      * <p>The resource specification template information. The value is a string in JSON format.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;imageId\&quot;:\&quot;m-5s4z4c10avgwvwtn33gl2vgob\&quot;,\&quot;ipType\&quot;:2,\&quot;specName\&quot;:\&quot;ens.pfb-c3m7.medium\&quot;}</p>
+     * <p>{&quot;imageId&quot;:&quot;m-5s4z4c10avgwvwtn33gl2vgob&quot;,&quot;ipType&quot;:2,&quot;specName&quot;:&quot;ens.pfb-c3m7.medium&quot;}</p>
      */
     @NameInMap("ResourceInfo")
     public String resourceInfo;
@@ -72,7 +72,7 @@ public class RescaleDeviceServiceRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;regionCode\&quot;: \&quot;cn-wuxi-telecom_unicom_cmcc-3\&quot;,    \&quot;ispCode\&quot;: \&quot;telecom\&quot;,    \&quot;count\&quot;: 2	},{    \&quot;regionCode\&quot;: \&quot;cn-shanghai-cmcc\&quot;,    \&quot;count\&quot;: 4	}]</p>
+     * <p>[{&quot;regionCode&quot;: &quot;cn-wuxi-telecom_unicom_cmcc-3&quot;,    &quot;ispCode&quot;: &quot;telecom&quot;,    &quot;count&quot;: 2	},{    &quot;regionCode&quot;: &quot;cn-shanghai-cmcc&quot;,    &quot;count&quot;: 4	}]</p>
      */
     @NameInMap("ResourceSelector")
     public String resourceSelector;

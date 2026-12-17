@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImagesResponseBody extends TeaModel {
     /**
-     * <p>The returned service code. 0 indicates that the request was successful.</p>
+     * <p>The business status code. A value of 0 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -17,7 +17,7 @@ public class DescribeImagesResponseBody extends TeaModel {
     public DescribeImagesResponseBodyImages images;
 
     /**
-     * <p>The page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +26,7 @@ public class DescribeImagesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class DescribeImagesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>8331AA01-C16D-5481-BB47-D19CEBAA811E</p>

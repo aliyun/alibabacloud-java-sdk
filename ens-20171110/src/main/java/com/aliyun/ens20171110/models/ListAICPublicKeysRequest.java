@@ -41,7 +41,7 @@ public class ListAICPublicKeysRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records to display per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

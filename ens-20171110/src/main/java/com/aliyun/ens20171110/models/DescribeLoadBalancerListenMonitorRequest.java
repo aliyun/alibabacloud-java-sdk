@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeLoadBalancerListenMonitorRequest extends TeaModel {
     /**
-     * <p>The end time.</p>
+     * <p>The end time. Format: yyyy-MM-dd HH:mm:ss.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeLoadBalancerListenMonitorRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The load balancer instance ID.</p>
+     * <p>The instance ID of the load balancer.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class DescribeLoadBalancerListenMonitorRequest extends TeaModel {
     public String proto;
 
     /**
-     * <p>The start time.</p>
+     * <p>The start time. Format: yyyy-MM-dd HH:mm:ss.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class DescribeLoadBalancerListenMonitorRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The VIP port of the load balancer instance.</p>
+     * <p>The virtual IP (VIP) port of the load balancer instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

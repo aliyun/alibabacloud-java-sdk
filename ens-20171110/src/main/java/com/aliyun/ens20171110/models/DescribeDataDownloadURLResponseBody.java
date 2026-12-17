@@ -14,13 +14,13 @@ public class DescribeDataDownloadURLResponseBody extends TeaModel {
     public Long code;
 
     /**
-     * <p>The list of download URLs for data files.</p>
+     * <p>The list of download URLs for the data file.</p>
      */
     @NameInMap("Data")
     public DescribeDataDownloadURLResponseBodyData data;
 
     /**
-     * <p>The response message. A value of success indicates that the request was successful.</p>
+     * <p>The response message. The value is success if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -85,7 +85,7 @@ public class DescribeDataDownloadURLResponseBody extends TeaModel {
         public String host;
 
         /**
-         * <p>The ID of the ENS edge node.</p>
+         * <p>The ID of the Edge Node Service (ENS) edge zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-chenzhou-5</p>
@@ -118,7 +118,7 @@ public class DescribeDataDownloadURLResponseBody extends TeaModel {
 
     public static class DescribeDataDownloadURLResponseBodyData extends TeaModel {
         /**
-         * <p>The expiration time of the download URL in UTC.</p>
+         * <p>The expiration time of the download URL, in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-10T03:36:27Z</p>
@@ -133,7 +133,7 @@ public class DescribeDataDownloadURLResponseBody extends TeaModel {
         public java.util.List<DescribeDataDownloadURLResponseBodyDataServerList> serverList;
 
         /**
-         * <p>The download URL of the file.</p>
+         * <p>The download URL path of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>/file/1450088842124331/97a32f2a-aa2c-436a-b19c-05b20d258618/f0313053530fc727f81b7d03fad93cd2/e4c2e8edac362acab7123654b9e73432?ak=edgepaas-innerapi-daily&amp;ts=1611229454&amp;sign=Yycbax%2F4OsTgm6BLoxR6lPs5gKE%3D</p>

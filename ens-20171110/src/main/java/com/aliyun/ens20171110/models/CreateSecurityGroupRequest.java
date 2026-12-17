@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSecurityGroupRequest extends TeaModel {
     /**
-     * <p>The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testDescription</p>
@@ -14,13 +14,13 @@ public class CreateSecurityGroupRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The rules of the security group. Valid values of N: 0 to 200.</p>
+     * <p>The security group rules. Array length: 0 to 200.</p>
      */
     @NameInMap("Permissions")
     public java.util.List<CreateSecurityGroupRequestPermissions> permissions;
 
     /**
-     * <p>The name of the security group. The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with <code>http://</code> or <code>https://</code>. By default, this parameter is empty.</p>
+     * <p>The name of the security group. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://. Default value: empty.</p>
      * 
      * <strong>example:</strong>
      * <p>Dcdn1:2_3-4</p>
@@ -59,7 +59,7 @@ public class CreateSecurityGroupRequest extends TeaModel {
 
     public static class CreateSecurityGroupRequestPermissions extends TeaModel {
         /**
-         * <p>The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>testDescription</p>
@@ -68,7 +68,7 @@ public class CreateSecurityGroupRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The destination IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.</p>
+         * <p>The destination IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0.0.0/0</p>
@@ -77,12 +77,10 @@ public class CreateSecurityGroupRequest extends TeaModel {
         public String destCidrIp;
 
         /**
-         * <p>The direction of the security group rule. Valid values:</p>
+         * <p>The authorization direction. Valid values:</p>
          * <ul>
-         * <li><p>egress: outbound</p>
-         * </li>
-         * <li><p>ingress: inbound</p>
-         * </li>
+         * <li>egress: outbound.</li>
+         * <li>ingress: inbound.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -93,16 +91,12 @@ public class CreateSecurityGroupRequest extends TeaModel {
         public String direction;
 
         /**
-         * <p>The transport layer protocol. Valid values:</p>
+         * <p>The protocol type. Valid values:</p>
          * <ul>
-         * <li><p>TCP</p>
-         * </li>
-         * <li><p>UDP</p>
-         * </li>
-         * <li><p>ICMP</p>
-         * </li>
-         * <li><p>ALL</p>
-         * </li>
+         * <li>TCP: TCP.</li>
+         * <li>UDP: UDP.</li>
+         * <li>ICMP: ICMP.</li>
+         * <li>ALL: all protocols.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -112,19 +106,29 @@ public class CreateSecurityGroupRequest extends TeaModel {
         @NameInMap("IpProtocol")
         public String ipProtocol;
 
+        /**
+         * <p>The destination IPv6 address or CIDR block.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001:db8:1234:1a00::/56</p>
+         */
         @NameInMap("Ipv6DestCidrIp")
         public String ipv6DestCidrIp;
 
+        /**
+         * <p>The source IPv6 address or CIDR block.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001:db8:1234:1a00::/56</p>
+         */
         @NameInMap("Ipv6SourceCidrIp")
         public String ipv6SourceCidrIp;
 
         /**
-         * <p>The policy of the security group rule. Valid values:</p>
+         * <p>The access permissions. Valid values:</p>
          * <ul>
-         * <li><p>Accept: allows access.</p>
-         * </li>
-         * <li><p>Drop: denies access.</p>
-         * </li>
+         * <li>Accept: allow access.</li>
+         * <li>Drop: deny access.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -135,14 +139,11 @@ public class CreateSecurityGroupRequest extends TeaModel {
         public String policy;
 
         /**
-         * <p>The range of the destination ports for the security group rule. Valid values:</p>
+         * <p>The destination port range for the protocol specified in the security group rule. Valid values:</p>
          * <ul>
-         * <li><p>If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.</p>
-         * </li>
-         * <li><p>If you set the IpProtocol to ICMP, the port range is -1/-1.</p>
-         * </li>
-         * <li><p>If you set the IpProtocol to ALL, the port range is -1/-1.</p>
-         * </li>
+         * <li>For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</li>
+         * <li>For ICMP: -1/-1.</li>
+         * <li>For ALL: -1/-1.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -163,7 +164,7 @@ public class CreateSecurityGroupRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The source IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.</p>
+         * <p>The source IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0.0.0/0</p>
@@ -172,14 +173,11 @@ public class CreateSecurityGroupRequest extends TeaModel {
         public String sourceCidrIp;
 
         /**
-         * <p>The range of the source ports for the security group rule. Valid values:</p>
+         * <p>The source port range for the protocol specified in the security group rule. Valid values:</p>
          * <ul>
-         * <li><p>If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.</p>
-         * </li>
-         * <li><p>If you set the IpProtocol to ICMP, the port range is -1/-1.</p>
-         * </li>
-         * <li><p>If you set the IpProtocol to ALL, the port range is -1/-1.</p>
-         * </li>
+         * <li>For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</li>
+         * <li>For ICMP: -1/-1.</li>
+         * <li>For ALL: -1/-1.</li>
          * </ul>
          * 
          * <strong>example:</strong>

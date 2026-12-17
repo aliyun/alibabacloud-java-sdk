@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Ens";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-beijing", "ens.aliyuncs.com"),
@@ -87,11 +90,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>API call rate limit: 100 calls per second.</li>
-     * <li>Per-user call rate limit: 10 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds backend servers.</p>
+     * <p>Adds one or more backend servers.</p>
      * 
      * @param tmpReq AddBackendServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -135,11 +138,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>API call rate limit: 100 calls per second.</li>
-     * <li>Per-user call rate limit: 10 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds backend servers.</p>
+     * <p>Adds one or more backend servers.</p>
      * 
      * @param request AddBackendServersRequest
      * @return AddBackendServersResponse
@@ -217,7 +220,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a public elastic IP address (EIP) to a SNAT rule.</p>
+     * <p>Adds a public EIP to a SNAT rule.</p>
      * 
      * @param request AddSnatIpForSnatEntryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -253,7 +256,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a public elastic IP address (EIP) to a SNAT rule.</p>
+     * <p>Adds a public EIP to a SNAT rule.</p>
      * 
      * @param request AddSnatIpForSnatEntryRequest
      * @return AddSnatIpForSnatEntryResponse
@@ -453,9 +456,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The maximum number of secondary CIDR blocks that can be added to a network is as follows:</p>
+     * <p>The maximum number of secondary CIDR blocks that you can add to a network is as follows:</p>
      * <ul>
-     * <li>You can add up to 5 secondary IPv4 CIDR blocks to a network.</li>
+     * <li>A network supports up to five secondary IPv4 CIDR blocks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -503,9 +506,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The maximum number of secondary CIDR blocks that can be added to a network is as follows:</p>
+     * <p>The maximum number of secondary CIDR blocks that you can add to a network is as follows:</p>
      * <ul>
-     * <li>You can add up to 5 secondary IPv4 CIDR blocks to a network.</li>
+     * <li>A network supports up to five secondary IPv4 CIDR blocks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -766,15 +769,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Operation description</h2>
-     * <p>This batch operation attaches a key pair to instances. You can only perform this operation on stopped instances.</p>
+     * <p>This batch API operation attaches a key pair to instances. You can only perform this operation on stopped instances.</p>
      * <ul>
-     * <li>You can attach the key pair to a maximum of 30 instances in a single call.</li>
-     * <li>You must specify at least one of the KeyPairName and KeyPairId parameters.</li>
-     * <li>Specify KeyPairId when you call this operation. The KeyPairName parameter will be deprecated.</li>
+     * <li>A maximum of 30 instances can be specified in a single request.</li>
+     * <li>At least one of key_pair_name and key_pair_id must be specified.</li>
+     * <li>Pass key_pair_id when you call this operation. The key_pair_name parameter will be deprecated.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Attaches an SSH key pair to a batch of specified instances. A maximum of 30 instances can be specified in a single call.</p>
+     * <p>Attaches an SSH key pair to up to 30 specified instances in a single request.</p>
      * 
      * @param tmpReq AttachKeyPairRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -821,15 +824,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Operation description</h2>
-     * <p>This batch operation attaches a key pair to instances. You can only perform this operation on stopped instances.</p>
+     * <p>This batch API operation attaches a key pair to instances. You can only perform this operation on stopped instances.</p>
      * <ul>
-     * <li>You can attach the key pair to a maximum of 30 instances in a single call.</li>
-     * <li>You must specify at least one of the KeyPairName and KeyPairId parameters.</li>
-     * <li>Specify KeyPairId when you call this operation. The KeyPairName parameter will be deprecated.</li>
+     * <li>A maximum of 30 instances can be specified in a single request.</li>
+     * <li>At least one of key_pair_name and key_pair_id must be specified.</li>
+     * <li>Pass key_pair_id when you call this operation. The key_pair_name parameter will be deprecated.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Attaches an SSH key pair to a batch of specified instances. A maximum of 30 instances can be specified in a single call.</p>
+     * <p>Attaches an SSH key pair to up to 30 specified instances in a single request.</p>
      * 
      * @param request AttachKeyPairRequest
      * @return AttachKeyPairResponse
@@ -841,17 +844,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Note the following when you call this operation:</p>
+     * <p>When you invoke this operation, note the following:</p>
      * <ul>
-     * <li>The elastic network interfaces (ENIs) must be in the Available state.</li>
-     * <li>Each ENI can be attached to only one instance in the same zone and VPC at a time.</li>
+     * <li>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</li>
+     * <li>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</li>
      * <li>The instance must be in the Stopped state.</li>
-     * <li>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</li>
-     * <li>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</li>
+     * <li>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</li>
+     * <li>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Attaches elastic network interfaces (ENIs) to an ENS instance.</p>
+     * <p>Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.</p>
      * 
      * @param request AttachNetworkInterfaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -887,17 +890,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Note the following when you call this operation:</p>
+     * <p>When you invoke this operation, note the following:</p>
      * <ul>
-     * <li>The elastic network interfaces (ENIs) must be in the Available state.</li>
-     * <li>Each ENI can be attached to only one instance in the same zone and VPC at a time.</li>
+     * <li>The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.</li>
+     * <li>Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.</li>
      * <li>The instance must be in the Stopped state.</li>
-     * <li>You can attach up to 10 elastic network interfaces (ENIs) to an instance.</li>
-     * <li>This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.</li>
+     * <li>Up to 10 elastic network interfaces (ENIs) can be attached to an instance.</li>
+     * <li>This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Attaches elastic network interfaces (ENIs) to an ENS instance.</p>
+     * <p>Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.</p>
      * 
      * @param request AttachNetworkInterfaceRequest
      * @return AttachNetworkInterfaceResponse
@@ -1051,13 +1054,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</li>
+     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Batch migrates instances under a specified event. Supports immediate or scheduled execution.</p>
+     * <p>Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.</p>
      * 
      * @param tmpReq BatchEventMigrateInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1095,13 +1098,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).</li>
+     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Batch migrates instances under a specified event. Supports immediate or scheduled execution.</p>
+     * <p>Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.</p>
      * 
      * @param request BatchEventMigrateInstanceRequest
      * @return BatchEventMigrateInstanceResponse
@@ -1118,7 +1121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Batch restarts specified resources immediately or at a scheduled time.</p>
+     * <p>Restarts events for specified resources immediately or on a schedule in batches.</p>
      * 
      * @param tmpReq BatchEventRebootInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1161,7 +1164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Batch restarts specified resources immediately or at a scheduled time.</p>
+     * <p>Restarts events for specified resources immediately or on a schedule in batches.</p>
      * 
      * @param request BatchEventRebootInstanceRequest
      * @return BatchEventRebootInstanceResponse
@@ -1178,7 +1181,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Batch redeploys specified resources immediately or at a scheduled time.</p>
+     * <p>Redeploys the specified resources immediately or on a schedule in batches.</p>
      * 
      * @param tmpReq BatchEventRedeployInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1221,7 +1224,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Batch redeploys specified resources immediately or at a scheduled time.</p>
+     * <p>Redeploys the specified resources immediately or on a schedule in batches.</p>
      * 
      * @param request BatchEventRedeployInstanceRequest
      * @return BatchEventRedeployInstanceResponse
@@ -1401,7 +1404,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates ARM board card servers by calling CreateARMServerInstances.</p>
+     * <p>Creates ARM board servers.</p>
      * 
      * @param request CreateARMServerInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1505,7 +1508,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates ARM board card servers by calling CreateARMServerInstances.</p>
+     * <p>Creates ARM board servers.</p>
      * 
      * @param request CreateARMServerInstancesRequest
      * @return CreateARMServerInstancesResponse
@@ -1829,7 +1832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a pay-as-you-go or subscription data cloud disk by calling CreateDisk.</p>
+     * <p>Creates a pay-as-you-go or subscription data cloud disk.</p>
      * 
      * @param request CreateDiskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1897,7 +1900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a pay-as-you-go or subscription data cloud disk by calling CreateDisk.</p>
+     * <p>Creates a pay-as-you-go or subscription data cloud disk.</p>
      * 
      * @param request CreateDiskRequest
      * @return CreateDiskResponse
@@ -4094,6 +4097,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>前提条件</h2>
+     * <ol>
+     * <li>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</li>
+     * <li>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</li>
+     * <li>通过 DescribeNetworks 获取网络。</li>
+     * <li>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Creates a storage volume.</p>
      * 
@@ -4162,6 +4174,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>前提条件</h2>
+     * <ol>
+     * <li>先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。</li>
+     * <li>通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。</li>
+     * <li>通过 DescribeNetworks 获取网络。</li>
+     * <li>存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Creates a storage volume.</p>
      * 
@@ -5529,7 +5550,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a network peer connection.</p>
+     * <p>Releases a network peering connection.</p>
      * 
      * @param request DeleteNetworkPeerConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5561,7 +5582,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a network peer connection.</p>
+     * <p>Releases a network peering connection.</p>
      * 
      * @param request DeleteNetworkPeerConnectionRequest
      * @return DeleteNetworkPeerConnectionResponse
@@ -6243,7 +6264,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about ARM servers and AIC instances.</p>
+     * <p>Queries the information about ARM servers and AIC instances.</p>
      * 
      * @param tmpReq DescribeARMServerInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6297,7 +6318,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about ARM servers and AIC instances.</p>
+     * <p>Queries the information about ARM servers and AIC instances.</p>
      * 
      * @param request DescribeARMServerInstancesRequest
      * @return DescribeARMServerInstancesResponse
@@ -6721,7 +6742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.</p>
+     * <p>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.</p>
      * 
      * @param request DescribeClusterAttachScriptsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6761,7 +6782,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.</p>
+     * <p>Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.</p>
      * 
      * @param request DescribeClusterAttachScriptsRequest
      * @return DescribeClusterAttachScriptsResponse
@@ -7171,7 +7192,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.</p>
+     * <p>Queries the distribution status of data files on application edge resource instances.</p>
      * 
      * @param tmpReq DescribeDataDistResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7241,7 +7262,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.</p>
+     * <p>Queries the distribution status of data files on application edge resource instances.</p>
      * 
      * @param request DescribeDataDistResultRequest
      * @return DescribeDataDistResultResponse
@@ -7253,7 +7274,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.</p>
+     * <p>Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.</p>
      * 
      * @param request DescribeDataDownloadURLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7281,7 +7302,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.</p>
+     * <p>Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.</p>
      * 
      * @param request DescribeDataDownloadURLRequest
      * @return DescribeDataDownloadURLResponse
@@ -7293,7 +7314,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</p>
+     * <p>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the pre-push status of data files for an application on edge nodes.</p>
@@ -7356,7 +7377,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.</p>
+     * <p>Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the pre-push status of data files for an application on edge nodes.</p>
@@ -7371,7 +7392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of basic property information such as instances and virtual device network status under an edge application.</p>
+     * <p>Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.</p>
      * 
      * @param request DescribeDeviceServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7399,7 +7420,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of basic property information such as instances and virtual device network status under an edge application.</p>
+     * <p>Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.</p>
      * 
      * @param request DescribeDeviceServiceRequest
      * @return DescribeDeviceServiceResponse
@@ -7451,7 +7472,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about one or more created disks.</p>
+     * <p>Queries the details of one or more created cloud disks.</p>
      * 
      * @param request DescribeDisksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7539,7 +7560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about one or more created disks.</p>
+     * <p>Queries the details of one or more created cloud disks.</p>
      * 
      * @param request DescribeDisksRequest
      * @return DescribeDisksResponse
@@ -7551,7 +7572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the specifications of available resources for creating an instance.</p>
+     * <p>Queries the specifications of available resources for purchase when creating an instance.</p>
      * 
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeElbAvailableResourceInfoResponse
@@ -7574,7 +7595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the specifications of available resources for creating an instance.</p>
+     * <p>Queries the specifications of available resources for purchase when creating an instance.</p>
      * @return DescribeElbAvailableResourceInfoResponse
      */
     public DescribeElbAvailableResourceInfoResponse describeElbAvailableResourceInfo() throws Exception {
@@ -7768,7 +7789,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DescribeEnsNetDistrict operation to query the regions where EPS resources can be created.</p>
+     * <p>Invokes DescribeEnsNetDistrict to query the regions where EPS resources can be created.</p>
      * 
      * @param request DescribeEnsNetDistrictRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7808,7 +7829,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DescribeEnsNetDistrict operation to query the regions where EPS resources can be created.</p>
+     * <p>Invokes DescribeEnsNetDistrict to query the regions where EPS resources can be created.</p>
      * 
      * @param request DescribeEnsNetDistrictRequest
      * @return DescribeEnsNetDistrictResponse
@@ -7853,7 +7874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the supported regions and ISPs and their quantities.</p>
+     * <p>Queries the supported districts and ISPs, and their quantities.</p>
      * 
      * @param request DescribeEnsNetSaleDistrictRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7889,7 +7910,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the supported regions and ISPs and their quantities.</p>
+     * <p>Queries the supported districts and ISPs, and their quantities.</p>
      * 
      * @param request DescribeEnsNetSaleDistrictRequest
      * @return DescribeEnsNetSaleDistrictResponse
@@ -7948,7 +7969,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <hr>
      * 
      * <b>summary</b> : 
-     * <p>Queries edge zone resource information by calling DescribeEnsRegionIdResource.</p>
+     * <p>Queries the resource status of edge zones.</p>
      * 
      * @param request DescribeEnsRegionIdResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8003,7 +8024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <hr>
      * 
      * <b>summary</b> : 
-     * <p>Queries edge zone resource information by calling DescribeEnsRegionIdResource.</p>
+     * <p>Queries the resource status of edge zones.</p>
      * 
      * @param request DescribeEnsRegionIdResourceRequest
      * @return DescribeEnsRegionIdResourceResponse
@@ -8823,7 +8844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes DescribeFileSystems to query NAS file system info.</p>
+     * <p>Invokes DescribeFileSystems to query the system info of NAS file systems.</p>
      * 
      * @param request DescribeFileSystemsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8851,7 +8872,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes DescribeFileSystems to query NAS file system info.</p>
+     * <p>Invokes DescribeFileSystems to query the system info of NAS file systems.</p>
      * 
      * @param request DescribeFileSystemsRequest
      * @return DescribeFileSystemsResponse
@@ -9020,7 +9041,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</li>
+     * <li>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9095,7 +9116,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.</li>
+     * <li>You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9211,7 +9232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries available images.</p>
+     * <p>Queries the image resources that you can use.</p>
      * 
      * @param request DescribeImagesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9267,7 +9288,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries available images.</p>
+     * <p>Queries the image resources that you can use.</p>
      * 
      * @param request DescribeImagesRequest
      * @return DescribeImagesResponse
@@ -9328,7 +9349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</li>
+     * <li>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9361,7 +9382,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.</li>
+     * <li>Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9574,7 +9595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of instance types by calling DescribeInstanceTypes.</p>
+     * <p>Queries the list of instance types.</p>
      * 
      * @param request DescribeInstanceTypesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9606,7 +9627,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of instance types by calling DescribeInstanceTypes.</p>
+     * <p>Queries the list of instance types.</p>
      * 
      * @param request DescribeInstanceTypesRequest
      * @return DescribeInstanceTypesResponse
@@ -9663,7 +9684,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call frequency: 800 calls per second.</li>
+     * <li>API rate limit: 800 calls per second.</li>
+     * <li>Per-user rate limit: 100 calls per second.</li>
+     * <li>Request parameters act as filters and are combined with the logical AND operator. If a parameter is left empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9802,7 +9825,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call frequency: 800 calls per second.</li>
+     * <li>API rate limit: 800 calls per second.</li>
+     * <li>Per-user rate limit: 100 calls per second.</li>
+     * <li>Request parameters act as filters and are combined with the logical AND operator. If a parameter is left empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10051,12 +10076,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 calls per second.</li>
-     * <li>Call rate per user: 10 calls per second.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Call rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries Layer 4 listener-level monitoring data for a load balancer.</p>
+     * <p>Queries Layer 4 listener monitoring data for a load balancer.</p>
      * 
      * @param request DescribeLoadBalancerListenMonitorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10085,12 +10110,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 calls per second.</li>
-     * <li>Call rate per user: 10 calls per second.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Call rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries Layer 4 listener-level monitoring data for a load balancer.</p>
+     * <p>Queries Layer 4 listener monitoring data for a load balancer.</p>
      * 
      * @param request DescribeLoadBalancerListenMonitorRequest
      * @return DescribeLoadBalancerListenMonitorResponse
@@ -10811,7 +10836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>DescribeNetworkPeerConnections</code> to query network peer connections.</p>
+     * <p>Queries network peer connections.</p>
      * 
      * @param request DescribeNetworkPeerConnectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10863,7 +10888,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>DescribeNetworkPeerConnections</code> to query network peer connections.</p>
+     * <p>Queries network peer connections.</p>
      * 
      * @param request DescribeNetworkPeerConnectionsRequest
      * @return DescribeNetworkPeerConnectionsResponse
@@ -11246,7 +11271,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries basic SDG information, including node preload information.</p>
+     * <p>Queries the basic information of SDGs, including edge zone preload information.</p>
      * 
      * @param tmpReq DescribeSDGRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11296,7 +11321,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries basic SDG information, including node preload information.</p>
+     * <p>Queries the basic information of SDGs, including edge zone preload information.</p>
      * 
      * @param request DescribeSDGRequest
      * @return DescribeSDGResponse
@@ -11454,7 +11479,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about created shared data groups (SDGs).</p>
+     * <p>Queries the details of created shared data groups.</p>
      * 
      * @param tmpReq DescribeSDGsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11500,7 +11525,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about created shared data groups (SDGs).</p>
+     * <p>Queries the details of created shared data groups.</p>
      * 
      * @param request DescribeSDGsRequest
      * @return DescribeSDGsResponse
@@ -11793,8 +11818,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 calls per second.</li>
-     * <li>Per-user call rate: 10 calls per second.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Call rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11827,8 +11852,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 calls per second.</li>
-     * <li>Per-user call rate: 10 calls per second.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Call rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11845,12 +11870,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call frequency: 100 calls per second.</li>
-     * <li>Per-user call frequency: 10 calls per second.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries request monitoring data of an ESLB instance.</p>
+     * <p>Queries the request monitoring data of an ESLB instance.</p>
      * 
      * @param request DescribeServerLoadBalancerMonitorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11879,12 +11904,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call frequency: 100 calls per second.</li>
-     * <li>Per-user call frequency: 10 calls per second.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries request monitoring data of an ESLB instance.</p>
+     * <p>Queries the request monitoring data of an ESLB instance.</p>
      * 
      * @param request DescribeServerLoadBalancerMonitorRequest
      * @return DescribeServerLoadBalancerMonitorResponse
@@ -11986,7 +12011,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries snapshot information by calling DescribeSnapshots.</p>
+     * <p>Queries snapshot information.</p>
      * 
      * @param request DescribeSnapshotsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12046,7 +12071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries snapshot information by calling DescribeSnapshots.</p>
+     * <p>Queries snapshot information.</p>
      * 
      * @param request DescribeSnapshotsRequest
      * @return DescribeSnapshotsResponse
@@ -12560,17 +12585,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</p>
+     * <h2>Request description</h2>
+     * <p>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</p>
      * <ul>
-     * <li>You can detach a key pair from a maximum of 30 instances in a single request.</li>
-     * <li>The operation returns an error if you specify the <code>KeyPairName</code> parameter and any of the specified instances are not associated with that key pair name.</li>
-     * <li>You must specify either the <code>KeyPairName</code> or <code>KeyPairId</code> parameter.</li>
-     * <li>We recommend using the <code>KeyPairId</code> parameter. The <code>KeyPairName</code> parameter will be deprecated in a future release.</li>
+     * <li>You can detach the key pair from up to 30 instances in a single request.</li>
+     * <li>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</li>
+     * <li>You must specify at least one of KeyPairName and KeyPairId.</li>
+     * <li>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.</p>
+     * <p>Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.</p>
      * 
      * @param tmpReq DetachKeyPairRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12616,17 +12641,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
-     * <p>This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.</p>
+     * <h2>Request description</h2>
+     * <p>This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.</p>
      * <ul>
-     * <li>You can detach a key pair from a maximum of 30 instances in a single request.</li>
-     * <li>The operation returns an error if you specify the <code>KeyPairName</code> parameter and any of the specified instances are not associated with that key pair name.</li>
-     * <li>You must specify either the <code>KeyPairName</code> or <code>KeyPairId</code> parameter.</li>
-     * <li>We recommend using the <code>KeyPairId</code> parameter. The <code>KeyPairName</code> parameter will be deprecated in a future release.</li>
+     * <li>You can detach the key pair from up to 30 instances in a single request.</li>
+     * <li>If the key pair name of an instance does not match the specified KeyPairName, an error is returned.</li>
+     * <li>You must specify at least one of KeyPairName and KeyPairId.</li>
+     * <li>Pass KeyPairId when you call this operation. KeyPairName will be deprecated.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.</p>
+     * <p>Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.</p>
      * 
      * @param request DetachKeyPairRequest
      * @return DetachKeyPairResponse
@@ -12638,16 +12663,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, take note of the following items:</p>
+     * <p>When you invoke this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot detach a primary ENI from an instance.</li>
-     * <li>The ENI must be in the InUse state.</li>
-     * <li>The instances are in the Stopped state.</li>
-     * <li>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</li>
+     * <li>You cannot uninstall the primary network interface controller (NIC) from an instance.</li>
+     * <li>The elastic network interfaces (ENIs) must be in the InUse state.</li>
+     * <li>The instance must be in the Stopped state.</li>
+     * <li>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Detach an elastic network interface (ENI) from an instance.</p>
+     * <p>Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.</p>
      * 
      * @param request DetachNetworkInterfaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12679,16 +12704,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, take note of the following items:</p>
+     * <p>When you invoke this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot detach a primary ENI from an instance.</li>
-     * <li>The ENI must be in the InUse state.</li>
-     * <li>The instances are in the Stopped state.</li>
-     * <li>This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.</li>
+     * <li>You cannot uninstall the primary network interface controller (NIC) from an instance.</li>
+     * <li>The elastic network interfaces (ENIs) must be in the InUse state.</li>
+     * <li>The instance must be in the Stopped state.</li>
+     * <li>This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Detach an elastic network interface (ENI) from an instance.</p>
+     * <p>Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.</p>
      * 
      * @param request DetachNetworkInterfaceRequest
      * @return DetachNetworkInterfaceResponse
@@ -12700,7 +12725,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Distributes pushed data to the Edge Node Service (ENS) instances of the application. You can specify multiple canary release policies, decompress files, and restart containers.</p>
+     * <p>Distributes pre-pushed data to the edge resource instances of an application. The target edge resources support multiple canary release strategies, file extraction, and container restarts.</p>
      * 
      * @param request DistApplicationDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12740,7 +12765,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Distributes pushed data to the Edge Node Service (ENS) instances of the application. You can specify multiple canary release policies, decompress files, and restart containers.</p>
+     * <p>Distributes pre-pushed data to the edge resource instances of an application. The target edge resources support multiple canary release strategies, file extraction, and container restarts.</p>
      * 
      * @param request DistApplicationDataRequest
      * @return DistApplicationDataResponse
@@ -12753,7 +12778,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</li>
+     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12814,7 +12839,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).</li>
+     * <li>This O&amp;M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12901,11 +12926,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This O\&amp;M operation supports only the following event types: <code>Instance:SystemFailure.Redeploy</code> (redeployment due to a system failure) and <code>Instance:SystemMaintenance.Redeploy</code> (redeployment for system maintenance).</li>
+     * <li>This O&amp;M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Redeploys a specified instance either immediately or at a scheduled time.</p>
+     * <p>Redeploys a specified resource immediately or at a scheduled time.</p>
      * 
      * @param request EventRedeployInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12954,11 +12979,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This O\&amp;M operation supports only the following event types: <code>Instance:SystemFailure.Redeploy</code> (redeployment due to a system failure) and <code>Instance:SystemMaintenance.Redeploy</code> (redeployment for system maintenance).</li>
+     * <li>This O&amp;M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Redeploys a specified instance either immediately or at a scheduled time.</p>
+     * <p>Redeploys a specified resource immediately or at a scheduled time.</p>
      * 
      * @param request EventRedeployInstanceRequest
      * @return EventRedeployInstanceResponse
@@ -13401,6 +13426,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+     * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</p>
+     * 
      * <b>summary</b> : 
      * <p>Imports image information.</p>
      * 
@@ -13487,6 +13517,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+     * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.</p>
+     * 
      * <b>summary</b> : 
      * <p>Imports image information.</p>
      * 
@@ -13877,7 +13912,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of association information for AIC public keys. Paging is supported.</p>
+     * <p>Queries the associate information list of AIC public keys, and supports paging and paged query.</p>
      * 
      * @param request ListAICPublicKeyDeliveriesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13929,7 +13964,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of association information for AIC public keys. Paging is supported.</p>
+     * <p>Queries the associate information list of AIC public keys, and supports paging and paged query.</p>
      * 
      * @param request ListAICPublicKeyDeliveriesRequest
      * @return ListAICPublicKeyDeliveriesResponse
@@ -13941,7 +13976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of AIC public key information that meets the specified conditions. Paging is supported.</p>
+     * <p>Queries a list of AIC public keys that meet the specified conditions and supports paging.</p>
      * 
      * @param request ListAICPublicKeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13989,7 +14024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of AIC public key information that meets the specified conditions. Paging is supported.</p>
+     * <p>Queries a list of AIC public keys that meet the specified conditions and supports paging.</p>
      * 
      * @param request ListAICPublicKeysRequest
      * @return ListAICPublicKeysResponse
@@ -14034,7 +14069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the created applications.</p>
+     * <p>Lists the created applications.</p>
      * 
      * @param request ListApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14094,7 +14129,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the created applications.</p>
+     * <p>Lists the created applications.</p>
      * 
      * @param request ListApplicationsRequest
      * @return ListApplicationsResponse
@@ -14202,7 +14237,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about all objects in a bucket.</p>
+     * <p>Queries the information of all objects in a bucket.</p>
      * 
      * @param request ListObjectsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14258,7 +14293,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about all objects in a bucket.</p>
+     * <p>Queries the information of all objects in a bucket.</p>
      * 
      * @param request ListObjectsRequest
      * @return ListObjectsResponse
@@ -15062,9 +15097,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You cannot reset the password of an instance when the instance status is Starting.</li>
-     * <li>You cannot modify the password of an instance when the instance status is Running.</li>
-     * <li>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</li>
+     * <li>You cannot reset the instance password when the instance status is Starting.</li>
+     * <li>You cannot modify the instance password when the instance status is Running.</li>
+     * <li>After you reset the password, the instance automatically starts and the new password takes effect.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -15121,9 +15156,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You cannot reset the password of an instance when the instance status is Starting.</li>
-     * <li>You cannot modify the password of an instance when the instance status is Running.</li>
-     * <li>After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.</li>
+     * <li>You cannot reset the instance password when the instance status is Starting.</li>
+     * <li>You cannot modify the instance password when the instance status is Running.</li>
+     * <li>After you reset the password, the instance automatically starts and the new password takes effect.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -15245,11 +15280,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of Edge Node Service (ENS).
-     * The target instance must be in the Running or Stopped state and must not have an overdue payment before you can change the billing method.</p>
+     * <p>Make sure that you fully understand the billing methods and pricing of ENS before you call this operation.
+     * The target instance must be in the Running or Stopped state and have no overdue payments before you can change its billing method.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes ModifyInstanceChargeType to convert the billing method of one or more Edge Node Service (ENS) instances. You can convert between instance-level pay-as-you-go and subscription instances. For instance-level pay-as-you-go instances, you can also convert pay-as-you-go cloud disks created with the instances to subscription cloud disks.</p>
+     * <p>Modifies the billing method of one or more Edge Node Service (ENS) instances. You can convert instance-level pay-as-you-go instances to subscription instances and vice versa. For instance-level pay-as-you-go instances, you can also convert the pay-as-you-go cloud disks created with the instances to subscription cloud disks.</p>
      * 
      * @param tmpReq ModifyInstanceChargeTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15315,11 +15350,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of Edge Node Service (ENS).
-     * The target instance must be in the Running or Stopped state and must not have an overdue payment before you can change the billing method.</p>
+     * <p>Make sure that you fully understand the billing methods and pricing of ENS before you call this operation.
+     * The target instance must be in the Running or Stopped state and have no overdue payments before you can change its billing method.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes ModifyInstanceChargeType to convert the billing method of one or more Edge Node Service (ENS) instances. You can convert between instance-level pay-as-you-go and subscription instances. For instance-level pay-as-you-go instances, you can also convert pay-as-you-go cloud disks created with the instances to subscription cloud disks.</p>
+     * <p>Modifies the billing method of one or more Edge Node Service (ENS) instances. You can convert instance-level pay-as-you-go instances to subscription instances and vice versa. For instance-level pay-as-you-go instances, you can also convert the pay-as-you-go cloud disks created with the instances to subscription cloud disks.</p>
      * 
      * @param request ModifyInstanceChargeTypeRequest
      * @return ModifyInstanceChargeTypeResponse
@@ -17809,7 +17844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Rolls back the container version of edge resources under an application to a historical version.</p>
+     * <p>Rolls back the container version of edge resources for an application to a historical version.</p>
      * 
      * @param request RollbackApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17853,7 +17888,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Rolls back the container version of edge resources under an application to a historical version.</p>
+     * <p>Rolls back the container version of edge resources for an application to a historical version.</p>
      * 
      * @param request RollbackApplicationRequest
      * @return RollbackApplicationResponse
@@ -18654,12 +18689,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate limit: 100 calls per second.</li>
-     * <li>Per-user call rate limit: 10 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a TCP listener.</p>
+     * <p>Modifies the configurations of a TCP listener.</p>
      * 
      * @param request SetLoadBalancerTCPListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18668,6 +18703,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SetLoadBalancerTCPListenerAttributeResponse setLoadBalancerTCPListenerAttributeWithOptions(SetLoadBalancerTCPListenerAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
+            query.put("BackendServerPort", request.backendServerPort);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
         }
@@ -18752,12 +18791,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate limit: 100 calls per second.</li>
-     * <li>Per-user call rate limit: 10 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a TCP listener.</p>
+     * <p>Modifies the configurations of a TCP listener.</p>
      * 
      * @param request SetLoadBalancerTCPListenerAttributeRequest
      * @return SetLoadBalancerTCPListenerAttributeResponse
@@ -18771,11 +18810,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>API call rate: 100 calls per second.</li>
-     * <li>Rate limit per user: 10 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configurations of a UDP listener.</p>
+     * <p>Modifies the configuration of a UDP listener.</p>
      * 
      * @param request SetLoadBalancerUDPListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18784,6 +18823,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SetLoadBalancerUDPListenerAttributeResponse setLoadBalancerUDPListenerAttributeWithOptions(SetLoadBalancerUDPListenerAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
+            query.put("BackendServerPort", request.backendServerPort);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
         }
@@ -18857,11 +18900,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>API call rate: 100 calls per second.</li>
-     * <li>Rate limit per user: 10 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configurations of a UDP listener.</p>
+     * <p>Modifies the configuration of a UDP listener.</p>
      * 
      * @param request SetLoadBalancerUDPListenerAttributeRequest
      * @return SetLoadBalancerUDPListenerAttributeResponse
@@ -19141,7 +19184,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts the elastic IP address (EIP) specified in a source network address translation (SNAT) entry.</p>
+     * <p>Starts the disabled EIP in an SNAT rule.</p>
      * 
      * @param request StartSnatIpForSnatEntryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19177,7 +19220,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts the elastic IP address (EIP) specified in a source network address translation (SNAT) entry.</p>
+     * <p>Starts the disabled EIP in an SNAT rule.</p>
      * 
      * @param request StartSnatIpForSnatEntryRequest
      * @return StartSnatIpForSnatEntryResponse
@@ -19411,7 +19454,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables an elastic IP address (EIP) in a source network address translation (SNAT) entry.</p>
+     * <p>Invokes StopSnatIpForSnatEntry to disable the SnatIp running in an SNAT rule.</p>
      * 
      * @param request StopSnatIpForSnatEntryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19447,7 +19490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables an elastic IP address (EIP) in a source network address translation (SNAT) entry.</p>
+     * <p>Invokes StopSnatIpForSnatEntry to disable the SnatIp running in an SNAT rule.</p>
      * 
      * @param request StopSnatIpForSnatEntryRequest
      * @return StopSnatIpForSnatEntryResponse
@@ -20001,7 +20044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Rate limit per user: 10 calls per second.</li>
-     * <li>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</li>
+     * <li>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -20039,7 +20082,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Rate limit per user: 10 calls per second.</li>
-     * <li>Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</li>
+     * <li>Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -20163,7 +20206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the container in an asynchronous manner. You can configure multiple canary release policies.</p>
+     * <p>Upgrades the container version of an application asynchronously and supports multiple canary release strategies.</p>
      * 
      * @param request UpgradeApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20203,7 +20246,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the container in an asynchronous manner. You can configure multiple canary release policies.</p>
+     * <p>Upgrades the container version of an application asynchronously and supports multiple canary release strategies.</p>
      * 
      * @param request UpgradeApplicationRequest
      * @return UpgradeApplicationResponse

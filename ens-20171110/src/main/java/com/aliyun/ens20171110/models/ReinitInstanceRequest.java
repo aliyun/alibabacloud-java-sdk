@@ -29,7 +29,7 @@ public class ReinitInstanceRequest extends TeaModel {
 
     /**
      * <p>The password of the instance.</p>
-     * <p>It must be 8 to 30 characters in length. It must include at least three of the following characters types: uppercase letters, lowercase letters, digits, and special characters. The following special character are supported: <code>()\\&quot;~! @#$%^&amp;*-_+={}[]:;\\&quot;&lt;&gt;,.?/</code></p>
+     * <p>It must be 8 to 30 characters in length. It must include at least three of the following characters types: uppercase letters, lowercase letters, digits, and special characters. The following special character are supported: <code>()\&quot;~! @#$%^&amp;*-_+={}[]:;\&quot;&lt;&gt;,.?/</code></p>
      * 
      * <strong>example:</strong>
      * <p>Example123@</p>

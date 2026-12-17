@@ -21,7 +21,7 @@ public class CreateNetworkRequest extends TeaModel {
 
     /**
      * <p>The description of the network.</p>
-     * <p>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.</p>
+     * <p>The description must be 2 to 256 characters in length. It must start with a letter and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>this is my first network</p>
@@ -32,7 +32,7 @@ public class CreateNetworkRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable IPv6. Valid values:</p>
      * <ul>
-     * <li>false (default): disables IPv6.</li>
+     * <li>false: disables IPv6. This is the default value.</li>
      * <li>true: enables IPv6.</li>
      * </ul>
      * 
@@ -43,11 +43,12 @@ public class CreateNetworkRequest extends TeaModel {
     public Boolean enableIpv6;
 
     /**
-     * <p>The ID of the ENS edge zone.</p>
+     * <p>The ID of the Edge Node Service (ENS) edge zone.</p>
+     * <p>You can call the DescribeEnsRegions operation to query the list of available ENS edge zones.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>cn-beijing-telecom</p>
+     * <p>cn-suzhou-telecom</p>
      */
     @NameInMap("EnsRegionId")
     public String ensRegionId;
@@ -70,8 +71,8 @@ public class CreateNetworkRequest extends TeaModel {
      * <p>The name of the network. The name must meet the following requirements:</p>
      * <ul>
      * <li>The name must be 2 to 128 characters in length.</li>
-     * <li>The name must start with a letter or a Chinese character, and cannot start with http:// or https://.</li>
-     * <li>The name can contain digits, colons (:), underscores (_), and hyphens (-).</li>
+     * <li>The name must start with a letter and cannot start with http:// or https://.</li>
+     * <li>The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -149,11 +150,11 @@ public class CreateNetworkRequest extends TeaModel {
 
     public static class CreateNetworkRequestTag extends TeaModel {
         /**
-         * <p>The key of tag N of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>.</p>
+         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>.</p>
          * <ul>
-         * <li>The key cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</li>
-         * <li>The key can be up to 64 characters in length.</li>
-         * <li>The key cannot be an empty string.</li>
+         * <li>The tag key cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</li>
+         * <li>The tag key can be up to 64 characters in length.</li>
+         * <li>The tag key cannot be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -163,7 +164,7 @@ public class CreateNetworkRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of tag N of the resource. Valid values of N: 1 to 20. The value can be an empty string. The value can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.</p>
+         * <p>The tag value of the resource. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>tagValue</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAICPublicKeyDeliveriesRequest extends TeaModel {
     /**
-     * <p>The instance ID.</p>
+     * <p>The ID of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>aic-xxxx-0</p>
@@ -50,7 +50,7 @@ public class ListAICPublicKeyDeliveriesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records to display per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

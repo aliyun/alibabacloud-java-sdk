@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSnapshotsResponseBody extends TeaModel {
     /**
-     * <p>The page number of the current query.</p>
+     * <p>The number of the page to return.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query.</p>
+     * <p>The number of entries to return on each page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,7 +32,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The collection of snapshot details.</p>
+     * <p>The snapshot details.</p>
      */
     @NameInMap("Snapshots")
     public java.util.List<DescribeSnapshotsResponseBodySnapshots> snapshots;
@@ -93,7 +93,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
 
     public static class DescribeSnapshotsResponseBodySnapshots extends TeaModel {
         /**
-         * <p>The creation time. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHH:mm:ss format. The time is displayed in UTC.</p>
+         * <p>The time when the snapshot was created. The time is displayed in UTC and follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO8601</a> standard in the yyyy-MM-ddTHH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-08-20 14:52:28</p>
@@ -102,7 +102,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the snapshot.</p>
          * 
          * <strong>example:</strong>
          * <p>testDescription</p>
@@ -120,7 +120,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String ensRegionId;
 
         /**
-         * <p>The disk capacity. Unit: MiB.</p>
+         * <p>The size of the cloud disk. Unit: MiB.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -138,7 +138,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String snapshotId;
 
         /**
-         * <p>The display name of the snapshot. This field is returned if a display name was specified when the snapshot was created.</p>
+         * <p>The display name of the snapshot. This parameter is returned only if a display name was specified when the snapshot was created.</p>
          * 
          * <strong>example:</strong>
          * <p>testSnapshotName</p>
@@ -156,12 +156,12 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String snapshotType;
 
         /**
-         * <p>The disk type. Valid values:</p>
+         * <p>The cloud disk type. Valid values:</p>
          * <ul>
-         * <li>cloud_efficiency: ultra cloud disk.</li>
-         * <li>cloud_ssd: all-flash cloud disk.</li>
-         * <li>local_hdd: local HDD.</li>
-         * <li>local_ssd: local SSD.</li>
+         * <li>cloud_efficiency: ultra disk</li>
+         * <li>cloud_ssd: all-flash cloud disk</li>
+         * <li>local_hdd: local HDD</li>
+         * <li>local_ssd: local SSD</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -180,10 +180,10 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String sourceDiskId;
 
         /**
-         * <p>The disk property. Valid values:</p>
+         * <p>The type of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>1: system cloud disk.</li>
-         * <li>2: data cloud disk.</li>
+         * <li>1: system cloud disk</li>
+         * <li>2: data cloud disk</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,10 +213,10 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         /**
          * <p>The snapshot status. Valid values:</p>
          * <ul>
-         * <li>creating: The snapshot is being created.</li>
-         * <li>available: The snapshot is available.</li>
-         * <li>deleting: The snapshot is being deleted.</li>
-         * <li>error: An error occurred.</li>
+         * <li>creating: creating</li>
+         * <li>available: available</li>
+         * <li>deleting: deleting</li>
+         * <li>error: error</li>
          * </ul>
          * 
          * <strong>example:</strong>

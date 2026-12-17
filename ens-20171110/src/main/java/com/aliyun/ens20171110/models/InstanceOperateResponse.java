@@ -6,18 +6,27 @@ import com.aliyun.tea.*;
 public class InstanceOperateResponse extends TeaModel {
     /**
      * <p>code</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("Code")
     public Long code;
 
     /**
      * <p>instance id</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-5p67acfmxazb4p****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
      * <p>message</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Description of the instance operation result</p>
      */
     @NameInMap("Message")
     public String message;

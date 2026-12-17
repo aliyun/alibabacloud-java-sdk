@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDeviceServiceResponseBody extends TeaModel {
     /**
-     * <p>The basic properties of the application.</p>
+     * <p>The basic attributes of the application.</p>
      */
     @NameInMap("AppMetaData")
     public DescribeDeviceServiceResponseBodyAppMetaData appMetaData;
@@ -26,7 +26,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The device list.</p>
+     * <p>The list of devices.</p>
      */
     @NameInMap("ResourceDetailInfos")
     public java.util.List<DescribeDeviceServiceResponseBodyResourceDetailInfos> resourceDetailInfos;
@@ -113,8 +113,8 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         /**
          * <p>The application type. Valid values:</p>
          * <ul>
-         * <li>Common: common.</li>
-         * <li>Scheduler: schedule resource.</li>
+         * <li>Common: Common application.</li>
+         * <li>Scheduler: Scheduling unit.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String appType;
 
         /**
-         * <p>The application cluster name.</p>
+         * <p>The name of the application cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>poc</p>
@@ -133,7 +133,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String clusterName;
 
         /**
-         * <p>The time when the application was created.</p>
+         * <p>The time when the application was created. The time is in the yyyy-MM-ddTHH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-03T03:42:11</p>
@@ -246,7 +246,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String statusDescrip;
 
         /**
-         * <p>The most recent status update time.</p>
+         * <p>The latest status update time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-26T05:04Z</p>
@@ -314,7 +314,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String IP;
 
         /**
-         * <p>The Internet service provider (ISP) information.</p>
+         * <p>The ISP information.</p>
          * 
          * <strong>example:</strong>
          * <p>cmcc</p>
@@ -341,7 +341,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String mac;
 
         /**
-         * <p>The ID of the ENS edge node.</p>
+         * <p>The Edge Node Service (ENS) edge node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-jiaozuo-2</p>
@@ -350,7 +350,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String regionID;
 
         /**
-         * <p>The server NC name of the ENS edge node.</p>
+         * <p>The name of the server NC in the ENS edge node.</p>
          * 
          * <strong>example:</strong>
          * <p>ens-nc2</p>
@@ -678,7 +678,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String areaName;
 
         /**
-         * <p>The time when the resource was created.</p>
+         * <p>The creation time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2019-10-02T08:26Z</p>
@@ -717,7 +717,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public java.util.List<DescribeDeviceServiceResponseBodyResourceInfosInternalIps> internalIps;
 
         /**
-         * <p>The public IP addresses.</p>
+         * <p>The public IP address.</p>
          */
         @NameInMap("PublicIps")
         public java.util.List<DescribeDeviceServiceResponseBodyResourceInfosPublicIps> publicIps;
@@ -732,7 +732,7 @@ public class DescribeDeviceServiceResponseBody extends TeaModel {
         public String regionCode;
 
         /**
-         * <p>The ID of the ENS edge node.</p>
+         * <p>The Edge Node Service (ENS) edge node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-jiaozuo-2</p>

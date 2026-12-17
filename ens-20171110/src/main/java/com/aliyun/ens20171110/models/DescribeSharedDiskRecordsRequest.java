@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSharedDiskRecordsRequest extends TeaModel {
     /**
-     * <p>The list of shared disk IDs.</p>
+     * <p>The shared disk IDs.</p>
      */
     @NameInMap("DiskIds")
     public java.util.List<String> diskIds;
@@ -20,13 +20,13 @@ public class DescribeSharedDiskRecordsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The list of namespaces.</p>
+     * <p>The namespaces.</p>
      */
     @NameInMap("Namespaces")
     public java.util.List<String> namespaces;
 
     /**
-     * <p>The page number used for paging in a paged query.</p>
+     * <p>The page number for the paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,13 +44,13 @@ public class DescribeSharedDiskRecordsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The list of region IDs.</p>
+     * <p>The region IDs.</p>
      */
     @NameInMap("RegionIds")
     public java.util.List<String> regionIds;
 
     /**
-     * <p>The list of SDG IDs.</p>
+     * <p>The SDG IDs.</p>
      */
     @NameInMap("SdgIds")
     public java.util.List<String> sdgIds;

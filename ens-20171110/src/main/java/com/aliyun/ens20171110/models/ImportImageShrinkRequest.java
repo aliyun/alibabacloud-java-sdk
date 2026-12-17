@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ImportImageShrinkRequest extends TeaModel {
     /**
-     * <p>The system architecture. Valid values:</br></p>
+     * <p>The system architecture. Valid values:<br></p>
      * <ul>
      * <li>x86_64</li>
      * </ul>
-     * <p>Currently, only x86_64 is supported.</p>
+     * <p>Only x86_64 is supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,8 +19,8 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String architecture;
 
     /**
-     * <p>The image type. Valid values:</p>
-     * <p>ens_vm: ENS virtual machine image (default).</p>
+     * <p><code>Image type</code>
+     * ens_vm: ENS virtual machine image (default).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,9 +36,14 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String diskDeviceMappingShrink;
 
     /**
-     * <p>The image format. Valid values:</br>
-     * qcow2.</br>
-     * Currently, only qcow2 is supported.</p>
+     * <p>The supported image formats. <notice>(QCOW2 is not supported)</notice> Valid values:</p>
+     * <ul>
+     * <li>raw</li>
+     * <li>vdi</li>
+     * <li>vmdk</li>
+     * <li>vhd</li>
+     * <li>tar.gz</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,17 +53,17 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String imageFormat;
 
     /**
-     * <p>The image name. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.</p>
+     * <p>The image name. The name must be 2 to 128 characters in length and can contain letters, digits, half-width colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ImageName</p>
+     * <p>Image name</p>
      */
     @NameInMap("ImageName")
     public String imageName;
 
     /**
-     * <p>The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own Key).</p>
+     * <p>The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own License).</p>
      * 
      * <strong>example:</strong>
      * <p>Aliyun</p>
@@ -67,7 +72,7 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String licenseType;
 
     /**
-     * <p>The OSS bucket that stores the image file.</p>
+     * <p>The OSS bucket where the image file is stored.</p>
      * 
      * <strong>example:</strong>
      * <p>tmp-hybrid</p>
@@ -85,7 +90,7 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String OSSObject;
 
     /**
-     * <p>The region where the image resides. Currently, only cn-beijing is supported.</p>
+     * <p>The region where the image is located. Only cn-beijing is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -94,12 +99,12 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String OSSRegion;
 
     /**
-     * <p>The type of the operating system platform. Valid values:</p>
+     * <p>The operating system platform type. Valid values:</p>
      * <ul>
      * <li>windows</li>
      * <li>linux</li>
      * </ul>
-     * <p>Currently, only linux is supported.</p>
+     * <p>Only linux is supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -131,9 +136,9 @@ public class ImportImageShrinkRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The region of the destination OSS bucket where the image is stored.</br></p>
+     * <p>The destination OSS region where the image is to be stored.<br></p>
      * <blockquote>
-     * <p>Currently, only cn-beijing and ap-southeast-1 are supported.</p>
+     * <p>Only cn-beijing and ap-southeast-1 are supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

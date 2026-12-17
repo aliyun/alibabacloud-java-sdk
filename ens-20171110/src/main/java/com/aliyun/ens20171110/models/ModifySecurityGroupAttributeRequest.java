@@ -28,7 +28,7 @@ public class ModifySecurityGroupAttributeRequest extends TeaModel {
      * <ul>
      * <li><p>The name must be 2 to 128 characters in length.</p>
      * </li>
-     * <li><p>The name must start with a letter but cannot start with http\:// or https\://.</p>
+     * <li><p>The name must start with a letter but cannot start with http:// or https://.</p>
      * </li>
      * <li><p>The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).</p>
      * </li>

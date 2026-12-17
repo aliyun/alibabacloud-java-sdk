@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddBackendServersShrinkRequest extends TeaModel {
     /**
-     * <p>The list of backend servers to add. You can add up to 20 backend servers per invoke.</p>
+     * <p>The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.</p>
      * <blockquote>
-     * <p>Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.</p>
+     * <p>A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */

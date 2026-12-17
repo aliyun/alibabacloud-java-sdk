@@ -34,7 +34,7 @@ public class DescribeMountTargetsRequest extends TeaModel {
     public String mountTargetName;
 
     /**
-     * <p>The page number. Starting value: 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

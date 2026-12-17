@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EventRedeployInstanceRequest extends TeaModel {
     /**
-     * <p>The system event ID.</p>
+     * <p>The ID of the system event.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,10 @@ public class EventRedeployInstanceRequest extends TeaModel {
     public String eventId;
 
     /**
-     * <p>The O\&amp;M task type. Valid values:</p>
+     * <p>The O&amp;M task type. Valid values:</p>
      * <ul>
-     * <li><p>immediate: Immediate execution.</p>
-     * </li>
-     * <li><p>scheduled: Scheduled execution.</p>
-     * </li>
+     * <li>immediate: Executes the task immediately.</li>
+     * <li>scheduled: Executes the task at a scheduled time.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -31,7 +29,7 @@ public class EventRedeployInstanceRequest extends TeaModel {
     public String opsType;
 
     /**
-     * <p>The scheduled execution time, specified as a timestamp in milliseconds. This parameter is required if \&quot;OpsType\&quot; is set to \&quot;scheduled\&quot;.</p>
+     * <p><strong>[Deprecated]</strong> The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. Use PlanUtcTime instead.</p>
      * 
      * <strong>example:</strong>
      * <p>1742452232000</p>
@@ -39,11 +37,17 @@ public class EventRedeployInstanceRequest extends TeaModel {
     @NameInMap("PlanTime")
     public Long planTime;
 
+    /**
+     * <p>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-03-20T15:42:09Z</p>
+     */
     @NameInMap("PlanUtcTime")
     public String planUtcTime;
 
     /**
-     * <p>The resource ID.</p>
+     * <p>The ID of the resource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

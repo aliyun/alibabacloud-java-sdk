@@ -5,9 +5,13 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceChargeTypeShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically complete the payment when you switch the billing method of the instance from pay-as-you-go to subscription. Valid values:</p>
-     * <p>true: The payment is automatically completed. Make sure that your account balance is sufficient.</p>
-     * <p>false: Only an order is generated but no payment is made. This is the default value.</p>
+     * <p>Specifies whether to enable automatic payment when the billing method of the instance is changed from pay-as-you-go to subscription. Valid values:</p>
+     * <ul>
+     * <li><p>true: enables automatic payment. Make sure that your account balance is sufficient.</p>
+     * </li>
+     * <li><p>false: only generates the order without deducting the fee. This is the default value.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -16,10 +20,12 @@ public class ModifyInstanceChargeTypeShrinkRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>Specifies whether to enable auto-renewal when converting the instance from pay-as-you-go to subscription. Valid values:</p>
+     * <p>Specifies whether to enable auto-renewal when the billing method of the instance is changed from pay-as-you-go to subscription. Valid values:</p>
      * <ul>
-     * <li>true: Auto-renewal is enabled.</li>
-     * <li>false: Auto-renewal is not enabled (default).</li>
+     * <li><p>true: enables auto-renewal.</p>
+     * </li>
+     * <li><p>false: disables auto-renewal. This is the default value.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +44,13 @@ public class ModifyInstanceChargeTypeShrinkRequest extends TeaModel {
     public String billingCycle;
 
     /**
-     * <p>Specifies whether to convert all pay-as-you-go data cloud disks created with the instance to subscription data cloud disks when converting an instance-level pay-as-you-go instance to a subscription instance. Valid values:</p>
+     * <p>Specifies whether to convert all pay-as-you-go data cloud disks created along with the instance into subscription data cloud disks when the billing method of the instance is changed from pay-as-you-go to subscription. Valid values:</p>
+     * <ul>
+     * <li><p>true: yes.</p>
+     * </li>
+     * <li><p>false: no. This is the default value.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -48,6 +60,12 @@ public class ModifyInstanceChargeTypeShrinkRequest extends TeaModel {
 
     /**
      * <p>The target billing method of the instance. Valid values:</p>
+     * <ul>
+     * <li><p>PrePaid: converts the instance-level pay-as-you-go instance to a subscription instance.</p>
+     * </li>
+     * <li><p>PostPaid: converts the subscription instance to an instance-level pay-as-you-go instance. This is the default value.</p>
+     * </li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,9 +82,13 @@ public class ModifyInstanceChargeTypeShrinkRequest extends TeaModel {
     public String instanceIdsShrink;
 
     /**
-     * <p>The subscription duration when converting a pay-as-you-go instance to subscription. This parameter is required in this scenario. Valid values:</p>
-     * <p>If PeriodUnit is set to Day, Period can only be set to 3.</p>
-     * <p>If PeriodUnit is set to Month, Period can be set to 1-9 or 12.</p>
+     * <p>The subscription duration when the billing method of the instance is changed from pay-as-you-go to subscription. This parameter is required in this scenario. Valid values:</p>
+     * <ul>
+     * <li><p>If PeriodUnit is set to Day, Period can only be set to 3.</p>
+     * </li>
+     * <li><p>If PeriodUnit is set to Month, Period can be set to 1, 2, 3, 4, 5, 6, 7, 8, 9, or 12.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -75,7 +97,13 @@ public class ModifyInstanceChargeTypeShrinkRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The unit of the subscription duration when converting an instance-level pay-as-you-go instance to a subscription instance. This parameter is required in this scenario. Valid values:</p>
+     * <p>The unit of the subscription duration when the billing method of the instance is changed from pay-as-you-go to subscription. This parameter is required in this scenario. Valid values:</p>
+     * <ul>
+     * <li><p>Month: month.</p>
+     * </li>
+     * <li><p>Day: day.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Month</p>

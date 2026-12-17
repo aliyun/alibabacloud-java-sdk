@@ -12,6 +12,9 @@ public class CreateDiskResponseBody extends TeaModel {
 
     /**
      * <p>The order ID. Multiple IDs are separated by commas (,).</p>
+     * <blockquote>
+     * <p>Order IDs are returned only for subscription resources. No order ID is returned for pay-as-you-go resources.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>21127020370****</p>

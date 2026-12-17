@@ -53,7 +53,7 @@ public class CreateLoadBalancerHTTPSListenerRequest extends TeaModel {
      * <p>The listener port that is used to redirect HTTP requests to HTTPS.</p>
      * 
      * <strong>example:</strong>
-     * <p>0</p>
+     * <p>443</p>
      */
     @NameInMap("ForwardPort")
     public Integer forwardPort;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSDGRequest extends TeaModel {
     /**
-     * <p>The page number for paging.</p>
+     * <p>The page number of the paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeSDGRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of rows per page in a paging query.</p>
+     * <p>The number of entries per page for the paging query.</p>
      * <p>Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -29,6 +29,14 @@ public class DescribeSDGRequest extends TeaModel {
     @NameInMap("SDGIds")
     public java.util.List<String> SDGIds;
 
+    /**
+     * <p>Specifies whether to query SDGs that use the same base disk as the specified SDG.</p>
+     * <p>Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Queries SDGs that use the same base disk. In this case, you must specify only one SDG ID in SDGIds.</li>
+     * <li><strong>false</strong> (default): Does not filter by base disk and queries based on SDGIds.</li>
+     * </ul>
+     */
     @NameInMap("SameDiskId")
     public Boolean sameDiskId;
 

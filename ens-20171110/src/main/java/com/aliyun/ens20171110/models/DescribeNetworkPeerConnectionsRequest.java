@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeNetworkPeerConnectionsRequest extends TeaModel {
     /**
-     * <p>The ID of the ENS node.</p>
+     * <p>The ENS edge zone ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-xian-unicom</p>
@@ -14,7 +14,7 @@ public class DescribeNetworkPeerConnectionsRequest extends TeaModel {
     public String ensRegionId;
 
     /**
-     * <p>The ID of the network peer connection.</p>
+     * <p>The instance ID of the network peer connection.</p>
      * 
      * <strong>example:</strong>
      * <p>pcc-5inkeimcipxk26yqtzm4q****</p>
@@ -32,13 +32,13 @@ public class DescribeNetworkPeerConnectionsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The IDs of the networks involved in the connection. The query does not distinguish between the requester and accepter.</p>
+     * <p>Filters the results by the network IDs of both ends, without distinguishing between the initiator and acceptor.</p>
      */
     @NameInMap("NetworkIds")
     public java.util.List<String> networkIds;
 
     /**
-     * <p>The page number for the returned results. Default: <strong>1</strong>.</p>
+     * <p>The page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class DescribeNetworkPeerConnectionsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Default: <strong>10</strong>. Valid values: <strong>10</strong> to <strong>100</strong>.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Default value: 10. Valid values: <strong>10</strong> to <strong>100</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

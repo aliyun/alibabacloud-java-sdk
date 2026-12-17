@@ -14,7 +14,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>The ID of the ENS edge zone. You can call <a href="https://help.aliyun.com/document_detail/2637662.html">DescribeEnsRegions</a> to query edge zone IDs.</p>
+     * <p>The ID of the ENS edge zone. You can call the <a href="https://help.aliyun.com/document_detail/2637662.html">DescribeEnsRegions</a> operation to query edge zone IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -23,7 +23,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String ensRegionId;
 
     /**
-     * <p>The array of ENS edge zone IDs. Array length: 1 to 100.</p>
+     * <p>The array of ENS edge zone IDs. The array length ranges from 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;cn-suzhou-telecom&quot;,&quot;cn-chengdu-telecom&quot;]</p>
@@ -32,7 +32,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String ensRegionIds;
 
     /**
-     * <p>The instance ID.</p>
+     * <p>The specified instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp67acfmxazb4p****</p>
@@ -41,7 +41,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number of the current query.</p>
+     * <p>The number of the page to return.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query.</p>
+     * <p>The number of entries to return on each page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -68,7 +68,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String snapshotId;
 
     /**
-     * <p>The display name of the snapshot. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), or hyphens (-).</p>
+     * <p>The display name of the snapshot. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>testSnapshotName</p>

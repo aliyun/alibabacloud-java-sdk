@@ -6,8 +6,8 @@ import com.aliyun.tea.*;
 public class DescribeEnsNetDistrictRequest extends TeaModel {
     /**
      * <p>The region code.</p>
-     * <p>If this parameter is left empty, only the edge zones under the specified NetLevelCode are queried.</p>
-     * <p>If this parameter is specified, only the child edge zones under the specified NetDistrictCode are queried.</p>
+     * <p>If this parameter is empty, only the edge zones under the specified NetLevelCode are queried.</p>
+     * <p>If this parameter is not empty, only the child edge zones under the specified NetDistrictCode are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>100106</p>
@@ -24,12 +24,9 @@ public class DescribeEnsNetDistrictRequest extends TeaModel {
     /**
      * <p>The region level. Valid values:</p>
      * <ul>
-     * <li><p><strong>Big</strong>: Area.</p>
-     * </li>
-     * <li><p><strong>Middle</strong>: Province.</p>
-     * </li>
-     * <li><p><strong>Small</strong>: City.</p>
-     * </li>
+     * <li><strong>Big</strong>: Area.</li>
+     * <li><strong>Middle</strong>: Province.</li>
+     * <li><strong>Small</strong>: City.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

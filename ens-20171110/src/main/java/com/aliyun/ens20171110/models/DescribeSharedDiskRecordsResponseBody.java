@@ -32,7 +32,7 @@ public class DescribeSharedDiskRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of shared disk billing records.</p>
+     * <p>The shared disk billing records.</p>
      */
     @NameInMap("SharedDisks")
     public java.util.List<DescribeSharedDiskRecordsResponseBodySharedDisks> sharedDisks;
@@ -120,7 +120,7 @@ public class DescribeSharedDiskRecordsResponseBody extends TeaModel {
         public Long diskSize;
 
         /**
-         * <p>The instance from which the shared disk was last detached.</p>
+         * <p>The ID of the instance from which the shared disk was last detached.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>
@@ -156,7 +156,7 @@ public class DescribeSharedDiskRecordsResponseBody extends TeaModel {
         public Long performanceLevel;
 
         /**
-         * <p>The recycle time of the shared disk.</p>
+         * <p>The reclamation time of the shared disk.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-15 14:30:00</p>

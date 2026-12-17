@@ -28,7 +28,7 @@ public class DescribeClusterAttachScriptsRequest extends TeaModel {
      * <p>The optional parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;key1\&quot;:\&quot;val1\&quot;}</p>
+     * <p>{&quot;key1&quot;:&quot;val1&quot;}</p>
      */
     @NameInMap("Options")
     public String options;

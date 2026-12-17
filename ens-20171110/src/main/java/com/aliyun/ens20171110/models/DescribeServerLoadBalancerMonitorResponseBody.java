@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
     /**
-     * <p>Id of the request。</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AAE90880-4970-4D81-A534-A6C0F3631F74</p>
@@ -14,7 +14,7 @@ public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The array of objects.</p>
+     * <p>The array object.</p>
      */
     @NameInMap("ServerLoadBalancerMonitorData")
     public java.util.List<DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData> serverLoadBalancerMonitorData;
@@ -51,7 +51,7 @@ public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
         public Integer acc;
 
         /**
-         * <p>The log business time. The log collection granularity is 1 minute.</p>
+         * <p>The business time of the log. The log collection granularity is 1 minute. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-15 16:00:00</p>
@@ -78,7 +78,7 @@ public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
         public String loadBalancerId;
 
         /**
-         * <p>The load balancing instance name.</p>
+         * <p>The name of the load balancing instance.</p>
          * 
          * <strong>example:</strong>
          * <p>esk-edge-service-lb-a34****</p>
@@ -87,7 +87,7 @@ public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
         public String loadBalancerName;
 
         /**
-         * <p>The load balancing instance specification.</p>
+         * <p>The specification of the load balancing instance.</p>
          * 
          * <strong>example:</strong>
          * <p>elb.s2.medium</p>
@@ -132,7 +132,7 @@ public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
         public Integer reqs5xx;
 
         /**
-         * <p>The average request latency. Unit: milliseconds.</p>
+         * <p>The average request duration, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1404</p>
@@ -150,7 +150,7 @@ public class DescribeServerLoadBalancerMonitorResponseBody extends TeaModel {
         public String vip;
 
         /**
-         * <p>The tunnel ID.</p>
+         * <p>The tunnel identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>3018</p>

@@ -4,6 +4,13 @@ package com.aliyun.ens20171110.models;
 import com.aliyun.tea.*;
 
 public class ModifyInstanceAttributeRequest extends TeaModel {
+    /**
+     * <p>Specifies whether to enable release protection for the instance. Valid values:</p>
+     * <ul>
+     * <li>true: Enables release protection for the instance.</li>
+     * <li>false: Disables release protection for the instance.</li>
+     * </ul>
+     */
     @NameInMap("DeletionProtection")
     public Boolean deletionProtection;
 
@@ -17,7 +24,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String hostName;
 
     /**
-     * <p>The ID of the instance to modify. Only a single instance ID is supported.</p>
+     * <p>The ID of the instance. You can specify only one instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +34,7 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the instance.</p>
+     * <p>The name of the instance. </p>
      * <p>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
@@ -46,8 +53,8 @@ public class ModifyInstanceAttributeRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>The instance user data. The user data must be encoded in Base64.</p>
-     * <p>Before encoding, the raw data cannot exceed 16 KB in size. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information before you encode it in Base64, and then decrypt the information in the same way within the instance.</p>
+     * <p>The instance user data, which must be Base64-encoded. </p>
+     * <p>The size of the raw data cannot exceed 16 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode the encrypted data in Base64, and then perform decryption in the same way within the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgK****</p>

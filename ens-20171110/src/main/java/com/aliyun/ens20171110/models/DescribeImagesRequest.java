@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImagesRequest extends TeaModel {
     /**
-     * <p>The ID of the Edge Node Service (ENS) node.</p>
+     * <p>The ENS edge zone ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-dalian-unicom</p>
@@ -14,8 +14,7 @@ public class DescribeImagesRequest extends TeaModel {
     public String ensRegionId;
 
     /**
-     * <p>The ID of the image. You can specify only one image ID.</p>
-     * <p>Custom images and public images are supported.</p>
+     * <p>The image ID. Only a single ID is supported. Both custom and public images are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>m-5qm2r6xo7njrpdkx04q1o****</p>
@@ -24,8 +23,8 @@ public class DescribeImagesRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The name of the custom image. The name must be 2 to 128 characters in length The name must start with a letter and cannot start with <code>acs:</code> or <code>aliyun</code>. The name cannot contain <code>http://</code> or <code>https://</code>. The name can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
-     * <p>By default, this parameter is left empty, which indicates that the original name is retained.</p>
+     * <p>The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
+     * <p>Default value: empty, which indicates that the original name is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>centos_6_08_64_20G_a****</p>
@@ -34,7 +33,7 @@ public class DescribeImagesRequest extends TeaModel {
     public String imageName;
 
     /**
-     * <p>The page number. Pages start from page <strong>1</strong>.</p>
+     * <p>The page number. The starting value is <strong>1</strong>.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +43,7 @@ public class DescribeImagesRequest extends TeaModel {
     public String pageNumber;
 
     /**
-     * <p>The number of entries per page. Maximum value: <strong>50</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>50</strong>.</p>
      * <p>Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +53,7 @@ public class DescribeImagesRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The ID of the snapshot.</p>
+     * <p>The snapshot ID.</p>
      * 
      * <strong>example:</strong>
      * <p>mock-clone_snapshot_id</p>
@@ -63,10 +62,10 @@ public class DescribeImagesRequest extends TeaModel {
     public String snapshotId;
 
     /**
-     * <p>This parameter is unavailable.</p>
+     * <p>This parameter is not used.</p>
      * 
      * <strong>example:</strong>
-     * <p>This parameter is not in use.</p>
+     * <p>This parameter is not used</p>
      */
     @NameInMap("Status")
     public String status;

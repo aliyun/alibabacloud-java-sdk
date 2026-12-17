@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAICPublicKeyDeliveriesResponseBody extends TeaModel {
     /**
-     * <p>The current page number in the paginated query.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListAICPublicKeyDeliveriesResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of records to display per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -29,7 +29,7 @@ public class ListAICPublicKeyDeliveriesResponseBody extends TeaModel {
     public java.util.List<ListAICPublicKeyDeliveriesResponseBodyPublicKeyDeliverInfo> publicKeyDeliverInfo;
 
     /**
-     * <p>The unique identifier of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxsxxxxx</p>
@@ -38,7 +38,7 @@ public class ListAICPublicKeyDeliveriesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -102,7 +102,7 @@ public class ListAICPublicKeyDeliveriesResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>aic-xxxx-0</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDisksResponseBody extends TeaModel {
     /**
-     * <p>The returned business code. A value of 0 indicates success.</p>
+     * <p>The business code returned. A value of 0 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -26,7 +26,7 @@ public class DescribeDisksResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -35,7 +35,7 @@ public class DescribeDisksResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CEF72CEB-54B6-4AE8-B225-F876FF7BA984</p>
@@ -44,7 +44,7 @@ public class DescribeDisksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of pages for a paged query.</p>
+     * <p>The total number of pages in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>13</p>

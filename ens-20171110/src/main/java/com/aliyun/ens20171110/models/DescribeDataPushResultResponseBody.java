@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDataPushResultResponseBody extends TeaModel {
     /**
-     * <p>The page number for paging during a paged query.</p>
+     * <p>The page number of the paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeDataPushResultResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page set in Settings for paging during a paged query.</p>
+     * <p>The number of entries per page for the paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

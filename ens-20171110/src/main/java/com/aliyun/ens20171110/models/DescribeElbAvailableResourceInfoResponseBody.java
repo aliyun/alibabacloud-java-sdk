@@ -11,7 +11,7 @@ public class DescribeElbAvailableResourceInfoResponseBody extends TeaModel {
     public java.util.List<DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo> elbAvailableResourceInfo;
 
     /**
-     * <p>The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.</p>
+     * <p>The ID of the request. This is a common parameter. Each request has a unique ID that can be used for troubleshooting and issue tracking.</p>
      * 
      * <strong>example:</strong>
      * <p>25AAD194-4A37-51CF-B1CA-1E86FDAC23A6</p>
@@ -41,6 +41,9 @@ public class DescribeElbAvailableResourceInfoResponseBody extends TeaModel {
     }
 
     public static class DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo extends TeaModel {
+        /**
+         * <p>The product capabilities of the edge zone.</p>
+         */
         @NameInMap("Ability")
         public java.util.List<String> ability;
 
@@ -54,7 +57,7 @@ public class DescribeElbAvailableResourceInfoResponseBody extends TeaModel {
         public String area;
 
         /**
-         * <p>The Quantity available for purchase.</p>
+         * <p>The purchasable quantity.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -72,7 +75,7 @@ public class DescribeElbAvailableResourceInfoResponseBody extends TeaModel {
         public String enName;
 
         /**
-         * <p>The edge zone ID.</p>
+         * <p>The ID of the Edge Node Service (ENS) edge zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-guangdong-10</p>

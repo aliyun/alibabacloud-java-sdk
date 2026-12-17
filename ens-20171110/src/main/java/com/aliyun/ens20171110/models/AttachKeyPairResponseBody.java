@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AttachKeyPairResponseBody extends TeaModel {
     /**
-     * <p>The number of instances to which the key pair failed to be attached.</p>
+     * <p>The number of instances from which the key pair failed to be detached.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,13 +41,13 @@ public class AttachKeyPairResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result set that indicates the success or failure of the key pair attachment for each instance.</p>
+     * <p>The results indicating whether the key pair was successfully or unsuccessfully detached from the instances.</p>
      */
     @NameInMap("Results")
     public java.util.List<AttachKeyPairResponseBodyResults> results;
 
     /**
-     * <p>The total number of instances to which the key pair is attached.</p>
+     * <p>The total number of instances from which the key pair was detached.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -110,7 +110,7 @@ public class AttachKeyPairResponseBody extends TeaModel {
 
     public static class AttachKeyPairResponseBodyResults extends TeaModel {
         /**
-         * <p>The status code of the operation. A value of 200 indicates that the operation was successful.</p>
+         * <p>The status code of the operation. A value of 200 indicates that the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

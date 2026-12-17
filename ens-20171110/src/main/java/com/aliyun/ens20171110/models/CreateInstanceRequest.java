@@ -134,7 +134,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     /**
      * <p>The password of the instance.</p>
-     * <p>The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: <code>()`~!@#$%^&amp;*-_+=|{}[]:;\\&quot;&lt;&gt;,.?/</code></p>
+     * <p>The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported: <code>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/</code></p>
      * 
      * <strong>example:</strong>
      * <p>yourPassword:1</p>

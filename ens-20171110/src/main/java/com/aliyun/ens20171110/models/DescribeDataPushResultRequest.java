@@ -33,7 +33,7 @@ public class DescribeDataPushResultRequest extends TeaModel {
     public String dataVersions;
 
     /**
-     * <p>The end time of the query. Format: YYYY-MM-DD. By default, there is no time limit.</p>
+     * <p>The end time of the query, in the 2006-01-02 format. By default, no time limit is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-02-20</p>
@@ -42,7 +42,7 @@ public class DescribeDataPushResultRequest extends TeaModel {
     public String maxDate;
 
     /**
-     * <p>The start time of the query. Format: YYYY-MM-DD. By default, there is no time limit.</p>
+     * <p>The start time of the query, in the 2006-01-02 format. By default, no time limit is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-02-15</p>
@@ -60,7 +60,7 @@ public class DescribeDataPushResultRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page set in Settings for paging during a paged query. This parameter is not required when you export all entries.</p>
+     * <p>The number of entries per page in a paging query. This parameter is not required when you export all entries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

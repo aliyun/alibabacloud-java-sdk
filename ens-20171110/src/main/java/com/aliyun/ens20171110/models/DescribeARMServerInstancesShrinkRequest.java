@@ -13,9 +13,9 @@ public class DescribeARMServerInstancesShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether the query results include container information. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Included.</p>
+     * <li><p><strong>true</strong>: The query results include container information.</p>
      * </li>
-     * <li><p><strong>false</strong>: Not included.</p>
+     * <li><p><strong>false</strong>: The query results do not include container information.</p>
      * </li>
      * </ul>
      * 
@@ -32,7 +32,7 @@ public class DescribeARMServerInstancesShrinkRequest extends TeaModel {
     public String ensRegionIdsShrink;
 
     /**
-     * <p>The end time of the query. Format: &quot;2006-01-02&quot;. By default, no time limit is applied.</p>
+     * <p>The end time of the query. Format: yyyy-MM-dd. By default, no time limit is specified.</p>
      * 
      * <strong>example:</strong>
      * <p>2006-01-03</p>
@@ -41,7 +41,7 @@ public class DescribeARMServerInstancesShrinkRequest extends TeaModel {
     public String maxDate;
 
     /**
-     * <p>The start time of the query. Format: &quot;2006-01-02&quot;. By default, no time limit is applied.</p>
+     * <p>The start time of the query. Format: yyyy-MM-dd. By default, no time limit is specified.</p>
      * 
      * <strong>example:</strong>
      * <p>2006-01-02</p>
@@ -68,8 +68,8 @@ public class DescribeARMServerInstancesShrinkRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The sorting method for query results. You can sort results by one or more of the following fields: ServerIdSort (server ID), ServerNameSort (server name), ExpireTimeSort (expiration time), CreationTimeSort (creation time), and EnsRegionIdSort (edge zone ID).</p>
-     * <p>Valid values: asc (ascending order) and desc (descending order).</p>
+     * <p>The sorting method for query results. You can sort the results by one or more of the following fields: ServerIdSort (server ID), ServerNameSort (server name), ExpireTimeSort (expiration time), CreationTimeSort (creation time), and EnsRegionIdSort (edge zone ID).</p>
+     * <p>Valid values for the sort order: asc for ascending order, and desc for descending order.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ServerIdSort&quot;:&quot;desc&quot;,&quot;ServerNameSort&quot;:&quot;desc&quot;,&quot;ExpireTimeSort&quot;:&quot;asc&quot;}</p>
@@ -78,7 +78,7 @@ public class DescribeARMServerInstancesShrinkRequest extends TeaModel {
     public String orderByParams;
 
     /**
-     * <p>The page number of the query list. Minimum value: <strong>1</strong>.</p>
+     * <p>The page number of the list to query. The minimum value is <strong>1</strong>.</p>
      * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DescribeARMServerInstancesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. Maximum value: <strong>100</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>.</p>
      * <p>Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>

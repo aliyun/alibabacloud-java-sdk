@@ -15,7 +15,7 @@ public class PrepareUploadRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The client\&quot;s IP address. Use this parameter when the client\&quot;s IP address differs from the IP address used to call the API. For example, a server obtains authorization and then sends it to a client.</p>
+     * <p>The client&quot;s IP address. Use this parameter when the client&quot;s IP address differs from the IP address used to call the API. For example, a server obtains authorization and then sends it to a client.</p>
      * 
      * <strong>example:</strong>
      * <p>180.166.XX.XX</p>

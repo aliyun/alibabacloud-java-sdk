@@ -17,7 +17,7 @@ public class DescribeInstanceMonitorDataResponseBody extends TeaModel {
     public DescribeInstanceMonitorDataResponseBodyMonitorData monitorData;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>C8B26B44-0189-443E-9816-D951F59623A9</p>

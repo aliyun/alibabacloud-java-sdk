@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInstancesShrinkRequest extends TeaModel {
     /**
-     * <p>The list of EIP addresses used to filter instances.</p>
+     * <p>The list of elastic IP addresses used to filter instances.</p>
      */
     @NameInMap("EipAddresses")
     public String eipAddressesShrink;
@@ -20,7 +20,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String ensRegionId;
 
     /**
-     * <p>The list of edge zone IDs. This parameter is a formatted JSON array that contains up to 100 IDs separated by commas (,).</p>
+     * <p>The list of edge zone IDs. The parameter is a JSON array that contains up to 100 IDs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;cn-suzhou-telecom&quot;,&quot;cn-chengdu-telecom&quot;]</p>
@@ -29,7 +29,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String ensRegionIds;
 
     /**
-     * <p>The Edge Node Service ID. You can use this ID to query the instances created under the edge service.</p>
+     * <p>The edge service ID. You can use this ID to query instances created under the edge service.</p>
      * 
      * <strong>example:</strong>
      * <p>ens-20190730202316s****</p>
@@ -56,7 +56,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The list of instance IDs. This parameter is a formatted JSON array that contains up to 100 IDs separated by commas (,).</p>
+     * <p>The list of instance IDs. The parameter is a JSON array that contains up to 100 IDs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;i-5iqczfxps7csjrxeca07****&quot;, &quot;i-5iqczfxps7csjrxeca07****&quot;]</p>
@@ -74,7 +74,13 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The filter type. Valid values:</p>
+     * <p>The resource type used for filtering. Valid values:</p>
+     * <ul>
+     * <li>EnsInstance: Independently purchased instance.</li>
+     * <li>EnsService: Edge service instance.</li>
+     * <li>BuildMachine: Image builder.</li>
+     * <li>EnsPostPaidInstance: Independently purchased pay-as-you-go instance.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>EnsService</p>
@@ -110,7 +116,8 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String networkId;
 
     /**
-     * <p>The sorting parameter in JSON format.</p>
+     * <p>The sorting parameters in JSON format.</p>
+     * <p>You can sort instances by name, expiration time, edge zone ID, or creation time. Multiple parameters can be combined.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -124,7 +131,8 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String orderByParams;
 
     /**
-     * <p>The page number of the instance status list. The value starts from <strong>1</strong>.</p>
+     * <p>The page number of the instance status list. The starting value is <strong>1</strong>.</p>
+     * <p>Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -134,6 +142,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
 
     /**
      * <p>The number of entries per page for a paged query. Maximum value: <strong>100</strong>.</p>
+     * <p>Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -142,7 +151,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The search keyword. Supports parameters such as <strong>ip</strong>, <strong>InstanceName</strong>, and <strong>InstanceId</strong>.</p>
+     * <p>The search keyword. Supported parameters include <strong>ip</strong>, <strong>InstanceName</strong>, and <strong>InstanceId</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>Joshua</p>
@@ -160,7 +169,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The business status of the instance, which does not represent the actual running status of the instance.</p>
+     * <p>The service status of the instance, which does not represent the actual running status of the instance.</p>
      */
     @NameInMap("ServiceStatus")
     public String serviceStatusShrink;
@@ -168,9 +177,9 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     /**
      * <p>The instance status. Valid values:</p>
      * <ul>
-     * <li>Running: Running.</li>
-     * <li>Stopped: Stopped.</li>
-     * <li>Expired: Expired.</li>
+     * <li>Running: The instance is running.</li>
+     * <li>Stopped: The instance is stopped.</li>
+     * <li>Expired: The instance has expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -180,7 +189,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The resource tags. This operation does not return tag information. Use this parameter in combination with the APIs in the tag category.</p>
+     * <p>The resource tags. This operation does not support returning tag information. You can use it in combination with tag-related operations.</p>
      */
     @NameInMap("Tags")
     public String tagsShrink;

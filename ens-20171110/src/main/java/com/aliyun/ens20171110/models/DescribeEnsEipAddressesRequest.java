@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeEnsEipAddressesRequest extends TeaModel {
     /**
-     * <p>The ID of the EIP instance. You can specify up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).</p>
+     * <p>The instance IDs of the EIP instances to query. You can specify up to 50 EIP instance IDs, separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>eip-5q9uwkd9bznjpxz8hr6cirnjk</p>
@@ -25,7 +25,7 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     /**
      * <p>The type of the cloud service instance to attach. Valid values: </p>
      * <ul>
-     * <li><p><strong>EnsInstance</strong>: ENS instance in a VPC.</p>
+     * <li><p><strong>EnsInstance</strong>: VPC-connected ENS instance.</p>
      * </li>
      * <li><p><strong>SlbInstance</strong>: load balancing instance.</p>
      * </li>
@@ -38,7 +38,7 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     public String associatedInstanceType;
 
     /**
-     * <p>The IP address of the EIP. You can specify up to 50 IP addresses. Separate multiple IP addresses with commas (,).</p>
+     * <p>The IP addresses of the EIPs to query. You can specify up to 50 IP addresses, separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>120.XXX.XXX.4</p>
@@ -65,7 +65,7 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     public String ensRegionId;
 
     /**
-     * <p>The array of ENS edge zone IDs. The array must contain 1 to 100 IDs.</p>
+     * <p>The array of ENS edge zone IDs. Array length: 1 to 100.</p>
      */
     @NameInMap("EnsRegionIds")
     public java.util.List<String> ensRegionIds;
@@ -73,8 +73,10 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable ICMP echo reply. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: ICMP echo reply is enabled. This is the default value.</li>
-     * <li><strong>false</strong>: ICMP echo reply is disabled.</li>
+     * <li><p><strong>true</strong> (default): Enabled.</p>
+     * </li>
+     * <li><p><strong>false</strong>: Disabled.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -86,7 +88,7 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     /**
      * <p>The lock reason. Valid values:</p>
      * <ul>
-     * <li><strong>financial</strong>: The EIP is locked due to an overdue payment.</li>
+     * <li>financial: The instance is locked due to overdue payments.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,7 +107,7 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paging query. Maximum value: 100. Default value: 10.</p>
+     * <p>The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -131,10 +133,14 @@ public class DescribeEnsEipAddressesRequest extends TeaModel {
     /**
      * <p>The status of the EIP. Valid values:</p>
      * <ul>
-     * <li><strong>Associating</strong>: The EIP is being associated.</li>
-     * <li><strong>Unassociating</strong>: The EIP is being disassociated.</li>
-     * <li><strong>InUse</strong>: The EIP is allocated.</li>
-     * <li><strong>Available</strong>: The EIP is available.</li>
+     * <li><p><strong>Associating</strong>: Being associated.</p>
+     * </li>
+     * <li><p><strong>Unassociating</strong>: Being disassociated.</p>
+     * </li>
+     * <li><p><strong>InUse</strong>: Allocated.</p>
+     * </li>
+     * <li><p><strong>Available</strong>: Available.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

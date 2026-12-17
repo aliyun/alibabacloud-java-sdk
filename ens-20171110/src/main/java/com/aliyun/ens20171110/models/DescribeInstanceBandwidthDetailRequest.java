@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceBandwidthDetailRequest extends TeaModel {
     /**
-     * <p>The end time. The maximum difference from the start time is 86400 seconds. The query range is left-closed and right-open. Format: yyyy-MM-dd HH:mm:ss.</p>
+     * <p>The end time. The maximum time difference between the start time and the end time is 86,400 seconds. The query range is inclusive of the start time and exclusive of the end time. Format: yyyy-MM-dd HH:mm:ss.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class DescribeInstanceBandwidthDetailRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The instance type, such as vm, eip, single_tenant, or nc. You can leave this parameter empty if no special query is required.</p>
+     * <p>The instance type, such as vm, eip, single_tenant, and nc. You can leave this parameter empty for general queries.</p>
      * 
      * <strong>example:</strong>
      * <p>vm</p>
@@ -60,7 +60,7 @@ public class DescribeInstanceBandwidthDetailRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The service type, such as vm, eip, esk, or meta.</p>
+     * <p>The service type, such as vm, eip, esk, and meta.</p>
      * 
      * <strong>example:</strong>
      * <p>vm</p>
@@ -69,7 +69,7 @@ public class DescribeInstanceBandwidthDetailRequest extends TeaModel {
     public String serviceType;
 
     /**
-     * <p>The start time in the yyyy-MM-dd HH:mm:ss format.</p>
+     * <p>The start time. Format: yyyy-MM-dd HH:mm:ss.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

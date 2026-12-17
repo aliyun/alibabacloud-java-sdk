@@ -17,7 +17,7 @@ public class DescribeEnsRegionIdResourceResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page that was specified in the request.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

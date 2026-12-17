@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceTypesResponseBody extends TeaModel {
     /**
-     * <p>The business code. A value of 0 indicates success. An error code is returned upon failure.</p>
+     * <p>The business code. Returns 0 for a successful call and an error code for a failed call.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -64,6 +64,13 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         @NameInMap("InstanceBandwidthTx")
         public Long instanceBandwidthTx;
 
+        /**
+         * <strong>example:</strong>
+         * <p>30000</p>
+         */
+        @NameInMap("InstancePpsRx")
+        public Long instancePpsRx;
+
         @NameInMap("InstanceType")
         public String instanceType;
 
@@ -75,6 +82,13 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
 
         @NameInMap("MemorySize")
         public Integer memorySize;
+
+        /**
+         * <strong>example:</strong>
+         * <p>4</p>
+         */
+        @NameInMap("QueueNumber")
+        public Long queueNumber;
 
         public static DescribeInstanceTypesResponseBodyInstanceTypesInstanceType build(java.util.Map<String, ?> map) throws Exception {
             DescribeInstanceTypesResponseBodyInstanceTypesInstanceType self = new DescribeInstanceTypesResponseBodyInstanceTypesInstanceType();
@@ -103,6 +117,14 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         }
         public Long getInstanceBandwidthTx() {
             return this.instanceBandwidthTx;
+        }
+
+        public DescribeInstanceTypesResponseBodyInstanceTypesInstanceType setInstancePpsRx(Long instancePpsRx) {
+            this.instancePpsRx = instancePpsRx;
+            return this;
+        }
+        public Long getInstancePpsRx() {
+            return this.instancePpsRx;
         }
 
         public DescribeInstanceTypesResponseBodyInstanceTypesInstanceType setInstanceType(String instanceType) {
@@ -135,6 +157,14 @@ public class DescribeInstanceTypesResponseBody extends TeaModel {
         }
         public Integer getMemorySize() {
             return this.memorySize;
+        }
+
+        public DescribeInstanceTypesResponseBodyInstanceTypesInstanceType setQueueNumber(Long queueNumber) {
+            this.queueNumber = queueNumber;
+            return this;
+        }
+        public Long getQueueNumber() {
+            return this.queueNumber;
         }
 
     }

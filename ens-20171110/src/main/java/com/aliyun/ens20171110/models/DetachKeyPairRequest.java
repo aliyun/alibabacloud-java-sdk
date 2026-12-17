@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DetachKeyPairRequest extends TeaModel {
     /**
-     * <p>An array of instance IDs from which to detach the key pair.</p>
+     * <p>The IDs of the instances.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

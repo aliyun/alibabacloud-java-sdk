@@ -14,7 +14,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page that was specified in the request.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,13 +32,13 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The array of ARM server and AIC instance information.</p>
+     * <p>The array of server and AIC instance information.</p>
      */
     @NameInMap("Servers")
     public java.util.List<DescribeARMServerInstancesResponseBodyServers> servers;
 
     /**
-     * <p>The total number of instances returned.</p>
+     * <p>The total number of queried instances.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -152,7 +152,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
 
     public static class DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo extends TeaModel {
         /**
-         * <p>The ID of the SDG.</p>
+         * <p>The SDG ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sdg-xxxxx</p>
@@ -161,13 +161,13 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String SDGId;
 
         /**
-         * <p>The deployment status of the SDG. Valid values:</p>
+         * <p>The deployment state of the SDG. Valid values:</p>
          * <ul>
-         * <li><p><strong>sdg_deploying</strong>: Being deployed.</p>
+         * <li><p><strong>sdg_deploying</strong>: The SDG is being deployed.</p>
          * </li>
-         * <li><p><strong>failed</strong>: Deployment failed.</p>
+         * <li><p><strong>failed</strong>: The deployment failed.</p>
          * </li>
-         * <li><p><strong>success</strong>: Deployment succeeded.</p>
+         * <li><p><strong>success</strong>: The deployment succeeded.</p>
          * </li>
          * </ul>
          * 
@@ -202,7 +202,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
 
     public static class DescribeARMServerInstancesResponseBodyServersAICInstances extends TeaModel {
         /**
-         * <p>The refresh rate of the AIC instance. Unit: Hz.</p>
+         * <p>The refresh rate of the AIC instance, in Hz.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -229,7 +229,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The most recent operation.</p>
+         * <p>The latest operation.</p>
          * 
          * <strong>example:</strong>
          * <p>ServerCreate</p>
@@ -262,7 +262,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String resolution;
 
         /**
-         * <p>The shared data group (SDG) information deployed on the instance.</p>
+         * <p>The information about the shared dataset (SDG) deployed on the instance.</p>
          */
         @NameInMap("SdgDeployInfo")
         public DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo sdgDeployInfo;
@@ -279,12 +279,12 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         /**
          * <p>The operation state of the AIC instance. Valid values:</p>
          * <ul>
-         * <li><strong>success</strong>: Succeeded.</li>
-         * <li><strong>failed</strong>: Failed.</li>
-         * <li><strong>creating</strong>: Being created.</li>
-         * <li><strong>releasing</strong>: Being released.</li>
-         * <li><strong>rebooting</strong>: Being restarted.</li>
-         * <li><strong>reseting</strong>: Being reset.</li>
+         * <li><strong>success</strong>: The operation succeeded.</li>
+         * <li><strong>failed</strong>: The operation failed.</li>
+         * <li><strong>creating</strong>: The instance is being created.</li>
+         * <li><strong>releasing</strong>: The instance is being released.</li>
+         * <li><strong>rebooting</strong>: The instance is being restarted.</li>
+         * <li><strong>reseting</strong>: The instance is being reset.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -294,11 +294,11 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The running status of the AIC instance. Valid values:</p>
+         * <p>The running state of the AIC instance. Valid values:</p>
          * <ul>
-         * <li><strong>running</strong>: Running.</li>
-         * <li><strong>pending</strong>: Pending.</li>
-         * <li><strong>terminating</strong>: Being terminated.</li>
+         * <li><strong>running</strong>: The instance is running.</li>
+         * <li><strong>pending</strong>: The instance is pending.</li>
+         * <li><strong>terminating</strong>: The instance is being terminated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -452,7 +452,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public java.util.List<DescribeARMServerInstancesResponseBodyServersAICInstances> AICInstances;
 
         /**
-         * <p>The time when the instance was created.</p>
+         * <p>The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-05-07 11:59:09</p>
@@ -470,7 +470,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String ensRegionId;
 
         /**
-         * <p>The time when the instance expires.</p>
+         * <p>The expiration time of the instance. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2027-05-07 11:59:09</p>
@@ -479,7 +479,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String expiredTime;
 
         /**
-         * <p>The most recent operation.</p>
+         * <p>The latest operation.</p>
          * 
          * <strong>example:</strong>
          * <p>ServerCreate</p>
@@ -497,7 +497,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The namespace of the cluster to which the card belongs.</p>
+         * <p>The name of the namespace of the cluster to which the board belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -535,12 +535,12 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         /**
          * <p>The operation state of the server. Valid values:</p>
          * <ul>
-         * <li><strong>success</strong>: Succeeded.</li>
-         * <li><strong>failed</strong>: Failed.</li>
-         * <li><strong>creating</strong>: Being created.</li>
-         * <li><strong>releasing</strong>: Being released.</li>
-         * <li><strong>rebooting</strong>: Being restarted.</li>
-         * <li><strong>upgrading</strong>: Being upgraded.</li>
+         * <li><strong>success</strong>: The operation succeeded.</li>
+         * <li><strong>failed</strong>: The operation failed.</li>
+         * <li><strong>creating</strong>: The server is being created.</li>
+         * <li><strong>releasing</strong>: The server is being released.</li>
+         * <li><strong>rebooting</strong>: The server is being restarted.</li>
+         * <li><strong>upgrading</strong>: The server is being upgraded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -550,12 +550,12 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The running status of the server. Valid values:</p>
+         * <p>The running state of the server. Valid values:</p>
          * <ul>
-         * <li><strong>running</strong>: Running.</li>
-         * <li><strong>stopping</strong>: Being stopped.</li>
-         * <li><strong>down</strong>: Shut down.</li>
-         * <li><strong>starting</strong>: Being started.</li>
+         * <li><strong>running</strong>: The server is running.</li>
+         * <li><strong>stopping</strong>: The server is being stopped.</li>
+         * <li><strong>down</strong>: The server is shut down.</li>
+         * <li><strong>starting</strong>: The server is being started.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -565,7 +565,7 @@ public class DescribeARMServerInstancesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The collection of tags.</p>
+         * <p>The tag set.</p>
          */
         @NameInMap("Tags")
         public java.util.List<DescribeARMServerInstancesResponseBodyServersTags> tags;

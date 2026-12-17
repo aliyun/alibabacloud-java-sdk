@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeSDGsRequest extends TeaModel {
     /**
-     * <p>The list of AIC instance IDs to query.</p>
+     * <p>The instance ID of the AIC instances to query.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The list of SDG IDs to query.</p>
+     * <p>The IDs of the SDGs to query.</p>
      */
     @NameInMap("SDGIds")
     public java.util.List<String> SDGIds;

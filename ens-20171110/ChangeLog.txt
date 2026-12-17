@@ -1,3 +1,10 @@
+2026-12-17 Version: 12.2.1
+- Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.InstancePpsRx.
+- Update API DescribeInstanceTypes: add response parameters Body.InstanceTypes.$.QueueNumber.
+- Update API SetLoadBalancerTCPListenerAttribute: add request parameters BackendServerPort.
+- Update API SetLoadBalancerUDPListenerAttribute: add request parameters BackendServerPort.
+
+
 2026-11-02 Version: 12.2.0
 - Support API DescribeSharedDiskRecords.
 

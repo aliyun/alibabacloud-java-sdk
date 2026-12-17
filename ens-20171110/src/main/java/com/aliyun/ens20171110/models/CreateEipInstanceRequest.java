@@ -63,6 +63,9 @@ public class CreateEipInstanceRequest extends TeaModel {
 
     /**
      * <p>The instance ID of the EIP.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>eip-25877c70gddh****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
@@ -79,6 +82,9 @@ public class CreateEipInstanceRequest extends TeaModel {
 
     /**
      * <p>The IP address.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>120.24.243.91</p>
      */
     @NameInMap("IpAddress")
     public String ipAddress;

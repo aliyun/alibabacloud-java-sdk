@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DescribeDataDownloadURLRequest extends TeaModel {
     /**
      * <p>The application ID.</p>
-     * <p>You can call ListApplications to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URL.</p>
+     * <p>You can call the ListApplications operation to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URLs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class DescribeDataDownloadURLRequest extends TeaModel {
     public String dataName;
 
     /**
-     * <p>The version number of the data.</p>
+     * <p>The data version number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeDataDownloadURLRequest extends TeaModel {
     public String dataVersion;
 
     /**
-     * <p>A reserved parameter.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>600</p>
@@ -45,10 +45,10 @@ public class DescribeDataDownloadURLRequest extends TeaModel {
     public Long expireTimeout;
 
     /**
-     * <p>The filter condition for file servers. Multiple canary release strategies are supported. By default, all file servers are queried.</p>
+     * <p>The filter conditions for file servers. Multiple canary release policies are supported. By default, all file servers are queried.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;name\&quot;: \&quot;ScheduleToRegionId\&quot;,\&quot;parameters\&quot;:{\&quot;operator\&quot;: \&quot;In\&quot;,\&quot;values\&quot;: [\&quot;cn-shijiazhuang-telecom_unicom_cmcc\&quot;]}}</p>
+     * <p>{&quot;name&quot;: &quot;ScheduleToRegionId&quot;,&quot;parameters&quot;:{&quot;operator&quot;: &quot;In&quot;,&quot;values&quot;: [&quot;cn-shijiazhuang-telecom_unicom_cmcc&quot;]}}</p>
      */
     @NameInMap("ServerFilterStrategy")
     public String serverFilterStrategy;

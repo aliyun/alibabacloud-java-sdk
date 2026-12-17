@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
     /**
+     * <p>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8080</p>
+     */
+    @NameInMap("BackendServerPort")
+    public Integer backendServerPort;
+
+    /**
      * <p>The name of the listener. The name must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
      * <blockquote>
      * <p>The name cannot start with <code>http://</code> or <code>https://</code>.</p>
@@ -39,7 +48,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
     public Integer establishedTimeout;
 
     /**
-     * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If no Settings are specified for this parameter, the backend service port (BackendServerPort) is used.</p>
+     * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If you do not specify this parameter in the Settings, the backend service port (BackendServerPort) is used.</p>
      * 
      * <strong>example:</strong>
      * <p>8080</p>
@@ -55,7 +64,7 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
      * <li>Unit: seconds.</li>
      * </ul>
      * <blockquote>
-     * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is invalid and the timeout period is the value of HealthCheckInterval.</p>
+     * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the value of HealthCheckInterval is used as the timeout period.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -128,8 +137,8 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
      * <li><strong>rr</strong>: Requests are evenly and sequentially distributed to backend servers.</li>
      * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</li>
      * <li><strong>tch</strong>: Consistent hashing based on quadruples (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.</li>
-     * <li><strong>qch</strong>: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.</li>
-     * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same second to fourth bytes are distributed to the same backend server.</li>
+     * <li><strong>qch</strong>: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.</li>
+     * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same 2nd to 4th bytes are distributed to the same backend server.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -150,6 +159,14 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
     public static SetLoadBalancerUDPListenerAttributeRequest build(java.util.Map<String, ?> map) throws Exception {
         SetLoadBalancerUDPListenerAttributeRequest self = new SetLoadBalancerUDPListenerAttributeRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SetLoadBalancerUDPListenerAttributeRequest setBackendServerPort(Integer backendServerPort) {
+        this.backendServerPort = backendServerPort;
+        return this;
+    }
+    public Integer getBackendServerPort() {
+        return this.backendServerPort;
     }
 
     public SetLoadBalancerUDPListenerAttributeRequest setDescription(String description) {

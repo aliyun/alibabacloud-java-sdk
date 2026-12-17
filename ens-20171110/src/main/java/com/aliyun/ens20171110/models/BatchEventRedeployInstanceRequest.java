@@ -25,7 +25,7 @@ public class BatchEventRedeployInstanceRequest extends TeaModel {
 
     public static class BatchEventRedeployInstanceRequestEventInfos extends TeaModel {
         /**
-         * <p>The system event ID.</p>
+         * <p>The ID of the system event.</p>
          * 
          * <strong>example:</strong>
          * <p>e-d71ff150945b9c02eb6ebc0016328468</p>
@@ -34,10 +34,10 @@ public class BatchEventRedeployInstanceRequest extends TeaModel {
         public String eventId;
 
         /**
-         * <p>The O&amp;M task type. Valid values:</p>
+         * <p>The type of the O&amp;M task. Valid values:</p>
          * <ul>
-         * <li>immediate: Immediate execution.</li>
-         * <li>scheduled: Scheduled execution.</li>
+         * <li>immediate: Executes the task immediately.</li>
+         * <li>scheduled: Executes the task on a schedule.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -47,19 +47,25 @@ public class BatchEventRedeployInstanceRequest extends TeaModel {
         public String opsType;
 
         /**
-         * <p>The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.</p>
+         * <p>The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.</p>
          * 
          * <strong>example:</strong>
-         * <p>immediate</p>
+         * <p>1796083200000</p>
          */
         @NameInMap("PlanTime")
         public Long planTime;
 
+        /**
+         * <p>The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-03-20T15:42:09Z</p>
+         */
         @NameInMap("PlanUtcTime")
         public String planUtcTime;
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The ID of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>i-55qi8m11rr53c4i964md8a00l</p>

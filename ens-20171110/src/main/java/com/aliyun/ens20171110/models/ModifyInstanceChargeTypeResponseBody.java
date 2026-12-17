@@ -11,7 +11,7 @@ public class ModifyInstanceChargeTypeResponseBody extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The generated order ID.</p>
+     * <p>The ID of the generated order.</p>
      * 
      * <strong>example:</strong>
      * <p>21522202681****</p>

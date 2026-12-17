@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeApplicationResponseBody extends TeaModel {
     /**
-     * <p>The returned application information.</p>
+     * <p>The application information.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -20,7 +20,7 @@ public class DescribeApplicationResponseBody extends TeaModel {
      *     },
      *     &quot;AppStatus&quot;:{
      *         &quot;Phase&quot;:&quot;RUNNING&quot;,
-     *         &quot;StatusDescrip&quot;:&quot;{\&quot;status\&quot;:\&quot;UPDATE_SUCCESS\&quot;,\&quot;step\&quot;:\&quot;DONE\&quot;,\&quot;descrip\&quot;:\&quot;delVersion success\&quot;,\&quot;start_time\&quot;:\&quot;2021-08-18 14:46:45\&quot;}&quot;,
+     *         &quot;StatusDescrip&quot;:&quot;{&quot;status&quot;:&quot;UPDATE_SUCCESS&quot;,&quot;step&quot;:&quot;DONE&quot;,&quot;descrip&quot;:&quot;delVersion success&quot;,&quot;start_time&quot;:&quot;2021-08-18 14:46:45&quot;}&quot;,
      *         &quot;UpdateTime&quot;:&quot;2021-08-18 14:46:45&quot;
      *     },
      *     &quot;ResourceAttribute&quot;:{
@@ -218,7 +218,7 @@ public class DescribeApplicationResponseBody extends TeaModel {
     public String application;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>

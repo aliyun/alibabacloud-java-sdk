@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchEventMigrateInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The list of events.</p>
+     * <p>The event list.</p>
      */
     @NameInMap("EventInfos")
     public String eventInfosShrink;

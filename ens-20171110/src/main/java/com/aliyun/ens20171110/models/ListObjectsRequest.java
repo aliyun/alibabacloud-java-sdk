@@ -15,7 +15,7 @@ public class ListObjectsRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The token used in this list operation. If the number of objects exceeds the value of MaxKeys, the NextContinuationToken is included in the response as the token for the next list operation.</p>
+     * <p>The continuation token used for listing objects. If the maximum number of objects to return is reached and the listing is not complete, the response includes NextContinuationToken as the continuation token for the next listing.</p>
      * 
      * <strong>example:</strong>
      * <p>test1.txt</p>
@@ -24,7 +24,7 @@ public class ListObjectsRequest extends TeaModel {
     public String continuationToken;
 
     /**
-     * <p>The encoding type of the object names in the response. Only URL encoding is supported.</p>
+     * <p>The encoding type of object names in the response. Only URL encoding is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>url</p>
@@ -33,8 +33,7 @@ public class ListObjectsRequest extends TeaModel {
     public String encodingType;
 
     /**
-     * <p>The position from which the list operation starts. If this parameter is specified, objects whose names are alphabetically greater than value of Marker are returned. The Marker parameter is used to list the returned objects by page, and its value must be smaller than 1,024 bytes in length.</p>
-     * <p>Even if the value specified for Marker does not exist in the list during a conditional query, the list starts from the object whose name is alphabetically greater than the value of Marker.</p>
+     * <p>The starting point for listing objects. Objects are returned in alphabetical order starting from the marker. The marker is used to paginate results. The length of this parameter must be less than 1,024 bytes. If the marker does not exist in the list during a conditional query, the listing starts from the next object in alphabetical order after the marker.</p>
      * 
      * <strong>example:</strong>
      * <p>a</p>
@@ -43,7 +42,7 @@ public class ListObjectsRequest extends TeaModel {
     public String marker;
 
     /**
-     * <p>The maximum number of objects to return. Valid values: 0 to 1000. Default value: 100.</p>
+     * <p>The maximum number of objects to list. Valid values: 0 to 1000. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -52,8 +51,7 @@ public class ListObjectsRequest extends TeaModel {
     public Long maxKeys;
 
     /**
-     * <p>The prefix that must be included in the names of objects you want to list. If you specify a prefix to query objects, the returned object names contain the prefix.</p>
-     * <p>The value of the parameter must be less than 1,000 bytes in length.</p>
+     * <p>The prefix that returned objects must match. When you query objects by prefix, the returned object names still include the prefix. The length of this parameter must be less than 1,000 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>b</p>
@@ -62,7 +60,7 @@ public class ListObjectsRequest extends TeaModel {
     public String prefix;
 
     /**
-     * <p>The position from which the list operation starts. If this parameter is specified, objects whose names are alphabetically greater than the value of StartAfter are returned. The StartAfter parameter is used to list the returned objects by page, and its value must be less than 1,000 bytes in length. Even if the value specified for StartAfter does not exist in the list during a conditional query, the list starts from the object whose name is alphabetically greater than the value of StartAfter.</p>
+     * <p>The starting point for listing objects. Objects are returned in alphabetical order starting from the specified start-after value. The start-after value is used to paginate results. The length of this parameter must be less than 1,000 bytes. If the start-after value does not exist in the list during a conditional query, the listing starts from the next object in alphabetical order after the start-after value.</p>
      * 
      * <strong>example:</strong>
      * <p>b</p>

@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeHistoryEventsRequest extends TeaModel {
     /**
-     * <p>The list of event levels.</p>
+     * <p>The event levels.</p>
      */
     @NameInMap("EventLevels")
     public java.util.List<String> eventLevels;
 
     /**
-     * <p>The list of event statuses.</p>
+     * <p>The event statuses.</p>
      */
     @NameInMap("EventStatus")
     public java.util.List<String> eventStatus;
 
     /**
-     * <p>The list of event types.</p>
+     * <p>The event types.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("EventTypes")
@@ -33,7 +33,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query.</p>
+     * <p>The number of entries per page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -42,7 +42,7 @@ public class DescribeHistoryEventsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The list of resource IDs.</p>
+     * <p>The resource IDs.</p>
      */
     @NameInMap("ResourceIds")
     public java.util.List<String> resourceIds;

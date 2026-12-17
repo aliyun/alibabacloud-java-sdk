@@ -5,12 +5,14 @@ import com.aliyun.tea.*;
 
 public class DescribeMountTargetsResponseBody extends TeaModel {
     /**
-     * <p>The mount target information.</p>
+     * <p>The collection of mount targets.</p>
      */
     @NameInMap("MountTargets")
     public java.util.List<DescribeMountTargetsResponseBodyMountTargets> mountTargets;
 
     /**
+     * <p>The page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -140,7 +142,7 @@ public class DescribeMountTargetsResponseBody extends TeaModel {
          * <ul>
          * <li>active: Available.</li>
          * <li>inactive: Unavailable.</li>
-         * <li>pending: Queued.</li>
+         * <li>pending: Queuing.</li>
          * <li>deleting: Deleting.</li>
          * </ul>
          * 
