@@ -463,6 +463,232 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the basic details of a customer (basic information block).</p>
+     * 
+     * @param request GetCustomerBasicDetailRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetCustomerBasicDetailResponse
+     */
+    public GetCustomerBasicDetailResponse getCustomerBasicDetailWithOptions(GetCustomerBasicDetailRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessRelationType)) {
+            query.put("BusinessRelationType", request.businessRelationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerPk)) {
+            query.put("CustomerPk", request.customerPk);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetCustomerBasicDetail"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetCustomerBasicDetailResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the basic details of a customer (basic information block).</p>
+     * 
+     * @param request GetCustomerBasicDetailRequest
+     * @return GetCustomerBasicDetailResponse
+     */
+    public GetCustomerBasicDetailResponse getCustomerBasicDetail(GetCustomerBasicDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getCustomerBasicDetailWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the customer invitations for a registration record.</p>
+     * 
+     * @param request GetCustomerInvitationListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetCustomerInvitationListResponse
+     */
+    public GetCustomerInvitationListResponse getCustomerInvitationListWithOptions(GetCustomerInvitationListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.recordId)) {
+            query.put("RecordId", request.recordId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetCustomerInvitationList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetCustomerInvitationListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the customer invitations for a registration record.</p>
+     * 
+     * @param request GetCustomerInvitationListRequest
+     * @return GetCustomerInvitationListResponse
+     */
+    public GetCustomerInvitationListResponse getCustomerInvitationList(GetCustomerInvitationListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getCustomerInvitationListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the customers associated with a partner.</p>
+     * 
+     * @param tmpReq GetCustomerListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetCustomerListResponse
+     */
+    public GetCustomerListResponse getCustomerListWithOptions(GetCustomerListRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetCustomerListShrinkRequest request = new GetCustomerListShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.globalConsumptionTag)) {
+            request.globalConsumptionTagShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.globalConsumptionTag, "GlobalConsumptionTag", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.maasConsumptionTag)) {
+            request.maasConsumptionTagShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.maasConsumptionTag, "MaasConsumptionTag", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessRelationType)) {
+            query.put("BusinessRelationType", request.businessRelationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cashBalanceMax)) {
+            query.put("CashBalanceMax", request.cashBalanceMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cashBalanceMin)) {
+            query.put("CashBalanceMin", request.cashBalanceMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerAccount)) {
+            query.put("CustomerAccount", request.customerAccount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerClassification)) {
+            query.put("CustomerClassification", request.customerClassification);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerPk)) {
+            query.put("CustomerPk", request.customerPk);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerRebateType)) {
+            query.put("CustomerRebateType", request.customerRebateType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.globalConsumptionTagShrink)) {
+            query.put("GlobalConsumptionTag", request.globalConsumptionTagShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.isNewCustomer)) {
+            query.put("IsNewCustomer", request.isNewCustomer);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maasConsumptionTagShrink)) {
+            query.put("MaasConsumptionTag", request.maasConsumptionTagShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maasLibraryType)) {
+            query.put("MaasLibraryType", request.maasLibraryType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            query.put("PageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paymentNotificationStatus)) {
+            query.put("PaymentNotificationStatus", request.paymentNotificationStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pendingInvoiceAmountMax)) {
+            query.put("PendingInvoiceAmountMax", request.pendingInvoiceAmountMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pendingInvoiceAmountMin)) {
+            query.put("PendingInvoiceAmountMin", request.pendingInvoiceAmountMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.planReleaseDateEnd)) {
+            query.put("PlanReleaseDateEnd", request.planReleaseDateEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.planReleaseDateStart)) {
+            query.put("PlanReleaseDateStart", request.planReleaseDateStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.planReleaseReason)) {
+            query.put("PlanReleaseReason", request.planReleaseReason);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.realName)) {
+            query.put("RealName", request.realName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportType)) {
+            query.put("ReportType", request.reportType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetCustomerList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetCustomerListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the customers associated with a partner.</p>
+     * 
+     * @param request GetCustomerListRequest
+     * @return GetCustomerListResponse
+     */
+    public GetCustomerListResponse getCustomerList(GetCustomerListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getCustomerListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries partner customer acquisition orders.</p>
      * 
      * @param tmpReq GetCustomerOrderListRequest
@@ -584,6 +810,106 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries a list of customer registration records by using paging.</p>
+     * 
+     * @param request GetCustomerReportListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetCustomerReportListResponse
+     */
+    public GetCustomerReportListResponse getCustomerReportListWithOptions(GetCustomerReportListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.applyType)) {
+            query.put("ApplyType", request.applyType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessRelationType)) {
+            query.put("BusinessRelationType", request.businessRelationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerAccount)) {
+            query.put("CustomerAccount", request.customerAccount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerPk)) {
+            query.put("CustomerPk", request.customerPk);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            query.put("PageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportInvalidTimeEnd)) {
+            query.put("ReportInvalidTimeEnd", request.reportInvalidTimeEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportInvalidTimeStart)) {
+            query.put("ReportInvalidTimeStart", request.reportInvalidTimeStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportName)) {
+            query.put("ReportName", request.reportName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportStatus)) {
+            query.put("ReportStatus", request.reportStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportTimeEnd)) {
+            query.put("ReportTimeEnd", request.reportTimeEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportTimeStart)) {
+            query.put("ReportTimeStart", request.reportTimeStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneType)) {
+            query.put("SceneType", request.sceneType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.submittedByAccount)) {
+            query.put("SubmittedByAccount", request.submittedByAccount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.submittedByName)) {
+            query.put("SubmittedByName", request.submittedByName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetCustomerReportList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetCustomerReportListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a list of customer registration records by using paging.</p>
+     * 
+     * @param request GetCustomerReportListRequest
+     * @return GetCustomerReportListResponse
+     */
+    public GetCustomerReportListResponse getCustomerReportList(GetCustomerReportListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getCustomerReportListWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Ensure that the current caller account is a T1 distribution partner. 
      * <notice>Available only on the international site.</notice></p>
@@ -657,6 +983,114 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetIntlCommissionDetailFileListResponse getIntlCommissionDetailFileList(GetIntlCommissionDetailFileListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getIntlCommissionDetailFileListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the list of released customers for a partner.</p>
+     * 
+     * @param request GetReleasedCustomerListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetReleasedCustomerListResponse
+     */
+    public GetReleasedCustomerListResponse getReleasedCustomerListWithOptions(GetReleasedCustomerListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.actualReleaseDateEnd)) {
+            query.put("ActualReleaseDateEnd", request.actualReleaseDateEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.actualReleaseDateStart)) {
+            query.put("ActualReleaseDateStart", request.actualReleaseDateStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.actualReleaseReason)) {
+            query.put("ActualReleaseReason", request.actualReleaseReason);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.businessRelationType)) {
+            query.put("BusinessRelationType", request.businessRelationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cashBalanceMax)) {
+            query.put("CashBalanceMax", request.cashBalanceMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cashBalanceMin)) {
+            query.put("CashBalanceMin", request.cashBalanceMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerAccount)) {
+            query.put("CustomerAccount", request.customerAccount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerClassification)) {
+            query.put("CustomerClassification", request.customerClassification);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerPk)) {
+            query.put("CustomerPk", request.customerPk);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerRebateType)) {
+            query.put("CustomerRebateType", request.customerRebateType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            query.put("PageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paymentNotificationStatus)) {
+            query.put("PaymentNotificationStatus", request.paymentNotificationStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pendingInvoiceAmountMax)) {
+            query.put("PendingInvoiceAmountMax", request.pendingInvoiceAmountMax);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pendingInvoiceAmountMin)) {
+            query.put("PendingInvoiceAmountMin", request.pendingInvoiceAmountMin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.realName)) {
+            query.put("RealName", request.realName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportType)) {
+            query.put("ReportType", request.reportType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetReleasedCustomerList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetReleasedCustomerListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the list of released customers for a partner.</p>
+     * 
+     * @param request GetReleasedCustomerListRequest
+     * @return GetReleasedCustomerListResponse
+     */
+    public GetReleasedCustomerListResponse getReleasedCustomerList(GetReleasedCustomerListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getReleasedCustomerListWithOptions(request, runtime);
     }
 
     /**
