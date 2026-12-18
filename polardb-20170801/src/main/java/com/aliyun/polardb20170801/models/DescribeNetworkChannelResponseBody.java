@@ -51,7 +51,20 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
         public String channelName;
 
         /**
-         * <p>The source instance name.</p>
+         * <p>The channel status. Valid values:</p>
+         * <ul>
+         * <li>Active: Available.</li>
+         * <li>NeedRebuild: The channel is currently unavailable and needs to be rebuilt. Solution: Call CreateNetworkChannel with the same name and set RebuildIfExists to true to rebuild the channel in place. If the channel cannot be rebuilt in place, delete the channel and recreate it with all parameters.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
+         */
+        @NameInMap("ChannelStatus")
+        public String channelStatus;
+
+        /**
+         * <p>The name of the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-*************</p>
@@ -60,7 +73,16 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
         public String DBClusterId;
 
         /**
-         * <p>The ID of the elastic network interfaces (ENIs) used by the reverse access link of the network channel. The network interface controller (NIC) is used for the connection.</p>
+         * <p>The ID of the reverse endpoint anchored by the reverse access link of the network channel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ep-2z********</p>
+         */
+        @NameInMap("EndpointId")
+        public String endpointId;
+
+        /**
+         * <p>The ID of the elastic network interface controller (NIC) used by the reverse access link of the network channel.</p>
          * 
          * <strong>example:</strong>
          * <p>eni-2z******</p>
@@ -87,7 +109,7 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The target instance name.</p>
+         * <p>The name of the target instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pc-*************</p>
@@ -144,12 +166,28 @@ public class DescribeNetworkChannelResponseBody extends TeaModel {
             return this.channelName;
         }
 
+        public DescribeNetworkChannelResponseBodyChannelInfos setChannelStatus(String channelStatus) {
+            this.channelStatus = channelStatus;
+            return this;
+        }
+        public String getChannelStatus() {
+            return this.channelStatus;
+        }
+
         public DescribeNetworkChannelResponseBodyChannelInfos setDBClusterId(String DBClusterId) {
             this.DBClusterId = DBClusterId;
             return this;
         }
         public String getDBClusterId() {
             return this.DBClusterId;
+        }
+
+        public DescribeNetworkChannelResponseBodyChannelInfos setEndpointId(String endpointId) {
+            this.endpointId = endpointId;
+            return this;
+        }
+        public String getEndpointId() {
+            return this.endpointId;
         }
 
         public DescribeNetworkChannelResponseBodyChannelInfos setEniId(String eniId) {

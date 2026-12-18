@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBProxyPerformanceRequest extends TeaModel {
     /**
-     * <p>The ID of cluster.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the endpoint.</p>
+     * <p>The ID of the PolarProxy endpoint. You can query cluster endpoints and custom endpoints, but not primary endpoints. If you do not specify this parameter, the cluster endpoint is queried by default.</p>
      * 
      * <strong>example:</strong>
      * <p>pe-****************</p>
@@ -24,7 +24,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String DBEndpointId;
 
     /**
-     * <p>The ID of the node in the cluster. This parameter can be used to query the performance metrics of PolarProxy on different nodes. The following metrics are supported: PolarProxy_DBConns, PolarProxy_DBQps, and PolarProxy_DBActionOps.</p>
+     * <p>The ID of the database node. This parameter is used to query the metrics of PolarProxy on different database nodes. Supported metrics include PolarProxy_DBConns, PolarProxy_DBQps, and PolarProxy_DBActionOps.</p>
      * 
      * <strong>example:</strong>
      * <p>pi-****************</p>
@@ -33,7 +33,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String DBNodeId;
 
     /**
-     * <p>The end of the time range to query. Specify the time in the <code>yyyy-MM-ddTHH:mmZ</code> format. The time must be in UTC.</p>
+     * <p>The end time of the query. Specify the time in the <code>yyyy-MM-ddTHH:mmZ</code> format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,16 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The interval at which performance data is collected. Valid values: 5, 30, 60, 600, 1800, 3600, 86400, in seconds.</p>
+     * <p>The data granularity. Valid values:</p>
+     * <ul>
+     * <li>5</li>
+     * <li>30</li>
+     * <li>60</li>
+     * <li>600</li>
+     * <li>1800</li>
+     * <li>3600</li>
+     * <li>86400</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -52,7 +61,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String interval;
 
     /**
-     * <p>The performance metrics that you want to query. Separate multiple indicators with commas (,). For more information, see <a href="https://help.aliyun.com/document_detail/141787.html">Performance parameters</a>.</p>
+     * <p>The performance metrics to query. Separate multiple values with commas (,). For more information about the parameters, see <a href="https://help.aliyun.com/document_detail/141787.html">Performance metrics</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +71,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String key;
 
     /**
-     * <p>The beginning of the time range to query. Specify the time in the <code>yyyy-MM-ddTHH:mmZ</code> format. The time must be in UTC.</p>
+     * <p>The start time of the query. Specify the time in the <code>yyyy-MM-ddTHH:mmZ</code> format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,7 +81,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>Special metric. Set the value to tair, which indicates the PolarTair architecture.</p>
+     * <p>The special metric. Currently, only tair (PolarTair architecture) is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>tair</p>
