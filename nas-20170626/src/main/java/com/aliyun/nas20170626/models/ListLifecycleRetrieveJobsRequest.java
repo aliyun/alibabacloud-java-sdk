@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListLifecycleRetrieveJobsRequest extends TeaModel {
     /**
-     * <p>The ID of the file system.</p>
+     * <p>The file system ID.</p>
      * 
      * <strong>example:</strong>
      * <p>31a8e4****</p>
@@ -53,11 +53,11 @@ public class ListLifecycleRetrieveJobsRequest extends TeaModel {
      * <p>The tiered storage type. Valid values:</p>
      * <ul>
      * <li>InfrequentAccess: IA storage class.</li>
-     * <li>Archive: Archive storage class.</li>
-     * </ul>
-     * <blockquote>
+     * <li>Archive: Archive storage class.<blockquote>
      * <p>If StorageType is not specified, data retrieval tasks of all storage types are returned.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>InfrequentAccess</p>

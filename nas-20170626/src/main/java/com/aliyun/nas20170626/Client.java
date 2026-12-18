@@ -899,7 +899,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only general-purpose NAS file systems support this feature.</p>
+     * <p>Only General-purpose NAS file systems support this feature.</p>
      * 
      * <b>summary</b> : 
      * <p>Cancels a data retrieval task that is in the active state.</p>
@@ -938,7 +938,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only general-purpose NAS file systems support this feature.</p>
+     * <p>Only General-purpose NAS file systems support this feature.</p>
      * 
      * <b>summary</b> : 
      * <p>Cancels a data retrieval task that is in the active state.</p>
@@ -4161,6 +4161,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteLifecyclePolicyResponse deleteLifecyclePolicy(DeleteLifecyclePolicyRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteLifecyclePolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a data retrieval task.</p>
+     * 
+     * @param request DeleteLifecycleRetrieveJobRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteLifecycleRetrieveJobResponse
+     */
+    public DeleteLifecycleRetrieveJobResponse deleteLifecycleRetrieveJobWithOptions(DeleteLifecycleRetrieveJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fileSystemId)) {
+            query.put("FileSystemId", request.fileSystemId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteLifecycleRetrieveJob"),
+            new TeaPair("version", "2017-06-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteLifecycleRetrieveJobResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a data retrieval task.</p>
+     * 
+     * @param request DeleteLifecycleRetrieveJobRequest
+     * @return DeleteLifecycleRetrieveJobResponse
+     */
+    public DeleteLifecycleRetrieveJobResponse deleteLifecycleRetrieveJob(DeleteLifecycleRetrieveJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteLifecycleRetrieveJobWithOptions(request, runtime);
     }
 
     /**
@@ -7798,7 +7846,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Only General-purpose NAS file systems support this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of created data retrieval tasks.</p>
+     * <p>Queries a list of created data retrieval tasks.</p>
      * 
      * @param request ListLifecycleRetrieveJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7849,7 +7897,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Only General-purpose NAS file systems support this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of created data retrieval tasks.</p>
+     * <p>Queries a list of created data retrieval tasks.</p>
      * 
      * @param request ListLifecycleRetrieveJobsRequest
      * @return ListLifecycleRetrieveJobsResponse
@@ -10126,7 +10174,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the specified resource tags.</p>
+     * <p>Deletes the tags of a specified resource.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10170,7 +10218,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the specified resource tags.</p>
+     * <p>Deletes the tags of a specified resource.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse

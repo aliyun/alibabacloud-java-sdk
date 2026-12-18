@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelLifecycleRetrieveJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>BC7C825C-5F65-4B56-BEF6-98C56C7C****</p>

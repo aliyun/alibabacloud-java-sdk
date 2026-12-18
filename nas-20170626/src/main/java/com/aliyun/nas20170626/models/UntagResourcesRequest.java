@@ -5,13 +5,10 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the target file system.</p>
-     * <p>This parameter takes effect only when TagKey.N is empty.</p>
-     * <p>Valid values:</p>
+     * <p>Specifies whether to unbind all tags from the target file system. This parameter takes effect only when TagKey.N is empty. Valid values:</p>
      * <ul>
-     * <li>true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.</li>
-     * <li>false: Does not execute the operation and directly returns a success response.
-     * Default value: false.</li>
+     * <li>true: Unbinds all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.</li>
+     * <li>false (default): Does not execute the operation and directly returns a success response.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,8 +18,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The list of resource IDs.</p>
-     * <p>The ID of the target resource. Valid values of N: 1 to 50.</p>
+     * <p>The list of resource IDs. The value of N ranges from 1 to 50.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,8 +28,7 @@ public class UntagResourcesRequest extends TeaModel {
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The resource type.</p>
-     * <p>Valid values:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
      * <li>filesystem: file system.</li>
      * <li>accesspoint: access point.</li>
@@ -50,7 +45,7 @@ public class UntagResourcesRequest extends TeaModel {
      * <p>The list of tag keys of the resource. You can specify up to 20 tag keys.</p>
      * 
      * <strong>example:</strong>
-     * <p>nastest</p>
+     * <p>[&quot;nastest&quot;]</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;
