@@ -58,7 +58,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The match rule of the route.</p>
+     * <p>The match rules of the route.</p>
      */
     @NameInMap("match")
     public HttpRouteMatch match;
@@ -226,7 +226,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The service protocol. Valid values:</p>
+         * <p>The Terms of Service. Valid values:</p>
          * <ul>
          * <li>HTTP.</li>
          * <li>HTTPS.</li>
@@ -363,10 +363,10 @@ public class CreateHttpApiRouteRequest extends TeaModel {
 
     public static class CreateHttpApiRouteRequestBackendConfig extends TeaModel {
         /**
-         * <p>The backend service scenario. Valid values:</p>
+         * <p>The backend service scenario.</p>
          * <ul>
          * <li>SingleService: Single service.</li>
-         * <li>MultiServiceByRatio: Canary release of multiple services by ratio.</li>
+         * <li>MultiServiceByRatio: Canary release for multiple services by ratio.</li>
          * <li>Mock: Mock service.</li>
          * <li>Redirect: Redirect service.</li>
          * </ul>
@@ -451,7 +451,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
         public Boolean mcpStatisticsEnable;
 
         /**
-         * <p>The service protocol. Valid values:</p>
+         * <p>The Terms of Service. Valid values:</p>
          * <ul>
          * <li>TCP.</li>
          * <li>HTTP.</li>

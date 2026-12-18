@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSourceRequest extends TeaModel {
     /**
-     * <p>The gateway ID. Note: This parameter is required. If it is not provided, the API returns a 400 InvalidParameter.IsEmpty error.</p>
+     * <p>The gateway ID. Note: This parameter is required. If you do not provide this parameter, the API returns a 400 InvalidParameter.IsEmpty error.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cq7l5s5lhtgi6q***</p>
@@ -26,7 +26,7 @@ public class CreateSourceRequest extends TeaModel {
     public CreateSourceRequestNacosSourceConfig nacosSourceConfig;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group to which the source belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-xxx</p>
@@ -94,7 +94,7 @@ public class CreateSourceRequest extends TeaModel {
 
     public static class CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules extends TeaModel {
         /**
-         * <p>The rule description.</p>
+         * <p>The description of the security group authorization rule.</p>
          * 
          * <strong>example:</strong>
          * <p>Staging gateway access security group</p>
@@ -103,7 +103,7 @@ public class CreateSourceRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The list of port ranges.</p>
+         * <p>The list of port ranges for the security group rule.</p>
          */
         @NameInMap("portRanges")
         public java.util.List<String> portRanges;

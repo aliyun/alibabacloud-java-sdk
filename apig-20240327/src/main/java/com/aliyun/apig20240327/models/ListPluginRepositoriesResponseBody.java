@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPluginRepositoriesResponseBody extends TeaModel {
     /**
-     * <p>The response status code.</p>
+     * <p>The response status code. The value Ok is returned if the request succeeds.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class ListPluginRepositoriesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The list of Codeup organizations and repositories.</p>
      */
     @NameInMap("data")
     public java.util.List<ListPluginRepositoriesResponseBodyData> data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The response message that describes the result of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class ListPluginRepositoriesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request ID used to track this API call.</p>
      * 
      * <strong>example:</strong>
      * <p>019FCA83-0416-588D-9763-2474980495F1</p>
@@ -76,7 +76,7 @@ public class ListPluginRepositoriesResponseBody extends TeaModel {
 
     public static class ListPluginRepositoriesResponseBodyDataRepositories extends TeaModel {
         /**
-         * <p>The Codeup repository ID, which is a numeric string.</p>
+         * <p>The Codeup repository ID, represented as a numeric string.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678</p>
@@ -85,7 +85,7 @@ public class ListPluginRepositoriesResponseBody extends TeaModel {
         public String repositoryId;
 
         /**
-         * <p>The repository name.</p>
+         * <p>The Codeup repository name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-custom-plugin</p>
@@ -127,7 +127,7 @@ public class ListPluginRepositoriesResponseBody extends TeaModel {
         public String organizationId;
 
         /**
-         * <p>The organization name.</p>
+         * <p>The Codeup organization name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-org</p>
@@ -136,7 +136,7 @@ public class ListPluginRepositoriesResponseBody extends TeaModel {
         public String organizationName;
 
         /**
-         * <p>The list of repositories under the organization.</p>
+         * <p>The repositories under the organization.</p>
          */
         @NameInMap("repositories")
         public java.util.List<ListPluginRepositoriesResponseBodyDataRepositories> repositories;

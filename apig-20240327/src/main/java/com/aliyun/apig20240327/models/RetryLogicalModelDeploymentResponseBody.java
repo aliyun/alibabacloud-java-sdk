@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetryLogicalModelDeploymentResponseBody extends TeaModel {
     /**
-     * <p>The response status code. Returns Ok upon success and a specific business error code upon failure.</p>
+     * <p>The response status code. Returns Ok on success and a specific business error code on failure.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -76,7 +76,7 @@ public class RetryLogicalModelDeploymentResponseBody extends TeaModel {
 
     public static class RetryLogicalModelDeploymentResponseBodyDataTargets extends TeaModel {
         /**
-         * <p>The semantic version of the target configuration. This version is used only for delivery recovery and does not record the API release time.</p>
+         * <p>The semantic version of the target configuration. It is used only for delivery recovery and does not record the API release time.</p>
          * 
          * <strong>example:</strong>
          * <p>7e4f52a9b0c34d16a268e913f5c2087b</p>
@@ -85,7 +85,7 @@ public class RetryLogicalModelDeploymentResponseBody extends TeaModel {
         public String configRevision;
 
         /**
-         * <p>The associated configuration environment.</p>
+         * <p>The related configuration environment.</p>
          * 
          * <strong>example:</strong>
          * <p>env-d00000000000000000000</p>
@@ -103,7 +103,7 @@ public class RetryLogicalModelDeploymentResponseBody extends TeaModel {
         public String error;
 
         /**
-         * <p>The associated API configuration target.</p>
+         * <p>The related API configuration target.</p>
          * 
          * <strong>example:</strong>
          * <p>api-d00000000000000000000</p>
@@ -121,7 +121,7 @@ public class RetryLogicalModelDeploymentResponseBody extends TeaModel {
         public java.util.Map<String, ?> stages;
 
         /**
-         * <p>The status of the configuration target.</p>
+         * <p>The configuration target status.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>

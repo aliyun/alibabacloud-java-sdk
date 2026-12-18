@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
     /**
-     * <p>The business response code.</p>
+     * <p>The business response code. Ok is returned when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,7 +14,7 @@ public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The query result.</p>
+     * <p>The query result that contains the WebSocket usage records for the current period.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
     public GetGatewayWebsocketUsageResponseBodyData data;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error message. It can be omitted if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>The specified gateway does not exist.</p>
@@ -32,7 +32,7 @@ public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D0A6A1A0-8793-4C10-AB1A-2C03E770A912</p>
@@ -79,7 +79,7 @@ public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
 
     public static class GetGatewayWebsocketUsageResponseBodyData extends TeaModel {
         /**
-         * <p>The data basis.</p>
+         * <p>The statistical basis for the usage data, such as redis_period.</p>
          * 
          * <strong>example:</strong>
          * <p>redis_period</p>
@@ -88,7 +88,7 @@ public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
         public String basis;
 
         /**
-         * <p>Indicates whether there is a next page.</p>
+         * <p>Indicates whether a next page of data exists.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -97,7 +97,7 @@ public class GetGatewayWebsocketUsageResponseBody extends TeaModel {
         public Boolean hasMore;
 
         /**
-         * <p>The cycle usage.</p>
+         * <p>The list of WebSocket usage records within the current metering period.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>

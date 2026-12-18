@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetHttpApiResponseBody extends TeaModel {
     /**
-     * <p>The response status code.</p>
+     * <p>The response status code. Ok is returned if the request succeeds.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,13 +14,13 @@ public class GetHttpApiResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The API information.</p>
+     * <p>The details of the HTTP API.</p>
      */
     @NameInMap("data")
     public HttpApiApiInfo data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The response message that indicates the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class GetHttpApiResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request ID used to track the call.</p>
      * 
      * <strong>example:</strong>
      * <p>8FA9BB94-915B-5299-A694-49FCC7F5DD00</p>

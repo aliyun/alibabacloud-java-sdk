@@ -29,7 +29,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>A28C95D0-073A-4E5E-A601-82283F4DB922</p>
@@ -144,7 +144,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String deployStatus;
 
         /**
-         * <p>The ID of the environment where the route resides. This field is not returned when Kind is GatewayRoute.</p>
+         * <p>The ID of the environment where the route resides. This field is not returned when kind is GatewayRoute.</p>
          * 
          * <strong>example:</strong>
          * <p>env-xxx</p>
@@ -153,7 +153,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String environmentId;
 
         /**
-         * <p>The ID of the HTTP API to which the route belongs. This field is not returned when Kind is GatewayRoute.</p>
+         * <p>The ID of the HTTP API to which the route belongs. This field is not returned when kind is GatewayRoute.</p>
          * 
          * <strong>example:</strong>
          * <p>api-xxx</p>
@@ -162,7 +162,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String httpApiId;
 
         /**
-         * <p>The type of the route. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.</p>
+         * <p>The route type. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.</p>
          * 
          * <strong>example:</strong>
          * <p>GatewayRoute</p>
@@ -171,7 +171,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String kind;
 
         /**
-         * <p>The name of the route.</p>
+         * <p>The name of the affected route.</p>
          * 
          * <strong>example:</strong>
          * <p>httpbin</p>
@@ -180,7 +180,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the route.</p>
+         * <p>The ID of the affected route or HTTP API published route. The specific type is indicated by the kind field.</p>
          * 
          * <strong>example:</strong>
          * <p>gr-dc000000000000000001</p>
@@ -259,7 +259,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
 
     public static class ForceDeleteSourceResponseBodyDataServicesPorts extends TeaModel {
         /**
-         * <p>The name of the port.</p>
+         * <p>The name of the service port, such as http.</p>
          * 
          * <strong>example:</strong>
          * <p>http</p>
@@ -268,7 +268,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The service port.</p>
+         * <p>The port number listened to by the service.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -336,19 +336,19 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The list of service ports.</p>
+         * <p>The list of ports listened to by the service.</p>
          */
         @NameInMap("ports")
         public java.util.List<ForceDeleteSourceResponseBodyDataServicesPorts> ports;
 
         /**
-         * <p>Indicates whether a reference to the target source has been recorded. A value of false indicates that the service may be affected.</p>
+         * <p>Indicates whether a reference to the target source is recorded. A value of false indicates that the service may be affected.</p>
          */
         @NameInMap("referencesSource")
         public Boolean referencesSource;
 
         /**
-         * <p>The ID of the gateway service.</p>
+         * <p>The ID of the gateway service, which corresponds to the affected service to be verified.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-dc000000000000000001</p>
@@ -464,7 +464,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
 
     public static class ForceDeleteSourceResponseBodyData extends TeaModel {
         /**
-         * <p>The business reason that blocks a force delete. The confirmation token is not returned when a blocker exists.</p>
+         * <p>The business reason that prevents a force delete. The confirmation token is not returned when a blocker exists.</p>
          * 
          * <strong>example:</strong>
          * <p>LastMountedACKSource</p>
@@ -473,7 +473,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String blocker;
 
         /**
-         * <p>The short-term confirmation token for the user, source, and impact list.</p>
+         * <p>The short-lived confirmation token for the user, source, and impact list.</p>
          * 
          * <strong>example:</strong>
          * <p>Zm9yY2UgZGVsZXRlIGRvY3VtZW50YXRpb24gdG9rZW4</p>
@@ -482,7 +482,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public String confirmationToken;
 
         /**
-         * <p>The other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.</p>
+         * <p>Other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;sourceId&quot;:&quot;src-dc000000000000000002&quot;,&quot;name&quot;:&quot;ack-source-b&quot;,&quot;clusterId&quot;:&quot;c00000000000000000000000000000002&quot;}]</p>
@@ -491,7 +491,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public java.util.List<ForceDeleteSourceResponseBodyDataRemainingSources> remainingSources;
 
         /**
-         * <p>The routes or HTTP API deployment environments that reference the affected services, including saved or deployed backend references. serviceIds lists the IDs of the associated affected services.</p>
+         * <p>The routes or HTTP API publishing environments that reference the affected services, including saved or published backend references. The serviceIds field lists the IDs of the associated affected services.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;routeId&quot;:&quot;gr-dc000000000000000001&quot;,&quot;name&quot;:&quot;httpbin&quot;,&quot;kind&quot;:&quot;GatewayRoute&quot;,&quot;serviceIds&quot;:[&quot;svc-dc000000000000000001&quot;]}]</p>
@@ -500,7 +500,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public java.util.List<ForceDeleteSourceResponseBodyDataRoutes> routes;
 
         /**
-         * <p>The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services in the same gateway that may be affected. referencesSource indicates whether a reference to the target source has been recorded.</p>
+         * <p>The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services that may be affected in the same gateway. The referencesSource field indicates whether a reference to the target source is recorded.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;serviceId&quot;:&quot;svc-dc000000000000000001&quot;,&quot;name&quot;:&quot;httpbin&quot;,&quot;namespace&quot;:&quot;default&quot;,&quot;ports&quot;:[{&quot;name&quot;:&quot;http&quot;,&quot;port&quot;:80,&quot;protocol&quot;:&quot;HTTP&quot;}],&quot;referencesSource&quot;:true}]</p>
@@ -515,7 +515,7 @@ public class ForceDeleteSourceResponseBody extends TeaModel {
         public ForceDeleteSourceResponseBodyDataSource source;
 
         /**
-         * <p>The traffic interruption risks and items that you need to verify.</p>
+         * <p>The traffic interruption risks and the items to be verified by the user.</p>
          * 
          * <strong>example:</strong>
          * <p>The gateway services and routes will be retained. Verify the remaining ACK clusters provide Services with the same names, namespaces, and ports and have available backends. Affected routes may lose traffic or return 503.</p>

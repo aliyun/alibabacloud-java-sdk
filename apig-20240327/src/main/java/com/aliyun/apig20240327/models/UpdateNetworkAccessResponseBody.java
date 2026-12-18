@@ -14,6 +14,12 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
     public String code;
 
     /**
+     * <p>The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the summary status is Succeeded to confirm completion. The original response is retained for common gateways.</p>
+     */
+    @NameInMap("data")
+    public UpdateNetworkAccessResponseBodyData data;
+
+    /**
      * <p>The response message.</p>
      * 
      * <strong>example:</strong>
@@ -44,6 +50,14 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
         return this.code;
     }
 
+    public UpdateNetworkAccessResponseBody setData(UpdateNetworkAccessResponseBodyData data) {
+        this.data = data;
+        return this;
+    }
+    public UpdateNetworkAccessResponseBodyData getData() {
+        return this.data;
+    }
+
     public UpdateNetworkAccessResponseBody setMessage(String message) {
         this.message = message;
         return this;
@@ -58,6 +72,25 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public static class UpdateNetworkAccessResponseBodyData extends TeaModel {
+        @NameInMap("networkAccessOperation")
+        public GatewayNetworkAccessOperation networkAccessOperation;
+
+        public static UpdateNetworkAccessResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
+            UpdateNetworkAccessResponseBodyData self = new UpdateNetworkAccessResponseBodyData();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateNetworkAccessResponseBodyData setNetworkAccessOperation(GatewayNetworkAccessOperation networkAccessOperation) {
+            this.networkAccessOperation = networkAccessOperation;
+            return this;
+        }
+        public GatewayNetworkAccessOperation getNetworkAccessOperation() {
+            return this.networkAccessOperation;
+        }
+
     }
 
 }

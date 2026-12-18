@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSourcesRequest extends TeaModel {
     /**
-     * <p>The gateway ID.</p>
+     * <p>The ID of the gateway used to query the list of sources under the gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cpv4sqdl****</p>
@@ -32,16 +32,16 @@ public class ListSourcesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the resource group used for filtering and RAM authentication.</p>
+     * <p>The ID of the resource group used for filtering. This parameter is also used for RAM authentication.</p>
      * 
      * <strong>example:</strong>
-     * <p>rg-xxxx</p>
+     * <p>rg-aekzq6bzz5uyg2q</p>
      */
     @NameInMap("resourceGroupId")
     public String resourceGroupId;
 
     /**
-     * <p>The source type.</p>
+     * <p>The source type used for querying.</p>
      * 
      * <strong>example:</strong>
      * <p>MSE_NACOS</p>

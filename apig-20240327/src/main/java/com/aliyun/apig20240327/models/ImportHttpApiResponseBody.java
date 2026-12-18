@@ -79,7 +79,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Incorrect data structure definition</p>
+         * <p>The data structure definition is incorrect</p>
          */
         @NameInMap("errorMessage")
         public String errorMessage;
@@ -387,7 +387,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
 
     public static class ImportHttpApiResponseBodyDataDryRunInfo extends TeaModel {
         /**
-         * <p>The error messages. If this field is not empty, the API cannot be imported successfully.</p>
+         * <p>The error messages. If the error messages are not empty, the API cannot be imported successfully.</p>
          */
         @NameInMap("errorMessages")
         public java.util.List<String> errorMessages;
@@ -444,7 +444,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
         public java.util.List<ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes> successRoutes;
 
         /**
-         * <p>The warning messages. If this field is not empty, some operations or data structures may fail to import.</p>
+         * <p>The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.</p>
          */
         @NameInMap("warningMessages")
         public java.util.List<String> warningMessages;
@@ -538,7 +538,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
 
     public static class ImportHttpApiResponseBodyData extends TeaModel {
         /**
-         * <p>The dry run results.</p>
+         * <p>The dry run result.</p>
          */
         @NameInMap("dryRunInfo")
         public ImportHttpApiResponseBodyDataDryRunInfo dryRunInfo;

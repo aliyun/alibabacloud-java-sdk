@@ -20,7 +20,7 @@ public class HttpRoute extends TeaModel {
     public String builtin;
 
     /**
-     * <p>The creation time, in milliseconds.</p>
+     * <p>The creation time. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1726649310593</p>
@@ -47,13 +47,13 @@ public class HttpRoute extends TeaModel {
     public String description;
 
     /**
-     * <p>The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.</p>
+     * <p>The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.</p>
      */
     @NameInMap("dfpConfig")
     public HttpRouteDfpConfig dfpConfig;
 
     /**
-     * <p>The domain name information list.</p>
+     * <p>The list of domain name information.</p>
      */
     @NameInMap("domainInfos")
     public java.util.List<HttpRouteDomainInfos> domainInfos;
@@ -71,7 +71,7 @@ public class HttpRoute extends TeaModel {
     public java.util.Map<String, String> gatewayStatus;
 
     /**
-     * <p>The route matching rules.</p>
+     * <p>The matching rules for the route.</p>
      */
     @NameInMap("match")
     public HttpRouteMatch match;
@@ -92,6 +92,21 @@ public class HttpRoute extends TeaModel {
     public String name;
 
     /**
+     * <p>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.</p>
+     */
+    @NameInMap("policyConfigs")
+    public java.util.List<HttpApiPolicyConfigs> policyConfigs;
+
+    /**
+     * <p>The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</p>
+     */
+    @NameInMap("policyRevision")
+    public String policyRevision;
+
+    /**
      * <p>The HTTP API route ID.</p>
      * 
      * <strong>example:</strong>
@@ -101,7 +116,7 @@ public class HttpRoute extends TeaModel {
     public String routeId;
 
     /**
-     * <p>The update time, in milliseconds.</p>
+     * <p>The update time. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1726819895636</p>
@@ -208,6 +223,22 @@ public class HttpRoute extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public HttpRoute setPolicyConfigs(java.util.List<HttpApiPolicyConfigs> policyConfigs) {
+        this.policyConfigs = policyConfigs;
+        return this;
+    }
+    public java.util.List<HttpApiPolicyConfigs> getPolicyConfigs() {
+        return this.policyConfigs;
+    }
+
+    public HttpRoute setPolicyRevision(String policyRevision) {
+        this.policyRevision = policyRevision;
+        return this;
+    }
+    public String getPolicyRevision() {
+        return this.policyRevision;
     }
 
     public HttpRoute setRouteId(String routeId) {
@@ -480,10 +511,19 @@ public class HttpRoute extends TeaModel {
         public String name;
 
         /**
-         * <p>The list of default second-level domain names of the environment.</p>
+         * <p>The list of default second-level domain names for the environment.</p>
          */
         @NameInMap("subDomains")
         public java.util.List<HttpRouteEnvironmentInfoSubDomains> subDomains;
+
+        /**
+         * <p>Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("subDomainsPublished")
+        public Boolean subDomainsPublished;
 
         public static HttpRouteEnvironmentInfo build(java.util.Map<String, ?> map) throws Exception {
             HttpRouteEnvironmentInfo self = new HttpRouteEnvironmentInfo();
@@ -528,6 +568,14 @@ public class HttpRoute extends TeaModel {
         }
         public java.util.List<HttpRouteEnvironmentInfoSubDomains> getSubDomains() {
             return this.subDomains;
+        }
+
+        public HttpRouteEnvironmentInfo setSubDomainsPublished(Boolean subDomainsPublished) {
+            this.subDomainsPublished = subDomainsPublished;
+            return this;
+        }
+        public Boolean getSubDomainsPublished() {
+            return this.subDomainsPublished;
         }
 
     }

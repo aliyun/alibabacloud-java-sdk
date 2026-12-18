@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHttpApiRoutesRequest extends TeaModel {
     /**
-     * <p>The backend service name. You can use this service name to filter routing.</p>
+     * <p>The backend service name. You can filter routing based on this name.</p>
      * 
      * <strong>example:</strong>
      * <p>test-svc</p>
@@ -14,7 +14,7 @@ public class ListHttpApiRoutesRequest extends TeaModel {
     public String backendServiceName;
 
     /**
-     * <p>The ID of the consumer authorization rule used to filter the API list. The API list in the response includes only authorized APIs.</p>
+     * <p>The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.</p>
      * 
      * <strong>example:</strong>
      * <p>cas-xxx</p>
@@ -23,7 +23,7 @@ public class ListHttpApiRoutesRequest extends TeaModel {
     public String consumerAuthorizationRuleId;
 
     /**
-     * <p>The deployment statuses of the routes.</p>
+     * <p>The deployment status of the route.</p>
      * 
      * <strong>example:</strong>
      * <p>NotDeployed</p>
@@ -78,7 +78,7 @@ public class ListHttpApiRoutesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The keyword used to perform a fuzzy search by route name.</p>
+     * <p>The keyword used to perform a fuzzy match on the route name.</p>
      * 
      * <strong>example:</strong>
      * <p>item</p>
@@ -105,7 +105,7 @@ public class ListHttpApiRoutesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The keyword used to perform a fuzzy search by route path.</p>
+     * <p>The keyword used to perform a fuzzy match on the route path.</p>
      * 
      * <strong>example:</strong>
      * <p>/v1</p>
@@ -123,7 +123,7 @@ public class ListHttpApiRoutesRequest extends TeaModel {
     public Boolean withAuthPolicyInfo;
 
     /**
-     * <p>Specifies whether to include the authorization rules of a specified consumer ID in each route entry in the response.</p>
+     * <p>Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>cs-xxx</p>
@@ -132,7 +132,7 @@ public class ListHttpApiRoutesRequest extends TeaModel {
     public String withConsumerInfoById;
 
     /**
-     * <p>Specifies whether to include the mount information of a specified plug-in ID in each route entry in the response.</p>
+     * <p>Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-xxx</p>

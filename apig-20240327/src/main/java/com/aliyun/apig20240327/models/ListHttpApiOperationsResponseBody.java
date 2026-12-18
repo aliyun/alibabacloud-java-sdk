@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHttpApiOperationsResponseBody extends TeaModel {
     /**
-     * <p>The response status code.</p>
+     * <p>The response status code. Ok is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,13 +14,13 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The API list.</p>
+     * <p>The list of API operations, including pagination information and API operation entries.</p>
      */
     @NameInMap("data")
     public ListHttpApiOperationsResponseBodyData data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The response message, which describes the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request ID, which is used to track the call.</p>
      * 
      * <strong>example:</strong>
      * <p>585657D2-1C20-5B8A-AF17-D727C6490BE4</p>
@@ -76,13 +76,13 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
 
     public static class ListHttpApiOperationsResponseBodyData extends TeaModel {
         /**
-         * <p>The API list.</p>
+         * <p>The list of API operations on the current page.</p>
          */
         @NameInMap("items")
         public java.util.List<HttpApiOperationInfo> items;
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -91,7 +91,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The page size.</p>
+         * <p>The number of API operations returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -100,7 +100,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total count.</p>
+         * <p>The total number of API operations that meet the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

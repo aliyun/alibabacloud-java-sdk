@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateHttpApiRouteRequest extends TeaModel {
     /**
-     * <p>The backend service configuration of the route.</p>
+     * <p>The backend service configurations of the route.</p>
      */
     @NameInMap("backendConfig")
     public UpdateHttpApiRouteRequestBackendConfig backendConfig;
 
     /**
-     * <p>The route description.</p>
+     * <p>The description of the route.</p>
      * 
      * <strong>example:</strong>
      * <p>Product center service route</p>
@@ -20,19 +20,19 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The current ExtProc service selection for fixed DFP routes. Only edit mounted routes. It cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.</p>
+     * <p>The current ExtProc service selection for fixed DFP routes. Only mounted routes can be edited. This parameter cannot be submitted together with backendConfig, mcpRouteConfig, or policyConfigs.</p>
      */
     @NameInMap("dfpConfig")
     public UpdateHttpApiRouteRequestDfpConfig dfpConfig;
 
     /**
-     * <p>The list of domain name IDs.</p>
+     * <p>The list of domain name IDs bound to the route.</p>
      */
     @NameInMap("domainIds")
     public java.util.List<String> domainIds;
 
     /**
-     * <p>The environment ID.</p>
+     * <p>The deprecated ID of the release environment. Use gatewayId to verify or maintain route ownership. This parameter is retained for compatibility with legacy calls. If only the environment ID is specified and it belongs to another gateway, the historical explicit rebinding semantics are still applied.</p>
      * 
      * <strong>example:</strong>
      * <p>env-cquqsollhtgid***</p>
@@ -42,7 +42,16 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
     public String environmentId;
 
     /**
-     * <p>The gateway ID. Used to replace the deprecated environment ID to verify the gateway to which the route belongs. The request is rejected if it does not match the gateway of the route record. If the environment ID is omitted, the route ownership remains unchanged.</p>
+     * <p>The conditional update version of the route policy. This parameter is optional. If it is not specified, compatibility with legacy calls is maintained. If you specify the policyRevision returned by GetHttpApiRoute and the policy has changed, Conflict.RoutePolicyChanged is returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</p>
+     */
+    @NameInMap("expectedPolicyRevision")
+    public String expectedPolicyRevision;
+
+    /**
+     * <p>The ID of the gateway. This parameter replaces the deprecated environment ID to verify the gateway to which the route belongs. If the gateway ID does not match the gateway to which the route record belongs, the request is rejected. If the environment ID is omitted, the route ownership remains unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-xxx</p>
@@ -51,7 +60,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The route match rule.</p>
+     * <p>The match rules of the route.</p>
      */
     @NameInMap("match")
     public HttpRouteMatch match;
@@ -63,7 +72,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
     public UpdateHttpApiRouteRequestMcpRouteConfig mcpRouteConfig;
 
     /**
-     * <p>The route-level policy configuration.</p>
+     * <p>The route-level policy configurations.</p>
      */
     @NameInMap("policyConfigs")
     public java.util.List<HttpApiPolicyConfigs> policyConfigs;
@@ -114,6 +123,14 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         return this.environmentId;
     }
 
+    public UpdateHttpApiRouteRequest setExpectedPolicyRevision(String expectedPolicyRevision) {
+        this.expectedPolicyRevision = expectedPolicyRevision;
+        return this;
+    }
+    public String getExpectedPolicyRevision() {
+        return this.expectedPolicyRevision;
+    }
+
     public UpdateHttpApiRouteRequest setGatewayId(String gatewayId) {
         this.gatewayId = gatewayId;
         return this;
@@ -148,7 +165,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
 
     public static class UpdateHttpApiRouteRequestBackendConfigServices extends TeaModel {
         /**
-         * <p>The service group. Used for HTTP-to-Dubbo conversion scenarios.</p>
+         * <p>The group of the service. This is used for HTTP-to-Dubbo conversion scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT_GROUP</p>
@@ -157,7 +174,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public String groupName;
 
         /**
-         * <p>The HTTP-to-Dubbo protocol conversion configuration. Only supports SingleService MSE_NACOS DUBBO backends for HTTP APIs.</p>
+         * <p>The HTTP-to-Dubbo protocol conversion configuration. This is only supported for SingleService MSE_NACOS DUBBO backends of HTTP APIs.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dubboServiceName&quot;:&quot;com.alibaba.nacos.example.dubbo.service.DemoService&quot;,&quot;dubboServiceVersion&quot;:&quot;1.0.0&quot;,&quot;dubboServiceGroup&quot;:&quot;DEV&quot;,&quot;methodMapList&quot;:[{&quot;dubboMethodName&quot;:&quot;sayName&quot;,&quot;httpMethod&quot;:&quot;ALL_GET&quot;,&quot;methodPath&quot;:&quot;/dubbo/sayName&quot;,&quot;passThroughAllHeaders&quot;:&quot;PASS_ALL&quot;}]}</p>
@@ -166,7 +183,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public HttpDubboTranscoder httpDubboTranscoder;
 
         /**
-         * <p>The target model name. This field is shared by multiple existing model backend scenarios, and the specific routing or model rewriting semantics are determined by backendConfig.scene. It must be configured for the SemanticRouter scenario. If it is not configured for the AiAutoRouter scenario, the default model of the AI service is used.</p>
+         * <p>The name of the target model. This field is shared by multiple existing model backend scenarios. The specific routing or model rewriting semantics are determined by backendConfig.scene. This field is required for the SemanticRouter scenario. If this field is not specified for the AiAutoRouter scenario, the default model of the AI service is used.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-plus</p>
@@ -175,7 +192,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The service namespace. Used for HTTP-to-Dubbo conversion scenarios.</p>
+         * <p>The namespace of the service. This is used for HTTP-to-Dubbo conversion scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -193,7 +210,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The service protocol. Valid values:</p>
+         * <p>The service protocol:</p>
          * <ul>
          * <li>HTTP.</li>
          * <li>HTTPS.</li>
@@ -206,7 +223,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The service ID.</p>
+         * <p>The ID of the backend service.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-cr6pk4tlhtgm58e***</p>
@@ -215,7 +232,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public String serviceId;
 
         /**
-         * <p>The service source type. Use MSE_NACOS for HTTP-to-Dubbo conversion scenarios.</p>
+         * <p>The source type of the service. MSE_NACOS is used for HTTP-to-Dubbo conversion scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>MSE_NACOS</p>
@@ -224,7 +241,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The service version.</p>
+         * <p>The version of the backend service, such as v1.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -330,7 +347,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
 
     public static class UpdateHttpApiRouteRequestBackendConfig extends TeaModel {
         /**
-         * <p>The backend service scenario.</p>
+         * <p>The backend service scenario, such as SingleService.</p>
          * 
          * <strong>example:</strong>
          * <p>SingleService</p>
@@ -339,7 +356,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public String scene;
 
         /**
-         * <p>The list of backend services.</p>
+         * <p>The list of backend services for the route.</p>
          */
         @NameInMap("services")
         public java.util.List<UpdateHttpApiRouteRequestBackendConfigServices> services;
@@ -369,7 +386,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
 
     public static class UpdateHttpApiRouteRequestDfpConfig extends TeaModel {
         /**
-         * <p>The ExtProc service ID currently mounted to the route. It must match the existing service when updating a fixed DFP route. Service switching is not supported.</p>
+         * <p>The ID of the ExtProc service mounted to the current route. When you update a fixed DFP route, this value must be consistent with the existing service. Service switching is not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-cr8k0udlhtgt80sh7png</p>
@@ -412,7 +429,7 @@ public class UpdateHttpApiRouteRequest extends TeaModel {
         public Boolean mcpStatisticsEnable;
 
         /**
-         * <p>The MCP protocol.</p>
+         * <p>The MCP routing protocol, such as SSE.</p>
          * 
          * <strong>example:</strong>
          * <p>SSE</p>

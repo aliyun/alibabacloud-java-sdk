@@ -20,7 +20,7 @@ public class ImportHttpApiRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to perform a dry run. If this parameter is set to true, only the check is performed and no import operation is executed.</p>
+     * <p>Specifies whether to perform a dry run. If you set this parameter to true, the system only checks the Swagger definition and does not import the API.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -47,7 +47,7 @@ public class ImportHttpApiRequest extends TeaModel {
     public String mcpRouteId;
 
     /**
-     * <p>The name of the API to be imported. If you do not specify this parameter, the name is extracted from the API definition file. If an API with the same name and version configuration already exists, the existing API definition is updated based on the strategy parameter.</p>
+     * <p>The name of the API to be imported. If you do not specify this parameter, the name is extracted from the API definition file. If an API with the same name and versioning configuration already exists, the import operation updates the existing API definition based on the strategy parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>import-test</p>
@@ -65,7 +65,7 @@ public class ImportHttpApiRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The Base64-encoded API definition. Supports OAS 2.0 and OAS 3.0 specifications in YAML or JSON format. This parameter takes precedence over the specFileUrl parameter. If the file size exceeds 10 MB, use the specFileUrl parameter.</p>
+     * <p>The Base64-encoded API definition. OpenAPI 2.0 and OpenAPI 3.0 specifications in YAML and JSON formats are supported. This parameter has a higher priority than the specFileUrl parameter. If the file size exceeds 10 MB, use the specFileUrl parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>b3BlbmFwaTogMy4wLjAKaW5mbzoKICAgIHRpdGxlOiBkZW1vCiAgICBkZXNjcmlwdGlvbjogdGhpc2lzZGVtbwogICAgdmVyc2lvbjogIiIKcGF0aHM6CiAgICAvdXNlci97dXNlcklkfToKICAgICAgICBnZXQ6CiAgICAgICAgICAgIHN1bW1hcnk6IOiOt+WPlueUqOaIt+S/oeaBrwogICAgICAgICAgICBkZXNjcmlwdGlvbjog6I635Y+W55So5oi35L+h5oGvCiAgICAgICAgICAgIG9wZXJhdGlvbklkOiBHZXRVc2VySW5mbwogICAgICAgICAgICByZXNwb25zZXM6CiAgICAgICAgICAgICAgICAiMjAwIjoKICAgICAgICAgICAgICAgICAgICBkZXNjcmlwdGlvbjog5oiQ5YqfCiAgICAgICAgICAgICAgICAgICAgY29udGVudDoKICAgICAgICAgICAgICAgICAgICAgICAgYXBwbGljYXRpb24vanNvbjtjaGFyc2V0PXV0Zi04OgogICAgICAgICAgICAgICAgICAgICAgICAgICAgc2NoZW1hOiBudWxsCnNlcnZlcnM6CiAgICAtIHVybDogaHR0cDovL2FwaS5leGFtcGxlLmNvbS92MQo=</p>
@@ -74,7 +74,7 @@ public class ImportHttpApiRequest extends TeaModel {
     public String specContentBase64;
 
     /**
-     * <p>The download URL of the API definition file. The file must be downloadable over the Internet or by using an internal network download URL of OSS in the same region. The URL must have download permissions. For OSS file links that are not publicly readable, refer to References <a href="https://help.aliyun.com/document_detail/39607.html">Download objects by using presigned URLs</a> and provide a URL with download permissions. Currently, only API definition files stored in OSS are supported.</p>
+     * <p>The download URL of the API definition file. The file must be downloadable over the Internet or through the internal network of OSS in the same region. The URL must have download permissions. For OSS file links that are not publicly readable, see References <a href="https://help.aliyun.com/document_detail/39607.html">Download objects by using presigned URLs</a> and provide a URL with download permissions. Currently, only API definition files stored in OSS are supported.</p>
      */
     @NameInMap("specFileUrl")
     public String specFileUrl;
@@ -90,7 +90,7 @@ public class ImportHttpApiRequest extends TeaModel {
      * <ul>
      * <li>SpecOnly: The imported file completely overwrites the existing API.</li>
      * <li>SpecFirst: The imported file takes precedence. New operations are added and existing operations are updated. Operations not mentioned in the file remain unchanged.</li>
-     * <li>ExistFirst: The existing API takes precedence. Only new operations are added, and existing operations are not updated.
+     * <li>ExistFirst: The existing API takes precedence. Only new operations are added. Existing operations are not updated.
      * Default value: ExistFirst.</li>
      * </ul>
      * 
@@ -101,7 +101,7 @@ public class ImportHttpApiRequest extends TeaModel {
     public String strategy;
 
     /**
-     * <p>The ID of the HTTP API to be overwritten by the import. If you specify this parameter, the import operation updates the specified API instead of importing a new API or searching for an existing API based on the API name and version management configuration. The name and versionConfig parameters become invalid. The target API must be of the REST type.</p>
+     * <p>The ID of the HTTP API to be overwritten. If you specify this parameter, the import operation updates the specified API instead of importing a new API or searching for an existing API based on the API name and version management configuration. The target API must be of the REST type.</p>
      * 
      * <strong>example:</strong>
      * <p>api-xxxx</p>

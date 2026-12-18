@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPoliciesRequest extends TeaModel {
     /**
-     * <p>The ID of the mount point.</p>
+     * <p>The ID of the mount point. This parameter filters policies by the mounted resource.</p>
      * 
      * <strong>example:</strong>
      * <p>api-cq7l5s5lhtgi6qasrdc0</p>
@@ -14,9 +14,9 @@ public class ListPoliciesRequest extends TeaModel {
     public String attachResourceId;
 
     /**
-     * <p>The type of mount points supported by the policy. Valid values:</p>
+     * <p>The type of the mount point supported by the policy. Valid values:</p>
      * <ul>
-     * <li>HttpApi: HTTP API.</li>
+     * <li>HttpApi: HttpApi.</li>
      * <li>Operation: The operation of the HTTP API.</li>
      * <li>GatewayRoute: Gateway route.</li>
      * <li>GatewayService: Gateway service.</li>
@@ -32,7 +32,7 @@ public class ListPoliciesRequest extends TeaModel {
     public String attachResourceType;
 
     /**
-     * <p>The ID of the environment.</p>
+     * <p>The ID of the environment. This parameter filters policies by environment.</p>
      * 
      * <strong>example:</strong>
      * <p>env-cq7l5s5lhtgi6qasrdc0</p>
@@ -41,7 +41,7 @@ public class ListPoliciesRequest extends TeaModel {
     public String environmentId;
 
     /**
-     * <p>The ID of the gateway.</p>
+     * <p>The ID of the gateway. This parameter filters policies by gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cq2fm65lhtgm9nrrl7ag</p>

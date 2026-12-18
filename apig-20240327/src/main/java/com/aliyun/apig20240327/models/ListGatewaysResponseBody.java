@@ -87,8 +87,8 @@ public class ListGatewaysResponseBody extends TeaModel {
         /**
          * <p>The protocol. Valid values:</p>
          * <ul>
-         * <li>TCP: TCP.</li>
-         * <li>UDP: UDP.</li>
+         * <li>TCP.</li>
+         * <li>UDP.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String addressIpVersion;
 
         /**
-         * <p>The load balancing address type. Valid values:</p>
+         * <p>The address type of the load balancing. Valid values:</p>
          * <ul>
          * <li>Internet: Internet.</li>
          * <li>Intranet: Private network.</li>
@@ -157,7 +157,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String addressType;
 
         /**
-         * <p>Indicates whether the address is the default ingress address of the gateway.</p>
+         * <p>Indicates whether the address is the default access address for the gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -187,7 +187,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String loadBalancerId;
 
         /**
-         * <p>The load balancing provisioning pattern of the gateway. Valid values:</p>
+         * <p>The load balancing pattern of the gateway. Valid values:</p>
          * <ul>
          * <li>Managed: Managed by Cloud-native API Gateway.</li>
          * </ul>
@@ -205,7 +205,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public java.util.List<ListGatewaysResponseBodyDataItemsLoadBalancersPorts> ports;
 
         /**
-         * <p>The load balancing status. Valid values:</p>
+         * <p>The status of the load balancing. Valid values:</p>
          * <ul>
          * <li>Ready: Active.</li>
          * <li>NotCreate: Not associated with an instance.</li>
@@ -220,7 +220,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         /**
          * <p>The load balancing type of the gateway. Valid values:</p>
          * <ul>
-         * <li>NLB: Network Load Balancer (NLB) load balancing.</li>
+         * <li>NLB: Network load balancing.</li>
          * <li>CLB: Classic load balancing.</li>
          * </ul>
          * 
@@ -327,7 +327,7 @@ public class ListGatewaysResponseBody extends TeaModel {
 
     public static class ListGatewaysResponseBodyDataItemsNetworkAccessConfig extends TeaModel {
         /**
-         * <p>The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is a non-managed security group.</p>
+         * <p>The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp1example123456789</p>
@@ -336,7 +336,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String endpointSecurityGroupId;
 
         /**
-         * <p>The gateway access ingress type.</p>
+         * <p>The access endpoint type of the gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>UnionSearchMCP</p>
@@ -456,7 +456,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String endpointStatus;
 
         /**
-         * <p>The error code of the most recent fault that occurred during the private network ingress creation or delete procedure. This parameter is not returned if no error message is available.</p>
+         * <p>The error code of the most recent fault that occurred during the create or delete procedure for the private network access. This field is not returned if no error message is available.</p>
          * 
          * <strong>example:</strong>
          * <p>Forbidden.RAM</p>
@@ -465,7 +465,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String lastErrorCode;
 
         /**
-         * <p>The description of the most recent fault that occurred during the private network ingress creation or delete procedure. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.</p>
+         * <p>The description of the most recent fault that occurred during the create or delete procedure for the private network access. You can use this description together with the error code to troubleshoot the issue. This field is not returned if no error message is available.</p>
          * 
          * <strong>example:</strong>
          * <p>private ingress CheckProductOpen failed (Forbidden.RAM)</p>
@@ -474,7 +474,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String lastErrorMessage;
 
         /**
-         * <p>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This parameter is not returned if the status has not been obtained.</p>
+         * <p>The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This field is not returned if the status has not been obtained.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-02T10:00:00Z</p>
@@ -483,7 +483,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String observedAt;
 
         /**
-         * <p>Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.</p>
+         * <p>Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. Actual charges are subject to the bill.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -492,7 +492,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public Boolean resourceMayBeCharged;
 
         /**
-         * <p>The current processing stage of the private ingress. A value of Ready indicates that the private ingress is ready.</p>
+         * <p>The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -786,8 +786,8 @@ public class ListGatewaysResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>POSTPAY: Pay-as-you-go.</li>
-         * <li>PREPAY: Subscription.</li>
+         * <li>POSTPAY: pay-as-you-go.</li>
+         * <li>PREPAY: subscription.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -799,7 +799,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         /**
          * <p>The source from which the gateway was created. Valid values:</p>
          * <ul>
-         * <li>Console: The console.</li>
+         * <li>Console: Console.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -818,7 +818,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public Long createTimestamp;
 
         /**
-         * <p>Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This parameter is for query and display purposes only.</p>
+         * <p>Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This field is for query and display purposes only.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -836,10 +836,12 @@ public class ListGatewaysResponseBody extends TeaModel {
         public Long expireTimestamp;
 
         /**
-         * <p>The edition of the gateway instance. Valid values:</p>
+         * <p>The gateway instance edition:</p>
          * <ul>
-         * <li>Professional: Regular instance.</li>
-         * <li>Serverless: Serverless instance.</li>
+         * <li><p>Regular instance: Professional</p>
+         * </li>
+         * <li><p>Serverless: Serverless</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -858,12 +860,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The running mode of the AI MultiTenantServerless gateway. Valid values:</p>
-         * <ul>
-         * <li>ENTERPRISE: Enterprise Edition.</li>
-         * <li>STANDARD: Standard Edition.
-         * This parameter is returned only for AI MultiTenantServerless gateways.</li>
-         * </ul>
+         * <p>The operation mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE</p>
@@ -881,7 +878,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String gatewayType;
 
         /**
-         * <p>Indicates whether the gateway instance was created before the AI gateway feature was released.</p>
+         * <p>Indicates whether the gateway instance was created before the AI gateway was launched.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -890,7 +887,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public Boolean legacy;
 
         /**
-         * <p>The list of ingress addresses for the gateway.</p>
+         * <p>The list of access addresses for the gateway.</p>
          */
         @NameInMap("loadBalancers")
         public java.util.List<ListGatewaysResponseBodyDataItemsLoadBalancers> loadBalancers;
@@ -905,10 +902,22 @@ public class ListGatewaysResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The network access configuration of the gateway, including the access ingress type and the security group used by the private endpoint. This parameter is returned only when the gateway is configured with a private ingress.</p>
+         * <p>The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.</p>
          */
         @NameInMap("networkAccessConfig")
         public ListGatewaysResponseBodyDataItemsNetworkAccessConfig networkAccessConfig;
+
+        /**
+         * <p>Indicates whether the current region and instance allow submitting new network access changes. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original identity.</p>
+         */
+        @NameInMap("networkAccessMutationEnabled")
+        public Boolean networkAccessMutationEnabled;
+
+        /**
+         * <p>The summary of the current or most recent network access change. This field is not returned if no changes have been executed.</p>
+         */
+        @NameInMap("networkAccessOperation")
+        public GatewayNetworkAccessOperation networkAccessOperation;
 
         /**
          * <p>The private connection information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.</p>
@@ -941,9 +950,9 @@ public class ListGatewaysResponseBody extends TeaModel {
         public ListGatewaysResponseBodyDataItemsSecurityGroup securityGroup;
 
         /**
-         * <p>The gateway specification. Valid values:</p>
+         * <p>The gateway specifications. Valid values:</p>
          * <ul>
-         * <li>apigw.small.x1: Small specification.</li>
+         * <li>apigw.small.x1: Small.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -955,15 +964,15 @@ public class ListGatewaysResponseBody extends TeaModel {
         /**
          * <p>The gateway status. Valid values:</p>
          * <ul>
-         * <li>Running: Running.</li>
-         * <li>Creating: Creating.</li>
-         * <li>CreateFailed: Creation failed.</li>
-         * <li>Upgrading: Upgrading.</li>
-         * <li>UpgradeFailed: Upgrade failed.</li>
-         * <li>Restarting: Restarting.</li>
-         * <li>RestartFailed: Restart failed.</li>
-         * <li>Deleting: Releasing.</li>
-         * <li>DeleteFailed: Release failed.</li>
+         * <li>Running: The gateway is running.</li>
+         * <li>Creating: The gateway is being created.</li>
+         * <li>CreateFailed: The gateway failed to be created.</li>
+         * <li>Upgrading: The gateway is being upgraded.</li>
+         * <li>UpgradeFailed: The gateway failed to be upgraded.</li>
+         * <li>Restarting: The gateway is being restarted.</li>
+         * <li>RestartFailed: The gateway failed to be restarted.</li>
+         * <li>Deleting: The gateway is being released.</li>
+         * <li>DeleteFailed: The gateway failed to be released.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -985,7 +994,7 @@ public class ListGatewaysResponseBody extends TeaModel {
         public java.util.List<ListGatewaysResponseBodyDataItemsTags> tags;
 
         /**
-         * <p>The target version of the gateway. If this value differs from the current version, you can upgrade the gateway.</p>
+         * <p>The target version of the gateway. If this value is different from the current version, you can upgrade the gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0.2</p>
@@ -1136,6 +1145,22 @@ public class ListGatewaysResponseBody extends TeaModel {
         }
         public ListGatewaysResponseBodyDataItemsNetworkAccessConfig getNetworkAccessConfig() {
             return this.networkAccessConfig;
+        }
+
+        public ListGatewaysResponseBodyDataItems setNetworkAccessMutationEnabled(Boolean networkAccessMutationEnabled) {
+            this.networkAccessMutationEnabled = networkAccessMutationEnabled;
+            return this;
+        }
+        public Boolean getNetworkAccessMutationEnabled() {
+            return this.networkAccessMutationEnabled;
+        }
+
+        public ListGatewaysResponseBodyDataItems setNetworkAccessOperation(GatewayNetworkAccessOperation networkAccessOperation) {
+            this.networkAccessOperation = networkAccessOperation;
+            return this;
+        }
+        public GatewayNetworkAccessOperation getNetworkAccessOperation() {
+            return this.networkAccessOperation;
         }
 
         public ListGatewaysResponseBodyDataItems setPrivateLink(ListGatewaysResponseBodyDataItemsPrivateLink privateLink) {

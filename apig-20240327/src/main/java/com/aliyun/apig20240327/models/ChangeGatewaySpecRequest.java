@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeGatewaySpecRequest extends TeaModel {
     /**
-     * <p>The target specification must be an exclusive API gateway specification available for the current site and billing method. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications.</p>
+     * <p>The target specification must be a dedicated API gateway specification available for the current site and billing method. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

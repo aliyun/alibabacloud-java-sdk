@@ -14,7 +14,7 @@ public class GetHttpApiRouteResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The route details.</p>
+     * <p>The route details data.</p>
      */
     @NameInMap("data")
     public HttpRoute data;

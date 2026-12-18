@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetConsumerAccessOverviewRequest extends TeaModel {
     /**
-     * <p>The target AI gateway instance ID. Quotas and resources are isolated by instance.</p>
+     * <p>The instance ID of the target AI gateway. Quotas and resources are isolated by instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetConsumerAccessOverviewRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>Specifies whether to also query the model RPM limits. Default value: false. When set to true, modelRpmLimits is returned for dedicated instances.</p>
+     * <p>Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -24,7 +24,7 @@ public class GetConsumerAccessOverviewRequest extends TeaModel {
     public Boolean includeModelRpm;
 
     /**
-     * <p>Specifies whether to also query the model TPM limits. Default value: false. When set to true, modelTpmLimits is returned for dedicated instances.</p>
+     * <p>Specifies whether to also query the model TPM limits. Default value: false. If set to true, modelTpmLimits is returned for dedicated instances.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -25,29 +25,29 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
 
     public static class CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier extends TeaModel {
         /**
-         * <p>The ID of the environment.</p>
+         * <p>The ID of the environment to which the target resource belongs.</p>
          * 
          * <strong>example:</strong>
-         * <p>env-******</p>
+         * <p>env-d00000000000000000000</p>
          */
         @NameInMap("environmentId")
         @Deprecated
         public String environmentId;
 
         /**
-         * <p>The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
+         * <p>The ID of the gateway. If this field is provided, the server verifies the ownership and resolves the unique active default environment of the gateway. If this field and environmentId are provided at the same time, both must belong to the same gateway.</p>
          * 
          * <strong>example:</strong>
-         * <p>gw-xxxxxxxx</p>
+         * <p>gw-example01</p>
          */
         @NameInMap("gatewayId")
         public String gatewayId;
 
         /**
-         * <p>The ID of the parent resource.</p>
+         * <p>The ID of the parent resource of the target resource. For example, if resourceType is set to HttpApiRoute, this parameter specifies the ID of the HTTP API to which the route belongs.</p>
          * 
          * <strong>example:</strong>
-         * <p>api-******</p>
+         * <p>api-example01</p>
          */
         @NameInMap("parentResourceId")
         public String parentResourceId;
@@ -62,7 +62,7 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The resource information.</p>
+         * <p>The list of resource information attached to the resource identifier.</p>
          */
         @NameInMap("resources")
         public java.util.List<String> resources;
@@ -117,7 +117,7 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
 
     public static class CreateConsumerAuthorizationRulesRequestAuthorizationRules extends TeaModel {
         /**
-         * <p>The ID of the consumer group.</p>
+         * <p>The ID of the consumer group. The ID must have the csg- prefix. This parameter is required when principalType is set to ConsumerGroup.</p>
          * 
          * <strong>example:</strong>
          * <p>csg-8c13d2b4f8a1</p>
@@ -126,10 +126,10 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The ID of the consumer.</p>
+         * <p>The ID of the authorized consumer. The ID must have the cs- prefix. Specify either this parameter or consumerGroupId.</p>
          * 
          * <strong>example:</strong>
-         * <p>cs-******</p>
+         * <p>cs-example01</p>
          */
         @NameInMap("consumerId")
         public String consumerId;
@@ -153,7 +153,7 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
         public Long expireTimestamp;
 
         /**
-         * <p>The type of the authorized principal.</p>
+         * <p>The type of the authorization principal. Valid values: Consumer and ConsumerGroup. If this parameter is left empty, the default value Consumer is used for compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>ConsumerGroup</p>
@@ -168,7 +168,7 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
         public CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier resourceIdentifier;
 
         /**
-         * <p>The type of the resource.</p>
+         * <p>The type of the target resource to be authorized. This parameter determines the ID type of resourceId in resourceIdentifier.</p>
          * 
          * <strong>example:</strong>
          * <p>HttpApiRoute</p>

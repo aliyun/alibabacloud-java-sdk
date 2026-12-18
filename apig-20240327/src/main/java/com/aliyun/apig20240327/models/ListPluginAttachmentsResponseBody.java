@@ -76,7 +76,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
 
     public static class ListPluginAttachmentsResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The type of the plugin mount resource. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</p>
+         * <p>The type of the resource to which the plugin is attached. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</p>
          * 
          * <strong>example:</strong>
          * <p>GatewayRoute</p>
@@ -106,7 +106,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
         public ParentResourceInfo parentResourceInfo;
 
         /**
-         * <p>The plugin mount ID.</p>
+         * <p>The plugin attachment ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pa-d0j9t5em1hkncrlo51mg</p>
@@ -139,7 +139,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
         public String pluginId;
 
         /**
-         * <p>The mount resource information.</p>
+         * <p>The attached resource information.</p>
          */
         @NameInMap("resourceInfos")
         public java.util.List<ResourceInfo> resourceInfos;

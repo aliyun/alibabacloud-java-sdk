@@ -23,7 +23,7 @@ public class HttpApiApiInfo extends TeaModel {
     public AuthConfig authConfig;
 
     /**
-     * <p>The base path of the API.</p>
+     * <p>The API base path.</p>
      * 
      * <strong>example:</strong>
      * <p>/v1</p>
@@ -32,7 +32,7 @@ public class HttpApiApiInfo extends TeaModel {
     public String basePath;
 
     /**
-     * <p>The publish status of the API operation.</p>
+     * <p>The deployment status of API operations.</p>
      */
     @NameInMap("deployCntMap")
     public java.util.Map<String, HttpApiApiInfoDeployCntMapValue> deployCntMap;
@@ -44,7 +44,7 @@ public class HttpApiApiInfo extends TeaModel {
     public java.util.List<HttpApiDeployConfig> deployConfigs;
 
     /**
-     * <p>The description of the API.</p>
+     * <p>The API description.</p>
      * 
      * <strong>example:</strong>
      * <p>Test API</p>
@@ -86,7 +86,7 @@ public class HttpApiApiInfo extends TeaModel {
     public String httpApiId;
 
     /**
-     * <p>The information of the HTTP Ingress API.</p>
+     * <p>The HTTP Ingress API information.</p>
      */
     @NameInMap("ingressInfo")
     public HttpApiApiInfoIngressInfo ingressInfo;
@@ -134,7 +134,7 @@ public class HttpApiApiInfo extends TeaModel {
     public String type;
 
     /**
-     * <p>The versioning information of the API.</p>
+     * <p>The API versioning information.</p>
      */
     @NameInMap("versionInfo")
     public HttpApiVersionInfo versionInfo;
@@ -575,7 +575,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String alias;
 
         /**
-         * <p>The release scenario.</p>
+         * <p>The deployment scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>SingleService</p>
@@ -593,7 +593,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String backendType;
 
         /**
-         * <p>The published domain name information.</p>
+         * <p>The custom domain name information.</p>
          */
         @NameInMap("customDomains")
         public java.util.List<HttpApiDomainInfo> customDomains;
@@ -617,7 +617,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String environmentId;
 
         /**
-         * <p>The gateway instance information for the current environment.</p>
+         * <p>The information about the gateway instance to which the current environment belongs.</p>
          */
         @NameInMap("gatewayInfo")
         public HttpApiApiInfoEnvironmentsGatewayInfo gatewayInfo;
@@ -632,16 +632,25 @@ public class HttpApiApiInfo extends TeaModel {
         public String name;
 
         /**
-         * <p>The existing service configuration.</p>
+         * <p>The existing service configurations.</p>
          */
         @NameInMap("serviceConfigs")
         public java.util.List<HttpApiApiInfoEnvironmentsServiceConfigs> serviceConfigs;
 
         /**
-         * <p>The default domain names for the environment.</p>
+         * <p>The list of default domain names for the environment.</p>
          */
         @NameInMap("subDomains")
         public java.util.List<HttpApiApiInfoEnvironmentsSubDomains> subDomains;
+
+        /**
+         * <p>Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("subDomainsPublished")
+        public Boolean subDomainsPublished;
 
         public static HttpApiApiInfoEnvironments build(java.util.Map<String, ?> map) throws Exception {
             HttpApiApiInfoEnvironments self = new HttpApiApiInfoEnvironments();
@@ -728,6 +737,14 @@ public class HttpApiApiInfo extends TeaModel {
             return this.subDomains;
         }
 
+        public HttpApiApiInfoEnvironments setSubDomainsPublished(Boolean subDomainsPublished) {
+            this.subDomainsPublished = subDomainsPublished;
+            return this;
+        }
+        public Boolean getSubDomainsPublished() {
+            return this.subDomainsPublished;
+        }
+
     }
 
     public static class HttpApiApiInfoIngressInfoEnvironmentInfo extends TeaModel {
@@ -788,7 +805,7 @@ public class HttpApiApiInfo extends TeaModel {
         public HttpApiApiInfoIngressInfoEnvironmentInfo environmentInfo;
 
         /**
-         * <p>The Ingress class to listen on.</p>
+         * <p>The Ingress class to listen to.</p>
          * 
          * <strong>example:</strong>
          * <p>mse</p>
@@ -803,7 +820,7 @@ public class HttpApiApiInfo extends TeaModel {
         public HttpApiApiInfoIngressInfoK8sClusterInfo k8sClusterInfo;
 
         /**
-         * <p>Specifies whether to update the IP address in the Ingress status.</p>
+         * <p>Specifies whether to update the address in the Ingress status.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -821,7 +838,7 @@ public class HttpApiApiInfo extends TeaModel {
         public String sourceId;
 
         /**
-         * <p>The namespace to watch.</p>
+         * <p>The watched namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

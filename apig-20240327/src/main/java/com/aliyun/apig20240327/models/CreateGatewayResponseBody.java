@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateGatewayResponseBody extends TeaModel {
     /**
-     * <p>The response status code.</p>
+     * <p>The response status code. Ok is returned when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,13 +14,13 @@ public class CreateGatewayResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The response data, which contains the ID of the newly created gateway.</p>
      */
     @NameInMap("data")
     public CreateGatewayResponseBodyData data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The response message, which describes the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class CreateGatewayResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request ID, which is used to track the current call.</p>
      * 
      * <strong>example:</strong>
      * <p>9CDE3E69-69C2-5402-83AD-ACA80B1AF35B</p>
@@ -76,7 +76,7 @@ public class CreateGatewayResponseBody extends TeaModel {
 
     public static class CreateGatewayResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the gateway.</p>
+         * <p>The ID of the newly created gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cq2vundlhtg***</p>
