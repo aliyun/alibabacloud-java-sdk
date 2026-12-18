@@ -49,7 +49,7 @@ public class CreateEventStreamingShrinkRequest extends TeaModel {
     public String filterPattern;
 
     /**
-     * <p>The common JSON Configurations for event providers. This parameter is mutually exclusive with Source.</p>
+     * <p>The common JSON Configurations for the event provider. This parameter is mutually exclusive with Source.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -58,7 +58,7 @@ public class CreateEventStreamingShrinkRequest extends TeaModel {
     public String metadata;
 
     /**
-     * <p>The ID of the resource group. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.</p>
+     * <p>The resource group ID. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmxazb4ph6aiy****</p>
@@ -73,19 +73,19 @@ public class CreateEventStreamingShrinkRequest extends TeaModel {
     public String runOptionsShrink;
 
     /**
-     * <p>The event target. You must select one and only one sink.</p>
+     * <p>The event target. You must select one and only one Sink type to configure.</p>
      */
     @NameInMap("Sink")
     public String sinkShrink;
 
     /**
-     * <p>The event provider. You must specify exactly one source.</p>
+     * <p>The event provider. You must select exactly one source type and configure its parameters.</p>
      */
     @NameInMap("Source")
     public String sourceShrink;
 
     /**
-     * <p>The list of tags. Up to 20 tags are supported.</p>
+     * <p>The list of tags. You can specify up to 20 tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<CreateEventStreamingShrinkRequestTags> tags;

@@ -15,7 +15,10 @@ public class ListRulesRequest extends TeaModel {
     public String eventBusName;
 
     /**
-     * <p>The maximum number of entries to be returned in a single call. You can use this parameter and the NextToken parameter to implement paging. A maximum of 100 entries can be returned in a single call.</p>
+     * <p>The maximum number of entries to return per request. You can use this parameter with NextToken to paginate query results.</p>
+     * <blockquote>
+     * <p>Notice: The maximum number of entries returned per request cannot exceed 100.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -24,7 +27,7 @@ public class ListRulesRequest extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>If you set the Limit parameter and excess return values exist, this parameter is returned.</p>
+     * <p>The pagination token. If more results are available after the specified limit is reached, this token is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

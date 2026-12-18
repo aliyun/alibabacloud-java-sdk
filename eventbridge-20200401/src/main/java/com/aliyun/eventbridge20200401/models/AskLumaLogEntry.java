@@ -77,7 +77,7 @@ public class AskLumaLogEntry extends TeaModel {
      * <p>Error details</p>
      * 
      * <strong>example:</strong>
-     * <p>Agent with name \&quot;xxx\&quot; not found for account 1186xxx</p>
+     * <p>Agent with name &quot;xxx&quot; not found for account 1186xxx</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;

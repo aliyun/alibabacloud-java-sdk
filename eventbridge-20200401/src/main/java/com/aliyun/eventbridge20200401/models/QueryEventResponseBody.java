@@ -17,6 +17,9 @@ public class QueryEventResponseBody extends TeaModel {
 
     /**
      * <p>The content of the event.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;aliyunaccountid&quot;:&quot;1000000000000000&quot;,&quot;aliyunoriginalaccountid&quot;:&quot;1000000000000000&quot;,&quot;aliyunpublishtime&quot;:&quot;2026-11-30T09:24:46.774Z&quot;,&quot;aliyunregionid&quot;:&quot;cn-hangzhou&quot;,&quot;data&quot;:{&quot;test&quot;:true},&quot;datacontenttype&quot;:&quot;application/json&quot;,&quot;id&quot;:&quot;my-event-evidence-1130&quot;,&quot;source&quot;:&quot;my.test&quot;,&quot;specversion&quot;:&quot;1.0&quot;,&quot;type&quot;:&quot;my.test&quot;}</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, ?> data;

@@ -24,7 +24,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
     public String eventStreamingName;
 
     /**
-     * <p>The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns">Event patterns</a>.</p>
+     * <p>The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see <a href="https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns">Event patterns</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -49,7 +49,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
     public String filterPattern;
 
     /**
-     * <p>The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.</p>
+     * <p>The common JSON Configurations for the event provider (mutually exclusive with Source).</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -64,19 +64,19 @@ public class UpdateEventStreamingRequest extends TeaModel {
     public UpdateEventStreamingRequestRunOptions runOptions;
 
     /**
-     * <p>The event target. You must select exactly one sink.</p>
+     * <p>The event target. You must select exactly one sink type.</p>
      */
     @NameInMap("Sink")
     public UpdateEventStreamingRequestSink sink;
 
     /**
-     * <p>The event provider. You must specify one and only one source type.</p>
+     * <p>The event provider. You must select exactly one source type and configure its parameters.</p>
      */
     @NameInMap("Source")
     public UpdateEventStreamingRequestSource source;
 
     /**
-     * <p>The transform configurations.</p>
+     * <p>The transform-related configurations.</p>
      */
     @NameInMap("Transforms")
     public java.util.List<UpdateEventStreamingRequestTransforms> transforms;
@@ -152,7 +152,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestRunOptionsBatchWindow extends TeaModel {
         /**
-         * <p>The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</p>
+         * <p>The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -161,7 +161,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public Integer countBasedWindow;
 
         /**
-         * <p>The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.</p>
+         * <p>The maximum time window in seconds for holding events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -275,7 +275,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String network;
 
         /**
-         * <p>The ID of the security group for the dead-letter queue instance.</p>
+         * <p>The ID of the security group to which the instance of the dead-letter queue belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-2vcgdxz7o1n9zapp****</p>
@@ -409,7 +409,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestRunOptions extends TeaModel {
         /**
-         * <p>The batching window.</p>
+         * <p>The batch window.</p>
          */
         @NameInMap("BatchWindow")
         public UpdateEventStreamingRequestRunOptionsBatchWindow batchWindow;
@@ -427,7 +427,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestRunOptionsDeadLetterQueue deadLetterQueue;
 
         /**
-         * <p>The error tolerance policy. Valid values: NONE (no error tolerance) and ALL (tolerates all errors).</p>
+         * <p>The error tolerance policy. Valid values: NONE (does not tolerate errors) and ALL (tolerates all errors).</p>
          * 
          * <strong>example:</strong>
          * <p>ALL</p>
@@ -436,7 +436,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String errorsTolerance;
 
         /**
-         * <p>The maximum number of concurrent tasks.</p>
+         * <p>The concurrency.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -451,7 +451,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestRunOptionsRetryStrategy retryStrategy;
 
         /**
-         * <p>The throttling limit.</p>
+         * <p>The throttling value.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -527,7 +527,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
          * <p>The transformation type. Valid values:</p>
          * <ul>
          * <li>CONSTANT: a fixed value.</li>
-         * <li>JSONPATH: extracted from the upstream message based on the path.</li>
+         * <li>JSONPATH: extracted from the upstream based on the path.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -823,7 +823,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey extends TeaModel {
         /**
-         * <p>[Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</p>
+         * <p>[Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. How to obtain: View the ARN information of the corresponding key in the KMS console.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;KmsArn&quot;</p>
@@ -832,7 +832,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String kmsArn;
 
         /**
-         * <p>[KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
+         * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, enter &quot;ssl_keystore_key&quot;. If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;KmsSecretValueKey&quot;</p>
@@ -883,7 +883,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The vSwitch IDs of the Kafka event source.</p>
+         * <p>The vSwitch IDs of the Kafka source.</p>
          * 
          * <strong>example:</strong>
          * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -1046,7 +1046,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
          * <ul>
          * <li>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</li>
          * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</li>
-         * <li>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.</li>
+         * <li>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1056,7 +1056,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String acks;
 
         /**
-         * <p>The initial endpoints of the Kafka cluster.</p>
+         * <p>The initial endpoint of the Kafka cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;Bootstraps&quot;</p>
@@ -1109,7 +1109,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String saslMechanism;
 
         /**
-         * <p>The Kafka SASL authentication password.</p>
+         * <p>The password for Kafka SASL authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>yourPassword</p>
@@ -1118,7 +1118,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String saslPassword;
 
         /**
-         * <p>The Kafka SASL authentication username.</p>
+         * <p>The username for Kafka SASL authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;SaslUser&quot;</p>
@@ -1147,7 +1147,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityProtocol;
 
         /**
-         * <p>[Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.</p>
+         * <p>[Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>yourPassword</p>
@@ -1156,7 +1156,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String sslKeyPassword;
 
         /**
-         * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot; before concatenation and Base64 encoding.</p>
+         * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;, and encode the concatenated content in Base64.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;SslKeystoreCertificateChain&quot;</p>
@@ -1165,13 +1165,13 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String sslKeystoreCertificateChain;
 
         /**
-         * <p>[Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
+         * <p>[Required for bidirectional authentication] The SSL private key configuration object. You must provide the client private key when bidirectional SSL authentication is enabled on the Kafka server. The key only supports the KMS pattern. Specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
          */
         @NameInMap("SslKeystoreKey")
         public UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey sslKeystoreKey;
 
         /**
-         * <p>[Required for SSL] The Kafka server trust certificate. It is used to verify the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: Base64-encoded PEM format, typically containing the Kafka server CA certificate or the server certificate itself. Example: Base64-encode the PEM file content of the CA certificate (ensure it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.</p>
+         * <p>[Required for SSL scenarios] The trust certificates for the Kafka server. They are used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which typically includes the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file, ensuring that it starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;. If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;SslTruststoreCertificates&quot;</p>
@@ -1189,7 +1189,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String topic;
 
         /**
-         * <p>The vSwitch IDs of the Kafka event source.</p>
+         * <p>The vSwitch IDs of the Kafka source.</p>
          */
         @NameInMap("VSwitchIds")
         public UpdateEventStreamingRequestSinkSinkApacheKafkaParametersVSwitchIds vSwitchIds;
@@ -1511,7 +1511,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The name of the topic in the RocketMQ instance.</p>
+         * <p>The name of the topic in the Apache RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Mytopic</p>
@@ -1573,7 +1573,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String instanceEndpoint;
 
         /**
-         * <p>The password of the user.</p>
+         * <p>The password for the username.</p>
          * 
          * <strong>example:</strong>
          * <p>yourPassword</p>
@@ -1613,7 +1613,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The topic of the RocketMQ instance.</p>
+         * <p>The topic of the Apache RocketMQ instance.</p>
          */
         @NameInMap("Topic")
         public UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParametersTopic topic;
@@ -1780,7 +1780,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String connectorPackageUrl;
 
         /**
-         * <p>Parses the properties file in the current ZIP package.</p>
+         * <p>The properties file in the current ZIP package.</p>
          */
         @NameInMap("ConnectorParameters")
         public UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParametersConnectorParameters connectorParameters;
@@ -1834,7 +1834,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters extends TeaModel {
         /**
-         * <p>The instance ID of the MSMQ for Apache Kafka.</p>
+         * <p>The instance ID of MSMQ for Apache Kafka.</p>
          * 
          * <strong>example:</strong>
          * <p>90be1f96-4229-4535-bb76-34b4f6fb2b71</p>
@@ -1995,7 +1995,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The value of the property.</p>
+         * <p>The property value.</p>
          * 
          * <strong>example:</strong>
          * <p>$.data.content</p>
@@ -2048,7 +2048,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersType type;
 
         /**
-         * <p>The value of the property.</p>
+         * <p>The property value.</p>
          */
         @NameInMap("Value")
         public UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersValue value;
@@ -2108,13 +2108,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <ul>
-         * <li>If Form is set to CONSTANT, this field specifies the constant value.</li>
-         * <li>If Form is set to JSONPATH, this field specifies the content extracted by JSONPath.</li>
-         * </ul>
-         * <blockquote>
-         * <p>The Value field cannot exceed 10,240 characters.</p>
-         * </blockquote>
+         * <p>If Form is set to CONSTANT, this parameter specifies a constant value. If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -2177,10 +2171,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>If Form is set to JSONPATH, this field specifies the content extracted by JSONPath. If Form is set to TEMPLATE, this field specifies the template variable.</p>
-         * <blockquote>
-         * <p>The Value field cannot exceed 10,240 characters.</p>
-         * </blockquote>
+         * <p>If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. If Form is set to TEMPLATE, this parameter specifies the template variable. The Value field cannot exceed 10,240 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>$.data.requestId</p>
@@ -2239,10 +2230,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The content extracted by JSONPath.</p>
-         * <blockquote>
-         * <p>The Value field cannot exceed 10,240 characters.</p>
-         * </blockquote>
+         * <p>The content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>$.data.messageBody</p>
@@ -2301,7 +2289,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String collection;
 
         /**
-         * <p>The schema field definitions for the table entry when inserting data into DashVector. The transformed event content must be in JSON format.</p>
+         * <p>The schema field definitions for the table entries when inserting data into DashVector. The transformed event content must be in JSON format.</p>
          */
         @NameInMap("DashVectorSchemaParameters")
         public java.util.List<UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParameters> dashVectorSchemaParameters;
@@ -2329,7 +2317,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String network;
 
         /**
-         * <p>The type of DashVector database operation. Valid values:</p>
+         * <p>The DashVector database operation type. Valid values:</p>
          * <ul>
          * <li>Delete</li>
          * <li>Upsert</li>
@@ -2348,7 +2336,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkDashVectorParametersPartition partition;
 
         /**
-         * <p>The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.</p>
+         * <p>The primary key ID used when inserting or deleting a record. If you do not specify this field, a random primary key ID is used.</p>
          */
         @NameInMap("PrimaryKeyId")
         public UpdateEventStreamingRequestSinkSinkDashVectorParametersPrimaryKeyId primaryKeyId;
@@ -2637,7 +2625,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The DataHub project name.</p>
+         * <p>The name of the DataHub project.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-project</p>
@@ -2755,7 +2743,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The DataHub topic name.</p>
+         * <p>The name of the DataHub topic.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-topic</p>
@@ -2924,13 +2912,13 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkDataHubParametersBody body;
 
         /**
-         * <p>The key-value pairs of the custom log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
+         * <p>The key-value pairs of custom logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
          */
         @NameInMap("ContentSchema")
         public UpdateEventStreamingRequestSinkSinkDataHubParametersContentSchema contentSchema;
 
         /**
-         * <p>The data format. You can select the default value or specify a key-value format. Valid values:</p>
+         * <p>The data format. You can use the default format or configure specific key-value pairs. Valid values:</p>
          * <ul>
          * <li>JSON</li>
          * <li>KeyValue</li>
@@ -2940,7 +2928,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkDataHubParametersContentType contentType;
 
         /**
-         * <p>The DataHub project name.</p>
+         * <p>The name of the DataHub project.</p>
          */
         @NameInMap("Project")
         public UpdateEventStreamingRequestSinkSinkDataHubParametersProject project;
@@ -2952,7 +2940,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkDataHubParametersRoleName roleName;
 
         /**
-         * <p>The DataHub topic name.</p>
+         * <p>The name of the DataHub topic.</p>
          */
         @NameInMap("Topic")
         public UpdateEventStreamingRequestSinkSinkDataHubParametersTopic topic;
@@ -3064,7 +3052,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The BE public HTTP endpoint.</p>
+         * <p>The BE public HTTP protocol endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;BeHttpEndpoint&quot;</p>
@@ -3656,7 +3644,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The vSwitch IDs.</p>
+         * <p>The vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vbr-8vb835n3zf9shwl****mp</p>
@@ -3756,7 +3744,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSinkSinkDorisParameters extends TeaModel {
         /**
-         * <p>The BE public HTTP endpoint.</p>
+         * <p>The BE public HTTP protocol endpoint.</p>
          */
         @NameInMap("BeHttpEndpoint")
         public UpdateEventStreamingRequestSinkSinkDorisParametersBeHttpEndpoint beHttpEndpoint;
@@ -3816,7 +3804,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkDorisParametersUserName userName;
 
         /**
-         * <p>The vSwitch IDs.</p>
+         * <p>The vSwitch.</p>
          */
         @NameInMap("VSwitchIds")
         public UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds vSwitchIds;
@@ -4009,7 +3997,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String columnType;
 
         /**
-         * <p>The extraction rule for the column value.</p>
+         * <p>The extraction rule for column values.</p>
          */
         @NameInMap("ColumnValue")
         public UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRulesColumnValue columnValue;
@@ -4543,7 +4531,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSinkSinkFcParameters extends TeaModel {
         /**
-         * <p>The body sent to the function.</p>
+         * <p>The request body sent to the function.</p>
          */
         @NameInMap("Body")
         public UpdateEventStreamingRequestSinkSinkFcParametersBody body;
@@ -4975,7 +4963,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
          * <ul>
          * <li>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</li>
          * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</li>
-         * <li>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.</li>
+         * <li>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -5020,7 +5008,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
          * <p>The transformation type. Valid values:</p>
          * <ul>
          * <li>CONSTANT: a fixed value.</li>
-         * <li>JSONPATH: extracted from the upstream message based on the path.</li>
+         * <li>JSONPATH: extracted from the upstream based on the path.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -5224,7 +5212,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The message identifier.</p>
+         * <p>The identifier of the message.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>
@@ -5389,7 +5377,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
          * <ul>
          * <li>acks=0: No response from the server is required. This mode provides high performance but has a high risk of data loss.</li>
          * <li>acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.</li>
-         * <li>acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.</li>
+         * <li>acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.</li>
          * </ul>
          */
         @NameInMap("Acks")
@@ -5425,7 +5413,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkKafkaParametersInstanceId instanceId;
 
         /**
-         * <p>The message identifier.</p>
+         * <p>The identifier of the message.</p>
          */
         @NameInMap("Key")
         public UpdateEventStreamingRequestSinkSinkKafkaParametersKey key;
@@ -5437,7 +5425,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkKafkaParametersTopic topic;
 
         /**
-         * <p>The message body.</p>
+         * <p>The content of the message body.</p>
          */
         @NameInMap("Value")
         public UpdateEventStreamingRequestSinkSinkKafkaParametersValue value;
@@ -5653,7 +5641,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The name of the queue in Simple Message Queue (formerly MNS).</p>
+         * <p>The name of the Simple Message Queue (formerly MNS) queue.</p>
          * 
          * <strong>example:</strong>
          * <p>MyQueue</p>
@@ -5706,7 +5694,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkMNSParametersIsBase64Encode isBase64Encode;
 
         /**
-         * <p>The target service type is Simple Message Queue (formerly MNS).</p>
+         * <p>The target service type, which is Simple Message Queue (formerly MNS).</p>
          */
         @NameInMap("QueueName")
         public UpdateEventStreamingRequestSinkSinkMNSParametersQueueName queueName;
@@ -5880,7 +5868,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The content of the property.</p>
+         * <p>The property content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;env&quot;: &quot;prod&quot;}</p>
@@ -5983,7 +5971,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
          * <p>The authentication type. Valid values:</p>
          * <ul>
          * <li>ACL</li>
-         * <li>None</li>
+         * <li>No configuration required</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -5993,7 +5981,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String authType;
 
         /**
-         * <p>The message body.</p>
+         * <p>The content of the message body.</p>
          */
         @NameInMap("Body")
         public UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersBody body;
@@ -6060,7 +6048,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String queueName;
 
         /**
-         * <p>The message routing key.</p>
+         * <p>The routing key of the message.</p>
          */
         @NameInMap("RoutingKey")
         public UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersRoutingKey routingKey;
@@ -6075,10 +6063,12 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The target type for message delivery. Valid values:</p>
+         * <p>The target type for message delivery.</p>
          * <ul>
-         * <li><strong>Exchange</strong>: Messages are routed through an exchange.</li>
-         * <li><strong>Queue</strong>: Messages are delivered directly to a specified queue.</li>
+         * <li><p><strong>Exchange</strong>: Routes messages through an exchange.</p>
+         * </li>
+         * <li><p><strong>Queue</strong>: Delivers messages directly to a specified queue.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -6380,9 +6370,9 @@ public class UpdateEventStreamingRequest extends TeaModel {
         /**
          * <p>The transformation format. Valid values:</p>
          * <ul>
-         * <li>JSONPATH: The JSONPath format.</li>
-         * <li>CONSTANT: The constant format.</li>
-         * <li>TEMPLATE: The template format.</li>
+         * <li>JSONPATH: JSONPath.</li>
+         * <li>CONSTANT: constant.</li>
+         * <li>TEMPLATE: template.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -6392,7 +6382,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String form;
 
         /**
-         * <p>The HTTP request header template style. This parameter is required when Form is set to TEMPLATE. The transformed event content must be in JSON format.</p>
+         * <p>The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The transformed event content must be in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -6403,11 +6393,10 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The value.</p>
          * <ul>
-         * <li>If Form is CONSTANT: the constant value.</li>
-         * <li>If Form is JSONPATH: the content extracted by JSONPath.</li>
-         * <li>If Form is TEMPLATE: the template variable.</li>
+         * <li>If Form is set to CONSTANT: the constant value.</li>
+         * <li>If Form is set to JSONPATH: the content extracted by using JSONPath.</li>
+         * <li>If Form is set to TEMPLATE: the template variable.</li>
          * </ul>
          * <p>Note: The Value field cannot exceed 10,240 characters.</p>
          * 
@@ -6620,6 +6609,360 @@ public class UpdateEventStreamingRequest extends TeaModel {
         }
 
         public UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsCaCertId}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify the ID of the CA certificate in CAS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567-cn-hangzhou</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId build(java.util.Map<String, ?> map) throws Exception {
+            UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId self = new UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsClientCertId}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Enter the ID of the client certificate in Certificate Management Service (CAS).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7654321-cn-hangzhou</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId build(java.util.Map<String, ?> map) throws Exception {
+            UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId self = new UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsEnabled}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify whether to enable TLS. Valid values: true and false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled build(java.util.Map<String, ?> map) throws Exception {
+            UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled self = new UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsProtocols}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Enter the allowed TLS protocol versions and separate multiple versions with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TLSv1.2,TLSv1.3</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols build(java.util.Map<String, ?> map) throws Exception {
+            UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols self = new UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsRoleName}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Enter the name of the RAM role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AliyunEventBridgeAccessingCASRole</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName build(java.util.Map<String, ?> map) throws Exception {
+            UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName self = new UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. Specify this parameter when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsVerifyHostname}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname build(java.util.Map<String, ?> map) throws Exception {
+            UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname self = new UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname setValue(String value) {
             this.value = value;
             return this;
         }
@@ -6900,6 +7243,60 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId securityGroupId;
 
         /**
+         * <p>[Required when TLS is enabled] The ID of the trusted CA certificate, which is the ID of the CA certificate uploaded in Certificate Management Service (CAS). This ID is used to verify the validity of the Prometheus server certificate and prevent man-in-the-middle attacks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;1234567-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+         */
+        @NameInMap("TlsCaCertId")
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId tlsCaCertId;
+
+        /**
+         * <p>[Required for two-way authentication] The ID of the client certificate, which is the ID of the client certificate uploaded in CAS. After you configure this parameter, two-way (mTLS) authentication is enabled, and the Prometheus server verifies the client identity.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;7654321-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+         */
+        @NameInMap("TlsClientCertId")
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId tlsClientCertId;
+
+        /**
+         * <p>Specifies whether to enable custom TLS configuration. Valid values: true (enable) and false (disable). After you enable this feature, you can configure one-way or two-way (mTLS) authentication by using TlsCaCertId and TlsClientCertId.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+         */
+        @NameInMap("TlsEnabled")
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled tlsEnabled;
+
+        /**
+         * <p>The allowed TLS TLS versions. Separate multiple versions with commas (,). If this parameter is not specified, the default TLS version of the server is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;TLSv1.2,TLSv1.3&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+         */
+        @NameInMap("TlsProtocols")
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols tlsProtocols;
+
+        /**
+         * <p>The name of the Resource Access Management (RAM) role that authorizes EventBridge to read certificate content in Certificate Management Service (CAS). You must create a role in the RAM console and set the trusted service to EventBridge.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;AliyunEventBridgeAccessingCASRole&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+         */
+        @NameInMap("TlsRoleName")
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName tlsRoleName;
+
+        /**
+         * <p>Specifies whether to verify the hostname in the server certificate. Valid values: true (verify) and false (do not verify). Default value: true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+         */
+        @NameInMap("TlsVerifyHostname")
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname tlsVerifyHostname;
+
+        /**
          * <p>The Prometheus Remote Write URL.</p>
          */
         @NameInMap("URL")
@@ -6974,6 +7371,54 @@ public class UpdateEventStreamingRequest extends TeaModel {
         }
         public UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId getSecurityGroupId() {
             return this.securityGroupId;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParameters setTlsCaCertId(UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId tlsCaCertId) {
+            this.tlsCaCertId = tlsCaCertId;
+            return this;
+        }
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId getTlsCaCertId() {
+            return this.tlsCaCertId;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParameters setTlsClientCertId(UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId tlsClientCertId) {
+            this.tlsClientCertId = tlsClientCertId;
+            return this;
+        }
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId getTlsClientCertId() {
+            return this.tlsClientCertId;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParameters setTlsEnabled(UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled tlsEnabled) {
+            this.tlsEnabled = tlsEnabled;
+            return this;
+        }
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled getTlsEnabled() {
+            return this.tlsEnabled;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParameters setTlsProtocols(UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols tlsProtocols) {
+            this.tlsProtocols = tlsProtocols;
+            return this;
+        }
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols getTlsProtocols() {
+            return this.tlsProtocols;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParameters setTlsRoleName(UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName tlsRoleName) {
+            this.tlsRoleName = tlsRoleName;
+            return this;
+        }
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName getTlsRoleName() {
+            return this.tlsRoleName;
+        }
+
+        public UpdateEventStreamingRequestSinkSinkPrometheusParameters setTlsVerifyHostname(UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname tlsVerifyHostname) {
+            this.tlsVerifyHostname = tlsVerifyHostname;
+            return this;
+        }
+        public UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname getTlsVerifyHostname() {
+            return this.tlsVerifyHostname;
         }
 
         public UpdateEventStreamingRequestSinkSinkPrometheusParameters setURL(UpdateEventStreamingRequestSinkSinkPrometheusParametersURL URL) {
@@ -7091,7 +7536,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The name of the exchange in the ApsaraMQ for RabbitMQ instance.</p>
+         * <p>The name of the exchange for the MSMQ for RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>a_exchange</p>
@@ -7150,7 +7595,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The instance ID of the ApsaraMQ for RabbitMQ instance.</p>
+         * <p>The instance ID of the MSMQ for RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>amqp-cn-2r42e73o****</p>
@@ -7261,7 +7706,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String form;
 
         /**
-         * <p>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</p>
+         * <p>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</p>
          * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
@@ -7270,7 +7715,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet, and PrivateNetwork, which indicates a VPC.</p>
+         * <p>The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet. PrivateNetwork, which indicates a VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>PrivateNetwork</p>
@@ -7390,7 +7835,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The name of the queue in the instance.</p>
+         * <p>The name of the queue for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>MyQueue</p>
@@ -7449,7 +7894,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The routing rule for messages.</p>
+         * <p>The routing rule of the message.</p>
          * 
          * <strong>example:</strong>
          * <p>housekeeping</p>
@@ -7499,7 +7944,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String form;
 
         /**
-         * <p>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</p>
+         * <p>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</p>
          * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
@@ -7621,7 +8066,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String form;
 
         /**
-         * <p>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</p>
+         * <p>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</p>
          * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
@@ -7630,7 +8075,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas.</p>
+         * <p>The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1xxxxxxxxxxxx,vsw-bp1yyyyyyyyyyyy</p>
@@ -7689,7 +8134,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</p>
+         * <p>The name of the vhost for the MSMQ for RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rabbit-host</p>
@@ -7739,7 +8184,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String form;
 
         /**
-         * <p>The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.</p>
+         * <p>The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.</p>
          * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
@@ -7795,13 +8240,13 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersBody body;
 
         /**
-         * <p>Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</p>
+         * <p>The Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.</p>
          */
         @NameInMap("Exchange")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersExchange exchange;
 
         /**
-         * <p>The target service type is ApsaraMQ for RabbitMQ.</p>
+         * <p>The target service type is MSMQ for RabbitMQ.</p>
          */
         @NameInMap("InstanceId")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersInstanceId instanceId;
@@ -7813,7 +8258,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersMessageId messageId;
 
         /**
-         * <p>The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original private network configuration, you must specify these network parameters together.</p>
+         * <p>The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. When PrivateNetwork is used, VpcId, VSwitchIds, and SecurityGroupId must be configured at the same time. When updating an event stream, if you want to retain the original private network configuration, you must specify these network parameters at the same time.</p>
          */
         @NameInMap("NetworkType")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType networkType;
@@ -7825,19 +8270,19 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersProperties properties;
 
         /**
-         * <p>Queue mode. This parameter is required only when the TargetType parameter is set to Queue.</p>
+         * <p>The Queue mode. This parameter is required only when the TargetType parameter is set to Queue.</p>
          */
         @NameInMap("QueueName")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersQueueName queueName;
 
         /**
-         * <p>The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.</p>
+         * <p>The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.</p>
          */
         @NameInMap("RoutingKey")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersRoutingKey routingKey;
 
         /**
-         * <p>The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.</p>
+         * <p>The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.</p>
          */
         @NameInMap("SecurityGroupId")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersSecurityGroupId securityGroupId;
@@ -7849,19 +8294,19 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersTargetType targetType;
 
         /**
-         * <p>The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.</p>
+         * <p>The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.</p>
          */
         @NameInMap("VSwitchIds")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds vSwitchIds;
 
         /**
-         * <p>The name of the vhost in the ApsaraMQ for RabbitMQ instance.</p>
+         * <p>The name of the vhost for the MSMQ for RabbitMQ instance.</p>
          */
         @NameInMap("VirtualHostName")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersVirtualHostName virtualHostName;
 
         /**
-         * <p>The VPC configuration for the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.</p>
+         * <p>The VPC configuration of the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.</p>
          */
         @NameInMap("VpcId")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParametersVpcId vpcId;
@@ -8115,7 +8560,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The name of the topic in the ApsaraMQ for RocketMQ instance.</p>
+         * <p>The name of the topic in the Message Queue for Apache RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Mytopic</p>
@@ -8179,8 +8624,8 @@ public class UpdateEventStreamingRequest extends TeaModel {
         /**
          * <p>The instance type. Valid values:</p>
          * <ul>
-         * <li>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.</li>
-         * <li>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.</li>
+         * <li>Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance.</li>
+         * <li>Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -8190,7 +8635,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
+         * <p>The topic of the Message Queue for Apache RocketMQ instance.</p>
          */
         @NameInMap("Topic")
         public UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopic topic;
@@ -8445,7 +8890,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The instance ID of the Message Queue for RocketMQ.</p>
+         * <p>The instance ID of the ApsaraMQ for RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>MQ_INST_164901546557****_BAAN****</p>
@@ -8565,9 +9010,9 @@ public class UpdateEventStreamingRequest extends TeaModel {
         /**
          * <p>The instance type. Valid values:</p>
          * <ul>
-         * <li>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default).</li>
-         * <li>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.</li>
-         * <li>SelfBuilt: Self-managed Apache RocketMQ cluster.</li>
+         * <li>Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)</li>
+         * <li>Cloud_5: ApsaraMQ for RocketMQ 5.0 instance</li>
+         * <li>SelfBuilt: Self-managed Apache RocketMQ cluster</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -9050,7 +9495,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The topic of the Message Queue for RocketMQ instance.</p>
+         * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Mytopic</p>
@@ -9215,7 +9660,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRocketMQParametersBody body;
 
         /**
-         * <p>The message delivery order type. This parameter is optional. Default value: Concurrent delivery.</p>
+         * <p>The delivery order type of messages. This parameter is optional. Default value: Concurrent delivery.</p>
          */
         @NameInMap("DeliveryOrderType")
         public UpdateEventStreamingRequestSinkSinkRocketMQParametersDeliveryOrderType deliveryOrderType;
@@ -9227,7 +9672,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceEndpoint instanceEndpoint;
 
         /**
-         * <p>The destination service type is Message Queue for RocketMQ.</p>
+         * <p>The target service type is ApsaraMQ for RocketMQ.</p>
          */
         @NameInMap("InstanceId")
         public UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceId instanceId;
@@ -9281,7 +9726,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         /**
          * <p>The sharding key of the message.</p>
          * <blockquote>
-         * <p>When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when messages are written to the downstream service. When Source is set to RocketMQ, ShardingKey can be left empty. In this case, the message sharding key is generated by concatenating the upstream BrokerName and QueueId.</p>
+         * <p>When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when writing messages downstream. When the source is RocketMQ, ShardingKey can be left empty. In this case, the message ShardingKey is generated by concatenating the upstream BrokerName and QueueId.</p>
          * </blockquote>
          */
         @NameInMap("ShardingKey")
@@ -9294,7 +9739,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRocketMQParametersTags tags;
 
         /**
-         * <p>The topic of the Message Queue for RocketMQ instance.</p>
+         * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
          */
         @NameInMap("Topic")
         public UpdateEventStreamingRequestSinkSinkRocketMQParametersTopic topic;
@@ -9586,7 +10031,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The Simple Log Service data format.</p>
+         * <p>The SLS data format.</p>
          * 
          * <strong>example:</strong>
          * <p>JSON</p>
@@ -9645,7 +10090,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The Simple Log Service Logstore.</p>
+         * <p>The Simple Log Service (SLS) Logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>test-logstore</p>
@@ -9704,7 +10149,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The Simple Log Service project.</p>
+         * <p>The Simple Log Service (SLS) project.</p>
          * 
          * <strong>example:</strong>
          * <p>test-project</p>
@@ -9763,7 +10208,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.</p>
+         * <p>When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.</p>
          * 
          * <strong>example:</strong>
          * <p>testRole</p>
@@ -9822,7 +10267,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String template;
 
         /**
-         * <p>The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.</p>
+         * <p>The topic where the log is located, corresponding to the SLS reserved field &quot;topic&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>testTopic</p>
@@ -9863,19 +10308,19 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSinkSinkSLSParameters extends TeaModel {
         /**
-         * <p>The content sent to Simple Log Service.</p>
+         * <p>The content sent to SLS.</p>
          */
         @NameInMap("Body")
         public UpdateEventStreamingRequestSinkSinkSLSParametersBody body;
 
         /**
-         * <p>The custom key-value pairs for logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
+         * <p>The custom key-value pairs for logs, which take effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.</p>
          */
         @NameInMap("ContentSchema")
         public UpdateEventStreamingRequestSinkSinkSLSParametersContentSchema contentSchema;
 
         /**
-         * <p>The Simple Log Service data format. Valid values:</p>
+         * <p>The SLS data format. You can select the default value or configure specified key-value pairs:</p>
          * <ul>
          * <li>JSON</li>
          * <li>KeyValue</li>
@@ -9885,25 +10330,25 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkSLSParametersContentType contentType;
 
         /**
-         * <p>The Simple Log Service Logstore.</p>
+         * <p>The Simple Log Service (SLS) Logstore.</p>
          */
         @NameInMap("LogStore")
         public UpdateEventStreamingRequestSinkSinkSLSParametersLogStore logStore;
 
         /**
-         * <p>The Simple Log Service project.</p>
+         * <p>The Simple Log Service (SLS) project.</p>
          */
         @NameInMap("Project")
         public UpdateEventStreamingRequestSinkSinkSLSParametersProject project;
 
         /**
-         * <p>To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.</p>
+         * <p>When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.</p>
          */
         @NameInMap("RoleName")
         public UpdateEventStreamingRequestSinkSinkSLSParametersRoleName roleName;
 
         /**
-         * <p>The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.</p>
+         * <p>The topic where the log is located, corresponding to the SLS reserved field &quot;topic&quot;.</p>
          */
         @NameInMap("Topic")
         public UpdateEventStreamingRequestSinkSinkSLSParametersTopic topic;
@@ -9979,6 +10424,15 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public SinkAgentCoreKnowledgeBaseParameters sinkAgentCoreKnowledgeBaseParameters;
 
         /**
+         * <p>The sink parameters for delivering event streams to an AgentMQ knowledge base. When you select this sink, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Catalog&quot;:&quot;my_catalog&quot;,&quot;Namespace&quot;:&quot;my_namespace&quot;,&quot;KnowledgeBaseName&quot;:&quot;my-knowledge-base&quot;,&quot;KnowledgeBaseId&quot;:&quot;kb-0123456789abcdef&quot;,&quot;RoleName&quot;:&quot;EventBridgeInvokeAgentMQRole&quot;}</p>
+         */
+        @NameInMap("SinkAgentMQKnowledgeBaseParameters")
+        public SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters;
+
+        /**
          * <p>The delivery parameters for the agent runtime.</p>
          */
         @NameInMap("SinkAgentRunParameters")
@@ -10021,7 +10475,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters sinkCustomizedKafkaParameters;
 
         /**
-         * <p>The DashVector sink parameters.</p>
+         * <p>The Sink DashVector parameters.</p>
          */
         @NameInMap("SinkDashVectorParameters")
         public UpdateEventStreamingRequestSinkSinkDashVectorParameters sinkDashVectorParameters;
@@ -10057,7 +10511,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkFcParameters sinkFcParameters;
 
         /**
-         * <p>The Sink FNF parameters.</p>
+         * <p>The FnF parameters for the sink.</p>
          */
         @NameInMap("SinkFnfParameters")
         public UpdateEventStreamingRequestSinkSinkFnfParameters sinkFnfParameters;
@@ -10069,7 +10523,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public SinkHttpsParameters sinkHttpsParameters;
 
         /**
-         * <p>The Sink Kafka parameters.</p>
+         * <p>The sink Kafka parameters.</p>
          */
         @NameInMap("SinkKafkaParameters")
         public UpdateEventStreamingRequestSinkSinkKafkaParameters sinkKafkaParameters;
@@ -10079,6 +10533,15 @@ public class UpdateEventStreamingRequest extends TeaModel {
          */
         @NameInMap("SinkKnowledgeBaseParameters")
         public SinkKnowledgeBaseParameters sinkKnowledgeBaseParameters;
+
+        /**
+         * <p>The sink parameters for delivering event streams to a Lingque knowledge base. This parameter is required only when the sink type is Lingque knowledge base.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;AgentKey&quot;:&quot;xxxxxxxxxxxxxxxx&quot;,&quot;CategoryId&quot;:1234567,&quot;RoleName&quot;:&quot;AliyunEventBridgeDefaultRole&quot;}</p>
+         */
+        @NameInMap("SinkLingqueKnowledgeBaseParameters")
+        public SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters;
 
         /**
          * <p>The Simple Message Queue (formerly MNS) event target.</p>
@@ -10111,19 +10574,19 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkPrometheusParameters sinkPrometheusParameters;
 
         /**
-         * <p>The metadata delivery parameters for the MSMQ RabbitMQ message queue.</p>
+         * <p>The metadata message delivery parameters for the MSMQ RabbitMQ edition.</p>
          */
         @NameInMap("SinkRabbitMQMetaParameters")
         public SinkRabbitMQMetaParameters sinkRabbitMQMetaParameters;
 
         /**
-         * <p>The message synchronization delivery parameters for MSMQ RabbitMQ.</p>
+         * <p>The message synchronization delivery parameters for the MSMQ RabbitMQ edition.</p>
          */
         @NameInMap("SinkRabbitMQMsgSyncParameters")
         public SinkRabbitMQMsgSyncParameters sinkRabbitMQMsgSyncParameters;
 
         /**
-         * <p>The parameters for the ApsaraMQ for RabbitMQ sink.</p>
+         * <p>The Sink RabbitMQ parameters.</p>
          */
         @NameInMap("SinkRabbitMQParameters")
         public UpdateEventStreamingRequestSinkSinkRabbitMQParameters sinkRabbitMQParameters;
@@ -10135,13 +10598,13 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters sinkRocketMQCheckpointParameters;
 
         /**
-         * <p>The sink parameters for Message Queue for RocketMQ.</p>
+         * <p>The parameters for the ApsaraMQ for RocketMQ event target.</p>
          */
         @NameInMap("SinkRocketMQParameters")
         public UpdateEventStreamingRequestSinkSinkRocketMQParameters sinkRocketMQParameters;
 
         /**
-         * <p>The Simple Log Service sink parameters.</p>
+         * <p>The Simple Log Service (SLS) event target parameters.</p>
          */
         @NameInMap("SinkSLSParameters")
         public UpdateEventStreamingRequestSinkSinkSLSParameters sinkSLSParameters;
@@ -10157,6 +10620,14 @@ public class UpdateEventStreamingRequest extends TeaModel {
         }
         public SinkAgentCoreKnowledgeBaseParameters getSinkAgentCoreKnowledgeBaseParameters() {
             return this.sinkAgentCoreKnowledgeBaseParameters;
+        }
+
+        public UpdateEventStreamingRequestSink setSinkAgentMQKnowledgeBaseParameters(SinkAgentMQKnowledgeBaseParameters sinkAgentMQKnowledgeBaseParameters) {
+            this.sinkAgentMQKnowledgeBaseParameters = sinkAgentMQKnowledgeBaseParameters;
+            return this;
+        }
+        public SinkAgentMQKnowledgeBaseParameters getSinkAgentMQKnowledgeBaseParameters() {
+            return this.sinkAgentMQKnowledgeBaseParameters;
         }
 
         public UpdateEventStreamingRequestSink setSinkAgentRunParameters(SinkAgentRunParameters sinkAgentRunParameters) {
@@ -10295,6 +10766,14 @@ public class UpdateEventStreamingRequest extends TeaModel {
             return this.sinkKnowledgeBaseParameters;
         }
 
+        public UpdateEventStreamingRequestSink setSinkLingqueKnowledgeBaseParameters(SinkLingqueKnowledgeBaseParameters sinkLingqueKnowledgeBaseParameters) {
+            this.sinkLingqueKnowledgeBaseParameters = sinkLingqueKnowledgeBaseParameters;
+            return this;
+        }
+        public SinkLingqueKnowledgeBaseParameters getSinkLingqueKnowledgeBaseParameters() {
+            return this.sinkLingqueKnowledgeBaseParameters;
+        }
+
         public UpdateEventStreamingRequestSink setSinkMNSParameters(UpdateEventStreamingRequestSinkSinkMNSParameters sinkMNSParameters) {
             this.sinkMNSParameters = sinkMNSParameters;
             return this;
@@ -10387,7 +10866,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey extends TeaModel {
         /**
-         * <p>[Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \&quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\&quot;. To obtain the ARN, view the ARN information of the corresponding key in the KMS console.</p>
+         * <p>[Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx&quot;. How to obtain: View the ARN information of the corresponding key in the KMS console.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;KmsArn&quot;</p>
@@ -10396,7 +10875,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String kmsArn;
 
         /**
-         * <p>[KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \&quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}\&quot;, enter \&quot;ssl_keystore_key\&quot;. If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
+         * <p>[KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is &quot;{&quot;ssl_keystore_key&quot;:&quot;-----BEGIN PRIVATE KEY-----...&quot;,&quot;ssl_truststore_key&quot;:&quot;...&quot;}&quot;, enter &quot;ssl_keystore_key&quot;. If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;KmsSecretValueKey&quot;</p>
@@ -10429,7 +10908,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSourceSourceApacheKafkaParameters extends TeaModel {
         /**
-         * <p>The endpoints.</p>
+         * <p>The endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;Bootstraps&quot;</p>
@@ -10447,7 +10926,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String consumerGroup;
 
         /**
-         * <p>The Kafka network type.</p>
+         * <p>The network type of Kafka.</p>
          * 
          * <strong>example:</strong>
          * <p>PrivateNetwork</p>
@@ -10456,10 +10935,10 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String networkType;
 
         /**
-         * <p>The consumption checkpoint. Valid values:</p>
+         * <p>The consumption offset. Valid values:</p>
          * <ul>
-         * <li>latest: The system reads data from the latest checkpoint.</li>
-         * <li>earliest: The system reads data from the earliest checkpoint. This value is only supported for the first initialization of an unused consumer group.</li>
+         * <li>latest: The system reads data from the latest offset.</li>
+         * <li>earliest: The system reads data from the earliest offset. This value is supported only for the initial initialization of an unused consumer group.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -10478,7 +10957,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String saslMechanism;
 
         /**
-         * <p>The Kafka SASL authentication password.</p>
+         * <p>The password for Kafka SASL authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>yourPassword</p>
@@ -10487,7 +10966,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String saslPassword;
 
         /**
-         * <p>The Kafka SASL authentication username.</p>
+         * <p>The username for Kafka SASL authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;SaslUser&quot;</p>
@@ -10496,7 +10975,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String saslUser;
 
         /**
-         * <p>The security group ID of the Kafka event source.</p>
+         * <p>The security group ID of the Kafka source.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp1iv19sp1msc7zot4****</p>
@@ -10519,7 +10998,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityProtocol;
 
         /**
-         * <p>[Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \&quot;Proc-Type: 4,ENCRYPTED\&quot; or \&quot;ENCRYPTED\&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.</p>
+         * <p>[Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the &quot;Proc-Type: 4,ENCRYPTED&quot; or &quot;ENCRYPTED&quot; tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>yourPassword</p>
@@ -10528,7 +11007,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String sslKeyPassword;
 
         /**
-         * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot; before concatenation and Base64 encoding.</p>
+         * <p>[Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;, and encode the concatenated content in Base64.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;SslKeystoreCertificateChain&quot;</p>
@@ -10537,13 +11016,13 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String sslKeystoreCertificateChain;
 
         /**
-         * <p>[Required for bidirectional authentication] The SSL private key configuration object. This parameter is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS mode is supported for keys: specify the Key Management Service (KMS) resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
+         * <p>[Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key is required. The key supports only the KMS pattern: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {&quot;KmsArn&quot;: &quot;acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx&quot;, &quot;KmsSecretValueKey&quot;: &quot;keystore_private_key&quot;}.</p>
          */
         @NameInMap("SslKeystoreKey")
         public UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey sslKeystoreKey;
 
         /**
-         * <p>[Required for SSL] The Kafka server trusted certificate. This parameter is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \&quot;-----BEGIN CERTIFICATE-----\&quot; and ends with \&quot;-----END CERTIFICATE-----\&quot;). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.</p>
+         * <p>[Required for SSL] The Kafka server trusted certificate. This certificate is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with &quot;-----BEGIN CERTIFICATE-----&quot; and ends with &quot;-----END CERTIFICATE-----&quot;). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;SslTruststoreCertificates&quot;</p>
@@ -10561,7 +11040,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String topic;
 
         /**
-         * <p>The vSwitch IDs of the Kafka event source.</p>
+         * <p>The vSwitch IDs of the Kafka source.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -10584,7 +11063,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String valueDataType;
 
         /**
-         * <p>The VPC ID of the Kafka event source.</p>
+         * <p>The VPC ID of the Kafka source.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-8vblalsi0vbhizr77****</p>
@@ -11008,7 +11487,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters extends TeaModel {
         /**
-         * <p>The instance ID of MSMQ for Apache Kafka.</p>
+         * <p>The instance ID of Message Queue for Apache Kafka.</p>
          * 
          * <strong>example:</strong>
          * <p>r-8vb64581862c****</p>
@@ -11042,7 +11521,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String brokerUrl;
 
         /**
-         * <p>The consumption checkpoint, which is the timestamp when the SDK client consumes the first piece of data. The value is a UNIX timestamp.</p>
+         * <p>The consumption checkpoint, which is the timestamp when the SDK client consumes the first data record. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1620962769</p>
@@ -11051,7 +11530,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public Long initCheckPoint;
 
         /**
-         * <p>The password of the consumer group.</p>
+         * <p>The password of the consumer group account.</p>
          * 
          * <strong>example:</strong>
          * <p>admin</p>
@@ -11202,7 +11681,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSourceSourceKafkaParameters extends TeaModel {
         /**
-         * <p>The ID of the consumer group that subscribes to the topic.</p>
+         * <p>The group ID of the consumer that subscribes to the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT_GROUP</p>
@@ -11220,7 +11699,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The network configuration. Default value: Default. The value for a VPC is PublicNetwork.</p>
+         * <p>The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.</p>
          * 
          * <strong>example:</strong>
          * <p>Default</p>
@@ -11256,7 +11735,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The name of the topic.</p>
+         * <p>The topic name.</p>
          * 
          * <strong>example:</strong>
          * <p>topic_empower_1641539400786</p>
@@ -11274,12 +11753,10 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String vSwitchIds;
 
         /**
-         * <p>The encoding and decoding parameter. Valid values:</p>
-         * <ul>
-         * <li>Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.</li>
-         * <li>Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.</li>
-         * <li>Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.</li>
-         * </ul>
+         * <p>The encoding and decoding parameter. Valid values:
+         *   a. Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
+         *   b. Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
+         *   c. Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.</p>
          * 
          * <strong>example:</strong>
          * <p>Text</p>
@@ -11288,7 +11765,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String valueDataType;
 
         /**
-         * <p>The ID of the VPC.</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-2ze6p0o345nykmekxt****</p>
@@ -11394,7 +11871,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public Boolean isBase64Decode;
 
         /**
-         * <p>The name of the queue.</p>
+         * <p>The queue name.</p>
          * 
          * <strong>example:</strong>
          * <p>queue_api_1642474203601</p>
@@ -11494,7 +11971,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The name of the topic.</p>
+         * <p>The topic name.</p>
          * 
          * <strong>example:</strong>
          * <p>topic_empower_1642400400779</p>
@@ -11503,7 +11980,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String topic;
 
         /**
-         * <p>The IDs of the vSwitches.</p>
+         * <p>The vSwitch IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp179l3llg3jjxwrq72****</p>
@@ -11602,8 +12079,8 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The delimiter used as the chunk identifier for text in chunk loading mode. Default value: 
-         * .</p>
+         * <p>The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. Default value: 
+         *  (line break).</p>
          * 
          * <strong>example:</strong>
          * <p>\n</p>
@@ -11630,12 +12107,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String loadFormat;
 
         /**
-         * <p>The data loading mode. Valid values:</p>
-         * <ul>
-         * <li>single: Loads a single document.</li>
-         * <li>element: Loads data in chunks.
-         * Default value: single.</li>
-         * </ul>
+         * <p>The data loading mode. Valid values: single and element. A value of single indicates single-document loading, and a value of element indicates chunk loading. Default value: single.</p>
          * 
          * <strong>example:</strong>
          * <p>single</p>
@@ -11653,7 +12125,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String prefix;
 
         /**
-         * <p>The name of the role that authorizes EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</p>
+         * <p>The name of the RAM role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.</p>
          * 
          * <strong>example:</strong>
          * <p>eventbridge_oss_role</p>
@@ -11766,7 +12238,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String networkType;
 
         /**
-         * <p>The password used to connect to the open source RabbitMQ instance.</p>
+         * <p>The password used to connect to the open-source RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>yourPassword</p>
@@ -11775,7 +12247,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String password;
 
         /**
-         * <p>The name of the queue for the open source RabbitMQ instance.</p>
+         * <p>The queue name of the open-source RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -11793,7 +12265,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The username used to connect to the open source RabbitMQ instance.</p>
+         * <p>The username used to connect to the open-source RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>admin</p>
@@ -11811,7 +12283,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String vSwitchIds;
 
         /**
-         * <p>The name of the virtual host for the open source RabbitMQ instance.</p>
+         * <p>The vhost name of the open-source RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Vhost1</p>
@@ -12035,7 +12507,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSourceSourceRabbitMQParameters extends TeaModel {
         /**
-         * <p>The instance ID of ApsaraMQ for RabbitMQ.</p>
+         * <p>The instance ID of the ApsaraMQ for RabbitMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>i-f8z9lqkldlb4oxsxwwub</p>
@@ -12044,12 +12516,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The network type used to connect to the source RabbitMQ instance. Valid values:</p>
-         * <ul>
-         * <li>PublicNetwork: Internet.</li>
-         * <li>PrivateNetwork: VPC.
-         * If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original VPC configurations, you must pass these network parameters at the same time.</li>
-         * </ul>
+         * <p>The network type used to connect to the source ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork (Internet) and PrivateNetwork (VPC). If you use PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When updating the event stream, if you want to retain the original private network configuration, you must pass these network parameters at the same time.</p>
          * 
          * <strong>example:</strong>
          * <p>PrivateNetwork</p>
@@ -12076,7 +12543,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The ID of the security group used to connect to the source RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.</p>
+         * <p>The security group ID used to connect to the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp1xxxxxxxxxxxx</p>
@@ -12085,7 +12552,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The IDs of the vSwitches used to connect to the source RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.</p>
+         * <p>The vSwitch IDs used to connect to the source ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1xxxxxxxxxxxx,vsw-bp1yyyyyyyyyyyy</p>
@@ -12103,7 +12570,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String virtualHostName;
 
         /**
-         * <p>The ID of the VPC where the source RabbitMQ instance resides. This parameter is required when NetworkType is set to PrivateNetwork.</p>
+         * <p>The VPC ID of the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1xxxxxxxxxxxx</p>
@@ -12211,7 +12678,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The topic of the ApsaraMQ for RocketMQ instance.</p>
+         * <p>The topics of the ApsaraMQ for RocketMQ instance.</p>
          */
         @NameInMap("Topics")
         public java.util.List<String> topics;
@@ -12289,7 +12756,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String filterSql;
 
         /**
-         * <p>The message filter type.</p>
+         * <p>The message filtering type.</p>
          * 
          * <strong>example:</strong>
          * <p>Tag</p>
@@ -12298,7 +12765,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String filterType;
 
         /**
-         * <p>The group ID of ApsaraMQ for RocketMQ.</p>
+         * <p>The group ID of the ApsaraMQ for RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>GID_test</p>
@@ -12316,7 +12783,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String instanceEndpoint;
 
         /**
-         * <p>The instance ID of ApsaraMQ for RocketMQ.</p>
+         * <p>The instance ID of the ApsaraMQ for RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>i-f8z9a9mcgwri1c1id****</p>
@@ -12326,10 +12793,8 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
         /**
          * <p>The network information of the instance. Valid values:</p>
-         * <ul>
-         * <li>PublicNetwork</li>
-         * <li>PrivateNetwork</li>
-         * </ul>
+         * <p>PublicNetwork
+         * PrivateNetwork.</p>
          * 
          * <strong>example:</strong>
          * <p>PublicNetwork</p>
@@ -12358,9 +12823,9 @@ public class UpdateEventStreamingRequest extends TeaModel {
         /**
          * <p>The instance type. Valid values:</p>
          * <ul>
-         * <li>Cloud_4 (default): Alibaba Cloud RocketMQ 4.0 instance.</li>
-         * <li>Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.</li>
-         * <li>SelfBuilt: Self-managed Apache RocketMQ instance.</li>
+         * <li>Cloud_4 (default): Alibaba Cloud ApsaraMQ for RocketMQ 4.0 instance</li>
+         * <li>Cloud_5: Alibaba Cloud ApsaraMQ for RocketMQ 5.0 instance</li>
+         * <li>SelfBuilt: Self-managed Apache RocketMQ instance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -12412,11 +12877,11 @@ public class UpdateEventStreamingRequest extends TeaModel {
         /**
          * <p>The consumption offset of the message. Valid values:</p>
          * <ul>
-         * <li>CONSUMEFROMLASTOFFSET: Consumes from the latest offset.</li>
-         * <li>CONSUMEFROMFIRSTOFFSET: Consumes from the earliest offset.</li>
-         * <li>CONSUMEFROMTIMESTAMP: Consumes from the offset at a specified point in time.
-         * Default value: CONSUMEFROMLAST_OFFSET.</li>
+         * <li>CONSUMEFROMLASTOFFSET: Consumes messages from the latest offset.</li>
+         * <li>CONSUMEFROMFIRSTOFFSET: Consumes messages from the earliest offset.</li>
+         * <li>CONSUMEFROMTIMESTAMP: Consumes messages from the offset at a specified point in time.</li>
          * </ul>
+         * <p>Default value: CONSUMEFROMLAST_OFFSET.</p>
          * 
          * <strong>example:</strong>
          * <p>CONSUMEFROMLASTOFFSET</p>
@@ -12425,7 +12890,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public String offset;
 
         /**
-         * <p>The region ID of ApsaraMQ for RocketMQ.</p>
+         * <p>The region ID of the ApsaraMQ for RocketMQ instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -12461,7 +12926,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public Long timestamp;
 
         /**
-         * <p>The name of the topic.</p>
+         * <p>The topic name.</p>
          * 
          * <strong>example:</strong>
          * <p>TOPIC-cainiao-pcs-order-process-inBoundConditionCheck</p>
@@ -12680,7 +13145,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSourceSourceSLSParameters extends TeaModel {
         /**
-         * <p>When granting authorization to the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.</p>
+         * <p>When authorizing EventBridge to use this role to read SLS log content, the following conditions must be met: When creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to EventBridge.</p>
          * 
          * <strong>example:</strong>
          * <p>testRole</p>
@@ -12705,13 +13170,13 @@ public class UpdateEventStreamingRequest extends TeaModel {
 
     public static class UpdateEventStreamingRequestSource extends TeaModel {
         /**
-         * <p>The open-source Kafka parameter settings.</p>
+         * <p>The parameter settings for open-source Kafka.</p>
          */
         @NameInMap("SourceApacheKafkaParameters")
         public UpdateEventStreamingRequestSourceSourceApacheKafkaParameters sourceApacheKafkaParameters;
 
         /**
-         * <p>The RocketMQ Checkpoint source.</p>
+         * <p>The parameters for ApsaraMQ for RocketMQ checkpoint as the source.</p>
          */
         @NameInMap("SourceApacheRocketMQCheckpointParameters")
         public UpdateEventStreamingRequestSourceSourceApacheRocketMQCheckpointParameters sourceApacheRocketMQCheckpointParameters;
@@ -12735,6 +13200,15 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSourceSourceDTSParameters sourceDTSParameters;
 
         /**
+         * <p>The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is passed only when the Source type is DingTalk knowledge base.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;AppKey&quot;:&quot;dingxxxxxxxxxxxx&quot;,&quot;WorkspaceName&quot;:&quot;产品文档中心&quot;,&quot;LoadMode&quot;:&quot;single&quot;}</p>
+         */
+        @NameInMap("SourceDingTalkDocsParameters")
+        public SourceDingTalkDocsParameters sourceDingTalkDocsParameters;
+
+        /**
          * <p>The event bus source.</p>
          */
         @NameInMap("SourceEventBusParameters")
@@ -12753,7 +13227,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public SourceJDBCParameters sourceJDBCParameters;
 
         /**
-         * <p>The Kafka source.</p>
+         * <p>The parameters for ApsaraMQ for Kafka as the source.</p>
          */
         @NameInMap("SourceKafkaParameters")
         public UpdateEventStreamingRequestSourceSourceKafkaParameters sourceKafkaParameters;
@@ -12771,7 +13245,10 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSourceSourceMQTTParameters sourceMQTTParameters;
 
         /**
-         * <p>The MySQL event source.</p>
+         * <p>The MySQL source.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;User&quot;:&quot;qianwenai&quot;,&quot;NetworkType&quot;:&quot;PublicNetwork&quot;,&quot;Port&quot;:3306,&quot;HostName&quot;:&quot;47.98.116.37&quot;,&quot;Password&quot;:&quot;***&quot;}</p>
          */
         @NameInMap("SourceMySQLParameters")
         public SourceMySQLParameters sourceMySQLParameters;
@@ -12783,7 +13260,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSourceSourceOSSParameters sourceOSSParameters;
 
         /**
-         * <p>The open source RabbitMQ event source.</p>
+         * <p>The open-source RabbitMQ source.</p>
          */
         @NameInMap("SourceOpenSourceRabbitMQParameters")
         public UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters sourceOpenSourceRabbitMQParameters;
@@ -12801,31 +13278,31 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public UpdateEventStreamingRequestSourceSourcePrometheusParameters sourcePrometheusParameters;
 
         /**
-         * <p>The ApsaraMQ for RabbitMQ metadata source parameters.</p>
+         * <p>The metadata source parameters for the message queue MSMQ for RabbitMQ.</p>
          */
         @NameInMap("SourceRabbitMQMetaParameters")
         public SourceRabbitMQMetaParameters sourceRabbitMQMetaParameters;
 
         /**
-         * <p>The ApsaraMQ for RabbitMQ message synchronization source parameters.</p>
+         * <p>The message synchronization source parameters for the message queue MSMQ for RabbitMQ.</p>
          */
         @NameInMap("SourceRabbitMQMsgSyncParameters")
         public SourceRabbitMQMsgSyncParameters sourceRabbitMQMsgSyncParameters;
 
         /**
-         * <p>The RabbitMQ source.</p>
+         * <p>The parameters for ApsaraMQ for RabbitMQ as the source.</p>
          */
         @NameInMap("SourceRabbitMQParameters")
         public UpdateEventStreamingRequestSourceSourceRabbitMQParameters sourceRabbitMQParameters;
 
         /**
-         * <p>The RocketMQ Checkpoint source.</p>
+         * <p>The parameters for ApsaraMQ for RocketMQ checkpoint as the source.</p>
          */
         @NameInMap("SourceRocketMQCheckpointParameters")
         public UpdateEventStreamingRequestSourceSourceRocketMQCheckpointParameters sourceRocketMQCheckpointParameters;
 
         /**
-         * <p>The RocketMQ source.</p>
+         * <p>The parameters for ApsaraMQ for RocketMQ as the source.</p>
          */
         @NameInMap("SourceRocketMQParameters")
         public UpdateEventStreamingRequestSourceSourceRocketMQParameters sourceRocketMQParameters;
@@ -12879,6 +13356,14 @@ public class UpdateEventStreamingRequest extends TeaModel {
         }
         public UpdateEventStreamingRequestSourceSourceDTSParameters getSourceDTSParameters() {
             return this.sourceDTSParameters;
+        }
+
+        public UpdateEventStreamingRequestSource setSourceDingTalkDocsParameters(SourceDingTalkDocsParameters sourceDingTalkDocsParameters) {
+            this.sourceDingTalkDocsParameters = sourceDingTalkDocsParameters;
+            return this;
+        }
+        public SourceDingTalkDocsParameters getSourceDingTalkDocsParameters() {
+            return this.sourceDingTalkDocsParameters;
         }
 
         public UpdateEventStreamingRequestSource setSourceEventBusParameters(UpdateEventStreamingRequestSourceSourceEventBusParameters sourceEventBusParameters) {
@@ -13033,7 +13518,7 @@ public class UpdateEventStreamingRequest extends TeaModel {
         public AiClassifyTransformParameters aiClassifyTransformParameters;
 
         /**
-         * <p>The AI embedding parameters.</p>
+         * <p>The AI vectorization parameters.</p>
          */
         @NameInMap("AiEmbedTransformParameters")
         public AiEmbedTransformParameters aiEmbedTransformParameters;

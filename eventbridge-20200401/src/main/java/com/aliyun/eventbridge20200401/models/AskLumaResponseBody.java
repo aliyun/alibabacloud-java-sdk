@@ -23,7 +23,7 @@ public class AskLumaResponseBody extends TeaModel {
      * <p>The error message. This value is null if the request is successful.</p>
      * 
      * <strong>example:</strong>
-     * <p>Agent with name \&quot;xxx\&quot; not found for account 1186xxx</p>
+     * <p>Agent with name &quot;xxx&quot; not found for account 1186xxx</p>
      */
     @NameInMap("Message")
     public String message;

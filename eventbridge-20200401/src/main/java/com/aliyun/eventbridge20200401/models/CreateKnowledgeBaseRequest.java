@@ -236,12 +236,10 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public CreateKnowledgeBaseRequestChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: \
-         * \
-         *  for paragraph breaks.</p>
+         * <p>Required for the BY_SEPARATOR strategy. This parameter is ignored for other strategies. The literal string used to split the text. Regular expressions are not supported. The maximum length is 32 characters. Example: <br><br> for paragraph breaks.</p>
          * 
          * <strong>example:</strong>
-         * <p>\\n\\n</p>
+         * <p>\n\n</p>
          */
         @NameInMap("Separator")
         public String separator;

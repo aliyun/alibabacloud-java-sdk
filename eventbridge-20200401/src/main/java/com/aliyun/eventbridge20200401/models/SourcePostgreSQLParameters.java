@@ -23,7 +23,7 @@ public class SourcePostgreSQLParameters extends TeaModel {
     public String hostName;
 
     /**
-     * <p>The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (public network) and PrivateNetwork (VPC).</p>
+     * <p>The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (Internet) or PrivateNetwork (VPC).</p>
      * 
      * <strong>example:</strong>
      * <p>PrivateNetwork</p>
@@ -32,7 +32,7 @@ public class SourcePostgreSQLParameters extends TeaModel {
     public String networkType;
 
     /**
-     * <p>The password of the database connection user.</p>
+     * <p>The password of the user for the database connection.</p>
      * 
      * <strong>example:</strong>
      * <p>your_password</p>
@@ -50,7 +50,7 @@ public class SourcePostgreSQLParameters extends TeaModel {
     public Integer port;
 
     /**
-     * <p>The ID of the region where the PostgreSQL data source resides.</p>
+     * <p>The ID of the region where the PostgreSQL data source is located.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -104,7 +104,7 @@ public class SourcePostgreSQLParameters extends TeaModel {
     public String user;
 
     /**
-     * <p>The ID of the vSwitch in the VPC.</p>
+     * <p>The IDs of the vSwitches in the VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>[vsw-a1b2c3d4e5f6g7h8i9j0k]</p>
@@ -113,7 +113,7 @@ public class SourcePostgreSQLParameters extends TeaModel {
     public String vSwitchIds;
 
     /**
-     * <p>The ID of the VPC where the PostgreSQL instance resides.</p>
+     * <p>The ID of the VPC where the PostgreSQL instance is located.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-a1b2c3d4e5f6g7h8i9j0k</p>

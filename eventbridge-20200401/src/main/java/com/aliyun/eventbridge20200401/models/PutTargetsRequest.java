@@ -216,7 +216,7 @@ public class PutTargetsRequest extends TeaModel {
          * <p>The value of the event target parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;key\&quot;=\&quot;value\&quot;}</p>
+         * <p>{&quot;key&quot;=&quot;value&quot;}</p>
          */
         @NameInMap("Value")
         public String value;

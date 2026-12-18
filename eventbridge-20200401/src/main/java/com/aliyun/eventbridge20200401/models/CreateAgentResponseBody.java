@@ -29,7 +29,7 @@ public class CreateAgentResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Agent with name \&quot;XXX\&quot; already exists for account 12345</p>
+     * <p>Agent with name &quot;XXX&quot; already exists for account 12345</p>
      */
     @NameInMap("Message")
     public String message;

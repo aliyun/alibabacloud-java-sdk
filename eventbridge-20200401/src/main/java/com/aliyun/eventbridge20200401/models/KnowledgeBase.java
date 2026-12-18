@@ -311,7 +311,7 @@ public class KnowledgeBase extends TeaModel {
          * <p>The separator used in the BY_SEPARATOR strategy. The separator is matched as a literal string (not a regular expression). The maximum length is 32 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>\\n\\n</p>
+         * <p>\n\n</p>
          */
         @NameInMap("Separator")
         public String separator;

@@ -188,7 +188,7 @@ public class UpdateKnowledgeBaseRequest extends TeaModel {
          * <p>The paragraph identifier for the LINE_BREAK strategy, such as a line break.</p>
          * 
          * <strong>example:</strong>
-         * <p>\\n\\n</p>
+         * <p>\n\n</p>
          */
         @NameInMap("Separator")
         public String separator;

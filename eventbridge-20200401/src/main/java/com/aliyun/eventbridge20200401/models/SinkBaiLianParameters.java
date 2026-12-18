@@ -4,20 +4,30 @@ package com.aliyun.eventbridge20200401.models;
 import com.aliyun.tea.*;
 
 public class SinkBaiLianParameters extends TeaModel {
+    /**
+     * <p>The post-processing logic executed after the main operation is completed.</p>
+     */
     @NameInMap("After")
     public SinkBaiLianParametersAfter after;
 
     /**
+     * <p>The type of the Model Studio application to be invoked.</p>
+     * 
      * <strong>example:</strong>
      * <p>KnowledgeBase</p>
      */
     @NameInMap("ApplicationType")
     public String applicationType;
 
+    /**
+     * <p>The pre-processing logic executed before the event is sent to the target.</p>
+     */
     @NameInMap("Before")
     public SinkBaiLianParametersBefore before;
 
     /**
+     * <p>The context information of the application, which must be a JSON object.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;k1&quot;:&quot;v1&quot;}</p>
      */
@@ -25,22 +35,35 @@ public class SinkBaiLianParameters extends TeaModel {
     public Object context;
 
     /**
+     * <p>The additional key-value pairs passed to the event target, which must be a valid JSON object.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;k1&quot;:&quot;v1&quot;}</p>
      */
     @NameInMap("Extend")
     public Object extend;
 
+    /**
+     * <p>The offset for reading the event from a stream or queue, which is used for stateful processing.</p>
+     */
     @NameInMap("Offset")
     public SinkBaiLianParametersOffset offset;
 
+    /**
+     * <p>The operation to be performed by the Model Studio application.</p>
+     */
     @NameInMap("Op")
     public SinkBaiLianParametersOp op;
 
+    /**
+     * <p>The partition key of the event, which is used to route the event to a specific partition of the target service to ensure ordered processing.</p>
+     */
     @NameInMap("Partition")
     public SinkBaiLianParametersPartition partition;
 
     /**
+     * <p>The unique ID of the Model Studio workspace.</p>
+     * 
      * <strong>example:</strong>
      * <p>llm-a1b2c3d4e5f6g7h8</p>
      */
@@ -126,6 +149,8 @@ public class SinkBaiLianParameters extends TeaModel {
 
     public static class SinkBaiLianParametersAfter extends TeaModel {
         /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+         * 
          * <strong>example:</strong>
          * <p>CONSTANT</p>
          */
@@ -133,6 +158,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String form;
 
         /**
+         * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+         * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
          */
@@ -140,6 +167,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String template;
 
         /**
+         * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+         * 
          * <strong>example:</strong>
          * <p>example</p>
          */
@@ -179,6 +208,8 @@ public class SinkBaiLianParameters extends TeaModel {
 
     public static class SinkBaiLianParametersBefore extends TeaModel {
         /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+         * 
          * <strong>example:</strong>
          * <p>CONSTANT</p>
          */
@@ -186,6 +217,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String form;
 
         /**
+         * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+         * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
          */
@@ -193,6 +226,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String template;
 
         /**
+         * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+         * 
          * <strong>example:</strong>
          * <p>example</p>
          */
@@ -232,6 +267,8 @@ public class SinkBaiLianParameters extends TeaModel {
 
     public static class SinkBaiLianParametersOffset extends TeaModel {
         /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+         * 
          * <strong>example:</strong>
          * <p>CONSTANT</p>
          */
@@ -239,6 +276,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String form;
 
         /**
+         * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+         * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
          */
@@ -246,6 +285,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String template;
 
         /**
+         * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+         * 
          * <strong>example:</strong>
          * <p>example</p>
          */
@@ -285,6 +326,8 @@ public class SinkBaiLianParameters extends TeaModel {
 
     public static class SinkBaiLianParametersOp extends TeaModel {
         /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+         * 
          * <strong>example:</strong>
          * <p>CONSTANT</p>
          */
@@ -292,6 +335,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String form;
 
         /**
+         * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+         * 
          * <strong>example:</strong>
          * <p>The value of ${key} is ${value}!</p>
          */
@@ -299,6 +344,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String template;
 
         /**
+         * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+         * 
          * <strong>example:</strong>
          * <p>example</p>
          */
@@ -338,6 +385,8 @@ public class SinkBaiLianParameters extends TeaModel {
 
     public static class SinkBaiLianParametersPartition extends TeaModel {
         /**
+         * <p>The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).</p>
+         * 
          * <strong>example:</strong>
          * <p>CONSTANT</p>
          */
@@ -345,6 +394,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String form;
 
         /**
+         * <p>The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.</p>
+         * 
          * <strong>example:</strong>
          * <p>${partition}</p>
          */
@@ -352,6 +403,8 @@ public class SinkBaiLianParameters extends TeaModel {
         public String template;
 
         /**
+         * <p>The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.</p>
+         * 
          * <strong>example:</strong>
          * <p>example</p>
          */

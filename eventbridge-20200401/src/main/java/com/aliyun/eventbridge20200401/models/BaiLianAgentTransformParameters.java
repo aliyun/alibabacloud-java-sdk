@@ -24,6 +24,9 @@ public class BaiLianAgentTransformParameters extends TeaModel {
 
     /**
      * <p>The prompt.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Form&quot;:&quot;CONSTANT&quot;,&quot;Value&quot;:&quot;请提取以下事件的关键词&quot;}</p>
      */
     @NameInMap("Prompt")
     public BaiLianAgentTransformParametersPrompt prompt;

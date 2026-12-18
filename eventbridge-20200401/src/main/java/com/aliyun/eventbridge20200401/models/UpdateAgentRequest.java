@@ -57,10 +57,10 @@ public class UpdateAgentRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The prompt content, such as \&quot;You are an IoT data analytics assistant...\&quot;.</p>
+     * <p>The prompt content, such as &quot;You are an IoT data analytics assistant...&quot;.</p>
      * 
      * <strong>example:</strong>
-     * <p>Switzerland freezes Maduro\&quot;s assets in Switzerland</p>
+     * <p>Switzerland freezes Maduro&quot;s assets in Switzerland</p>
      */
     @NameInMap("Prompt")
     public String prompt;

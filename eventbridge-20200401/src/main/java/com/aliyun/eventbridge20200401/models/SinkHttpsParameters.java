@@ -20,7 +20,7 @@ public class SinkHttpsParameters extends TeaModel {
     public String method;
 
     /**
-     * <p>The network type, PrivateNetwork/PublicNetwork.</p>
+     * <p>The network type. Valid values: PrivateNetwork and PublicNetwork.</p>
      * 
      * <strong>example:</strong>
      * <p>PublicNetwork</p>
@@ -38,6 +38,70 @@ public class SinkHttpsParameters extends TeaModel {
     public String securityGroupId;
 
     /**
+     * <p>The ID of the CA trust certificate. This parameter is required when TLS is enabled. The ID refers to the CA certificate uploaded in Certificate Management Service (CAS). It is used to verify the validity of the HTTPS server certificate and prevent man-in-the-middle attacks.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Value&quot;:&quot;1234567-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+     */
+    @NameInMap("TlsCaCertId")
+    public SinkHttpsParametersTlsCaCertId tlsCaCertId;
+
+    /**
+     * <p>The ID of the client certificate. This parameter is required for mutual TLS (mTLS) authentication. The ID refers to the client certificate uploaded in CAS. After this parameter is configured, mTLS authentication is enabled, and the HTTPS server verifies the identity of the client.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Value&quot;:&quot;7654321-cn-hangzhou&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+     */
+    @NameInMap("TlsClientCertId")
+    public SinkHttpsParametersTlsClientCertId tlsClientCertId;
+
+    /**
+     * <p>Specifies whether to enable custom TLS configuration. Valid values:</p>
+     * <ul>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.
+     * If enabled, you can configure one-way or mutual TLS (mTLS) authentication by using TlsCaCertId and TlsClientCertId.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+     */
+    @NameInMap("TlsEnabled")
+    public SinkHttpsParametersTlsEnabled tlsEnabled;
+
+    /**
+     * <p>The allowed TLS TLS versions. Separate multiple versions with commas (,). If this parameter is not specified, the default TLS versions of the server are used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Value&quot;:&quot;TLSv1.2,TLSv1.3&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+     */
+    @NameInMap("TlsProtocols")
+    public SinkHttpsParametersTlsProtocols tlsProtocols;
+
+    /**
+     * <p>The name of the RAM role. This role provides authorization for the event bus EventBridge to read the certificate content in CAS. You must create the role in the Resource Access Management (RAM) console and update the Settings to set the trusted service to the event bus.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Value&quot;:&quot;AliyunEventBridgeAccessingCASRole&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+     */
+    @NameInMap("TlsRoleName")
+    public SinkHttpsParametersTlsRoleName tlsRoleName;
+
+    /**
+     * <p>Specifies whether to verify the hostname in the server certificate. Valid values:</p>
+     * <ul>
+     * <li>true: Verified.</li>
+     * <li>false: Not verified.
+     * Default value: true.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;Value&quot;:&quot;true&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;}</p>
+     */
+    @NameInMap("TlsVerifyHostname")
+    public SinkHttpsParametersTlsVerifyHostname tlsVerifyHostname;
+
+    /**
      * <p>HTTP Token</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +111,7 @@ public class SinkHttpsParameters extends TeaModel {
     public String token;
 
     /**
-     * <p>The HTTP/HTTPS address.</p>
+     * <p>The HTTP/HTTPS URL.</p>
      */
     @NameInMap("URL")
     public SinkHttpsParametersURL URL;
@@ -105,6 +169,54 @@ public class SinkHttpsParameters extends TeaModel {
     }
     public String getSecurityGroupId() {
         return this.securityGroupId;
+    }
+
+    public SinkHttpsParameters setTlsCaCertId(SinkHttpsParametersTlsCaCertId tlsCaCertId) {
+        this.tlsCaCertId = tlsCaCertId;
+        return this;
+    }
+    public SinkHttpsParametersTlsCaCertId getTlsCaCertId() {
+        return this.tlsCaCertId;
+    }
+
+    public SinkHttpsParameters setTlsClientCertId(SinkHttpsParametersTlsClientCertId tlsClientCertId) {
+        this.tlsClientCertId = tlsClientCertId;
+        return this;
+    }
+    public SinkHttpsParametersTlsClientCertId getTlsClientCertId() {
+        return this.tlsClientCertId;
+    }
+
+    public SinkHttpsParameters setTlsEnabled(SinkHttpsParametersTlsEnabled tlsEnabled) {
+        this.tlsEnabled = tlsEnabled;
+        return this;
+    }
+    public SinkHttpsParametersTlsEnabled getTlsEnabled() {
+        return this.tlsEnabled;
+    }
+
+    public SinkHttpsParameters setTlsProtocols(SinkHttpsParametersTlsProtocols tlsProtocols) {
+        this.tlsProtocols = tlsProtocols;
+        return this;
+    }
+    public SinkHttpsParametersTlsProtocols getTlsProtocols() {
+        return this.tlsProtocols;
+    }
+
+    public SinkHttpsParameters setTlsRoleName(SinkHttpsParametersTlsRoleName tlsRoleName) {
+        this.tlsRoleName = tlsRoleName;
+        return this;
+    }
+    public SinkHttpsParametersTlsRoleName getTlsRoleName() {
+        return this.tlsRoleName;
+    }
+
+    public SinkHttpsParameters setTlsVerifyHostname(SinkHttpsParametersTlsVerifyHostname tlsVerifyHostname) {
+        this.tlsVerifyHostname = tlsVerifyHostname;
+        return this;
+    }
+    public SinkHttpsParametersTlsVerifyHostname getTlsVerifyHostname() {
+        return this.tlsVerifyHostname;
     }
 
     public SinkHttpsParameters setToken(String token) {
@@ -189,6 +301,396 @@ public class SinkHttpsParameters extends TeaModel {
         }
 
         public SinkHttpsParametersBody setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class SinkHttpsParametersTlsCaCertId extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values:</p>
+         * <ul>
+         * <li>CONSTANT: Constant.</li>
+         * <li>JSONPATH: Extracted from the event content.</li>
+         * <li>TEMPLATE: Template.
+         * Default value: CONSTANT.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. This parameter is required when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsCaCertId}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify the ID of the CA certificate in CAS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567-cn-hangzhou</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static SinkHttpsParametersTlsCaCertId build(java.util.Map<String, ?> map) throws Exception {
+            SinkHttpsParametersTlsCaCertId self = new SinkHttpsParametersTlsCaCertId();
+            return TeaModel.build(map, self);
+        }
+
+        public SinkHttpsParametersTlsCaCertId setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public SinkHttpsParametersTlsCaCertId setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public SinkHttpsParametersTlsCaCertId setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class SinkHttpsParametersTlsClientCertId extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values:</p>
+         * <ul>
+         * <li>CONSTANT: Constant.</li>
+         * <li>JSONPATH: Extracted from the event content.</li>
+         * <li>TEMPLATE: Template.
+         * Default value: CONSTANT.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. This parameter is required when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsClientCertId}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify the ID of the client certificate in CAS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7654321-cn-hangzhou</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static SinkHttpsParametersTlsClientCertId build(java.util.Map<String, ?> map) throws Exception {
+            SinkHttpsParametersTlsClientCertId self = new SinkHttpsParametersTlsClientCertId();
+            return TeaModel.build(map, self);
+        }
+
+        public SinkHttpsParametersTlsClientCertId setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public SinkHttpsParametersTlsClientCertId setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public SinkHttpsParametersTlsClientCertId setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class SinkHttpsParametersTlsEnabled extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values:</p>
+         * <ul>
+         * <li>CONSTANT: Constant.</li>
+         * <li>JSONPATH: Extracted from the event content.</li>
+         * <li>TEMPLATE: Template.
+         * Default value: CONSTANT.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. This parameter is required when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsEnabled}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify whether to enable TLS. Valid values: true and false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static SinkHttpsParametersTlsEnabled build(java.util.Map<String, ?> map) throws Exception {
+            SinkHttpsParametersTlsEnabled self = new SinkHttpsParametersTlsEnabled();
+            return TeaModel.build(map, self);
+        }
+
+        public SinkHttpsParametersTlsEnabled setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public SinkHttpsParametersTlsEnabled setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public SinkHttpsParametersTlsEnabled setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class SinkHttpsParametersTlsProtocols extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values:</p>
+         * <ul>
+         * <li>CONSTANT: Constant.</li>
+         * <li>JSONPATH: Extracted from the event content.</li>
+         * <li>TEMPLATE: Template.
+         * Default value: CONSTANT.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. This parameter is required when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsProtocols}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify the allowed TLS protocol versions. Separate multiple versions with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TLSv1.2,TLSv1.3</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static SinkHttpsParametersTlsProtocols build(java.util.Map<String, ?> map) throws Exception {
+            SinkHttpsParametersTlsProtocols self = new SinkHttpsParametersTlsProtocols();
+            return TeaModel.build(map, self);
+        }
+
+        public SinkHttpsParametersTlsProtocols setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public SinkHttpsParametersTlsProtocols setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public SinkHttpsParametersTlsProtocols setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class SinkHttpsParametersTlsRoleName extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values:</p>
+         * <ul>
+         * <li>CONSTANT: Constant.</li>
+         * <li>JSONPATH: Extracted from the event content.</li>
+         * <li>TEMPLATE: Template.
+         * Default value: CONSTANT.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. This parameter is required when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsRoleName}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify the name of the RAM role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AliyunEventBridgeAccessingCASRole</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static SinkHttpsParametersTlsRoleName build(java.util.Map<String, ?> map) throws Exception {
+            SinkHttpsParametersTlsRoleName self = new SinkHttpsParametersTlsRoleName();
+            return TeaModel.build(map, self);
+        }
+
+        public SinkHttpsParametersTlsRoleName setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public SinkHttpsParametersTlsRoleName setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public SinkHttpsParametersTlsRoleName setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class SinkHttpsParametersTlsVerifyHostname extends TeaModel {
+        /**
+         * <p>The method used to generate the parameter value. Valid values:</p>
+         * <ul>
+         * <li>CONSTANT: Constant.</li>
+         * <li>JSONPATH: Extracted from the event content.</li>
+         * <li>TEMPLATE: Template.
+         * Default value: CONSTANT.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONSTANT</p>
+         */
+        @NameInMap("Form")
+        public String form;
+
+        /**
+         * <p>The template content. This parameter is required when Form is set to TEMPLATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>${tlsVerifyHostname}</p>
+         */
+        @NameInMap("Template")
+        public String template;
+
+        /**
+         * <p>The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static SinkHttpsParametersTlsVerifyHostname build(java.util.Map<String, ?> map) throws Exception {
+            SinkHttpsParametersTlsVerifyHostname self = new SinkHttpsParametersTlsVerifyHostname();
+            return TeaModel.build(map, self);
+        }
+
+        public SinkHttpsParametersTlsVerifyHostname setForm(String form) {
+            this.form = form;
+            return this;
+        }
+        public String getForm() {
+            return this.form;
+        }
+
+        public SinkHttpsParametersTlsVerifyHostname setTemplate(String template) {
+            this.template = template;
+            return this;
+        }
+        public String getTemplate() {
+            return this.template;
+        }
+
+        public SinkHttpsParametersTlsVerifyHostname setValue(String value) {
             this.value = value;
             return this;
         }

@@ -15,6 +15,9 @@ public class DashScopeTransformParameters extends TeaModel {
 
     /**
      * <p>The prompts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;Role&quot;:&quot;user&quot;,&quot;Form&quot;:&quot;CONSTANT&quot;,&quot;Value&quot;:&quot;请总结以下事件内容&quot;}]</p>
      */
     @NameInMap("Messages")
     public java.util.List<DashScopeTransformParametersMessages> messages;

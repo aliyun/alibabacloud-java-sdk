@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateEventStreamingResponseBody extends TeaModel {
     /**
-     * <p>The response code. Valid values:</p>
+     * <p>The API return code. Valid values:</p>
      * <ul>
-     * <li>Success: The request is successful.                                </li>
+     * <li>Success: The operation is successful.                                </li>
      * <li>Other values: An error code. For more information, see Error codes.</li>
      * </ul>
      * 

@@ -40,7 +40,7 @@ public class DiscoverEventSourceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. A \<code>true\\</code> value means the operation succeeded.</p>
+     * <p>Indicates whether the operation was successful. A `true` value means the operation succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -260,7 +260,7 @@ public class DiscoverEventSourceResponseBody extends TeaModel {
          * <p>Sample table content.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;is_active\&quot;:\&quot;1\&quot;,\&quot;name\&quot;:\&quot;0c0c5d1a-e844-44a8-902d-4f62cbcb0479\&quot;,\&quot;id\&quot;:\&quot;21\&quot;},{\&quot;is_active\&quot;:\&quot;1\&quot;,\&quot;name\&quot;:\&quot;18ef033e-70bb-4795-8222-6cfb54f38f26\&quot;,\&quot;id\&quot;:\&quot;22\&quot;}]</p>
+         * <p>[{&quot;is_active&quot;:&quot;1&quot;,&quot;name&quot;:&quot;0c0c5d1a-e844-44a8-902d-4f62cbcb0479&quot;,&quot;id&quot;:&quot;21&quot;},{&quot;is_active&quot;:&quot;1&quot;,&quot;name&quot;:&quot;18ef033e-70bb-4795-8222-6cfb54f38f26&quot;,&quot;id&quot;:&quot;22&quot;}]</p>
          */
         @NameInMap("SimpleData")
         public String simpleData;

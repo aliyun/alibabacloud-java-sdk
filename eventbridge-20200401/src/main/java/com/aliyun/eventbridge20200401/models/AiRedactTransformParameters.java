@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AiRedactTransformParameters extends TeaModel {
     /**
-     * <p>The entity types to identify and mask in the text, such as phone numbers, ID card numbers, and email addresses.</p>
+     * <p>The entity types to identify and mask from the text, such as phone numbers, ID card numbers, and email addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;PHONE&quot;,&quot;ID_CARD&quot;,&quot;EMAIL&quot;]</p>
@@ -20,12 +20,10 @@ public class AiRedactTransformParameters extends TeaModel {
     public AiTransformField inputField;
 
     /**
-     * <p>The mask character used in mask mode. Default value: *.</p>
+     * <p>The mask character in mask mode. Default value: *.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <h1></h1>
      */
     @NameInMap("MaskChar")
     public String maskChar;
@@ -40,7 +38,7 @@ public class AiRedactTransformParameters extends TeaModel {
     public String mode;
 
     /**
-     * <p>The field name appended to the CloudEvent for output. Default value: transform0.</p>
+     * <p>The name of the output field attached to the CloudEvent. Default value: transform0.</p>
      * 
      * <strong>example:</strong>
      * <p>redact_result</p>

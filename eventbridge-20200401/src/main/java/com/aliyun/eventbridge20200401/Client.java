@@ -3150,7 +3150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of an event rule.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an event rule.</p>
+     * <p>Retrieves the details of an event rule.</p>
      * 
      * @param request GetRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3189,7 +3189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of an event rule.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an event rule.</p>
+     * <p>Retrieves the details of an event rule.</p>
      * 
      * @param request GetRuleRequest
      * @return GetRuleResponse
@@ -4366,7 +4366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this API operation to query all rules of an event bus.</p>
+     * <p>Queries all rules of an event bus.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries all rules of an event bus.</p>
@@ -4413,7 +4413,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this API operation to query all rules of an event bus.</p>
+     * <p>Queries all rules of an event bus.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries all rules of an event bus.</p>
@@ -6236,10 +6236,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</p>
+     * <p>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</p>
+     * <p>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</p>
      * 
      * @param tmpReq UpdateEventStreamingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6317,10 +6317,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</p>
+     * <p>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the basic information, event source, event filter pattern, or event target of an event stream.</p>
+     * <p>Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.</p>
      * 
      * @param request UpdateEventStreamingRequest
      * @return UpdateEventStreamingResponse

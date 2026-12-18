@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListEventStreamingsRequest extends TeaModel {
     /**
-     * <p>Specifies the maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. <notice>The maximum number of entries returned per request cannot exceed 100.</notice></p>
+     * <p>Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class ListEventStreamingsRequest extends TeaModel {
     public String namePrefix;
 
     /**
-     * <p>The pagination token. If you specify Limit and more results are available, this token is returned.</p>
+     * <p>The token returned when you specify Limit and more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -47,7 +47,7 @@ public class ListEventStreamingsRequest extends TeaModel {
     public String sourceArn;
 
     /**
-     * <p>The tags used to filter results.</p>
+     * <p>The tags used for filtering.</p>
      */
     @NameInMap("Tags")
     public java.util.List<ListEventStreamingsRequestTags> tags;
