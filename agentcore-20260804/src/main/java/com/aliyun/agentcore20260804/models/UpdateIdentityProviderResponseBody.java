@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateIdentityProviderResponseBody extends TeaModel {
     /**
-     * <p>The business result code. If the request fails, use this code along with the HTTP status code and message for troubleshooting.</p>
+     * <p>The business result code. If the request fails, evaluate this code along with the HTTP status code and the message.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
     public UpdateIdentityProviderResponseBodyData data;
 
     /**
-     * <p>The processing status of the current request. This does not indicate the final result of the background task.</p>
+     * <p>The processing status of this request, which is not equivalent to the final result of the background task.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request acceptance or error message. For asynchronous tasks, verify the task result by calling the corresponding query operation.</p>
+     * <p>The request acceptance or fault message. For asynchronous tasks, check the task result by calling the corresponding query operation.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. Retain this ID to correlate the current call and troubleshoot failures.</p>
+     * <p>The request ID. Retain this ID for troubleshooting if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>request-example</p>
@@ -47,7 +47,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must continue to query the task result.</p>
+     * <p>Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must still query the task result.</p>
      */
     @NameInMap("success")
     public Boolean success;
@@ -116,7 +116,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String bindingType;
 
         /**
-         * <p>Required for manual entry. It must be non-empty and contain no more than 2,048 characters. The existing configuration cannot be replaced. It is different from our entity ID queried by the SP.</p>
+         * <p>Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -201,7 +201,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String clientAuthMethod;
 
         /**
-         * <p>The client identifier registered in the external IdP, which is different from the Matrix client. This value cannot be changed in place after configuration.</p>
+         * <p>The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>example-client</p>
@@ -210,7 +210,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String clientId;
 
         /**
-         * <p>The absolute HTTPS discovery endpoint URL. This parameter is mutually exclusive with manually specified endpoints.</p>
+         * <p>The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></p>
@@ -219,7 +219,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String discoveryEndpoint;
 
         /**
-         * <p>The absolute HTTPS issuer of the external IdP. This value cannot be changed in place after configuration.</p>
+         * <p>The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com">https://idp.example.com</a></p>
@@ -237,7 +237,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String jwksUri;
 
         /**
-         * <p>Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.</p>
+         * <p>Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -246,7 +246,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public Boolean pkceRequired;
 
         /**
-         * <p>An array of strings that must include openid. Default values: openid, profile, and email.</p>
+         * <p>The array of strings. It must include openid. The default values are openid, profile, and email.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -255,7 +255,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public java.util.List<String> scopes;
 
         /**
-         * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</p>
+         * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>oid</p>
@@ -387,7 +387,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String bindingType;
 
         /**
-         * <p>Required for manual entry. It must be non-empty and contain no more than 2,048 characters. The existing configuration cannot be replaced. It is different from our entity ID queried by the SP.</p>
+         * <p>Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -405,7 +405,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String loginUrl;
 
         /**
-         * <p>Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.</p>
+         * <p>Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;-----BEGIN CERTIFICATE-----\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\n-----END CERTIFICATE-----&quot;]</p>
@@ -454,7 +454,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
 
     public static class UpdateIdentityProviderResponseBodyDataSyncScope extends TeaModel {
         /**
-         * <p>For SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. For AllAuthorized, pass an empty array or omit this parameter.</p>
+         * <p>For SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. For AllAuthorized, pass an empty array or omit it.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;10001&quot;]</p>
@@ -463,7 +463,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public java.util.List<String> departmentIds;
 
         /**
-         * <p>AllAuthorized: all authorized scopes, subject to the application address book authorization limits. SelectedDepartments: selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
+         * <p>AllAuthorized: the full authorization scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>SelectedDepartments</p>
@@ -496,13 +496,13 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
 
     public static class UpdateIdentityProviderResponseBodyData extends TeaModel {
         /**
-         * <p>The actual upstream configuration. The actual SAML configuration is read on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</p>
+         * <p>The actual upstream configuration. The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</p>
          */
         @NameInMap("configuration")
         public UpdateIdentityProviderResponseBodyDataConfiguration configuration;
 
         /**
-         * <p>General CRUD operations support DingTalk, Lark, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</p>
+         * <p>General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</p>
          * 
          * <strong>example:</strong>
          * <p>CustomSSO</p>
@@ -511,19 +511,19 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String identityProviderType;
 
         /**
-         * <p>Do not pass <code>true</code> during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling does not delete the configuration. When an asynchronous failure occurs, this expected value does not mean that it has taken effect upstream.</p>
+         * <p>Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.</p>
          */
         @NameInMap("loginEnabled")
         public Boolean loginEnabled;
 
         /**
-         * <p>The expected security summary of the configuration. This does not include credentials. The original SAML fields and meanings are retained.</p>
+         * <p>The security summary of the expected configuration, which does not include credentials. The original SAML fields and their meanings are retained.</p>
          */
         @NameInMap("oidc")
         public UpdateIdentityProviderResponseBodyDataOidc oidc;
 
         /**
-         * <p>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Lark do not accept this field.</p>
+         * <p>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.</p>
          * 
          * <strong>example:</strong>
          * <p>SAML</p>
@@ -532,7 +532,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The SAML configuration for CustomSSO. You must choose between metadataXml and the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Lark do not accept this field.</p>
+         * <p>The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.</p>
          */
         @NameInMap("saml")
         public UpdateIdentityProviderResponseBodyDataSaml saml;
@@ -547,13 +547,13 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Specifies whether synchronization is enabled. Do not set this parameter to true during CustomSSO initialization. You can only update this parameter later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.</p>
+         * <p>Specifies whether synchronization is enabled. Do not pass true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.</p>
          */
         @NameInMap("syncEnabled")
         public Boolean syncEnabled;
 
         /**
-         * <p>Uses the synchronization scope definition by department. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to <code>null</code> during an update, the original value is retained. Updating and saving the scope does not automatically execute a full synchronization.</p>
+         * <p>Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.</p>
          */
         @NameInMap("syncScope")
         public UpdateIdentityProviderResponseBodyDataSyncScope syncScope;

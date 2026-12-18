@@ -107,7 +107,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
 
     public static class DeleteIdentityProviderResponseBodyDataConfiguration extends TeaModel {
         /**
-         * <p>HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</p>
+         * <p>The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP-Redirect</p>
@@ -134,7 +134,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public String loginUrl;
 
         /**
-         * <p>The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).</p>
+         * <p>The actual switch value. Valid values: Enabled and Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -183,7 +183,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
 
     public static class DeleteIdentityProviderResponseBodyDataOidc extends TeaModel {
         /**
-         * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></p>
@@ -192,7 +192,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public String authorizationEndpoint;
 
         /**
-         * <p>The default value is client_secret_post. If the value is none, PKCE must be enabled.</p>
+         * <p>The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>client_secret_post</p>
@@ -228,7 +228,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public String issuer;
 
         /**
-         * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></p>
@@ -237,7 +237,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public String jwksUri;
 
         /**
-         * <p>Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.</p>
+         * <p>Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -246,7 +246,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public Boolean pkceRequired;
 
         /**
-         * <p>The string array, which must contain openid. Default values: openid, profile, and email.</p>
+         * <p>The string array. It must contain openid. Default values: openid, profile, and email.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -255,7 +255,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public java.util.List<String> scopes;
 
         /**
-         * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.</p>
+         * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>oid</p>
@@ -264,7 +264,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public String ssoMappingClaim;
 
         /**
-         * <p>The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/token">https://idp.example.com/token</a></p>
@@ -273,7 +273,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public String tokenEndpoint;
 
         /**
-         * <p>The optional absolute HTTPS URL for manual mode. Do not specify this parameter in discovery mode.</p>
+         * <p>The optional absolute HTTPS URL in manual entry mode. Do not specify this parameter in discovery mode.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></p>
@@ -378,7 +378,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
 
     public static class DeleteIdentityProviderResponseBodyDataSaml extends TeaModel {
         /**
-         * <p>HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.</p>
+         * <p>The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP-Redirect</p>
@@ -460,7 +460,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public DeleteIdentityProviderResponseBodyDataConfiguration configuration;
 
         /**
-         * <p>The type of the external identity provider. Valid values: DingTalk and Feishu.</p>
+         * <p>The external identity provider type. Valid values: DingTalk and Feishu.</p>
          * 
          * <strong>example:</strong>
          * <p>DingTalk</p>
@@ -475,7 +475,7 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         public DeleteIdentityProviderResponseBodyDataOidc oidc;
 
         /**
-         * <p>Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Initialization with an OIDC placeholder is not supported.</p>
+         * <p>Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>SAML</p>
@@ -492,15 +492,15 @@ public class DeleteIdentityProviderResponseBody extends TeaModel {
         /**
          * <p>The status. Valid values:</p>
          * <ul>
-         * <li>CONFIGURED: The configuration is accepted and the system is waiting to activate the user pool.</li>
+         * <li>CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.</li>
          * <li>SYNCING: Organization members are being synchronized.</li>
-         * <li>SYNCED: The synchronization of organization members is complete.</li>
+         * <li>SYNCED: Organization member synchronization is complete.</li>
          * <li>READY: The binding is in effect.</li>
-         * <li>SYNC_FAILED: The synchronization of organization members failed.</li>
+         * <li>SYNC_FAILED: Organization member synchronization failed.</li>
          * <li>UPDATING: The configuration is being updated.</li>
-         * <li>UPDATE_FAILED: The configuration update failed.</li>
-         * <li>DISCONNECTING: The unbinding is in progress.</li>
-         * <li>DISCONNECT_FAILED: The unbinding failed.</li>
+         * <li>UPDATE_FAILED: Configuration update failed.</li>
+         * <li>DISCONNECTING: The binding is being disconnected.</li>
+         * <li>DISCONNECT_FAILED: Disconnection failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

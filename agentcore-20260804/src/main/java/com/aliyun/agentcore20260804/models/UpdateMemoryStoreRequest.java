@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMemoryStoreRequest extends TeaModel {
     /**
-     * <p>The update memory store request.</p>
+     * <p>The request to update a memory store.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
@@ -46,7 +46,7 @@ public class UpdateMemoryStoreRequest extends TeaModel {
          * <p>The description of the memory store. Maximum length: 1024 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>A memory store used to save long-term customer preferences</p>
+         * <p>Memory store used to save long-term customer preferences</p>
          */
         @NameInMap("description")
         public String description;

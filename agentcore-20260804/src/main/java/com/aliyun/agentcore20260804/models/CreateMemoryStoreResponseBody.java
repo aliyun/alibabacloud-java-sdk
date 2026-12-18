@@ -14,7 +14,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The memory store details.</p>
+     * <p>The MemoryStore details.</p>
      */
     @NameInMap("data")
     public CreateMemoryStoreResponseBodyData data;
@@ -107,7 +107,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
 
     public static class CreateMemoryStoreResponseBodyDataEncryption extends TeaModel {
         /**
-         * <p>The version of the verified coverage list.</p>
+         * <p>The encryption coverage version.</p>
          * 
          * <strong>example:</strong>
          * <p>memory-common-pool-memories-ots-v1</p>
@@ -116,7 +116,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String coverageVersion;
 
         /**
-         * <p>The authorization and availability status of the customer key. For the real-time status, refer to the details.</p>
+         * <p>The key usage status.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -125,7 +125,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String keyStatus;
 
         /**
-         * <p>The masked ID of the customer-managed key.</p>
+         * <p>The masked key ID.</p>
          * 
          * <strong>example:</strong>
          * <p>****abcdef</p>
@@ -134,7 +134,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String maskedKeyId;
 
         /**
-         * <p>The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.</p>
+         * <p>The encryption mode.</p>
          * 
          * <strong>example:</strong>
          * <p>NONE</p>
@@ -143,7 +143,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.</p>
+         * <p>The verified coverage scope.</p>
          * 
          * <strong>example:</strong>
          * <p>OTS_BASE_TABLES</p>
@@ -198,9 +198,174 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
 
     }
 
+    public static class CreateMemoryStoreResponseBodyDataImportProgress extends TeaModel {
+        /**
+         * <p>The import phase. PENDING indicates that the system is waiting for initialization. BACKFILLING indicates that backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that the system is retrying due to dependency errors.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FOLLOWING</p>
+         */
+        @NameInMap("status")
+        public String status;
+
+        public static CreateMemoryStoreResponseBodyDataImportProgress build(java.util.Map<String, ?> map) throws Exception {
+            CreateMemoryStoreResponseBodyDataImportProgress self = new CreateMemoryStoreResponseBodyDataImportProgress();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMemoryStoreResponseBodyDataImportProgress setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
+    public static class CreateMemoryStoreResponseBodyDataSourceResource extends TeaModel {
+        /**
+         * <p>The exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.</p>
+         */
+        @NameInMap("agentIds")
+        public java.util.List<String> agentIds;
+
+        /**
+         * <p>Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.</p>
+         */
+        @NameInMap("agentNames")
+        public java.util.List<String> agentNames;
+
+        /**
+         * <p>Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. The space must be in the same region as the workspace to which the memory store belongs. The system resolves the trajectory storage location in the background.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>support-demo</p>
+         */
+        @NameInMap("agentSpace")
+        public String agentSpace;
+
+        /**
+         * <p>The start time for reading trajectories based on the trajectory reception time, in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-02T06:00:00Z</p>
+         */
+        @NameInMap("beginTime")
+        public String beginTime;
+
+        /**
+         * <p>A non-negative integer. If this parameter is omitted, no limit is applied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("minStepCount")
+        public Integer minStepCount;
+
+        /**
+         * <p>Matches any service name. A trailing asterisk (*) is supported in the name. If this parameter is omitted or an empty array is passed, all services are matched.</p>
+         */
+        @NameInMap("serviceNames")
+        public java.util.List<String> serviceNames;
+
+        public static CreateMemoryStoreResponseBodyDataSourceResource build(java.util.Map<String, ?> map) throws Exception {
+            CreateMemoryStoreResponseBodyDataSourceResource self = new CreateMemoryStoreResponseBodyDataSourceResource();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMemoryStoreResponseBodyDataSourceResource setAgentIds(java.util.List<String> agentIds) {
+            this.agentIds = agentIds;
+            return this;
+        }
+        public java.util.List<String> getAgentIds() {
+            return this.agentIds;
+        }
+
+        public CreateMemoryStoreResponseBodyDataSourceResource setAgentNames(java.util.List<String> agentNames) {
+            this.agentNames = agentNames;
+            return this;
+        }
+        public java.util.List<String> getAgentNames() {
+            return this.agentNames;
+        }
+
+        public CreateMemoryStoreResponseBodyDataSourceResource setAgentSpace(String agentSpace) {
+            this.agentSpace = agentSpace;
+            return this;
+        }
+        public String getAgentSpace() {
+            return this.agentSpace;
+        }
+
+        public CreateMemoryStoreResponseBodyDataSourceResource setBeginTime(String beginTime) {
+            this.beginTime = beginTime;
+            return this;
+        }
+        public String getBeginTime() {
+            return this.beginTime;
+        }
+
+        public CreateMemoryStoreResponseBodyDataSourceResource setMinStepCount(Integer minStepCount) {
+            this.minStepCount = minStepCount;
+            return this;
+        }
+        public Integer getMinStepCount() {
+            return this.minStepCount;
+        }
+
+        public CreateMemoryStoreResponseBodyDataSourceResource setServiceNames(java.util.List<String> serviceNames) {
+            this.serviceNames = serviceNames;
+            return this;
+        }
+        public java.util.List<String> getServiceNames() {
+            return this.serviceNames;
+        }
+
+    }
+
+    public static class CreateMemoryStoreResponseBodyDataSource extends TeaModel {
+        /**
+         * <p>Required when source is specified. Select an AgentLoop AgentSpace and trajectory filter conditions.</p>
+         */
+        @NameInMap("resource")
+        public CreateMemoryStoreResponseBodyDataSourceResource resource;
+
+        /**
+         * <p>Required when source is specified. Set the value to TRAJECTORY, which indicates that AgentLoop trajectories are imported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TRAJECTORY</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static CreateMemoryStoreResponseBodyDataSource build(java.util.Map<String, ?> map) throws Exception {
+            CreateMemoryStoreResponseBodyDataSource self = new CreateMemoryStoreResponseBodyDataSource();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMemoryStoreResponseBodyDataSource setResource(CreateMemoryStoreResponseBodyDataSourceResource resource) {
+            this.resource = resource;
+            return this;
+        }
+        public CreateMemoryStoreResponseBodyDataSourceResource getResource() {
+            return this.resource;
+        }
+
+        public CreateMemoryStoreResponseBodyDataSource setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class CreateMemoryStoreResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The creation time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:00:00Z</p>
@@ -209,22 +374,22 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The description of the memory store.</p>
+         * <p>The MemoryStore description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Saves long-term user preferences</p>
+         * <p>Used to store long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The encryption mode and verified coverage of the current memory store.</p>
+         * <p>The data encryption settings.</p>
          */
         @NameInMap("encryption")
         public CreateMemoryStoreResponseBodyDataEncryption encryption;
 
         /**
-         * <p>The number of events. You can call GetMemoryStore to query this value.</p>
+         * <p>The number of events.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -242,7 +407,13 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String extractInstructions;
 
         /**
-         * <p>The number of valid memories. You can call GetMemoryStore to query this value.</p>
+         * <p>The progress of historical backfill and incremental consumption. This field is returned when an SLS source is bound.</p>
+         */
+        @NameInMap("importProgress")
+        public CreateMemoryStoreResponseBodyDataImportProgress importProgress;
+
+        /**
+         * <p>The number of valid memories.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -251,7 +422,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public Long memoryCount;
 
         /**
-         * <p>The ID of the memory store.</p>
+         * <p>The MemoryStore ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ms-2f5f9c5a8d0e4c3b</p>
@@ -260,7 +431,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String memoryStoreId;
 
         /**
-         * <p>The name of the memory store. The name cannot be modified after creation.</p>
+         * <p>The MemoryStore name. It cannot be modified after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>customer-memory</p>
@@ -269,7 +440,13 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String memoryStoreName;
 
         /**
-         * <p>The lifecycle status of the memory store.</p>
+         * <p>The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.</p>
+         */
+        @NameInMap("source")
+        public CreateMemoryStoreResponseBodyDataSource source;
+
+        /**
+         * <p>The lifecycle status of the MemoryStore.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -278,7 +455,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last updated time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -340,6 +517,14 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
             return this.extractInstructions;
         }
 
+        public CreateMemoryStoreResponseBodyData setImportProgress(CreateMemoryStoreResponseBodyDataImportProgress importProgress) {
+            this.importProgress = importProgress;
+            return this;
+        }
+        public CreateMemoryStoreResponseBodyDataImportProgress getImportProgress() {
+            return this.importProgress;
+        }
+
         public CreateMemoryStoreResponseBodyData setMemoryCount(Long memoryCount) {
             this.memoryCount = memoryCount;
             return this;
@@ -362,6 +547,14 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         }
         public String getMemoryStoreName() {
             return this.memoryStoreName;
+        }
+
+        public CreateMemoryStoreResponseBodyData setSource(CreateMemoryStoreResponseBodyDataSource source) {
+            this.source = source;
+            return this;
+        }
+        public CreateMemoryStoreResponseBodyDataSource getSource() {
+            return this.source;
         }
 
         public CreateMemoryStoreResponseBodyData setStatus(String status) {

@@ -41,7 +41,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request. Provide this value when you troubleshoot issues.</p>
+     * <p>The unique identifier of the request. Provide this value when troubleshooting issues.</p>
      * 
      * <strong>example:</strong>
      * <p>01234567-89AB-CDEF-0123-456789ABCDEF</p>
@@ -113,7 +113,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
 
     public static class CreateIdentityProviderSyncJobResponseBodyData extends TeaModel {
         /**
-         * <p>The current execution phase of the AgentCore asynchronous task. This may not be returned if the task has not started.</p>
+         * <p>The current execution stage of the AgentCore asynchronous task. This field may not be returned if the task has not started.</p>
          * 
          * <strong>example:</strong>
          * <p>SYNC</p>
@@ -122,7 +122,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
         public String currentStep;
 
         /**
-         * <p>The failure summary of the asynchronous task. This is not returned when no failure information is available. You can use this in combination with taskId and requestId for troubleshooting.</p>
+         * <p>The failure summary of the asynchronous task. This field is not returned if no failure information is available. You can use this field together with taskId and requestId for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>The identity provider synchronization job failed.</p>
@@ -131,7 +131,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
         public String failureReason;
 
         /**
-         * <p>The status of the synchronization task. Valid values: PENDING: to be executed; RUNNING: executing; PAUSED: paused; SUCCESS: successful; FAILED: failed; CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Poll the status until it reaches a terminal state to determine the result.</p>
+         * <p>The status of the synchronization task. Valid values: PENDING: To be executed. RUNNING: In progress. PAUSED: Paused. SUCCESS: Successful. FAILED: Failed. CANCELED: Canceled. The first three values represent non-terminal states, and the last three represent terminal states. Query the status until a terminal state is reached to determine the result.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -140,7 +140,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This is not returned when no statistics are available.</p>
+         * <p>The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This field is not returned when no statistics are available.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -149,7 +149,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
         public Integer syncedUserCount;
 
         /**
-         * <p>The downstream AgentIdentity synchronization task ID. This is not returned if the task has not been created. You cannot use this ID instead of taskId to call GetIdentityProviderSyncJob.</p>
+         * <p>The downstream AgentIdentity synchronization task ID. This field is not returned if the task has not been created. You cannot use this ID in place of taskId to call GetIdentityProviderSyncJob.</p>
          * 
          * <strong>example:</strong>
          * <p>syncjob_0123456789abcdef0123456789abcdef</p>
@@ -158,7 +158,7 @@ public class CreateIdentityProviderSyncJobResponseBody extends TeaModel {
         public String synchronizationJobId;
 
         /**
-         * <p>The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity source when querying.</p>
+         * <p>The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity provider when querying.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>

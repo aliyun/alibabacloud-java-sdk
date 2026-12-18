@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMemoryStoreShrinkRequest extends TeaModel {
     /**
-     * <p>The update memory store request.</p>
+     * <p>The request to update a memory store.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMemoryRuleResponseBody extends TeaModel {
     /**
-     * <p>code</p>
+     * <p>The code returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,13 +14,13 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>data</p>
+     * <p>The processing result of the request.</p>
      */
     @NameInMap("data")
     public UpdateMemoryRuleResponseBodyData data;
 
     /**
-     * <p>httpStatusCode</p>
+     * <p>The HTTP status code returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>message</p>
+     * <p>The description of the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>requestId</p>
+     * <p>The unique identifier of the request. Provide this value when troubleshooting API call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -47,7 +47,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>success</p>
+     * <p>Indicates whether the request was successful.</p>
      */
     @NameInMap("success")
     public Boolean success;
@@ -107,7 +107,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
 
     public static class UpdateMemoryRuleResponseBodyDataStrategy extends TeaModel {
         /**
-         * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
+         * <p>The custom extraction requirements used to limit the content to be retained. If a conflict occurs with the memory store extraction instruction, this rule takes precedence. Non-empty instructions are not supported for the auto type.</p>
          * 
          * <strong>example:</strong>
          * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -116,7 +116,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         public String instruction;
 
         /**
-         * <p>type</p>
+         * <p>The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -148,9 +148,77 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
 
     }
 
+    public static class UpdateMemoryRuleResponseBodyDataTrigger extends TeaModel {
+        /**
+         * <p>The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("intervalSeconds")
+        public Integer intervalSeconds;
+
+        /**
+         * <p>The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("messageCount")
+        public Integer messageCount;
+
+        /**
+         * <p>The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("tokenCount")
+        public Integer tokenCount;
+
+        public static UpdateMemoryRuleResponseBodyDataTrigger build(java.util.Map<String, ?> map) throws Exception {
+            UpdateMemoryRuleResponseBodyDataTrigger self = new UpdateMemoryRuleResponseBodyDataTrigger();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateMemoryRuleResponseBodyDataTrigger setIntervalSeconds(Integer intervalSeconds) {
+            this.intervalSeconds = intervalSeconds;
+            return this;
+        }
+        public Integer getIntervalSeconds() {
+            return this.intervalSeconds;
+        }
+
+        public UpdateMemoryRuleResponseBodyDataTrigger setMessageCount(Integer messageCount) {
+            this.messageCount = messageCount;
+            return this;
+        }
+        public Integer getMessageCount() {
+            return this.messageCount;
+        }
+
+        public UpdateMemoryRuleResponseBodyDataTrigger setTokenCount(Integer tokenCount) {
+            this.tokenCount = tokenCount;
+            return this;
+        }
+        public Integer getTokenCount() {
+            return this.tokenCount;
+        }
+
+    }
+
     public static class UpdateMemoryRuleResponseBodyData extends TeaModel {
         /**
-         * <p>createdAt</p>
+         * <p>The creation time in RFC 3339 format with a time zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,7 +228,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>description</p>
+         * <p>The description of the memory rule. The description can be up to 1,024 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Extract long-term preferences explicitly expressed by the user</p>
@@ -169,14 +237,14 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>enabled</p>
+         * <p>Specifies whether the rule is enabled.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
-         * <p>memoryStoreId</p>
+         * <p>The unique identifier of the memory store.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +254,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         public String memoryStoreId;
 
         /**
-         * <p>name</p>
+         * <p>The name of the memory rule. The name must be 1 to 128 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +264,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>ruleId</p>
+         * <p>The unique ID of the memory rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -206,14 +274,20 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         public String ruleId;
 
         /**
-         * <p>strategy</p>
+         * <p>The memory extraction strategy, including the strategy type and custom extraction requirements.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("strategy")
         public UpdateMemoryRuleResponseBodyDataStrategy strategy;
 
         /**
-         * <p>updatedAt</p>
+         * <p>The custom conditions returned after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.</p>
+         */
+        @NameInMap("trigger")
+        public UpdateMemoryRuleResponseBodyDataTrigger trigger;
+
+        /**
+         * <p>The last update time in RFC 3339 format with a time zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -281,6 +355,14 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
         }
         public UpdateMemoryRuleResponseBodyDataStrategy getStrategy() {
             return this.strategy;
+        }
+
+        public UpdateMemoryRuleResponseBodyData setTrigger(UpdateMemoryRuleResponseBodyDataTrigger trigger) {
+            this.trigger = trigger;
+            return this;
+        }
+        public UpdateMemoryRuleResponseBodyDataTrigger getTrigger() {
+            return this.trigger;
         }
 
         public UpdateMemoryRuleResponseBodyData setUpdatedAt(String updatedAt) {

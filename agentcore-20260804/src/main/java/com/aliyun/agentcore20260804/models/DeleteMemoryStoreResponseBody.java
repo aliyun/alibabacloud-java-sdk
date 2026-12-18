@@ -134,7 +134,12 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String maskedKeyId;
 
         /**
-         * <p>The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).</p>
+         * <p>The encryption mode. Valid values:</p>
+         * <ul>
+         * <li>NONE: Resource-level KMS encryption is disabled.</li>
+         * <li>PLATFORM_MANAGED: Platform-managed.</li>
+         * <li>CUSTOMER_MANAGED: Customer-managed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>NONE</p>
@@ -143,7 +148,11 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).</p>
+         * <p>The verified coverage. This field is omitted in NONE mode. Valid values:</p>
+         * <ul>
+         * <li>OTS_BASE_TABLES: Independent base tables are verified.</li>
+         * <li>UNVERIFIED: Coverage is pending verification.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>OTS_BASE_TABLES</p>
@@ -198,6 +207,177 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
 
     }
 
+    public static class DeleteMemoryStoreResponseBodyDataImportProgress extends TeaModel {
+        /**
+         * <p>The import phase. Valid values:</p>
+         * <ul>
+         * <li>PENDING: Waiting for initialization.</li>
+         * <li>BACKFILLING: Backfilling in progress.</li>
+         * <li>FOLLOWING: Historical data has been transferred to incremental consumption.</li>
+         * <li>RETRYING: Retrying due to dependency errors.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FOLLOWING</p>
+         */
+        @NameInMap("status")
+        public String status;
+
+        public static DeleteMemoryStoreResponseBodyDataImportProgress build(java.util.Map<String, ?> map) throws Exception {
+            DeleteMemoryStoreResponseBodyDataImportProgress self = new DeleteMemoryStoreResponseBodyDataImportProgress();
+            return TeaModel.build(map, self);
+        }
+
+        public DeleteMemoryStoreResponseBodyDataImportProgress setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
+    public static class DeleteMemoryStoreResponseBodyDataSourceResource extends TeaModel {
+        /**
+         * <p>Specifies an exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.</p>
+         */
+        @NameInMap("agentIds")
+        public java.util.List<String> agentIds;
+
+        /**
+         * <p>Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.</p>
+         */
+        @NameInMap("agentNames")
+        public java.util.List<String> agentNames;
+
+        /**
+         * <p>Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>support-demo</p>
+         */
+        @NameInMap("agentSpace")
+        public String agentSpace;
+
+        /**
+         * <p>Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-02T06:00:00Z</p>
+         */
+        @NameInMap("beginTime")
+        public String beginTime;
+
+        /**
+         * <p>A non-negative integer. If this parameter is omitted, no limit is applied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("minStepCount")
+        public Integer minStepCount;
+
+        /**
+         * <p>Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.</p>
+         */
+        @NameInMap("serviceNames")
+        public java.util.List<String> serviceNames;
+
+        public static DeleteMemoryStoreResponseBodyDataSourceResource build(java.util.Map<String, ?> map) throws Exception {
+            DeleteMemoryStoreResponseBodyDataSourceResource self = new DeleteMemoryStoreResponseBodyDataSourceResource();
+            return TeaModel.build(map, self);
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSourceResource setAgentIds(java.util.List<String> agentIds) {
+            this.agentIds = agentIds;
+            return this;
+        }
+        public java.util.List<String> getAgentIds() {
+            return this.agentIds;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSourceResource setAgentNames(java.util.List<String> agentNames) {
+            this.agentNames = agentNames;
+            return this;
+        }
+        public java.util.List<String> getAgentNames() {
+            return this.agentNames;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSourceResource setAgentSpace(String agentSpace) {
+            this.agentSpace = agentSpace;
+            return this;
+        }
+        public String getAgentSpace() {
+            return this.agentSpace;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSourceResource setBeginTime(String beginTime) {
+            this.beginTime = beginTime;
+            return this;
+        }
+        public String getBeginTime() {
+            return this.beginTime;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSourceResource setMinStepCount(Integer minStepCount) {
+            this.minStepCount = minStepCount;
+            return this;
+        }
+        public Integer getMinStepCount() {
+            return this.minStepCount;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSourceResource setServiceNames(java.util.List<String> serviceNames) {
+            this.serviceNames = serviceNames;
+            return this;
+        }
+        public java.util.List<String> getServiceNames() {
+            return this.serviceNames;
+        }
+
+    }
+
+    public static class DeleteMemoryStoreResponseBodyDataSource extends TeaModel {
+        /**
+         * <p>Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.</p>
+         */
+        @NameInMap("resource")
+        public DeleteMemoryStoreResponseBodyDataSourceResource resource;
+
+        /**
+         * <p>Required when source is specified. Valid values: TRAJECTORY (imports AgentLoop trajectories).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TRAJECTORY</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static DeleteMemoryStoreResponseBodyDataSource build(java.util.Map<String, ?> map) throws Exception {
+            DeleteMemoryStoreResponseBodyDataSource self = new DeleteMemoryStoreResponseBodyDataSource();
+            return TeaModel.build(map, self);
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSource setResource(DeleteMemoryStoreResponseBodyDataSourceResource resource) {
+            this.resource = resource;
+            return this;
+        }
+        public DeleteMemoryStoreResponseBodyDataSourceResource getResource() {
+            return this.resource;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataSource setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class DeleteMemoryStoreResponseBodyData extends TeaModel {
         /**
          * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
@@ -209,10 +389,10 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The description of the MemoryStore.</p>
+         * <p>The MemoryStore description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to store long-term user preferences</p>
+         * <p>Used to save long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
@@ -224,7 +404,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public DeleteMemoryStoreResponseBodyDataEncryption encryption;
 
         /**
-         * <p>The number of events, which can be queried by calling GetMemoryStore.</p>
+         * <p>The number of events. You can query this by calling GetMemoryStore.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -242,7 +422,13 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String extractInstructions;
 
         /**
-         * <p>The number of valid memories, which can be queried by calling GetMemoryStore.</p>
+         * <p>The progress of historical backfill and incremental consumption returned when an SLS source is bound.</p>
+         */
+        @NameInMap("importProgress")
+        public DeleteMemoryStoreResponseBodyDataImportProgress importProgress;
+
+        /**
+         * <p>The number of valid memories. You can query this by calling GetMemoryStore.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -251,7 +437,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public Long memoryCount;
 
         /**
-         * <p>The ID of the MemoryStore.</p>
+         * <p>The MemoryStore ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ms-2f5f9c5a8d0e4c3b</p>
@@ -260,13 +446,19 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String memoryStoreId;
 
         /**
-         * <p>The name of the MemoryStore. It cannot be modified after creation.</p>
+         * <p>The MemoryStore name. It cannot be modified after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>customer-memory</p>
          */
         @NameInMap("memoryStoreName")
         public String memoryStoreName;
+
+        /**
+         * <p>The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.</p>
+         */
+        @NameInMap("source")
+        public DeleteMemoryStoreResponseBodyDataSource source;
 
         /**
          * <p>The lifecycle status of the MemoryStore.</p>
@@ -278,7 +470,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -287,7 +479,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String updatedAt;
 
         /**
-         * <p>The ID of the AgentCore workspace.</p>
+         * <p>The AgentCore workspace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ws-2f5f9c5a8d0e4c3b</p>
@@ -340,6 +532,14 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
             return this.extractInstructions;
         }
 
+        public DeleteMemoryStoreResponseBodyData setImportProgress(DeleteMemoryStoreResponseBodyDataImportProgress importProgress) {
+            this.importProgress = importProgress;
+            return this;
+        }
+        public DeleteMemoryStoreResponseBodyDataImportProgress getImportProgress() {
+            return this.importProgress;
+        }
+
         public DeleteMemoryStoreResponseBodyData setMemoryCount(Long memoryCount) {
             this.memoryCount = memoryCount;
             return this;
@@ -362,6 +562,14 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         }
         public String getMemoryStoreName() {
             return this.memoryStoreName;
+        }
+
+        public DeleteMemoryStoreResponseBodyData setSource(DeleteMemoryStoreResponseBodyDataSource source) {
+            this.source = source;
+            return this;
+        }
+        public DeleteMemoryStoreResponseBodyDataSource getSource() {
+            return this.source;
         }
 
         public DeleteMemoryStoreResponseBodyData setStatus(String status) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMemoryRuleShrinkRequest extends TeaModel {
     /**
-     * <p>The JSON request body.</p>
+     * <p>The request body for this operation.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

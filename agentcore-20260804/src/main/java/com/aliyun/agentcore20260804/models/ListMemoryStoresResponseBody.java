@@ -269,6 +269,171 @@ public class ListMemoryStoresResponseBody extends TeaModel {
 
     }
 
+    public static class ListMemoryStoresResponseBodyItemsImportProgress extends TeaModel {
+        /**
+         * <p>PENDING indicates waiting for initialization. BACKFILLING indicates backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that a retry is in progress due to a dependency error.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FOLLOWING</p>
+         */
+        @NameInMap("status")
+        public String status;
+
+        public static ListMemoryStoresResponseBodyItemsImportProgress build(java.util.Map<String, ?> map) throws Exception {
+            ListMemoryStoresResponseBodyItemsImportProgress self = new ListMemoryStoresResponseBodyItemsImportProgress();
+            return TeaModel.build(map, self);
+        }
+
+        public ListMemoryStoresResponseBodyItemsImportProgress setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
+    public static class ListMemoryStoresResponseBodyItemsSourceResource extends TeaModel {
+        /**
+         * <p>Exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.</p>
+         */
+        @NameInMap("agentIds")
+        public java.util.List<String> agentIds;
+
+        /**
+         * <p>Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.</p>
+         */
+        @NameInMap("agentNames")
+        public java.util.List<String> agentNames;
+
+        /**
+         * <p>Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>support-demo</p>
+         */
+        @NameInMap("agentSpace")
+        public String agentSpace;
+
+        /**
+         * <p>Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-02T06:00:00Z</p>
+         */
+        @NameInMap("beginTime")
+        public String beginTime;
+
+        /**
+         * <p>A non-negative integer. If this parameter is omitted, no limit is applied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("minStepCount")
+        public Integer minStepCount;
+
+        /**
+         * <p>Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.</p>
+         */
+        @NameInMap("serviceNames")
+        public java.util.List<String> serviceNames;
+
+        public static ListMemoryStoresResponseBodyItemsSourceResource build(java.util.Map<String, ?> map) throws Exception {
+            ListMemoryStoresResponseBodyItemsSourceResource self = new ListMemoryStoresResponseBodyItemsSourceResource();
+            return TeaModel.build(map, self);
+        }
+
+        public ListMemoryStoresResponseBodyItemsSourceResource setAgentIds(java.util.List<String> agentIds) {
+            this.agentIds = agentIds;
+            return this;
+        }
+        public java.util.List<String> getAgentIds() {
+            return this.agentIds;
+        }
+
+        public ListMemoryStoresResponseBodyItemsSourceResource setAgentNames(java.util.List<String> agentNames) {
+            this.agentNames = agentNames;
+            return this;
+        }
+        public java.util.List<String> getAgentNames() {
+            return this.agentNames;
+        }
+
+        public ListMemoryStoresResponseBodyItemsSourceResource setAgentSpace(String agentSpace) {
+            this.agentSpace = agentSpace;
+            return this;
+        }
+        public String getAgentSpace() {
+            return this.agentSpace;
+        }
+
+        public ListMemoryStoresResponseBodyItemsSourceResource setBeginTime(String beginTime) {
+            this.beginTime = beginTime;
+            return this;
+        }
+        public String getBeginTime() {
+            return this.beginTime;
+        }
+
+        public ListMemoryStoresResponseBodyItemsSourceResource setMinStepCount(Integer minStepCount) {
+            this.minStepCount = minStepCount;
+            return this;
+        }
+        public Integer getMinStepCount() {
+            return this.minStepCount;
+        }
+
+        public ListMemoryStoresResponseBodyItemsSourceResource setServiceNames(java.util.List<String> serviceNames) {
+            this.serviceNames = serviceNames;
+            return this;
+        }
+        public java.util.List<String> getServiceNames() {
+            return this.serviceNames;
+        }
+
+    }
+
+    public static class ListMemoryStoresResponseBodyItemsSource extends TeaModel {
+        /**
+         * <p>Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.</p>
+         */
+        @NameInMap("resource")
+        public ListMemoryStoresResponseBodyItemsSourceResource resource;
+
+        /**
+         * <p>Required when source is specified. Valid value: TRAJECTORY (imports AgentLoop trajectories).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TRAJECTORY</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static ListMemoryStoresResponseBodyItemsSource build(java.util.Map<String, ?> map) throws Exception {
+            ListMemoryStoresResponseBodyItemsSource self = new ListMemoryStoresResponseBodyItemsSource();
+            return TeaModel.build(map, self);
+        }
+
+        public ListMemoryStoresResponseBodyItemsSource setResource(ListMemoryStoresResponseBodyItemsSourceResource resource) {
+            this.resource = resource;
+            return this;
+        }
+        public ListMemoryStoresResponseBodyItemsSourceResource getResource() {
+            return this.resource;
+        }
+
+        public ListMemoryStoresResponseBodyItemsSource setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
     public static class ListMemoryStoresResponseBodyItems extends TeaModel {
         /**
          * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
@@ -283,7 +448,7 @@ public class ListMemoryStoresResponseBody extends TeaModel {
          * <p>The description of the MemoryStore.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to save long-term user preferences</p>
+         * <p>Used to store long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
@@ -304,6 +469,12 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         public String extractInstructions;
 
         /**
+         * <p>The progress of historical backfill and incremental consumption when an SLS source is bound.</p>
+         */
+        @NameInMap("importProgress")
+        public ListMemoryStoresResponseBodyItemsImportProgress importProgress;
+
+        /**
          * <p>The MemoryStore ID.</p>
          * 
          * <strong>example:</strong>
@@ -322,6 +493,12 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         public String memoryStoreName;
 
         /**
+         * <p>The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.</p>
+         */
+        @NameInMap("source")
+        public ListMemoryStoresResponseBodyItemsSource source;
+
+        /**
          * <p>The lifecycle status of the MemoryStore.</p>
          * 
          * <strong>example:</strong>
@@ -331,7 +508,7 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -385,6 +562,14 @@ public class ListMemoryStoresResponseBody extends TeaModel {
             return this.extractInstructions;
         }
 
+        public ListMemoryStoresResponseBodyItems setImportProgress(ListMemoryStoresResponseBodyItemsImportProgress importProgress) {
+            this.importProgress = importProgress;
+            return this;
+        }
+        public ListMemoryStoresResponseBodyItemsImportProgress getImportProgress() {
+            return this.importProgress;
+        }
+
         public ListMemoryStoresResponseBodyItems setMemoryStoreId(String memoryStoreId) {
             this.memoryStoreId = memoryStoreId;
             return this;
@@ -399,6 +584,14 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         }
         public String getMemoryStoreName() {
             return this.memoryStoreName;
+        }
+
+        public ListMemoryStoresResponseBodyItems setSource(ListMemoryStoresResponseBodyItemsSource source) {
+            this.source = source;
+            return this;
+        }
+        public ListMemoryStoresResponseBodyItemsSource getSource() {
+            return this.source;
         }
 
         public ListMemoryStoresResponseBodyItems setStatus(String status) {

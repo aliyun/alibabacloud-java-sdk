@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteMemoryRuleResponseBody extends TeaModel {
     /**
-     * <p>code</p>
+     * <p>The result code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,7 +14,7 @@ public class DeleteMemoryRuleResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>httpStatusCode</p>
+     * <p>The HTTP status code of the request result.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class DeleteMemoryRuleResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>message</p>
+     * <p>The description of the request result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class DeleteMemoryRuleResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>requestId</p>
+     * <p>The unique ID of the request. You can provide this value to troubleshoot call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -41,7 +41,7 @@ public class DeleteMemoryRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>success</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("success")
     public Boolean success;

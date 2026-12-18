@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListMemoryRulesRequest extends TeaModel {
     /**
-     * <p>Filters the rules by enabled status.</p>
+     * <p>Specifies whether the rule is enabled.</p>
      */
     @NameInMap("enabled")
     public Boolean enabled;
 
     /**
-     * <p>The maximum number of records per page.</p>
+     * <p>The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -20,7 +20,7 @@ public class ListMemoryRulesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>nameLike</p>
+     * <p>The keyword used for fuzzy filtering by name.</p>
      * 
      * <strong>example:</strong>
      * <p>Preference</p>
@@ -29,7 +29,7 @@ public class ListMemoryRulesRequest extends TeaModel {
     public String nameLike;
 
     /**
-     * <p>The pagination token returned for the same resource and filter conditions.</p>
+     * <p>The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwMH0=</p>
