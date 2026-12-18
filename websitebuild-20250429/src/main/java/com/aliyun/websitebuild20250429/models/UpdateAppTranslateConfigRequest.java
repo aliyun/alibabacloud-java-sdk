@@ -1,0 +1,130 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.websitebuild20250429.models;
+
+import com.aliyun.tea.*;
+
+public class UpdateAppTranslateConfigRequest extends TeaModel {
+    /**
+     * <p>The business ID.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS20250731233102000001</p>
+     */
+    @NameInMap("BizId")
+    public String bizId;
+
+    /**
+     * <p>The display mode of the frontend switcher. Valid values: floating (default), selector, and preset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>floating</p>
+     */
+    @NameInMap("DisplayMode")
+    public String displayMode;
+
+    /**
+     * <p>Specifies whether to enable the translation feature.</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("Enabled")
+    public Boolean enabled;
+
+    /**
+     * <p>Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("SkipBotTranslate")
+    public Boolean skipBotTranslate;
+
+    /**
+     * <p>The standard code of the website source language, such as zh-CN. This parameter is required when translation is enabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh-CN</p>
+     */
+    @NameInMap("SourceLanguage")
+    public String sourceLanguage;
+
+    /**
+     * <p>The list of standard codes for enabled target languages. This parameter is required when translation is enabled and must contain at least one item.</p>
+     */
+    @NameInMap("TargetLanguages")
+    public java.util.List<String> targetLanguages;
+
+    /**
+     * <p>The target DOM CSS selector when DisplayMode is set to selector.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>#lang-switch</p>
+     */
+    @NameInMap("TargetSelector")
+    public String targetSelector;
+
+    public static UpdateAppTranslateConfigRequest build(java.util.Map<String, ?> map) throws Exception {
+        UpdateAppTranslateConfigRequest self = new UpdateAppTranslateConfigRequest();
+        return TeaModel.build(map, self);
+    }
+
+    public UpdateAppTranslateConfigRequest setBizId(String bizId) {
+        this.bizId = bizId;
+        return this;
+    }
+    public String getBizId() {
+        return this.bizId;
+    }
+
+    public UpdateAppTranslateConfigRequest setDisplayMode(String displayMode) {
+        this.displayMode = displayMode;
+        return this;
+    }
+    public String getDisplayMode() {
+        return this.displayMode;
+    }
+
+    public UpdateAppTranslateConfigRequest setEnabled(Boolean enabled) {
+        this.enabled = enabled;
+        return this;
+    }
+    public Boolean getEnabled() {
+        return this.enabled;
+    }
+
+    public UpdateAppTranslateConfigRequest setSkipBotTranslate(Boolean skipBotTranslate) {
+        this.skipBotTranslate = skipBotTranslate;
+        return this;
+    }
+    public Boolean getSkipBotTranslate() {
+        return this.skipBotTranslate;
+    }
+
+    public UpdateAppTranslateConfigRequest setSourceLanguage(String sourceLanguage) {
+        this.sourceLanguage = sourceLanguage;
+        return this;
+    }
+    public String getSourceLanguage() {
+        return this.sourceLanguage;
+    }
+
+    public UpdateAppTranslateConfigRequest setTargetLanguages(java.util.List<String> targetLanguages) {
+        this.targetLanguages = targetLanguages;
+        return this;
+    }
+    public java.util.List<String> getTargetLanguages() {
+        return this.targetLanguages;
+    }
+
+    public UpdateAppTranslateConfigRequest setTargetSelector(String targetSelector) {
+        this.targetSelector = targetSelector;
+        return this;
+    }
+    public String getTargetSelector() {
+        return this.targetSelector;
+    }
+
+}

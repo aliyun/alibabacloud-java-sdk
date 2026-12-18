@@ -4962,6 +4962,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the intelligent translation configuration of an application.</p>
+     * 
+     * @param request GetAppTranslateConfigRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAppTranslateConfigResponse
+     */
+    public GetAppTranslateConfigResponse getAppTranslateConfigWithOptions(GetAppTranslateConfigRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAppTranslateConfig"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAppTranslateConfigResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the intelligent translation configuration of an application.</p>
+     * 
+     * @param request GetAppTranslateConfigRequest
+     * @return GetAppTranslateConfigResponse
+     */
+    public GetAppTranslateConfigResponse getAppTranslateConfig(GetAppTranslateConfigRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAppTranslateConfigWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the details of website requirement analysis.</p>
      * 
@@ -12517,6 +12567,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateAppSupabaseSecretResponse updateAppSupabaseSecret(UpdateAppSupabaseSecretRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateAppSupabaseSecretWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the intelligent translation configuration for an application.</p>
+     * 
+     * @param tmpReq UpdateAppTranslateConfigRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAppTranslateConfigResponse
+     */
+    public UpdateAppTranslateConfigResponse updateAppTranslateConfigWithOptions(UpdateAppTranslateConfigRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateAppTranslateConfigShrinkRequest request = new UpdateAppTranslateConfigShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.targetLanguages)) {
+            request.targetLanguagesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.targetLanguages, "TargetLanguages", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayMode)) {
+            query.put("DisplayMode", request.displayMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            query.put("Enabled", request.enabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skipBotTranslate)) {
+            query.put("SkipBotTranslate", request.skipBotTranslate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceLanguage)) {
+            query.put("SourceLanguage", request.sourceLanguage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetLanguagesShrink)) {
+            query.put("TargetLanguages", request.targetLanguagesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetSelector)) {
+            query.put("TargetSelector", request.targetSelector);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAppTranslateConfig"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAppTranslateConfigResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the intelligent translation configuration for an application.</p>
+     * 
+     * @param request UpdateAppTranslateConfigRequest
+     * @return UpdateAppTranslateConfigResponse
+     */
+    public UpdateAppTranslateConfigResponse updateAppTranslateConfig(UpdateAppTranslateConfigRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateAppTranslateConfigWithOptions(request, runtime);
     }
 
     /**
