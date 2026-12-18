@@ -14,7 +14,21 @@ public class ApproveOperationRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The O&amp;M operation type. This parameter is required. If it is not provided, the API returns a 400 InvalidParameter (field required) error.</p>
+     * <p>The O&amp;M type. Different O&amp;M operations are performed based on the O&amp;M type. Valid values:</p>
+     * <ul>
+     * <li>RepairMachine: Performs node self-healing through offline maintenance.<ul>
+     * <li>Called when the CMS event category is a node hardware fault.</li>
+     * </ul>
+     * </li>
+     * <li>RebootMachine: Performs node self-healing through restart and repair.<ul>
+     * <li>Called when the CMS event category is a fault that requires a node restart.</li>
+     * </ul>
+     * </li>
+     * <li>UpgradeMachine: Performs node O&amp;M through shutdown maintenance.<ul>
+     * <li>Called when the CMS event category is node system O&amp;M.</li>
+     * </ul>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>RepairMachine</p>

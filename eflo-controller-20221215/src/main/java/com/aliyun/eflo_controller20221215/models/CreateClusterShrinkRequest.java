@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateClusterShrinkRequest extends TeaModel {
     /**
-     * <p>The cluster description.</p>
+     * <p>The description of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard cluster test</p>
@@ -14,7 +14,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String clusterDescription;
 
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard_Cluster</p>
@@ -23,7 +23,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The cluster type.</p>
+     * <p>The type of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Lite</p>
@@ -47,7 +47,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String hpnZone;
 
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
+     * <p>Specifies whether to skip failed node tasks. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>

@@ -31,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Approves an O&amp;M operation.</p>
+     * <p>Approves O&amp;M operations.</p>
      * 
      * @param request ApproveOperationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -67,7 +67,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Approves an O&amp;M operation.</p>
+     * <p>Approves O&amp;M operations.</p>
      * 
      * @param request ApproveOperationRequest
      * @return ApproveOperationResponse
@@ -1291,7 +1291,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a super node.</p>
+     * <p>Queries the details of supernodes.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of nodes.</p>
@@ -1326,7 +1326,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a super node.</p>
+     * <p>Queries the details of supernodes.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of nodes.</p>
@@ -3891,6 +3891,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the attributes of nodes.</p>
+     * 
+     * @param tmpReq UpdateNodeAttributeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateNodeAttributeResponse
+     */
+    public UpdateNodeAttributeResponse updateNodeAttributeWithOptions(UpdateNodeAttributeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateNodeAttributeShrinkRequest request = new UpdateNodeAttributeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.networkOptions)) {
+            request.networkOptionsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.networkOptions, "NetworkOptions", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.nodeIds)) {
+            request.nodeIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.nodeIds, "NodeIds", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.ignoreFailedNodeTasks)) {
+            query.put("IgnoreFailedNodeTasks", request.ignoreFailedNodeTasks);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.keyPairName)) {
+            body.put("KeyPairName", request.keyPairName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loginPassword)) {
+            body.put("LoginPassword", request.loginPassword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.networkOptionsShrink)) {
+            body.put("NetworkOptions", request.networkOptionsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeIdsShrink)) {
+            body.put("NodeIds", request.nodeIdsShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateNodeAttribute"),
+            new TeaPair("version", "2022-12-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateNodeAttributeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the attributes of nodes.</p>
+     * 
+     * @param request UpdateNodeAttributeRequest
+     * @return UpdateNodeAttributeResponse
+     */
+    public UpdateNodeAttributeResponse updateNodeAttribute(UpdateNodeAttributeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateNodeAttributeWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
@@ -3905,6 +3977,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.Common.validateModel(tmpReq);
         UpdateNodeGroupShrinkRequest request = new UpdateNodeGroupShrinkRequest();
         com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.networkOptions)) {
+            request.networkOptionsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.networkOptions, "NetworkOptions", "json");
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.systemDisk)) {
             request.systemDiskShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.systemDisk, "SystemDisk", "json");
         }
@@ -3924,6 +4000,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.loginPassword)) {
             body.put("LoginPassword", request.loginPassword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.networkOptionsShrink)) {
+            body.put("NetworkOptions", request.networkOptionsShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.newNodeGroupName)) {

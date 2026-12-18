@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateClusterRequest extends TeaModel {
     /**
-     * <p>The cluster description.</p>
+     * <p>The description of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard cluster test</p>
@@ -14,7 +14,7 @@ public class CreateClusterRequest extends TeaModel {
     public String clusterDescription;
 
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard_Cluster</p>
@@ -23,7 +23,7 @@ public class CreateClusterRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The cluster type.</p>
+     * <p>The type of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Lite</p>
@@ -47,7 +47,7 @@ public class CreateClusterRequest extends TeaModel {
     public String hpnZone;
 
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
+     * <p>Specifies whether to skip failed node tasks. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -599,7 +599,7 @@ public class CreateClusterRequest extends TeaModel {
 
     public static class CreateClusterRequestNetworksNewVpdInfoVpdSubnets extends TeaModel {
         /**
-         * <p>The CIDR block of the subnet.</p>
+         * <p>The subnet CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.1.8/24</p>
@@ -658,7 +658,7 @@ public class CreateClusterRequest extends TeaModel {
 
     public static class CreateClusterRequestNetworksNewVpdInfo extends TeaModel {
         /**
-         * <p>The CEN ID.</p>
+         * <p>The Cloud Enterprise Network (CEN) ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cen-1gb1eftc5qp2ao75fo</p>
@@ -667,7 +667,7 @@ public class CreateClusterRequest extends TeaModel {
         public String cenId;
 
         /**
-         * <p>The CIDR block of the cloud link.</p>
+         * <p>The cloud link CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>172.16.0.0/24</p>
@@ -685,7 +685,7 @@ public class CreateClusterRequest extends TeaModel {
         public String cloudLinkId;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The virtual private cloud (VPC).</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-0jl2x45apm6odc2c10h25</p>
@@ -694,7 +694,7 @@ public class CreateClusterRequest extends TeaModel {
         public String monitorVpcId;
 
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-0jl2w3ffbghkss0x2foff</p>
@@ -703,7 +703,7 @@ public class CreateClusterRequest extends TeaModel {
         public String monitorVswitchId;
 
         /**
-         * <p>The CIDR block of the cluster.</p>
+         * <p>The cluster CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.0/16</p>
@@ -791,7 +791,7 @@ public class CreateClusterRequest extends TeaModel {
         public String vpdId;
 
         /**
-         * <p>The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you specify only VpdId and omit this parameter, the API returns InvalidParameter.</p>
+         * <p>The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you provide only VpdId and omit this parameter, the API returns InvalidParameter.</p>
          */
         @NameInMap("VpdSubnets")
         public java.util.List<String> vpdSubnets;
@@ -956,7 +956,7 @@ public class CreateClusterRequest extends TeaModel {
 
     public static class CreateClusterRequestNodeGroupsHyperNodesDataDisk extends TeaModel {
         /**
-         * <p>Specifies whether to enable I/O performance burst.</p>
+         * <p>Specifies whether to enable the burst feature (performance burst).</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -965,7 +965,7 @@ public class CreateClusterRequest extends TeaModel {
         public Boolean burstingEnabled;
 
         /**
-         * <p>The cloud disk type. Valid values:</p>
+         * <p>The category of the cloud disk. Valid values:</p>
          * <ul>
          * <li>cloud_essd: ESSD.</li>
          * </ul>
@@ -986,14 +986,14 @@ public class CreateClusterRequest extends TeaModel {
         public Boolean deleteWithNode;
 
         /**
-         * <p>The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:</p>
+         * <p>The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:</p>
          * <ul>
-         * <li>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.</li>
+         * <li>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.</li>
          * <li>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
-         * <li>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
-         * <li>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
-         * <li>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</li>
-         * <li>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.</li>
+         * <li>If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
+         * <li>If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
+         * <li>If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</li>
+         * <li>The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1005,12 +1005,12 @@ public class CreateClusterRequest extends TeaModel {
         /**
          * <p>Specifies whether to encrypt the data cloud disk. Valid values:</p>
          * <ul>
-         * <li>true: The data cloud disk is encrypted.</li>
-         * <li>false: The data cloud disk is not encrypted.</li>
+         * <li>true: Encrypt the data cloud disk.</li>
+         * <li>false: Do not encrypt the data cloud disk.</li>
          * </ul>
          * <p>Default value: false.</p>
          * <blockquote>
-         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></p>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1021,9 +1021,9 @@ public class CreateClusterRequest extends TeaModel {
 
         /**
          * <p>The KMS key ID corresponding to the data cloud disk.</p>
-         * <p>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
          * <ul>
-         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
          * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
          * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
          * <li>In other cases, the service key is used by default.</li>
@@ -1036,12 +1036,12 @@ public class CreateClusterRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>The performance level settings of the ESSD used as the data cloud disk. Valid values:</p>
+         * <p>When you create an ESSD as the data cloud disk, set the performance level of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>PL0: The ESSD delivers up to 10,000 random read/write IOPS.</li>
-         * <li>PL1: The ESSD delivers up to 50,000 random read/write IOPS.</li>
-         * <li>PL2: The ESSD delivers up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: The ESSD delivers up to 1,000,000 random read/write IOPS.</li>
+         * <li>PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: The cloud disk can deliver up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: The cloud disk can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
          * <p>Default value: PL1.</p>
          * 
@@ -1052,7 +1052,7 @@ public class CreateClusterRequest extends TeaModel {
         public String performanceLevel;
 
         /**
-         * <p>The read and write IOPS of the provisioned performance for the ESSD AutoPL cloud disk.</p>
+         * <p>The read/write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -1257,7 +1257,11 @@ public class CreateClusterRequest extends TeaModel {
 
     public static class CreateClusterRequestNodeGroupsNetworkInterface extends TeaModel {
         /**
-         * <p>The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.</p>
+         * <p>The network interface traffic mode. Valid values:</p>
+         * <ul>
+         * <li>Standard: Uses the TCP traffic mode (default).</li>
+         * <li>HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Standard</p>
@@ -1266,7 +1270,7 @@ public class CreateClusterRequest extends TeaModel {
         public String networkInterfaceTrafficMode;
 
         /**
-         * <p>The type of elastic network interfaces (ENIs). Valid values: Primary: primary network interface controller (NIC).</p>
+         * <p>The type of elastic network interface (ENI). Valid values: Primary: primary network interface controller (NIC).</p>
          * 
          * <strong>example:</strong>
          * <p>Primary</p>
@@ -1275,7 +1279,7 @@ public class CreateClusterRequest extends TeaModel {
         public String networkInterfaceType;
 
         /**
-         * <p>The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.</p>
+         * <p>The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call DescribeNodeType to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If this parameter is not specified, the primary network interface occupies the maximum number of queue pairs allowed for the instance type, which is 120.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -1314,9 +1318,34 @@ public class CreateClusterRequest extends TeaModel {
 
     }
 
+    public static class CreateClusterRequestNodeGroupsNetworkOptions extends TeaModel {
+        /**
+         * <p>The group-level jumbo frame settings. When the instance type supports jumbo frames, you can choose to enable or disable them. Nodes are scaled out according to the group-level jumbo frame settings. If not set for the group, the cluster-level jumbo frame configuration is used for scale-out. When the instance type does not support jumbo frames, explicitly passing true or false is rejected and a 400 InvalidParameter error is returned. You can call ListMachineNetworkInfo to check whether the instance type supports jumbo frames.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("EnableJumboFrame")
+        public Boolean enableJumboFrame;
+
+        public static CreateClusterRequestNodeGroupsNetworkOptions build(java.util.Map<String, ?> map) throws Exception {
+            CreateClusterRequestNodeGroupsNetworkOptions self = new CreateClusterRequestNodeGroupsNetworkOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateClusterRequestNodeGroupsNetworkOptions setEnableJumboFrame(Boolean enableJumboFrame) {
+            this.enableJumboFrame = enableJumboFrame;
+            return this;
+        }
+        public Boolean getEnableJumboFrame() {
+            return this.enableJumboFrame;
+        }
+
+    }
+
     public static class CreateClusterRequestNodeGroupsNodesDataDisk extends TeaModel {
         /**
-         * <p>Specifies whether to enable I/O performance burst.</p>
+         * <p>Specifies whether to enable the burst feature (performance burst).</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1325,7 +1354,7 @@ public class CreateClusterRequest extends TeaModel {
         public Boolean burstingEnabled;
 
         /**
-         * <p>The cloud disk type.</p>
+         * <p>The category of the data cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_essd</p>
@@ -1343,14 +1372,14 @@ public class CreateClusterRequest extends TeaModel {
         public Boolean deleteWithNode;
 
         /**
-         * <p>The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:</p>
+         * <p>The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:</p>
          * <ul>
-         * <li>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.</li>
+         * <li>Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.</li>
          * <li>If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
-         * <li>If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
-         * <li>If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
-         * <li>If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</li>
-         * <li>The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.</li>
+         * <li>If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.</li>
+         * <li>If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.</li>
+         * <li>If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device &quot;/dev/xvdb&quot;.</li>
+         * <li>The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1362,12 +1391,12 @@ public class CreateClusterRequest extends TeaModel {
         /**
          * <p>Specifies whether to encrypt the data cloud disk. Valid values:</p>
          * <ul>
-         * <li>true: The data cloud disk is encrypted.</li>
-         * <li>false: The data cloud disk is not encrypted.</li>
+         * <li>true: Encrypt the data cloud disk.</li>
+         * <li>false: Do not encrypt the data cloud disk.</li>
          * </ul>
          * <p>Default value: false.</p>
          * <blockquote>
-         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></p>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1378,9 +1407,9 @@ public class CreateClusterRequest extends TeaModel {
 
         /**
          * <p>The KMS key ID corresponding to the data cloud disk.</p>
-         * <p>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
          * <ul>
-         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
          * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
          * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
          * <li>In other cases, the service key is used by default.</li>
@@ -1393,7 +1422,7 @@ public class CreateClusterRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>The performance parameter of the data cloud disk.</p>
+         * <p>The performance metric of the data cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>PL0</p>
@@ -1607,7 +1636,7 @@ public class CreateClusterRequest extends TeaModel {
 
     public static class CreateClusterRequestNodeGroupsSystemDisk extends TeaModel {
         /**
-         * <p>The cloud disk type. Valid values:</p>
+         * <p>The category of the cloud disk. Valid values:</p>
          * <ul>
          * <li>cloud_essd: ESSD.</li>
          * </ul>
@@ -1621,12 +1650,12 @@ public class CreateClusterRequest extends TeaModel {
         /**
          * <p>Specifies whether to encrypt the system cloud disk. Valid values:</p>
          * <ul>
-         * <li>true: The system cloud disk is encrypted.</li>
-         * <li>false: The system cloud disk is not encrypted.</li>
+         * <li>true: Encrypt the system cloud disk.</li>
+         * <li>false: Do not encrypt the system cloud disk.</li>
          * </ul>
          * <p>Default value: false.</p>
          * <blockquote>
-         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice></p>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.</p>
          * </blockquote>
          * <blockquote>
          * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</p>
@@ -1640,9 +1669,9 @@ public class CreateClusterRequest extends TeaModel {
 
         /**
          * <p>The KMS key ID corresponding to the system cloud disk.</p>
-         * <p>If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
          * <ul>
-         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
          * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
          * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
          * <li>In other cases, the service key is used by default.</li>
@@ -1655,10 +1684,10 @@ public class CreateClusterRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>The performance level settings of the ESSD used as the system cloud disk. Valid values:</p>
+         * <p>When you create an ESSD as the system cloud disk, set the performance level of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>PL0: The ESSD delivers up to 10,000 random read/write IOPS.</li>
-         * <li>PL1: The ESSD delivers up to 50,000 random read/write IOPS.</li>
+         * <li>PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1668,7 +1697,7 @@ public class CreateClusterRequest extends TeaModel {
         public String performanceLevel;
 
         /**
-         * <p>The size of the cloud disk. Unit: GB.</p>
+         * <p>The size of the system cloud disk. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>9999</p>
@@ -1782,6 +1811,12 @@ public class CreateClusterRequest extends TeaModel {
         public java.util.List<CreateClusterRequestNodeGroupsNetworkInterface> networkInterface;
 
         /**
+         * <p>The network property settings.</p>
+         */
+        @NameInMap("NetworkOptions")
+        public CreateClusterRequestNodeGroupsNetworkOptions networkOptions;
+
+        /**
          * <p>The description of the node group.</p>
          * 
          * <strong>example:</strong>
@@ -1806,7 +1841,7 @@ public class CreateClusterRequest extends TeaModel {
         public java.util.List<CreateClusterRequestNodeGroupsNodes> nodes;
 
         /**
-         * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service.
+         * <p>The name of the RAM role for the node. You can call the ListRoles API operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
          * Note: You cannot clear an existing role.</p>
          * 
          * <strong>example:</strong>
@@ -1831,7 +1866,7 @@ public class CreateClusterRequest extends TeaModel {
         public String userData;
 
         /**
-         * <p>Specifies whether to enable GPU virtualization and splitting.</p>
+         * <p>Specifies whether to enable GPU virtualization splitting.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1907,6 +1942,14 @@ public class CreateClusterRequest extends TeaModel {
         }
         public java.util.List<CreateClusterRequestNodeGroupsNetworkInterface> getNetworkInterface() {
             return this.networkInterface;
+        }
+
+        public CreateClusterRequestNodeGroups setNetworkOptions(CreateClusterRequestNodeGroupsNetworkOptions networkOptions) {
+            this.networkOptions = networkOptions;
+            return this;
+        }
+        public CreateClusterRequestNodeGroupsNetworkOptions getNetworkOptions() {
+            return this.networkOptions;
         }
 
         public CreateClusterRequestNodeGroups setNodeGroupDescription(String nodeGroupDescription) {

@@ -14,7 +14,7 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public Boolean fileSystemMountEnabled;
 
     /**
-     * <p>The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.</p>
+     * <p>The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>i1232142432432</p>
@@ -41,6 +41,12 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public String loginPassword;
 
     /**
+     * <p>The network property settings.</p>
+     */
+    @NameInMap("NetworkOptions")
+    public String networkOptionsShrink;
+
+    /**
      * <p>The name of the node group.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +65,7 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+     * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun Intelligent Computing.
      * <warning>Submitting an empty string &quot;&quot; clears the RAM role of the node group.</warning></p>
      * 
      * <strong>example:</strong>
@@ -69,7 +75,7 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public String ramRoleName;
 
     /**
-     * <p>The configuration of the system cloud disk.</p>
+     * <p>The system cloud disk configuration.</p>
      */
     @NameInMap("SystemDisk")
     public String systemDiskShrink;
@@ -118,6 +124,14 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     }
     public String getLoginPassword() {
         return this.loginPassword;
+    }
+
+    public UpdateNodeGroupShrinkRequest setNetworkOptionsShrink(String networkOptionsShrink) {
+        this.networkOptionsShrink = networkOptionsShrink;
+        return this;
+    }
+    public String getNetworkOptionsShrink() {
+        return this.networkOptionsShrink;
     }
 
     public UpdateNodeGroupShrinkRequest setNewNodeGroupName(String newNodeGroupName) {
