@@ -78,11 +78,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.</p>
+     * <p>Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.</p>
      * 
      * @param request CreateJobRequest
      * @param headers map
@@ -156,6 +156,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("Priority", request.priority);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.profileSpec)) {
+            body.put("ProfileSpec", request.profileSpec);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.resourceId)) {
             body.put("ResourceId", request.resourceId);
         }
@@ -222,11 +226,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.</p>
+     * <p>Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.</p>
      * 
      * @param request CreateJobRequest
      * @return CreateJobResponse
@@ -3095,7 +3099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries all signal records of a specified job.</p>
+     * <p>Queries all signal records for a specified job.</p>
      * 
      * @param request ListSignalsRequest
      * @param headers map
@@ -3153,7 +3157,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries all signal records of a specified job.</p>
+     * <p>Queries all signal records for a specified job.</p>
      * 
      * @param request ListSignalsRequest
      * @return ListSignalsResponse

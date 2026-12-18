@@ -7,8 +7,8 @@ public class CreateJobRequest extends TeaModel {
     /**
      * <p>The visibility of the job. Valid values:</p>
      * <ul>
-     * <li>PUBLIC: Visible to all users in the workspace.</li>
-     * <li>PRIVATE: Visible only to you and administrators in the workspace.</li>
+     * <li>PUBLIC: The job is visible to all users in the workspace.</li>
+     * <li>PRIVATE: The job is visible only to you and administrators in the workspace.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CreateJobRequest extends TeaModel {
     public String accessibility;
 
     /**
-     * <p>The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.</p>
+     * <p>The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to a local directory in the container.</p>
      */
     @NameInMap("CodeSource")
     public CreateJobRequestCodeSource codeSource;
@@ -42,7 +42,7 @@ public class CreateJobRequest extends TeaModel {
     public java.util.List<CreateJobRequestDataSources> dataSources;
 
     /**
-     * <p>This parameter is not supported. Ignore this parameter.</p>
+     * <p>This parameter is not supported and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>
@@ -51,7 +51,7 @@ public class CreateJobRequest extends TeaModel {
     public String debuggerConfigContent;
 
     /**
-     * <p>The description of the task.</p>
+     * <p>The description of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a training job</p>
@@ -60,7 +60,7 @@ public class CreateJobRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the job. The naming conventions are as follows:</p>
+     * <p>The name of the job. The name must meet the following requirements:</p>
      * <ul>
      * <li>The name can be up to 256 characters in length.</li>
      * <li>The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).</li>
@@ -80,7 +80,7 @@ public class CreateJobRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>This parameter is not supported. Ignore this parameter.</p>
+     * <p>This parameter is not supported and can be ignored.</p>
      */
     @NameInMap("ElasticSpec")
     public JobElasticSpec elasticSpec;
@@ -130,7 +130,7 @@ public class CreateJobRequest extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to <code>fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16</code> to overwrite the default parameter settings of JindoFS.</p>
+     * <p>The additional parameter settings for the node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to <code>fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16</code> to overwrite the default JindoFS parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>key1=value1,key2=value2</p>
@@ -141,8 +141,8 @@ public class CreateJobRequest extends TeaModel {
     /**
      * <p>The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.</p>
      * <ul>
-     * <li>1: the lowest priority.</li>
-     * <li>9: the highest priority.</li>
+     * <li>1: The lowest priority.</li>
+     * <li>9: The highest priority.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -152,10 +152,16 @@ public class CreateJobRequest extends TeaModel {
     public Integer priority;
 
     /**
+     * <p>Enables GPU profiling. If an empty object is passed, the default continuous collection configuration is used.</p>
+     */
+    @NameInMap("ProfileSpec")
+    public CreateJobRequestProfileSpec profileSpec;
+
+    /**
      * <p>The ID of the resource group. This parameter is optional.</p>
      * <ul>
      * <li>If this parameter is left empty, the job is submitted to the public resource group.</li>
-     * <li>If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
+     * <li>If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -182,8 +188,8 @@ public class CreateJobRequest extends TeaModel {
     /**
      * <p>The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:</p>
      * <ul>
-     * <li>ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.</li>
-     * <li>AllWorkers (default): the entire job is considered successful only when all worker pods succeed.</li>
+     * <li>ChiefWorker: The job is considered successful when the chief pod finishes successfully.</li>
+     * <li>AllWorkers: The job is considered successful only when all worker pods finish successfully. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -193,7 +199,7 @@ public class CreateJobRequest extends TeaModel {
     public String successPolicy;
 
     /**
-     * <p>The ID of the task template.</p>
+     * <p>The ID of the job template.</p>
      * 
      * <strong>example:</strong>
      * <p>tplabc1234567</p>
@@ -202,7 +208,7 @@ public class CreateJobRequest extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The version of the task template.</p>
+     * <p>The version of the job template.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -236,7 +242,7 @@ public class CreateJobRequest extends TeaModel {
     public String userCommand;
 
     /**
-     * <p>The user VPC configuration.</p>
+     * <p>The VPC configuration of the user.</p>
      */
     @NameInMap("UserVpc")
     public CreateJobRequestUserVpc userVpc;
@@ -383,6 +389,14 @@ public class CreateJobRequest extends TeaModel {
         return this.priority;
     }
 
+    public CreateJobRequest setProfileSpec(CreateJobRequestProfileSpec profileSpec) {
+        this.profileSpec = profileSpec;
+        return this;
+    }
+    public CreateJobRequestProfileSpec getProfileSpec() {
+        return this.profileSpec;
+    }
+
     public CreateJobRequest setResourceId(String resourceId) {
         this.resourceId = resourceId;
         return this;
@@ -500,7 +514,7 @@ public class CreateJobRequest extends TeaModel {
         public String commit;
 
         /**
-         * <p>Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.</p>
+         * <p>Specifies whether the MountPath configured in CodeSource is a shared cloud storage path. If the value is true, the backend enables code clone optimization. In multi-node job scenarios, the clone operation is executed on only one node, and other nodes can directly access the code through the shared cloud storage path.</p>
          */
         @NameInMap("IsSharedMountPath")
         public Boolean isSharedMountPath;
@@ -581,7 +595,7 @@ public class CreateJobRequest extends TeaModel {
         public String value;
 
         /**
-         * <p>The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.</p>
+         * <p>The visibility of the environment variable. Valid values: public and private.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -640,7 +654,7 @@ public class CreateJobRequest extends TeaModel {
         public String dataSourceId;
 
         /**
-         * <p>The dataset version.</p>
+         * <p>The version of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -649,16 +663,16 @@ public class CreateJobRequest extends TeaModel {
         public String dataSourceVersion;
 
         /**
-         * <p>Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.</p>
+         * <p>Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports the cache service and a resource group is configured.</p>
          */
         @NameInMap("EnableCache")
         public Boolean enableCache;
 
         /**
-         * <p>The permissions when the dataset is mounted. Valid values:</p>
+         * <p>The access permissions when the dataset is mounted. Valid values:</p>
          * <ul>
-         * <li>RO: read-only mount.</li>
-         * <li>RW: read/write mount.</li>
+         * <li>RO: Read-only.</li>
+         * <li>RW: Read and write.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -668,7 +682,7 @@ public class CreateJobRequest extends TeaModel {
         public String mountAccess;
 
         /**
-         * <p>The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.</p>
+         * <p>The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source configuration is used.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/data</p>
@@ -677,7 +691,7 @@ public class CreateJobRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The custom dataset mount property. Currently, only OSS is supported.</p>
+         * <p>The mount property of the custom dataset. Currently, only OSS is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -690,7 +704,7 @@ public class CreateJobRequest extends TeaModel {
         public String options;
 
         /**
-         * <p>The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.</p>
+         * <p>The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1872xxxxxxxxx:role/account-pai-prod</p>
@@ -699,16 +713,16 @@ public class CreateJobRequest extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>The role chain, which is a JSON-formatted string. Example: [{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;cloud product resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::end user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;end user UID&quot;}]</p>
+         * <p>The role chain. The value is a JSON-formatted string. Example: [{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Cloud service resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;cloud product resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::cloud product service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::end user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;end user UID&quot;}]</p>
+         * <p>[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service resource account UID:role/xxxtodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Cloud service resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Cloud service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/use-bmcpfs-access-ap-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]</p>
          */
         @NameInMap("RoleChain")
         public String roleChain;
 
         /**
-         * <p>The path of the data source.</p>
+         * <p>The URI of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</p>
@@ -803,12 +817,132 @@ public class CreateJobRequest extends TeaModel {
 
     }
 
+    public static class CreateJobRequestProfileSpecModulesParams extends TeaModel {
+        /**
+         * <p>The name of the module parameter. The name must be unique within the same module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>backend</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <p>The value of the module parameter that corresponds to the key. The value constraints for the collection configuration are validated by DLC Service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NonCupti</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static CreateJobRequestProfileSpecModulesParams build(java.util.Map<String, ?> map) throws Exception {
+            CreateJobRequestProfileSpecModulesParams self = new CreateJobRequestProfileSpecModulesParams();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateJobRequestProfileSpecModulesParams setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public CreateJobRequestProfileSpecModulesParams setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class CreateJobRequestProfileSpecModules extends TeaModel {
+        /**
+         * <p>The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gpu-kernel</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>The list of module parameters. You can configure module parameters for gpu-kernel.</p>
+         */
+        @NameInMap("Params")
+        public java.util.List<CreateJobRequestProfileSpecModulesParams> params;
+
+        public static CreateJobRequestProfileSpecModules build(java.util.Map<String, ?> map) throws Exception {
+            CreateJobRequestProfileSpecModules self = new CreateJobRequestProfileSpecModules();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateJobRequestProfileSpecModules setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public CreateJobRequestProfileSpecModules setParams(java.util.List<CreateJobRequestProfileSpecModulesParams> params) {
+            this.params = params;
+            return this;
+        }
+        public java.util.List<CreateJobRequestProfileSpecModulesParams> getParams() {
+            return this.params;
+        }
+
+    }
+
+    public static class CreateJobRequestProfileSpec extends TeaModel {
+        /**
+         * <p>The list of collection modules. If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide Name. When specifying parameters, you must provide both Key and Value.</p>
+         */
+        @NameInMap("Modules")
+        public java.util.List<CreateJobRequestProfileSpecModules> modules;
+
+        /**
+         * <p>The capture window for Continuous, in seconds. Valid values: 5 to 300. Default value: 30.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30</p>
+         */
+        @NameInMap("WindowSeconds")
+        public Integer windowSeconds;
+
+        public static CreateJobRequestProfileSpec build(java.util.Map<String, ?> map) throws Exception {
+            CreateJobRequestProfileSpec self = new CreateJobRequestProfileSpec();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateJobRequestProfileSpec setModules(java.util.List<CreateJobRequestProfileSpecModules> modules) {
+            this.modules = modules;
+            return this;
+        }
+        public java.util.List<CreateJobRequestProfileSpecModules> getModules() {
+            return this.modules;
+        }
+
+        public CreateJobRequestProfileSpec setWindowSeconds(Integer windowSeconds) {
+            this.windowSeconds = windowSeconds;
+            return this;
+        }
+        public Integer getWindowSeconds() {
+            return this.windowSeconds;
+        }
+
+    }
+
     public static class CreateJobRequestUserVpc extends TeaModel {
         /**
          * <p>The default routing. Valid values:</p>
          * <ul>
-         * <li>eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
-         * <li>eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/2525343.html">Configure a DSW instance to access the Internet through a dedicated public gateway</a>.</li>
+         * <li>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
+         * <li>eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/2525343.html">Configure a DSW instance to access the Internet through a dedicated public gateway</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -821,7 +955,7 @@ public class CreateJobRequest extends TeaModel {
          * <p>The extended CIDR blocks.</p>
          * <ul>
          * <li>If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.</li>
-         * <li>If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.</li>
+         * <li>If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.</li>
          * </ul>
          */
         @NameInMap("ExtendedCIDRs")

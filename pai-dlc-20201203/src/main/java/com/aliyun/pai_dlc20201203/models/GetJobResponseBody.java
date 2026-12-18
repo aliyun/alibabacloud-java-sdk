@@ -7,8 +7,8 @@ public class GetJobResponseBody extends TeaModel {
     /**
      * <p>The visibility of the job. Valid values:</p>
      * <ul>
-     * <li>PUBLIC: Visible to all users in this workspace.</li>
-     * <li>PRIVATE (default): Visible only to you and administrators in this workspace.</li>
+     * <li>PUBLIC: Visible to all users in the workspace.</li>
+     * <li>PRIVATE: Visible only to you and administrators in the workspace. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,7 +69,7 @@ public class GetJobResponseBody extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The duration of the task, in seconds.</p>
+     * <p>The runtime of the job, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>3602</p>
@@ -84,7 +84,7 @@ public class GetJobResponseBody extends TeaModel {
     public JobElasticSpec elasticSpec;
 
     /**
-     * <p>Specifies whether the debugger task is enabled.</p>
+     * <p>Indicates whether the debugger job is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -102,6 +102,15 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.Map<String, String> envs;
 
     /**
+     * <p>Specifies whether the GPU profiling collector was successfully injected into at least one training pod in the job. Returns true if the collector was successfully injected. Returns false if there is no record of successful injection. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("GPUProfilingInjected")
+    public Boolean GPUProfilingInjected;
+
+    /**
      * <p>The time when the job was created (UTC).</p>
      * 
      * <strong>example:</strong>
@@ -111,7 +120,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The time when the task failed (UTC).</p>
+     * <p>The time when the job failed (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -120,7 +129,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtFailedTime;
 
     /**
-     * <p>The job end time (UTC).</p>
+     * <p>The end time of the job in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -156,7 +165,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtSubmittedTime;
 
     /**
-     * <p>The time when the job completed successfully (UTC).</p>
+     * <p>The time when the job ended normally (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -174,7 +183,7 @@ public class GetJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The job replica status.</p>
+     * <p>The statuses of the job replicas.</p>
      */
     @NameInMap("JobReplicaStatuses")
     public java.util.List<JobReplicaStatus> jobReplicaStatuses;
@@ -201,7 +210,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.List<GetJobResponseBodyPods> pods;
 
     /**
-     * <p>The priority of the task. Valid values: 1 to 9.</p>
+     * <p>The priority of the job. Valid values: 1 to 9.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -210,7 +219,13 @@ public class GetJobResponseBody extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The reason code, which categorizes the sub-status under the current status.</p>
+     * <p>The GPU profiling collection configuration submitted when the job was created.</p>
+     */
+    @NameInMap("ProfileSpec")
+    public GetJobResponseBodyProfileSpec profileSpec;
+
+    /**
+     * <p>The reason code, which classifies the sub-status under the current status.</p>
      * 
      * <strong>example:</strong>
      * <p>JobStoppedByUser</p>
@@ -219,7 +234,7 @@ public class GetJobResponseBody extends TeaModel {
     public String reasonCode;
 
     /**
-     * <p>The detailed description of the status.</p>
+     * <p>The detailed description of the reason message.</p>
      * 
      * <strong>example:</strong>
      * <p>Job is stopped by user.</p>
@@ -291,7 +306,7 @@ public class GetJobResponseBody extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The job restart record.</p>
+     * <p>The job restart records.</p>
      */
     @NameInMap("RestartRecord")
     public java.util.List<GetJobResponseBodyRestartRecord> restartRecord;
@@ -354,13 +369,13 @@ public class GetJobResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The historical statuses.</p>
+     * <p>The status history.</p>
      */
     @NameInMap("StatusHistory")
     public java.util.List<StatusTransitionItem> statusHistory;
 
     /**
-     * <p>The job substatus, such as the preemption retry status.</p>
+     * <p>The sub-status of the job, such as the preemption retry status.</p>
      * 
      * <strong>example:</strong>
      * <p>Restarting</p>
@@ -387,7 +402,7 @@ public class GetJobResponseBody extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The directory where the third-party library file (requirements.txt) is located.</p>
+     * <p>The folder where the third-party library file (requirements.txt) is located.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/code/</p>
@@ -560,6 +575,14 @@ public class GetJobResponseBody extends TeaModel {
         return this.envs;
     }
 
+    public GetJobResponseBody setGPUProfilingInjected(Boolean GPUProfilingInjected) {
+        this.GPUProfilingInjected = GPUProfilingInjected;
+        return this;
+    }
+    public Boolean getGPUProfilingInjected() {
+        return this.GPUProfilingInjected;
+    }
+
     public GetJobResponseBody setGmtCreateTime(String gmtCreateTime) {
         this.gmtCreateTime = gmtCreateTime;
         return this;
@@ -662,6 +685,14 @@ public class GetJobResponseBody extends TeaModel {
     }
     public Integer getPriority() {
         return this.priority;
+    }
+
+    public GetJobResponseBody setProfileSpec(GetJobResponseBodyProfileSpec profileSpec) {
+        this.profileSpec = profileSpec;
+        return this;
+    }
+    public GetJobResponseBodyProfileSpec getProfileSpec() {
+        return this.profileSpec;
     }
 
     public GetJobResponseBody setReasonCode(String reasonCode) {
@@ -985,7 +1016,7 @@ public class GetJobResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.</p>
+         * <p>The visibility of the environment variable. Valid values: public and private.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -1035,7 +1066,7 @@ public class GetJobResponseBody extends TeaModel {
         public String dataSourceId;
 
         /**
-         * <p>The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.</p>
+         * <p>The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/data/</p>
@@ -1103,7 +1134,7 @@ public class GetJobResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The time when the pod finished (UTC).</p>
+         * <p>The time when the pod finished running (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T14:36:01Z</p>
@@ -1121,7 +1152,7 @@ public class GetJobResponseBody extends TeaModel {
         public String gmtStartTime;
 
         /**
-         * <p>The Pod IP address.</p>
+         * <p>The Pod IP.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.1.3</p>
@@ -1181,7 +1212,7 @@ public class GetJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The pod substatus, such as the preemption status. Valid values:</p>
+         * <p>The substatus of the pod, such as the preemption status. Valid values:</p>
          * <ul>
          * <li>Normal</li>
          * <li>Evicted</li>
@@ -1352,7 +1383,7 @@ public class GetJobResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The time when the pod finished (UTC).</p>
+         * <p>The time when the pod finished running (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T15:36:05Z</p>
@@ -1443,7 +1474,7 @@ public class GetJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The pod substatus, such as the preemption status. Valid values:</p>
+         * <p>The substatus of the pod, such as the preemption status. Valid values:</p>
          * <ul>
          * <li>Normal</li>
          * <li>Evicted</li>
@@ -1602,6 +1633,126 @@ public class GetJobResponseBody extends TeaModel {
 
     }
 
+    public static class GetJobResponseBodyProfileSpecModulesParams extends TeaModel {
+        /**
+         * <p>The name of the module parameter. The name must be unique within the same module.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>backend</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <p>The value of the module parameter, which corresponds to the Key parameter. The value constraints for the collection configuration are validated by DLC Service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NonCupti</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static GetJobResponseBodyProfileSpecModulesParams build(java.util.Map<String, ?> map) throws Exception {
+            GetJobResponseBodyProfileSpecModulesParams self = new GetJobResponseBodyProfileSpecModulesParams();
+            return TeaModel.build(map, self);
+        }
+
+        public GetJobResponseBodyProfileSpecModulesParams setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public GetJobResponseBodyProfileSpecModulesParams setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
+    public static class GetJobResponseBodyProfileSpecModules extends TeaModel {
+        /**
+         * <p>The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gpu-kernel</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>The gpu-kernel module supports parameter configurations.</p>
+         */
+        @NameInMap("Params")
+        public java.util.List<GetJobResponseBodyProfileSpecModulesParams> params;
+
+        public static GetJobResponseBodyProfileSpecModules build(java.util.Map<String, ?> map) throws Exception {
+            GetJobResponseBodyProfileSpecModules self = new GetJobResponseBodyProfileSpecModules();
+            return TeaModel.build(map, self);
+        }
+
+        public GetJobResponseBodyProfileSpecModules setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public GetJobResponseBodyProfileSpecModules setParams(java.util.List<GetJobResponseBodyProfileSpecModulesParams> params) {
+            this.params = params;
+            return this;
+        }
+        public java.util.List<GetJobResponseBodyProfileSpecModulesParams> getParams() {
+            return this.params;
+        }
+
+    }
+
+    public static class GetJobResponseBodyProfileSpec extends TeaModel {
+        /**
+         * <p>If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide the Name parameter. When specifying a parameter item, you must provide both the Key and Value parameters.</p>
+         */
+        @NameInMap("Modules")
+        public java.util.List<GetJobResponseBodyProfileSpecModules> modules;
+
+        /**
+         * <p>The capture window for continuous profiling, in seconds. Valid values: 5 to 300. Default value: 30.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30</p>
+         */
+        @NameInMap("WindowSeconds")
+        public Integer windowSeconds;
+
+        public static GetJobResponseBodyProfileSpec build(java.util.Map<String, ?> map) throws Exception {
+            GetJobResponseBodyProfileSpec self = new GetJobResponseBodyProfileSpec();
+            return TeaModel.build(map, self);
+        }
+
+        public GetJobResponseBodyProfileSpec setModules(java.util.List<GetJobResponseBodyProfileSpecModules> modules) {
+            this.modules = modules;
+            return this;
+        }
+        public java.util.List<GetJobResponseBodyProfileSpecModules> getModules() {
+            return this.modules;
+        }
+
+        public GetJobResponseBodyProfileSpec setWindowSeconds(Integer windowSeconds) {
+            this.windowSeconds = windowSeconds;
+            return this;
+        }
+        public Integer getWindowSeconds() {
+            return this.windowSeconds;
+        }
+
+    }
+
     public static class GetJobResponseBodyRestartRecordDetailErrorInfoList extends TeaModel {
         /**
          * <p>The job blacklist.</p>
@@ -1634,7 +1785,7 @@ public class GetJobResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message.</p>
+         * <p>The fault message.</p>
          * 
          * <strong>example:</strong>
          * <p>Training process exited unexpectedly.</p>
@@ -1661,7 +1812,7 @@ public class GetJobResponseBody extends TeaModel {
         public String node;
 
         /**
-         * <p>The instance.</p>
+         * <p>The pod.</p>
          * 
          * <strong>example:</strong>
          * <p>dlc-example-master-0</p>
@@ -1670,7 +1821,7 @@ public class GetJobResponseBody extends TeaModel {
         public String pod;
 
         /**
-         * <p>Specifies whether a restart is triggered.</p>
+         * <p>Indicates whether a restart is triggered.</p>
          */
         @NameInMap("TriggerRestart")
         public Boolean triggerRestart;
@@ -1756,7 +1907,7 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyRestartRecord extends TeaModel {
         /**
-         * <p>The error message list.</p>
+         * <p>The list of fault messages.</p>
          */
         @NameInMap("DetailErrorInfoList")
         public java.util.List<GetJobResponseBodyRestartRecordDetailErrorInfoList> detailErrorInfoList;
@@ -1816,7 +1967,7 @@ public class GetJobResponseBody extends TeaModel {
         public String restartFailReason;
 
         /**
-         * <p>The restart level (Pod-level restart or job-level restart).</p>
+         * <p>The restart level, such as pod-level restart or job-level restart.</p>
          * 
          * <strong>example:</strong>
          * <p>JobLevel</p>
@@ -1825,7 +1976,7 @@ public class GetJobResponseBody extends TeaModel {
         public String restartLevelType;
 
         /**
-         * <p>The list of instance names that are individually rebuilt by Pod in the same recovery batch.</p>
+         * <p>The list of pod names that are individually rebuilt in the same recovery batch.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;dlc1234567890abc-rollout-0&quot;]</p>
@@ -1965,7 +2116,7 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyUserVpc extends TeaModel {
         /**
-         * <p>The default routing. This parameter is valid only for general compute resources. Valid values:</p>
+         * <p>Default route. This parameter is valid only for general compute resources. Valid values:</p>
          * <p>eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
          * eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</p>
          * 

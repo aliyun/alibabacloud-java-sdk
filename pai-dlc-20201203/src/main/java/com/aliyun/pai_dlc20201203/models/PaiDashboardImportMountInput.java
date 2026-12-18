@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class PaiDashboardImportMountInput extends TeaModel {
     /**
-     * <p>The dataset ID of the current workspace.</p>
-     * <p>This parameter is required.</p>
+     * <p>This parameter is mutually exclusive with Uri.</p>
      * 
      * <strong>example:</strong>
      * <p>d-example</p>
@@ -15,7 +14,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>The dataset version.</p>
+     * <p>This parameter applies only to DataSourceId.</p>
      * 
      * <strong>example:</strong>
      * <p>v2</p>
@@ -24,7 +23,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
     public String dataSourceVersion;
 
     /**
-     * <p>A 12-character lowercase hexadecimal string. It can be omitted. Use a new identifier when changing the dataset, version, or subdirectory.</p>
+     * <p>The 12-character lowercase hexadecimal string. This parameter is optional. Use a new identifier when you change the source, version, subdirectory, or role.</p>
      * 
      * <strong>example:</strong>
      * <p>a1b2c3d4e5f6</p>
@@ -33,13 +32,31 @@ public class PaiDashboardImportMountInput extends TeaModel {
     public String id;
 
     /**
-     * <p>If omitted, the entire dataset directory is mounted.</p>
+     * <p>This parameter applies only to OSS dataset IDs or oss:// inline mount addresses. Specify an authorized role within the same account. This parameter is required if the workspace policy requires you to specify a role.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>acs:ram::1234567890123456:role/oss-readonly</p>
+     */
+    @NameInMap("RoleArn")
+    public String roleArn;
+
+    /**
+     * <p>This parameter applies only to DataSourceId. If this parameter is omitted, the entire dataset directory is mounted.</p>
      * 
      * <strong>example:</strong>
      * <p>experiments/2026</p>
      */
     @NameInMap("SourceSubPath")
     public String sourceSubPath;
+
+    /**
+     * <p>This parameter is mutually exclusive with DataSourceId. Supported URI schemes include nas://, oss://, cpfs://, and bmcpfs://. Include the directory in the URI. Do not include keys, signatures, or query parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/</p>
+     */
+    @NameInMap("Uri")
+    public String uri;
 
     public static PaiDashboardImportMountInput build(java.util.Map<String, ?> map) throws Exception {
         PaiDashboardImportMountInput self = new PaiDashboardImportMountInput();
@@ -70,12 +87,28 @@ public class PaiDashboardImportMountInput extends TeaModel {
         return this.id;
     }
 
+    public PaiDashboardImportMountInput setRoleArn(String roleArn) {
+        this.roleArn = roleArn;
+        return this;
+    }
+    public String getRoleArn() {
+        return this.roleArn;
+    }
+
     public PaiDashboardImportMountInput setSourceSubPath(String sourceSubPath) {
         this.sourceSubPath = sourceSubPath;
         return this;
     }
     public String getSourceSubPath() {
         return this.sourceSubPath;
+    }
+
+    public PaiDashboardImportMountInput setUri(String uri) {
+        this.uri = uri;
+        return this;
+    }
+    public String getUri() {
+        return this.uri;
     }
 
 }
