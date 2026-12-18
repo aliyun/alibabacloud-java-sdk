@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePriceRequest extends TeaModel {
     /**
-     * <p>The additional business information.</p>
+     * <p>The additional parameter for business information.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;AccountPassword&quot;:&quot;Pw123456&quot;,&quot;DBInstanceDescription&quot;:&quot;test&quot;}</p>
@@ -16,15 +16,15 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>The commodity code. Valid values:</p>
      * <ul>
-     * <li><strong>dds</strong>: pay-as-you-go Replica Set Edition.</li>
-     * <li><strong>badds</strong>: subscription Replica Set Edition.</li>
-     * <li><strong>dds_sharding</strong>: pay-as-you-go Sharded Cluster Edition.</li>
-     * <li><strong>badds_sharding</strong>: subscription Sharded Cluster Edition.</li>
-     * <li><strong>badds_sharding_intl</strong>: subscription Sharded Cluster Edition (international site).</li>
-     * <li><strong>dds_sharding_intl</strong>: pay-as-you-go Sharded Cluster Edition (international site).</li>
-     * <li><strong>badds_sharding_jp</strong>: subscription Sharded Cluster Edition (Japan site).</li>
-     * <li><strong>badds_intl</strong>: subscription Replica Set Edition (international site).</li>
-     * <li><strong>dds_intl</strong>: pay-as-you-go Replica Set Edition (international site).</li>
+     * <li><strong>dds</strong>: Pay-as-you-go replica set instances.</li>
+     * <li><strong>badds</strong>: Subscription replica set instances.</li>
+     * <li><strong>dds_sharding</strong>: Pay-as-you-go sharded cluster instances.</li>
+     * <li><strong>badds_sharding</strong>: Subscription sharded cluster instances.</li>
+     * <li><strong>badds_sharding_intl</strong>: Subscription sharded cluster instances on the Alibaba Cloud International site.</li>
+     * <li><strong>dds_sharding_intl</strong>: Pay-as-you-go sharded cluster instances on the Alibaba Cloud International site.</li>
+     * <li><strong>badds_sharding_jp</strong>: Subscription sharded cluster instances on the Alibaba Cloud Japan site.</li>
+     * <li><strong>badds_intl</strong>: Subscription replica set instances on the Alibaba Cloud International site.</li>
+     * <li><strong>dds_intl</strong>: Pay-as-you-go replica set instances on the Alibaba Cloud International site.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class DescribePriceRequest extends TeaModel {
     public String couponNo;
 
     /**
-     * <p>The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see <a href="https://help.aliyun.com/document_detail/197291.html">DBInstances metric description for the DescribePrice operation</a>.</p>
+     * <p>The JSON-formatted string that contains multiple pieces of information about the instance. For metric descriptions and more JSON format examples, see <a href="https://help.aliyun.com/document_detail/197291.html">DBInstances metric description for the DescribePrice operation</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class DescribePriceRequest extends TeaModel {
     public String DBInstances;
 
     /**
-     * <p>Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.</p>
+     * <p>Specifies whether to ignore the existing nodes of the instance. A value of true indicates that the original nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds in node deletion scenarios. A value of false or an unspecified value indicates that the original behavior is maintained, and the unspecified nodes are populated based on the current configurations of the instance.</p>
      */
     @NameInMap("IgnoreExistingNodes")
     public Boolean ignoreExistingNodes;
@@ -80,7 +80,7 @@ public class DescribePriceRequest extends TeaModel {
      * <ul>
      * <li><strong>BUY</strong>: Creates an instance.</li>
      * <li><strong>UPGRADE</strong>: Modifies the configurations.</li>
-     * <li><strong>RENEW</strong>: Renews the instance.</li>
+     * <li><strong>RENEW</strong>: Renews an instance.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

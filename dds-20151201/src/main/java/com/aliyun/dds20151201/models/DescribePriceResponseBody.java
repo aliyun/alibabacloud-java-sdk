@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePriceResponseBody extends TeaModel {
     /**
-     * <p>The order information list.</p>
+     * <p>The list of order information.</p>
      */
     @NameInMap("Order")
     public DescribePriceResponseBodyOrder order;
@@ -288,13 +288,13 @@ public class DescribePriceResponseBody extends TeaModel {
          * <p>The activity name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Contract discount_entire order_xxx% off</p>
+         * <p>Contract discount_Entire order_xxx% off</p>
          */
         @NameInMap("ActivityName")
         public String activityName;
 
         /**
-         * <p>The final price after the discount.</p>
+         * <p>The amount after discount.</p>
          * 
          * <strong>example:</strong>
          * <p>20522.4</p>
@@ -439,7 +439,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public String differentialName;
 
         /**
-         * <p>Indicates whether a contract discount is applied.</p>
+         * <p>Specifies whether a contract discount is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -448,7 +448,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public Boolean isContractActivity;
 
         /**
-         * <p>Specifies whether to display the price reduction margin.</p>
+         * <p>Specifies whether to display the price reduction percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -600,7 +600,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>Indicates whether a contract discount is applied.</p>
+         * <p>Specifies whether a contract discount is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -636,7 +636,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public String discountAmount;
 
         /**
-         * <p>Indicates whether a contract discount is applied.</p>
+         * <p>Specifies whether a contract discount is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -645,7 +645,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public Boolean isContractActivity;
 
         /**
-         * <p>The order message.</p>
+         * <p>The order information.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -657,7 +657,7 @@ public class DescribePriceResponseBody extends TeaModel {
          * <p>The list of promotion activity information.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;[{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;noUseYouhuiquan&quot;:&quot;true&quot;,&quot;activityId&quot;:&quot;191156098xxxx&quot;,&quot;activityExtraAttr&quot;:&quot;{\&quot;forbiddenCpsProfit\&quot;:\&quot;true\&quot;,\&quot;forbiddenCouponsRestricted\&quot;:\&quot;true\&quot;,\&quot;forbiddenAmbassadorProfit\&quot;:\&quot;true\&quot;}&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:906130,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB replica set--first purchase--1-year * discount--FT first purchase benefit&quot;,&quot;promotionOptionNo&quot;:&quot;19115609882xxxx&quot;,&quot;promotionRuleIdList&quot;:[2091xxxx],&quot;selected&quot;:true,&quot;targetArticleItemCodes&quot;:[]},{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;activityId&quot;:&quot;1018040010xxxxx&quot;,&quot;wanHuaOrderExpireSec&quot;:&quot;604800&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:339799,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB annual discount&quot;,&quot;promotionOptionNo&quot;:&quot;10180400107xxxxx&quot;,&quot;promotionRuleIdList&quot;:[xxxxx],&quot;selected&quot;:false,&quot;targetArticleItemCodes&quot;:[]}]&quot;</p>
+         * <p>&quot;[{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;noUseYouhuiquan&quot;:&quot;true&quot;,&quot;activityId&quot;:&quot;191156098xxxx&quot;,&quot;activityExtraAttr&quot;:&quot;{\&quot;forbiddenCpsProfit\&quot;:\&quot;true\&quot;,\&quot;forbiddenCouponsRestricted\&quot;:\&quot;true\&quot;,\&quot;forbiddenAmbassadorProfit\&quot;:\&quot;true\&quot;}&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:906130,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB Replica Set--First Purchase--1-Year * Discount--ft First Purchase Benefit&quot;,&quot;promotionOptionNo&quot;:&quot;19115609882xxxx&quot;,&quot;promotionRuleIdList&quot;:[2091xxxx],&quot;selected&quot;:true,&quot;targetArticleItemCodes&quot;:[]},{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;activityId&quot;:&quot;1018040010xxxxx&quot;,&quot;wanHuaOrderExpireSec&quot;:&quot;604800&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:339799,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB Annual Discount&quot;,&quot;promotionOptionNo&quot;:&quot;10180400107xxxxx&quot;,&quot;promotionRuleIdList&quot;:[xxxxx],&quot;selected&quot;:false,&quot;targetArticleItemCodes&quot;:[]}]&quot;</p>
          */
         @NameInMap("OptionalPromotions")
         public String optionalPromotions;
@@ -675,7 +675,7 @@ public class DescribePriceResponseBody extends TeaModel {
          * <p>The matched promotion activities.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;finalPromFee&quot;:90xxx,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promType&quot;:&quot;discount&quot;,&quot;promotionId&quot;:2091xxxx,&quot;promotionName&quot;:&quot;New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance&quot;}]&quot;</p>
+         * <p>[{&quot;finalPromFee&quot;:90xxx,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promType&quot;:&quot;discount&quot;,&quot;promotionId&quot;:2091xxxx,&quot;promotionName&quot;:&quot;New users purchasing ApsaraDB for MongoDB Replica Set for 1 year enjoy a * discount, limited to 1 instance&quot;}]&quot;</p>
          */
         @NameInMap("PromDetailList")
         public String promDetailList;

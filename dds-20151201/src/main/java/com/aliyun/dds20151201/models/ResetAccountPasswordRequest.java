@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResetAccountPasswordRequest extends TeaModel {
     /**
-     * <p>The name of the account whose password you want to reset. Set the value to <strong>root</strong>.</p>
+     * <p>The name of the account whose password you want to reset.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class ResetAccountPasswordRequest extends TeaModel {
      * <li>The password must be 8 to 32 characters in length.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about how to handle special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if the connection fails because the username or password in the connection string contains special characters?</a></p>
+     * <p>For information about how to handle special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">How do I resolve the issue where a connection fails because the username or password in the connection string contains special characters?</a></p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -55,7 +55,7 @@ public class ResetAccountPasswordRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The database to which the account belongs.</p>
+     * <p>The name of the database to which the account belongs.</p>
      * <ul>
      * <li>The name cannot contain the following characters: \0, /, , ., space, &quot;, and $.</li>
      * <li>The name cannot be local.</li>

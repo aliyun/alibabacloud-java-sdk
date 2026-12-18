@@ -26,8 +26,8 @@ public class DescribeDBInstanceAttributeRequest extends TeaModel {
     /**
      * <p>Specifies whether the instance is deleted. Valid values: </p>
      * <ul>
-     * <li><strong>false</strong>: The instance is running. Queries information about running instances.</li>
-     * <li><strong>true</strong>: The instance is deleted. Queries information about deleted instances.</li>
+     * <li><strong>false</strong>: The instance is running. Queries the information of running instances.</li>
+     * <li><strong>true</strong>: The instance is deleted. Queries the information of deleted instances.</li>
      * </ul>
      * 
      * <strong>example:</strong>

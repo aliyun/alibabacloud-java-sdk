@@ -7,9 +7,10 @@ public class ModifyAccountDescriptionRequest extends TeaModel {
     /**
      * <p>The description of the account.</p>
      * <ul>
-     * <li>It cannot start with http:// or https://.</li>
-     * <li>It must start with a letter or a Chinese character.</li>
-     * <li>It can contain letters, Chinese characters, underscores (_), hyphens (-), and digits, and must be 2 to 256 characters in length.</li>
+     * <li>It cannot start with http:// or https:// (case-insensitive).</li>
+     * <li>It must start with a Chinese character or an English letter.</li>
+     * <li>It can contain Chinese characters, English letters, underscores (_), hyphens (-), and digits, and must be 2 to 256 characters in length.</li>
+     * <li>Control characters are not allowed.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

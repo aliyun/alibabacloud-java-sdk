@@ -72,6 +72,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-zhengzhou-nebula-1", "mongodb.aliyuncs.com"),
             new TeaPair("eu-west-1-oxs", "mongodb.aliyuncs.com"),
             new TeaPair("rus-west-1-pop", "mongodb.aliyuncs.com"),
+            new TeaPair("cn-zhongwei", "mongodb.cn-zhongwei.aliyuncs.com"),
             new TeaPair("cn-zhengzhou-jva", "mongodb.cn-zhengzhou-jva.aliyuncs.com"),
             new TeaPair("cn-wuhan-lr", "mongodb.cn-wuhan-lr.aliyuncs.com"),
             new TeaPair("cn-nanjing", "mongodb.cn-nanjing.aliyuncs.com"),
@@ -79,8 +80,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-fuzhou", "mongodb.cn-fuzhou.aliyuncs.com"),
             new TeaPair("ap-southeast-6", "mongodb.ap-southeast-6.aliyuncs.com"),
             new TeaPair("ap-southeast-7", "mongodb.ap-southeast-7.aliyuncs.com"),
+            new TeaPair("ap-southeast-8", "mongodb.ap-southeast-8.aliyuncs.com"),
             new TeaPair("us-southeast-1", "mongodb.us-southeast-1.aliyuncs.com"),
             new TeaPair("sa-east-1", "mongodb.sa-east-1.aliyuncs.com"),
+            new TeaPair("eu-west-2", "mongodb.eu-west-2.aliyuncs.com"),
             new TeaPair("na-south-1", "mongodb.na-south-1.aliyuncs.com"),
             new TeaPair("me-central-1", "mongodb.me-central-1.aliyuncs.com"),
             new TeaPair("cn-heyuan-acdr-1", "mongodb.cn-heyuan-acdr-1.aliyuncs.com"),
@@ -646,11 +649,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Supports <strong>cloud disk</strong> and <strong>local disk</strong> instances, and supports <strong>replica set</strong> and <strong>sharded cluster</strong> architectures.</li>
-     * <li>Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.</li>
-     * <li>The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.</li>
-     * <li>The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.</li>
-     * <li>The requirement for Roles depends on the instance architecture: it is <strong>required</strong> for replica set and sharded cluster ConfigServer (cs) accounts. It is <strong>prohibited</strong> for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).</li>
+     * <li>Supports <strong>cloud disk</strong> and <strong>local disk</strong> instances. Architecturally, it supports <strong>replica set</strong> and <strong>sharded cluster</strong> instances.</li>
+     * <li>The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.</li>
+     * <li>The account name cannot be the system-reserved name <code>root</code> (case-insensitive) or start with the reserved prefix <code>__cloud</code>.</li>
+     * <li>The requirement for the <code>Roles</code> parameter depends on the instance architecture: it is <strong>required</strong> for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It <strong>must not be specified</strong> for Shard direct connection (db) accounts of sharded cluster instances. If specified, the <code>InvalidRoles.NotSupported</code> error is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -727,11 +729,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Supports <strong>cloud disk</strong> and <strong>local disk</strong> instances, and supports <strong>replica set</strong> and <strong>sharded cluster</strong> architectures.</li>
-     * <li>Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.</li>
-     * <li>The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.</li>
-     * <li>The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.</li>
-     * <li>The requirement for Roles depends on the instance architecture: it is <strong>required</strong> for replica set and sharded cluster ConfigServer (cs) accounts. It is <strong>prohibited</strong> for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).</li>
+     * <li>Supports <strong>cloud disk</strong> and <strong>local disk</strong> instances. Architecturally, it supports <strong>replica set</strong> and <strong>sharded cluster</strong> instances.</li>
+     * <li>The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.</li>
+     * <li>The account name cannot be the system-reserved name <code>root</code> (case-insensitive) or start with the reserved prefix <code>__cloud</code>.</li>
+     * <li>The requirement for the <code>Roles</code> parameter depends on the instance architecture: it is <strong>required</strong> for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It <strong>must not be specified</strong> for Shard direct connection (db) accounts of sharded cluster instances. If specified, the <code>InvalidRoles.NotSupported</code> error is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2012,8 +2013,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.</p>
+     * <p>Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.</p>
      * 
      * @param request DescribeAccountRolesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2048,8 +2052,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.</p>
+     * <p>Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.</p>
      * 
      * @param request DescribeAccountRolesRequest
      * @return DescribeAccountRolesResponse
@@ -2061,13 +2068,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li>Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account <code>root</code>.</li>
-     * <li>If <code>DBName</code> is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).</li>
-     * </ul>
+     * <p>The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.</p>
+     * <p>Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.</p>
      * 
      * @param request DescribeAccountsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2127,13 +2131,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li>Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account <code>root</code>.</li>
-     * <li>If <code>DBName</code> is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).</li>
-     * </ul>
+     * <p>The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.</p>
+     * <p>Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.</p>
      * 
      * @param request DescribeAccountsRequest
      * @return DescribeAccountsResponse
@@ -3945,7 +3946,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of ApsaraDB for MongoDB instances.</p>
+     * <p>Queries the details of an ApsaraDB for MongoDB instance.</p>
      * 
      * @param request DescribeDBInstanceAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4009,7 +4010,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of ApsaraDB for MongoDB instances.</p>
+     * <p>Queries the details of an ApsaraDB for MongoDB instance.</p>
      * 
      * @param request DescribeDBInstanceAttributeRequest
      * @return DescribeDBInstanceAttributeResponse
@@ -4830,10 +4831,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Read-only API operation with synchronous responses</strong> (not processed asynchronously).</li>
-     * <li>The data source is a direct connection to the instance (<code>listDatabases</code>), and no metadata is persisted. The response includes the system databases <code>admin</code>, <code>local</code>, and <code>config</code>, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.</li>
-     * <li>Supports cloud disk and local disk instances.</li>
-     * <li>If the <code>DBName</code> (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The <code>local</code> database must be filtered out from the drop-down list because the backend prohibits creating accounts in the <code>local</code> database, whereas the <code>admin</code> database can be retained.</li>
+     * <li>The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.</li>
+     * <li>Cloud disk and local disk instances are supported.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4870,10 +4869,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Read-only API operation with synchronous responses</strong> (not processed asynchronously).</li>
-     * <li>The data source is a direct connection to the instance (<code>listDatabases</code>), and no metadata is persisted. The response includes the system databases <code>admin</code>, <code>local</code>, and <code>config</code>, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.</li>
-     * <li>Supports cloud disk and local disk instances.</li>
-     * <li>If the <code>DBName</code> (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The <code>local</code> database must be filtered out from the drop-down list because the backend prohibits creating accounts in the <code>local</code> database, whereas the <code>admin</code> database can be retained.</li>
+     * <li>The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.</li>
+     * <li>Cloud disk and local disk instances are supported.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7656,13 +7653,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <ul>
-     * <li><strong>Asynchronous operation</strong>: Returns <code>RequestId</code> to indicate that the request is accepted.</li>
-     * <li>System account handling: The description of the <code>root</code> account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as <code>__cloud</code> cannot be modified, and the <code>InvalidAccountName.Malformed</code> error is returned.</li>
-     * <li>If the account does not exist or the <code>DBName</code> does not match, the <code>InvalidAccountName.NotFound</code> error is returned.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
      * <p>Modifies the description of an account in a specified ApsaraDB for MongoDB instance.</p>
      * 
@@ -7727,13 +7717,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <ul>
-     * <li><strong>Asynchronous operation</strong>: Returns <code>RequestId</code> to indicate that the request is accepted.</li>
-     * <li>System account handling: The description of the <code>root</code> account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as <code>__cloud</code> cannot be modified, and the <code>InvalidAccountName.Malformed</code> error is returned.</li>
-     * <li>If the account does not exist or the <code>DBName</code> does not match, the <code>InvalidAccountName.NotFound</code> error is returned.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
      * <p>Modifies the description of an account in a specified ApsaraDB for MongoDB instance.</p>
      * 
@@ -8271,7 +8254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.</p>
+     * <p>Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the backup policy of a MongoDB instance.</p>
@@ -8402,7 +8385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.</p>
+     * <p>Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the backup policy of a MongoDB instance.</p>
@@ -9941,13 +9924,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
      * <blockquote>
-     * <p>This operation is applicable only to sharded cluster instances.</p>
+     * <p>This operation applies only to sharded cluster instances.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
+     * <p>Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
      * 
      * @param request ModifyNodeSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10067,13 +10050,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
      * <blockquote>
-     * <p>This operation is applicable only to sharded cluster instances.</p>
+     * <p>This operation applies only to sharded cluster instances.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
+     * <p>Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
      * 
      * @param request ModifyNodeSpecRequest
      * @return ModifyNodeSpecResponse
@@ -10378,11 +10361,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.</p>
+     * <p>For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.</p>
+     * <p>Modifies the ECS security groups associated with a MongoDB instance.</p>
      * 
      * @param request ModifySecurityGroupConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10435,11 +10418,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.</p>
+     * <p>For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.</p>
+     * <p>Modifies the ECS security groups associated with a MongoDB instance.</p>
      * 
      * @param request ModifySecurityGroupConfigurationRequest
      * @return ModifySecurityGroupConfigurationResponse
@@ -10934,16 +10917,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <ul>
-     * <li><strong>Asynchronous operation</strong>: Returns a <code>RequestId</code> to indicate that the request is accepted.</li>
-     * <li>The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the <code>DBName</code> does not match the actual database where the account resides, <code>InvalidAccountName.NotFound</code> is returned.</li>
-     * <li>System account handling: The password of the <code>root</code> account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the <code>root</code> account or accounts with the <code>__cloud</code> prefix are rejected, and <code>IncorrectDBInstanceAccountMode</code> is returned.</li>
-     * <li>For sharded cluster instances, <code>CharacterType</code> is <strong>required</strong> and must be set to <code>db</code> or <code>cs</code>. If you set this parameter to <code>normal</code> or leave it empty, <code>InvalidCharacterType</code> is returned.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
-     * <p>Resets the password of a database account in an ApsaraDB for MongoDB instance.</p>
+     * <p>Resets the password of a database account in a MongoDB instance.</p>
      * 
      * @param request ResetAccountPasswordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11006,16 +10981,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <ul>
-     * <li><strong>Asynchronous operation</strong>: Returns a <code>RequestId</code> to indicate that the request is accepted.</li>
-     * <li>The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the <code>DBName</code> does not match the actual database where the account resides, <code>InvalidAccountName.NotFound</code> is returned.</li>
-     * <li>System account handling: The password of the <code>root</code> account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the <code>root</code> account or accounts with the <code>__cloud</code> prefix are rejected, and <code>IncorrectDBInstanceAccountMode</code> is returned.</li>
-     * <li>For sharded cluster instances, <code>CharacterType</code> is <strong>required</strong> and must be set to <code>db</code> or <code>cs</code>. If you set this parameter to <code>normal</code> or leave it empty, <code>InvalidCharacterType</code> is returned.</li>
-     * </ul>
-     * 
      * <b>summary</b> : 
-     * <p>Resets the password of a database account in an ApsaraDB for MongoDB instance.</p>
+     * <p>Resets the password of a database account in a MongoDB instance.</p>
      * 
      * @param request ResetAccountPasswordRequest
      * @return ResetAccountPasswordResponse

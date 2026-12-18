@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class ModifySecurityGroupConfigurationRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The ID of the instance. You can modify the security group configuration only when the instance is in the <code>Running</code> state. Before invoking this operation, you can invoke <strong>DescribeDBInstanceAttribute</strong> to query the instance status <strong>DBInstanceStatus</strong>.</p>
+     * <p>If the query result is <code>Running</code> but the modification still returns <code>OperationDenied.DBInstanceStatus</code>, check whether the instance is being migrated, restarted, or undergoing a configuration change. Wait for Related operations to complete, query the instance status again, and then retry.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,10 +31,8 @@ public class ModifySecurityGroupConfigurationRequest extends TeaModel {
      * <p>The ID of the ECS security group.</p>
      * <blockquote>
      * <ul>
-     * <li><p>You can bind up to 10 ECS security groups to an ApsaraDB for MongoDB instance.</p>
-     * </li>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/25556.html">DescribeSecurityGroup</a> operation of ECS to query the security groups in the specified region.</p>
-     * </li>
+     * <li>You can associate up to 10 ECS security groups with a single instance.</li>
+     * <li>You can call the ECS <a href="https://help.aliyun.com/document_detail/25556.html">DescribeSecurityGroup</a> operation to query the security group IDs in the target region.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
