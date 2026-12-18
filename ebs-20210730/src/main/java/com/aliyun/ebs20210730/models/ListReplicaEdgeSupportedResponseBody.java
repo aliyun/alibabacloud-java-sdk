@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListReplicaEdgeSupportedResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of entries per page for a paged query.</p>
      * <p>Valid values: 1 to 500.</p>
      * <p>Default value: 10.</p>
      * 
@@ -16,7 +16,7 @@ public class ListReplicaEdgeSupportedResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to start the next query. If NextToken is empty, no more results are available.</p>
+     * <p>The token for the next query. An empty NextToken indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>e71d8a535bd9c****</p>
@@ -34,7 +34,7 @@ public class ListReplicaEdgeSupportedResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The set of region information.</p>
+     * <p>The collection of region information.</p>
      */
     @NameInMap("SupportedRegions")
     public java.util.List<ListReplicaEdgeSupportedResponseBodySupportedRegions> supportedRegions;
@@ -78,7 +78,7 @@ public class ListReplicaEdgeSupportedResponseBody extends TeaModel {
 
     public static class ListReplicaEdgeSupportedResponseBodySupportedRegionsZones extends TeaModel {
         /**
-         * <p>Indicates whether replication time control is supported.</p>
+         * <p>Specifies whether replication time control (RTC) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -129,7 +129,7 @@ public class ListReplicaEdgeSupportedResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The set of zone information.</p>
+         * <p>The collection of zone information.</p>
          */
         @NameInMap("Zones")
         public java.util.List<ListReplicaEdgeSupportedResponseBodySupportedRegionsZones> zones;

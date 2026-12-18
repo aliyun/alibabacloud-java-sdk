@@ -11,7 +11,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
     public DescribeDedicatedBlockStorageClusterDisksResponseBodyDisks disks;
 
     /**
-     * <p>The pagination token returned in this call.</p>
+     * <p>The query token returned by the current call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2</p>
@@ -101,7 +101,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
 
     public static class DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk extends TeaModel {
         /**
-         * <p>The time when the cloud disk was last attached. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddThh:mmZ format. The time is displayed in UTC.</p>
+         * <p>The time when the cloud disk was last attached. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in UTC+0. Format: yyyy-MM-ddThh:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-07T06:08:56Z</p>
@@ -110,7 +110,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String attachedTime;
 
         /**
-         * <p>This parameter is in invitational preview and is not publicly available.</p>
+         * <p>This parameter is in invitational preview and is not available.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -119,10 +119,10 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String bdfId;
 
         /**
-         * <p>Indicates whether the burst (performance burst) feature is enabled. Valid values:</p>
+         * <p>Specifies whether to enable the burst feature. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li>true: enabled</li>
+         * <li>false: disabled</li>
          * </ul>
          * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
@@ -133,7 +133,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public Boolean burstingEnabled;
 
         /**
-         * <p>The category of the cloud disk or local disk is cloud_essd, which indicates an ESSD.</p>
+         * <p>The category of the cloud disk or local disk. A value of cloud_essd indicates an ESSD cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_essd</p>
@@ -142,12 +142,12 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String category;
 
         /**
-         * <p>Indicates whether automatic snapshots are deleted when the cloud disk is released. Valid values:</p>
+         * <p>Specifies whether to delete automatic snapshots when the cloud disk is released. Valid values:</p>
          * <ul>
-         * <li>true: Automatic snapshots are deleted when the cloud disk is released.</li>
-         * <li>false: Automatic snapshots are retained when the cloud disk is released.</li>
+         * <li>true: deletes the snapshots of the cloud disk</li>
+         * <li>false: retains the snapshots of the cloud disk</li>
          * </ul>
-         * <p>Snapshots created by calling <a href="https://help.aliyun.com/document_detail/25524.html">CreateSnapshot</a> or by using the console are not affected by this parameter and are always retained.</p>
+         * <p>Snapshots created by calling the <a href="https://help.aliyun.com/document_detail/25524.html">CreateSnapshot</a> operation or in the console are not affected by this parameter and are always retained.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -156,10 +156,10 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public Boolean deleteAutoSnapshot;
 
         /**
-         * <p>Indicates whether the cloud disk is released when the instance is released. Valid values:</p>
+         * <p>Specifies whether to release the cloud disk when the instance is released. Valid values:</p>
          * <ul>
-         * <li>true: The cloud disk is released when the instance is released.</li>
-         * <li>false: The cloud disk is retained when the instance is released.</li>
+         * <li>true: releases the cloud disk when the instance is released</li>
+         * <li>false: retains the cloud disk when the instance is released</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public Boolean deleteWithInstance;
 
         /**
-         * <p>The cloud disk description.</p>
+         * <p>The description of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>testDescription</p>
@@ -178,7 +178,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String description;
 
         /**
-         * <p>The time when the cloud disk was last detached.</p>
+         * <p>The time when the cloud disk was last detached. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in UTC+0. Format: yyyy-MM-ddTHH:mm:ssZ. Example: 2021-06-07T21:01:22Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-07T21:01:22Z</p>
@@ -187,15 +187,15 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String detachedTime;
 
         /**
-         * <p>The device name of the instance to which the cloud disk is attached, such as /dev/xvdb. Note the following items:</p>
+         * <p>The device name of the instance to which the cloud disk is attached, such as /dev/xvdb. Take note of the following items:</p>
          * <ul>
-         * <li><p>This parameter has a value only when the <code>Status</code> parameter is set to <code>In_use</code>. This parameter is empty in other states.</p>
+         * <li><p>This parameter has a value only when the <code>Status</code> parameter is set to <code>In_use</code>. Otherwise, it is empty.</p>
          * </li>
-         * <li><p>For cloud disks with the multi-attach feature enabled, this value is always empty. You can view all attachment information of the cloud disk from the returned <code>Attachment</code> list.</p>
+         * <li><p>For a cloud disk with the multi-attach feature enabled, this value is always empty. You can view all attachment information of the cloud disk from the list of returned <code>Attachment</code> objects.</p>
          * </li>
          * </ul>
          * <blockquote>
-         * <p>This parameter will be deprecated. To ensure code compatibility, do not use this parameter.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated. To improve code compatibility, do not use this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -207,8 +207,8 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         /**
          * <p>The billing method of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>PrePaid: subscription.</li>
-         * <li>PostPaid: pay-as-you-go.</li>
+         * <li>PrePaid: subscription</li>
+         * <li>PostPaid: pay-as-you-go</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,7 +218,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String diskChargeType;
 
         /**
-         * <p>The cloud disk ID.</p>
+         * <p>The ID of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>d-bp67acfmxazb4p****</p>
@@ -227,7 +227,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String diskId;
 
         /**
-         * <p>The cloud disk name.</p>
+         * <p>The name of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>testDiskName</p>
@@ -238,7 +238,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         /**
          * <p>Indicates whether the automatic snapshot policy feature is enabled for the cloud disk.</p>
          * <blockquote>
-         * <p>This parameter is deprecated. After a cloud disk is created, the automatic snapshot policy feature is enabled by default. You only need to associate an automatic snapshot policy with the cloud disk.</p>
+         * <p><strong>[Deprecated]</strong> The automatic snapshot policy feature is enabled by default for created cloud disks. You only need to apply an automatic snapshot policy to the cloud disk to use it normally.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -257,7 +257,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public Boolean encrypted;
 
         /**
-         * <p>The maximum number of read/write (I/O) operations per second. Unit: operations/s.</p>
+         * <p>The maximum number of read and write (I/O) operations per second. Unit: operations per second.</p>
          * 
          * <strong>example:</strong>
          * <p>4000</p>
@@ -266,7 +266,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public Long IOPS;
 
         /**
-         * <p>The ID of the image used to create the ECS instance. This parameter has a value only for cloud disks created from an image. Otherwise, this value is empty. This value remains unchanged throughout the lifecycle of the cloud disk.</p>
+         * <p>The ID of the image used to create the ECS instance. This parameter has a value only for cloud disks created from images. Otherwise, it is empty. This value remains unchanged throughout the lifecycle of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>m-bp13aqm171qynt3u***</p>
@@ -275,11 +275,11 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String imageId;
 
         /**
-         * <p>The instance ID of the instance to which the cloud disk is mounted. Note the following items:</p>
+         * <p>The ID of the instance to which the cloud disk is attached. Take note of the following items:</p>
          * <ul>
-         * <li><p>This parameter has a value only when the <code>Status</code> parameter is set to <code>In_use</code>. This parameter is empty in other states.</p>
+         * <li><p>This parameter has a value only when the <code>Status</code> parameter is set to <code>In_use</code>. Otherwise, it is empty.</p>
          * </li>
-         * <li><p>For cloud disks with the multi-attach attribute enabled, this value is always empty. You can view all mount information of the cloud disk from the returned <code>Attachment</code> list.</p>
+         * <li><p>For a cloud disk with the multi-attach attribute enabled, this value is always empty. You can view all attachment information of the cloud disk from the list of returned <code>Attachment</code> objects.</p>
          * </li>
          * </ul>
          * 
@@ -290,7 +290,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String instanceId;
 
         /**
-         * <p>The KMS key ID used by the cloud disk.</p>
+         * <p>The ID of the KMS key used by the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -317,12 +317,12 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String multiAttach;
 
         /**
-         * <p>The performance level of the ESSD. Valid values:</p>
+         * <p>The performance level of the ESSD cloud disk. Valid values:</p>
          * <ul>
-         * <li>PL0: a maximum of 10,000 random read/write IOPS per cloud disk.</li>
-         * <li>PL1: a maximum of 50,000 random read/write IOPS per cloud disk.</li>
-         * <li>PL2: a maximum of 100,000 random read/write IOPS per cloud disk.</li>
-         * <li>PL3: a maximum of 1,000,000 random read/write IOPS per cloud disk.</li>
+         * <li>PL0: up to 10,000 random read/write IOPS per disk</li>
+         * <li>PL1: up to 50,000 random read/write IOPS per disk</li>
+         * <li>PL2: up to 100,000 random read/write IOPS per disk</li>
+         * <li>PL3: up to 1,000,000 random read/write IOPS per disk</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -332,7 +332,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String performanceLevel;
 
         /**
-         * <p>Indicates whether the cloud disk is removable.</p>
+         * <p>Indicates whether the cloud disk is detachable.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -341,7 +341,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public Boolean portable;
 
         /**
-         * <p>The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.</p>
+         * <p>The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.</p>
          * <p>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</p>
          * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
@@ -361,7 +361,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String regionId;
 
         /**
-         * <p>The cloud disk size. Unit: GiB.</p>
+         * <p>The size of the cloud disk. Unit: GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -371,7 +371,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
 
         /**
          * <p>The ID of the snapshot used to create the cloud disk.</p>
-         * <p>If no snapshot was specified when the cloud disk was created, this value is empty. This value remains unchanged throughout the lifecycle of the cloud disk.</p>
+         * <p>If no snapshot is specified when the cloud disk is created, this parameter is empty. This value remains unchanged throughout the lifecycle of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>s-bp67acfmxazb4p****</p>
@@ -380,14 +380,14 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String sourceSnapshotId;
 
         /**
-         * <p>The cloud disk status. For more information, see <a href="https://help.aliyun.com/document_detail/25689.html">Cloud disk status</a>. Valid values:</p>
+         * <p>The status of the cloud disk. For more information, see <a href="https://help.aliyun.com/document_detail/25689.html">Cloud disk status</a>. Valid values:</p>
          * <ul>
-         * <li>In_use.</li>
-         * <li>Available.</li>
-         * <li>Attaching.</li>
-         * <li>Detaching.</li>
-         * <li>Creating.</li>
-         * <li>ReIniting.</li>
+         * <li>In_use</li>
+         * <li>Available</li>
+         * <li>Attaching</li>
+         * <li>Detaching</li>
+         * <li>Creating</li>
+         * <li>ReIniting</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -397,7 +397,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String status;
 
         /**
-         * <p>The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk belongs to a public cloud block storage cluster, this value is empty.</p>
+         * <p>The ID of the dedicated block storage cluster to which the cloud disk belongs. If your cloud disk is in a public cloud block storage cluster, this value is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -406,7 +406,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public String storageClusterId;
 
         /**
-         * <p>The storage set ID.</p>
+         * <p>The ID of the storage set.</p>
          * 
          * <strong>example:</strong>
          * <p>ss-i-bp1j4i2jdf3owlhe****</p>
@@ -430,7 +430,7 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         public java.util.List<DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDiskTags> tags;
 
         /**
-         * <p>The amount of data that can be transferred per unit of time. Unit: MB/s.</p>
+         * <p>The amount of data successfully transferred per unit of time. Unit: MB/s.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -441,8 +441,8 @@ public class DescribeDedicatedBlockStorageClusterDisksResponseBody extends TeaMo
         /**
          * <p>The type of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>system: system cloud disk.</li>
-         * <li>data: data cloud disk.</li>
+         * <li>system: system cloud disk</li>
+         * <li>data: data cloud disk</li>
          * </ul>
          * 
          * <strong>example:</strong>

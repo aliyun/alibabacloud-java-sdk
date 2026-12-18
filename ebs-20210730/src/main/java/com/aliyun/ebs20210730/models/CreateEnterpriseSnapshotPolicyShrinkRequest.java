@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     /**
-     * <p>Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -23,23 +23,23 @@ public class CreateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>A snapshot policy for demonstration</p>
      */
     @NameInMap("Desc")
     public String desc;
 
     /**
-     * <p>The Policy Name.</p>
+     * <p>The policy name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xx</p>
+     * <p>demo-snapshot-policy</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,10 @@ public class CreateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>rg-abcdefg1hijklmn</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
@@ -78,7 +78,7 @@ public class CreateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     public String specialRetainRulesShrink;
 
     /**
-     * <p>The status. Valid values:</p>
+     * <p>The state. Valid values:</p>
      * <ul>
      * <li>DISABLED</li>
      * <li>ENABLED</li>
@@ -97,7 +97,7 @@ public class CreateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     public String storageRuleShrink;
 
     /**
-     * <p>The tag key-value pairs. Valid values of n: 1 to 20.</p>
+     * <p>The tag key-value pairs. Valid values of N: 1 to 20.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateEnterpriseSnapshotPolicyShrinkRequestTag> tag;

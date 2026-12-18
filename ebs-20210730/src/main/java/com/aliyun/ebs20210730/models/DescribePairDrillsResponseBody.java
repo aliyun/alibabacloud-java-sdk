@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribePairDrillsResponseBody extends TeaModel {
     /**
-     * <p>The information of disaster recovery drills that were performed on the replication pair.</p>
+     * <p>The collection of information about disaster recovery drills for the replication pair.</p>
      */
     @NameInMap("Drills")
     public java.util.List<DescribePairDrillsResponseBodyDrills> drills;
 
     /**
-     * <p>A pagination token. It can be used in the next request to retrieve a new page of results.</p>
+     * <p>The query token returned by the current call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -20,7 +20,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number.</p>
+     * <p>The page number for paged queries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of records per page for paged queries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -47,7 +47,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries returned for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -110,7 +110,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
 
     public static class DescribePairDrillsResponseBodyDrills extends TeaModel {
         /**
-         * <p>The ID of the drill disk.</p>
+         * <p>The drill disk ID.</p>
          * 
          * <strong>example:</strong>
          * <p>d-xxx</p>
@@ -119,15 +119,15 @@ public class DescribePairDrillsResponseBody extends TeaModel {
         public String drillDiskId;
 
         /**
-         * <p>The status of the drill disk. Valid values:</p>
+         * <p>The drill disk status. Valid values:</p>
          * <ul>
-         * <li>created</li>
-         * <li>deleted</li>
-         * <li>creating</li>
-         * <li>deleting</li>
+         * <li>created: The disk was created.</li>
+         * <li>deleted: The disk was deleted.</li>
+         * <li>creating: The disk is being created.</li>
+         * <li>deleting: The disk is being deleted.</li>
          * </ul>
          * <blockquote>
-         * <p> This parameter can also display error code details if your drill disk fails to be created or deleted.</p>
+         * <p>In addition to the drill disk status, the error code details for disk creation or deletion failures can also be displayed.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
         public String drillDiskStatus;
 
         /**
-         * <p>The ID of the drill.</p>
+         * <p>The drill ID.</p>
          * 
          * <strong>example:</strong>
          * <p>drill-xxx</p>
@@ -146,7 +146,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
         public String drillId;
 
         /**
-         * <p>The recovery point of the drill. The value of this parameter is a timestamp. Unit: seconds.</p>
+         * <p>The recovery point for the drill. The value of this parameter is a timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1690855931</p>
@@ -155,7 +155,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
         public Long recoverPoint;
 
         /**
-         * <p>The beginning time of the drill. The value of this parameter is a timestamp. Unit: seconds.</p>
+         * <p>The start time of the drill. The value of this parameter is a timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1690855888</p>
@@ -164,13 +164,13 @@ public class DescribePairDrillsResponseBody extends TeaModel {
         public Long startAt;
 
         /**
-         * <p>The status of the drill. Valid values:</p>
+         * <p>The drill status. Valid values:</p>
          * <ul>
-         * <li>execute_failed</li>
-         * <li>executed</li>
-         * <li>executing</li>
-         * <li>clear_failed</li>
-         * <li>clearing</li>
+         * <li>execute_failed: The execution failed.</li>
+         * <li>executed: The drill was executed.</li>
+         * <li>executing: The drill is being executed.</li>
+         * <li>clear_failed: The cleanup failed.</li>
+         * <li>clearing: The cleanup is in progress.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -180,7 +180,7 @@ public class DescribePairDrillsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The error message that was displayed if the drill failed to be executed.</p>
+         * <p>The error message for a task execution failure.</p>
          * 
          * <strong>example:</strong>
          * <p>PAIR_SYNCPOINT_NOT_FOUND</p>

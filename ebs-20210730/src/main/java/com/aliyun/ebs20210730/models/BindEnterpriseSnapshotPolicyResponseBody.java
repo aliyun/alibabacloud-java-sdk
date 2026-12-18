@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class BindEnterpriseSnapshotPolicyResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>EF4CA176-3358-5B74-B317-B1908B4B1F7D</p>
+     * <p>D763F3A9-EB16-5E85-BFD5-AA9E07D18CB9</p>
      */
     @NameInMap("RequestId")
     public String requestId;

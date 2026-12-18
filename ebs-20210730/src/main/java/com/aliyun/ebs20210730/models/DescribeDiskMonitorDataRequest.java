@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDiskMonitorDataRequest extends TeaModel {
     /**
-     * <p>The ID of the disk.</p>
+     * <p>The cloud disk ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,8 @@ public class DescribeDiskMonitorDataRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>The end of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The end time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.
+     * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +26,7 @@ public class DescribeDiskMonitorDataRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The interval at which the near real-time monitoring data is collected. Unit: seconds. Valid values:</p>
+     * <p>The time interval to query the second-level monitoring data of the cloud disk. Unit: seconds. Valid values:</p>
      * <ul>
      * <li>5</li>
      * <li>60</li>
@@ -39,7 +40,7 @@ public class DescribeDiskMonitorDataRequest extends TeaModel {
     public Long period;
 
     /**
-     * <p>The region ID of the disk.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +50,8 @@ public class DescribeDiskMonitorDataRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The beginning of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The start time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.
+     * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,10 +61,10 @@ public class DescribeDiskMonitorDataRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The type of the monitoring data. Valid values:</p>
+     * <p>The type of cloud disk monitoring data. Valid values:</p>
      * <ul>
-     * <li>basic: baseline performance data.</li>
-     * <li>pro: burst performance data, such as burst I/O operations.</li>
+     * <li>basic: basic performance data</li>
+     * <li>pro: burst I/O data</li>
      * </ul>
      * 
      * <strong>example:</strong>

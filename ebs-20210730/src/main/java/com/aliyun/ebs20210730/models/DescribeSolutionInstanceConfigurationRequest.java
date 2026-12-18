@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSolutionInstanceConfigurationRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>Ensures the idempotence of the request. You can generate the value on the client side and ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -14,7 +14,7 @@ public class DescribeSolutionInstanceConfigurationRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The parameters.</p>
+     * <p>The configuration query parameters.</p>
      */
     @NameInMap("Parameters")
     public java.util.List<DescribeSolutionInstanceConfigurationRequestParameters> parameters;
@@ -30,7 +30,7 @@ public class DescribeSolutionInstanceConfigurationRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the solution.</p>
+     * <p>The Solutions ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,24 +78,27 @@ public class DescribeSolutionInstanceConfigurationRequest extends TeaModel {
 
     public static class DescribeSolutionInstanceConfigurationRequestParameters extends TeaModel {
         /**
-         * <p>The key of the parameter.</p>
+         * <p>The name of the parameter defined in the template.</p>
+         * <blockquote>
+         * <p>Parameters is optional. If Parameters is specified, ParameterKey is required.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>dataDiskType</p>
          */
         @NameInMap("ParameterKey")
         public String parameterKey;
 
         /**
-         * <p>The value of the parameter.</p>
+         * <p>The value of the parameter defined in the template.</p>
          * <blockquote>
-         * <p>The Parameters parameter is optional. If you specify Parameters, you must specify ParameterValue.</p>
+         * <p>Parameters is optional. If Parameters is specified, ParameterValue is required.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>cloud_essd</p>
          */
         @NameInMap("ParameterValue")
         public String parameterValue;

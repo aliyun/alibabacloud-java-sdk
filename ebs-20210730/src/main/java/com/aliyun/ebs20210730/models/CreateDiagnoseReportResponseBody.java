@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDiagnoseReportResponseBody extends TeaModel {
     /**
-     * <p>The report ID.</p>
+     * <p>The diagnostic report ID, which is the unique identifier of the resource diagnostic report.</p>
      * 
      * <strong>example:</strong>
      * <p>report-qe2s****</p>

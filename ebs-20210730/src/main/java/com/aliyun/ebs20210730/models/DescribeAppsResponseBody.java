@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAppsResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The detailed reasons for access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -38,12 +38,10 @@ public class DescribeAppsResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace the %s variable in the ErrMessage error message.</p>
+     * <p>The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>Custom error occurred</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
@@ -76,7 +74,7 @@ public class DescribeAppsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -231,7 +229,7 @@ public class DescribeAppsResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The application name. This parameter takes effect only when ReportType is set to present.</p>
+         * <p>The application name. This parameter is optional and takes effect only when ReportType is set to present.</p>
          * 
          * <strong>example:</strong>
          * <p>app1</p>
@@ -240,7 +238,7 @@ public class DescribeAppsResponseBody extends TeaModel {
         public String appName;
 
         /**
-         * <p>The tags contained in the user application.</p>
+         * <p>The tags associated with the application.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -261,13 +259,13 @@ public class DescribeAppsResponseBody extends TeaModel {
          * <p>The event description.</p>
          * 
          * <strong>example:</strong>
-         * <p>This app is used to collect cloud disk usage statistics across the network</p>
+         * <p>This application is used to collect statistics on the overall cloud disk usage</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>Indicates whether delivery to EventBridge is enabled.</p>
+         * <p>Specifies whether to deliver events to EventBridge.</p>
          */
         @NameInMap("EventBridgeSendEnabled")
         public Boolean eventBridgeSendEnabled;
@@ -276,19 +274,19 @@ public class DescribeAppsResponseBody extends TeaModel {
          * <p>The modification time in UTC.</p>
          * 
          * <strong>example:</strong>
-         * <p>2025-11-14T02:11:32Z</p>
+         * <p>1796028600290</p>
          */
         @NameInMap("ModifyTime")
         public Long modifyTime;
 
         /**
-         * <p>Indicates whether delivery to CloudMonitor is enabled.</p>
+         * <p>Specifies whether to deliver metrics to CloudMonitor.</p>
          */
         @NameInMap("MonitorSendEnabled")
         public Boolean monitorSendEnabled;
 
         /**
-         * <p>Indicates whether report sending is enabled.</p>
+         * <p>Specifies whether to send reports.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -297,7 +295,7 @@ public class DescribeAppsResponseBody extends TeaModel {
         public Boolean reportSendEnabled;
 
         /**
-         * <p>Indicates whether delivery to Simple Log Service (SLS) is enabled.</p>
+         * <p>Specifies whether to deliver logs to Simple Log Service.</p>
          */
         @NameInMap("SlsSendEnabled")
         public Boolean slsSendEnabled;
@@ -314,8 +312,8 @@ public class DescribeAppsResponseBody extends TeaModel {
         /**
          * <p>The subscription status. Valid values:</p>
          * <ul>
-         * <li>Subscribe: subscribed.</li>
-         * <li>UnSubscribe: not subscribed.</li>
+         * <li>Subscribe: Subscribed.</li>
+         * <li>UnSubscribe: Unsubscribed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

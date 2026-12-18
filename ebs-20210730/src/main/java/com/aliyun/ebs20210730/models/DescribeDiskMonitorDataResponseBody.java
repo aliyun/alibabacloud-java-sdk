@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDiskMonitorDataResponseBody extends TeaModel {
     /**
-     * <p>The near real-time monitoring data of the disk.</p>
+     * <p>The collection of second-level monitoring data for the cloud disk.</p>
      */
     @NameInMap("MonitorData")
     public java.util.List<DescribeDiskMonitorDataResponseBodyMonitorData> monitorData;
@@ -59,16 +59,16 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
 
     public static class DescribeDiskMonitorDataResponseBodyMonitorData extends TeaModel {
         /**
-         * <p>The percentage of BPS.</p>
+         * <p>The bandwidth usage percentage of the cloud disk. Unit: %.</p>
          * 
          * <strong>example:</strong>
-         * <p>80(%)</p>
+         * <p>80</p>
          */
         @NameInMap("BPSPercent")
         public Long BPSPercent;
 
         /**
-         * <p>The number of burst I/O operations.</p>
+         * <p>The number of burst I/O operations for the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -77,7 +77,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long burstIOCount;
 
         /**
-         * <p>The ID of the disk.</p>
+         * <p>The cloud disk ID.</p>
          * 
          * <strong>example:</strong>
          * <p>d-bp1bq5g3dxxo1x4o****</p>
@@ -86,16 +86,16 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public String diskId;
 
         /**
-         * <p>The percentage of IOPS.</p>
+         * <p>The IOPS usage percentage of the cloud disk. Unit: %.</p>
          * 
          * <strong>example:</strong>
-         * <p>80(%)</p>
+         * <p>80</p>
          */
         @NameInMap("IOPSPercent")
         public Long IOPSPercent;
 
         /**
-         * <p>The read bandwidth of the disk. Unit: MByte/s.</p>
+         * <p>The read bandwidth of the cloud disk. Unit: MBps.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -104,7 +104,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long readBPS;
 
         /**
-         * <p>Read IO block size. Unit: Bytes</p>
+         * <p>The read I/O block size. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>4096</p>
@@ -113,7 +113,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long readBlockSize;
 
         /**
-         * <p>The maximum number of read IOPS.</p>
+         * <p>The maximum number of read operations per second. Unit: operations/s.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -122,7 +122,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long readIOPS;
 
         /**
-         * <p>Read IO latency. Unit:  microsecond</p>
+         * <p>The read latency. Unit: microseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -131,7 +131,8 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long readLatency;
 
         /**
-         * <p>The timestamp that is used to query the near real-time monitoring data of the disk. The time follows the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time is displayed in UTC.</p>
+         * <p>The timestamp of the second-level monitoring data for the cloud disk. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format.
+         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
          * 
          * <strong>example:</strong>
          * <p>2022-06-01T08:00:00Z</p>
@@ -140,7 +141,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public String timestamp;
 
         /**
-         * <p>The write bandwidth of the disk. Unit: MByte/s.</p>
+         * <p>The write bandwidth of the cloud disk. Unit: MBps.</p>
          * 
          * <strong>example:</strong>
          * <p>204</p>
@@ -149,7 +150,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long writeBPS;
 
         /**
-         * <p>Write IO block size. Unit: Bytes</p>
+         * <p>The write I/O block size. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>4096</p>
@@ -158,7 +159,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long writeBlockSize;
 
         /**
-         * <p>The maximum number of write IOPS.</p>
+         * <p>The maximum number of write operations per second. Unit: operations/s.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -167,7 +168,7 @@ public class DescribeDiskMonitorDataResponseBody extends TeaModel {
         public Long writeIOPS;
 
         /**
-         * <p>Write IO latency. Unit: microsecond</p>
+         * <p>The write latency. Unit: microseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

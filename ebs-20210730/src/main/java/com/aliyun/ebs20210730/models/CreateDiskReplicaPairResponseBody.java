@@ -14,7 +14,7 @@ public class CreateDiskReplicaPairResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The ID of the replication pair.</p>
+     * <p>The ID of the asynchronous replication relationship.</p>
      * 
      * <strong>example:</strong>
      * <p>pair-cn-dsa****</p>

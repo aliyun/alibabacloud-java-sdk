@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSolutionInstanceConfigurationResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The result set.</p>
      */
     @NameInMap("Data")
     public java.util.List<java.util.Map<String, ?>> data;

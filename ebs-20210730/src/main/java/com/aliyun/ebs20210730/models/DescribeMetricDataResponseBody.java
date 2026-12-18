@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeMetricDataResponseBody extends TeaModel {
     /**
-     * <p>A collection of monitoring data for the disk.</p>
+     * <p>The collection of monitoring data for cloud disks.</p>
      */
     @NameInMap("DataList")
     public java.util.List<DescribeMetricDataResponseBodyDataList> dataList;
@@ -20,7 +20,7 @@ public class DescribeMetricDataResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of data entries returned.</p>
+     * <p>The total number of queried data records.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribeMetricDataResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p>A list of warning messages.</p>
+     * <p>The list of warning messages.</p>
      */
     @NameInMap("Warnings")
     public java.util.List<String> warnings;
@@ -73,7 +73,7 @@ public class DescribeMetricDataResponseBody extends TeaModel {
 
     public static class DescribeMetricDataResponseBodyDataList extends TeaModel {
         /**
-         * <p>A list of monitoring data. The list contains a series of consecutive second-level timestamps and the corresponding metric values.</p>
+         * <p>The list of monitoring data, which consists of a series of consecutive second-level timestamps and the corresponding metric values at the queried time.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;1699258861&quot;: 1,&quot;1699259461&quot;: 0}</p>

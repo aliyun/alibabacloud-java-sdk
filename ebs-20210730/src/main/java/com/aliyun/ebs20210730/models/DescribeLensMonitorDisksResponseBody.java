@@ -11,7 +11,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
     public java.util.List<DescribeLensMonitorDisksResponseBodyDiskInfos> diskInfos;
 
     /**
-     * <p>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</p>
+     * <p>The pagination token. Set the value to the NextToken value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -20,7 +20,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID. A request ID is returned regardless of whether the API call succeeds.</p>
+     * <p>The request ID. This ID is returned regardless of whether the API call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3****</p>
@@ -118,7 +118,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
 
     public static class DescribeLensMonitorDisksResponseBodyDiskInfos extends TeaModel {
         /**
-         * <p>The maximum data throughput for read/write (I/O) operations per second. Unit: MB/s.</p>
+         * <p>The maximum throughput for read and write operations. Unit: MB/s.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -127,12 +127,12 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public Integer bps;
 
         /**
-         * <p>Indicates whether burst (performance bursting) is enabled. Valid values:</p>
+         * <p>Specifies whether the burst feature is enabled. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
-         * <p>This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disk</a>.</p>
+         * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -141,14 +141,14 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public Boolean burstingEnabled;
 
         /**
-         * <p>The cloud disk type. Valid values:</p>
+         * <p>The cloud disk category. Valid values:</p>
          * <ul>
-         * <li>cloud: basic cloud disk.</li>
-         * <li>cloud_efficiency: ultra cloud disk.</li>
-         * <li>cloud_ssd: standard SSD.</li>
-         * <li>cloud_essd: Enterprise SSD (ESSD).</li>
-         * <li>cloud_auto: ESSD AutoPL cloud disk.</li>
-         * <li>cloud_essd_entry: ESSD Entry disk.</li>
+         * <li>cloud: Basic cloud disk.</li>
+         * <li>cloud_efficiency: Ultra disk.</li>
+         * <li>cloud_ssd: Standard SSD.</li>
+         * <li>cloud_essd: ESSD.</li>
+         * <li>cloud_auto: ESSD AutoPL.</li>
+         * <li>cloud_essd_entry: ESSD Entry.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -178,8 +178,8 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         /**
          * <p>The cloud disk status. Valid values:</p>
          * <ul>
-         * <li>Available: in use.</li>
-         * <li>Deleted: deleted.</li>
+         * <li>Available: In use.</li>
+         * <li>Deleted: Deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -191,8 +191,8 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         /**
          * <p>The cloud disk type. Valid values:</p>
          * <ul>
-         * <li>system: system cloud disk.</li>
-         * <li>data: data cloud disk.</li>
+         * <li>system: System cloud disk.</li>
+         * <li>data: Data cloud disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -202,7 +202,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The maximum number of read/write (I/O) operations per second. Unit: operations/s.</p>
+         * <p>The maximum number of input/output operations per second (IOPS). Unit: operations per second.</p>
          * 
          * <strong>example:</strong>
          * <p>4000</p>
@@ -211,18 +211,18 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public Integer iops;
 
         /**
-         * <p>The collection of event tags for the cloud disk. Event tags display events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.</p>
+         * <p>The event tags of the cloud disk. Event tags display the events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.</p>
          */
         @NameInMap("LensTags")
         public java.util.List<String> lensTags;
 
         /**
-         * <p>The performance level (PL) of the ESSD cloud disk. Valid values:</p>
+         * <p>The performance level (PL) of the ESSD. Valid values:</p>
          * <ul>
-         * <li>PL0: maximum random read/write IOPS of 10,000 per standard SSD.</li>
-         * <li>PL1: maximum random read/write IOPS of 50,000 per standard SSD.</li>
-         * <li>PL2: maximum random read/write IOPS of 100,000 per standard SSD.</li>
-         * <li>PL3: maximum random read/write IOPS of 1,000,000 per standard SSD.</li>
+         * <li>PL0: A single cloud disk can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1: A single cloud disk can deliver up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: A single cloud disk can deliver up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: A single cloud disk can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -232,9 +232,9 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public String performanceLevel;
 
         /**
-         * <p>The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.</p>
+         * <p>The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.</p>
          * <p>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</p>
-         * <p>This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disk</a>.</p>
+         * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>4000</p>
@@ -252,7 +252,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>Indicates whether the cloud disk is a shared cloud disk.</p>
+         * <p>Specifies whether the cloud disk is shared.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -261,7 +261,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public String sharingEnabled;
 
         /**
-         * <p>The cloud disk size. Unit: GiB.</p>
+         * <p>The size of the cloud disk. Unit: GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>64</p>
@@ -270,7 +270,7 @@ public class DescribeLensMonitorDisksResponseBody extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The collection of tags for the cloud disk.</p>
+         * <p>The tags of the cloud disk.</p>
          */
         @NameInMap("Tags")
         public java.util.List<DescribeLensMonitorDisksResponseBodyDiskInfosTags> tags;

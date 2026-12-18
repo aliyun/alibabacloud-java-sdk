@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeEventsResponseBody extends TeaModel {
     /**
-     * <p>The token for the next query. If NextToken is empty, no more results exist.</p>
+     * <p>The pagination token for the next query. If the NextToken parameter is empty, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -79,13 +79,13 @@ public class DescribeEventsResponseBody extends TeaModel {
          * <p>The event description.</p>
          * 
          * <strong>example:</strong>
-         * <p>You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, costs are estimated to decrease by 16%</p>
+         * <p>You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, the estimated cost can be reduced by 16%</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The end time of the event. This value is a timestamp in milliseconds.</p>
+         * <p>The end timestamp of the event, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1679538083000</p>
@@ -111,11 +111,11 @@ public class DescribeEventsResponseBody extends TeaModel {
          * <p>The event name. Valid values:</p>
          * <ul>
          * <li>NoSnapshot: data protection</li>
-         * <li>BurstIOTriggered: burst I/O</li>
+         * <li>BurstIOTriggered: I/O burst</li>
          * <li>CostOptimizationNeeded: cost optimization</li>
-         * <li>DiskSpecNotMatchedWithInstance: instance and disk specification mismatch</li>
-         * <li>DiskIONo4kAligned: non-4K aligned read/write</li>
-         * <li>DiskIOHang: disk IOHang occurred</li>
+         * <li>DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications</li>
+         * <li>DiskIONo4kAligned: non-4K aligned read and write operations</li>
+         * <li>DiskIOHang: disk I/O hang</li>
          * <li>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</li>
          * <li>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</li>
          * <li>DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit</li>
@@ -145,14 +145,14 @@ public class DescribeEventsResponseBody extends TeaModel {
         public String eventType;
 
         /**
-         * <p>The additional properties. Possible fields:</p>
+         * <p>The additional property. Possible fields:</p>
          * <ul>
-         * <li>EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached.</li>
+         * <li>EcsInstanceId: the ECS instance ID to which the cloud disk is mounted.</li>
          * <li>Adapter: the mount point of the cloud disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;EcsInstanceId\&quot;:\&quot;i-uf6dkn9qpcw6y94g7ag7\&quot;,\&quot;Adapter\&quot;:\&quot;hda\&quot;}</p>
+         * <p>{&quot;EcsInstanceId&quot;:&quot;i-uf6dkn9qpcw6y94g7ag7&quot;,&quot;Adapter&quot;:&quot;hda&quot;}</p>
          */
         @NameInMap("ExtraAttributes")
         public String extraAttributes;
@@ -160,9 +160,9 @@ public class DescribeEventsResponseBody extends TeaModel {
         /**
          * <p>The recommended action after the event occurs. Valid values:</p>
          * <ul>
-         * <li>ModifyDiskSpec: change disk specifications</li>
+         * <li>ModifyDiskSpec: change specifications</li>
          * <li>CreateSnapshot: create a snapshot</li>
-         * <li>ResizeDisk: expand disk capacity</li>
+         * <li>ResizeDisk: expand the capacity</li>
          * <li>AdjustProvision: adjust provisioned performance</li>
          * <li>ModifyInstanceSpec: change instance specifications</li>
          * </ul>
@@ -201,7 +201,7 @@ public class DescribeEventsResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The start time of the event. This value is a timestamp in milliseconds.</p>
+         * <p>The start timestamp of the event, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1684204822000</p>

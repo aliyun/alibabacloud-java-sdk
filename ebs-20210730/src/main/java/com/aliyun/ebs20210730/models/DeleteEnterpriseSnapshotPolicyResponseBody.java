@@ -8,7 +8,7 @@ public class DeleteEnterpriseSnapshotPolicyResponseBody extends TeaModel {
      * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>B9F716DF-FAFD-50FD-B962-BCE0C837639A</p>
+     * <p>4E0B2B4F-895E-4AD8-9278-9B55A21C3B70</p>
      */
     @NameInMap("RequestId")
     public String requestId;

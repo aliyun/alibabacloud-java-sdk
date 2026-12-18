@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateDiskReplicaGroupRequest extends TeaModel {
     /**
-     * <p>The bandwidth in Kbps.</p>
+     * <p>The bandwidth value. Unit: Kbit/s.</p>
      * <blockquote>
-     * <p>This parameter is not yet available.</p>
+     * <p>This parameter is not available.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public Long bandwidth;
 
     /**
-     * <p>A client token to ensure the idempotence of the request. Generate a unique value from your client for this parameter. The \<code>ClientToken\\</code> parameter value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -26,7 +26,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the replication pair-consistent group. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description of the consistent replication group. The description must be 2 to 256 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>This is description.</p>
@@ -35,7 +35,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the region where the disaster recovery site is located.</p>
+     * <p>The region ID of the disaster recovery site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String destinationRegionId;
 
     /**
-     * <p>The ID of the zone where the disaster recovery site is located.</p>
+     * <p>The zone ID of the disaster recovery site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,14 +57,12 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable replication time control (RTC). Valid values:</p>
      * <ul>
-     * <li><p>false: Disable RTC.</p>
-     * </li>
-     * <li><p>true: Enable RTC.</p>
-     * </li>
+     * <li>false: Disables RTC.</li>
+     * <li>true: Enables RTC.</li>
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p>If you set this parameter to true, RTC is enabled for the replication pair-consistent group. RTC is also enabled for all asynchronous replication pairs that are added to the group.</p>
+     * <p>If this parameter is set to true, RTC is enabled for the consistent replication group, and RTC is also enabled for all asynchronous replication pairs added to the group.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,7 +72,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public Boolean enableRtc;
 
     /**
-     * <p>The name of the replication pair-consistent group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+     * <p>The name of the consistent replication group. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>myreplicagrouptest</p>
@@ -83,7 +81,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String groupName;
 
     /**
-     * <p>The recovery point objective (RPO) of the replication pair-consistent group, in seconds. The only supported value is 900.</p>
+     * <p>The recovery point objective (RPO) of the consistent replication group. Unit: seconds. Only 900 seconds is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>900</p>
@@ -92,7 +90,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public Long RPO;
 
     /**
-     * <p>The ID of the region where the replication pair-consistent group resides. This is the same as the region of the production site.</p>
+     * <p>The region ID of the consistent replication group, which is the same as the region ID of the production site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -102,7 +100,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the replication pair-consistent group belongs.</p>
+     * <p>The ID of the resource group to which the consistent replication group belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmvs*******</p>
@@ -111,7 +109,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The ID of the zone where the production site is located.</p>
+     * <p>The zone ID of the production site.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -121,7 +119,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
     public String sourceZoneId;
 
     /**
-     * <p>The tags to add to the resource. You can add up to 20 tags.</p>
+     * <p>The list of tags. You can add up to 20 tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateDiskReplicaGroupRequestTag> tag;
@@ -229,7 +227,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
 
     public static class CreateDiskReplicaGroupRequestTag extends TeaModel {
         /**
-         * <p>The key of the tag.</p>
+         * <p>The tag key of the consistent replication group.</p>
          * 
          * <strong>example:</strong>
          * <p>tag-key</p>
@@ -238,7 +236,7 @@ public class CreateDiskReplicaGroupRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the tag.</p>
+         * <p>The tag value of the consistent replication group.</p>
          * 
          * <strong>example:</strong>
          * <p>tag-value</p>

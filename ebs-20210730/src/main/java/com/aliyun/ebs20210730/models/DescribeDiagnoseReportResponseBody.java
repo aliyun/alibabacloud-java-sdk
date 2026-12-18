@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDiagnoseReportResponseBody extends TeaModel {
     /**
-     * <p>The pagination token returned in this call.</p>
+     * <p>The pagination token returned by this call.</p>
      * 
      * <strong>example:</strong>
      * <p>f07b150eadfa1d7a</p>
@@ -14,7 +14,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The list of diagnostic reports.</p>
+     * <p>The diagnostic report ID.</p>
      */
     @NameInMap("Reports")
     public java.util.List<DescribeDiagnoseReportResponseBodyReports> reports;
@@ -29,7 +29,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of returned entries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -87,18 +87,18 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         /**
          * <p>The issue name. Valid values:</p>
          * <ul>
-         * <li>NoSnapshot: data protection</li>
-         * <li>BurstIOTriggered: I/O burst</li>
-         * <li>CostOptimizationNeeded: cost optimization</li>
-         * <li>DiskSpecNotMatchedWithInstance: instance and cloud disk specification mismatch</li>
-         * <li>DiskIONo4kAligned: non-4K-aligned read/write</li>
-         * <li>DiskIOHang: IOHang occurred on the cloud disk</li>
-         * <li>InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit</li>
-         * <li>InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit</li>
-         * <li>DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit</li>
-         * <li>DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit</li>
-         * <li>DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the cloud disk upper limit</li>
-         * <li>DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the cloud disk upper limit</li>
+         * <li>NoSnapshot: Data protection.</li>
+         * <li>BurstIOTriggered: I/O burst.</li>
+         * <li>CostOptimizationNeeded: Cost optimization.</li>
+         * <li>DiskSpecNotMatchedWithInstance: Instance and disk specifications mismatch.</li>
+         * <li>DiskIONo4kAligned: Non-4K aligned read and write.</li>
+         * <li>DiskIOHang: Disk I/O hang.</li>
+         * <li>InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reaches the upper limit.</li>
+         * <li>InstanceBPSExceedInstanceMaxLimit: Instance BPS reaches the upper limit.</li>
+         * <li>DiskIOPSExceedInstanceMaxLimit: Disk IOPS reaches the instance upper limit.</li>
+         * <li>DiskBPSExceedInstanceMaxLimit: Disk BPS reaches the instance upper limit.</li>
+         * <li>DiskIOPSExceedDiskMaxLimit: Disk IOPS reaches the disk upper limit.</li>
+         * <li>DiskBPSExceedDiskMaxLimit: Disk BPS reaches the disk upper limit.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -110,11 +110,11 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         /**
          * <p>The recommended action after the event occurs. Valid values:</p>
          * <ul>
-         * <li>ModifyDiskSpec: change cloud disk specifications</li>
-         * <li>CreateSnapshot: create a snapshot</li>
-         * <li>ResizeDisk: expand the cloud disk</li>
-         * <li>AdjustProvision: adjust provisioned performance</li>
-         * <li>ModifyInstanceSpec: change instance specifications</li>
+         * <li>ModifyDiskSpec: Change specifications.</li>
+         * <li>CreateSnapshot: Create a snapshot.</li>
+         * <li>ResizeDisk: Expand the capacity.</li>
+         * <li>AdjustProvision: Adjust provisioned performance.</li>
+         * <li>ModifyInstanceSpec: Change instance specifications.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,9 +135,9 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         /**
          * <p>The severity level of the diagnosed issue. The severity levels in ascending order are:</p>
          * <ul>
-         * <li>Info: Associated information that may be related to an anomaly.</li>
-         * <li>Warn: Associated information that may cause an anomaly.</li>
-         * <li>Critical: A critical anomaly exists.</li>
+         * <li>Info: Associated information that may be related to an exception.</li>
+         * <li>Warn: Associated information that may cause an exception.</li>
+         * <li>Critical: A critical exception.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         public String severity;
 
         /**
-         * <p>The start timestamp of the event, in milliseconds.</p>
+         * <p>The start timestamp of the event in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1755756214000</p>
@@ -221,7 +221,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>The time when the diagnostic report was created, in Unix/POSIX timestamp (seconds).</p>
+         * <p>The creation time of the diagnostic report. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1727239294</p>
@@ -248,7 +248,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         public Long diagnoseStartTime;
 
         /**
-         * <p>The type of diagnosis.</p>
+         * <p>The diagnosis type.</p>
          * 
          * <strong>example:</strong>
          * <p>Performance</p>
@@ -263,7 +263,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         public java.util.List<DescribeDiagnoseReportResponseBodyReportsEvents> events;
 
         /**
-         * <p>The time when the diagnostic report was completed, in Unix/POSIX timestamp (seconds).</p>
+         * <p>The end time of the diagnostic report. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1727239295</p>
@@ -281,7 +281,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The diagnostic report ID.</p>
+         * <p>The diagnostic report IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>report-sag8d****</p>
@@ -290,7 +290,7 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         public String reportId;
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The resource IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>d-wz95ycu****</p>
@@ -313,9 +313,9 @@ public class DescribeDiagnoseReportResponseBody extends TeaModel {
         /**
          * <p>The severity level of the diagnosis. The severity levels in ascending order are:</p>
          * <ul>
-         * <li>Info: Associated information that may be related to an anomaly.</li>
-         * <li>Warn: Associated information that may cause an anomaly.</li>
-         * <li>Critical: A critical anomaly exists.</li>
+         * <li>Info: Associated information that may be related to an exception.</li>
+         * <li>Warn: Associated information that may cause an exception.</li>
+         * <li>Critical: A critical exception.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEnterpriseSnapshotPolicyResponseBody extends TeaModel {
     /**
-     * <p>The snapshot policy ID.</p>
+     * <p>The ID of the snapshot policy.</p>
      * 
      * <strong>example:</strong>
      * <p>esp-xxx</p>

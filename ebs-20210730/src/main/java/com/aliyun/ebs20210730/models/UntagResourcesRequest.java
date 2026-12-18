@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the resource. This parameter is valid only when the TagKey.N parameter is not specified. Valid values:</p>
+     * <p>Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:</p>
      * <ul>
-     * <li>true: removes all tags from the resource.</li>
-     * <li>false: does not remove all tags from the resource.</li>
+     * <li>true</li>
+     * <li>false</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -19,7 +19,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe63****</p>
@@ -28,7 +28,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the resources. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,21 +38,21 @@ public class UntagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID list of the resource. You can specify up to 50 resource IDs in each call.</p>
+     * <p>The resource IDs. You can specify up to 50 resource IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>disk-123</p>
+     * <p>[&quot;pair-cn-c4d2t7f****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The type of the resource. Valid values:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>dedicatedblockstoragecluster: dedicated block storage cluster</li>
-     * <li>diskreplicapair: the replication pair.</li>
-     * <li>diskreplicagroup: replication pair-consistent group</li>
+     * <li>dedicatedblockstoragecluster: Dedicated Block Storage cluster.</li>
+     * <li>diskreplicapair: asynchronous replication relationship.</li>
+     * <li>diskreplicagroup: consistent replication group.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -63,10 +63,10 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The list of tag keys. You can specify up to 20 tag keys in the list.</p>
+     * <p>The tag keys. You can specify up to 20 tag keys.</p>
      * 
      * <strong>example:</strong>
-     * <p>disk-123</p>
+     * <p>[&quot;TestKey&quot;]</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

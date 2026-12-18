@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ebs";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("ebs", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,17 +31,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.</li>
-     * <li>Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
-     * <li>Up to 17 replication pairs can be added to a single replication pair-consistent group.</li>
-     * <li>After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.</li>
+     * <li>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</li>
+     * <li>Both the replication pair to be added and the consistency replication group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
+     * <li>A single consistency replication group supports a maximum of 17 replication pairs.</li>
+     * <li>After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.</p>
+     * <p>Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.</p>
      * 
      * @param request AddDiskReplicaPairRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -82,17 +85,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.</li>
-     * <li>Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
-     * <li>Up to 17 replication pairs can be added to a single replication pair-consistent group.</li>
-     * <li>After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.</li>
+     * <li>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</li>
+     * <li>Both the replication pair to be added and the consistency replication group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
+     * <li>A single consistency replication group supports a maximum of 17 replication pairs.</li>
+     * <li>After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.</p>
+     * <p>Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.</p>
      * 
      * @param request AddDiskReplicaPairRequest
      * @return AddDiskReplicaPairResponse
@@ -137,7 +140,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Bind disks into a enterprise-level snapshot policy.</p>
+     * <p>Binds cloud disks to an enterprise snapshot policy.</p>
      * 
      * @param request BindEnterpriseSnapshotPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -181,7 +184,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Bind disks into a enterprise-level snapshot policy.</p>
+     * <p>Binds cloud disks to an enterprise snapshot policy.</p>
      * 
      * @param request BindEnterpriseSnapshotPolicyRequest
      * @return BindEnterpriseSnapshotPolicyResponse
@@ -226,7 +229,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.</p>
+     * <p>Modifies the resource group of an EBS resource.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -274,7 +277,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.</p>
+     * <p>Modifies the resource group of an EBS resource.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -285,8 +288,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Operation description</h2>
+     * <p>This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+     * Before you call this operation, prepare an asynchronous replication pair with replication started:</p>
+     * <ol>
+     * <li>Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.</li>
+     * <li>Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.</li>
+     * <li>Call StartDiskReplicaPair to start asynchronous replication.</li>
+     * <li>Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+     * After you call this operation, you can call DescribePairDrills to query the drill status.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.</p>
+     * <p>Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.</p>
      * 
      * @param request ClearPairDrillRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -325,8 +340,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Operation description</h2>
+     * <p>This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+     * Before you call this operation, prepare an asynchronous replication pair with replication started:</p>
+     * <ol>
+     * <li>Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.</li>
+     * <li>Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.</li>
+     * <li>Call StartDiskReplicaPair to start asynchronous replication.</li>
+     * <li>Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+     * After you call this operation, you can call DescribePairDrills to query the drill status.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.</p>
+     * <p>Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.</p>
      * 
      * @param request ClearPairDrillRequest
      * @return ClearPairDrillResponse
@@ -337,8 +364,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Operation description</h2>
+     * <p>This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+     * Before invoking this operation, prepare a consistent replication group with replication started:</p>
+     * <ol>
+     * <li>Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.</li>
+     * <li>Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.</li>
+     * <li>Invoke CreateDiskReplicaGroup to create a consistent replication group.</li>
+     * <li>Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.</li>
+     * <li>Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.</li>
+     * <li>Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+     * You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.</p>
+     * <p>Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.</p>
      * 
      * @param request ClearReplicaGroupDrillRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -377,8 +418,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Operation description</h2>
+     * <p>This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+     * Before invoking this operation, prepare a consistent replication group with replication started:</p>
+     * <ol>
+     * <li>Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.</li>
+     * <li>Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.</li>
+     * <li>Invoke CreateDiskReplicaGroup to create a consistent replication group.</li>
+     * <li>Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.</li>
+     * <li>Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.</li>
+     * <li>Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+     * You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.</p>
+     * <p>Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.</p>
      * 
      * @param request ClearReplicaGroupDrillRequest
      * @return ClearReplicaGroupDrillResponse
@@ -390,7 +445,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an app with the centralized role.</p>
+     * <p>Creates an app.</p>
      * 
      * @param request CreateAppRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -454,7 +509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an app with the centralized role.</p>
+     * <p>Creates an app.</p>
      * 
      * @param request CreateAppRequest
      * @return CreateAppResponse
@@ -468,14 +523,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Operation description</h2>
      * <ul>
-     * <li>Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is Dedicated Block Storage Cluster</a>.</li>
-     * <li>Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.</li>
-     * <li>Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.</li>
-     * <li>You are charged for creating a dedicated block storage cluster.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</li>
+     * <li>A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is a dedicated block storage cluster?</a>.</li>
+     * <li>Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.</li>
+     * <li>Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.</li>
+     * <li>Creating a dedicated block storage cluster incurs fees.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.</p>
+     * <p>Creates a dedicated block storage cluster.</p>
      * 
      * @param request CreateDedicatedBlockStorageClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -545,14 +600,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Operation description</h2>
      * <ul>
-     * <li>Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is Dedicated Block Storage Cluster</a>.</li>
-     * <li>Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.</li>
-     * <li>Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.</li>
-     * <li>You are charged for creating a dedicated block storage cluster.&lt;props=&quot;china&quot;&gt; For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</li>
+     * <li>A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208883.html">What is a dedicated block storage cluster?</a>.</li>
+     * <li>Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.</li>
+     * <li>Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.</li>
+     * <li>Creating a dedicated block storage cluster incurs fees.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/208884.html">Billing</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.</p>
+     * <p>Creates a dedicated block storage cluster.</p>
      * 
      * @param request CreateDedicatedBlockStorageClusterRequest
      * @return CreateDedicatedBlockStorageClusterResponse
@@ -563,8 +618,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Operation description</h2>
+     * <p>This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+     * The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+     * ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a diagnostic report for a specified resource.</p>
+     * <p>Triggers a diagnostic task.</p>
      * 
      * @param request CreateDiagnoseReportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -619,8 +680,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Operation description</h2>
+     * <p>This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+     * The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+     * ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Creates a diagnostic report for a specified resource.</p>
+     * <p>Triggers a diagnostic task.</p>
      * 
      * @param request CreateDiagnoseReportRequest
      * @return CreateDiagnoseReportResponse
@@ -631,19 +698,109 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a disk pool.</p>
+     * 
+     * @param request CreateDiskPoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDiskPoolResponse
+     */
+    public CreateDiskPoolResponse createDiskPoolWithOptions(CreateDiskPoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("ResourceGroupId", request.resourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tag)) {
+            query.put("Tag", request.tag);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.capacityGb)) {
+            body.put("CapacityGb", request.capacityGb);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolName)) {
+            body.put("DiskPoolName", request.diskPoolName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enableAutoExpand)) {
+            body.put("EnableAutoExpand", request.enableAutoExpand);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandTargetThreshold)) {
+            body.put("ExpandTargetThreshold", request.expandTargetThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandTriggerFreeThreshold)) {
+            body.put("ExpandTriggerFreeThreshold", request.expandTriggerFreeThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paymentType)) {
+            body.put("PaymentType", request.paymentType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            body.put("Type", request.type);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zoneId)) {
+            body.put("ZoneId", request.zoneId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDiskPool"),
+            new TeaPair("version", "2021-07-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDiskPoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a disk pool.</p>
+     * 
+     * @param request CreateDiskPoolRequest
+     * @return CreateDiskPoolResponse
+     */
+    public CreateDiskPoolResponse createDiskPool(CreateDiskPoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDiskPoolWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h2>Operation Description</h2>
-     * <p>Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
-     * When you create a replication pair-consistent group, note the following:</p>
+     * <h2>Operation description</h2>
+     * <p>Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
+     * When you create a consistent replication group, take note of the following items:</p>
      * <ul>
-     * <li>For information about the regions that support replication pair-consistent groups, see <a href="https://help.aliyun.com/document_detail/314563.html">Async replication overview</a>.</li>
-     * <li>Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.</li>
-     * <li>A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.</li>
-     * <li>After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.</li>
+     * <li>For the regions where consistent replication groups are supported, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.</li>
+     * <li>You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</li>
+     * <li>After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a replication pair-consistent group.</p>
+     * <p>Creates a consistent replication group.</p>
      * 
      * @param request CreateDiskReplicaGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -719,18 +876,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation Description</h2>
-     * <p>Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
-     * When you create a replication pair-consistent group, note the following:</p>
+     * <h2>Operation description</h2>
+     * <p>Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
+     * When you create a consistent replication group, take note of the following items:</p>
      * <ul>
-     * <li>For information about the regions that support replication pair-consistent groups, see <a href="https://help.aliyun.com/document_detail/314563.html">Async replication overview</a>.</li>
-     * <li>Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.</li>
-     * <li>A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.</li>
-     * <li>After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.</li>
+     * <li>For the regions where consistent replication groups are supported, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.</li>
+     * <li>You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.</li>
+     * <li>After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a replication pair-consistent group.</p>
+     * <p>Creates a consistent replication group.</p>
      * 
      * @param request CreateDiskReplicaGroupRequest
      * @return CreateDiskReplicaGroupResponse
@@ -742,21 +899,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <p>&lt;props=&quot;china&quot;&gt;
-     * Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>. The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
-     * &lt;props=&quot;intl&quot;&gt;
-     * Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
-     * Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
-     * Before you create a replication pair, note the following:</p>
+     * <h2>Operation description</h2>
+     * <p>&lt;props=&quot;china&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
+     * &lt;props=&quot;intl&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
+     * Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
+     * Before you create an asynchronous replication relationship, take note of the following items:</p>
      * <ul>
-     * <li>Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create the disks.</li>
-     * <li>The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>.</li>
-     * <li>This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.</li>
+     * <li>The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create a cloud disk.</li>
+     * <li>The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>.</li>
+     * <li>Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a disk replication pair.</p>
+     * <p>Creates an asynchronous replication relationship for cloud disks.</p>
      * 
      * @param request CreateDiskReplicaPairRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -852,21 +1007,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
-     * <p>&lt;props=&quot;china&quot;&gt;
-     * Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>. The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
-     * &lt;props=&quot;intl&quot;&gt;
-     * Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
-     * Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
-     * Before you create a replication pair, note the following:</p>
+     * <h2>Operation description</h2>
+     * <p>&lt;props=&quot;china&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
+     * &lt;props=&quot;intl&quot;&gt;Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
+     * Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
+     * Before you create an asynchronous replication relationship, take note of the following items:</p>
      * <ul>
-     * <li>Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create the disks.</li>
-     * <li>The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for disks</a>.</li>
-     * <li>This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.</li>
+     * <li>The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the <a href="https://help.aliyun.com/document_detail/25513.html">CreateDisk</a> operation to create a cloud disk.</li>
+     * <li>The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Asynchronous replication overview</a>.</li>
+     * <li>Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the <a href="https://help.aliyun.com/document_detail/354205.html">StartDiskReplicaPair</a> operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a disk replication pair.</p>
+     * <p>Creates an asynchronous replication relationship for cloud disks.</p>
      * 
      * @param request CreateDiskReplicaPairRequest
      * @return CreateDiskReplicaPairResponse
@@ -878,7 +1031,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.</p>
+     * <p>Creates an enterprise-level snapshot policy.</p>
      * 
      * @param tmpReq CreateEnterpriseSnapshotPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -980,7 +1133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.</p>
+     * <p>Creates an enterprise-level snapshot policy.</p>
      * 
      * @param request CreateEnterpriseSnapshotPolicyRequest
      * @return CreateEnterpriseSnapshotPolicyResponse
@@ -992,7 +1145,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an application using the centralized role.</p>
+     * <p>Deletes an application.</p>
      * 
      * @param request DeleteAppRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1036,7 +1189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an application using the centralized role.</p>
+     * <p>Deletes an application.</p>
      * 
      * @param request DeleteAppRequest
      * @return DeleteAppResponse
@@ -1047,16 +1200,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Releases a DiskPool instance.</p>
+     * 
+     * @param request DeleteDiskPoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteDiskPoolResponse
+     */
+    public DeleteDiskPoolResponse deleteDiskPoolWithOptions(DeleteDiskPoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolId)) {
+            body.put("DiskPoolId", request.diskPoolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteDiskPool"),
+            new TeaPair("version", "2021-07-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteDiskPoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Releases a DiskPool instance.</p>
+     * 
+     * @param request DeleteDiskPoolRequest
+     * @return DeleteDiskPoolResponse
+     */
+    public DeleteDiskPoolResponse deleteDiskPool(DeleteDiskPoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteDiskPoolWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.</li>
-     * <li>The replication pair-consistent group that you want to delete must be in the <strong>Created</strong> (<code>created</code>), <strong>Creation Failed</strong> (<code>create_failed</code>), <strong>Stopped</strong> (<code>stopped</code>), <strong>Failovered</strong> (<code>failovered</code>), <strong>Deleting</strong> (<code>deleting</code>), <strong>Deletion Failed</strong> (<code>delete_failed</code>), or <strong>Invalid</strong> (<code>invalid</code>) state.</li>
+     * <li>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.</li>
+     * <li>The consistency replication group must be in the <strong>Created</strong> (<code>created</code>), <strong>Creation Failed</strong> (<code>create_failed</code>), <strong>Stopped</strong> (<code>stopped</code>), <strong>Failover Completed</strong> (<code>failovered</code>), <strong>Deleting</strong> (<code>deleting</code>), <strong>Deletion Failed</strong> (<code>delete_failed</code>), or <strong>Invalid</strong> (<code>invalid</code>) state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a replication pair-consistent group.</p>
+     * <p>Deletes a consistency replication group.</p>
      * 
      * @param request DeleteDiskReplicaGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1096,15 +1303,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.</li>
-     * <li>The replication pair-consistent group that you want to delete must be in the <strong>Created</strong> (<code>created</code>), <strong>Creation Failed</strong> (<code>create_failed</code>), <strong>Stopped</strong> (<code>stopped</code>), <strong>Failovered</strong> (<code>failovered</code>), <strong>Deleting</strong> (<code>deleting</code>), <strong>Deletion Failed</strong> (<code>delete_failed</code>), or <strong>Invalid</strong> (<code>invalid</code>) state.</li>
+     * <li>For the regions supported by the consistency replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.</li>
+     * <li>The consistency replication group must be in the <strong>Created</strong> (<code>created</code>), <strong>Creation Failed</strong> (<code>create_failed</code>), <strong>Stopped</strong> (<code>stopped</code>), <strong>Failover Completed</strong> (<code>failovered</code>), <strong>Deleting</strong> (<code>deleting</code>), <strong>Deletion Failed</strong> (<code>delete_failed</code>), or <strong>Invalid</strong> (<code>invalid</code>) state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a replication pair-consistent group.</p>
+     * <p>Deletes a consistency replication group.</p>
      * 
      * @param request DeleteDiskReplicaGroupRequest
      * @return DeleteDiskReplicaGroupResponse
@@ -1116,15 +1323,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which async replication is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>Only replication pairs that are in the <strong>Stopped</strong> (<code>stopped</code>), <strong>Invalid</strong> (<code>invalid</code>), or <strong>Failovered</strong> (<code>failovered</code>) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.</li>
-     * <li>To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.</li>
+     * <li>For the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</li>
+     * <li>You can delete an asynchronous replication relationship only when it is in the <strong>Stopped</strong> (<code>stopped</code>), <strong>Invalid</strong> (<code>invalid</code>), or <strong>Failovered</strong> (<code>failovered</code>) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.</li>
+     * <li>You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes replication pairs.</p>
+     * <p>Deletes an asynchronous replication relationship.</p>
      * 
      * @param request DeleteDiskReplicaPairRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1164,15 +1371,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which async replication is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>Only replication pairs that are in the <strong>Stopped</strong> (<code>stopped</code>), <strong>Invalid</strong> (<code>invalid</code>), or <strong>Failovered</strong> (<code>failovered</code>) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.</li>
-     * <li>To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.</li>
+     * <li>For the regions supported by the asynchronous replication feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</li>
+     * <li>You can delete an asynchronous replication relationship only when it is in the <strong>Stopped</strong> (<code>stopped</code>), <strong>Invalid</strong> (<code>invalid</code>), or <strong>Failovered</strong> (<code>failovered</code>) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.</li>
+     * <li>You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes replication pairs.</p>
+     * <p>Deletes an asynchronous replication relationship.</p>
      * 
      * @param request DeleteDiskReplicaPairRequest
      * @return DeleteDiskReplicaPairResponse
@@ -1184,7 +1391,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete a enterprise-level snapshot policy.</p>
+     * <p>Deletes an enterprise snapshot policy.</p>
      * 
      * @param request DeleteEnterpriseSnapshotPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1224,7 +1431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete a enterprise-level snapshot policy.</p>
+     * <p>Deletes an enterprise snapshot policy.</p>
      * 
      * @param request DeleteEnterpriseSnapshotPolicyRequest
      * @return DeleteEnterpriseSnapshotPolicyResponse
@@ -1237,10 +1444,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Operation description</h2>
-     * <p>Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.</p>
+     * <p>Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries application information as a centralized role.</p>
+     * <p>Queries application information.</p>
      * 
      * @param request DescribeAppsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1289,10 +1496,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Operation description</h2>
-     * <p>Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.</p>
+     * <p>Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries application information as a centralized role.</p>
+     * <p>Queries application information.</p>
      * 
      * @param request DescribeAppsRequest
      * @return DescribeAppsResponse
@@ -1305,18 +1512,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The following two methods are supported to view returned data:<ul>
-     * <li>Method 1: Use <code>NextToken</code> to set a query token. Set its value to the <code>NextToken</code> value returned by the previous call to DescribeDisks, and use <code>MaxResults</code> to set the maximum number of entries per page.</li>
-     * <li>Method 2: Use <code>PageSize</code> to set the number of entries per page, and use <code>PageNumber</code> to set the page number.
-     * You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set <code>NextToken</code>, the <code>PageSize</code> and <code>PageNumber</code> request parameters do not take effect, and <code>TotalCount</code> in the returned data is invalid.</li>
+     * <li>You can use one of the following methods to view the returned data:<ul>
+     * <li>Method 1: Set the query token by using <code>NextToken</code>. The value is the <code>NextToken</code> parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using <code>MaxResults</code>.</li>
+     * <li>Method 2: Set the number of entries per page by using <code>PageSize</code>, and then set the page number by using <code>PageNumber</code>.
+     * You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If <code>NextToken</code> is specified, the <code>PageSize</code> and <code>PageNumber</code> request parameters become invalid, and the <code>TotalCount</code> value in the response is invalid.</li>
      * </ul>
      * </li>
-     * <li>Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the <code>Attachment</code> list in the response.
-     * When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">Parameter format of CLI</a>.</li>
+     * <li>A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the <code>Attachment</code> list in the response.
+     * When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">CLI parameter formats</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.</p>
+     * <p>Queries the details of one or more cloud disks in a dedicated block storage cluster.</p>
      * 
      * @param request DescribeDedicatedBlockStorageClusterDisksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1361,18 +1568,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The following two methods are supported to view returned data:<ul>
-     * <li>Method 1: Use <code>NextToken</code> to set a query token. Set its value to the <code>NextToken</code> value returned by the previous call to DescribeDisks, and use <code>MaxResults</code> to set the maximum number of entries per page.</li>
-     * <li>Method 2: Use <code>PageSize</code> to set the number of entries per page, and use <code>PageNumber</code> to set the page number.
-     * You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set <code>NextToken</code>, the <code>PageSize</code> and <code>PageNumber</code> request parameters do not take effect, and <code>TotalCount</code> in the returned data is invalid.</li>
+     * <li>You can use one of the following methods to view the returned data:<ul>
+     * <li>Method 1: Set the query token by using <code>NextToken</code>. The value is the <code>NextToken</code> parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using <code>MaxResults</code>.</li>
+     * <li>Method 2: Set the number of entries per page by using <code>PageSize</code>, and then set the page number by using <code>PageNumber</code>.
+     * You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If <code>NextToken</code> is specified, the <code>PageSize</code> and <code>PageNumber</code> request parameters become invalid, and the <code>TotalCount</code> value in the response is invalid.</li>
      * </ul>
      * </li>
-     * <li>Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the <code>Attachment</code> list in the response.
-     * When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">Parameter format of CLI</a>.</li>
+     * <li>A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the <code>Attachment</code> list in the response.
+     * When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see <a href="https://help.aliyun.com/document_detail/110340.html">CLI parameter formats</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.</p>
+     * <p>Queries the details of one or more cloud disks in a dedicated block storage cluster.</p>
      * 
      * @param request DescribeDedicatedBlockStorageClusterDisksRequest
      * @return DescribeDedicatedBlockStorageClusterDisksResponse
@@ -1384,17 +1591,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <blockquote>
-     * <p> The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</p>
+     * <p>The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</p>
      * </blockquote>
      * <ul>
-     * <li>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.</li>
-     * <li>We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.</li>
+     * <li>Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.</li>
+     * <li>When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries dedicated clusters.</p>
+     * <p>Queries dedicated block storage clusters.</p>
      * 
      * @param request DescribeDedicatedBlockStorageClustersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1472,17 +1679,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <blockquote>
-     * <p> The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</p>
+     * <p>The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.</p>
      * </blockquote>
      * <ul>
-     * <li>You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.</li>
-     * <li>We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.</li>
+     * <li>Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.</li>
+     * <li>When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries dedicated clusters.</p>
+     * <p>Queries dedicated block storage clusters.</p>
      * 
      * @param request DescribeDedicatedBlockStorageClustersRequest
      * @return DescribeDedicatedBlockStorageClustersResponse
@@ -1574,15 +1781,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, <a href="https://workorder-intl.console.aliyun.com/#/ticket/createIndex">submit a ticket</a>.</li>
-     * <li>Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: <code>(EndTime - StartTime)/Period</code>.</li>
-     * <li>You can query the monitoring data collected in the last three days. An error is returned if the time specified by <code>StartTime</code> is more than three days prior to the current time.</li>
+     * <li>A single query returns a maximum of 400 data entries. The value of <code>(EndTime - StartTime) / Period</code> cannot exceed 400.</li>
+     * <li>A single query can retrieve monitoring data from the last three days. The time specified by <code>StartTime</code> cannot be more than three days earlier than the current time.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries fine-grained monitoring data of a disk.</p>
+     * <p>Queries the second-level monitoring data of a single cloud disk.</p>
      * 
      * @param request DescribeDiskMonitorDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1634,15 +1840,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, <a href="https://workorder-intl.console.aliyun.com/#/ticket/createIndex">submit a ticket</a>.</li>
-     * <li>Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: <code>(EndTime - StartTime)/Period</code>.</li>
-     * <li>You can query the monitoring data collected in the last three days. An error is returned if the time specified by <code>StartTime</code> is more than three days prior to the current time.</li>
+     * <li>A single query returns a maximum of 400 data entries. The value of <code>(EndTime - StartTime) / Period</code> cannot exceed 400.</li>
+     * <li>A single query can retrieve monitoring data from the last three days. The time specified by <code>StartTime</code> cannot be more than three days earlier than the current time.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries fine-grained monitoring data of a disk.</p>
+     * <p>Queries the second-level monitoring data of a single cloud disk.</p>
      * 
      * @param request DescribeDiskMonitorDataRequest
      * @return DescribeDiskMonitorDataResponse
@@ -1892,7 +2097,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</p>
+     * <p>Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</p>
      * 
      * @param request DescribeEnterpriseSnapshotPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1960,7 +2165,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</p>
+     * <p>Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.</p>
      * 
      * @param request DescribeEnterpriseSnapshotPolicyRequest
      * @return DescribeEnterpriseSnapshotPolicyResponse
@@ -1972,7 +2177,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries cloud disk risk events.</p>
+     * <p>Queries risk events for cloud disks.</p>
      * 
      * @param request DescribeEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2040,7 +2245,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries cloud disk risk events.</p>
+     * <p>Queries risk events for cloud disks.</p>
      * 
      * @param request DescribeEventsRequest
      * @return DescribeEventsResponse
@@ -2157,7 +2362,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the monitoring metrics of a resource.</p>
+     * <p>Queries resource monitoring metrics.</p>
      * 
      * @param tmpReq DescribeMetricDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2227,7 +2432,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the monitoring metrics of a resource.</p>
+     * <p>Queries resource monitoring metrics.</p>
      * 
      * @param request DescribeMetricDataRequest
      * @return DescribeMetricDataResponse
@@ -2239,7 +2444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.</p>
+     * <p>Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.</p>
      * 
      * @param request DescribePairDrillsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2295,7 +2500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.</p>
+     * <p>Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.</p>
      * 
      * @param request DescribePairDrillsRequest
      * @return DescribePairDrillsResponse
@@ -2427,7 +2632,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the default configurations of a solution.</p>
+     * <p>Queries the default configurations of Solutions.</p>
      * 
      * @param request DescribeSolutionInstanceConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2471,7 +2676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the default configurations of a solution.</p>
+     * <p>Queries the default configurations of Solutions.</p>
      * 
      * @param request DescribeSolutionInstanceConfigurationRequest
      * @return DescribeSolutionInstanceConfigurationResponse
@@ -2765,6 +2970,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the details of a disk pool.</p>
+     * 
+     * @param request GetDiskPoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDiskPoolResponse
+     */
+    public GetDiskPoolResponse getDiskPoolWithOptions(GetDiskPoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolId)) {
+            body.put("DiskPoolId", request.diskPoolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDiskPool"),
+            new TeaPair("version", "2021-07-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDiskPoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a disk pool.</p>
+     * 
+     * @param request GetDiskPoolRequest
+     * @return GetDiskPoolResponse
+     */
+    public GetDiskPoolResponse getDiskPool(GetDiskPoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getDiskPoolWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Retrieves a user usage report by report ID using the centralized role.</p>
      * 
      * @param request GetReportRequest
@@ -2823,7 +3082,89 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the destination regions and zones that support asynchronous replication for a specified zone.</p>
+     * <p>Queries the list of DiskPool instances.</p>
+     * 
+     * @param request ListDiskPoolsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDiskPoolsResponse
+     */
+    public ListDiskPoolsResponse listDiskPoolsWithOptions(ListDiskPoolsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolIds)) {
+            query.put("DiskPoolIds", request.diskPoolIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolName)) {
+            query.put("DiskPoolName", request.diskPoolName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            body.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zoneId)) {
+            body.put("ZoneId", request.zoneId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDiskPools"),
+            new TeaPair("version", "2021-07-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDiskPoolsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of DiskPool instances.</p>
+     * 
+     * @param request ListDiskPoolsRequest
+     * @return ListDiskPoolsResponse
+     */
+    public ListDiskPoolsResponse listDiskPools(ListDiskPoolsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listDiskPoolsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the destination regions and zones supported for asynchronous replication in a specified zone.</p>
      * 
      * @param request ListReplicaEdgeSupportedRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2867,7 +3208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the destination regions and zones that support asynchronous replication for a specified zone.</p>
+     * <p>Queries the destination regions and zones supported for asynchronous replication in a specified zone.</p>
      * 
      * @param request ListReplicaEdgeSupportedRequest
      * @return ListReplicaEdgeSupportedResponse
@@ -2945,15 +3286,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Specify at least one of the following parameters or parameter pairs in a request to determine a query object:</p>
+     * <h2>Operation description</h2>
+     * <p>Specify at least one of the following parameters in the request to identify the resources to query:</p>
      * <ul>
      * <li><code>ResourceId.N</code></li>
-     * <li><code>Tag.N</code> parameter pair (<code>Tag.N.Key</code> and <code>Tag.N.Value</code>)
-     * If you set <code>Tag.N</code> and <code>ResourceId.N</code> at the same time, the EBS resources that match both the parameters are returned.</li>
+     * <li><code>Tag.N</code> (<code>Tag.N.Key</code> and <code>Tag.N.Value</code>)
+     * If you specify both <code>Tag.N</code> and <code>ResourceId.N</code>, the response includes only the EBS resources that meet both conditions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.</p>
+     * <p>Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.</p>
      * 
      * @param request ListTagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3005,15 +3347,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Specify at least one of the following parameters or parameter pairs in a request to determine a query object:</p>
+     * <h2>Operation description</h2>
+     * <p>Specify at least one of the following parameters in the request to identify the resources to query:</p>
      * <ul>
      * <li><code>ResourceId.N</code></li>
-     * <li><code>Tag.N</code> parameter pair (<code>Tag.N.Key</code> and <code>Tag.N.Value</code>)
-     * If you set <code>Tag.N</code> and <code>ResourceId.N</code> at the same time, the EBS resources that match both the parameters are returned.</li>
+     * <li><code>Tag.N</code> (<code>Tag.N.Key</code> and <code>Tag.N.Value</code>)
+     * If you specify both <code>Tag.N</code> and <code>ResourceId.N</code>, the response includes only the EBS resources that meet both conditions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.</p>
+     * <p>Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -3025,7 +3368,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies an app from a centralized role.</p>
+     * <p>Modifies an application.</p>
      * 
      * @param request ModifyAppRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3093,7 +3436,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies an app from a centralized role.</p>
+     * <p>Modifies an application.</p>
      * 
      * @param request ModifyAppRequest
      * @return ModifyAppResponse
@@ -3171,14 +3514,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions that support the replication pair-consistent group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication</a>.</li>
-     * <li>The replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
+     * <li>For the regions supported by the replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>The replication group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.</p>
+     * <p>Modifies the name, description, or recovery point objective (RPO) of a replication group.</p>
      * 
      * @param request ModifyDiskReplicaGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3238,14 +3581,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions that support the replication pair-consistent group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication</a>.</li>
-     * <li>The replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
+     * <li>For the regions supported by the replication group feature, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>The replication group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.</p>
+     * <p>Modifies the name, description, or recovery point objective (RPO) of a replication group.</p>
      * 
      * @param request ModifyDiskReplicaGroupRequest
      * @return ModifyDiskReplicaGroupResponse
@@ -3397,10 +3740,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.</p>
+     * <p>Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.</p>
+     * <p>Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.</p>
      * 
      * @param request QueryDedicatedBlockStorageClusterInventoryDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3454,10 +3797,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.</p>
+     * <p>Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.</p>
+     * <p>Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.</p>
      * 
      * @param request QueryDedicatedBlockStorageClusterInventoryDataRequest
      * @return QueryDedicatedBlockStorageClusterInventoryDataResponse
@@ -3539,17 +3882,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>The replication pair-consistent group for which you want to enable reverse replication must be in the <strong>Failovered</strong> (<code>failovered</code>) state. You can call the <code>FailoverDiskReplicaPair</code> operation to enable failover.</li>
-     * <li>Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to detach the disks.</li>
-     * <li>After you enable reverse replication, you must call the <code>StartDiskReplicaPair</code> operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.</li>
-     * <li>You can set the ReverseReplicate parameter to false to cancel the <strong>Failovered</strong> (<code>failovered</code>) state and restore the original replication direction.</li>
+     * <li>For the regions supported by the consistent replication group feature, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</li>
+     * <li>The consistent replication group must be in the <strong>Fault switch completed</strong> (<code>failovered</code>) state. You can invoke the <code>FailoverDiskReplicaGroup</code> operation to enable the fault switch feature.</li>
+     * <li>If the consistent replication group is not in the <code>failovered</code> state, you must complete the following prerequisite operations in order before you invoke this operation:<ol>
+     * <li>Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.</li>
+     * <li>Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.</li>
+     * <li>Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state, and the data replication direction must be the same.</li>
+     * <li>Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.</li>
+     * <li>Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the <strong>Fault switch completed</strong> (<code>failovered</code>) state.
+     * You can check the Status field returned by <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to confirm whether the current state has reached <code>failovered</code>.</li>
+     * </ol>
+     * </li>
+     * <li>Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to uninstall the cloud disk.</li>
+     * <li>After you enable the reverse replication feature, you must invoke the <code>StartDiskReplicaGroup</code> operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.</li>
+     * <li>By changing the Settings of the ReverseReplicate parameter to false, you can cancel the <strong>Fault switch completed</strong> (<code>failovered</code>) state and restore the original replication direction.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.</p>
+     * <p>Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.</p>
      * 
      * @param request ReprotectDiskReplicaGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3593,17 +3945,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>The replication pair-consistent group for which you want to enable reverse replication must be in the <strong>Failovered</strong> (<code>failovered</code>) state. You can call the <code>FailoverDiskReplicaPair</code> operation to enable failover.</li>
-     * <li>Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to detach the disks.</li>
-     * <li>After you enable reverse replication, you must call the <code>StartDiskReplicaPair</code> operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.</li>
-     * <li>You can set the ReverseReplicate parameter to false to cancel the <strong>Failovered</strong> (<code>failovered</code>) state and restore the original replication direction.</li>
+     * <li>For the regions supported by the consistent replication group feature, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of cloud disk asynchronous replication</a>.</li>
+     * <li>The consistent replication group must be in the <strong>Fault switch completed</strong> (<code>failovered</code>) state. You can invoke the <code>FailoverDiskReplicaGroup</code> operation to enable the fault switch feature.</li>
+     * <li>If the consistent replication group is not in the <code>failovered</code> state, you must complete the following prerequisite operations in order before you invoke this operation:<ol>
+     * <li>Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.</li>
+     * <li>Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.</li>
+     * <li>Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the <strong>Created</strong> (<code>created</code>) or <strong>Stopped</strong> (<code>stopped</code>) state, and the data replication direction must be the same.</li>
+     * <li>Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.</li>
+     * <li>Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the <strong>Fault switch completed</strong> (<code>failovered</code>) state.
+     * You can check the Status field returned by <a href="https://help.aliyun.com/document_detail/426614.html">DescribeDiskReplicaGroups</a> to confirm whether the current state has reached <code>failovered</code>.</li>
+     * </ol>
+     * </li>
+     * <li>Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the <a href="https://help.aliyun.com/document_detail/25516.html">DetachDisk</a> operation to uninstall the cloud disk.</li>
+     * <li>After you enable the reverse replication feature, you must invoke the <code>StartDiskReplicaGroup</code> operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.</li>
+     * <li>By changing the Settings of the ReverseReplicate parameter to false, you can cancel the <strong>Fault switch completed</strong> (<code>failovered</code>) state and restore the original replication direction.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.</p>
+     * <p>Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.</p>
      * 
      * @param request ReprotectDiskReplicaGroupRequest
      * @return ReprotectDiskReplicaGroupResponse
@@ -3690,6 +4051,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>接口限制：</p>
+     * <ul>
+     * <li>吞吐下限：取值范围：60
+     * ~ 单盘最大吞吐量；更多信息，请参见<a href="https://help.aliyun.com/document_detail/25382.html">云盘性能</a>。</li>
+     * <li>吞吐上限：受限于<a href="https://help.aliyun.com/document_detail/368372.html">AutoPL云盘</a>规格限制。</li>
+     * <li>云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
      * <p>In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.</p>
      * 
@@ -3736,6 +4106,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>接口限制：</p>
+     * <ul>
+     * <li>吞吐下限：取值范围：60
+     * ~ 单盘最大吞吐量；更多信息，请参见<a href="https://help.aliyun.com/document_detail/25382.html">云盘性能</a>。</li>
+     * <li>吞吐上限：受限于<a href="https://help.aliyun.com/document_detail/368372.html">AutoPL云盘</a>规格限制。</li>
+     * <li>云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
      * <p>In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.</p>
      * 
@@ -3749,16 +4128,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>If you set the <code>OneShot</code> to <code>false</code>, the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code> ), <strong>Synchronizing</strong> (<code>syncing</code> ), <strong>Normal</strong> (<code>normal</code> ), or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
-     * <li>If you set <code>OneShot</code> to <code>true</code>, the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code> ), <strong>One-time Syncing</strong> (<code>manual_syncing</code> ), or <strong>Stopped</strong> (<code>stopped</code>) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).</li>
-     * <li>After a replication pair-consistent group is activated, the group enters the <strong>Initial Syncing</strong> (<code>initial_syncing</code>) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.</li>
+     * <li>For the regions where the replication pair-consistent group feature is supported, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>When you use automatic synchronization (that is, the <code>OneShot</code> setting is <code>false</code>), the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code>), <strong>Synchronizing</strong> (<code>syncing</code>), <strong>Normal</strong> (<code>normal</code>), or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
+     * <li>When you use single synchronization (that is, the <code>OneShot</code> setting is <code>true</code>), the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code>), <strong>Manual synchronizing</strong> (<code>manual_syncing</code>), or <strong>Stopped</strong> (<code>stopped</code>) state. The interval between two single synchronization operations must be greater than half of the RPO.</li>
+     * <li>After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the <strong>Initial synchronizing</strong> (<code>initial_syncing</code>) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.</p>
+     * <p>Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).</p>
      * 
      * @param request StartDiskReplicaGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3802,16 +4181,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>For information about the regions in which the replication pair-consistent group feature is available, see <a href="https://help.aliyun.com/document_detail/314563.html">Overview</a>.</li>
-     * <li>If you set the <code>OneShot</code> to <code>false</code>, the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code> ), <strong>Synchronizing</strong> (<code>syncing</code> ), <strong>Normal</strong> (<code>normal</code> ), or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
-     * <li>If you set <code>OneShot</code> to <code>true</code>, the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code> ), <strong>One-time Syncing</strong> (<code>manual_syncing</code> ), or <strong>Stopped</strong> (<code>stopped</code>) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).</li>
-     * <li>After a replication pair-consistent group is activated, the group enters the <strong>Initial Syncing</strong> (<code>initial_syncing</code>) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.</li>
+     * <li>For the regions where the replication pair-consistent group feature is supported, refer to <a href="https://help.aliyun.com/document_detail/314563.html">Overview of asynchronous replication for cloud disks</a>.</li>
+     * <li>When you use automatic synchronization (that is, the <code>OneShot</code> setting is <code>false</code>), the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code>), <strong>Synchronizing</strong> (<code>syncing</code>), <strong>Normal</strong> (<code>normal</code>), or <strong>Stopped</strong> (<code>stopped</code>) state.</li>
+     * <li>When you use single synchronization (that is, the <code>OneShot</code> setting is <code>true</code>), the replication pair-consistent group must be in the <strong>Created</strong> (<code>created</code>), <strong>Manual synchronizing</strong> (<code>manual_syncing</code>), or <strong>Stopped</strong> (<code>stopped</code>) state. The interval between two single synchronization operations must be greater than half of the RPO.</li>
+     * <li>After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the <strong>Initial synchronizing</strong> (<code>initial_syncing</code>) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.</p>
+     * <p>Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).</p>
      * 
      * @param request StartDiskReplicaGroupRequest
      * @return StartDiskReplicaGroupResponse
@@ -4145,10 +4524,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the &quot;Tag limits&quot; section in <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</p>
+     * <h2>Operation description</h2>
+     * <p>Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates tags and adds the tags to Elastic Block Storage (EBS) resources.</p>
+     * <p>Binds tags to the specified Elastic Block Storage (EBS) resources.</p>
      * 
      * @param request TagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4196,10 +4576,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the &quot;Tag limits&quot; section in <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</p>
+     * <h2>Operation description</h2>
+     * <p>Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates tags and adds the tags to Elastic Block Storage (EBS) resources.</p>
+     * <p>Binds tags to the specified Elastic Block Storage (EBS) resources.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -4267,13 +4648,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can remove up to 20 tags at a time.</p>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.</li>
+     * <li>You can remove up to 20 tags at a time.</li>
+     * <li>If a tag is not bound to any instances after it is removed, the tag is deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes tags from specified Elastic Block Storage (EBS) resources.</p>
+     * <p>Removes tags from the specified Elastic Block Storage (EBS) resources.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4325,13 +4707,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can remove up to 20 tags at a time.</p>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.</li>
+     * <li>You can remove up to 20 tags at a time.</li>
+     * <li>If a tag is not bound to any instances after it is removed, the tag is deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes tags from specified Elastic Block Storage (EBS) resources.</p>
+     * <p>Removes tags from the specified Elastic Block Storage (EBS) resources.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -4339,6 +4722,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UntagResourcesResponse untagResources(UntagResourcesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.untagResourcesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.</p>
+     * 
+     * @param request UpdateDiskPoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateDiskPoolResponse
+     */
+    public UpdateDiskPoolResponse updateDiskPoolWithOptions(UpdateDiskPoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.capacityGb)) {
+            query.put("CapacityGb", request.capacityGb);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.diskPoolId)) {
+            query.put("DiskPoolId", request.diskPoolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modifyType)) {
+            query.put("ModifyType", request.modifyType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.type)) {
+            query.put("Type", request.type);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateDiskPool"),
+            new TeaPair("version", "2021-07-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateDiskPoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.</p>
+     * 
+     * @param request UpdateDiskPoolRequest
+     * @return UpdateDiskPoolResponse
+     */
+    public UpdateDiskPoolResponse updateDiskPool(UpdateDiskPoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateDiskPoolWithOptions(request, runtime);
     }
 
     /**

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     /**
-     * <p>Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -23,22 +23,22 @@ public class UpdateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
      * <p>The description of the snapshot policy.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>Snapshot policy for demonstration</p>
      */
     @NameInMap("Desc")
     public String desc;
 
     /**
-     * <p>The ID of the policy to modify.</p>
+     * <p>The Policy Name of the snapshot policy to be modified.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>demoAbc</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The snapshot policy ID.</p>
+     * <p>The ID of the snapshot policy.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class UpdateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     public String policyId;
 
     /**
-     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class UpdateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     public String retainRuleShrink;
 
     /**
-     * <p>The schedule rule.</p>
+     * <p>The scheduling rule.</p>
      */
     @NameInMap("Schedule")
     public String scheduleShrink;
@@ -89,7 +89,7 @@ public class UpdateEnterpriseSnapshotPolicyShrinkRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>The advanced snapshot feature.</p>
+     * <p>The advanced snapshot features.</p>
      */
     @NameInMap("StorageRule")
     public String storageRuleShrink;

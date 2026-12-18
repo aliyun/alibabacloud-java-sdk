@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
     /**
-     * <p>The pagination token (Token) returned for the next query.</p>
+     * <p>The query token. The value is the NextToken parameter value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -23,7 +23,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for paged queries.</p>
+     * <p>The number of records per page for paged queries.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,7 +32,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The list of policies.</p>
+     * <p>The policy list.</p>
      */
     @NameInMap("Policies")
     public java.util.List<DescribeEnterpriseSnapshotPolicyResponseBodyPolicies> policies;
@@ -47,7 +47,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -110,7 +110,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
 
     public static class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoRegions extends TeaModel {
         /**
-         * <p>The snapshot copy destination region.</p>
+         * <p>The destination region for the snapshot copy.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -119,7 +119,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The number of days to retain snapshots at the destination region.</p>
+         * <p>The number of days to retain snapshots in the destination region.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -152,7 +152,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
 
     public static class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo extends TeaModel {
         /**
-         * <p>Indicates whether cross-region copy is enabled.</p>
+         * <p>Indicates whether cross-region replication is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -209,7 +209,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public Integer timeInterval;
 
         /**
-         * <p>The retention time unit.</p>
+         * <p>The unit of the retention time.</p>
          * 
          * <strong>example:</strong>
          * <p>DAYS</p>
@@ -250,7 +250,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
 
     public static class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule extends TeaModel {
         /**
-         * <p>The cron expression.</p>
+         * <p>The crontab expression.</p>
          */
         @NameInMap("CronExpression")
         public String cronExpression;
@@ -272,7 +272,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
 
     public static class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules extends TeaModel {
         /**
-         * <p>The special period unit.</p>
+         * <p>The unit of the special period.</p>
          * 
          * <strong>example:</strong>
          * <p>WEEKS</p>
@@ -290,7 +290,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public Integer timeInterval;
 
         /**
-         * <p>The retention time unit.</p>
+         * <p>The unit of the retention time.</p>
          * 
          * <strong>example:</strong>
          * <p>WEEKS</p>
@@ -331,7 +331,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
 
     public static class DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules extends TeaModel {
         /**
-         * <p>Indicates whether special retention is enabled.</p>
+         * <p>Indicates whether the special retention time is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -446,28 +446,28 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The snapshot cross-region copy information.</p>
+         * <p>The cross-region snapshot copy information.</p>
          */
         @NameInMap("CrossRegionCopyInfo")
         public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo crossRegionCopyInfo;
 
         /**
-         * <p>The snapshot policy description.</p>
+         * <p>The description of the snapshot policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>A snapshot policy for demonstration</p>
          */
         @NameInMap("Desc")
         public String desc;
 
         /**
-         * <p>The list of bound cloud disk IDs.</p>
+         * <p>The list of bound cloud disks.</p>
          */
         @NameInMap("DiskIds")
         public java.util.List<String> diskIds;
 
         /**
-         * <p>The snapshot managed status.</p>
+         * <p>The snapshot hosting status.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -479,13 +479,13 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
          * <p>The snapshot policy name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-snapshot-policy</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
-         * <p>The snapshot policy ID.</p>
+         * <p>The ID of the snapshot policy.</p>
          * 
          * <strong>example:</strong>
          * <p>esp-xxx</p>
@@ -503,19 +503,19 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The snapshot policy retention rule.</p>
+         * <p>The retention rule of the snapshot policy.</p>
          */
         @NameInMap("RetainRule")
         public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule retainRule;
 
         /**
-         * <p>The snapshot policy schedule rule.</p>
+         * <p>The scheduling rule of the snapshot policy.</p>
          */
         @NameInMap("Schedule")
         public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule schedule;
 
         /**
-         * <p>The special retention rules for the snapshot policy.</p>
+         * <p>The special retention rules of the snapshot policy.</p>
          */
         @NameInMap("SpecialRetainRules")
         public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules specialRetainRules;
@@ -534,7 +534,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The snapshot policy storage rule.</p>
+         * <p>The storage rule of the snapshot policy.</p>
          */
         @NameInMap("StorageRule")
         public DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesStorageRule storageRule;
@@ -555,7 +555,7 @@ public class DescribeEnterpriseSnapshotPolicyResponseBody extends TeaModel {
         public Integer targetCount;
 
         /**
-         * <p>The type. Valid values:</p>
+         * <p>The target type. Valid values:</p>
          * <ul>
          * <li>DISK</li>
          * </ul>

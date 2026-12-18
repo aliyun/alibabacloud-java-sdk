@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDedicatedBlockStorageClusterDisksRequest extends TeaModel {
     /**
-     * <p>The dedicated block storage cluster ID.</p>
+     * <p>The ID of the dedicated block storage cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeDedicatedBlockStorageClusterDisksRequest extends TeaModel {
     public String dbscId;
 
     /**
-     * <p>The maximum number of entries per page for a paged query. Maximum value: 500.</p>
+     * <p>The maximum number of entries per page in a paged query. Maximum value: 500.</p>
      * <p>Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DescribeDedicatedBlockStorageClusterDisksRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token. Set this parameter to the NextToken value returned in the previous call. You do not need to set this parameter for the first request.</p>
+     * <p>The query token. The value is the NextToken parameter value returned from the previous call to this operation. You do not need to specify this parameter for the first call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2</p>
@@ -34,7 +34,7 @@ public class DescribeDedicatedBlockStorageClusterDisksRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region ID of the dedicated block storage cluster. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the dedicated block storage cluster. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
     /**
-     * <p>Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -23,23 +23,23 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>A snapshot policy for demonstration</p>
      */
     @NameInMap("Desc")
     public String desc;
 
     /**
-     * <p>The Policy Name.</p>
+     * <p>The policy name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xx</p>
+     * <p>demo-snapshot-policy</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,10 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>rg-abcdefg1hijklmn</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
@@ -78,7 +78,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
     public CreateEnterpriseSnapshotPolicyRequestSpecialRetainRules specialRetainRules;
 
     /**
-     * <p>The status. Valid values:</p>
+     * <p>The state. Valid values:</p>
      * <ul>
      * <li>DISABLED</li>
      * <li>ENABLED</li>
@@ -97,7 +97,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
     public CreateEnterpriseSnapshotPolicyRequestStorageRule storageRule;
 
     /**
-     * <p>The tag key-value pairs. Valid values of n: 1 to 20.</p>
+     * <p>The tag key-value pairs. Valid values of N: 1 to 20.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateEnterpriseSnapshotPolicyRequestTag> tag;
@@ -226,7 +226,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
 
     public static class CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions extends TeaModel {
         /**
-         * <p>The ID of the destination region for snapshot replication. You can invoke <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> to query the region information of existing asynchronous replication relationships.</p>
+         * <p>The ID of the destination region for snapshot replication. You can call the <a href="https://help.aliyun.com/document_detail/354206.html">DescribeDiskReplicaPairs</a> operation to query the region information of existing asynchronous replication relationships.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -235,7 +235,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The number of days to retain snapshots in the destination region. The value must be greater than 1.</p>
+         * <p>The number of days to retain snapshots in the destination region. Valid values: greater than 1.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -311,7 +311,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
 
     public static class CreateEnterpriseSnapshotPolicyRequestRetainRule extends TeaModel {
         /**
-         * <p>The number of snapshots to retain. Valid values: 1 to 256.</p>
+         * <p>The number of retained snapshots. Valid values: 1 to 256.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -320,7 +320,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
         public Integer number;
 
         /**
-         * <p>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.</p>
+         * <p>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.</p>
          * 
          * <strong>example:</strong>
          * <p>14</p>
@@ -374,8 +374,8 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
 
     public static class CreateEnterpriseSnapshotPolicyRequestSchedule extends TeaModel {
         /**
-         * <p>The cycle and time at which the policy is executed. Specify the value in a cron expression.</p>
-         * <p>For example, <code>0 0 4 1/1 * ?</code> specifies that the snapshot operation is performed at 4:00 AM every day, starting from the first day of each month.</p>
+         * <p>The cycle and time for policy execution. Use a cron expression.</p>
+         * <p>For example, 0 0 4 1/1 * ? indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("CronExpression")
@@ -398,7 +398,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
 
     public static class CreateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules extends TeaModel {
         /**
-         * <p>The period unit for specially retained snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is specially retained. The retention duration is determined by TimeUnit and TimeInterval. Valid values:</p>
+         * <p>The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:</p>
          * <ul>
          * <li>WEEKS</li>
          * <li>MONTHS</li>
@@ -412,7 +412,7 @@ public class CreateEnterpriseSnapshotPolicyRequest extends TeaModel {
         public String specialPeriodUnit;
 
         /**
-         * <p>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.</p>
+         * <p>The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.</p>
          * 
          * <strong>example:</strong>
          * <p>14</p>

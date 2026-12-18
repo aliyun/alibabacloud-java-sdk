@@ -14,7 +14,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the request. The request ID is returned regardless of whether the call is successful.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>484256DA-D816-44D2-9D86-B6EE4D5B****</p>
@@ -23,7 +23,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Details about the resources and tags, including resource IDs, resource types, and tag key-value pairs.</p>
+     * <p>The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.</p>
      */
     @NameInMap("TagResources")
     public java.util.List<ListTagResourcesResponseBodyTagResources> tagResources;
@@ -59,7 +59,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
 
     public static class ListTagResourcesResponseBodyTagResources extends TeaModel {
         /**
-         * <p>The ID of the resource.</p>
+         * <p>The resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pair-cn-c4d2t7f****</p>
@@ -68,11 +68,11 @@ public class ListTagResourcesResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The type of the resource. Valid values:</p>
+         * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>dedicatedblockstoragecluster: dedicated block storage cluster</li>
-         * <li>diskreplicapair: replication pair</li>
-         * <li>diskreplicagroup: replication pair-consistent group</li>
+         * <li>dedicatedblockstoragecluster: dedicated block storage cluster.</li>
+         * <li>diskreplicapair: asynchronous replication relationship.</li>
+         * <li>diskreplicagroup: consistency replication group.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class DescribeMetricDataRequest extends TeaModel {
     /**
-     * <p>The method for aggregating data over time. Valid values:</p>
+     * <p>The aggregation method for the time dimension. Valid values:</p>
      * <ul>
      * <li>SUM_OVER_TIME</li>
      * <li>COUNT_OVER_TIME</li>
      * <li>AVG_OVER_TIME</li>
      * <li>MAX_OVER_TIME</li>
      * <li>MIN_OVER_TIME</li>
-     * <li>SUM_OVER_TIME_LCRO: The sum of values in a left-closed, right-open interval.</li>
-     * <li>AVG_OVER_TIME_LCRO: The average of values in a left-closed, right-open interval.</li>
-     * <li>SUM_OVER_TIME_LORC: The sum of values in a left-open, right-closed interval.</li>
-     * <li>AVG_OVER_TIME_LORC: The average of values in a left-open, right-closed interval.</li>
+     * <li>SUM_OVER_TIME_LCRO: calculates the sum over a left-closed and right-open interval.</li>
+     * <li>AVG_OVER_TIME_LCRO: calculates the average over a left-closed and right-open interval.</li>
+     * <li>SUM_OVER_TIME_LORC: calculates the sum over a left-open and right-closed interval.</li>
+     * <li>AVG_OVER_TIME_LORC: calculates the average over a left-open and right-closed interval.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -25,14 +25,14 @@ public class DescribeMetricDataRequest extends TeaModel {
     public String aggreOps;
 
     /**
-     * <p>The method for aggregating data across different lines. Valid values:</p>
+     * <p>The aggregation method across time series. Valid values:</p>
      * <ul>
-     * <li>NON: No aggregation is performed.</li>
-     * <li>SUM: The sum of values.</li>
-     * <li>AVG: The average of values.</li>
-     * <li>COUNT: The number of values.</li>
-     * <li>MAX: The maximum value.</li>
-     * <li>MIN: The minimum value.</li>
+     * <li>NON: Does not perform aggregation.</li>
+     * <li>SUM: Calculates the sum.</li>
+     * <li>AVG: Calculates the average.</li>
+     * <li>COUNT: Calculates the count.</li>
+     * <li>MAX: Calculates the maximum value.</li>
+     * <li>MIN: Calculates the minimum value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,15 +42,15 @@ public class DescribeMetricDataRequest extends TeaModel {
     public String aggreOverLineOps;
 
     /**
-     * <p>A map of dimensions in the JSON format. The map specifies the dimensions to query. The following keys are supported:</p>
+     * <p>The dimension map in JSON format, which specifies the dimensions to query. Valid keys:</p>
      * <ul>
-     * <li>DiskId: The disk name, such as d-xxx.</li>
-     * <li>DeviceType: The disk category. \<code>system\\</code> indicates a system disk and \<code>data\\</code> indicates a data disk.</li>
-     * <li>DeviceCategory: The disk type, such as cloud_essd.</li>
-     * <li>EcsInstanceId: The name of the ECS instance to which the disk is attached, such as i-xxx.</li>
-     * <li>Azone: The zone, such as cn-hangzhou-a.</li>
+     * <li>DiskId: the cloud disk ID, such as d-xxx.</li>
+     * <li>DeviceType: the cloud disk category. Valid values: system (system cloud disk) and data (data cloud disk).</li>
+     * <li>DeviceCategory: the cloud disk type, such as cloud_essd.</li>
+     * <li>EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached, such as i-xxx.</li>
+     * <li>Azone: the zone, such as cn-hangzhou-a.</li>
      * </ul>
-     * <p>The returned results are the intersection of all specified dimension-based filter conditions.</p>
+     * <p>The returned results are the intersection of all dimension filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;DiskId&quot;:[&quot;d-bp14xxxx&quot;,&quot;d-bp11xxxx&quot;], &quot;DeviceCategory&quot;: [&quot;cloud_essd&quot;]}</p>
@@ -59,7 +59,7 @@ public class DescribeMetricDataRequest extends TeaModel {
     public String dimensions;
 
     /**
-     * <p>The end of the time range to query metric data. The time cannot be later than the current time. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+     * <p>The end time to retrieve metric data. The end time cannot be later than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-11-21T02:00:00Z</p>
@@ -68,15 +68,16 @@ public class DescribeMetricDataRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>A list of fields for grouping and aggregation.</p>
+     * <p>The list of fields used for grouping and aggregation.</p>
      */
     @NameInMap("GroupByLabels")
     public java.util.List<String> groupByLabels;
 
     /**
-     * <p>The name of the metric. Valid values:</p>
+     * <p>The metric name. Valid values:</p>
      * <ul>
      * <li>disk_bps_percent</li>
+     * <li>disk_burst_io_count</li>
      * <li>disk_iops_percent</li>
      * <li>disk_read_block_size</li>
      * <li>disk_read_bps</li>
@@ -94,14 +95,14 @@ public class DescribeMetricDataRequest extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The interval at which to query metric data. Unit: seconds. The default value is 5. Valid values:</p>
+     * <p>The interval to retrieve metric data. Unit: seconds. Default value: 5. Valid values:</p>
      * <ul>
-     * <li>5: 5-second precision. You can query data within a 12-hour time range.</li>
-     * <li>10: 10-second precision. You can query data within a 24-hour time range.</li>
-     * <li>60: 60-second precision. You can query data within a 7-day time range.</li>
-     * <li>300: 300-second precision. You can query data within a 30-day time range.</li>
-     * <li>600: 600-second precision. You can query data within a 30-day time range.</li>
-     * <li>3600: 3600-second precision. You can query data within a 30-day time range.</li>
+     * <li>5: 5-second precision. The maximum query time range is 12 hours.</li>
+     * <li>10: 10-second precision. The maximum query time range is 24 hours.</li>
+     * <li>60: 60-second precision. The maximum query time range is 7 days.</li>
+     * <li>300: 300-second precision. The maximum query time range is 30 days.</li>
+     * <li>600: 600-second precision. The maximum query time range is 30 days.</li>
+     * <li>3600: 3600-second precision. The maximum query time range is 30 days.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -120,7 +121,7 @@ public class DescribeMetricDataRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The beginning of the time range to query metric data. The start time can be up to 30 days before the current time. If you leave both the StartTime and EndTime parameters empty, the system queries the metrics for the most recent period. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+     * <p>The start time to retrieve metric data. The earliest start time can be 30 days before the current time. If both the StartTime and EndTime parameters are left empty, the monitoring metrics of the most recent period are queried by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-11-21T01:50:00Z</p>
