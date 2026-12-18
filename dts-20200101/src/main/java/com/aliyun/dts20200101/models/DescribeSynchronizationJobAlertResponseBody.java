@@ -16,8 +16,8 @@ public class DescribeSynchronizationJobAlertResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the latency status is monitored. Valid values:</p>
      * <ul>
-     * <li><strong>enable</strong>: Yes.</li>
-     * <li><strong>disable</strong>: No.</li>
+     * <li><strong>enable</strong>: yes.</li>
+     * <li><strong>disable</strong>: no.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,8 +65,8 @@ public class DescribeSynchronizationJobAlertResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the abnormal status is monitored. Valid values:</p>
      * <ul>
-     * <li><strong>enable</strong>: Yes.</li>
-     * <li><strong>disable</strong>: No.</li>
+     * <li><strong>enable</strong>: yes.</li>
+     * <li><strong>disable</strong>: no.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -96,8 +96,8 @@ public class DescribeSynchronizationJobAlertResponseBody extends TeaModel {
     /**
      * <p>The synchronization direction. Valid values:</p>
      * <ul>
-     * <li><strong>Forward</strong>: Forward.</li>
-     * <li><strong>Reverse</strong>: Reverse.</li>
+     * <li><strong>Forward</strong>: forward.</li>
+     * <li><strong>Reverse</strong>: reverse.</li>
      * </ul>
      * <blockquote>
      * <p>Default value: <strong>Forward</strong>.</p>

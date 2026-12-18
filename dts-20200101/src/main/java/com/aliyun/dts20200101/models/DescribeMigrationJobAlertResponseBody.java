@@ -14,10 +14,10 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String delayAlertPhone;
 
     /**
-     * <p>Indicates whether latency status monitoring is enabled. Valid values:</p>
+     * <p>Indicates whether the latency status is monitored. Valid values:</p>
      * <ul>
-     * <li><strong>enable</strong>: Enabled.</li>
-     * <li><strong>disable</strong>: Disabled.</li>
+     * <li><strong>enable</strong>: Yes.</li>
+     * <li><strong>disable</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String delayAlertStatus;
 
     /**
-     * <p>The threshold that triggers a latency alert. Unit: seconds.</p>
+     * <p>The threshold for triggering a latency alert. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -36,7 +36,7 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String delayOverSeconds;
 
     /**
-     * <p>The error code returned when the call fails.</p>
+     * <p>The error code returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>
@@ -45,7 +45,7 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>The error message returned when the call fails.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>
@@ -63,10 +63,10 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String errorAlertPhone;
 
     /**
-     * <p>Indicates whether error status monitoring is enabled. Valid values:</p>
+     * <p>Indicates whether the abnormal status is monitored. Valid values:</p>
      * <ul>
-     * <li><strong>enable</strong>: Enabled.</li>
-     * <li><strong>disable</strong>: Disabled.</li>
+     * <li><strong>enable</strong>: Yes.</li>
+     * <li><strong>disable</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -94,7 +94,7 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String migrationJobName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>CFB89C51-6F03-519C-A921-AAE28D50AEFB</p>
@@ -103,7 +103,7 @@ public class DescribeMigrationJobAlertResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

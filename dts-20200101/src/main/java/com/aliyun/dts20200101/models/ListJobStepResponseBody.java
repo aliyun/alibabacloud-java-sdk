@@ -108,6 +108,31 @@ public class ListJobStepResponseBody extends TeaModel {
         return this.useV2API;
     }
 
+    public static class ListJobStepResponseBodyJobStepsDestConnForUser extends TeaModel {
+        /**
+         * <p>The IP address of the elastic network interface controller (NIC) used for the destination connection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.5.20</p>
+         */
+        @NameInMap("EniIp")
+        public String eniIp;
+
+        public static ListJobStepResponseBodyJobStepsDestConnForUser build(java.util.Map<String, ?> map) throws Exception {
+            ListJobStepResponseBodyJobStepsDestConnForUser self = new ListJobStepResponseBodyJobStepsDestConnForUser();
+            return TeaModel.build(map, self);
+        }
+
+        public ListJobStepResponseBodyJobStepsDestConnForUser setEniIp(String eniIp) {
+            this.eniIp = eniIp;
+            return this;
+        }
+        public String getEniIp() {
+            return this.eniIp;
+        }
+
+    }
+
     public static class ListJobStepResponseBodyJobStepsErrorDetails extends TeaModel {
         /**
          * <p>The error code.</p>
@@ -122,7 +147,7 @@ public class ListJobStepResponseBody extends TeaModel {
          * <p>The URL of the help document.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><a href="https://www.alibabacloud.com/help/en/dts/">https://www.alibabacloud.com/help/en/dts/</a></p>
          */
         @NameInMap("HelpUrl")
         public String helpUrl;
@@ -150,6 +175,31 @@ public class ListJobStepResponseBody extends TeaModel {
 
     }
 
+    public static class ListJobStepResponseBodyJobStepsSrcConnForUser extends TeaModel {
+        /**
+         * <p>The IP address of the elastic network interface controller (NIC) used for the source connection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.5.10</p>
+         */
+        @NameInMap("EniIp")
+        public String eniIp;
+
+        public static ListJobStepResponseBodyJobStepsSrcConnForUser build(java.util.Map<String, ?> map) throws Exception {
+            ListJobStepResponseBodyJobStepsSrcConnForUser self = new ListJobStepResponseBodyJobStepsSrcConnForUser();
+            return TeaModel.build(map, self);
+        }
+
+        public ListJobStepResponseBodyJobStepsSrcConnForUser setEniIp(String eniIp) {
+            this.eniIp = eniIp;
+            return this;
+        }
+        public String getEniIp() {
+            return this.eniIp;
+        }
+
+    }
+
     public static class ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails extends TeaModel {
         /**
          * <p>The error code.</p>
@@ -164,7 +214,7 @@ public class ListJobStepResponseBody extends TeaModel {
          * <p>The URL of the help document.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p><a href="https://www.alibabacloud.com/help/en/dts/">https://www.alibabacloud.com/help/en/dts/</a></p>
          */
         @NameInMap("HelpUrl")
         public String helpUrl;
@@ -194,7 +244,7 @@ public class ListJobStepResponseBody extends TeaModel {
 
     public static class ListJobStepResponseBodyJobStepsSubJobSteps extends TeaModel {
         /**
-         * <p>The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-01-02T02:00:21Z</p>
@@ -212,7 +262,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-20T02:13:12Z</p>
@@ -236,7 +286,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public java.util.List<ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails> errorDetails;
 
         /**
-         * <p>The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-15T02:15:14Z</p>
@@ -245,7 +295,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The incremental data latency, in milliseconds.</p>
+         * <p>The latency of incremental data, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -254,7 +304,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public String incLatencyMilliseconds;
 
         /**
-         * <p>The incremental data latency, in seconds.</p>
+         * <p>The latency of incremental data, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -263,7 +313,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public Long incLatencySeconds;
 
         /**
-         * <p>The ID of the job step.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>mj3z9w9s10am68o_0004_0000</p>
@@ -272,15 +322,15 @@ public class ListJobStepResponseBody extends TeaModel {
         public String jobStepId;
 
         /**
-         * <p>The subtask step information. Valid values:</p>
+         * <p>The name of the subtask step. Valid values:</p>
          * <ul>
-         * <li>Precheck: The precheck phase.</li>
-         * <li>Incremental data service: The incremental data collection phase.</li>
-         * <li>dts.step.struct.load: The schema migration phase.</li>
-         * <li>dts.step.data.load: The full data migration phase.</li>
-         * <li>etl-check: The ETL phase.</li>
-         * <li>Consistency check: The data validation phase.</li>
-         * <li>Synchronization: The incremental synchronization phase.</li>
+         * <li>Precheck: the precheck phase.</li>
+         * <li>Incremental data service: the incremental data collection phase.</li>
+         * <li>dts.step.struct.load: the schema migration phase.</li>
+         * <li>dts.step.data.load: the full data migration phase.</li>
+         * <li>etl-check: the ETL phase.</li>
+         * <li>Consistency check: the data validation phase.</li>
+         * <li>Synchronization: the incremental data synchronization phase.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -290,7 +340,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public String jobStepName;
 
         /**
-         * <p>The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-08-22T02:04:35Z</p>
@@ -328,13 +378,13 @@ public class ListJobStepResponseBody extends TeaModel {
         /**
          * <p>The status of the subtask step. Valid values:</p>
          * <ul>
-         * <li>Failed: Failed.</li>
-         * <li>Pause: Paused.</li>
-         * <li>Schedule: Scheduled.</li>
-         * <li>Init: Initialized.</li>
-         * <li>Running: Synchronizing.</li>
-         * <li>Catched: Waiting for synchronization.</li>
-         * <li>Finished: Finished.</li>
+         * <li>Failed: The subtask failed.</li>
+         * <li>Pause: The subtask is paused.</li>
+         * <li>Schedule: The subtask is scheduled.</li>
+         * <li>Init: The subtask is initialized.</li>
+         * <li>Running: The subtask is running.</li>
+         * <li>Catched: The subtask is waiting for synchronization.</li>
+         * <li>Finished: The subtask is finished.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -472,7 +522,7 @@ public class ListJobStepResponseBody extends TeaModel {
 
     public static class ListJobStepResponseBodyJobSteps extends TeaModel {
         /**
-         * <p>The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-04-11T09:33:23Z</p>
@@ -490,13 +540,19 @@ public class ListJobStepResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2023-11-28T17:13:51Z</p>
          */
         @NameInMap("CreateTime")
         public String createTime;
+
+        /**
+         * <p>The destination connection information.</p>
+         */
+        @NameInMap("DestConnForUser")
+        public java.util.List<ListJobStepResponseBodyJobStepsDestConnForUser> destConnForUser;
 
         /**
          * <p>The error message.</p>
@@ -514,7 +570,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public java.util.List<ListJobStepResponseBodyJobStepsErrorDetails> errorDetails;
 
         /**
-         * <p>The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-15T02:15:14Z</p>
@@ -523,7 +579,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The incremental data latency, in milliseconds.</p>
+         * <p>The latency of incremental data, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -532,7 +588,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public Long incLatencyMilliseconds;
 
         /**
-         * <p>The incremental data latency, in seconds.</p>
+         * <p>The latency of incremental data, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -550,15 +606,15 @@ public class ListJobStepResponseBody extends TeaModel {
         public String jobStepId;
 
         /**
-         * <p>The task step information. Valid values:</p>
+         * <p>The name of the task step. Valid values:</p>
          * <ul>
-         * <li>Precheck: The precheck phase.</li>
-         * <li>Incremental data service: The incremental data collection phase.</li>
-         * <li>dts.step.struct.load: The schema migration phase.</li>
-         * <li>dts.step.data.load: The full data migration phase.</li>
-         * <li>etl-check: The ETL phase.</li>
-         * <li>Consistency check: The data validation phase.</li>
-         * <li>Synchronization: The incremental synchronization phase.</li>
+         * <li>Precheck: the precheck phase.</li>
+         * <li>Incremental data service: the incremental data collection phase.</li>
+         * <li>dts.step.struct.load: the schema migration phase.</li>
+         * <li>dts.step.data.load: the full data migration phase.</li>
+         * <li>etl-check: the ETL phase.</li>
+         * <li>Consistency check: the data validation phase.</li>
+         * <li>Synchronization: the incremental data synchronization phase.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -568,7 +624,7 @@ public class ListJobStepResponseBody extends TeaModel {
         public String jobStepName;
 
         /**
-         * <p>The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
+         * <p>The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-01-03T02:26:14Z</p>
@@ -604,6 +660,12 @@ public class ListJobStepResponseBody extends TeaModel {
         public Integer serial;
 
         /**
+         * <p>The source connection information.</p>
+         */
+        @NameInMap("SrcConnForUser")
+        public java.util.List<ListJobStepResponseBodyJobStepsSrcConnForUser> srcConnForUser;
+
+        /**
          * <p>The status of the task step.</p>
          * 
          * <strong>example:</strong>
@@ -630,8 +692,8 @@ public class ListJobStepResponseBody extends TeaModel {
         /**
          * <p>The phase type used to distinguish between the full data and incremental data phases for Redis. Valid values:</p>
          * <ul>
-         * <li>full: The full data phase.</li>
-         * <li>inc: The incremental data phase.</li>
+         * <li>full: the full data phase.</li>
+         * <li>inc: the incremental data phase.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -667,6 +729,14 @@ public class ListJobStepResponseBody extends TeaModel {
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public ListJobStepResponseBodyJobSteps setDestConnForUser(java.util.List<ListJobStepResponseBodyJobStepsDestConnForUser> destConnForUser) {
+            this.destConnForUser = destConnForUser;
+            return this;
+        }
+        public java.util.List<ListJobStepResponseBodyJobStepsDestConnForUser> getDestConnForUser() {
+            return this.destConnForUser;
         }
 
         public ListJobStepResponseBodyJobSteps setErrMsg(String errMsg) {
@@ -755,6 +825,14 @@ public class ListJobStepResponseBody extends TeaModel {
         }
         public Integer getSerial() {
             return this.serial;
+        }
+
+        public ListJobStepResponseBodyJobSteps setSrcConnForUser(java.util.List<ListJobStepResponseBodyJobStepsSrcConnForUser> srcConnForUser) {
+            this.srcConnForUser = srcConnForUser;
+            return this;
+        }
+        public java.util.List<ListJobStepResponseBodyJobStepsSrcConnForUser> getSrcConnForUser() {
+            return this.srcConnForUser;
         }
 
         public ListJobStepResponseBodyJobSteps setState(String state) {

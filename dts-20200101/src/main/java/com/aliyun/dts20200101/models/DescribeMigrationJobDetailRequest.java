@@ -8,7 +8,7 @@ public class DescribeMigrationJobDetailRequest extends TeaModel {
     public DescribeMigrationJobDetailRequestMigrationMode migrationMode;
 
     /**
-     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.</p>
+     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>12323344****</p>
@@ -17,7 +17,7 @@ public class DescribeMigrationJobDetailRequest extends TeaModel {
     public String accountId;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> parameter can only contain ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. You can generate the value from your client to ensure that the value is unique across different requests. The <strong>ClientToken</strong> parameter supports only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe63****</p>
@@ -26,7 +26,7 @@ public class DescribeMigrationJobDetailRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the data migration instance. You can call the <strong>DescribeMigrationJobs</strong> operation to query the instance ID.</p>
+     * <p>Instance ID of the data migration instance. You can call the <strong>DescribeMigrationJobs</strong> operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -155,8 +155,8 @@ public class DescribeMigrationJobDetailRequest extends TeaModel {
         /**
          * <p>Specifies whether to query the details of full data migration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.<blockquote>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.<blockquote>
          * <p>Default value: <strong>false</strong>.</p>
          * </blockquote>
          * </li>
@@ -171,8 +171,8 @@ public class DescribeMigrationJobDetailRequest extends TeaModel {
         /**
          * <p>Specifies whether to query the details of incremental data migration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.<blockquote>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.<blockquote>
          * <p>Default value: <strong>false</strong>.</p>
          * </blockquote>
          * </li>
@@ -187,8 +187,8 @@ public class DescribeMigrationJobDetailRequest extends TeaModel {
         /**
          * <p>Specifies whether to query the details of schema migration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes.</li>
-         * <li><strong>false</strong>: no.<blockquote>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.<blockquote>
          * <p>Default value: <strong>false</strong>.</p>
          * </blockquote>
          * </li>

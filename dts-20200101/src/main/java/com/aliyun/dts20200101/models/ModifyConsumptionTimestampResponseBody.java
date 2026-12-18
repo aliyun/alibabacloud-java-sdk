@@ -23,7 +23,7 @@ public class ModifyConsumptionTimestampResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>ABBACEFC-CBA9-4F80-A337-42F202F5****</p>

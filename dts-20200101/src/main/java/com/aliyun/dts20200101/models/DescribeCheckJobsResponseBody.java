@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeCheckJobsResponseBody extends TeaModel {
     /**
-     * <p>The information about the verification tasks.</p>
+     * <p>The verification task information.</p>
      */
     @NameInMap("CheckJobs")
     public java.util.List<DescribeCheckJobsResponseBodyCheckJobs> checkJobs;
 
     /**
-     * <p>The dynamic error code. This parameter will be deprecated.</p>
+     * <p>The dynamic error code. This parameter will be deprecated soon.</p>
      * 
      * <strong>example:</strong>
      * <p>403</p>
@@ -20,7 +20,7 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the error message of the <strong>ErrMessage</strong> parameter. &gt; If <strong>ErrMessage</strong> returns <strong>The value of input parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>[1,2,3]</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
+     * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the error message of the <strong>ErrMessage</strong> parameter. &gt; If <strong>ErrMessage</strong> returns <strong>thevalueofinputparameter%sisnotvalid</strong> and <strong>DynamicMessage</strong> returns <strong>[1,2,3]</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
      * 
      * <strong>example:</strong>
      * <p>present environment is not support,so skip.</p>
@@ -197,8 +197,8 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>POSTPAY</strong>: pay-as-you-go.</li>
-         * <li><strong>PREPAY</strong>: subscription.</li>
+         * <li><strong>POSTPAY</strong>: pay-as-you-go</li>
+         * <li><strong>PREPAY</strong>: subscription</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -219,8 +219,8 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         /**
          * <p>The data validation method. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Full data validation.</li>
-         * <li><strong>2</strong>: Incremental data validation.</li>
+         * <li><strong>1</strong>: full validation</li>
+         * <li><strong>2</strong>: incremental validation</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -248,7 +248,7 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         public Long diffSum;
 
         /**
-         * <p>The ID of the data migration, synchronization, or change tracking instance.</p>
+         * <p>The ID of the migration, synchronization, or change tracking instance.</p>
          * 
          * <strong>example:</strong>
          * <p>dtsz8tc99sy2158b36</p>
@@ -257,7 +257,7 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         public String dtsInstanceID;
 
         /**
-         * <p>The ID of the data migration, synchronization, or change tracking task.</p>
+         * <p>The ID of the migration, synchronization, or change tracking task.</p>
          * 
          * <strong>example:</strong>
          * <p>n08o6si4q338b1x</p>
@@ -287,7 +287,7 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         public String groupId;
 
         /**
-         * <p>The instance specifications.</p>
+         * <p>The instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>SMALL</p>
@@ -305,7 +305,7 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         public String jobName;
 
         /**
-         * <p>The ID of the task.</p>
+         * <p>The ID of the task step.</p>
          * 
          * <strong>example:</strong>
          * <p>as0e1ks426bq3z0</p>
@@ -314,10 +314,10 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         public String jobStepId;
 
         /**
-         * <p>This parameter will be deprecated.</p>
+         * <p>This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>migrate</p>
          */
         @NameInMap("ParentJobType")
         public String parentJobType;
@@ -334,8 +334,8 @@ public class DescribeCheckJobsResponseBody extends TeaModel {
         /**
          * <p>The verification result. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Passed.</li>
-         * <li><strong>1</strong>: Failed.</li>
+         * <li><strong>0</strong>: The verification passed.</li>
+         * <li><strong>1</strong>: The verification failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

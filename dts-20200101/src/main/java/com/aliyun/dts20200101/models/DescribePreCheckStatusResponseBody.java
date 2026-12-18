@@ -5,18 +5,18 @@ import com.aliyun.tea.*;
 
 public class DescribePreCheckStatusResponseBody extends TeaModel {
     /**
-     * <p>The list of evaluation tasks.</p>
+     * <p>The display list of the evaluation task.</p>
      */
     @NameInMap("AnalysisJobProgress")
     public java.util.List<DescribePreCheckStatusResponseBodyAnalysisJobProgress> analysisJobProgress;
 
     /**
-     * <p>The task code, which represents the queried subtask. Valid values:</p>
+     * <p>The task code that represents the queried subtask. Valid values:</p>
      * <ul>
      * <li><strong>01</strong>: Precheck.</li>
-     * <li><strong>02</strong>: Schema migration or initialization.</li>
-     * <li><strong>03</strong>: Full data migration or initialization.</li>
-     * <li><strong>04</strong>: Incremental migration or synchronization.</li>
+     * <li><strong>02</strong>: Schema migration or initial schema synchronization.</li>
+     * <li><strong>03</strong>: Full data migration or initial full data synchronization.</li>
+     * <li><strong>04</strong>: Incremental data migration or synchronization.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -123,7 +123,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
      * <li><strong>Checking</strong>: Checking.</li>
      * <li><strong>Migrating</strong>: Migrating.</li>
      * <li><strong>Failed</strong>: Failed.</li>
-     * <li><strong>Catched</strong>: Incremental migration or synchronization in progress.</li>
+     * <li><strong>Catched</strong>: Incremental data migration or synchronization in progress.</li>
      * <li><strong>Finished</strong>: Finished.</li>
      * </ul>
      * 
@@ -329,7 +329,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <p>The DTS error message when the specific item fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>DTS-1020042 Execute sql error sql: Table \&quot;customer\&quot; already exists</p>
+         * <p>DTS-1020042 Execute sql error sql: Table &quot;customer&quot; already exists</p>
          */
         @NameInMap("ErrMsg")
         public String errMsg;
@@ -393,7 +393,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
 
     public static class DescribePreCheckStatusResponseBodyAnalysisJobProgress extends TeaModel {
         /**
-         * <p>The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+         * <p>The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-16T08:01:31.000+00:00</p>
@@ -402,7 +402,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String bootTime;
 
         /**
-         * <p>Indicates whether the sub-item can be skipped.</p>
+         * <p>Specifies whether skipping the sub-item is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -429,7 +429,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String ddlSql;
 
         /**
-         * <p>The task latency.</p>
+         * <p>The latency of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -447,7 +447,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String destSchema;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -474,7 +474,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String errMsg;
 
         /**
-         * <p>The end time of the evaluation task, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+         * <p>The end time of the evaluation task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-16T08:01:31.000+00:00</p>
@@ -492,7 +492,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:</p>
+         * <p>Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:</p>
          * <ul>
          * <li><strong>N</strong>: No.</li>
          * <li><strong>Y</strong>: Yes.</li>
@@ -538,7 +538,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String names;
 
         /**
-         * <p>The number of the evaluation item.</p>
+         * <p>The serial number of the evaluation item.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -547,7 +547,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public Integer orderNum;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -556,7 +556,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String parentObj;
 
         /**
-         * <p>The solution for the evaluation item.</p>
+         * <p>The repair method for the evaluation item.</p>
          * 
          * <strong>example:</strong>
          * <p>ANALYSIS_</p>
@@ -565,7 +565,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String repairMethod;
 
         /**
-         * <p>Indicates whether the evaluation item is configured to be skipped after it fails. Valid values:</p>
+         * <p>Specifies whether to skip the evaluation item after it fails. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
@@ -914,7 +914,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
 
     public static class DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress extends TeaModel {
         /**
-         * <p>The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+         * <p>The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-30T03:36:11.000+00:00</p>
@@ -925,8 +925,8 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         /**
          * <p>Indicates whether DTS supports skipping the item after it fails. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -954,7 +954,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String ddlSql;
 
         /**
-         * <p>The task latency.</p>
+         * <p>The latency of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -972,7 +972,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String destSchema;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -999,7 +999,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String errMsg;
 
         /**
-         * <p>The task completion time. The time follows the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The completion time of the task. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-31T03:36:11.000+00:00</p>
@@ -1017,7 +1017,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:</p>
+         * <p>Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:</p>
          * <ul>
          * <li><strong>N</strong>: No.</li>
          * <li><strong>Y</strong>: Yes.</li>
@@ -1063,7 +1063,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String names;
 
         /**
-         * <p>The item number.</p>
+         * <p>The serial number of the item.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1072,7 +1072,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public Integer orderNum;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -1081,7 +1081,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String parentObj;
 
         /**
-         * <p>The solution to a precheck failure.</p>
+         * <p>The repair method used when the precheck fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CHECK__ERROR_SAME_OBJ_REPAIR</p>
@@ -1090,7 +1090,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String repairMethod;
 
         /**
-         * <p>Indicates whether the specific item is configured to be skipped after it fails. Valid values:</p>
+         * <p>Specifies whether to skip the specific item after it fails. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
@@ -1114,8 +1114,8 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         /**
          * <p>The check result. Valid values:</p>
          * <ul>
-         * <li><strong>Failed</strong>: The check failed.</li>
-         * <li><strong>Success</strong>: The check succeeded.</li>
+         * <li><strong>Failed</strong>: failed.</li>
+         * <li><strong>Success</strong>: succeeded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1390,11 +1390,11 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String destRegionCidr;
 
         /**
-         * <p>The connection method of the destination instance. Valid values:</p>
+         * <p>The connection type of the destination instance. Valid values:</p>
          * <ul>
          * <li><strong>ALIYUN</strong>: Alibaba Cloud instance.</li>
-         * <li><strong>OTHER</strong>: Public IP address.</li>
-         * <li><strong>ECS</strong>: Self-managed database hosted on ECS.</li>
+         * <li><strong>OTHER</strong>: public IP address.</li>
+         * <li><strong>ECS</strong>: self-managed database hosted on ECS.</li>
          * <li><strong>EXPRESS</strong>: Express Connect circuit, VPN gateway, or Smart Access Gateway.</li>
          * <li><strong>CEN</strong>: Cloud Enterprise Network (CEN).</li>
          * <li><strong>DG</strong>: Database Gateway.</li>
@@ -1449,11 +1449,11 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public java.util.List<DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress> jobProgress;
 
         /**
-         * <p>The connection method of the source instance. Valid values:</p>
+         * <p>The connection type of the source instance. Valid values:</p>
          * <ul>
          * <li><strong>ALIYUN</strong>: Alibaba Cloud instance.</li>
-         * <li><strong>OTHER</strong>: Public IP address.</li>
-         * <li><strong>ECS</strong>: Self-managed database hosted on ECS.</li>
+         * <li><strong>OTHER</strong>: public IP address.</li>
+         * <li><strong>ECS</strong>: self-managed database hosted on ECS.</li>
          * <li><strong>EXPRESS</strong>: Express Connect circuit, VPN gateway, or Smart Access Gateway.</li>
          * <li><strong>CEN</strong>: Cloud Enterprise Network (CEN).</li>
          * <li><strong>DG</strong>: Database Gateway.</li>
@@ -1486,8 +1486,8 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         /**
          * <p>The check result. Valid values:</p>
          * <ul>
-         * <li><strong>Failed</strong>: The check failed.</li>
-         * <li><strong>Success</strong>: The check succeeded.</li>
+         * <li><strong>Failed</strong>: failed.</li>
+         * <li><strong>Success</strong>: succeeded.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1629,7 +1629,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>CREATE TABLE <code>dtstestdata</code>.<code>customer</code> (\n<code>runoob_id</code>  int(10) unsigned   auto_increment  COMMENT \&quot;\&quot;   NOT NULL   , \n<code>runoob_title</code>  varchar(100)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT \&quot;\&quot;   NOT NULL   , \n<code>runoob_author1216</code>  varchar(40)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT \&quot;\&quot;   NOT NULL   , \n<code>submission_date1216</code>  date     COMMENT \&quot;\&quot;   NULL   \n, PRIMARY KEY (<code>runoob_id</code>)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=<code>utf8</code> DEFAULT COLLATE <code>utf8_general_ci</code> ROW_FORMAT= Dynamic comment = \&quot;\&quot; ;\n</p>
+         * <p>CREATE TABLE <code>dtstestdata</code>.<code>customer</code> (\n<code>runoob_id</code>  int(10) unsigned   auto_increment  COMMENT &quot;&quot;   NOT NULL   , \n<code>runoob_title</code>  varchar(100)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT &quot;&quot;   NOT NULL   , \n<code>runoob_author1216</code>  varchar(40)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT &quot;&quot;   NOT NULL   , \n<code>submission_date1216</code>  date     COMMENT &quot;&quot;   NULL   \n, PRIMARY KEY (<code>runoob_id</code>)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=<code>utf8</code> DEFAULT COLLATE <code>utf8_general_ci</code> ROW_FORMAT= Dynamic comment = &quot;&quot; ;\n</p>
          */
         @NameInMap("ErrData")
         public String errData;
@@ -1638,7 +1638,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <p>The DTS error message when the specific item fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>DTS-1020042 Execute sql error sql: Table \&quot;customer\&quot; already exists</p>
+         * <p>DTS-1020042 Execute sql error sql: Table &quot;customer&quot; already exists</p>
          */
         @NameInMap("ErrMsg")
         public String errMsg;
@@ -1702,7 +1702,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
 
     public static class DescribePreCheckStatusResponseBodyJobProgress extends TeaModel {
         /**
-         * <p>The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+         * <p>The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-16T08:01:31.000+00:00</p>
@@ -1711,7 +1711,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String bootTime;
 
         /**
-         * <p>Indicates whether DTS supports skipping the specific item after it fails.</p>
+         * <p>Specifies whether DTS supports skipping the specific item after it fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1732,13 +1732,13 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <p>The executed DDL operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>CREATE TABLE <code>dtstestdata</code>.<code>order</code> (\n<code>orderid</code>  int(11)     COMMENT \&quot;\&quot;   NOT NULL   , \n<code>username</code>  char(32)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT \&quot;\&quot;   NULL   , \n<code>ordertime</code>  datetime     COMMENT \&quot;\&quot;   NULL   , \n<code>commodity</code>  varchar(32)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT \&quot;\&quot;   NULL   , \n<code>phonenumber</code>  int(11)     COMMENT \&quot;\&quot;   NULL   , \n<code>address</code>  text  CHARSET <code>utf8mb4</code> COLLATE <code>utf8mb4_general_ci</code>    COMMENT \&quot;\&quot;   NULL   \n, PRIMARY KEY (<code>orderid</code>)) engine=InnoDB DEFAULT CHARSET=<code>gbk</code> DEFAULT COLLATE <code>gbk_chinese_ci</code> ROW_FORMAT= Dynamic comment = \&quot;\&quot; ;\n</p>
+         * <p>CREATE TABLE <code>dtstestdata</code>.<code>order</code> (\n<code>orderid</code>  int(11)     COMMENT &quot;&quot;   NOT NULL   , \n<code>username</code>  char(32)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT &quot;&quot;   NULL   , \n<code>ordertime</code>  datetime     COMMENT &quot;&quot;   NULL   , \n<code>commodity</code>  varchar(32)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT &quot;&quot;   NULL   , \n<code>phonenumber</code>  int(11)     COMMENT &quot;&quot;   NULL   , \n<code>address</code>  text  CHARSET <code>utf8mb4</code> COLLATE <code>utf8mb4_general_ci</code>    COMMENT &quot;&quot;   NULL   \n, PRIMARY KEY (<code>orderid</code>)) engine=InnoDB DEFAULT CHARSET=<code>gbk</code> DEFAULT COLLATE <code>gbk_chinese_ci</code> ROW_FORMAT= Dynamic comment = &quot;&quot; ;\n</p>
          */
         @NameInMap("DdlSql")
         public String ddlSql;
 
         /**
-         * <p>The incremental migration or synchronization latency.</p>
+         * <p>The incremental data migration or synchronization latency.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1756,7 +1756,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String destSchema;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1783,7 +1783,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String errMsg;
 
         /**
-         * <p>The completion time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format (UTC).</p>
+         * <p>The time when the specific item was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-16T08:01:34.000+00:00</p>
@@ -1792,7 +1792,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The ID recorded in the metadatabase.</p>
+         * <p>The ID of the record in the metadatabase.</p>
          * 
          * <strong>example:</strong>
          * <p>5632</p>
@@ -1801,7 +1801,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:</p>
+         * <p>Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:</p>
          * <ul>
          * <li><strong>N</strong>: No.</li>
          * <li><strong>Y</strong>: Yes.</li>
@@ -1847,7 +1847,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String names;
 
         /**
-         * <p>The item number.</p>
+         * <p>The serial number of the item.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1856,7 +1856,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public Integer orderNum;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -1865,7 +1865,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String parentObj;
 
         /**
-         * <p>The solution if the specific item fails.</p>
+         * <p>The repair method corresponding to the failure of the specific item.</p>
          * 
          * <strong>example:</strong>
          * <p>CHECK__ERROR_SAME_OBJ_REPAIR</p>
@@ -1874,7 +1874,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String repairMethod;
 
         /**
-         * <p>Indicates whether the specific item is configured to be skipped after it fails. Valid values:</p>
+         * <p>Specifies whether to skip the specific item after it fails. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
@@ -2151,7 +2151,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
 
     public static class DescribePreCheckStatusResponseBodyNetworkDiagnosisResultDiagnosis extends TeaModel {
         /**
-         * <p>The documentation URL for the China site.</p>
+         * <p>The documentation URL for China.</p>
          * 
          * <strong>example:</strong>
          * <p>https://<em><strong>.ali</strong></em>.com/document_detail/470447.html</p>
@@ -2291,7 +2291,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <p>The error record.</p>
          * 
          * <strong>example:</strong>
-         * <p>CREATE TABLE <code>dtstestdata</code>.<code>customer</code> (\n<code>runoob_id</code> int(10) unsigned auto_increment COMMENT \&quot;\&quot; NOT NULL , \n<code>runoob_title</code> varchar(100) CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code> COMMENT \&quot;\&quot; NOT NULL , \n<code>runoob_author1216</code> varchar(40) CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code> COMMENT \&quot;\&quot; NOT NULL , \n<code>submission_date1216</code> date COMMENT \&quot;\&quot; NULL \n, PRIMARY KEY (<code>runoob_id</code>)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=<code>utf8</code> DEFAULT COLLATE <code>utf8_general_ci</code> ROW_FORMAT= Dynamic comment = \&quot;\&quot; ;\n</p>
+         * <p>CREATE TABLE <code>dtstestdata</code>.<code>customer</code> (\n<code>runoob_id</code> int(10) unsigned auto_increment COMMENT &quot;&quot; NOT NULL , \n<code>runoob_title</code> varchar(100) CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code> COMMENT &quot;&quot; NOT NULL , \n<code>runoob_author1216</code> varchar(40) CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code> COMMENT &quot;&quot; NOT NULL , \n<code>submission_date1216</code> date COMMENT &quot;&quot; NULL \n, PRIMARY KEY (<code>runoob_id</code>)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=<code>utf8</code> DEFAULT COLLATE <code>utf8_general_ci</code> ROW_FORMAT= Dynamic comment = &quot;&quot; ;\n</p>
          */
         @NameInMap("ErrData")
         public String errData;
@@ -2364,7 +2364,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
 
     public static class DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress extends TeaModel {
         /**
-         * <p>The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).</p>
+         * <p>The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-30T03:36:11.000+00:00</p>
@@ -2375,8 +2375,8 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         /**
          * <p>Indicates whether DTS supports skipping the item after it fails. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2404,7 +2404,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String ddlSql;
 
         /**
-         * <p>The incremental data migration or synchronization latency.</p>
+         * <p>The incremental data migration latency or synchronization latency.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2422,10 +2422,10 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String destSchema;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>1</p>
          */
         @NameInMap("DiffRow")
         public Long diffRow;
@@ -2449,7 +2449,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String errMsg;
 
         /**
-         * <p>The completion time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.</p>
+         * <p>The completion time. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-03-31T03:36:11.000+00:00</p>
@@ -2467,7 +2467,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:</p>
+         * <p>Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:</p>
          * <ul>
          * <li><strong>N</strong>: No.</li>
          * <li><strong>Y</strong>: Yes.</li>
@@ -2513,7 +2513,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String names;
 
         /**
-         * <p>The item number.</p>
+         * <p>The serial number of the item.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2522,7 +2522,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public Integer orderNum;
 
         /**
-         * <p>This parameter will be deprecated soon.</p>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -2531,7 +2531,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         public String parentObj;
 
         /**
-         * <p>The solution to a precheck failure.</p>
+         * <p>The repair method used when the precheck fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CHECK__ERROR_SAME_OBJ_REPAIR</p>
@@ -2542,8 +2542,8 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the task is skipped. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2569,7 +2569,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <li><strong>Checking</strong>: Checking.</li>
          * <li><strong>Migrating</strong>: Migrating.</li>
          * <li><strong>Failed</strong>: Failed.</li>
-         * <li><strong>Catched</strong>: Incremental migration or synchronization in progress.</li>
+         * <li><strong>Catched</strong>: Incremental data migration or synchronization in progress.</li>
          * <li><strong>Finished</strong>: Finished.</li>
          * </ul>
          * 
@@ -2820,10 +2820,10 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
         /**
          * <p>The task code, which indicates the type of the queried subtask. Valid values:</p>
          * <ul>
-         * <li><strong>01</strong>: Precheck.</li>
-         * <li><strong>02</strong>: Schema migration or initial schema synchronization.</li>
-         * <li><strong>03</strong>: Full data migration or initial full data synchronization.</li>
-         * <li><strong>04</strong>: Incremental data migration or incremental data synchronization.</li>
+         * <li><strong>01</strong>: precheck.</li>
+         * <li><strong>02</strong>: schema migration or initial schema synchronization.</li>
+         * <li><strong>03</strong>: full data migration or initial full data synchronization.</li>
+         * <li><strong>04</strong>: incremental data migration or incremental data synchronization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2873,7 +2873,7 @@ public class DescribePreCheckStatusResponseBody extends TeaModel {
          * <li><strong>Checking</strong>: Checking.</li>
          * <li><strong>Migrating</strong>: Migrating.</li>
          * <li><strong>Failed</strong>: Failed.</li>
-         * <li><strong>Catched</strong>: Incremental migration or synchronization in progress.</li>
+         * <li><strong>Catched</strong>: Incremental data migration or synchronization in progress.</li>
          * <li><strong>Finished</strong>: Finished.</li>
          * </ul>
          * 

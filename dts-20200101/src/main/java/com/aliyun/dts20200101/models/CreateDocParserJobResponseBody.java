@@ -14,7 +14,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The dynamic error code. This parameter will be deprecated soon.</p>
+     * <p>The dynamic error code. This parameter will be deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>403</p>
@@ -23,7 +23,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace %s in the <strong>ErrMessage</strong> response parameter.</p>
+     * <p>The dynamic error message, which is used to replace %s in the error message of the <strong>ErrMessage</strong> response parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>present environment is not support, so skip</p>
@@ -32,7 +32,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The error code returned when the call fails.</p>
+     * <p>The error code returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>
@@ -41,7 +41,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>The error message returned when the call fails.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>
@@ -59,7 +59,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>FDC111B1-ACBF-457D-9656-247FDEE9****</p>
@@ -68,7 +68,7 @@ public class CreateDocParserJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

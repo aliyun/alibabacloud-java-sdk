@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     /**
-     * <p>The dynamic error code. This parameter will be deprecated.</p>
+     * <p>The dynamic error code. This parameter will be deprecated soon.</p>
      * 
      * <strong>example:</strong>
      * <p>403</p>
@@ -16,7 +16,7 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     /**
      * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the <strong>ErrMessage</strong> error message.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the <strong>DtsJobId</strong> request parameter is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified request parameter <strong>DtsJobId</strong> is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The error code returned when an error occurs.</p>
+     * <p>The error code returned when an error occurs during the call.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>
@@ -35,7 +35,7 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>The error message returned when an error occurs.</p>
+     * <p>The error message returned when an error occurs during the call.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>
@@ -65,10 +65,10 @@ public class DescribeDocParserJobStatusResponseBody extends TeaModel {
      * <p>The status of the DTS document parsing task. Valid values:</p>
      * <ul>
      * <li><strong>NotStarted</strong>: Not started.</li>
-     * <li><strong>Running</strong>: Parsing documents.</li>
-     * <li><strong>Suspending</strong>: Suspending.</li>
-     * <li><strong>Failed</strong>: Document parsing failed.</li>
-     * <li><strong>Finished</strong>: Document parsing completed.</li>
+     * <li><strong>Running</strong>: The document is being parsed.</li>
+     * <li><strong>Suspending</strong>: The task is being suspended.</li>
+     * <li><strong>Failed</strong>: The document parsing failed.</li>
+     * <li><strong>Finished</strong>: The document parsing is complete.</li>
      * </ul>
      * 
      * <strong>example:</strong>

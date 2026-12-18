@@ -62,7 +62,7 @@ public class DescribeSubscriptionInstancesResponseBody extends TeaModel {
     public String success;
 
     /**
-     * <p>The total number of change tracking instances that meet the query conditions under the Alibaba Cloud account.</p>
+     * <p>The total number of change tracking instances that meet the specified conditions under the Alibaba Cloud account.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

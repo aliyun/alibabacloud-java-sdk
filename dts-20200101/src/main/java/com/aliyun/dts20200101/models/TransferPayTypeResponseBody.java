@@ -18,7 +18,7 @@ public class TransferPayTypeResponseBody extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The error code. This parameter will be deprecated.</p>
+     * <p>The error code. This parameter is about to be deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -27,7 +27,7 @@ public class TransferPayTypeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>o4nh3g7jg56****</p>
@@ -36,9 +36,9 @@ public class TransferPayTypeResponseBody extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the error message returned in the <strong>ErrMessage</strong> parameter.</p>
+     * <p>The dynamic error message. This parameter is used to replace <strong>%s</strong> in the <strong>ErrMessage</strong> parameter.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified request parameter <strong>DtsJobId</strong> is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,14 +48,14 @@ public class TransferPayTypeResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The time when the subscription instance expires. The value is a UNIX timestamp.</p>
+     * <p>The expiration time of the subscription instance. The value is a UNIX timestamp.</p>
      * <blockquote>
      * <ul>
-     * <li>If the modified instance is a pay-as-you-go instance, this value is null.</li>
+     * <li>If the modified instance is a pay-as-you-go instance, this value is empty.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>You can obtain a UNIX timestamp conversion tool by using a search engine.</li>
+     * <li>You can use a search engine to obtain a UNIX timestamp conversion tool.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class TransferPayTypeResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>601B6F25-21E7-4484-99D5-3EF2625C****</p>

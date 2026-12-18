@@ -24,7 +24,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * <li><strong>true</strong>: yes.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only when a valid task ID is specified for the <strong>JobId</strong> parameter and this parameter is set to <strong>true</strong>.</p>
+     * <p>This parameter takes effect only when it is set to <strong>true</strong> and a valid task ID is specified for the <strong>JobId</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public Boolean autoStart;
 
     /**
-     * <p>The specifications of the ETL node. Unit: compute unit (CU). 1 CU equals 1 vCPU and 4 GB of memory. The value must be an integer greater than or equal to 2.
+     * <p>The specifications of the ETL task. Unit: compute unit (CU). 1 CU equals 1 vCPU and 4 GB of memory. The value must be an integer greater than or equal to 2.
      * &lt;props=&quot;china&quot;&gt;</p>
      * <blockquote>
      * <p>If you specify this parameter, the <a href="https://help.aliyun.com/document_detail/212324.html">ETL feature</a> is enabled to perform data cleaning and transformation.</p>
@@ -47,9 +47,9 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public Integer computeUnit;
 
     /**
-     * <p>The number of private custom ApsaraDB RDS instances in PolarDB-X. Default value: <strong>1</strong>.</p>
+     * <p>The number of private custom ApsaraDB RDS instances under PolarDB-X. Default value: <strong>1</strong>.</p>
      * <blockquote>
-     * <p>This parameter is required only when the <strong>SourceEndpointEngineName</strong> parameter is set to <strong>drds</strong>.</p>
+     * <p>This parameter is required only when <strong>SourceEndpointEngineName</strong> is set to <strong>drds</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -62,11 +62,12 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * <p>The database engine type of the destination instance. Valid values:</p>
      * <ul>
      * <li><strong>MySQL</strong>: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL databases.</li>
-     * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
-     * <li><strong>polardb_o</strong>: PolarDB O DPI engine.</li>
-     * <li><strong>polardb_pg</strong>: PolarDB for PostgreSQL.</li>
-     * <li><strong>Redis</strong>: Redis database, including Tair (Redis OSS-Compatible) and self-managed Redis databases.</li>
-     * <li><strong>DRDS</strong>: cloud-native distributed database PolarDB-X 1.0 and 2.0.</li>
+     * <li><strong>PolarDB</strong>: PolarDB for MySQL cluster.</li>
+     * <li><strong>polardb_o</strong>: PolarDB O engine.</li>
+     * <li><strong>polardb_pg</strong>: PolarDB for PostgreSQL cluster.</li>
+     * <li><strong>Redis</strong>: Redis database, including Tair (Redis® OSS-Compatible) and self-managed Redis databases.</li>
+     * <li><strong>DRDS</strong>: cloud-native distributed database PolarDB-X 1.0.</li>
+     * <li><strong>PolarDBX20</strong>: cloud-native distributed database PolarDB-X 2.0.</li>
      * <li><strong>PostgreSQL</strong>: self-managed PostgreSQL database.</li>
      * <li><strong>odps</strong>: MaxCompute.</li>
      * <li><strong>oracle</strong>: self-managed Oracle database.</li>
@@ -76,7 +77,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * <li><strong>ADB30</strong>: cloud-native data warehouse AnalyticDB MySQL 3.0.</li>
      * <li><strong>Greenplum</strong>: cloud-native data warehouse AnalyticDB PostgreSQL.</li>
      * <li><strong>MSSQL</strong>: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.</li>
-     * <li><strong>kafka</strong>: Kafka database, including MSMQ Kafka Edition and self-managed Kafka clusters.</li>
+     * <li><strong>kafka</strong>: Kafka database, including MSMQ for Apache Kafka and self-managed Kafka clusters.</li>
      * <li><strong>DataHub</strong>: DataHub.</li>
      * <li><strong>DB2</strong>: self-managed Db2 for LUW database.</li>
      * <li><strong>as400</strong>: AS/400.</li>
@@ -89,7 +90,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * </blockquote>
      * <ul>
      * <li>For more information about the supported source and destination databases, see <a href="https://help.aliyun.com/document_detail/130744.html">Supported databases, initial synchronization types, and synchronization topology</a> and <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</li>
-     * <li>You must specify this parameter or the <strong>JobId</strong> parameter.</li>
+     * <li>You must specify this parameter or <strong>JobId</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
     /**
      * <p>The region of the destination instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * <blockquote>
-     * <p>You must specify this parameter or the <strong>JobId</strong> parameter.</p>
+     * <p>You must specify this parameter or <strong>JobId</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -111,7 +112,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public String destinationRegion;
 
     /**
-     * <p>The region to which the instance belongs. The value must be the same as the value of the <strong>RegionId</strong> parameter.</p>
+     * <p>The region to which the instance belongs. The value must be the same as the value of <strong>RegionId</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -120,10 +121,10 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public String dtsRegion;
 
     /**
-     * <p>The number of DUs allocated to the DTS task in the dedicated DTS cluster. Valid values: <strong>1</strong> to <strong>100</strong>.</p>
+     * <p>The number of DU resources allocated to the DTS task in the dedicated DTS cluster. Valid values: <strong>1</strong> to <strong>100</strong>.</p>
      * <blockquote>
      * <ul>
-     * <li>The specified value must not exceed the number of available DUs in the dedicated DTS cluster.</li>
+     * <li>The specified value must be within the range of available DUs in the dedicated DTS cluster.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -137,11 +138,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public Integer du;
 
     /**
-     * <p>The billing type for change tracking. Valid values:</p>
-     * <ul>
-     * <li><strong>ONLY_CONFIGURATION_FEE</strong>: Only configuration fees are charged, and data traffic fees are waived.</li>
-     * <li><strong>CONFIGURATION_FEE_AND_DATA_FEE</strong>: Data traffic fees are charged in addition to configuration fees.</li>
-     * </ul>
+     * <p>The billing type for change tracking. Valid values: <strong>ONLY_CONFIGURATION_FEE</strong> (only the configuration fee is charged and the data traffic fee is waived) and <strong>CONFIGURATION_FEE_AND_DATA_FEE</strong> (the data traffic fee is charged in addition to the configuration fee).</p>
      * 
      * <strong>example:</strong>
      * <p>ONLY_CONFIGURATION_FEE</p>
@@ -149,17 +146,27 @@ public class CreateDtsInstanceRequest extends TeaModel {
     @NameInMap("FeeType")
     public String feeType;
 
+    /**
+     * <p>Specifies whether to enable the DTS Insight intelligent O&amp;M module for the newly created DTS instance. For task types that support DTS Insight, enabling this module adds the Insight component to the purchase request. Valid values:</p>
+     * <ul>
+     * <li>true: yes.</li>
+     * <li>false: no.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("InsightModule")
     public Boolean insightModule;
 
     /**
      * <p>The specifications of the data migration or data synchronization instance.</p>
      * <ul>
-     * <li>Valid values for data migration instances: <strong>xxlarge</strong>, <strong>xlarge</strong>, <strong>large</strong>, <strong>medium</strong>, and <strong>small</strong>.</li>
-     * <li>Valid values for data synchronization instances: <strong>large</strong>, <strong>medium</strong>, <strong>small</strong>, and <strong>micro</strong>.</li>
+     * <li>Supported specifications for data migration instances: <strong>xxlarge</strong>, <strong>xlarge</strong>, <strong>large</strong>, <strong>medium</strong>, and <strong>small</strong>.</li>
+     * <li>Supported specifications for data synchronization instances: <strong>large</strong>, <strong>medium</strong>, <strong>small</strong>, and <strong>micro</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about the performance of different specifications, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration links</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization links</a>.</p>
+     * <p>For more information about the performance of different specifications, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration instances</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization instances</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -171,7 +178,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
     /**
      * <p>The task ID (<strong>DtsJobId</strong>) returned by the <strong>ConfigureDtsJob</strong> operation.</p>
      * <blockquote>
-     * <p>If you specify this parameter, you do not need to specify the <strong>SourceRegion</strong>, <strong>DestinationRegion</strong>, <strong>Type</strong>, <strong>SourceEndpointEngineName</strong>, or <strong>DestinationEndpointEngineName</strong> parameters. Even if you specify them, the configurations in the <strong>JobId</strong> parameter prevail.</p>
+     * <p>If you specify this parameter, you do not need to specify the <strong>SourceRegion</strong>, <strong>DestinationRegion</strong>, <strong>Type</strong>, <strong>SourceEndpointEngineName</strong>, or <strong>DestinationEndpointEngineName</strong> parameters. Even if you specify them, the configurations in <strong>JobId</strong> prevail.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -221,9 +228,9 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The billing method for a subscription instance. Valid values: <strong>Year</strong> and <strong>Month</strong>.</p>
+     * <p>The billing method of the subscription instance. Valid values: <strong>Year</strong> and <strong>Month</strong>.</p>
      * <blockquote>
-     * <p>This parameter is valid and required only when the <strong>PayType</strong> parameter is set to <strong>PrePaid</strong> (upfront).</p>
+     * <p>This parameter is valid and required only when <strong>PayType</strong> is set to <strong>PrePaid</strong> (subscription).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -266,11 +273,12 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * <p>The database engine type of the source instance. Valid values:</p>
      * <ul>
      * <li><strong>MySQL</strong>: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL databases.</li>
-     * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
-     * <li><strong>polardb_o</strong>: PolarDB O DPI engine.</li>
-     * <li><strong>polardb_pg</strong>: PolarDB for PostgreSQL.</li>
-     * <li><strong>Redis</strong>: Redis database, including Tair (Redis OSS-Compatible) and self-managed Redis databases.</li>
-     * <li><strong>DRDS</strong>: cloud-native distributed database PolarDB-X 1.0 and 2.0.</li>
+     * <li><strong>PolarDB</strong>: PolarDB for MySQL cluster.</li>
+     * <li><strong>polardb_o</strong>: PolarDB O engine.</li>
+     * <li><strong>polardb_pg</strong>: PolarDB for PostgreSQL cluster.</li>
+     * <li><strong>Redis</strong>: Redis database, including Tair (Redis® OSS-Compatible) and self-managed Redis databases.</li>
+     * <li><strong>DRDS</strong>: cloud-native distributed database PolarDB-X 1.0.</li>
+     * <li><strong>PolarDBX20</strong>: cloud-native distributed database PolarDB-X 2.0.</li>
      * <li><strong>PostgreSQL</strong>: self-managed PostgreSQL database.</li>
      * <li><strong>odps</strong>: MaxCompute.</li>
      * <li><strong>oracle</strong>: self-managed Oracle database.</li>
@@ -280,12 +288,12 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * <li><strong>ADB30</strong>: cloud-native data warehouse AnalyticDB MySQL 3.0.</li>
      * <li><strong>Greenplum</strong>: cloud-native data warehouse AnalyticDB PostgreSQL.</li>
      * <li><strong>MSSQL</strong>: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.</li>
-     * <li><strong>kafka</strong>: Kafka database, including MSMQ Kafka Edition and self-managed Kafka clusters.</li>
+     * <li><strong>kafka</strong>: Kafka database, including MSMQ for Apache Kafka and self-managed Kafka clusters.</li>
      * <li><strong>DataHub</strong>: DataHub.</li>
      * <li><strong>DB2</strong>: self-managed Db2 for LUW database.</li>
      * <li><strong>as400</strong>: AS/400.</li>
      * <li><strong>Tablestore</strong>: Tablestore.</li>
-     * <li><strong>OceanBase</strong>: OceanBase (MySQL mode). Only data migration instances are supported.</li>
+     * <li><strong>OceanBase</strong>: OceanBase (MySQL mode). This engine is supported only for data migration instances.</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -294,7 +302,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * </blockquote>
      * <ul>
      * <li>For more information about the supported source and destination databases, see <a href="https://help.aliyun.com/document_detail/130744.html">Supported databases, initial synchronization types, and synchronization topology</a> and <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</li>
-     * <li>You must specify this parameter or the <strong>JobId</strong> parameter.</li>
+     * <li>You must specify this parameter or <strong>JobId</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -306,7 +314,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
     /**
      * <p>The region of the source instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * <blockquote>
-     * <p>You must specify this parameter or the <strong>JobId</strong> parameter.</p>
+     * <p>You must specify this parameter or <strong>JobId</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -334,7 +342,7 @@ public class CreateDtsInstanceRequest extends TeaModel {
      * <li><strong>MIGRATION</strong>: data migration.</li>
      * <li><strong>SYNC</strong>: data synchronization.</li>
      * <li><strong>SUBSCRIBE</strong>: change tracking.<blockquote>
-     * <p>You must specify this parameter or the <strong>JobId</strong> parameter.</p>
+     * <p>You must specify this parameter or <strong>JobId</strong>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -346,16 +354,16 @@ public class CreateDtsInstanceRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The subscription duration of the instance.</p>
+     * <p>The purchase duration of the subscription instance.</p>
      * <ul>
-     * <li>Valid values when the <strong>Period</strong> parameter is set to <strong>Month</strong>: 1, 2, 3, 4, 5, 6, 7, 8, and 9.</li>
-     * <li>Valid values when the <strong>Period</strong> parameter is set to <strong>Year</strong>: 1, 2, 3, and 5.<blockquote>
+     * <li>Valid values when <strong>Period</strong> is set to <strong>Month</strong>: 1, 2, 3, 4, 5, 6, 7, 8, and 9.</li>
+     * <li>Valid values when <strong>Period</strong> is set to <strong>Year</strong>: 1, 2, 3, and 5.<blockquote>
      * <ul>
-     * <li>This parameter is valid and required only when the <strong>PayType</strong> parameter is set to <strong>PrePaid</strong> (upfront).</li>
+     * <li>This parameter is valid and required only when <strong>PayType</strong> is set to <strong>PrePaid</strong> (subscription).</li>
      * </ul>
      * </blockquote>
      * </li>
-     * <li>You can specify the billing method for the subscription instance in the <strong>Period</strong> parameter.</li>
+     * <li>You can specify the billing method of the subscription instance in the <strong>Period</strong> parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>

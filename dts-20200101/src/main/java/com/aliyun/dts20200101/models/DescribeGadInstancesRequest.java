@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGadInstancesRequest extends TeaModel {
     /**
-     * <p>The list of database engine types. Separate multiple types with commas (,).</p>
+     * <p>The database engine types. Separate multiple types with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>MySQL,PostgreSQL,SQLServer</p>
@@ -22,6 +22,12 @@ public class DescribeGadInstancesRequest extends TeaModel {
     @NameInMap("InstanceName")
     public String instanceName;
 
+    /**
+     * <p>The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rm-example1234567890</p>
+     */
     @NameInMap("MasterDbInstanceId")
     public String masterDbInstanceId;
 

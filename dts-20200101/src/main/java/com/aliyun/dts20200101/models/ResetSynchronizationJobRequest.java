@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResetSynchronizationJobRequest extends TeaModel {
     /**
-     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</p>
+     * <p>The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter is scheduled for deprecation.</p>
      * 
      * <strong>example:</strong>
      * <p>12323344****</p>
@@ -17,7 +17,7 @@ public class ResetSynchronizationJobRequest extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <p>The region ID. You can set this parameter to specify the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -26,7 +26,7 @@ public class ResetSynchronizationJobRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzawhxxc****</p>
@@ -37,8 +37,8 @@ public class ResetSynchronizationJobRequest extends TeaModel {
     /**
      * <p>The synchronization direction. Valid values:</p>
      * <ul>
-     * <li><strong>Forward</strong>: Forward.</li>
-     * <li><strong>Reverse</strong>: Reverse.</li>
+     * <li><strong>Forward</strong>: Forward synchronization.</li>
+     * <li><strong>Reverse</strong>: Reverse synchronization.</li>
      * </ul>
      * <blockquote>
      * <ul>

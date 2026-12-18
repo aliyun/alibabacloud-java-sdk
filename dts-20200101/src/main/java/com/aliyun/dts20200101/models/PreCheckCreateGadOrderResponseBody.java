@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PreCheckCreateGadOrderResponseBody extends TeaModel {
     /**
-     * <p>The dynamic error code. This parameter is deprecated and will be phased out.</p>
+     * <p>The dynamic error code. This parameter is deprecated and will be removed.</p>
      * 
      * <strong>example:</strong>
      * <p>403</p>
@@ -14,16 +14,16 @@ public class PreCheckCreateGadOrderResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace %s in the error message returned by the ErrMessage parameter.</p>
+     * <p>The dynamic error message, which is used to replace the %s placeholder in the error message returned by the ErrMessage parameter.</p>
      * <blockquote>
-     * <p>If the ErrMessage parameter returns The Value of Input Parameter %s is not valid and the DynamicMessage parameter returns JobId, the JobId request parameter is invalid.</p>
+     * <p>If the ErrMessage parameter returns &quot;The Value of Input Parameter %s is not valid&quot; and the DynamicMessage parameter returns &quot;JobId&quot;, it indicates that the JobId request parameter is invalid.</p>
      * </blockquote>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
 
     /**
-     * <p>The error code returned if the call fails.</p>
+     * <p>The error code returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>
@@ -32,7 +32,7 @@ public class PreCheckCreateGadOrderResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>The error message returned if the call fails.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>
@@ -68,7 +68,7 @@ public class PreCheckCreateGadOrderResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>C166D79D-436B-45F0-B5A5-25E1959F****</p>
@@ -77,7 +77,11 @@ public class PreCheckCreateGadOrderResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <ul>
+     * <li>true: successful</li>
+     * <li>false: failed</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>

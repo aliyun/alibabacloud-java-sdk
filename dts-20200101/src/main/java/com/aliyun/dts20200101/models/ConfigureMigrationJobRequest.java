@@ -14,7 +14,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
     public ConfigureMigrationJobRequestSourceEndpoint sourceEndpoint;
 
     /**
-     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is pending deprecation.</p>
+     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>12323344****</p>
@@ -32,7 +32,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
     public String checkpoint;
 
     /**
-     * <p>The ID of the data migration instance. You can call the <strong>DescribeMigrationJobs</strong> operation to query the instance ID.</p>
+     * <p>Instance ID of the data migration instance. You can call the <strong>DescribeMigrationJobs</strong> operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
     public String migrationJobId;
 
     /**
-     * <p>The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name for easy identification. The name does not need to be unique.</p>
+     * <p>The name of the migration task. The name can be up to 32 characters in length. Specify a descriptive name that is easy to identify. Uniqueness is not required.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
     public String migrationJobName;
 
     /**
-     * <p>The objects to be migrated. The value is a JSON string and supports specific regular expressions. For more information, see <a href="~141901~">Configure migration objects</a>.</p>
+     * <p>The objects to be migrated. The value is a JSON string and supports regular expressions. For more information, see <a href="https://www.alibabacloud.com/help/en/dts/developer-reference/migrationobject">Migration object configuration</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
     public String migrationObject;
 
     /**
-     * <p>The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
+     * <p>The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{     &quot;autoStartModulesAfterConfig&quot;: &quot;none&quot;,     &quot;targetTableMode&quot;: 2 }</p>
@@ -74,9 +74,9 @@ public class ConfigureMigrationJobRequest extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The ID of the region where the data migration instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <p>The region ID of the data migration instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * <blockquote>
-     * <p>The region ID must be the same as the region ID of the destination database.</p>
+     * <p>The value must be the same as the region ID of the destination database.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -197,14 +197,14 @@ public class ConfigureMigrationJobRequest extends TeaModel {
 
     public static class ConfigureMigrationJobRequestDestinationEndpoint extends TeaModel {
         /**
-         * <p>The name of the destination database or the authentication database. </p>
+         * <p>The name of the destination database or the name of the authentication database. </p>
          * <blockquote>
          * <ul>
          * <li>This parameter is available and required only when <strong>DestinationEndpoint.EngineName</strong> is set to <strong>PostgreSQL</strong>, <strong>DRDS</strong>, or <strong>MongoDB</strong>.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>When <strong>DestinationEndpoint.EngineName</strong> is set to <strong>PostgreSQL</strong> or <strong>DRDS</strong>, specify the name of the database to be migrated. When it is set to <strong>MongoDB</strong>, specify the name of the authentication database for the database account.</li>
+         * <li>If <strong>DestinationEndpoint.EngineName</strong> is set to <strong>PostgreSQL</strong> or <strong>DRDS</strong>, specify the name of the database to be migrated. If the value is <strong>MongoDB</strong>, specify the name of the authentication database for the database account.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,7 +238,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String IP;
 
         /**
-         * <p>The ID of the destination instance.</p>
+         * <p>The destination instance ID.</p>
          * <blockquote>
          * <p>This parameter is available and required only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>RDS</strong>, <strong>ECS</strong>, <strong>MongoDB</strong>, <strong>Redis</strong>, <strong>DRDS</strong>, <strong>PetaData</strong>, <strong>OceanBase</strong>, <strong>POLARDB</strong>, <strong>PolarDB_o</strong>, <strong>AnalyticDB</strong>, or <strong>Greenplum</strong>. You must specify the corresponding instance ID. For example, if the value is <strong>ECS</strong>, specify the ID of the ECS instance.</p>
          * </blockquote>
@@ -252,8 +252,8 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         /**
          * <p>The instance type of the destination database. Valid values:</p>
          * <ul>
-         * <li><strong>ECS</strong>: Self-managed database hosted on ECS.</li>
-         * <li><strong>LocalInstance</strong>: Self-managed database with a public IP address.</li>
+         * <li><strong>ECS</strong>: self-managed database hosted on ECS.</li>
+         * <li><strong>LocalInstance</strong>: self-managed database with a public IP address.</li>
          * <li><strong>RDS</strong>: ApsaraDB RDS instance.</li>
          * <li><strong>DRDS</strong>: PolarDB-X instance.</li>
          * <li><strong>MongoDB</strong>: ApsaraDB for MongoDB instance.</li>
@@ -261,8 +261,8 @@ public class ConfigureMigrationJobRequest extends TeaModel {
          * <li><strong>PetaData</strong>: HybridDB for MySQL instance.</li>
          * <li><strong>POLARDB</strong>: PolarDB for MySQL or PolarDB for PostgreSQL cluster.</li>
          * <li><strong>PolarDB_o</strong>: PolarDB for Oracle cluster.</li>
-         * <li><strong>AnalyticDB</strong>: AnalyticDB for MySQL 3.0 or 2.0 cluster.</li>
-         * <li><strong>Greenplum</strong>: AnalyticDB for PostgreSQL cluster.</li>
+         * <li><strong>AnalyticDB</strong>: AnalyticDB for MySQL V3.0 or V2.0 cluster.</li>
+         * <li><strong>Greenplum</strong>: AnalyticDB for PostgreSQL instance.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -273,9 +273,9 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The SID of the Oracle database.</p>
+         * <p>The system ID (SID) of the Oracle database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when <strong>DestinationEndpoint.EngineName</strong> is set to <strong>Oracle</strong> and the Oracle database is a non-Real Application Cluster instance.</p>
+         * <p>This parameter is available and required only when <strong>DestinationEndpoint.EngineName</strong> is set to <strong>Oracle</strong> and the Oracle database is a non-RAC instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String oracleSID;
 
         /**
-         * <p>The password of the destination database account.</p>
+         * <p>The password of the database account of the destination database.</p>
          * 
          * <strong>example:</strong>
          * <p>Test123456</p>
@@ -306,9 +306,9 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String port;
 
         /**
-         * <p>The ID of the region where the destination database resides.</p>
+         * <p>The region ID of the destination database.</p>
          * <blockquote>
-         * <p>When <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>LocalInstance</strong>, you can specify <strong>cn-hangzhou</strong> or the ID of the region that is closest to your self-managed database. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>If <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>LocalInstance</strong>, you can set this parameter to <strong>cn-hangzhou</strong> or the region ID that is geographically closest to the self-managed database. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -319,7 +319,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
 
         /**
          * <p>The database account of the destination database.</p>
-         * <p>Note: The required permissions vary based on the database engine. For more information, see the corresponding configuration examples in the migration overview.</p>
+         * <p>Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestaccount</p>
@@ -418,8 +418,8 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether to perform full data migration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * <blockquote>
          * <p>The support for full data migration varies based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</p>
@@ -435,8 +435,8 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether to perform incremental data migration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * <blockquote>
          * <p>The support for incremental data migration varies based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</p>
@@ -452,8 +452,8 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether to perform schema migration. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * <blockquote>
          * <p>The support for schema migration varies based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/26618.html">Supported databases and migration types</a>.</p>
@@ -499,14 +499,14 @@ public class ConfigureMigrationJobRequest extends TeaModel {
 
     public static class ConfigureMigrationJobRequestSourceEndpoint extends TeaModel {
         /**
-         * <p>The name of the database to be migrated or the authentication database.</p>
+         * <p>The name of the database to be migrated or the name of the authentication database.</p>
          * <blockquote>
          * <ul>
          * <li>This parameter is available and required only when <strong>SourceEndpoint.EngineName</strong> is set to <strong>PostgreSQL</strong> or <strong>MongoDB</strong>.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>When <strong>SourceEndpoint.EngineName</strong> is set to <strong>PostgreSQL</strong>, specify the name of the database to be migrated. When it is set to <strong>MongoDB</strong>, specify the name of the authentication database for the database account.</li>
+         * <li>If <strong>SourceEndpoint.EngineName</strong> is set to <strong>PostgreSQL</strong>, specify the name of the database to be migrated. If the value is <strong>MongoDB</strong>, specify the name of the authentication database for the database account.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -540,14 +540,14 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String IP;
 
         /**
-         * <p>The ID of the source instance.</p>
+         * <p>The instance ID of the source database.</p>
          * <blockquote>
          * <ul>
          * <li>This parameter is available and required only when <strong>SourceEndpoint.InstanceType</strong> is set to <strong>RDS</strong>, <strong>ECS</strong>, <strong>Express</strong>, <strong>MongoDB</strong>, <strong>POLARDB</strong>, or <strong>PolarDB_o</strong>. You must specify the corresponding instance ID. For example, if the value is <strong>ECS</strong>, specify the ID of the ECS instance.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>When <strong>SourceEndpoint.InstanceType</strong> is set to <strong>Express</strong>, specify the VPC ID.</li>
+         * <li>If <strong>SourceEndpoint.InstanceType</strong> is set to <strong>Express</strong>, specify the VPC ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -560,11 +560,11 @@ public class ConfigureMigrationJobRequest extends TeaModel {
          * <p>The instance type of the source database. Valid values:</p>
          * <ul>
          * <li><strong>RDS</strong>: ApsaraDB RDS instance.</li>
-         * <li><strong>ECS</strong>: Self-managed database hosted on Elastic Compute Service (ECS).</li>
-         * <li><strong>LocalInstance</strong>: Self-managed database with a public IP address.</li>
-         * <li><strong>Express</strong>: Self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.</li>
-         * <li><strong>dg</strong>: Self-managed database connected over Database Gateway.</li>
-         * <li><strong>cen</strong>: Self-managed database connected over Cloud Enterprise Network (CEN).</li>
+         * <li><strong>ECS</strong>: self-managed database hosted on ECS.</li>
+         * <li><strong>LocalInstance</strong>: self-managed database with a public IP address.</li>
+         * <li><strong>Express</strong>: self-managed database connected over Express Connect, VPN Gateway, or Smart Access Gateway.</li>
+         * <li><strong>dg</strong>: self-managed database connected over Database Gateway.</li>
+         * <li><strong>cen</strong>: self-managed database connected over Cloud Enterprise Network (CEN).</li>
          * <li><strong>MongoDB</strong>: ApsaraDB for MongoDB instance.</li>
          * <li><strong>POLARDB</strong>: PolarDB for MySQL or PolarDB for PostgreSQL cluster.</li>
          * <li><strong>PolarDB_o</strong>: PolarDB for Oracle cluster.</li>
@@ -580,7 +580,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         /**
          * <p>The system ID (SID) of the Oracle database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when <strong>SourceEndpoint.EngineName</strong> is set to <strong>Oracle</strong> and the Oracle database is a non-Real Application Cluster instance.</p>
+         * <p>This parameter is available and required only when <strong>SourceEndpoint.EngineName</strong> is set to <strong>Oracle</strong> and the Oracle database is a non-Real Application Cluster (non-RAC) instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -590,9 +590,9 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String oracleSID;
 
         /**
-         * <p>The Alibaba Cloud account ID to which the source instance belongs.</p>
+         * <p>The Alibaba Cloud account ID of the source instance.</p>
          * <blockquote>
-         * <p>This parameter is active and required only when you configure a cross-account data migration task.</p>
+         * <p>This parameter is available and required only when you configure a cross-account data migration task.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -602,7 +602,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String ownerID;
 
         /**
-         * <p>The password of the source database account.</p>
+         * <p>The password of the database account of the source database.</p>
          * 
          * <strong>example:</strong>
          * <p>Test123456</p>
@@ -623,9 +623,9 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         public String port;
 
         /**
-         * <p>The ID of the region where the source database resides.</p>
+         * <p>The region ID of the source database.</p>
          * <blockquote>
-         * <p>When <strong>SourceEndpoint.InstanceType</strong> is set to <strong>LocalInstance</strong>, you can specify <strong>cn-hangzhou</strong> or the ID of the region that is closest to your self-managed database. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+         * <p>If <strong>SourceEndpoint.InstanceType</strong> is set to <strong>LocalInstance</strong>, you can set this parameter to <strong>cn-hangzhou</strong> or the region ID that is geographically closest to the self-managed database. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -637,7 +637,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
         /**
          * <p>The RAM role that is authorized to the destination Alibaba Cloud account to access the source instance. This parameter is required when the source and destination instances belong to different Alibaba Cloud accounts.</p>
          * <blockquote>
-         * <p>For more information about the required permissions and authorization method, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
+         * <p>For more information about the required permissions and authorization methods for the RAM role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -648,7 +648,7 @@ public class ConfigureMigrationJobRequest extends TeaModel {
 
         /**
          * <p>The database account of the source database.</p>
-         * <p>Note: The required permissions vary based on the database engine. For more information, see the corresponding configuration examples in the migration overview.</p>
+         * <p>Note: The required permissions vary based on the database to be migrated. For more information, see the corresponding configuration examples in the overview of data migration scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestaccount</p>

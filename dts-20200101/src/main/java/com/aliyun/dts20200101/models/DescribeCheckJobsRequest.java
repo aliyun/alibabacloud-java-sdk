@@ -16,9 +16,9 @@ public class DescribeCheckJobsRequest extends TeaModel {
     /**
      * <p>The data validation method. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Full data validation.</li>
-     * <li><strong>2</strong>: Incremental data validation.</li>
-     * <li><strong>3</strong>: All.</li>
+     * <li><strong>1</strong>: full validation</li>
+     * <li><strong>2</strong>: incremental validation</li>
+     * <li><strong>3</strong>: all</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class DescribeCheckJobsRequest extends TeaModel {
     public Integer checkType;
 
     /**
-     * <p>The ID of the data migration instance. You can call the <strong>DescribeMigrationJobs</strong> operation to query the instance ID.</p>
+     * <p>The ID of the data migration instance. You can call the <strong>DescribeMigrationJobs</strong> operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dtsz9p104ib23e972e</p>

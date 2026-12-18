@@ -95,7 +95,7 @@ public class DescribeMigrationJobStatusResponseBody extends TeaModel {
      * <p>The migration objects.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;DBName\&quot;:\&quot;dtstestdata\&quot;,\&quot;TableIncludes\&quot;:[{\&quot;TableName\&quot;:\&quot;customer\&quot;}]}]</p>
+     * <p>[{&quot;DBName&quot;:&quot;dtstestdata&quot;,&quot;TableIncludes&quot;:[{&quot;TableName&quot;:&quot;customer&quot;}]}]</p>
      */
     @NameInMap("MigrationObject")
     public String migrationObject;

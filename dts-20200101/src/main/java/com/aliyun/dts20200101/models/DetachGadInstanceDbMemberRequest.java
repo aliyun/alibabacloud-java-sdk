@@ -35,7 +35,7 @@ public class DetachGadInstanceDbMemberRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The instance ID of the secondary role.</p>
+     * <p>The instance ID of the secondary instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-sdfghjk****</p>

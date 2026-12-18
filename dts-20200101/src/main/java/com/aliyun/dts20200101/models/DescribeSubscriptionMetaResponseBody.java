@@ -125,7 +125,7 @@ public class DescribeSubscriptionMetaResponseBody extends TeaModel {
          * <p>The change tracking objects of the subtask. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, and change tracking</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;dtstestdata\&quot;:{\&quot;name\&quot;:\&quot;dtstestdata\&quot;,\&quot;all\&quot;:false,\&quot;Table\&quot;:{\&quot;order\&quot;:{\&quot;name\&quot;:\&quot;order\&quot;,\&quot;all\&quot;:true}}}}</p>
+         * <p>{&quot;dtstestdata&quot;:{&quot;name&quot;:&quot;dtstestdata&quot;,&quot;all&quot;:false,&quot;Table&quot;:{&quot;order&quot;:{&quot;name&quot;:&quot;order&quot;,&quot;all&quot;:true}}}}</p>
          */
         @NameInMap("DBList")
         public String DBList;

@@ -34,7 +34,7 @@ public class ListDedicatedClusterRequest extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
+     * <p>The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -54,7 +54,7 @@ public class ListDedicatedClusterRequest extends TeaModel {
     /**
      * <p>The specific content of the query condition.</p>
      * <blockquote>
-     * <p>You must specify <strong>Type</strong> to define the query key.</p>
+     * <p>You must specify <strong>Type</strong> in advance to define the query condition.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class ListDedicatedClusterRequest extends TeaModel {
      * <li><strong>DEDICATEDCLUSTERID</strong>: The dedicated cluster ID.</li>
      * </ul>
      * <blockquote>
-     * <p>You must specify <strong>Params</strong> to define the query condition.</p>
+     * <p>You must specify <strong>Params</strong> to define the specific content of the query condition.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

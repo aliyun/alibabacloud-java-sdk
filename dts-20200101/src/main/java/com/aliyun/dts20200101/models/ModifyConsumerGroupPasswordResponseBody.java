@@ -23,7 +23,7 @@ public class ModifyConsumerGroupPasswordResponseBody extends TeaModel {
     public String errMessage;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>A06B5CFF-9576-4BC1-BE62-A3D43E1F****</p>
@@ -32,7 +32,7 @@ public class ModifyConsumerGroupPasswordResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

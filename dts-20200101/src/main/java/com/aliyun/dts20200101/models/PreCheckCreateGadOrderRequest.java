@@ -22,12 +22,34 @@ public class PreCheckCreateGadOrderRequest extends TeaModel {
     @NameInMap("MasterDatabaseName")
     public String masterDatabaseName;
 
+    /**
+     * <p>The architecture type of the primary database. Valid values:</p>
+     * <ul>
+     * <li>1: replica set</li>
+     * <li>2: sharded cluster</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("MasterEngineArchType")
     public String masterEngineArchType;
 
+    /**
+     * <p>The shard account of the primary database.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dts_shard_user</p>
+     */
     @NameInMap("MasterShardAccountName")
     public String masterShardAccountName;
 
+    /**
+     * <p>The password of the shard account for the primary database.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DtsShard****2026</p>
+     */
     @NameInMap("MasterShardAccountPassword")
     public String masterShardAccountPassword;
 
@@ -44,7 +66,7 @@ public class PreCheckCreateGadOrderRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfntftbiobqyky</p>

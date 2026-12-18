@@ -14,7 +14,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     public ConfigureSynchronizationJobRequestSourceEndpoint sourceEndpoint;
 
     /**
-     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.</p>
+     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is deprecated and will be removed.</p>
      * 
      * <strong>example:</strong>
      * <p>12323344****</p>
@@ -34,8 +34,8 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform initial full data synchronization. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes.</li>
-     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: yes</li>
+     * <li><strong>false</strong>: no</li>
      * </ul>
      * <blockquote>
      * <p>Default value: <strong>true</strong>.</p>
@@ -49,9 +49,9 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     public Boolean dataInitialization;
 
     /**
-     * <p>The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
+     * <p>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
      * <blockquote>
-     * <p>For example, you can use this parameter for data synchronization between Redis Enterprise instances. For more information, see <a href="https://help.aliyun.com/document_detail/155967.html">Call OpenAPI operations to configure one-way or two-way data synchronization between Redis Enterprise instances</a>.</p>
+     * <p>For example, you can use this parameter for data synchronization between ApsaraDB for Redis Enterprise instances. For more information, see <a href="https://help.aliyun.com/document_detail/155967.html">Invoke OpenAPI operations to configure one-way or bidirectional data synchronization between ApsaraDB for Redis Enterprise instances</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -84,8 +84,8 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform initial schema synchronization. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes.</li>
-     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: yes</li>
+     * <li><strong>false</strong>: no</li>
      * </ul>
      * <blockquote>
      * <p>Default value: <strong>true</strong>.</p>
@@ -101,8 +101,8 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     /**
      * <p>The synchronization direction. Valid values:</p>
      * <ul>
-     * <li><strong>Forward</strong>: Forward synchronization.</li>
-     * <li><strong>Reverse</strong>: Reverse synchronization.</li>
+     * <li><strong>Forward</strong>: forward</li>
+     * <li><strong>Reverse</strong>: reverse</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -120,7 +120,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     public String synchronizationDirection;
 
     /**
-     * <p>The ID of the data synchronization instance. You can call the <a href="https://help.aliyun.com/document_detail/49454.html">DescribeSynchronizationJobs</a> operation to query the instance ID.</p>
+     * <p>Instance ID of the data synchronization instance. You can call the <a href="https://help.aliyun.com/document_detail/49454.html">DescribeSynchronizationJobs</a> operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
     /**
      * <p>The name of the synchronization task.</p>
      * <blockquote>
-     * <p>Specify a descriptive name that is easy to identify. The name does not need to be unique.</p>
+     * <p>Specify a name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -289,7 +289,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The IP address of the destination database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
+         * <p>This parameter is available and required only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -299,10 +299,10 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         public String IP;
 
         /**
-         * <p>The instance ID of the destination instance for synchronization.</p>
+         * <p>The instance ID of the destination instance.</p>
          * <blockquote>
-         * <p>When the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>MaxCompute</strong> or <strong>DataHub</strong>, set this parameter to the name of the MaxCompute project or DataHub project.
-         * If the destination instance is an Alibaba Cloud AnalyticDB for MySQL database, set this parameter to the cluster ID of the AnalyticDB for MySQL database.</p>
+         * <p>When <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>MaxCompute</strong> or <strong>DataHub</strong>, set this parameter to the name of the MaxCompute project or DataHub project.
+         * When the destination instance is an AnalyticDB for MySQL database, set this parameter to the cluster ID of the AnalyticDB for MySQL database.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -314,15 +314,15 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The destination instance type. Valid values:</p>
          * <ul>
-         * <li><strong>Redis</strong>: Alibaba Cloud Redis instance.</li>
-         * <li><strong>RDS</strong>: ApsaraDB RDS instance.</li>
-         * <li><strong>PolarDB</strong>: PolarDB cluster (only MySQL or Oracle-compatible engines are supported).</li>
-         * <li><strong>ECS</strong>: Self-managed database hosted on ECS.</li>
-         * <li><strong>Express</strong>: Self-managed database connected over Express Connect.</li>
-         * <li><strong>DataHub</strong>: DataHub instance.</li>
-         * <li><strong>MaxCompute</strong>: MaxCompute instance.</li>
-         * <li><strong>AnalyticDB</strong>: AnalyticDB for MySQL 3.0 and 2.0.</li>
-         * <li><strong>Greenplum</strong>: AnalyticDB for PostgreSQL.</li>
+         * <li><strong>Redis</strong>: ApsaraDB for Redis instance</li>
+         * <li><strong>RDS</strong>: ApsaraDB RDS instance</li>
+         * <li><strong>PolarDB</strong>: PolarDB cluster. Only PolarDB for MySQL and PolarDB for PostgreSQL (Oracle-Compatible) are supported.</li>
+         * <li><strong>ECS</strong>: self-managed database hosted on ECS</li>
+         * <li><strong>Express</strong>: self-managed local database connected over Express Connect</li>
+         * <li><strong>DataHub</strong>: DataHub instance</li>
+         * <li><strong>MaxCompute</strong>: MaxCompute instance</li>
+         * <li><strong>AnalyticDB</strong>: AnalyticDB for MySQL 3.0 and 2.0</li>
+         * <li><strong>Greenplum</strong>: AnalyticDB for PostgreSQL</li>
          * </ul>
          * <blockquote>
          * <p>Default value: <strong>RDS</strong>.</p>
@@ -338,7 +338,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
          * <p>The password of the database account for the destination database.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</li>
+         * <li>This parameter is required when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</li>
          * </ul>
          * </blockquote>
          * 
@@ -351,7 +351,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The service port number of the destination database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
+         * <p>This parameter is available and required only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -364,13 +364,13 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
          * <p>The database account of the destination database.</p>
          * <blockquote>
          * <ul>
-         * <li>The permissions required for synchronizing different databases vary. For more information, see the corresponding configuration examples in <a href="https://help.aliyun.com/document_detail/140954.html">Overview of DTS data synchronization solutions</a>.</li>
+         * <li>The required permissions vary based on the databases to be synchronized. For more information, see the corresponding configuration cases in <a href="https://help.aliyun.com/document_detail/140954.html">Overview of DTS data synchronization scenarios</a>.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>This parameter is required when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</li>
-         * <li>This parameter and the <strong>DestinationEndpoint.Password</strong> parameter are not required when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>RDS</strong> and the database engine version is MySQL 5.5 or MySQL 5.6.</li>
-         * <li>This parameter is not required when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>Redis</strong>.</li>
+         * <li>This parameter is required when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</li>
+         * <li>You do not need to specify this parameter or the <strong>DestinationEndpoint.Password</strong> parameter when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>RDS</strong> and the database engine version is MySQL 5.5 or MySQL 5.6.</li>
+         * <li>You do not need to specify this parameter when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>Redis</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -446,7 +446,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether the incremental log table contains partitions defined by the day of the incremental update time. Valid values: <strong>true</strong> and <strong>false</strong>.</p>
          * <blockquote>
-         * <p>This parameter is available only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>MaxCompute</strong>.</p>
+         * <p>This parameter is available only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>MaxCompute</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -458,7 +458,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether the incremental log table contains partitions defined by the hour of the incremental update time. Valid values: <strong>true</strong> and <strong>false</strong>.</p>
          * <blockquote>
-         * <p>This parameter is available only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>MaxCompute</strong>.</p>
+         * <p>This parameter is available only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>MaxCompute</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -470,7 +470,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether the incremental log table contains partitions defined by the minute of the incremental update time. Valid values: <strong>true</strong> and <strong>false</strong>.</p>
          * <blockquote>
-         * <p>This parameter is available only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>MaxCompute</strong>.</p>
+         * <p>This parameter is available only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>MaxCompute</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -482,7 +482,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether the incremental log table contains partitions defined by the month of the incremental update time. Valid values: <strong>true</strong> and <strong>false</strong>.</p>
          * <blockquote>
-         * <p>This parameter is available only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>MaxCompute</strong>.</p>
+         * <p>This parameter is available only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>MaxCompute</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -494,7 +494,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>Specifies whether the incremental log table contains partitions defined by the year of the incremental update time. Valid values: <strong>true</strong> and <strong>false</strong>.</p>
          * <blockquote>
-         * <p>This parameter is available only when the <strong>DestinationEndpoint.InstanceType</strong> parameter is set to <strong>MaxCompute</strong>.</p>
+         * <p>This parameter is available only when <strong>DestinationEndpoint.InstanceType</strong> is set to <strong>MaxCompute</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -563,7 +563,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The IP address of the source database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the <strong>SourceEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
+         * <p>This parameter is available and required only when <strong>SourceEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -584,13 +584,13 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The type of the source instance. Valid values:</p>
          * <ul>
-         * <li><strong>RDS</strong>: ApsaraDB RDS instance.</li>
-         * <li><strong>Redis</strong>: Alibaba Cloud Redis instance.</li>
-         * <li><strong>PolarDB</strong>: PolarDB cluster (only MySQL or Oracle-compatible engines are supported).</li>
-         * <li><strong>ECS</strong>: Self-managed database hosted on Elastic Compute Service (ECS).</li>
-         * <li><strong>Express</strong>: Self-managed database connected over Express Connect.</li>
-         * <li><strong>dg</strong>: Self-managed database connected over Database Gateway.</li>
-         * <li><strong>cen</strong>: Self-managed database connected over Cloud Enterprise Network (CEN).</li>
+         * <li><strong>RDS</strong>: ApsaraDB RDS instance</li>
+         * <li><strong>Redis</strong>: ApsaraDB for Redis instance</li>
+         * <li><strong>PolarDB</strong>: PolarDB cluster. Only PolarDB for MySQL and PolarDB for PostgreSQL (Oracle-Compatible) are supported.</li>
+         * <li><strong>ECS</strong>: self-managed database hosted on ECS</li>
+         * <li><strong>Express</strong>: self-managed database connected over Express Connect</li>
+         * <li><strong>dg</strong>: self-managed database connected over Database Gateway</li>
+         * <li><strong>cen</strong>: self-managed database connected over Cloud Enterprise Network (CEN)</li>
          * </ul>
          * <blockquote>
          * <p>Default value: <strong>RDS</strong>.</p>
@@ -603,9 +603,9 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The Alibaba Cloud account ID to which the source ApsaraDB RDS instance belongs.</p>
+         * <p>The Alibaba Cloud account ID of the source ApsaraDB RDS instance.</p>
          * <blockquote>
-         * <p>Specifying this parameter indicates that cross-Alibaba Cloud account data synchronization is executed. You must also specify the <strong>SourceEndpoint.Role</strong> parameter.</p>
+         * <p>Specifying this parameter indicates that you execute cross-account data synchronization. You must also specify the <strong>SourceEndpoint.Role</strong> parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -617,7 +617,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The password of the database account for the source database.</p>
          * <blockquote>
-         * <p>This parameter is required only when the <strong>SourceEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
+         * <p>This parameter is required only when <strong>SourceEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -629,7 +629,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The service port number of the source database.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the <strong>SourceEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
+         * <p>This parameter is available and required only when <strong>SourceEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -641,7 +641,7 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
         /**
          * <p>The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.</p>
          * <blockquote>
-         * <p>This parameter is required for cross-account data synchronization. For more information about the permissions required for the role and how to grant the permissions, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
+         * <p>This parameter is required for cross-account data synchronization. For more information about the required permissions and authorization methods for this role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -654,12 +654,12 @@ public class ConfigureSynchronizationJobRequest extends TeaModel {
          * <p>The database account of the source database.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is available and required only when the <strong>SourceEndpoint.InstanceType</strong> parameter is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</li>
+         * <li>This parameter is available and required only when <strong>SourceEndpoint.InstanceType</strong> is set to <strong>ECS</strong>, <strong>Express</strong>, <strong>dg</strong>, or <strong>cen</strong>.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>This parameter is not required when the <strong>SourceEndpoint.InstanceType</strong> parameter is set to <strong>Redis</strong>.</li>
-         * <li>The permissions required for synchronizing different databases vary. For more information, see the corresponding configuration examples in <a href="https://help.aliyun.com/document_detail/140954.html">Overview of DTS data synchronization solutions</a>.</li>
+         * <li>You do not need to specify this parameter when <strong>SourceEndpoint.InstanceType</strong> is set to <strong>Redis</strong>.</li>
+         * <li>The required permissions vary based on the databases to be synchronized. For more information, see the corresponding configuration cases in <a href="https://help.aliyun.com/document_detail/140954.html">Overview of DTS data synchronization scenarios</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>

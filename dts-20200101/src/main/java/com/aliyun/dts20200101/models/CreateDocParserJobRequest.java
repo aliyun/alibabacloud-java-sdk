@@ -7,7 +7,7 @@ public class CreateDocParserJobRequest extends TeaModel {
     /**
      * <p>The name of the document to be parsed.</p>
      * <blockquote>
-     * <p>The name must include the file name extension. Only .pdf is supported.</p>
+     * <p>The name must include the file name extension. Only the .pdf extension is supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class CreateDocParserJobRequest extends TeaModel {
     /**
      * <p>The OSS URL of the document to be parsed.</p>
      * <blockquote>
-     * <p>This parameter is automatically populated when you use an SDK to call this operation.</p>
+     * <p>This parameter is automatically populated when you use an SDK to call the operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,11 +28,17 @@ public class CreateDocParserJobRequest extends TeaModel {
     @NameInMap("FileUrl")
     public String fileUrl;
 
+    /**
+     * <p>The instance ID of DTS RagFlow.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dts-example-rag</p>
+     */
     @NameInMap("RagInstanceId")
     public String ragInstanceId;
 
     /**
-     * <p>The region ID of the document parsing task. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <p>The ID of the region where the document parsing task resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -41,7 +47,7 @@ public class CreateDocParserJobRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzawhxxc****</p>

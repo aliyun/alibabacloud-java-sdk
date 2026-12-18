@@ -13,6 +13,12 @@ public class DescribeDocParserJobStatusRequest extends TeaModel {
     @NameInMap("DtsJobId")
     public String dtsJobId;
 
+    /**
+     * <p>The ID of the RAGFlow instance used to process the document.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dts-example-rag</p>
+     */
     @NameInMap("RagInstanceId")
     public String ragInstanceId;
 

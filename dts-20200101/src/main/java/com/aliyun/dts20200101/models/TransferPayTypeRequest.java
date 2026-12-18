@@ -4,11 +4,18 @@ package com.aliyun.dts20200101.models;
 import com.aliyun.tea.*;
 
 public class TransferPayTypeRequest extends TeaModel {
+    /**
+     * <p>Specifies whether to enable auto-renewal upon expiration. Valid values:</p>
+     * <ul>
+     * <li><strong>false</strong>: no. This is the default value.</li>
+     * <li><strong>true</strong>: yes.</li>
+     * </ul>
+     */
     @NameInMap("AutoPay")
     public Boolean autoPay;
 
     /**
-     * <p>The subscription duration.</p>
+     * <p>The subscription duration of the instance.</p>
      * <ul>
      * <li>If <strong>Period</strong> is set to <strong>Year</strong>, valid values are <strong>1</strong> to <strong>5</strong>.</li>
      * <li>If <strong>Period</strong> is set to <strong>Month</strong>, valid values are <strong>1</strong> to <strong>60</strong>.</li>
@@ -49,6 +56,15 @@ public class TransferPayTypeRequest extends TeaModel {
     @NameInMap("DtsJobId")
     public String dtsJobId;
 
+    /**
+     * <p>The instance type. Valid values: <strong>large</strong>, <strong>medium</strong>, <strong>micro</strong>, and <strong>small</strong>.</p>
+     * <blockquote>
+     * <p>For more information about the performance of different instance types, see <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization links</a>.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>large</p>
+     */
     @NameInMap("InstanceClass")
     public String instanceClass;
 
@@ -99,7 +115,7 @@ public class TransferPayTypeRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The region ID of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <p>The region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

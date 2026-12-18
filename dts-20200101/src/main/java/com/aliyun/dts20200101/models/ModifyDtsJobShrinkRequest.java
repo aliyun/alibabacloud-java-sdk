@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDtsJobShrinkRequest extends TeaModel {
     /**
-     * <p>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. <strong>ClientToken</strong> supports only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. <strong>ClientToken</strong> supports only ASCII characters and can be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe63****</p>
@@ -16,8 +16,8 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform full data migration or initial full data synchronization. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong>: no.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,10 +27,10 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public Boolean dataInitialization;
 
     /**
-     * <p>Specifies whether to perform incremental data migration or incremental data synchronization. Valid values:</p>
+     * <p>Specifies whether to perform incremental data migration or synchronization. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: no.</li>
-     * <li><strong>true</strong>: yes.</li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,13 +40,13 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public Boolean dataSynchronization;
 
     /**
-     * <p>The modified synchronization objects, in the format of a JSON string. For detailed definitions, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, or change tracking</a>.</p>
+     * <p>The modified synchronization objects. The value is a JSON string. For more information about the definition, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, synchronization, and change tracking</a>.</p>
      * <ul>
-     * <li>The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Modify the objects with caution.</li>
+     * <li>The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Proceed with caution.</li>
      * <li>We recommend that you call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation to query the current synchronization objects in advance, and then specify the modified synchronization objects based on your business requirements. For example, if the current objects are Table A and Table B, and you want to add Table C, you must specify Table A, Table B, and Table C in this parameter.</li>
-     * <li>The DbList parameter supports a maximum of 1 MB of data.</li>
-     * <li>If the DbList contains filter conditions, the total length of the DbList (including the filter conditions) can be up to 1 MB.</li>
-     * <li>For distributed tasks (such as data migration or synchronization tasks whose source is PolarDB-X 1.0), the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports a maximum of 1 MB of data.</li>
+     * <li>The DbList parameter supports up to 1 MB of data.</li>
+     * <li>If the DbList contains filter conditions, the total length of the DbList, including the filter conditions, can be up to 1 MB.</li>
+     * <li>For distributed tasks, such as data migration or synchronization tasks whose source is PolarDB-X 1.0, the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public String dtsInstanceId;
 
     /**
-     * <p>The ID of the synchronization task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the ID.</p>
+     * <p>The ID of the synchronization task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>fpx1149rw7p***</p>
@@ -75,7 +75,7 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The dedicated field for T+1 business and ETL operators.</p>
+     * <p>The ETL operator column reference. This is a dedicated field for T+1 business scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -149,6 +149,33 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public String modifyTypeEnum;
 
     /**
+     * <p>Specifies whether to restart the task immediately after the modification. Default value: false. A value of true indicates that the task is restarted immediately after the modification. This is allowed only when the task is in the running state.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("NeedRestart")
+    public Boolean needRestart;
+
+    /**
+     * <p>The regular expression used to identify shadow temporary tables. The value must be a valid Java regular expression, cannot be empty, and can be up to 256 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>^#[a-zA-Z0-9_]+$</p>
+     */
+    @NameInMap("OnlineDdlShadowTableRule")
+    public String onlineDdlShadowTableRule;
+
+    /**
+     * <p>The regular expression used to identify trash temporary tables. The validation rules are the same as those for the OnlineDdlShadowTableRule parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>^#[a-zA-Z0-9_]+$</p>
+     */
+    @NameInMap("OnlineDdlTrashTableRule")
+    public String onlineDdlTrashTableRule;
+
+    /**
      * <p>The region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
@@ -176,10 +203,28 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
+     * <p>Specifies whether to enable the parsing of original DDL statements for DMS online DDL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("SqlparserDmsOriginalDdl")
+    public Boolean sqlparserDmsOriginalDdl;
+
+    /**
+     * <p>Specifies whether to enable the parsing of original DDL statements for gh-ost online DDL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("SqlparserGhostOriginalDdl")
+    public Boolean sqlparserGhostOriginalDdl;
+
+    /**
      * <p>Specifies whether to perform schema migration or initial schema synchronization. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong>: no.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -191,8 +236,8 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     /**
      * <p>Specifies the synchronization direction. Valid values:</p>
      * <ul>
-     * <li><strong>Forward</strong>: forward synchronization.</li>
-     * <li><strong>Reverse</strong>: reverse synchronization.</li>
+     * <li><strong>Forward</strong>: Forward synchronization.</li>
+     * <li><strong>Reverse</strong>: Reverse synchronization.</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -210,10 +255,28 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     public String synchronizationDirection;
 
     /**
-     * <p>Specifies whether the task is a zero-ETL task. Valid values:</p>
+     * <p>Specifies whether to enable the whitelist for DMS online DDL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("WhitelistDmsOnlineDdlEnable")
+    public Boolean whitelistDmsOnlineDdlEnable;
+
+    /**
+     * <p>Specifies whether to enable the whitelist for gh-ost online DDL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("WhitelistGhostOnlineDdlEnable")
+    public Boolean whitelistGhostOnlineDdlEnable;
+
+    /**
+     * <p>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong>: no.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -307,6 +370,30 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
         return this.modifyTypeEnum;
     }
 
+    public ModifyDtsJobShrinkRequest setNeedRestart(Boolean needRestart) {
+        this.needRestart = needRestart;
+        return this;
+    }
+    public Boolean getNeedRestart() {
+        return this.needRestart;
+    }
+
+    public ModifyDtsJobShrinkRequest setOnlineDdlShadowTableRule(String onlineDdlShadowTableRule) {
+        this.onlineDdlShadowTableRule = onlineDdlShadowTableRule;
+        return this;
+    }
+    public String getOnlineDdlShadowTableRule() {
+        return this.onlineDdlShadowTableRule;
+    }
+
+    public ModifyDtsJobShrinkRequest setOnlineDdlTrashTableRule(String onlineDdlTrashTableRule) {
+        this.onlineDdlTrashTableRule = onlineDdlTrashTableRule;
+        return this;
+    }
+    public String getOnlineDdlTrashTableRule() {
+        return this.onlineDdlTrashTableRule;
+    }
+
     public ModifyDtsJobShrinkRequest setRegionId(String regionId) {
         this.regionId = regionId;
         return this;
@@ -331,6 +418,22 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
         return this.resourceGroupId;
     }
 
+    public ModifyDtsJobShrinkRequest setSqlparserDmsOriginalDdl(Boolean sqlparserDmsOriginalDdl) {
+        this.sqlparserDmsOriginalDdl = sqlparserDmsOriginalDdl;
+        return this;
+    }
+    public Boolean getSqlparserDmsOriginalDdl() {
+        return this.sqlparserDmsOriginalDdl;
+    }
+
+    public ModifyDtsJobShrinkRequest setSqlparserGhostOriginalDdl(Boolean sqlparserGhostOriginalDdl) {
+        this.sqlparserGhostOriginalDdl = sqlparserGhostOriginalDdl;
+        return this;
+    }
+    public Boolean getSqlparserGhostOriginalDdl() {
+        return this.sqlparserGhostOriginalDdl;
+    }
+
     public ModifyDtsJobShrinkRequest setStructureInitialization(Boolean structureInitialization) {
         this.structureInitialization = structureInitialization;
         return this;
@@ -345,6 +448,22 @@ public class ModifyDtsJobShrinkRequest extends TeaModel {
     }
     public String getSynchronizationDirection() {
         return this.synchronizationDirection;
+    }
+
+    public ModifyDtsJobShrinkRequest setWhitelistDmsOnlineDdlEnable(Boolean whitelistDmsOnlineDdlEnable) {
+        this.whitelistDmsOnlineDdlEnable = whitelistDmsOnlineDdlEnable;
+        return this;
+    }
+    public Boolean getWhitelistDmsOnlineDdlEnable() {
+        return this.whitelistDmsOnlineDdlEnable;
+    }
+
+    public ModifyDtsJobShrinkRequest setWhitelistGhostOnlineDdlEnable(Boolean whitelistGhostOnlineDdlEnable) {
+        this.whitelistGhostOnlineDdlEnable = whitelistGhostOnlineDdlEnable;
+        return this;
+    }
+    public Boolean getWhitelistGhostOnlineDdlEnable() {
+        return this.whitelistGhostOnlineDdlEnable;
     }
 
     public ModifyDtsJobShrinkRequest setZeroEtlJob(Boolean zeroEtlJob) {

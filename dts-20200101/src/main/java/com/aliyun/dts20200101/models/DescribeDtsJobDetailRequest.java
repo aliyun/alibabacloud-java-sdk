@@ -14,7 +14,7 @@ public class DescribeDtsJobDetailRequest extends TeaModel {
     public String dbObjectOutputType;
 
     /**
-     * <p>The data migration, data synchronization, or subscribe instance ID.</p>
+     * <p>The migration, synchronization, or subscribe instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dtsta7w132u12h****</p>
@@ -23,7 +23,7 @@ public class DescribeDtsJobDetailRequest extends TeaModel {
     public String dtsInstanceID;
 
     /**
-     * <p>The ID of the data migration, data synchronization, or change tracking task.</p>
+     * <p>The ID of the migration, synchronization, or change tracking task.</p>
      * 
      * <strong>example:</strong>
      * <p>ta7w132u12h****</p>
@@ -50,7 +50,7 @@ public class DescribeDtsJobDetailRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Specifies whether to return the information about all synchronization subtasks. Default value: <strong>false</strong>. If this parameter is set to false, only the information about the ongoing or most recently executed synchronization subtask is returned.</p>
+     * <p>Specifies whether to return the information about all synchronization subtasks. Default value: <strong>false</strong>. If this parameter is set to false, only the ongoing or most recently executed synchronization subtasks are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -70,7 +70,7 @@ public class DescribeDtsJobDetailRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>This parameter takes effect only when you set it to <strong>Reverse</strong> and the synchronization topology of the data synchronization instance is two-way synchronization.</li>
+     * <li>The value <strong>Reverse</strong> takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class DescribeDtsJobDetailRequest extends TeaModel {
     public String synchronizationDirection;
 
     /**
-     * <p>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</p>
+     * <p>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: yes.</li>
      * <li><strong>false</strong>: no.</li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySubscriptionObjectRequest extends TeaModel {
     /**
-     * <p>The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter will be deprecated soon.</p>
+     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.</p>
      * 
      * <strong>example:</strong>
      * <p>12323344****</p>
@@ -45,7 +45,7 @@ public class ModifySubscriptionObjectRequest extends TeaModel {
     public String subscriptionInstanceId;
 
     /**
-     * <p>The subscription objects. The value is a JSON string and supports specific regular expressions. For more information, see <a href="https://help.aliyun.com/document_detail/141902.html">Subscription object configuration</a>.</p>
+     * <p>The change tracking objects. The value must be a JSON string and supports specific regular expressions. For more information, see <a href="https://help.aliyun.com/document_detail/141902.html">Configure change tracking objects</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

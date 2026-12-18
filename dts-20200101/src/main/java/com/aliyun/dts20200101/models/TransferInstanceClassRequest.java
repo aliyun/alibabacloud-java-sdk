@@ -4,11 +4,17 @@ package com.aliyun.dts20200101.models;
 import com.aliyun.tea.*;
 
 public class TransferInstanceClassRequest extends TeaModel {
+    /**
+     * <p>The number of subtasks for the destination ApsaraDB for Redis Cluster Edition instance. This parameter is used only to upgrade or downgrade the number of Redis subtasks. Valid values: 1 to 64. When you upgrade the configuration, the value must be greater than the current number and cannot exceed the number of shards in the source. When you downgrade the configuration, the value must be less than the current number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>16</p>
+     */
     @NameInMap("DatabaseCount")
     public Integer databaseCount;
 
     /**
-     * <p>The ID of the data migration or data synchronization task. You can call <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> to query the task ID.</p>
+     * <p>The ID of the data migration or synchronization task. You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,13 +24,9 @@ public class TransferInstanceClassRequest extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The instance specifications after the upgrade. You can call <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> to query the instance specifications before the upgrade.</p>
-     * <ul>
-     * <li>Specifications supported by data migration instances: <strong>xxlarge</strong>, <strong>xlarge</strong>, <strong>large</strong>, <strong>medium</strong>, and <strong>small</strong>.</li>
-     * <li>Specifications supported by data synchronization instances: <strong>large</strong>, <strong>medium</strong>, <strong>small</strong>, and <strong>micro</strong>.</li>
-     * </ul>
+     * <p>The instance specifications after the upgrade. You can call the <a href="https://help.aliyun.com/document_detail/208925.html">DescribeDtsJobDetail</a> operation to query the instance specifications before the upgrade.</p>
      * <blockquote>
-     * <p>For more information about the description and performance test results of each specification, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration instances</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization instances</a>.</p>
+     * <p>For more information about the supported specifications and the upper limit of performance (RPS), see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration links</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization links</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -35,7 +37,7 @@ public class TransferInstanceClassRequest extends TeaModel {
     public String instanceClass;
 
     /**
-     * <p>Set this parameter to <strong>UPGRADE</strong>.</p>
+     * <p>The order type. Set the value to <strong>UPGRADE</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +47,7 @@ public class TransferInstanceClassRequest extends TeaModel {
     public String orderType;
 
     /**
-     * <p>The ID of the region in which the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">List of supported regions</a>.</p>
+     * <p>The region ID of the DTS instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -54,7 +56,7 @@ public class TransferInstanceClassRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzawhxxc****</p>

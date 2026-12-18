@@ -137,9 +137,9 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
 
     public static class SwitchSynchronizationEndpointRequestEndpoint extends TeaModel {
         /**
-         * <p>新数据库的IP地址。</p>
+         * <p>The IP address of the new database.</p>
          * <blockquote>
-         * <p>当<strong>Endpoint.InstanceType</strong>取值为<strong>Express</strong>时，本参数才可用且必须传入。</p>
+         * <p>This parameter is required and available only when <strong>Endpoint.InstanceType</strong> is set to <strong>Express</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -149,14 +149,14 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
         public String IP;
 
         /**
-         * <p>ECS或专有网络的实例ID。</p>
+         * <p>The ID of the ECS instance or virtual private cloud (VPC).</p>
          * <blockquote>
          * <ul>
-         * <li>当<strong>Endpoint.InstanceType</strong>取值为<strong>ECS</strong>时，本参数需传入ECS实例的ID。</li>
+         * <li>If <strong>Endpoint.InstanceType</strong> is set to <strong>ECS</strong>, specify the ID of the ECS instance.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>当<strong>Endpoint.InstanceType</strong>取值为<strong>Express</strong>时，本参数需传入专有网络ID。</li>
+         * <li>If <strong>Endpoint.InstanceType</strong> is set to <strong>Express</strong>, specify the ID of the VPC.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -167,11 +167,11 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>新数据库所属的实例类型，取值：</p>
+         * <p>The type of the instance on which the new database is deployed. Valid values:</p>
          * <ul>
-         * <li><strong>LocalInstance</strong>：有公网IP的自建数据库；</li>
-         * <li><strong>ECS</strong>：ECS上的自建数据库。</li>
-         * <li><strong>Express</strong>：通过专线接入的自建数据库。</li>
+         * <li><strong>LocalInstance</strong>: a self-managed database with a public IP address.</li>
+         * <li><strong>ECS</strong>: a self-managed database hosted on an ECS instance.</li>
+         * <li><strong>Express</strong>: a self-managed database connected over an Express Connect circuit.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -182,7 +182,7 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>新的数据库服务端口。</p>
+         * <p>The port that is used to access the new database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,10 +192,10 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
         public String port;
 
         /**
-         * <p>待调整连接信息的实例，取值：</p>
+         * <p>The instance whose connection information is to be changed. Valid values:</p>
          * <ul>
-         * <li><strong>Source</strong>：源实例。</li>
-         * <li><strong>Destination</strong>：目标实例。</li>
+         * <li><strong>Source</strong>: the source instance.</li>
+         * <li><strong>Destination</strong>: the destination instance.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -254,7 +254,7 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
 
     public static class SwitchSynchronizationEndpointRequestSourceEndpoint extends TeaModel {
         /**
-         * <p>当源实例与目标实例所属阿里云账号不同时，您需要传入该参数指定源实例的所属阿里云账号的ID。</p>
+         * <p>If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to indicate the ID of the Alibaba Cloud account to which the source instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>14069264****</p>
@@ -263,9 +263,9 @@ public class SwitchSynchronizationEndpointRequest extends TeaModel {
         public String ownerID;
 
         /**
-         * <p>当源实例与目标实例所属阿里云账号不同时，需传入该参数，来指定源实例的授权角色，以允许目标实例阿里云账号访问源实例的实例信息。</p>
+         * <p>If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to specify the authorization role of the source instance. This way, the Alibaba Cloud account to which the destination instance belongs can access the information about the source instance.</p>
          * <blockquote>
-         * <p>角色所需的权限及授权方式，请参见<a href="https://help.aliyun.com/document_detail/48468.html">跨阿里云账号数据迁移或同步时如何配置RAM授权</a>。</p>
+         * <p>For more information about the permissions required by the role and how to grant the permissions, see <a href="https://help.aliyun.com/document_detail/48468.html">How to configure RAM authorization for data migration or synchronization across Alibaba Cloud accounts</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -14,6 +14,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Dts";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-qingdao", "dts.aliyuncs.com"),
@@ -191,8 +194,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</li>
-     * <li>Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.</li>
+     * <li>You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</li>
+     * <li>Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -487,8 +490,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</li>
-     * <li>Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.</li>
+     * <li>You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</li>
+     * <li>Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -574,7 +577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -582,7 +585,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             configureDtsJobReq.fileOssUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -682,7 +685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures monitoring alerts for the latency and abnormal status of a migration task.</p>
+     * <p>Configures alert rules to monitor the latency and abnormal status of a data migration task.</p>
      * 
      * @param request ConfigureMigrationJobAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -750,7 +753,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures monitoring alerts for the latency and abnormal status of a migration task.</p>
+     * <p>Configures alert rules to monitor the latency and abnormal status of a data migration task.</p>
      * 
      * @param request ConfigureMigrationJobAlertRequest
      * @return ConfigureMigrationJobAlertResponse
@@ -763,11 +766,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
+     * <p>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Configures a DTS change tracking task.</p>
+     * <p>Configures a Data Transmission Service (DTS) change tracking task.</p>
      * 
      * @param request ConfigureSubscriptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -952,11 +955,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
+     * <p>You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Configures a DTS change tracking task.</p>
+     * <p>Configures a Data Transmission Service (DTS) change tracking task.</p>
      * 
      * @param request ConfigureSubscriptionRequest
      * @return ConfigureSubscriptionResponse
@@ -1066,7 +1069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.</p>
+     * <p>Configures alert rules to monitor the latency and abnormal states of a change tracking channel.</p>
      * 
      * @param request ConfigureSubscriptionInstanceAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1134,7 +1137,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.</p>
+     * <p>Configures alert rules to monitor the latency and abnormal states of a change tracking channel.</p>
      * 
      * @param request ConfigureSubscriptionInstanceAlertRequest
      * @return ConfigureSubscriptionInstanceAlertResponse
@@ -1149,7 +1152,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</p>
      * <blockquote>
      * <ul>
-     * <li>After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</li>
+     * <li>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -1250,7 +1253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/49446.html">CreateSynchronizationJob</a> operation to create a data synchronization instance.</p>
      * <blockquote>
      * <ul>
-     * <li>After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</li>
+     * <li>After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the <a href="https://help.aliyun.com/document_detail/49448.html">StartSynchronizationJob</a> operation to start the instance.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -1270,7 +1273,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures alert rules to monitor the latency and abnormal status of a data synchronization task.</p>
+     * <p>Configures monitoring alerts for the latency and abnormal status of a synchronization task.</p>
      * 
      * @param request ConfigureSynchronizationJobAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1342,7 +1345,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures alert rules to monitor the latency and abnormal status of a data synchronization task.</p>
+     * <p>Configures monitoring alerts for the latency and abnormal status of a synchronization task.</p>
      * 
      * @param request ConfigureSynchronizationJobAlertRequest
      * @return ConfigureSynchronizationJobAlertResponse
@@ -1794,7 +1797,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a document parsing task and returns a task ID (DtsJobId).</p>
+     * <p>Calling this operation creates a document parsing task and returns a task ID (DtsJobId).</p>
      * <blockquote>
      * <ul>
      * <li>This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</li>
@@ -1855,7 +1858,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a document parsing task and returns a task ID (DtsJobId).</p>
+     * <p>Calling this operation creates a document parsing task and returns a task ID (DtsJobId).</p>
      * <blockquote>
      * <ul>
      * <li>This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.</li>
@@ -1946,7 +1949,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -1954,7 +1957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             createDocParserJobReq.fileUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -1966,9 +1969,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the cloud database DTS product.
+     * <li>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
      * &lt;props=&quot;intl&quot;&gt;</li>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the cloud database DTS product.</li>
+     * <li>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</li>
      * <li>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</li>
      * </ul>
      * 
@@ -2099,9 +2102,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the cloud database DTS product.
+     * <li>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of the Data Transmission Service (DTS) database.
      * &lt;props=&quot;intl&quot;&gt;</li>
-     * <li>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the cloud database DTS product.</li>
+     * <li>Before you invoke this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/product/data-transmission-service/pricing">pricing</a> of the Data Transmission Service (DTS) database.</li>
      * <li>For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the <a href="https://help.aliyun.com/document_detail/208399.html">ConfigureDtsJob</a> operation to configure the node.</li>
      * </ul>
      * 
@@ -2197,7 +2200,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a globally active database (GAD) instance group for ApsaraDB RDS.</p>
+     * <p>Creates an ApsaraDB RDS globally active database (GAD) instance group.</p>
      * 
      * @param tmpReq CreateGadOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2558,7 +2561,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a globally active database (GAD) instance group for ApsaraDB RDS.</p>
+     * <p>Creates an ApsaraDB RDS globally active database (GAD) instance group.</p>
      * 
      * @param request CreateGadOrderRequest
      * @return CreateGadOrderResponse
@@ -2570,15 +2573,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Data Transmission Service (DTS) currently supports the following monitoring metrics: <strong>latency</strong>, <strong>migration status</strong>, and <strong>full run duration</strong>:</p>
+     * <p>DTS currently supports the following monitoring metrics: <strong>latency</strong>, <strong>migration status</strong>, and <strong>full migration duration</strong>:</p>
      * <ul>
-     * <li><strong>Latency</strong>: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.</li>
-     * <li><strong>Migration status</strong>: Monitors the status of the task. An alert is triggered when the task status is <strong>Abnormal</strong> or <strong>Recovered</strong>.</li>
-     * <li><strong>Full run duration</strong>: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.</li>
+     * <li><strong>Latency</strong>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</li>
+     * <li><strong>Migration status</strong>: Monitors the status of the task. If the task status is <strong>Abnormal</strong> or <strong>Recovered</strong>, the alert rule is triggered.</li>
+     * <li><strong>Full migration duration</strong>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates or modifies an alert rule for a task.</p>
+     * <p>Creates or modifies an alert rule for a DTS task.</p>
      * 
      * @param request CreateJobMonitorRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2646,15 +2649,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Data Transmission Service (DTS) currently supports the following monitoring metrics: <strong>latency</strong>, <strong>migration status</strong>, and <strong>full run duration</strong>:</p>
+     * <p>DTS currently supports the following monitoring metrics: <strong>latency</strong>, <strong>migration status</strong>, and <strong>full migration duration</strong>:</p>
      * <ul>
-     * <li><strong>Latency</strong>: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.</li>
-     * <li><strong>Migration status</strong>: Monitors the status of the task. An alert is triggered when the task status is <strong>Abnormal</strong> or <strong>Recovered</strong>.</li>
-     * <li><strong>Full run duration</strong>: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.</li>
+     * <li><strong>Latency</strong>: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.</li>
+     * <li><strong>Migration status</strong>: Monitors the status of the task. If the task status is <strong>Abnormal</strong> or <strong>Recovered</strong>, the alert rule is triggered.</li>
+     * <li><strong>Full migration duration</strong>: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates or modifies an alert rule for a task.</p>
+     * <p>Creates or modifies an alert rule for a DTS task.</p>
      * 
      * @param request CreateJobMonitorRuleRequest
      * @return CreateJobMonitorRuleResponse
@@ -3046,7 +3049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a consumer group from a change tracking channel.</p>
+     * <p>Deletes a consumer group in a change tracking channel.</p>
      * 
      * @param request DeleteConsumerGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3098,7 +3101,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a consumer group from a change tracking channel.</p>
+     * <p>Deletes a consumer group in a change tracking channel.</p>
      * 
      * @param request DeleteConsumerGroupRequest
      * @return DeleteConsumerGroupResponse
@@ -3558,7 +3561,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the verification tasks associated with data migration tasks and data synchronization tasks.</p>
+     * <p>Queries the verification tasks associated with migration tasks and synchronization tasks.</p>
      * 
      * @param request DescribeCheckJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3614,7 +3617,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the verification tasks associated with data migration tasks and data synchronization tasks.</p>
+     * <p>Queries the verification tasks associated with migration tasks and synchronization tasks.</p>
      * 
      * @param request DescribeCheckJobsRequest
      * @return DescribeCheckJobsResponse
@@ -4062,7 +4065,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.</p>
+     * <p>Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.</p>
      * 
      * @param request DescribeDTSIPRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4106,7 +4109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.</p>
+     * <p>Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.</p>
      * 
      * @param request DescribeDTSIPRequest
      * @return DescribeDTSIPResponse
@@ -4500,7 +4503,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
+     * <p>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
      * <ul>
      * <li>The cumulative call threshold for a single region is 200 calls per second.</li>
      * <li>The call threshold for a single account in a single region is 20 calls per second.</li>
@@ -4551,7 +4554,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
+     * <p>This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
      * <ul>
      * <li>The cumulative call threshold for a single region is 200 calls per second.</li>
      * <li>The call threshold for a single account in a single region is 20 calls per second.</li>
@@ -4698,10 +4701,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has limits on the number of calls. Calls that exceed the limits are rejected.</p>
+     * <p>This operation is subject to rate limits. Calls that exceed the limits are rejected.</p>
      * <ul>
-     * <li>The cumulative threshold for calls allowed in a single region is 160 calls per second.</li>
-     * <li>The threshold for calls allowed per account in a single region is 40 calls per second.</li>
+     * <li>The overall rate limit for a single region is 160 calls per second.</li>
+     * <li>The rate limit for a single account in a single region is 40 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4765,10 +4768,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has limits on the number of calls. Calls that exceed the limits are rejected.</p>
+     * <p>This operation is subject to rate limits. Calls that exceed the limits are rejected.</p>
      * <ul>
-     * <li>The cumulative threshold for calls allowed in a single region is 160 calls per second.</li>
-     * <li>The threshold for calls allowed per account in a single region is 40 calls per second.</li>
+     * <li>The overall rate limit for a single region is 160 calls per second.</li>
+     * <li>The rate limit for a single account in a single region is 40 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4784,10 +4787,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has rate limits. Calls that exceed the limits are rejected.</p>
+     * <p>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
      * <ul>
-     * <li>The cumulative threshold for calls in a single region is 200 calls per second.</li>
-     * <li>The threshold for calls by a single account in a single region is 20 calls per second.</li>
+     * <li>The cumulative threshold for a single region is 200 calls per second.</li>
+     * <li>The threshold for a single account in a single region is 20 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4915,10 +4918,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has rate limits. Calls that exceed the limits are rejected.</p>
+     * <p>This operation has a limit on the number of calls. Calls that exceed the limit are rejected.</p>
      * <ul>
-     * <li>The cumulative threshold for calls in a single region is 200 calls per second.</li>
-     * <li>The threshold for calls by a single account in a single region is 20 calls per second.</li>
+     * <li>The cumulative threshold for a single region is 200 calls per second.</li>
+     * <li>The threshold for a single account in a single region is 20 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5190,7 +5193,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the database instances of a GAD instance.</p>
+     * <p>Queries the list of database instances in a GAD instance.</p>
      * 
      * @param request DescribeGadInstanceDbMembersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5234,7 +5237,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the database instances of a GAD instance.</p>
+     * <p>Queries the list of database instances in a GAD instance.</p>
      * 
      * @param request DescribeGadInstanceDbMembersRequest
      * @return DescribeGadInstanceDbMembersResponse
@@ -5302,7 +5305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of DTS tasks for a GAD instance.</p>
+     * <p>Queries the DTS tasks for a GAD instance.</p>
      * 
      * @param request DescribeGadInstanceDtsMembersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5346,7 +5349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of DTS tasks for a GAD instance.</p>
+     * <p>Queries the DTS tasks for a GAD instance.</p>
      * 
      * @param request DescribeGadInstanceDtsMembersRequest
      * @return DescribeGadInstanceDtsMembersResponse
@@ -5358,7 +5361,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of GAD instances.</p>
+     * <p>Queries GAD instances.</p>
      * 
      * @param request DescribeGadInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5422,7 +5425,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of GAD instances.</p>
+     * <p>Queries GAD instances.</p>
      * 
      * @param request DescribeGadInstancesRequest
      * @return DescribeGadInstancesResponse
@@ -5434,7 +5437,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the initialization status of the legacy version.</p>
+     * <p>Retrieves the initialization status of the legacy version.</p>
      * 
      * @param request DescribeInitializationStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5490,7 +5493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the initialization status of the legacy version.</p>
+     * <p>Retrieves the initialization status of the legacy version.</p>
      * 
      * @param request DescribeInitializationStatusRequest
      * @return DescribeInitializationStatusResponse
@@ -5550,6 +5553,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeJobMonitorRuleResponse describeJobMonitorRule(DescribeJobMonitorRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeJobMonitorRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the performance charts for full and incremental data.</p>
+     * 
+     * @param request DescribeJobPerformanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeJobPerformanceResponse
+     */
+    public DescribeJobPerformanceResponse describeJobPerformanceWithOptions(DescribeJobPerformanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dtsJobId)) {
+            query.put("DtsJobId", request.dtsJobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fields)) {
+            query.put("Fields", request.fields);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("ResourceGroupId", request.resourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zeroEtlJob)) {
+            query.put("ZeroEtlJob", request.zeroEtlJob);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeJobPerformance"),
+            new TeaPair("version", "2020-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeJobPerformanceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the performance charts for full and incremental data.</p>
+     * 
+     * @param request DescribeJobPerformanceRequest
+     * @return DescribeJobPerformanceResponse
+     */
+    public DescribeJobPerformanceResponse describeJobPerformance(DescribeJobPerformanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeJobPerformanceWithOptions(request, runtime);
     }
 
     /**
@@ -5644,7 +5719,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the monitoring and alert settings of a data migration task.</p>
+     * <p>Queries the monitoring and alerting settings of a data migration task.</p>
      * 
      * @param request DescribeMigrationJobAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5696,7 +5771,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the monitoring and alert settings of a data migration task.</p>
+     * <p>Queries the monitoring and alerting settings of a data migration task.</p>
      * 
      * @param request DescribeMigrationJobAlertRequest
      * @return DescribeMigrationJobAlertResponse
@@ -5708,7 +5783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution details of a legacy data migration task.</p>
+     * <p>Retrieves the execution details of a legacy data migration task.</p>
      * 
      * @param request DescribeMigrationJobDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5772,7 +5847,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution details of a legacy data migration task.</p>
+     * <p>Retrieves the execution details of a legacy data migration task.</p>
      * 
      * @param request DescribeMigrationJobDetailRequest
      * @return DescribeMigrationJobDetailResponse
@@ -5980,7 +6055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.</p>
+     * <p>Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.</p>
      * 
      * @param request DescribePreCheckStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6048,7 +6123,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.</p>
+     * <p>Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.</p>
      * 
      * @param request DescribePreCheckStatusRequest
      * @return DescribePreCheckStatusResponse
@@ -6414,7 +6489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of the monitoring and alerting settings for a synchronization task.</p>
+     * <p>Queries the details of the monitoring and alerting settings for a data synchronization task.</p>
      * 
      * @param request DescribeSynchronizationJobAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6470,7 +6545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of the monitoring and alerting settings for a synchronization task.</p>
+     * <p>Queries the details of the monitoring and alerting settings for a data synchronization task.</p>
      * 
      * @param request DescribeSynchronizationJobAlertRequest
      * @return DescribeSynchronizationJobAlertResponse
@@ -6482,7 +6557,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the current image matching switch configuration. This is a legacy operation.</p>
+     * <p>Retrieves the current image matching switch configuration in the legacy version.</p>
      * 
      * @param request DescribeSynchronizationJobReplicatorCompareRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6538,7 +6613,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the current image matching switch configuration. This is a legacy operation.</p>
+     * <p>Retrieves the current image matching switch configuration in the legacy version.</p>
      * 
      * @param request DescribeSynchronizationJobReplicatorCompareRequest
      * @return DescribeSynchronizationJobReplicatorCompareResponse
@@ -6758,7 +6833,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.</p>
+     * <p>Queries the execution status of a legacy task that modifies synchronization objects.</p>
      * 
      * @param request DescribeSynchronizationObjectModifyStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6810,7 +6885,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.</p>
+     * <p>Queries the execution status of a legacy task that modifies synchronization objects.</p>
      * 
      * @param request DescribeSynchronizationObjectModifyStatusRequest
      * @return DescribeSynchronizationObjectModifyStatusResponse
@@ -6962,7 +7037,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a secondary role.</p>
+     * <p>Removes the secondary role.</p>
      * 
      * @param request DetachGadInstanceDbMemberRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7010,7 +7085,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a secondary role.</p>
+     * <p>Removes the secondary role.</p>
      * 
      * @param request DetachGadInstanceDbMemberRequest
      * @return DetachGadInstanceDbMemberResponse
@@ -7102,7 +7177,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all clusters created by the current user, or filters specific clusters based on specified conditions.</p>
+     * <p>Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.</p>
      * 
      * @param request ListDedicatedClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7170,7 +7245,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all clusters created by the current user, or filters specific clusters based on specified conditions.</p>
+     * <p>Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.</p>
      * 
      * @param request ListDedicatedClusterRequest
      * @return ListDedicatedClusterResponse
@@ -7182,7 +7257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of job steps.</p>
+     * <p>Queries the list of task steps for a DTS migration or synchronization node.</p>
      * 
      * @param request ListJobStepRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7226,7 +7301,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of job steps.</p>
+     * <p>Queries the list of task steps for a DTS migration or synchronization node.</p>
      * 
      * @param request ListJobStepRequest
      * @return ListJobStepResponse
@@ -7460,7 +7535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the consumption checkpoint of a change tracking instance channel.</p>
+     * <p>Modifies the consumption checkpoint of a channel for a change tracking instance.</p>
      * 
      * @param request ModifyConsumptionTimestampRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7512,7 +7587,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the consumption checkpoint of a change tracking instance channel.</p>
+     * <p>Modifies the consumption checkpoint of a channel for a change tracking instance.</p>
      * 
      * @param request ModifyConsumptionTimestampRequest
      * @return ModifyConsumptionTimestampResponse
@@ -7642,6 +7717,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("FileOssUrl", request.fileOssUrl);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.needRestart)) {
+            query.put("NeedRestart", request.needRestart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.onlineDdlShadowTableRule)) {
+            query.put("OnlineDdlShadowTableRule", request.onlineDdlShadowTableRule);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.onlineDdlTrashTableRule)) {
+            query.put("OnlineDdlTrashTableRule", request.onlineDdlTrashTableRule);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
         }
@@ -7650,12 +7737,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ResourceGroupId", request.resourceGroupId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sqlparserDmsOriginalDdl)) {
+            query.put("SqlparserDmsOriginalDdl", request.sqlparserDmsOriginalDdl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sqlparserGhostOriginalDdl)) {
+            query.put("SqlparserGhostOriginalDdl", request.sqlparserGhostOriginalDdl);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.structureInitialization)) {
             query.put("StructureInitialization", request.structureInitialization);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.synchronizationDirection)) {
             query.put("SynchronizationDirection", request.synchronizationDirection);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.whitelistDmsOnlineDdlEnable)) {
+            query.put("WhitelistDmsOnlineDdlEnable", request.whitelistDmsOnlineDdlEnable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.whitelistGhostOnlineDdlEnable)) {
+            query.put("WhitelistGhostOnlineDdlEnable", request.whitelistGhostOnlineDdlEnable);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.zeroEtlJob)) {
@@ -7790,7 +7893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -7798,7 +7901,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             modifyDtsJobReq.fileOssUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -8477,11 +8580,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
+     * <p>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies a change tracking task.</p>
+     * <p>Modifies the subscription objects and data types of a DTS change tracking task.</p>
      * 
      * @param request ModifySubscriptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8546,11 +8649,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
+     * <p>You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see <a href="https://help.aliyun.com/document_detail/2851612.html">Preview OpenAPI request parameters</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies a change tracking task.</p>
+     * <p>Modifies the subscription objects and data types of a DTS change tracking task.</p>
      * 
      * @param request ModifySubscriptionRequest
      * @return ModifySubscriptionResponse
@@ -8562,7 +8665,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the subscription objects of a legacy change tracking instance.</p>
+     * <p>Modifies the change tracking objects of a legacy change tracking task.</p>
      * 
      * @param request ModifySubscriptionObjectRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8614,7 +8717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the subscription objects of a legacy change tracking instance.</p>
+     * <p>Modifies the change tracking objects of a legacy change tracking task.</p>
      * 
      * @param request ModifySubscriptionObjectRequest
      * @return ModifySubscriptionObjectResponse
@@ -8979,11 +9082,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <strong>ConfigureSynchronizationJob</strong> operation to reconfigure the synchronization task.</p>
+     * <p>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <strong>ConfigureSynchronizationJob</strong> operation to reconfigure the synchronization task.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Clears the configuration of a data synchronization task.</p>
+     * <p>Clears the configurations of a data synchronization task.</p>
      * 
      * @param request ResetSynchronizationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9036,11 +9139,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <strong>ConfigureSynchronizationJob</strong> operation to reconfigure the synchronization task.</p>
+     * <p>After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the <strong>ConfigureSynchronizationJob</strong> operation to reconfigure the synchronization task.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Clears the configuration of a data synchronization task.</p>
+     * <p>Clears the configurations of a data synchronization task.</p>
      * 
      * @param request ResetSynchronizationJobRequest
      * @return ResetSynchronizationJobResponse
@@ -9108,7 +9211,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Masks precheck items.</p>
+     * <p>Skips precheck items in the legacy version.</p>
      * 
      * @param request ShieldPrecheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9152,7 +9255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Masks precheck items.</p>
+     * <p>Skips precheck items in the legacy version.</p>
      * 
      * @param request ShieldPrecheckRequest
      * @return ShieldPrecheckResponse
@@ -10100,7 +10203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Suspends a data migration task that is in progress.</p>
+     * <p>Pauses a data migration task that is in the migrating state.</p>
      * 
      * @param request SuspendMigrationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10152,7 +10255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Suspends a data migration task that is in progress.</p>
+     * <p>Pauses a data migration task that is in the migrating state.</p>
      * 
      * @param request SuspendMigrationJobRequest
      * @return SuspendMigrationJobResponse
@@ -10468,11 +10571,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</li>
+     * <li>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades or downgrades the specifications of a DTS instance.</p>
+     * <p>Upgrades the specifications of a DTS instance.</p>
      * 
      * @param request TransferInstanceClassRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10530,11 +10633,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.</li>
+     * <li>If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades or downgrades the specifications of a DTS instance.</p>
+     * <p>Upgrades the specifications of a DTS instance.</p>
      * 
      * @param request TransferInstanceClassRequest
      * @return TransferInstanceClassResponse
@@ -10546,17 +10649,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-     * &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+     * &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</p>
      * <ul>
-     * <li>To prevent resource waste, confirm the billing method change before you proceed.</li>
-     * <li>Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+     * <li>To avoid resource waste, confirm the operation before you change the billing method of an instance.</li>
+     * <li>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>Serverless instances do not support billing method changes.</li>
+     * <li>You cannot change the billing method of serverless instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the billing method.</p>
+     * <p>Modifies the billing method of a Data Transmission Service (DTS) instance.</p>
      * 
      * @param request TransferPayTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10624,17 +10727,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS).
-     * &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS).</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/dts/detail">pricing</a> of Data Transmission Service (DTS) before you call this operation.
+     * &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/data-transmission-service/pricing">pricing</a> of Data Transmission Service (DTS) before you call this operation.</p>
      * <ul>
-     * <li>To prevent resource waste, confirm the billing method change before you proceed.</li>
-     * <li>Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+     * <li>To avoid resource waste, confirm the operation before you change the billing method of an instance.</li>
+     * <li>Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
      * &lt;props=&quot;china&quot;&gt;</li>
-     * <li>Serverless instances do not support billing method changes.</li>
+     * <li>You cannot change the billing method of serverless instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the billing method.</p>
+     * <p>Modifies the billing method of a Data Transmission Service (DTS) instance.</p>
      * 
      * @param request TransferPayTypeRequest
      * @return TransferPayTypeResponse
@@ -10798,8 +10901,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party cloud database</strong>, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see <a href="https://help.aliyun.com/document_detail/84900.html">IP address whitelist required when you migrate, synchronize, or subscribe to a local database</a>.
-     * &lt;props=&quot;intl&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party cloud database</strong>, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database</a>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party ApsaraDB</strong>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+     * &lt;props=&quot;intl&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party ApsaraDB</strong>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</p>
      * <blockquote>
      * <p>If the <strong>source or destination database</strong> is an <strong>Alibaba Cloud database instance</strong> (such as ApsaraDB RDS or MongoDB) or a <strong>self-managed database on an ECS instance</strong>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <strong>Authorize Whitelist and Proceed to Next Step</strong>. You do not need to manually add the IP addresses.</p>
      * </blockquote>
@@ -10897,8 +11000,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party cloud database</strong>, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see <a href="https://help.aliyun.com/document_detail/84900.html">IP address whitelist required when you migrate, synchronize, or subscribe to a local database</a>.
-     * &lt;props=&quot;intl&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party cloud database</strong>, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database</a>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party ApsaraDB</strong>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/84900.html">IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database</a>.
+     * &lt;props=&quot;intl&quot;&gt;If the <strong>source or destination instance</strong> is a <strong>self-managed database</strong> or a <strong>third-party ApsaraDB</strong>, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see <a href="https://help.aliyun.com/document_detail/176627.html">Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database</a>.</p>
      * <blockquote>
      * <p>If the <strong>source or destination database</strong> is an <strong>Alibaba Cloud database instance</strong> (such as ApsaraDB RDS or MongoDB) or a <strong>self-managed database on an ECS instance</strong>, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click <strong>Authorize Whitelist and Proceed to Next Step</strong>. You do not need to manually add the IP addresses.</p>
      * </blockquote>
@@ -10912,5 +11015,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public WhiteIpListResponse whiteIpList(WhiteIpListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.whiteIpListWithOptions(request, runtime);
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

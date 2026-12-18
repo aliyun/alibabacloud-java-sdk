@@ -14,7 +14,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
     public ConfigureSubscriptionInstanceRequestSubscriptionInstance subscriptionInstance;
 
     /**
-     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.</p>
+     * <p>The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is about to be deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>12323344****</p>
@@ -27,7 +27,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
 
     /**
      * <p>The ID of the region where the change tracking instance resides. For more information, see
-     * <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a></p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -57,7 +57,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
     /**
      * <p>The name of the change tracking instance.</p>
      * <blockquote>
-     * <p>Specify a descriptive name for easy identification. The name does not need to be unique.</p>
+     * <p>Specify a descriptive name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
     public String subscriptionInstanceName;
 
     /**
-     * <p>The network type of the change tracking instance. Set the value to <strong>vpc</strong>, which specifies a virtual private cloud (VPC).</p>
+     * <p>The network type of the change tracking instance. Only <strong>vpc</strong> is supported, which indicates a virtual private cloud (VPC).</p>
      * <blockquote>
      * <ul>
      * <li>If you specify this parameter, the change tracking instance is defined as a new version instance, and you must also correctly set the <strong>SubscriptionInstance.VPCId</strong> and <strong>SubscriptionInstance.VSwitchID</strong> parameters. If you do not specify this parameter, the change tracking instance is defined as a legacy instance.</li>
@@ -209,9 +209,9 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
         public String IP;
 
         /**
-         * <p>The instance ID of the source instance.</p>
+         * <p>The source instance ID.</p>
          * <blockquote>
-         * <p>This parameter is available and required only when the source database is an ApsaraDB RDS for MySQL instance, a PolarDB-X 1.0 instance, or a PolarDB for MySQL cluster.</p>
+         * <p>This parameter is available and required only when the instance type of the source database is RDS MySQL, PolarDB-X 1.0, or PolarDB for MySQL.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -223,7 +223,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
         /**
          * <p>The instance type of the source database. Valid values:</p>
          * <ul>
-         * <li><strong>RDS</strong>: ApsaraDB RDS for MySQL.</li>
+         * <li><strong>RDS</strong>: RDS MySQL.</li>
          * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
          * <li><strong>LocalInstance</strong>: a self-managed database with a public IP address.</li>
          * <li><strong>ECS</strong>: a self-managed database hosted on an ECS instance.</li>
@@ -232,7 +232,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
          * <li><strong>dg</strong>: a self-managed database connected over a database gateway.</li>
          * </ul>
          * <blockquote>
-         * <p>Self-managed MySQL and Oracle databases are supported. You must call the <a href="https://help.aliyun.com/document_detail/49436.html">CreateSubscriptionInstance</a> operation to configure the database type in advance.</p>
+         * <p>The supported database types for self-managed databases are MySQL and Oracle. You must specify the database type in advance by calling the <a href="https://help.aliyun.com/document_detail/49436.html">CreateSubscriptionInstance</a> operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
         public String oracleSID;
 
         /**
-         * <p>The Alibaba Cloud account ID of the source instance.</p>
+         * <p>The Alibaba Cloud account ID to which the source instance belongs.</p>
          * <blockquote>
          * <p>This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.</p>
          * </blockquote>
@@ -275,7 +275,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
         public String password;
 
         /**
-         * <p>The service port number of the source database.</p>
+         * <p>The service port of the source database.</p>
          * <blockquote>
          * <p>This parameter is available and required only when the source database is a self-managed database.</p>
          * </blockquote>
@@ -287,9 +287,9 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
         public String port;
 
         /**
-         * <p>The RAM role that is authorized to access the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.</p>
+         * <p>The authorized role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.</p>
          * <blockquote>
-         * <p>For more information about the required permissions and authorization methods for the RAM role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
+         * <p>For more information about the required permissions and authorization methods, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -399,7 +399,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
 
     public static class ConfigureSubscriptionInstanceRequestSubscriptionDataType extends TeaModel {
         /**
-         * <p>Specifies whether to track data definition language (DDL) operations. Valid values:</p>
+         * <p>Specifies whether to track data definition language (DDL) statements. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes. This is the default value.</li>
          * <li><strong>false</strong>: no.</li>
@@ -413,7 +413,7 @@ public class ConfigureSubscriptionInstanceRequest extends TeaModel {
         public Boolean DDL;
 
         /**
-         * <p>Specifies whether to track data manipulation language (DML) operations. Valid values:</p>
+         * <p>Specifies whether to track data manipulation language (DML) statements. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes. This is the default value.</li>
          * <li><strong>false</strong>: no.</li>

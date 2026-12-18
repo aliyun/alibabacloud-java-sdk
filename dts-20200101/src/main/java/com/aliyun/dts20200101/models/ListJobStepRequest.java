@@ -15,7 +15,7 @@ public class ListJobStepRequest extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The region ID of the DTS instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <p>The region where the DTS instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -33,7 +33,7 @@ public class ListJobStepRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</p>
+     * <p>Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>

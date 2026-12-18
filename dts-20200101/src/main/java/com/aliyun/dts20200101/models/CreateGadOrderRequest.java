@@ -17,9 +17,9 @@ public class CreateGadOrderRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically create a proxy. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enables automatic creation. By default, a general-purpose proxy is created.</p>
+     * <li><p><strong>true</strong>: Enables automatic creation. By default, a general-purpose proxy is created.</p>
      * </li>
-     * <li><p><strong>false</strong>: disables automatic creation.</p>
+     * <li><p><strong>false</strong>: Disables automatic creation.</p>
      * </li>
      * </ul>
      * 
@@ -61,7 +61,7 @@ public class CreateGadOrderRequest extends TeaModel {
      * <p>Configuration format: {&quot;babelfishEnabled&quot;:&quot;true&quot;,&quot;migrationMode&quot;:&quot;xxxxxxx&quot;,&quot;masterUsername&quot;:&quot;xxxxxxx&quot;,&quot;masterUserPassword&quot;:&quot;xxxxxxxx&quot;}</p>
      * <p>Parameter descriptions:</p>
      * <ul>
-     * <li><strong>babelfishEnabled</strong>: specifies whether to enable Babelfish. Set the value to <strong>true</strong> to enable Babelfish. By default, Babelfish is disabled if this parameter is not configured.</li>
+     * <li><strong>babelfishEnabled</strong>: specifies whether to enable Babelfish. Set the value to <strong>true</strong> to enable Babelfish. By default, Babelfish is disabled.</li>
      * <li><strong>migrationMode</strong>: the database mode. Set the value to <strong>single-db</strong> for the single-database mode or <strong>multi-db</strong> for the multi-database mode.</li>
      * <li><strong>masterUsername</strong>: the initial administrator account. The username must be 1 to 63 characters in length and can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It cannot start with pg.</li>
      * <li><strong>masterUserPassword</strong>: the password of the administrator account. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include <code>! @ # $ % ^ &amp; * () _ + - =</code>.</li>
@@ -71,7 +71,7 @@ public class CreateGadOrderRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;isAnalyticReadOnlyIns\&quot;:\&quot;true\&quot;}</p>
+     * <p>{&quot;isAnalyticReadOnlyIns&quot;:&quot;true&quot;}</p>
      */
     @NameInMap("BabelfishConfig")
     public String babelfishConfig;
@@ -80,10 +80,10 @@ public class CreateGadOrderRequest extends TeaModel {
     public String bpeEnabled;
 
     /**
-     * <p>Specifies whether to enable the I/O performance burst feature for ESSD AutoPL cloud disks. Valid values:</p>
+     * <p>Specifies whether to enable I/O performance burst for the ESSD AutoPL cloud disk. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables the feature.</li>
-     * <li><strong>false</strong>: disables the feature. This is the default value.</li>
+     * <li><strong>true</strong>: enables I/O performance burst.</li>
+     * <li><strong>false</strong>: disables I/O performance burst. This is the default value.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is supported only when StorageType is set to ESSDAUTOPL.</p>
@@ -99,24 +99,24 @@ public class CreateGadOrderRequest extends TeaModel {
      * <p>The additional parameter that specifies business information.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>121436975448952</p>
      */
     @NameInMap("BusinessInfo")
     public String businessInfo;
 
     /**
-     * <p>The instance edition. Valid values:</p>
-     * <p>General instances:
-     * Basic: Basic Edition.
+     * <p>The edition of the instance. Valid values:</p>
+     * <p>Regular instances:
+     * Basic: Instance edition.
      * HighAvailability: high-availability series.
      * cluster: Cluster Edition for MySQL or PostgreSQL.
      * AlwaysOn: Cluster Edition for SQL Server.
-     * Finance: RDS Enterprise Edition.
-     * Note: This parameter is required when you create an ApsaraDB RDS for SQL Server instance of the RDS Enterprise Edition, Basic Edition Standard, or Basic Edition Enterprise. For example, when you create a Basic Edition instance of the 2022 RDS Enterprise Edition (2022_ent), you must set this parameter to Basic.
+     * Finance: Enterprise Edition (three-node).
+     * Note: This parameter is required when you create an instance of the SQL Server RDS Enterprise Edition, Instance edition Standard, or Instance edition Enterprise. For example, when you create an instance of the Instance edition 2022 RDS Enterprise Edition (2022_ent), you must set this parameter to Basic.
      * Serverless instances:
-     * serverless_basic: Serverless Basic Edition. This edition is active only for MySQL and PostgreSQL.</p>
+     * serverless_basic: Serverless Instance edition. This edition is available only for MySQL and PostgreSQL.</p>
      * <p>serverless_standard: Serverless high availability series. This edition is active only for MySQL and PostgreSQL.</p>
-     * <p>serverless_ha: SQL Server Serverless high availability series.</p>
+     * <p>serverless_ha: Serverless High-availability Edition for SQL Server.</p>
      * <p>Note: This parameter is required when PayType is set to Serverless.</p>
      * 
      * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. The portal rewrites this parameter as a random UUID.</p>
+     * <p>The client token that is used to ensure idempotence. The portal rewrites the token as a random UUID.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe63****</p>
@@ -144,7 +144,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2701832.html">data archiving</a> feature for premium performance disks. Valid values:</p>
+     * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2701832.html">data archiving</a> feature for the premium performance disk. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables the feature.</li>
      * <li><strong>false</strong>: disables the feature.</li>
@@ -174,7 +174,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String connectionMode;
 
     /**
-     * <p>The database connection address.</p>
+     * <p>The database endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>Mid-end service</p>
@@ -198,13 +198,13 @@ public class CreateGadOrderRequest extends TeaModel {
     /**
      * <p>The instance type. Valid values:</p>
      * <ul>
-     * <li><strong>selectdb.xlarge</strong>: 4 cores, 32 GB.</li>
-     * <li><strong>selectdb.2xlarge</strong>: 8 cores, 64 GB.</li>
-     * <li><strong>selectdb.4xlarge</strong>: 16 cores, 128 GB.</li>
-     * <li><strong>selectdb.8xlarge</strong>: 32 cores, 256 GB.</li>
-     * <li><strong>selectdb.16xlarge</strong>: 64 cores, 512 GB.</li>
-     * <li><strong>selectdb.24xlarge</strong>: 96 cores, 768 GB.</li>
-     * <li><strong>selectdb.32xlarge</strong>: 128 cores, 1024 GB.</li>
+     * <li><strong>selectdb.xlarge</strong>: 4 cores and 32 GB of memory.</li>
+     * <li><strong>selectdb.2xlarge</strong>: 8 cores and 64 GB of memory.</li>
+     * <li><strong>selectdb.4xlarge</strong>: 16 cores and 128 GB of memory.</li>
+     * <li><strong>selectdb.8xlarge</strong>: 32 cores and 256 GB of memory.</li>
+     * <li><strong>selectdb.16xlarge</strong>: 64 cores and 512 GB of memory.</li>
+     * <li><strong>selectdb.24xlarge</strong>: 96 cores and 768 GB of memory.</li>
+     * <li><strong>selectdb.32xlarge</strong>: 128 cores and 1,024 GB of memory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String DBInstanceNetType;
 
     /**
-     * <p>Instance storage capacity of the instance. Instance storage capacity of a read-only instance must be greater than or equal to that of the primary instance. Valid values: See the <strong>Storage Capacity</strong> column in <a href="https://help.aliyun.com/document_detail/145759.html">Read-only instance types</a>. The value must be a multiple of 5. Unit: GB.</p>
+     * <p>Instance storage capacity of the instance. Instance storage capacity of a read-only instance must be greater than or equal to that of the primary instance. Valid values: See the <strong>Storage capacity</strong> column in <a href="https://help.aliyun.com/document_detail/145759.html">Read-only instance types</a>. The value must be a multiple of 5 GB. Unit: GB.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -253,7 +253,7 @@ public class CreateGadOrderRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>If the primary ApsaraDB RDS for MySQL instance uses premium local SSDs, you can set this parameter only to <strong>local_ssd</strong>. If the primary instance uses cloud disks, you can set this parameter only to a cloud disk storage type.</li>
-     * <li>ApsaraDB RDS for SQL Server supports only cloud disk storage types.</li>
+     * <li>SQL Server supports only cloud disk storage types.</li>
      * </ul>
      * </blockquote>
      * 
@@ -292,20 +292,20 @@ public class CreateGadOrderRequest extends TeaModel {
      * <p>The time zone of the instance. This parameter takes effect only when <strong>Engine</strong> is set to <strong>MySQL</strong> or <strong>PostgreSQL</strong>.</p>
      * <ul>
      * <li>When <strong>Engine</strong> is set to <strong>MySQL</strong>:<ul>
-     * <li>The parameter settings configure the UTC time zone. Valid values: <strong>-12:59</strong> to <strong>+13:00</strong>.</li>
-     * <li>An instance with Premium Local SSDs can use a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see <a href="https://help.aliyun.com/document_detail/297356.html">Named time zones</a>.</li>
+     * <li>This parameter specifies the UTC time zone. Valid values: <strong>-12:59</strong> to <strong>+13:00</strong>.</li>
+     * <li>For an instance with Premium Local SSDs, you can specify a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see <a href="https://help.aliyun.com/document_detail/297356.html">Named time zones</a>.</li>
      * </ul>
      * </li>
      * <li>When <strong>Engine</strong> is set to <strong>PostgreSQL</strong>:<ul>
-     * <li>The parameter settings configure a named time zone. UTC time zones are not supported. For more information about named time zones, see <a href="https://help.aliyun.com/document_detail/297356.html">Named time zones</a>.</li>
+     * <li>This parameter specifies a named time zone. UTC time zones are not supported. For more information about named time zones, see <a href="https://help.aliyun.com/document_detail/297356.html">Named time zones</a>.</li>
      * <li>This parameter can be configured only for PostgreSQL instances that use cloud disks.</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You can make parameter settings for the time zone when you purchase a primary instance. Read-only instances do not support time zone Settings and inherit the time zone of the primary instance.</li>
-     * <li>If you do not make parameter settings for this parameter, the system selects the default time zone based on the region where the instance is created.</li>
+     * <li>You can set the time zone when you purchase a primary instance. Read-only instances do not support time zone parameter settings and inherit the time zone of the primary instance.</li>
+     * <li>If you do not specify this parameter, the system selects the default time zone based on the region where the instance is created.</li>
      * </ul>
      * </blockquote>
      * 
@@ -316,21 +316,21 @@ public class CreateGadOrderRequest extends TeaModel {
     public String DBTimeZone;
 
     /**
-     * <p>The objects to be migrated or synchronized, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Description of migration, synchronization, or change tracking objects</a>.</p>
+     * <p>The objects to be migrated or synchronized, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects to migrate, synchronize, or track</a>.</p>
      * <ul>
-     * <li>The DbList parameter supports up to 1 MB of data.</li>
-     * <li>If DbList contains filter conditions, the total length of DbList, including the filter conditions, cannot exceed 1 MB.</li>
-     * <li>For distributed tasks (such as migration or synchronization tasks with PolarDB-X 1.0 as the source), DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.</li>
+     * <li>The maximum size of the DbList parameter is 1 MB.</li>
+     * <li>If the DbList parameter contains filter conditions, the total size of the DbList parameter, including the filter conditions, cannot exceed 1 MB.</li>
+     * <li>For distributed tasks, such as migration or synchronization tasks with PolarDB-X 1.0 as the source, the DbList parameter is split based on physical table shards to generate multiple subtasks. The maximum size of the DbList parameter for each subtask is 1 MB.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;dtstest\&quot;:{\&quot;name\&quot;:\&quot;dtstest\&quot;,\&quot;all\&quot;:true,\&quot;conflict\&quot;:\&quot;overwrite\&quot;}}</p>
+     * <p>{&quot;dtstest&quot;:{&quot;name&quot;:&quot;dtstest&quot;,&quot;all&quot;:true,&quot;conflict&quot;:&quot;overwrite&quot;}}</p>
      */
     @NameInMap("DbList")
     public String dbList;
 
     /**
-     * <p>The DbList mode for SQL Server disaster recovery. Set this parameter to 0. Valid values are 0, 1, and 2, and the value must be consistent within the same group.</p>
+     * <p>The DbList mode for SQL Server disaster recovery. Set this parameter to 0. Valid values: 0, 1, and 2. The value must be the same for all instances in the same group.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -348,13 +348,13 @@ public class CreateGadOrderRequest extends TeaModel {
     public String dedicatedHostGroupId;
 
     /**
-     * <p>Specifies whether to enable deletion protection for the resource stack. Valid values:</p>
+     * <p>Specifies whether to enable deletion protection for the stack. Valid values:</p>
      * <ul>
-     * <li>Enabled: enables deletion protection for the resource stack.</li>
-     * <li>Disabled (default): disables deletion protection for the resource stack. In this case, you can release the resource stack by using the console or calling the DeleteStack operation.</li>
+     * <li>Enabled: enables deletion protection for the stack.</li>
+     * <li>Disabled (default): disables deletion protection for the stack. In this case, you can release the stack by using the console or calling the DeleteStack operation.</li>
      * </ul>
      * <blockquote>
-     * <p>The deletion protection settings for a nested resource stack are the same as those for the root resource stack.</p>
+     * <p>The deletion protection settings for a nested stack are the same as those for the root stack.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -377,7 +377,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The ID of the encryption key. If encryption is disabled, this parameter is empty.</p>
+     * <p>The ID of the encryption key. If encryption is disabled, this parameter is left empty.</p>
      * <blockquote>
      * <p>After disk encryption is enabled for a cloud disk instance, it cannot be disabled.</p>
      * </blockquote>
@@ -399,7 +399,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String engine;
 
     /**
-     * <p>The database engine version of the instance. The valid values vary based on the database engine type.</p>
+     * <p>The database engine version of the instance. The valid values vary based on the DPI engine type.</p>
      * 
      * <strong>example:</strong>
      * <p>8.0</p>
@@ -411,7 +411,7 @@ public class CreateGadOrderRequest extends TeaModel {
      * <p>The network type of the instance. Set the value to <strong>VPC</strong>.</p>
      * <blockquote>
      * <ul>
-     * <li>Only VPCs are supported in Alibaba Cloud.</li>
+     * <li>Only VPCs are supported in Alibaba Cloud public cloud.</li>
      * <li>If you do not specify this parameter, the default value VPC is used.</li>
      * </ul>
      * </blockquote>
@@ -423,13 +423,13 @@ public class CreateGadOrderRequest extends TeaModel {
     public String instanceNetworkType;
 
     /**
-     * <p>Specifies whether to enable the Buffer Pool Extension (BPE) feature for premium performance disks. Valid values:</p>
+     * <p>Specifies whether to enable the Buffer Pool Extension (BPE) feature for the premium performance disk. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: enables the feature.</li>
      * <li><strong>0</strong>: disables the feature.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about the Buffer Pool Extension (BPE) feature, see <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a>.</p>
+     * <p>For more information about the BPE feature, see <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -466,10 +466,10 @@ public class CreateGadOrderRequest extends TeaModel {
     public String masterAccountPassword;
 
     /**
-     * <p>This parameter is specific to MongoDB. The architecture type of the primary database. Valid values:</p>
+     * <p>The architecture type of the primary database in MongoDB. This parameter is specific to MongoDB. Valid values:</p>
      * <ul>
-     * <li>1: replica set.</li>
-     * <li>2: sharded cluster.</li>
+     * <li>Replica set: masterEngineArchType = 1</li>
+     * <li>Sharded cluster: masterEngineArchType = 2</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -479,10 +479,10 @@ public class CreateGadOrderRequest extends TeaModel {
     public String masterDatabaseName;
 
     /**
-     * <p>This parameter is specific to MongoDB. The architecture type of the primary database. Valid values:</p>
+     * <p>The architecture type of the primary database in MongoDB. This parameter is specific to MongoDB. Valid values:</p>
      * <ul>
-     * <li>1: replica set.</li>
-     * <li>2: sharded cluster.</li>
+     * <li>Replica set: masterEngineArchType = 1</li>
+     * <li>Sharded cluster: masterEngineArchType = 2</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -501,7 +501,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String masterInstanceId;
 
     /**
-     * <p>The region where the primary instance resides.</p>
+     * <p>The region of the primary instance.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hongkong</p>
@@ -546,7 +546,7 @@ public class CreateGadOrderRequest extends TeaModel {
      * <li><strong>PostPaid</strong>: pay-as-you-go.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required.</p>
+     * <p>Note: This parameter is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -556,13 +556,13 @@ public class CreateGadOrderRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The billing method for subscription instances. Valid values:</p>
+     * <p>The billing method of the subscription instance. Valid values:</p>
      * <ul>
      * <li><strong>Year</strong>: yearly.</li>
      * <li><strong>Month</strong>: monthly.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is valid and required only when the billing method is <strong>PrePaid</strong> (subscription).</p>
+     * <p>This parameter is valid and required only when <strong>PayType</strong> is set to <strong>PrePaid</strong> (subscription).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -581,7 +581,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>Settings for the internal network IP address of the instance. The IP address must be within the IP address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the VpcId and VSwitchId parameters.</p>
+     * <p>Settings for the internal network IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the VpcId and VSwitchId parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>10.60.22.91</p>
@@ -608,7 +608,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The global resource descriptor (ARN) for the authorization of the RDS cloud service account by the primary account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the ARN.</p>
+     * <p>The global resource descriptor (ARN) used for the authorization of the ApsaraDB RDS service account to access Key Management Service (KMS) by the Alibaba Cloud account. You can call the CheckCloudResourceAuthorized operation to query the descriptor.</p>
      * <blockquote>
      * <p>Notice: When you enable cloud disk encryption, you must specify <strong>RoleARN</strong>.</notice></p>
      * </blockquote>
@@ -620,7 +620,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String roleARN;
 
     /**
-     * <p>The IP addresses that are added to the whitelist of the instance. Separate multiple IP addresses with commas (,). Note: If you set this parameter to 127.0.0.1, access from all IP addresses is denied. If you set this parameter to 192.168.0.0/24, access from all IP addresses in the 192.168.0.XX format is allowed.</p>
+     * <p>The IP addresses in the whitelist of the instance. Separate multiple IP addresses with commas (,). Note: If you set this parameter to 127.0.0.1, access from all IP addresses is denied. For example, if you set this parameter to 192.168.0.0/24, access from all IP addresses in the 192.168.0.XX CIDR block is allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.0.0/12</p>
@@ -629,7 +629,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String securityIPList;
 
     /**
-     * <p>The settings of the Serverless instance. This parameter is required when you create a Serverless instance.</p>
+     * <p>The settings of the serverless instance. This parameter is required when you create a serverless instance.</p>
      */
     @NameInMap("ServerlessConfig")
     public CreateGadOrderRequestServerlessConfig serverlessConfig;
@@ -671,10 +671,10 @@ public class CreateGadOrderRequest extends TeaModel {
     public String slaveDatabaseName;
 
     /**
-     * <p>This parameter is specific to MongoDB. The architecture type of the secondary database. Valid values:</p>
+     * <p>The architecture type of the secondary database in MongoDB. This parameter is specific to MongoDB. Valid values:</p>
      * <ul>
-     * <li>1: replica set.</li>
-     * <li>2: sharded cluster.</li>
+     * <li>Replica set: masterEngineArchType = 1</li>
+     * <li>Sharded cluster: masterEngineArchType = 2</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -702,7 +702,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public Boolean slaveReadOnly;
 
     /**
-     * <p>The region where the secondary instance resides.</p>
+     * <p>The region of the secondary instance.</p>
      * 
      * <strong>example:</strong>
      * <p>ap-southeast-1</p>
@@ -724,7 +724,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String storageAutoScale;
 
     /**
-     * <p>The threshold (in percentage) that triggers automatic storage expansion. Valid values:</p>
+     * <p>The threshold percentage that triggers automatic storage expansion. Valid values:</p>
      * <ul>
      * <li><strong>10</strong></li>
      * <li><strong>20</strong></li>
@@ -737,13 +737,13 @@ public class CreateGadOrderRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>60</p>
+     * <p>50</p>
      */
     @NameInMap("StorageThreshold")
     public Integer storageThreshold;
 
     /**
-     * <p>The Settings for the upper limit of Automatic storage scaling for the Standard Edition cluster. Unit: GB.</p>
+     * <p>Settings for the upper limit of Automatic storage scaling for the Standard Edition cluster. Unit: GB.</p>
      * <blockquote>
      * <p>The maximum value is 32000.</p>
      * </blockquote>
@@ -802,10 +802,10 @@ public class CreateGadOrderRequest extends TeaModel {
 
     /**
      * <p>The ID of the host on which the logger instance is created in the dedicated cluster.</p>
-     * <p>This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.</p>
+     * <p>This parameter is required when you create an ApsaraDB RDS instance of the RDS Enterprise Edition in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.</p>
      * <ul>
-     * <li>You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.</li>
-     * <li>If no hosts are active, you can invoke the CreateDedicatedHost operation to create a host.</li>
+     * <li>You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.</li>
+     * <li>If no hosts are available, you can call the CreateDedicatedHost operation to add a host.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -816,9 +816,9 @@ public class CreateGadOrderRequest extends TeaModel {
 
     /**
      * <p>The ID of the host on which the primary instance is created in the dedicated cluster.</p>
-     * <p>This parameter is required when you create an instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.</p>
-     * <p>You can call the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
-     * If no hosts are available, you can call the CreateDedicatedHost operation to create a host.</p>
+     * <p>This parameter is required when you create an ApsaraDB RDS instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.</p>
+     * <p>You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
+     * If no hosts are available, you can call the CreateDedicatedHost operation to add a host.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp****</p>
@@ -828,10 +828,10 @@ public class CreateGadOrderRequest extends TeaModel {
 
     /**
      * <p>The ID of the host on which the secondary instance is created in the dedicated cluster.</p>
-     * <p>This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.</p>
+     * <p>This parameter is required when you create an ApsaraDB RDS instance of the high availability series or RDS Enterprise Edition in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.</p>
      * <ul>
-     * <li>You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.</li>
-     * <li>If no hosts are active, you can invoke the CreateDedicatedHost operation to create a host.</li>
+     * <li>You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.</li>
+     * <li>If no hosts are available, you can call the CreateDedicatedHost operation to add a host.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -841,7 +841,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String targetDedicatedHostIdForSlave;
 
     /**
-     * <p>The minor engine version of the ApsaraDB RDS instance. This parameter is required only when you create a MySQL or PostgreSQL instance.</p>
+     * <p>The minor engine version of the ApsaraDB RDS instance to be created. This parameter is required only when you create a MySQL or PostgreSQL instance.</p>
      * 
      * <strong>example:</strong>
      * <p>rds_postgres_1700_20260***</p>
@@ -850,16 +850,16 @@ public class CreateGadOrderRequest extends TeaModel {
     public String targetMinorVersion;
 
     /**
-     * <p>The purchase duration for subscription instances.</p>
+     * <p>The purchase duration of the subscription instance.</p>
      * <ul>
      * <li>When <strong>Period</strong> is set to <strong>Month</strong>, valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.</li>
      * <li>When <strong>Period</strong> is set to <strong>Year</strong>, valid values are 1, 2, 3, and 5.<blockquote>
      * <ul>
-     * <li>This parameter is valid and required only when <strong>PayType</strong> is set to <strong>PrePaid</strong>.</li>
+     * <li>This parameter is valid and required only when <strong>PayType</strong> is set to <strong>PrePaid</strong> (subscription).</li>
      * </ul>
      * </blockquote>
      * </li>
-     * <li>For the billing method of subscription instances, you can specify it in the <strong>Period</strong> parameter.</li>
+     * <li>You can configure the billing method of the subscription instance by using the <strong>Period</strong> parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -870,7 +870,7 @@ public class CreateGadOrderRequest extends TeaModel {
 
     /**
      * <p>The ID of the user backup. You can call the ListUserBackupFiles operation to query the ID. If you specify this parameter, the instance is created based on the user backup.</p>
-     * <p>If you specify this parameter, the following limits apply:</p>
+     * <p>To specify this parameter, the following limits apply:</p>
      * <ul>
      * <li>The PayType parameter must be set to Postpaid.</li>
      * <li>The Engine parameter must be set to MySQL.</li>
@@ -903,7 +903,7 @@ public class CreateGadOrderRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The whitelist. To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,) without spaces before or after the commas. Example: <code>192.168.0.1,172.16.213.9</code>.</p>
+     * <p>The whitelist. To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas. Do not include spaces before or after the commas. Example: <code>192.168.0.1,172.16.213.9</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.0.1,172.16.213.9</p>
@@ -1601,13 +1601,13 @@ public class CreateGadOrderRequest extends TeaModel {
 
     public static class CreateGadOrderRequestServerlessConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable the smart pause and start feature for the Serverless instance. Valid values:</p>
+         * <p>Specifies whether to enable the smart pause and start feature for the serverless instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: enables the feature.</li>
          * <li><strong>false</strong>: disables the feature. This is the default value.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is required only for MySQL and PostgreSQL Serverless instances. If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance is automatically woken up.</p>
+         * <p>This parameter needs to be configured only for MySQL and PostgreSQL serverless instances. If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance is automatically woken up.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1617,7 +1617,7 @@ public class CreateGadOrderRequest extends TeaModel {
         public Boolean autoPause;
 
         /**
-         * <p>The maximum number of RDS capacity units (RCUs) for automatic scaling of the instance. Valid values:</p>
+         * <p>The maximum number of ApsaraDB RDS capacity units (RCUs) for automatic scaling of the instance. Valid values:</p>
          * <ul>
          * <li>MySQL: <strong>1 to 32</strong></li>
          * <li>SQL Server: <strong>2 to 16</strong></li>
@@ -1651,15 +1651,15 @@ public class CreateGadOrderRequest extends TeaModel {
         public Double minCapacity;
 
         /**
-         * <p>Specifies whether to enable forced elastic scaling for the Serverless instance. Valid values:</p>
+         * <p>Specifies whether to enable forced elastic scaling for the serverless instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: enables forced elastic scaling.</li>
          * <li><strong>false</strong>: disables forced elastic scaling. This is the default value.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required only for MySQL and PostgreSQL Serverless instances. After this parameter is enabled, the instance will be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your business requirements.</li>
-         * <li>Elastic scaling of instance RCUs usually takes effect immediately. However, in some special cases (such as during the execution of large transactions), scaling cannot be completed immediately. In this case, you can enable this parameter to perform forced scaling.</li>
+         * <li>This parameter needs to be configured only for MySQL and PostgreSQL serverless instances. After this parameter is enabled, the instance will be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your actual business requirements.</li>
+         * <li>Elastic scaling of RCUs usually takes effect immediately. However, in some special cases (such as during the execution of large transactions), scaling cannot be completed immediately. In this case, you can enable this parameter to perform forced scaling.</li>
          * </ul>
          * </blockquote>
          * 
@@ -1713,7 +1713,7 @@ public class CreateGadOrderRequest extends TeaModel {
          * <p>The tag key. You can call the <a href="https://help.aliyun.com/document_detail/191187.html">ListTagResources</a> operation to query the tag key.</p>
          * <blockquote>
          * <ul>
-         * <li>N indicates the sequence number of the tag key. For example, Tag.1.Key indicates the key of the first tag, and Tag.2.Key indicates the key of the second tag. You can specify 1 to 20 tag keys at a time.</li>
+         * <li>N specifies the Nth tag key. For example, Tag.1.Key specifies the first tag key, and Tag.2.Key specifies the second tag key. You can specify 1 to 20 tag keys at a time.</li>
          * </ul>
          * </blockquote>
          * <ul>
@@ -1730,7 +1730,7 @@ public class CreateGadOrderRequest extends TeaModel {
          * <p>The tag value. You can call the <a href="https://help.aliyun.com/document_detail/191187.html">ListTagResources</a> operation to query the tag value.</p>
          * <blockquote>
          * <ul>
-         * <li>N indicates the sequence number of the tag value. For example, Tag.1.Value indicates the value of the first tag, and Tag.2.Value indicates the value of the second tag. You can specify 1 to 20 tag values at a time.</li>
+         * <li>N specifies the Nth tag value. For example, Tag.1.Value specifies the first tag value, and Tag.2.Value specifies the second tag value. You can specify 1 to 20 tag values at a time.</li>
          * </ul>
          * </blockquote>
          * <ul>

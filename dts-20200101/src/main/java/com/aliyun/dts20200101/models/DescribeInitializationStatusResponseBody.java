@@ -13,7 +13,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
     /**
      * <p>The details of incremental data synchronization.</p>
      * <blockquote>
-     * <p>This parameter collection and its contained response parameters will be deprecated soon.</p>
+     * <p>This parameter collection and its included response parameters will be deprecated soon.</p>
      * </blockquote>
      */
     @NameInMap("DataSynchronizationDetails")
@@ -124,7 +124,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
 
     public static class DescribeInitializationStatusResponseBodyDataInitializationDetails extends TeaModel {
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the destination instance.</p>
+         * <p>The name of the database to which the synchronized object in the destination instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -133,7 +133,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String destinationOwnerDBName;
 
         /**
-         * <p>The error message returned if the initial full data synchronization fails.</p>
+         * <p>The error message returned if initial full data synchronization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>java.lang.NumberFormatException: For input string: &quot;&quot;</p>
@@ -144,7 +144,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         /**
          * <p>The number of rows that have been synchronized.</p>
          * <blockquote>
-         * <p>This parameter indicates the actual total number of synchronized rows. The value of the <strong>TotalRowNum</strong> parameter is obtained from the system tables of the source database before the synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.</p>
+         * <p>This parameter indicates the actual total number of synchronized rows. The value of the <strong>TotalRowNum</strong> parameter is obtained from the system tables of the source database before synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String finishRowNum;
 
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the source instance.</p>
+         * <p>The name of the database to which the synchronized object in the source instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -165,10 +165,10 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         /**
          * <p>The status of initial full data synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: The initialization is not started.</li>
-         * <li><strong>Migrating</strong>: The initialization is in progress.</li>
-         * <li><strong>Failed</strong>: The initialization failed.</li>
-         * <li><strong>Finished</strong>: The initialization is complete.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Migrating</strong>: Initializing.</li>
+         * <li><strong>Failed</strong>: Initialization failed.</li>
+         * <li><strong>Finished</strong>: Initialization completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -178,7 +178,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The name of the table to be synchronized.</p>
+         * <p>The table name of the synchronized object.</p>
          * 
          * <strong>example:</strong>
          * <p>customer</p>
@@ -189,7 +189,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         /**
          * <p>The total number of rows to be synchronized.</p>
          * <blockquote>
-         * <p>The value of this parameter is obtained from the system tables of the source database before the synchronization starts. The <strong>FinishRowNum</strong> parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.</p>
+         * <p>The value of this parameter is obtained from the system tables of the source database before synchronization starts. The <strong>FinishRowNum</strong> parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String totalRowNum;
 
         /**
-         * <p>The duration of the full data initialization.</p>
+         * <p>The time consumed for the full data initialization.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0</p>
@@ -280,7 +280,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
 
     public static class DescribeInitializationStatusResponseBodyDataSynchronizationDetails extends TeaModel {
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the destination instance.</p>
+         * <p>The name of the database to which the synchronized object in the destination instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -289,16 +289,16 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String destinationOwnerDBName;
 
         /**
-         * <p>The error message returned if the incremental data synchronization fails.</p>
+         * <p>The error message returned if incremental data synchronization fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>The task has failed for too long to be recovered</p>
+         * <p>The task has failed for too long and cannot be recovered</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the source instance.</p>
+         * <p>The name of the database to which the synchronized object in the source instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -309,10 +309,10 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         /**
          * <p>The status of incremental data synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: The synchronization is not started.</li>
-         * <li><strong>Migrating</strong>: The synchronization is in progress.</li>
-         * <li><strong>Failed</strong>: The synchronization failed.</li>
-         * <li><strong>Finished</strong>: The synchronization is complete.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Migrating</strong>: Synchronizing.</li>
+         * <li><strong>Failed</strong>: Synchronization failed.</li>
+         * <li><strong>Finished</strong>: Synchronization completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -322,7 +322,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The name of the table to be synchronized.</p>
+         * <p>The table name of the synchronized object.</p>
          * 
          * <strong>example:</strong>
          * <p>customer</p>
@@ -379,7 +379,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
 
     public static class DescribeInitializationStatusResponseBodyStructureInitializationDetailsConstraints extends TeaModel {
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the destination instance.</p>
+         * <p>The name of the database to which the synchronized object in the destination instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -406,7 +406,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String objectDefinition;
 
         /**
-         * <p>The name of the object to be synchronized.</p>
+         * <p>The name of the synchronized object.</p>
          * 
          * <strong>example:</strong>
          * <p>customer</p>
@@ -415,7 +415,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String objectName;
 
         /**
-         * <p>The type of the object to be synchronized. The value is fixed as <strong>Table</strong>.</p>
+         * <p>The type of the synchronized object. The value is fixed as <strong>Table</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>Table</p>
@@ -424,7 +424,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String objectType;
 
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the source instance.</p>
+         * <p>The name of the database to which the synchronized object in the source instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -435,10 +435,10 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         /**
          * <p>The creation status of the constraint. Valid values:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: The creation is not started.</li>
-         * <li><strong>Migrating</strong>: The creation is in progress.</li>
-         * <li><strong>Failed</strong>: The creation failed.</li>
-         * <li><strong>Finished</strong>: The creation is complete.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Migrating</strong>: Creating.</li>
+         * <li><strong>Failed</strong>: Creation failed.</li>
+         * <li><strong>Finished</strong>: Creation completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -512,16 +512,16 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
 
     public static class DescribeInitializationStatusResponseBodyStructureInitializationDetails extends TeaModel {
         /**
-         * <p>The constraints corresponding to the object to be synchronized, such as indexes and foreign keys.</p>
+         * <p>The constraints corresponding to the synchronized object, such as indexes and foreign keys.</p>
          * <blockquote>
-         * <p>This parameter is returned only when <strong>ObjectType</strong> is <strong>Table</strong> and the object to be synchronized has constraints.</p>
+         * <p>This parameter is returned only when <strong>ObjectType</strong> is set to <strong>Table</strong> and the synchronized object has constraints.</p>
          * </blockquote>
          */
         @NameInMap("Constraints")
         public java.util.List<DescribeInitializationStatusResponseBodyStructureInitializationDetailsConstraints> constraints;
 
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the destination instance.</p>
+         * <p>The name of the database to which the synchronized object in the destination instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -530,25 +530,25 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String destinationOwnerDBName;
 
         /**
-         * <p>The error message returned if the initial schema synchronization fails.</p>
+         * <p>The error message returned if initial schema synchronization fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>DTS-1020042 Execute sql error sql: Table \&quot;customer\&quot; already exists</p>
+         * <p>DTS-1020042 Execute sql error sql: Table &quot;customer&quot; already exists</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
         /**
-         * <p>The schema syntax definition of the object to be synchronized.</p>
+         * <p>The schema syntax definition of the synchronized object.</p>
          * 
          * <strong>example:</strong>
-         * <p>CREATE TABLE <code>dtstestdata</code>.<code>customer</code> (\n<code>customer_id</code>  int(10) unsigned   auto_increment  COMMENT \&quot;\&quot;   NOT NULL   , \n<code>customer_title</code>  varchar(100)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT \&quot;\&quot;   NOT NULL   , \n<code>customer_company1216</code>  varchar(40)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT \&quot;\&quot;   NOT NULL   , \n<code>submission_date1216</code>  date     COMMENT \&quot;\&quot;   NULL   \n, PRIMARY KEY (<code>customer_id</code>)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=<code>utf8</code> DEFAULT COLLATE <code>utf8_general_ci</code> ROW_FORMAT= Dynamic comment = \&quot;\&quot; ;\n</p>
+         * <p>CREATE TABLE <code>dtstestdata</code>.<code>customer</code> (\n<code>customer_id</code>  int(10) unsigned   auto_increment  COMMENT &quot;&quot;   NOT NULL   , \n<code>customer_title</code>  varchar(100)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT &quot;&quot;   NOT NULL   , \n<code>customer_company1216</code>  varchar(40)  CHARSET <code>utf8</code> COLLATE <code>utf8_general_ci</code>    COMMENT &quot;&quot;   NOT NULL   , \n<code>submission_date1216</code>  date     COMMENT &quot;&quot;   NULL   \n, PRIMARY KEY (<code>customer_id</code>)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=<code>utf8</code> DEFAULT COLLATE <code>utf8_general_ci</code> ROW_FORMAT= Dynamic comment = &quot;&quot; ;\n</p>
          */
         @NameInMap("ObjectDefinition")
         public String objectDefinition;
 
         /**
-         * <p>The name of the object to be synchronized.</p>
+         * <p>The name of the synchronized object.</p>
          * 
          * <strong>example:</strong>
          * <p>customer</p>
@@ -557,7 +557,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String objectName;
 
         /**
-         * <p>The type of the object to be synchronized. Valid values:
+         * <p>The type of the synchronized object. Valid values:
          * <strong>Table</strong> (table), <strong>Constraint</strong> (constraint), <strong>Index</strong> (index), <strong>View</strong> (view), <strong>Materialize View</strong> (materialized view), <strong>Type</strong> (custom type), <strong>Synonym</strong> (synonym), <strong>Trigger</strong> (trigger), <strong>Function</strong> (function), <strong>Procedure</strong> (stored procedure), <strong>Package</strong> (package), <strong>Default</strong> (default value), <strong>Rule</strong> (rule), <strong>PlanGuide</strong> (execution plan), and <strong>Sequence</strong> (sequence).</p>
          * 
          * <strong>example:</strong>
@@ -567,7 +567,7 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         public String objectType;
 
         /**
-         * <p>The name of the database to which the object to be synchronized belongs in the source instance.</p>
+         * <p>The name of the database to which the synchronized object in the source instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -578,10 +578,10 @@ public class DescribeInitializationStatusResponseBody extends TeaModel {
         /**
          * <p>The status of initial schema synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: The initialization is not started.</li>
-         * <li><strong>Migrating</strong>: The initialization is in progress.</li>
-         * <li><strong>Failed</strong>: The initialization failed.</li>
-         * <li><strong>Finished</strong>: The initialization is complete.</li>
+         * <li><strong>NotStarted</strong>: Not started.</li>
+         * <li><strong>Migrating</strong>: Initializing.</li>
+         * <li><strong>Failed</strong>: Initialization failed.</li>
+         * <li><strong>Finished</strong>: Initialization completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

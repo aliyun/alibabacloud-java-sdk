@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ConfigureDtsJobRequest extends TeaModel {
     /**
-     * <p>The start offset for incremental data migration or the synchronization checkpoint, in UNIX timestamp format. Unit: seconds.</p>
+     * <p>The start offset for incremental data migration or the synchronization checkpoint. The value is a UNIX timestamp in seconds.</p>
      * <blockquote>
-     * <p>If you specify the <strong>Checkpoint</strong> parameter, you must ensure that no other running DTS instances use the same source database as the destination DTS instance.</p>
+     * <p>If you specify the <strong>Checkpoint</strong> parameter, make sure that no other running DTS instances use the same source database as the target DTS instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String checkpoint;
 
     /**
-     * <p>The parameters for the data validation task, in JSON character string format, such as parameter limits and alert configuration. For more information, see <a href="https://help.aliyun.com/document_detail/459023.html">DataCheckConfigure metric description</a>.</p>
+     * <p>The parameters for the data validation node, in JSON character string format, such as parameter limits and alert configuration. For more information, see <a href="https://help.aliyun.com/document_detail/459023.html">DataCheckConfigure metric description</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;fullCheckModel&quot;:1,&quot;fullCheckRatio&quot;:20,&quot;checkMaximumHourEnable&quot;:1,&quot;checkMaximumHour&quot;:1,&quot;fullCheckErrorNotice&quot;:true,&quot;fullCheckValidFailNotice&quot;:true,&quot;fullCheckNoticeValue&quot;:8,&quot;incrementalCheckErrorNotice&quot;:true,&quot;incrementalCheckValidFailNotice&quot;:true,&quot;incrementalCheckValidFailNoticeTimes&quot;:2,&quot;incrementalCheckValidFailNoticePeriod&quot;:1,&quot;incrementalCheckValidFailNoticeValue&quot;:1,&quot;incrementalCheckDelayNotice&quot;:true,&quot;incrementalCheckDelayNoticeTimes&quot;:2,&quot;incrementalCheckDelayNoticePeriod&quot;:1,&quot;incrementalCheckDelayNoticeValue&quot;:60,&quot;fullDataCheck&quot;:true,&quot;incrementalDataCheck&quot;:true,&quot;dataCheckNoticePhone&quot;:&quot;13126800****&quot;,&quot;dataCheckDbList&quot;:{&quot;dts&quot;:{&quot;name&quot;:&quot;dts&quot;,&quot;all&quot;:true}}}</p>
@@ -60,11 +60,11 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public Boolean dataSynchronization;
 
     /**
-     * <p>The objects to be migrated or synchronized, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Object definitions for migration, synchronization, and change tracking</a>.</p>
+     * <p>The objects to be migrated or synchronized, in JSON format. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for migration, synchronization, or change tracking</a>.</p>
      * <ul>
      * <li>The DbList parameter supports up to 1 MB of data.</li>
-     * <li>If DbList contains filter conditions, the total length of DbList including the filter conditions can be up to 1 MB.</li>
-     * <li>For distributed tasks such as migration or synchronization tasks where the source is PolarDB-X 1.0, DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.</li>
+     * <li>If DbList contains filter conditions, the total length of DbList, including the filter conditions, cannot exceed 1 MB.</li>
+     * <li>For distributed tasks, such as migration or synchronization tasks where the source is PolarDB-X 1.0, DbList is split based on physical table shards to generate multiple subtasks. The DbList for each subtask supports up to 1 MB of data.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -74,9 +74,9 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String dbList;
 
     /**
-     * <p>The ID of the dedicated DTS cluster.</p>
+     * <p>The ID of the DTS dedicated cluster.</p>
      * <blockquote>
-     * <p>When the ID of a dedicated cluster is specified, the task is scheduled to the corresponding cluster.</p>
+     * <p>When you specify the ID of a dedicated cluster, the task is scheduled to the corresponding cluster.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The international site does not support mobile phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">set alert rules for DTS tasks through CloudMonitor</a>.</li>
+     * <li>The international site does not support mobile phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks through CloudMonitor</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String delayPhone;
 
     /**
-     * <p>The threshold for triggering latency alerts. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the threshold to more than 10 seconds to avoid latency fluctuations caused by network or database loads.</p>
+     * <p>The threshold for triggering a latency alert, in seconds. The value must be an integer. Set the threshold based on your business requirements. We recommend that you set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>DelayNotice</strong> is set to <strong>true</strong>.</p>
      * </blockquote>
@@ -134,7 +134,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem</a></p>
      */
     @NameInMap("DestCaCertificateOssUrl")
     public String destCaCertificateOssUrl;
@@ -146,7 +146,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>DtsCert****2026</p>
      */
     @NameInMap("DestCaCertificatePassword")
     public String destCaCertificatePassword;
@@ -158,7 +158,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem</a></p>
      */
     @NameInMap("DestClientCertOssUrl")
     public String destClientCertOssUrl;
@@ -170,7 +170,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem</a></p>
      */
     @NameInMap("DestClientKeyOssUrl")
     public String destClientKeyOssUrl;
@@ -182,7 +182,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>DtsCert****2026</p>
      */
     @NameInMap("DestClientPassword")
     public String destClientPassword;
@@ -191,7 +191,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * <p>The primary vSwitch at the destination end of the VPC NAT gateway.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>vsw-example1234567890</p>
      */
     @NameInMap("DestPrimaryVswId")
     public String destPrimaryVswId;
@@ -200,7 +200,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * <p>The secondary vSwitch at the destination end of the VPC NAT gateway.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>vsw-example1234567890</p>
      */
     @NameInMap("DestSecondaryVswId")
     public String destSecondaryVswId;
@@ -213,7 +213,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the destination database is MaxCompute, you must specify the name of the MaxCompute project.</li>
+     * <li>If the destination database is MaxCompute, specify the name of the MaxCompute project.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -223,30 +223,30 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String destinationEndpointDataBaseName;
 
     /**
-     * <p>The database type of the destination instance. Valid values:</p>
+     * <p>The database engine of the destination instance. Valid values:</p>
      * <ul>
-     * <li><strong>MYSQL</strong>: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL.</li>
+     * <li><strong>MYSQL</strong>: MySQL, including ApsaraDB RDS for MySQL and self-managed MySQL databases.</li>
      * <li><strong>MARIADB</strong>: ApsaraDB RDS for MariaDB.</li>
      * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
      * <li><strong>POLARDB_O</strong>: PolarDB for PostgreSQL (Compatible with Oracle).</li>
      * <li><strong>POLARDBX10</strong>: PolarDB-X 1.0 (formerly DRDS).</li>
      * <li><strong>POLARDBX20</strong>: cloud-native distributed database PolarDB-X 2.0.</li>
-     * <li><strong>ORACLE</strong>: Self-managed Oracle database.</li>
-     * <li><strong>PostgreSQL</strong>: PostgreSQL database, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL.</li>
-     * <li><strong>MSSQL</strong>: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server.</li>
+     * <li><strong>ORACLE</strong>: A self-managed Oracle database.</li>
+     * <li><strong>PostgreSQL</strong>: PostgreSQL, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL databases.</li>
+     * <li><strong>MSSQL</strong>: SQL Server, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.</li>
      * <li><strong>ADS</strong>: AnalyticDB for MySQL V2.0.</li>
      * <li><strong>ADB30</strong>: AnalyticDB for MySQL V3.0.</li>
-     * <li><strong>MONGODB</strong>: MongoDB database, including self-managed MongoDB and ApsaraDB for MongoDB.</li>
-     * <li><strong>ROCKETMQ</strong>: MSMQ RocketMQ.</li>
+     * <li><strong>MONGODB</strong>: MongoDB, including self-managed MongoDB databases and ApsaraDB for MongoDB.</li>
+     * <li><strong>ROCKETMQ</strong>: Cloud MSMQ RocketMQ.</li>
      * <li><strong>GREENPLUM</strong>: AnalyticDB for PostgreSQL.</li>
-     * <li><strong>KAFKA</strong>: Kafka database, including MSMQ for Kafka and self-managed Kafka.</li>
+     * <li><strong>KAFKA</strong>: Kafka, including Message Queue for Apache Kafka and self-managed Kafka clusters.</li>
      * <li><strong>DATAHUB</strong>: DataHub.</li>
-     * <li><strong>DB2</strong>: Self-managed Db2 for LUW database.</li>
-     * <li><strong>AS400</strong>: Self-managed Db2 for i database.</li>
+     * <li><strong>DB2</strong>: A self-managed Db2 for LUW database.</li>
+     * <li><strong>AS400</strong>: A self-managed Db2 for i database.</li>
      * <li><strong>ODPS</strong>: MaxCompute.</li>
      * <li><strong>Tablestore</strong>: Tablestore.</li>
      * <li><strong>ELK</strong>: Alibaba Cloud retrieve and analysis service Elasticsearch.</li>
-     * <li><strong>REDIS</strong>: Redis database, including self-managed Redis and Tair (Redis OSS-Compatible).</li>
+     * <li><strong>REDIS</strong>: Redis, including self-managed Redis databases and Tair (Redis OSS-compatible).</li>
      * <li><strong>LINDORM</strong>: cloud-native multi-model database Lindorm.</li>
      * </ul>
      * <blockquote>
@@ -255,7 +255,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the database type of the destination instance is set to <strong>KAFKA</strong>, <strong>MONGODB</strong>, or <strong>PolarDB</strong>, you must also specify some information in the reserved parameter Reserve. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</li>
+     * <li>If the database engine of the destination instance is <strong>KAFKA</strong>, <strong>MONGODB</strong>, or <strong>PolarDB</strong>, you must also specify some information in the reserved parameter Reserve. For more information, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -286,7 +286,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * <li>If <strong>DestinationEndpointInstanceType</strong> is set to <strong>EXPRESS</strong> or <strong>CEN</strong>, specify the instance ID of the VPC that is connected to the source database.</li>
      * </ul>
      * <blockquote>
-     * <p>If the value is <strong>CEN</strong>, you must also specify the instance ID of the CEN instance in the reserved parameter Reserve. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</p>
+     * <p>If the value is <strong>CEN</strong>, you must also specify the instance ID of the CEN instance in the reserved parameter Reserve. For more information, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -297,18 +297,18 @@ public class ConfigureDtsJobRequest extends TeaModel {
 
     /**
      * <p>The target instance type. Valid values:</p>
-     * <p><strong>Alibaba Cloud databases</strong></p>
+     * <p><strong>ApsaraDB databases</strong></p>
      * <ul>
      * <li><strong>RDS</strong>: ApsaraDB RDS for MySQL, ApsaraDB RDS for SQL Server, ApsaraDB RDS for PostgreSQL, or ApsaraDB RDS for MariaDB.</li>
      * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
      * <li><strong>DISTRIBUTED_POLARDBX10</strong>: PolarDB-X 1.0 (formerly DRDS).</li>
      * <li><strong>POLARDBX20</strong>: PolarDB-X 2.0.</li>
-     * <li><strong>REDIS</strong>: Tair (Redis OSS-Compatible).</li>
+     * <li><strong>REDIS</strong>: Tair (Redis OSS-compatible).</li>
      * <li><strong>ADS</strong>: AnalyticDB for MySQL V2.0 or V3.0.</li>
      * <li><strong>MONGODB</strong>: ApsaraDB for MongoDB.</li>
-     * <li><strong>ROCKETMQ</strong>: ApsaraDB for RocketMQ.</li>
+     * <li><strong>ROCKETMQ</strong>: Cloud MSMQ RocketMQ.</li>
      * <li><strong>GREENPLUM</strong>: AnalyticDB for PostgreSQL.</li>
-     * <li><strong>DATAHUB</strong>: DataHub, the Alibaba Cloud streaming data processing platform.</li>
+     * <li><strong>DATAHUB</strong>: Alibaba Cloud streaming data processing platform DataHub.</li>
      * <li><strong>ELK</strong>: Alibaba Cloud retrieve and analysis service Elasticsearch.</li>
      * <li><strong>Tablestore</strong>: Tablestore.</li>
      * <li><strong>ODPS</strong>: MaxCompute.</li>
@@ -316,21 +316,21 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * <p><strong>Self-managed databases</strong></p>
      * <ul>
-     * <li><strong>OTHER</strong>: Self-managed database with a public IP address.</li>
-     * <li><strong>ECS</strong>: Self-managed database hosted on ECS.</li>
-     * <li><strong>EXPRESS</strong>: Self-managed database connected over Express Connect.</li>
-     * <li><strong>CEN</strong>: Self-managed database connected over CEN.</li>
-     * <li><strong>DG</strong>: Self-managed database connected over Database Gateway.</li>
+     * <li><strong>OTHER</strong>: A self-managed database with a public IP address.</li>
+     * <li><strong>ECS</strong>: A self-managed database hosted on an ECS instance.</li>
+     * <li><strong>EXPRESS</strong>: A self-managed database connected over an Express Connect circuit.</li>
+     * <li><strong>CEN</strong>: A self-managed database connected over a CEN instance.</li>
+     * <li><strong>DG</strong>: A self-managed database connected over a database gateway.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If the destination instance is a PolarDB for PostgreSQL (Compatible with Oracle) cluster, you must set this parameter to <strong>OTHER</strong> or <strong>EXPRESS</strong> to treat it as a self-managed database and connect it over a public IP address or Express Connect.</li>
+     * <li>If the destination instance is a PolarDB for PostgreSQL (Compatible with Oracle) cluster, you must set this parameter to <strong>OTHER</strong> or <strong>EXPRESS</strong> to treat it as a self-managed database and connect it over a public IP address or an Express Connect circuit.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the destination instance is MSMQ for Kafka, you must set this parameter to <strong>ECS</strong> or <strong>EXPRESS</strong> to treat it as a self-managed database and connect it over ECS or Express Connect.</li>
+     * <li>If the destination instance is Message Queue for Apache Kafka, you must set this parameter to <strong>ECS</strong> or <strong>EXPRESS</strong> to treat it as a self-managed database and connect it over an ECS instance or an Express Connect circuit.</li>
      * <li>For more information about the supported source and destination databases, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/131497.html">Supported databases</a>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/176064.html">Supported source and destination databases</a>.</li>
-     * <li>If the destination instance is a self-managed database, you must execute the corresponding preparations. For more information, see <a href="https://help.aliyun.com/document_detail/146958.html">Preparations overview</a>.</li>
+     * <li>If the destination instance is a self-managed database, you must also execute the corresponding preparations. For more information, see <a href="https://help.aliyun.com/document_detail/146958.html">Preparations overview</a>.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -343,7 +343,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The SID of the Oracle database.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when <strong>DestinationEndpointEngineName</strong> is set to <strong>Oracle</strong> and the <strong>Oracle</strong> database is a non-RAC instance.</p>
+     * <p>This parameter is available and required only when <strong>DestinationEndpointEngineName</strong> is set to <strong>Oracle</strong> and the Oracle database is a non-RAC instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -360,7 +360,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>Specifying this parameter indicates that you execute cross-Alibaba Cloud account data migration or synchronization. You must also specify the <strong>DestinationEndpointRole</strong> parameter.</li>
+     * <li>Specifying this parameter indicates that you want to execute data migration or synchronization across Alibaba Cloud accounts. You must also specify the <strong>DestinationEndpointRole</strong> parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -370,9 +370,9 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String destinationEndpointOwnerID;
 
     /**
-     * <p>The password of the database account of the destination database.</p>
+     * <p>The password of the database account for the destination database.</p>
      * <blockquote>
-     * <p>If the destination database is MaxCompute, you must specify the AccessKey secret of the Alibaba Cloud account. For more information about how to obtain an AccessKey secret, see <a href="https://help.aliyun.com/document_detail/116401.html">Create an AccessKey pair</a>.</p>
+     * <p>If the destination database is MaxCompute, specify the AccessKey secret of your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/116401.html">Create an AccessKey pair</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The database service port of the destination instance.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the destination instance is a self-managed database.</p>
+     * <p>This parameter is active and required only when the destination instance is a self-managed database.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -406,9 +406,9 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String destinationEndpointRegion;
 
     /**
-     * <p>The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.</p>
+     * <p>The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.</p>
      * <blockquote>
-     * <p>This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the permissions required for the role and the authorization method, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
+     * <p>This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the required permissions and authorization method for this role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -425,8 +425,8 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The permissions required for migrating or synchronizing data vary based on the database. For more information about the permission requirements, see <a href="https://help.aliyun.com/document_detail/175878.html">Prepare database accounts for data migration</a> and <a href="https://help.aliyun.com/document_detail/213152.html">Prepare database accounts for data synchronization</a>.</li>
-     * <li>If the destination database is MaxCompute, you must specify the AccessKey ID of the Alibaba Cloud account. For more information about how to obtain an AccessKey ID, see <a href="https://help.aliyun.com/document_detail/116401.html">Create an AccessKey pair</a>.</li>
+     * <li>The permissions required for migrating or synchronizing data vary based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/175878.html">Prepare database accounts for data migration</a> and <a href="https://help.aliyun.com/document_detail/213152.html">Prepare database accounts for data synchronization</a>.</li>
+     * <li>If the destination database is MaxCompute, specify the AccessKey ID of your Alibaba Cloud account. For more information, see <a href="https://help.aliyun.com/document_detail/116401.html">Create an AccessKey pair</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -462,7 +462,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String dtsBisLabel;
 
     /**
-     * <p>The ID of the data migration or synchronization instance.</p>
+     * <p>The ID of the migration or synchronization instance.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the instance ID.</p>
      * </blockquote>
@@ -474,7 +474,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String dtsInstanceId;
 
     /**
-     * <p>The ID of the data migration or synchronization task.</p>
+     * <p>The ID of the migration or synchronization task.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/209702.html">DescribeDtsJobs</a> operation to query the task ID.</p>
      * </blockquote>
@@ -516,7 +516,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The international site does not support mobile phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">set alert rules for DTS tasks through CloudMonitor</a>.</li>
+     * <li>The international site does not support mobile phone alerts. You can only <a href="https://help.aliyun.com/document_detail/175876.html">configure alert rules for DTS tasks through CloudMonitor</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -537,9 +537,9 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The node type. Valid values:</p>
      * <ul>
-     * <li><strong>MIGRATION</strong>: data migration.</li>
-     * <li><strong>SYNC</strong>: data synchronization.</li>
-     * <li><strong>CHECK</strong>: data validation (purchased separately).</li>
+     * <li><strong>MIGRATION</strong>: Data migration.</li>
+     * <li><strong>SYNC</strong>: Data synchronization.</li>
+     * <li><strong>CHECK</strong>: Data validation (purchased separately).</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -594,7 +594,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The reserved parameter of DTS, in JSON character string format. You can specify this parameter to supplement the information about the source and destination databases, such as the data storage format of the destination Kafka database, the instance ID of the CEN instance, and the ETL feature configuration. For more information, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</p>
+     * <p>The reserved parameter of DTS, in JSON character string format. You can use this parameter to supplement the source and destination database information, such as the data storage format of the destination Kafka database, the instance ID of the CEN instance, and configure the ETL feature. For more information, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{      &quot;srcInstanceId&quot;: &quot;cen-9kqshqum*******&quot;  }</p>
@@ -624,26 +624,26 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String sourceEndpointDatabaseName;
 
     /**
-     * <p>The database type of the source instance. Valid values:</p>
+     * <p>The database engine of the source instance. Valid values:</p>
      * <ul>
-     * <li><strong>MYSQL</strong>: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL.</li>
+     * <li><strong>MYSQL</strong>: MySQL, including ApsaraDB RDS for MySQL and self-managed MySQL databases.</li>
      * <li><strong>MARIADB</strong>: ApsaraDB RDS for MariaDB.</li>
      * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
      * <li><strong>POLARDB_O</strong>: PolarDB for PostgreSQL (Compatible with Oracle).</li>
      * <li><strong>POLARDBX10</strong>: PolarDB-X 1.0 (formerly DRDS).</li>
      * <li><strong>POLARDBX20</strong>: cloud-native distributed database PolarDB-X 2.0.</li>
      * <li><strong>ADB30</strong>: AnalyticDB for MySQL V3.0.</li>
-     * <li><strong>ORACLE</strong>: Self-managed Oracle database.</li>
-     * <li><strong>POSTGRESQL</strong>: PostgreSQL database, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL.</li>
-     * <li><strong>MSSQL</strong>: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server.</li>
-     * <li><strong>MONGODB</strong>: MongoDB database, including self-managed MongoDB and ApsaraDB for MongoDB.</li>
-     * <li><strong>DB2</strong>: Self-managed Db2 for LUW database.</li>
-     * <li><strong>AS400</strong>: Self-managed Db2 for i database.</li>
-     * <li><strong>DMSPOLARDB</strong>: DMS logical database.</li>
-     * <li><strong>HBASE</strong>: Self-managed HBase database.</li>
-     * <li><strong>TERADATA</strong>: Teradata database.</li>
-     * <li><strong>TiDB</strong>: TiDB database.</li>
-     * <li><strong>REDIS</strong>: Redis database, including self-managed Redis and Tair (Redis OSS-Compatible).</li>
+     * <li><strong>ORACLE</strong>: A self-managed Oracle database.</li>
+     * <li><strong>POSTGRESQL</strong>: PostgreSQL, including ApsaraDB RDS for PostgreSQL and self-managed PostgreSQL databases.</li>
+     * <li><strong>MSSQL</strong>: SQL Server, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.</li>
+     * <li><strong>MONGODB</strong>: MongoDB, including self-managed MongoDB databases and ApsaraDB for MongoDB.</li>
+     * <li><strong>DB2</strong>: A self-managed Db2 for LUW database.</li>
+     * <li><strong>AS400</strong>: A self-managed Db2 for i database.</li>
+     * <li><strong>DMSPOLARDB</strong>: A DMS logical database.</li>
+     * <li><strong>HBASE</strong>: A self-managed HBase database.</li>
+     * <li><strong>TERADATA</strong>: A Teradata database.</li>
+     * <li><strong>TiDB</strong>: A TiDB database.</li>
+     * <li><strong>REDIS</strong>: Redis, including self-managed Redis databases and Tair (Redis OSS-compatible).</li>
      * <li><strong>LINDORM</strong>: cloud-native multi-model database Lindorm.</li>
      * </ul>
      * <blockquote>
@@ -652,7 +652,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>If the database type of the source instance is set to <strong>MONGODB</strong>, you must also specify some information in the reserved parameter Reserve. For more information about the configuration method, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</li>
+     * <li>If the database engine of the source instance is <strong>MONGODB</strong>, you must also specify some information in the reserved parameter Reserve. For more information, see <a href="https://help.aliyun.com/document_detail/273111.html">Reserve metric description</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -699,7 +699,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * <li><strong>RDS</strong>: ApsaraDB RDS for MySQL, ApsaraDB RDS for SQL Server, ApsaraDB RDS for PostgreSQL, or ApsaraDB RDS for MariaDB.</li>
      * <li><strong>PolarDB</strong>: PolarDB for MySQL.</li>
      * <li><strong>ADS</strong>: AnalyticDB for MySQL.</li>
-     * <li><strong>REDIS</strong>: Tair (Redis® OSS-Compatible).</li>
+     * <li><strong>REDIS</strong>: Tair (Redis OSS-compatible).</li>
      * <li><strong>DISTRIBUTED_POLARDBX10</strong>: PolarDB-X 1.0 (formerly DRDS).</li>
      * <li><strong>POLARDBX20</strong>: PolarDB-X 2.0.</li>
      * <li><strong>MONGODB</strong>: ApsaraDB for MongoDB.</li>
@@ -716,7 +716,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If the source instance is a PolarDB for PostgreSQL (Oracle-Compatible) cluster, set this parameter to <strong>OTHER</strong> or <strong>EXPRESS</strong>. The cluster is treated as a self-managed database and is connected by using a public IP address or an Express Connect circuit.</li>
+     * <li>If the source instance is a PolarDB for PostgreSQL (Compatible with Oracle) cluster, you must set this parameter to <strong>OTHER</strong> or <strong>EXPRESS</strong> to treat it as a self-managed database and connect it over a public IP address or an Express Connect circuit.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -734,7 +734,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The system ID (SID) of the Oracle database.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when <strong>SourceEndpointEngineName</strong> is set to <strong>Oracle</strong> and the <strong>Oracle</strong> database is a non-RAC instance.</p>
+     * <p>This parameter is available and required only when <strong>SourceEndpointEngineName</strong> is set to <strong>Oracle</strong> and the Oracle database is a non-RAC instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -746,7 +746,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The Alibaba Cloud account ID to which the source instance belongs.</p>
      * <blockquote>
-     * <p>Specifying this parameter indicates that you execute cross-Alibaba Cloud account data migration or synchronization. You must also specify the <strong>SourceEndpointRole</strong> parameter.</p>
+     * <p>Specifying this parameter indicates that you want to execute data migration or synchronization across Alibaba Cloud accounts. You must also specify the <strong>SourceEndpointRole</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -756,7 +756,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String sourceEndpointOwnerID;
 
     /**
-     * <p>The password of the database account of the source database.</p>
+     * <p>The password of the database account for the source database.</p>
      * 
      * <strong>example:</strong>
      * <p>Test123456</p>
@@ -767,7 +767,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The database service port of the source instance.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the source instance is a self-managed database.</p>
+     * <p>This parameter is active and required only when the source instance is a self-managed database.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -789,9 +789,9 @@ public class ConfigureDtsJobRequest extends TeaModel {
     public String sourceEndpointRegion;
 
     /**
-     * <p>The name of the role configured for the Alibaba Cloud account to which the source instance belongs.</p>
+     * <p>The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.</p>
      * <blockquote>
-     * <p>This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the permissions required for the role and the authorization method, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
+     * <p>This parameter is required when you migrate or synchronize data across Alibaba Cloud accounts. For more information about the required permissions and authorization method for this role, see <a href="https://help.aliyun.com/document_detail/48468.html">Configure RAM authorization for cross-account data migration or synchronization</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -808,7 +808,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The permissions required for migrating or synchronizing data vary based on the database. For more information about the permission requirements, see <a href="https://help.aliyun.com/document_detail/175878.html">Prepare database accounts for data migration</a> and <a href="https://help.aliyun.com/document_detail/213152.html">Prepare database accounts for data synchronization</a>.</li>
+     * <li>The permissions required for migrating or synchronizing data vary based on the database engine. For more information, see <a href="https://help.aliyun.com/document_detail/175878.html">Prepare database accounts for data migration</a> and <a href="https://help.aliyun.com/document_detail/213152.html">Prepare database accounts for data synchronization</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -833,7 +833,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/ca-cert.pem</a></p>
      */
     @NameInMap("SrcCaCertificateOssUrl")
     public String srcCaCertificateOssUrl;
@@ -845,7 +845,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>DtsCert****2026</p>
      */
     @NameInMap("SrcCaCertificatePassword")
     public String srcCaCertificatePassword;
@@ -857,7 +857,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-cert.pem</a></p>
      */
     @NameInMap("SrcClientCertOssUrl")
     public String srcClientCertOssUrl;
@@ -869,7 +869,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem">https://dts-example.oss-cn-hangzhou.aliyuncs.com/client-key.pem</a></p>
      */
     @NameInMap("SrcClientKeyOssUrl")
     public String srcClientKeyOssUrl;
@@ -881,7 +881,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>DtsCert****2026</p>
      */
     @NameInMap("SrcClientPassword")
     public String srcClientPassword;
@@ -890,7 +890,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * <p>The primary vSwitch at the source end of the VPC NAT gateway.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>vsw-example1234567890</p>
      */
     @NameInMap("SrcPrimaryVswId")
     public String srcPrimaryVswId;
@@ -899,7 +899,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * <p>The secondary vSwitch at the source end of the VPC NAT gateway.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>vsw-example1234567890</p>
      */
     @NameInMap("SrcSecondaryVswId")
     public String srcSecondaryVswId;
@@ -924,8 +924,8 @@ public class ConfigureDtsJobRequest extends TeaModel {
     /**
      * <p>The synchronization direction. Valid values:</p>
      * <ul>
-     * <li><strong>Forward</strong>: Forward.</li>
-     * <li><strong>Reverse</strong>: Reverse.</li>
+     * <li><strong>Forward</strong>: Forward synchronization.</li>
+     * <li><strong>Reverse</strong>: Reverse synchronization.</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -933,7 +933,7 @@ public class ConfigureDtsJobRequest extends TeaModel {
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>This parameter takes effect only when the synchronization topology of the synchronization task is two-way and this parameter is set to <strong>Reverse</strong>.</li>
+     * <li>This parameter takes effect only when the synchronization topology of the synchronization task is two-way and the value is set to <strong>Reverse</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -8,7 +8,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
      * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
-     * <p>2021-06-28 17:34:53.0</p>
+     * <p>1609459200000</p>
      */
     @NameInMap("CreateTime")
     public Long createTime;
@@ -29,7 +29,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public java.util.List<DescribeGadInstanceDtsMembersResponseBodyDtsJobList> dtsJobList;
 
     /**
-     * <p>The dynamic error code. This parameter will be deprecated soon.</p>
+     * <p>The dynamic error code. This parameter will be deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>403</p>
@@ -38,9 +38,9 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace the <strong>%s</strong> in the <strong>ErrMessage</strong> response parameter.</p>
+     * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the error message returned by the <strong>ErrMessage</strong> parameter.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified request parameter <strong>DtsJobId</strong> is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>The error message returned when a call error occurs.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>
@@ -77,7 +77,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public String httpStatusCode;
 
     /**
-     * <p>The ID of the active-active instance group.</p>
+     * <p>The ID of the active geo-redundancy instance group.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-bp1i99e8l7913****</p>
@@ -86,7 +86,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the active-active instance group.</p>
+     * <p>The name of the active geo-redundancy instance group.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -113,7 +113,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public Integer pageRecordCount;
 
     /**
-     * <p>The region ID of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
+     * <p>The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see <a href="https://help.aliyun.com/document_detail/141033.html">Supported regions</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -162,7 +162,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
     public String success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -321,7 +321,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataCloudStatus extends TeaModel {
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified product does not exist.</p>
@@ -343,7 +343,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean needUpgrade;
 
         /**
-         * <p>The task progress. Unit: %.</p>
+         * <p>The task progress, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -361,7 +361,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The status of the physical migration to the cloud task.</p>
+         * <p>The task process status for physical migration to the cloud.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -418,7 +418,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataEtlStatus extends TeaModel {
         /**
-         * <p>The error message for a failed ETL task.</p>
+         * <p>The error message returned when the ETL task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified product does not exist.</p>
@@ -427,7 +427,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The ETL task progress. Unit: %.</p>
+         * <p>The progress of the ETL task. Unit: percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>
@@ -436,7 +436,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The number of records for which the ETL task is completed.</p>
+         * <p>The number of records that have been processed by the ETL task.</p>
          * 
          * <strong>example:</strong>
          * <p>75</p>
@@ -447,9 +447,9 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The log level of the log information. Multiple statuses are separated by commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>NORMAL</strong>: Normal.</li>
-         * <li><strong>WARN</strong>: Warning.</li>
-         * <li><strong>ERROR</strong>: Error.</li>
+         * <li><strong>NORMAL</strong>: normal.</li>
+         * <li><strong>WARN</strong>: warning.</li>
+         * <li><strong>ERROR</strong>: error.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -499,7 +499,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataInitializationStatus extends TeaModel {
         /**
-         * <p>The error message for failed full data migration or initial data synchronization.</p>
+         * <p>The error message returned when full data migration or initial full data synchronization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The deviceName is empty.</p>
@@ -508,7 +508,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The progress of full data migration or initial data synchronization. Unit: %.</p>
+         * <p>The progress of full data migration or initial full data synchronization. Unit: percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -517,7 +517,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The number of records for which full data migration or initial data synchronization is completed.</p>
+         * <p>The number of records that have been migrated or synchronized during full data migration or initial full data synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>35</p>
@@ -526,7 +526,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The status of full data migration or initial data synchronization.</p>
+         * <p>The status of full data migration or initial full data synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -575,7 +575,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataSynchronizationStatus extends TeaModel {
         /**
-         * <p>The error message for failed incremental data migration or synchronization.</p>
+         * <p>The error message returned when incremental data migration or synchronization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The deviceName format is incorrect.</p>
@@ -586,8 +586,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the instance specifications need to be upgraded. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * <blockquote>
          * <p>To upgrade the instance specifications, call the <a href="https://help.aliyun.com/document_detail/281093.html">TransferInstanceClass</a> operation.</p>
@@ -600,7 +600,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean needUpgrade;
 
         /**
-         * <p>The progress of incremental data migration or synchronization. Unit: %.</p>
+         * <p>The progress of incremental data migration or synchronization. Unit: percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>
@@ -609,7 +609,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The number of records for which incremental data migration or synchronization is completed.</p>
+         * <p>The number of records that have been migrated or synchronized during incremental data migration or synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -620,9 +620,9 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The log level of the log information. Multiple statuses are separated by commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>NORMAL</strong>: Normal.</li>
-         * <li><strong>WARN</strong>: Warning.</li>
-         * <li><strong>ERROR</strong>: Error.</li>
+         * <li><strong>NORMAL</strong>: normal.</li>
+         * <li><strong>WARN</strong>: warning.</li>
+         * <li><strong>ERROR</strong>: error.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -680,7 +680,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListDestinationEndpoint extends TeaModel {
         /**
-         * <p>The name of the database to which the migration objects in the instance belong.</p>
+         * <p>The name of the database to which the objects to be migrated belong.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -689,7 +689,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String databaseName;
 
         /**
-         * <p>The database engine type of the instance.</p>
+         * <p>The database engine of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -755,12 +755,12 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>Indicates whether an SSL-secured connection is used. Valid values:</p>
+         * <p>Indicates whether to use an SSL-encrypted connection. Valid values:</p>
          * <ul>
-         * <li><strong>DISABLE</strong>: SSL-secured connections are not used.</li>
-         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: SSL-secured connections are used, and a CA certificate is uploaded.</li>
-         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: SSL-secured connections to AWS MongoDB Atlas are used.</li>
-         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: SCRAM-SHA-256 is used to connect to Kafka.</li>
+         * <li><strong>DISABLE</strong>: does not use an SSL-encrypted connection.</li>
+         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: uses an SSL-encrypted connection and uploads a CA certificate.</li>
+         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: uses an SSL-encrypted connection to connect to Amazon MongoDB Atlas.</li>
+         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: uses SCRAM-SHA-256 to connect to Kafka.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -909,7 +909,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListFullDataCheckStatus extends TeaModel {
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>device status is offline</p>
@@ -918,7 +918,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The progress of the full data verification task. Unit: %.</p>
+         * <p>The progress of the full data verification task, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -927,7 +927,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The completion progress of the full data verification task.</p>
+         * <p>The progress details of the full data verification task.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -936,7 +936,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The status information of full data verification.</p>
+         * <p>The status information of the full data verification.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -985,7 +985,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListIncDataCheckStatus extends TeaModel {
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>voice intercom existed</p>
@@ -994,7 +994,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The progress of the incremental data verification task. Unit: %.</p>
+         * <p>The progress of the incremental data verification task, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>
@@ -1003,7 +1003,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The completion progress of the incremental data verification task.</p>
+         * <p>The progress details of the incremental data verification task.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -1012,7 +1012,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The status information of incremental data verification.</p>
+         * <p>The status information of the incremental data verification.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -1061,10 +1061,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListMigrationMode extends TeaModel {
         /**
-         * <p>Indicates whether full data migration or initial full data synchronization is performed. Valid values:</p>
+         * <p>Indicates whether to perform full data migration or initial full data synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1074,10 +1074,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean dataInitialization;
 
         /**
-         * <p>Indicates whether incremental data migration or synchronization is performed. Valid values:</p>
+         * <p>Indicates whether to perform incremental data migration or synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1087,10 +1087,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean dataSynchronization;
 
         /**
-         * <p>Indicates whether full data validation is performed. Valid values:</p>
+         * <p>Indicates whether to perform full data validation. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1100,10 +1100,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean fullDataCheck;
 
         /**
-         * <p>Indicates whether incremental data validation is performed. Valid values:</p>
+         * <p>Indicates whether to perform incremental data validation. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1113,10 +1113,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean incDataCheck;
 
         /**
-         * <p>Indicates whether schema migration or initial schema synchronization is performed. Valid values:</p>
+         * <p>Indicates whether to perform schema migration or initial schema synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1174,7 +1174,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListPerformance extends TeaModel {
         /**
-         * <p>The data migration or synchronization traffic per second, in MB/s.</p>
+         * <p>The amount of data migrated or synchronized per second. Unit: MB/s.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1247,19 +1247,19 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String checkResult;
 
         /**
-         * <p>The error message for the failed precheck.</p>
+         * <p>The error message returned when the precheck fails.</p>
          * <blockquote>
          * <p>This parameter is returned only when the <strong>CheckResult</strong> parameter is set to <strong>Failed</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</p>
+         * <p>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</p>
          */
         @NameInMap("FailedReason")
         public String failedReason;
 
         /**
-         * <p>The solution for the failed precheck.</p>
+         * <p>The troubleshooting method used when the precheck fails.</p>
          * <blockquote>
          * <p>This parameter is returned only when the <strong>CheckResult</strong> parameter is set to <strong>Failed</strong>.</p>
          * </blockquote>
@@ -1325,7 +1325,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public java.util.List<DescribeGadInstanceDtsMembersResponseBodyDtsJobListPrecheckStatusDetail> detail;
 
         /**
-         * <p>The error message for the precheck failure.</p>
+         * <p>The error message returned when the precheck fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CHECK__ERROR_SAME_OBJ.</p>
@@ -1392,7 +1392,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListRetryState extends TeaModel {
         /**
-         * <p>The error message returned when a call error occurs.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The request processing has failed due to some unknown error.</p>
@@ -1464,7 +1464,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String migrationErrType;
 
         /**
-         * <p>The error workaround.</p>
+         * <p>The workaround for the error.</p>
          * 
          * <strong>example:</strong>
          * <p>dts.retry.err.0046.workaround</p>
@@ -1473,7 +1473,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String migrationErrWorkaround;
 
         /**
-         * <p>The instance progress.</p>
+         * <p>The progress of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>03</p>
@@ -1495,7 +1495,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
          * <ul>
          * <li><strong>srcDB</strong>: The source database.</li>
          * <li><strong>destDB</strong>: The destination database.</li>
-         * <li><strong>inner_module</strong>: The internal module of DTS.</li>
+         * <li><strong>inner_module</strong>: The internal DTS module.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1647,7 +1647,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobDataInitializationStatus extends TeaModel {
         /**
-         * <p>The error message for the initial full data synchronization failure.</p>
+         * <p>The error message returned when initial full data synchronization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The deviceName format is incorrect.</p>
@@ -1723,7 +1723,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobDataSynchronizationStatus extends TeaModel {
         /**
-         * <p>The error message for the incremental data synchronization failure.</p>
+         * <p>The error message returned when incremental data synchronization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance not found.</p>
@@ -1734,8 +1734,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the instance specifications need to be upgraded. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * <blockquote>
          * <p>To upgrade the instance specifications, call the <a href="https://help.aliyun.com/document_detail/281093.html">TransferInstanceClass</a> operation.</p>
@@ -1757,7 +1757,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The number of records for which incremental data migration or synchronization is completed.</p>
+         * <p>The number of records that have been migrated or synchronized during incremental data migration or synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>31</p>
@@ -1823,7 +1823,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobDestinationEndpoint extends TeaModel {
         /**
-         * <p>The name of the database to which the synchronized objects belong in the instance.</p>
+         * <p>The name of the database to which the synchronized objects belong in the destination instance.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -1832,7 +1832,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String databaseName;
 
         /**
-         * <p>The database engine type of the instance.</p>
+         * <p>The database engine of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -1898,12 +1898,12 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>Indicates whether an SSL-secured connection is used. Valid values:</p>
+         * <p>Indicates whether to use an SSL-encrypted connection. Valid values:</p>
          * <ul>
-         * <li><strong>DISABLE</strong>: SSL-secured connections are not used.</li>
-         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: SSL-secured connections are used, and a CA certificate is uploaded.</li>
-         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: SSL-secured connections to AWS MongoDB Atlas are used.</li>
-         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: SCRAM-SHA-256 is used to connect to Kafka.</li>
+         * <li><strong>DISABLE</strong>: does not use an SSL-encrypted connection.</li>
+         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: uses an SSL-encrypted connection and uploads a CA certificate.</li>
+         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: uses an SSL-encrypted connection to connect to Amazon MongoDB Atlas.</li>
+         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: uses SCRAM-SHA-256 to connect to Kafka.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2052,7 +2052,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobFullDataCheckStatus extends TeaModel {
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>java.lang.NumberFormatException: For input string: &quot;&quot;</p>
@@ -2061,7 +2061,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The progress of the full data verification task. Unit: %.</p>
+         * <p>The progress of the full data verification task, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -2070,7 +2070,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The completion progress of the full data verification task.</p>
+         * <p>The progress details of the full data verification task.</p>
          * 
          * <strong>example:</strong>
          * <p>35</p>
@@ -2079,7 +2079,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The status information of full data verification.</p>
+         * <p>The status information of the full data verification.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -2128,7 +2128,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobIncDataCheckStatus extends TeaModel {
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>java.lang.NumberFormatException: For input string: &quot;&quot;</p>
@@ -2137,7 +2137,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The progress of the incremental data verification task. Unit: %.</p>
+         * <p>The progress of the incremental data verification task, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>
@@ -2146,7 +2146,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String percent;
 
         /**
-         * <p>The completion progress of the incremental data verification task.</p>
+         * <p>The progress details of the incremental data verification task.</p>
          * 
          * <strong>example:</strong>
          * <p>35</p>
@@ -2155,7 +2155,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The status information of incremental data verification.</p>
+         * <p>The status information of the incremental data verification.</p>
          * 
          * <strong>example:</strong>
          * <p>Finished</p>
@@ -2206,8 +2206,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to perform initial full data synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes</li>
+         * <li><strong>false</strong>: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2219,8 +2219,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to perform incremental data synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes</li>
+         * <li><strong>false</strong>: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2230,10 +2230,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean dataSynchronization;
 
         /**
-         * <p>Indicates whether full data validation is performed. Valid values:</p>
+         * <p>Indicates whether to perform full data validation. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2243,10 +2243,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Boolean fullDataCheck;
 
         /**
-         * <p>Indicates whether incremental data validation is performed. Valid values:</p>
+         * <p>Indicates whether to perform incremental data validation. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2258,8 +2258,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to perform initial schema synchronization. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes</li>
+         * <li><strong>false</strong>: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2317,7 +2317,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobPerformance extends TeaModel {
         /**
-         * <p>The data synchronization traffic per second, in MB/s.</p>
+         * <p>The amount of data synchronized per second, in MB/s.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2377,10 +2377,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String checkItemDescription;
 
         /**
-         * <p>The precheck result. Valid values:</p>
+         * <p>The check result. Valid values:</p>
          * <ul>
-         * <li><strong>Success</strong>: The item passed the precheck.</li>
-         * <li><strong>Failed</strong>: The item failed the precheck.</li>
+         * <li><strong>Success</strong>: The item passed the check.</li>
+         * <li><strong>Failed</strong>: The item failed the check.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2393,13 +2393,13 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
          * <p>The error message returned when the precheck fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>Original error: Access denied for user \&quot;dtstest\&quot;@\&quot;100.104.***.**\&quot; (using password: YES)</p>
+         * <p>Original error: Access denied for user &quot;dtstest&quot;@&quot;100.104.***.**&quot; (using password: YES)</p>
          */
         @NameInMap("FailedReason")
         public String failedReason;
 
         /**
-         * <p>The solution provided when the precheck fails.</p>
+         * <p>The troubleshooting method used when the precheck fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CHECK_ERROR_DEST_CONN_REPAIR2</p>
@@ -2462,7 +2462,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public java.util.List<DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobPrecheckStatusDetail> detail;
 
         /**
-         * <p>The error message for the precheck failure.</p>
+         * <p>The error message returned when the precheck fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CHECK__ERROR_SAME_OBJ.</p>
@@ -2529,7 +2529,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobSourceEndpoint extends TeaModel {
         /**
-         * <p>The name of the database to which the migration objects in the instance belong.</p>
+         * <p>The name of the database to which the objects to be migrated belong.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -2538,7 +2538,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String databaseName;
 
         /**
-         * <p>The database type of the source instance.</p>
+         * <p>The database engine type of the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -2547,7 +2547,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String engineName;
 
         /**
-         * <p>The source instance ID.</p>
+         * <p>The instance ID of the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-bp1imrtn6fq7h****</p>
@@ -2576,7 +2576,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The SID of the Oracle database.</p>
          * <blockquote>
-         * <p>This parameter is returned only when the <strong>EngineName</strong> parameter of the source instance is set to <strong>Oracle</strong> and the Oracle database is a non-RAC instance.</p>
+         * <p>This parameter is returned only when the <strong>EngineName</strong> parameter of the source instance is set to <strong>Oracle</strong> and the Oracle database is a non-Real Application Cluster (RAC) instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2604,12 +2604,12 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>Indicates whether an SSL-secured connection is used. Valid values:</p>
+         * <p>Indicates whether to use an SSL-encrypted connection. Valid values:</p>
          * <ul>
-         * <li><strong>DISABLE</strong>: SSL-secured connections are not used.</li>
-         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: SSL-secured connections are used, and a CA certificate is uploaded.</li>
-         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: SSL-secured connections to AWS MongoDB Atlas are used.</li>
-         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: SCRAM-SHA-256 is used to connect to Kafka.</li>
+         * <li><strong>DISABLE</strong>: does not use an SSL-encrypted connection.</li>
+         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: uses an SSL-encrypted connection and uploads a CA certificate.</li>
+         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: uses an SSL-encrypted connection to connect to Amazon MongoDB Atlas.</li>
+         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: uses SCRAM-SHA-256 to connect to Kafka.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2801,7 +2801,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String checkpoint;
 
         /**
-         * <p>The current CPU utilization of the instance. Unit: %.</p>
+         * <p>The current CPU utilization of the instance, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -2810,7 +2810,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String cpuUsage;
 
         /**
-         * <p>The task creation time, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is in UTC.</p>
+         * <p>The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-28 17:34:53.0</p>
@@ -2831,7 +2831,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobDataSynchronizationStatus dataSynchronizationStatus;
 
         /**
-         * <p>The schema definition of the synchronized objects. The value is a JSON string and supports specific regular expressions. For more information and examples, see the object configuration instructions for migration, synchronization, or change tracking.</p>
+         * <p>The schema definition of the objects to be synchronized. The value is a JSON string and supports specific regular expressions. For more information and examples, see the configuration guide for migration, synchronization, or change tracking objects.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dtstestdata&quot;: { &quot;name&quot;: &quot;dtstestdata&quot;, &quot;all&quot;: true }}</p>
@@ -2840,7 +2840,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dbObject;
 
         /**
-         * <p>The ID of the dedicated DTS cluster.</p>
+         * <p>The ID of the DTS dedicated cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>dtscluster_dpwl3**********</p>
@@ -2849,7 +2849,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dedicatedClusterId;
 
         /**
-         * <p>The latency, in seconds.</p>
+         * <p>The synchronization latency, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -2873,9 +2873,9 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dtsInstanceID;
 
         /**
-         * <p>The specifications of the synchronization link.</p>
+         * <p>The specification of the synchronization link.</p>
          * <blockquote>
-         * <p>For more information about the specifications and performance test results of each link, see <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization links</a>.</p>
+         * <p>For more information about the specifications and performance test results of synchronization links, see <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization links</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2912,7 +2912,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dtsJobName;
 
         /**
-         * <p>The used resources of the dedicated DTS cluster. Unit: DU.</p>
+         * <p>The amount of DTS dedicated cluster resources used, in DU.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -2927,7 +2927,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public java.util.List<DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobErrorDetails> errorDetails;
 
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance not found.</p>
@@ -2945,7 +2945,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String etlSafeCheckpoint;
 
         /**
-         * <p>The expiration time of the instance, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is in UTC.</p>
+         * <p>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * <blockquote>
          * <p>This parameter is returned only when the <strong>PayType</strong> parameter is set to <strong>PrePaid</strong>.</p>
          * </blockquote>
@@ -2957,19 +2957,19 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>The status information of full data verification.</p>
+         * <p>The status information of the full data verification.</p>
          */
         @NameInMap("FullDataCheckStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobFullDataCheckStatus fullDataCheckStatus;
 
         /**
-         * <p>The status information of incremental data verification.</p>
+         * <p>The status information of the incremental data verification.</p>
          */
         @NameInMap("IncDataCheckStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobIncDataCheckStatus incDataCheckStatus;
 
         /**
-         * <p>The DU upper limit of the serverless instance.</p>
+         * <p>The maximum DU limit of the serverless instance.</p>
          * 
          * <strong>example:</strong>
          * <p>16</p>
@@ -2978,7 +2978,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Double maxDu;
 
         /**
-         * <p>The amount of used memory, in MB.</p>
+         * <p>The amount of memory used, in MB.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -2993,7 +2993,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobMigrationMode migrationMode;
 
         /**
-         * <p>The minimum number of DUs for the serverless instance.</p>
+         * <p>The minimum DU limit of the serverless instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3004,8 +3004,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>PrePaid</strong>: Subscription.</li>
-         * <li><strong>PostPaid</strong>: Pay-as-you-go.</li>
+         * <li><strong>PrePaid</strong>: subscription.</li>
+         * <li><strong>PostPaid</strong>: pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -3027,10 +3027,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListReverseJobPrecheckStatus precheckStatus;
 
         /**
-         * <p>The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
+         * <p>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<strong>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</strong>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</p>
+         * <p>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<strong>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</strong>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</p>
          */
         @NameInMap("Reserved")
         public String reserved;
@@ -3321,7 +3321,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListSourceEndpoint extends TeaModel {
         /**
-         * <p>The name of the database to which the migration objects in the source instance belong.</p>
+         * <p>The name of the database to which the migration objects belong in the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>dtstestdata</p>
@@ -3330,7 +3330,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String databaseName;
 
         /**
-         * <p>The database type of the source instance.</p>
+         * <p>The database engine type of the source instance.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -3368,7 +3368,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The SID of the Oracle database.</p>
          * <blockquote>
-         * <p>This parameter is returned only when the <strong>EngineName</strong> parameter of the source instance is set to <strong>Oracle</strong> and the Oracle database is a non-RAC instance.</p>
+         * <p>This parameter is returned only when the <strong>EngineName</strong> parameter of the source instance is set to <strong>Oracle</strong> and the Oracle database is a non-Real Application Cluster (RAC) instance.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -3396,12 +3396,12 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>Indicates whether an SSL-secured connection is used. Valid values:</p>
+         * <p>Indicates whether to use an SSL-encrypted connection. Valid values:</p>
          * <ul>
-         * <li><strong>DISABLE</strong>: SSL-secured connections are not used.</li>
-         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: SSL-secured connections are used, and a CA certificate is uploaded.</li>
-         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: SSL-secured connections to AWS MongoDB Atlas are used.</li>
-         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: SCRAM-SHA-256 is used to connect to Kafka.</li>
+         * <li><strong>DISABLE</strong>: does not use an SSL-encrypted connection.</li>
+         * <li><strong>ENABLE_WITH_CERTIFICATE</strong>: uses an SSL-encrypted connection and uploads a CA certificate.</li>
+         * <li><strong>ENABLE_ONLY_4_MONGODB_ALTAS</strong>: uses an SSL-encrypted connection to connect to Amazon MongoDB Atlas.</li>
+         * <li><strong>ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256</strong>: uses SCRAM-SHA-256 to connect to Kafka.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -3508,7 +3508,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobListStructureInitializationStatus extends TeaModel {
         /**
-         * <p>The error message returned when schema migration or initial schema synchronization fails.</p>
+         * <p>The error message for schema migration or initial schema synchronization failures.</p>
          * 
          * <strong>example:</strong>
          * <p>DTS-1020042 Execute sql error sql: ERROR: type &quot;geometry&quot; does not exist;</p>
@@ -3626,7 +3626,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
     public static class DescribeGadInstanceDtsMembersResponseBodyDtsJobList extends TeaModel {
         /**
-         * <p>The application name.</p>
+         * <p>The name of the application.</p>
          * 
          * <strong>example:</strong>
          * <p>new</p>
@@ -3635,7 +3635,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String appName;
 
         /**
-         * <p>The start time of the timestamp range saved in the change tracking instance, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is in UTC.</p>
+         * <p>The start time of the timestamp range saved in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-15T08:25:34Z</p>
@@ -3653,7 +3653,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String checkpoint;
 
         /**
-         * <p>The downstream consumption checkpoint of the change tracking instance, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is in UTC.</p>
+         * <p>The consumption checkpoint of the downstream consumer for the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-23T07:30:31Z</p>
@@ -3662,7 +3662,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String consumptionCheckpoint;
 
         /**
-         * <p>The downstream consumption client information, which consists of the IP address and a random number generated by DTS.</p>
+         * <p>The information about the downstream consumer client, which consists of the IP address and a random number generated by DTS.</p>
          * 
          * <strong>example:</strong>
          * <p>114...:dts******</p>
@@ -3671,7 +3671,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String consumptionClient;
 
         /**
-         * <p>The current CPU utilization of the instance. Unit: %.</p>
+         * <p>The current CPU utilization of the instance, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3680,7 +3680,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String cpuUsage;
 
         /**
-         * <p>The task creation time, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is in UTC.</p>
+         * <p>The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-28 17:34:53.0</p>
@@ -3689,7 +3689,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The status of the physical migration to the cloud task.</p>
+         * <p>The task process status for physical migration to the cloud.</p>
          */
         @NameInMap("DataCloudStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataCloudStatus dataCloudStatus;
@@ -3697,14 +3697,14 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The status of the ETL task.</p>
          * <blockquote>
-         * <p>This parameter collection is returned only after an ETL task is configured.</p>
+         * <p>This parameter is returned only after an ETL task is configured.</p>
          * </blockquote>
          */
         @NameInMap("DataEtlStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataEtlStatus dataEtlStatus;
 
         /**
-         * <p>The status of full data migration or initial data synchronization.</p>
+         * <p>The status of full data migration or initial full data synchronization.</p>
          */
         @NameInMap("DataInitializationStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataInitializationStatus dataInitializationStatus;
@@ -3716,7 +3716,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListDataSynchronizationStatus dataSynchronizationStatus;
 
         /**
-         * <p>The migration, synchronization, or change tracking objects. For more information about the definitions, see <a href="https://help.aliyun.com/document_detail/209545.html">Description of migration, synchronization, or change tracking objects</a>.</p>
+         * <p>The objects for data migration, data synchronization, or change tracking. For more information, see <a href="https://help.aliyun.com/document_detail/209545.html">Objects for data migration, data synchronization, or change tracking</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;dtstestdata&quot;: { &quot;name&quot;: &quot;dtstestdata&quot;, &quot;all&quot;: true }}</p>
@@ -3725,7 +3725,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dbObject;
 
         /**
-         * <p>The ID of the dedicated DTS cluster.</p>
+         * <p>The ID of the DTS dedicated cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>dtscluster_ft7y3**********</p>
@@ -3754,8 +3754,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The environment tag of the DTS instance. Valid values:</p>
          * <ul>
-         * <li><strong>normal</strong>: Normal.</li>
-         * <li><strong>online</strong>: Online.</li>
+         * <li><strong>normal</strong>: <strong>normal</strong></li>
+         * <li><strong>online</strong>: <strong>online</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -3765,7 +3765,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dtsBisLabel;
 
         /**
-         * <p>The ID of the data migration, data synchronization, or subscribe instance.</p>
+         * <p>The data migration, data synchronization, or change tracking instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dtsi03e3zty16i****</p>
@@ -3774,9 +3774,9 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dtsInstanceID;
 
         /**
-         * <p>The link specifications.</p>
+         * <p>The specifications of the DTS task.</p>
          * <blockquote>
-         * <p>For more information about the specifications and performance tests of each link, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications for data migration links</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Specifications for data synchronization links</a>.</p>
+         * <p>For more information about the specifications and performance test results of data migration and data synchronization tasks, see <a href="https://help.aliyun.com/document_detail/26606.html">Specifications of data migration tasks</a> and <a href="https://help.aliyun.com/document_detail/26605.html">Specifications of data synchronization tasks</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -3788,11 +3788,11 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The synchronization direction. Valid values:</p>
          * <ul>
-         * <li><strong>Forward</strong>: Forward.</li>
-         * <li><strong>Reverse</strong>: Reverse.</li>
+         * <li><strong>Forward</strong>: forward synchronization.</li>
+         * <li><strong>Reverse</strong>: reverse synchronization.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.</p>
+         * <p>This parameter is returned only when the topology of the data synchronization instance is two-way.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -3820,7 +3820,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String dtsJobName;
 
         /**
-         * <p>The used resources of the dedicated DTS cluster. Unit: DU.</p>
+         * <p>The amount of DTS dedicated cluster resources used, in DU.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -3829,7 +3829,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Long duUsage;
 
         /**
-         * <p>The end backup timestamp.</p>
+         * <p>The end timestamp of the backup.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-26T14:03:21Z</p>
@@ -3844,7 +3844,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public java.util.List<DescribeGadInstanceDtsMembersResponseBodyDtsJobListErrorDetails> errorDetails;
 
         /**
-         * <p>The error message for a failed task.</p>
+         * <p>The error message returned when the task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The deviceName is empty.</p>
@@ -3862,7 +3862,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String etlSafeCheckpoint;
 
         /**
-         * <p>The expiration time of the instance, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is in UTC.</p>
+         * <p>The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.</p>
          * <blockquote>
          * <p>This parameter is returned only when the <strong>PayType</strong> parameter is set to <strong>PrePaid</strong>.</p>
          * </blockquote>
@@ -3874,13 +3874,13 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>The status information of full data verification.</p>
+         * <p>The status information of the full data verification.</p>
          */
         @NameInMap("FullDataCheckStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListFullDataCheckStatus fullDataCheckStatus;
 
         /**
-         * <p>The status information of incremental data verification.</p>
+         * <p>The status information of the incremental data verification.</p>
          */
         @NameInMap("IncDataCheckStatus")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListIncDataCheckStatus incDataCheckStatus;
@@ -3895,7 +3895,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String jobType;
 
         /**
-         * <p>The DU upper limit of the serverless instance.</p>
+         * <p>The maximum DU limit of the serverless instance.</p>
          * 
          * <strong>example:</strong>
          * <p>4.0</p>
@@ -3904,7 +3904,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public Double maxDu;
 
         /**
-         * <p>The used memory. Unit: MB.</p>
+         * <p>The amount of memory used, in MB.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -3958,7 +3958,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String migrationErrType;
 
         /**
-         * <p>The error workaround.</p>
+         * <p>The workaround for the error.</p>
          * 
          * <strong>example:</strong>
          * <p>dts.retry.err.0046.workaround</p>
@@ -3973,7 +3973,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListMigrationMode migrationMode;
 
         /**
-         * <p>The minimum number of DUs for the serverless instance.</p>
+         * <p>The minimum DU limit of the serverless instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -3998,8 +3998,8 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>PrePaid</strong>: Subscription.</li>
-         * <li><strong>PostPaid</strong>: Pay-as-you-go.</li>
+         * <li><strong>PrePaid</strong>: subscription.</li>
+         * <li><strong>PostPaid</strong>: pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -4009,7 +4009,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String payType;
 
         /**
-         * <p>The performance information of the migration or synchronization link.</p>
+         * <p>The performance information of the data migration or data synchronization task.</p>
          */
         @NameInMap("Performance")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListPerformance performance;
@@ -4021,10 +4021,10 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListPrecheckStatus precheckStatus;
 
         /**
-         * <p>The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
+         * <p>The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start a precheck. For more information, see <a href="https://help.aliyun.com/document_detail/176470.html">MigrationReserved parameter description</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;srcHostPorts\&quot;:\&quot;\&quot;,\&quot;whitelist.dms.online.ddl.enable\&quot;:false,\&quot;filterDDL\&quot;:false,\&quot;sqlparser.dms.original.ddl\&quot;:true,\&quot;srcOracleType\&quot;:\&quot;sid\&quot;,\&quot;maxRetryTime\&quot;:43200,\&quot;destSSL\&quot;:\&quot;0\&quot;,\&quot;destOracleType\&quot;:\&quot;sid\&quot;,\&quot;srcSSL\&quot;:\&quot;0\&quot;,\&quot;dbListCaseChangeMode\&quot;:\&quot;default\&quot;,\&quot;SourceEngineVersion\&quot;:\&quot;8.0.18\&quot;,\&quot;srcNetType\&quot;:\&quot;VPC\&quot;,\&quot;destNetType\&quot;:\&quot;VPC\&quot;,\&quot;srcVpcNetMappingInst\&quot;:\&quot;172.16.1**.<strong>:10803\&quot;,\&quot;destVpcNetMappingInst\&quot;:\&quot;172.16.1</strong>.**:11077\&quot;,\&quot;useJobTask\&quot;:\&quot;1\&quot;}</p>
+         * <p>{&quot;srcHostPorts&quot;:&quot;&quot;,&quot;whitelist.dms.online.ddl.enable&quot;:false,&quot;filterDDL&quot;:false,&quot;sqlparser.dms.original.ddl&quot;:true,&quot;srcOracleType&quot;:&quot;sid&quot;,&quot;maxRetryTime&quot;:43200,&quot;destSSL&quot;:&quot;0&quot;,&quot;destOracleType&quot;:&quot;sid&quot;,&quot;srcSSL&quot;:&quot;0&quot;,&quot;dbListCaseChangeMode&quot;:&quot;default&quot;,&quot;SourceEngineVersion&quot;:&quot;8.0.18&quot;,&quot;srcNetType&quot;:&quot;VPC&quot;,&quot;destNetType&quot;:&quot;VPC&quot;,&quot;srcVpcNetMappingInst&quot;:&quot;172.16.1**.<strong>:10803&quot;,&quot;destVpcNetMappingInst&quot;:&quot;172.16.1</strong>.**:11077&quot;,&quot;useJobTask&quot;:&quot;1&quot;}</p>
          */
         @NameInMap("Reserved")
         public String reserved;
@@ -4048,7 +4048,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The retry state of DTS due to a task exception.</p>
+         * <p>The retry state of DTS due to task exceptions.</p>
          */
         @NameInMap("RetryState")
         public DescribeGadInstanceDtsMembersResponseBodyDtsJobListRetryState retryState;
@@ -4056,7 +4056,7 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
         /**
          * <p>The execution details of the reverse synchronization task.</p>
          * <blockquote>
-         * <p>This parameter collection is returned only when the task is a data synchronization task and the topology type is two-way.</p>
+         * <p>This parameter collection is returned only when the task is a data synchronization task and the synchronization topology is two-way.</p>
          * </blockquote>
          */
         @NameInMap("ReverseJob")
@@ -4070,55 +4070,55 @@ public class DescribeGadInstanceDtsMembersResponseBody extends TeaModel {
 
         /**
          * <p>The DTS instance status. Valid values:</p>
-         * <p>Status of a data migration node:</p>
+         * <p>Status of a data migration task:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: The node is not started.</li>
+         * <li><strong>NotStarted</strong>: The task is not started.</li>
          * <li><strong>Prechecking</strong>: The precheck is in progress.</li>
          * <li><strong>PrecheckFailed</strong>: The precheck failed.</li>
          * <li><strong>PreCheckPass</strong>: The precheck passed.</li>
-         * <li><strong>NotConfigured</strong>: The node is not configured.</li>
-         * <li><strong>Migrating</strong>: The migration is in progress.</li>
-         * <li><strong>Suspending</strong>: The node is being paused.</li>
-         * <li><strong>MigrationFailed</strong>: The migration failed.</li>
-         * <li><strong>Finished</strong>: The node is completed.</li>
-         * <li><strong>Retrying</strong>: The node is being retried.</li>
-         * <li><strong>Upgrade</strong>: The node is being upgraded.</li>
-         * <li><strong>Locked</strong>: The node is locked.</li>
-         * <li><strong>Downgrade</strong>: The node is being downgraded.</li>
+         * <li><strong>NotConfigured</strong>: The task is not configured.</li>
+         * <li><strong>Migrating</strong>: The task is migrating data.</li>
+         * <li><strong>Suspending</strong>: The task is being suspended.</li>
+         * <li><strong>MigrationFailed</strong>: The task failed to migrate data.</li>
+         * <li><strong>Finished</strong>: The task is completed.</li>
+         * <li><strong>Retrying</strong>: The task is being retried.</li>
+         * <li><strong>Upgrade</strong>: The task is being upgraded.</li>
+         * <li><strong>Locked</strong>: The task is locked.</li>
+         * <li><strong>Downgrade</strong>: The task is being downgraded.</li>
          * </ul>
-         * <p>Status of a data synchronization node:</p>
+         * <p>Status of a data synchronization task:</p>
          * <ul>
-         * <li><strong>NotStarted</strong>: The node is not started.</li>
+         * <li><strong>NotStarted</strong>: The task is not started.</li>
          * <li><strong>Prechecking</strong>: The precheck is in progress.</li>
          * <li><strong>PrecheckFailed</strong>: The precheck failed.</li>
          * <li><strong>PreCheckPass</strong>: The precheck passed.</li>
-         * <li><strong>NotConfigured</strong>: The node is not configured.</li>
-         * <li><strong>Initializing</strong>: Initial synchronization is in progress.</li>
-         * <li><strong>InitializeFailed</strong>: Initial synchronization failed.</li>
-         * <li><strong>Synchronizing</strong>: Data synchronization is in progress.</li>
-         * <li><strong>Failed</strong>: The synchronization failed.</li>
-         * <li><strong>Suspending</strong>: The node is being paused.</li>
+         * <li><strong>NotConfigured</strong>: The task is not configured.</li>
+         * <li><strong>Initializing</strong>: The initial synchronization is in progress.</li>
+         * <li><strong>InitializeFailed</strong>: The initial synchronization failed.</li>
+         * <li><strong>Synchronizing</strong>: The task is synchronizing data.</li>
+         * <li><strong>Failed</strong>: The task failed to synchronize data.</li>
+         * <li><strong>Suspending</strong>: The task is being suspended.</li>
          * <li><strong>Modifying</strong>: The synchronization objects are being modified.</li>
-         * <li><strong>Finished</strong>: The node is completed.</li>
-         * <li><strong>Retrying</strong>: The node is being retried.</li>
-         * <li><strong>Upgrade</strong>: The node is being upgraded.</li>
-         * <li><strong>Locked</strong>: The node is locked.</li>
-         * <li><strong>Downgrade</strong>: The node is being downgraded.</li>
+         * <li><strong>Finished</strong>: The task is completed.</li>
+         * <li><strong>Retrying</strong>: The task is being retried.</li>
+         * <li><strong>Upgrade</strong>: The task is being upgraded.</li>
+         * <li><strong>Locked</strong>: The task is locked.</li>
+         * <li><strong>Downgrade</strong>: The task is being downgraded.</li>
          * </ul>
-         * <p>Status of a subscribe node:</p>
+         * <p>Status of a change tracking task:</p>
          * <ul>
-         * <li><strong>NotConfigured</strong>: The node is not configured.</li>
-         * <li><strong>NotStarted</strong>: The node is not started.</li>
+         * <li><strong>NotConfigured</strong>: The task is not configured.</li>
+         * <li><strong>NotStarted</strong>: The task is not started.</li>
          * <li><strong>Prechecking</strong>: The precheck is in progress.</li>
          * <li><strong>PrecheckFailed</strong>: The precheck failed.</li>
          * <li><strong>PreCheckPass</strong>: The precheck passed.</li>
-         * <li><strong>Starting</strong>: The node is being started.</li>
-         * <li><strong>Normal</strong>: The node is running normally.</li>
-         * <li><strong>Retrying</strong>: The node is being retried.</li>
-         * <li><strong>Abnormal</strong>: The node is abnormal.</li>
-         * <li><strong>Upgrade</strong>: The node is being upgraded.</li>
-         * <li><strong>Locked</strong>: The node is locked.</li>
-         * <li><strong>Downgrade</strong>: The node is being downgraded.</li>
+         * <li><strong>Starting</strong>: The task is being started.</li>
+         * <li><strong>Normal</strong>: The task is running normally.</li>
+         * <li><strong>Retrying</strong>: The task is being retried.</li>
+         * <li><strong>Abnormal</strong>: The task is running abnormally.</li>
+         * <li><strong>Upgrade</strong>: The task is being upgraded.</li>
+         * <li><strong>Locked</strong>: The task is locked.</li>
+         * <li><strong>Downgrade</strong>: The task is being downgraded.</li>
          * </ul>
          * 
          * <strong>example:</strong>

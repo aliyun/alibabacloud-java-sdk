@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSynchronizationJobReplicatorCompareResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the call failed.</p>
+     * <p>The error code returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>
@@ -14,7 +14,7 @@ public class DescribeSynchronizationJobReplicatorCompareResponseBody extends Tea
     public String errCode;
 
     /**
-     * <p>The error message returned if the call failed.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>
@@ -23,7 +23,7 @@ public class DescribeSynchronizationJobReplicatorCompareResponseBody extends Tea
     public String errMessage;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>E6EB407F-C59F-4682-A682-A00FA6A2****</p>
@@ -32,7 +32,7 @@ public class DescribeSynchronizationJobReplicatorCompareResponseBody extends Tea
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,10 +41,10 @@ public class DescribeSynchronizationJobReplicatorCompareResponseBody extends Tea
     public String success;
 
     /**
-     * <p>The full image switch. Valid values:</p>
+     * <p>Indicates whether the full image matching switch is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enabled.</li>
-     * <li><strong>false</strong>: disabled.</li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

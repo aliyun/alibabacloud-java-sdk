@@ -27,7 +27,7 @@ public class TransferInstanceClassResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The ID of the data migration or data synchronization task.</p>
+     * <p>The ID of the data migration or synchronization task.</p>
      * 
      * <strong>example:</strong>
      * <p>r4yr723m199****</p>
@@ -36,9 +36,9 @@ public class TransferInstanceClassResponseBody extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The dynamic error message, which is used to replace the %<strong>s</strong> variable in the <strong>ErrMessage</strong> parameter.</p>
+     * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the error message returned in the <strong>ErrMessage</strong> parameter.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the value of the request parameter <strong>DtsJobId</strong> is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class TransferInstanceClassResponseBody extends TeaModel {
     /**
      * <p>The time when the instance expires.</p>
      * <blockquote>
-     * <p>This parameter is returned only when ChargeType is set to <strong>PREPAY</strong>.</p>
+     * <p>This parameter is returned only when the ChargeType parameter is set to <strong>PREPAY</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class TransferInstanceClassResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The error code returned if the call failed.</p>
+     * <p>The error code returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>
@@ -69,7 +69,7 @@ public class TransferInstanceClassResponseBody extends TeaModel {
     public String errCode;
 
     /**
-     * <p>The error message returned if the call failed.</p>
+     * <p>The error message returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>The request processing has failed due to some unknown error.</p>

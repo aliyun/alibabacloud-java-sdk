@@ -14,7 +14,7 @@ public class DeleteGadInstanceResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message. It is used to replace <strong>%s</strong> in the error message returned in the <strong>ErrMessage</strong> response parameter.</p>
+     * <p>The dynamic error message, which is used to replace <strong>%s</strong> in the error message returned in the <strong>ErrMessage</strong> parameter.</p>
      * <blockquote>
      * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>Type</strong>, it indicates that the <strong>Type</strong> request parameter is invalid.</p>
      * </blockquote>
@@ -26,7 +26,7 @@ public class DeleteGadInstanceResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The error code returned when an error occurs during the call.</p>
+     * <p>The error code returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>InternalError</p>

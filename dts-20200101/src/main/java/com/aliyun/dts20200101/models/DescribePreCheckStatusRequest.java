@@ -15,12 +15,12 @@ public class DescribePreCheckStatusRequest extends TeaModel {
     public String dtsJobId;
 
     /**
-     * <p>The task code. Set this parameter to specify the type of the subtask for the DTS task to query. Valid values:</p>
+     * <p>The task code. Specify this parameter to filter the types of subtasks to query for a DTS task. Valid values:</p>
      * <ul>
-     * <li><strong>01</strong>: Precheck.</li>
-     * <li><strong>02</strong>: Database and table structure migration or initialization.</li>
-     * <li><strong>03</strong>: Full data migration or initialization.</li>
-     * <li><strong>04</strong>: Incremental data migration or synchronization.</li>
+     * <li><strong>01</strong>: precheck.</li>
+     * <li><strong>02</strong>: schema migration or initialization.</li>
+     * <li><strong>03</strong>: full data migration or initialization.</li>
+     * <li><strong>04</strong>: incremental data migration or synchronization.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -31,7 +31,7 @@ public class DescribePreCheckStatusRequest extends TeaModel {
     public String jobCode;
 
     /**
-     * <p>The filter condition used to perform a fuzzy match on table names.</p>
+     * <p>The filter condition for fuzzy matching of table names.</p>
      * 
      * <strong>example:</strong>
      * <p>dewuprop</p>
@@ -76,7 +76,7 @@ public class DescribePreCheckStatusRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The filter condition for schema migration. Valid values: tables, views, and functions.</p>
+     * <p>The filter condition for schema migration, such as tables, views, and functions.</p>
      * 
      * <strong>example:</strong>
      * <p>View</p>
@@ -87,8 +87,8 @@ public class DescribePreCheckStatusRequest extends TeaModel {
     /**
      * <p>The type of the schema definition. Valid values:</p>
      * <ul>
-     * <li><strong>before</strong>: Schema migration or initial schema synchronization.</li>
-     * <li><strong>after</strong>: DDL operations in incremental data migration or synchronization.</li>
+     * <li><strong>before</strong>: schema migration or initial schema synchronization.</li>
+     * <li><strong>after</strong>: DDL operations during incremental data migration or synchronization.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -98,10 +98,10 @@ public class DescribePreCheckStatusRequest extends TeaModel {
     public String structType;
 
     /**
-     * <p>Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:</p>
+     * <p>Specifies whether the task is a zero-ETL task. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: No.</li>
-     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: no.</li>
+     * <li><strong>true</strong>: yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>

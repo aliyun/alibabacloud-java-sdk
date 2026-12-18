@@ -14,7 +14,7 @@ public class ConfigureDtsJobResponseBody extends TeaModel {
     public String dtsInstanceId;
 
     /**
-     * <p>The ID of the data migration or synchronization task.</p>
+     * <p>The ID of the migration or synchronization task.</p>
      * 
      * <strong>example:</strong>
      * <p>k2gm967v16f****</p>

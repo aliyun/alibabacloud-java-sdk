@@ -21,7 +21,7 @@ public class ShieldPrecheckRequest extends TeaModel {
      * <li><strong>CHECK_SAME_USER</strong>: Checks whether accounts with different names exist.</li>
      * <li><strong>CHECK_SRC</strong>: Checks the version of the source database.</li>
      * <li><strong>CHECK_TOPOLOGY</strong>: Checks the topology version.<blockquote>
-     * <p>For more information about the topology versions supported by DTS, see <a href="https://help.aliyun.com/document_detail/124115.html">Topology overview</a>.</p>
+     * <p>For more information about the topology versions supported by Data Transmission Service (DTS), see <a href="https://help.aliyun.com/document_detail/124115.html">Topology overview</a>.</p>
      * </blockquote>
      * </li>
      * <li><strong>CHECK_SERVER_ID</strong>: Checks the server_id of the source database.</li>
