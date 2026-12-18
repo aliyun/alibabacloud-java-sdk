@@ -96,6 +96,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
+     * <li>Permission rules:<ul>
+     * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can cancel queries that execute under this dashboard.</li>
+     * <li>Callers with only <code>READ</code> permissions can only cancel queries that they initiated to execute in the current published version (<code>PublishedVersion</code>). Querying or canceling execution records of other users or non-published versions returns <code>404 Execution.NotFound</code>.</li>
+     * <li>If the caller does not have access permissions for the dashboard, <code>403 Forbidden.Dashboard</code> is returned.</li>
+     * </ul>
+     * </li>
+     * <li>Cancellation results:<ul>
+     * <li>A returned <code>Status: &quot;CANCELLED&quot;</code> indicates that the job is still in the queue and has been directly marked as canceled locally.</li>
+     * <li>A returned <code>Status: &quot;CANCELLING&quot;</code> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <code>GetDashboardExecution</code> to check the final status.</li>
+     * <li>A returned <code>Status: &quot;ALREADY_FINISHED&quot;</code> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Cancels a running dashboard query job.</p>
+     * 
+     * @param request CancelDashboardExecutionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CancelDashboardExecutionResponse
+     */
+    public CancelDashboardExecutionResponse cancelDashboardExecutionWithOptions(CancelDashboardExecutionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionId)) {
+            body.put("ExecutionId", request.executionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CancelDashboardExecution"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CancelDashboardExecutionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Permission rules:<ul>
+     * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can cancel queries that execute under this dashboard.</li>
+     * <li>Callers with only <code>READ</code> permissions can only cancel queries that they initiated to execute in the current published version (<code>PublishedVersion</code>). Querying or canceling execution records of other users or non-published versions returns <code>404 Execution.NotFound</code>.</li>
+     * <li>If the caller does not have access permissions for the dashboard, <code>403 Forbidden.Dashboard</code> is returned.</li>
+     * </ul>
+     * </li>
+     * <li>Cancellation results:<ul>
+     * <li>A returned <code>Status: &quot;CANCELLED&quot;</code> indicates that the job is still in the queue and has been directly marked as canceled locally.</li>
+     * <li>A returned <code>Status: &quot;CANCELLING&quot;</code> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <code>GetDashboardExecution</code> to check the final status.</li>
+     * <li>A returned <code>Status: &quot;ALREADY_FINISHED&quot;</code> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Cancels a running dashboard query job.</p>
+     * 
+     * @param request CancelDashboardExecutionRequest
+     * @return CancelDashboardExecutionResponse
+     */
+    public CancelDashboardExecutionResponse cancelDashboardExecution(CancelDashboardExecutionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.cancelDashboardExecutionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
      * <li><code>Name</code> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</li>
      * <li>Each agent can be bound to only one knowledge base.</li>
      * </ul>
@@ -241,6 +321,156 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateAgentSessionResponse createAgentSession(CreateAgentSessionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createAgentSessionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>You must specify either <code>Source</code> or <code>SourceUploadId</code>, but not both. To use the upload method, first call <code>CreateDashboardSourceUpload</code> to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass the <code>SourceUploadId</code>.</li>
+     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor object.</li>
+     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and overwrite the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overwrites <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
+     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server uses the generated <code>DashboardId</code> by default.</li>
+     * <li>Repeated calls using the same <code>SourceUploadId</code> are idempotent and return the same dashboard and initial version.</li>
+     * <li>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <code>ExecuteDashboardQueries(AutoPin=true)</code> and polling <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>, and then call <code>PublishDashboardVersion</code>.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a dashboard and saves the initial version.</p>
+     * 
+     * @param request CreateDashboardRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDashboardResponse
+     */
+    public CreateDashboardResponse createDashboardWithOptions(CreateDashboardRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commitMessage)) {
+            body.put("CommitMessage", request.commitMessage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterValues)) {
+            body.put("FilterValues", request.filterValues);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            body.put("Source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceUploadId)) {
+            body.put("SourceUploadId", request.sourceUploadId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("Title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDashboard"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDashboardResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>You must specify either <code>Source</code> or <code>SourceUploadId</code>, but not both. To use the upload method, first call <code>CreateDashboardSourceUpload</code> to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass the <code>SourceUploadId</code>.</li>
+     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor object.</li>
+     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and overwrite the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overwrites <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
+     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server uses the generated <code>DashboardId</code> by default.</li>
+     * <li>Repeated calls using the same <code>SourceUploadId</code> are idempotent and return the same dashboard and initial version.</li>
+     * <li>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <code>ExecuteDashboardQueries(AutoPin=true)</code> and polling <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>, and then call <code>PublishDashboardVersion</code>.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a dashboard and saves the initial version.</p>
+     * 
+     * @param request CreateDashboardRequest
+     * @return CreateDashboardResponse
+     */
+    public CreateDashboardResponse createDashboard(CreateDashboardRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDashboardWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</li>
+     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</li>
+     * <li>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a temporary upload ticket for the dashboard authoring source.</p>
+     * 
+     * @param request CreateDashboardSourceUploadRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDashboardSourceUploadResponse
+     */
+    public CreateDashboardSourceUploadResponse createDashboardSourceUploadWithOptions(CreateDashboardSourceUploadRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endpoint)) {
+            body.put("Endpoint", request.endpoint);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sizeBytes)) {
+            body.put("SizeBytes", request.sizeBytes);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDashboardSourceUpload"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDashboardSourceUploadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</li>
+     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</li>
+     * <li>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a temporary upload ticket for the dashboard authoring source.</p>
+     * 
+     * @param request CreateDashboardSourceUploadRequest
+     * @return CreateDashboardSourceUploadResponse
+     */
+    public CreateDashboardSourceUploadResponse createDashboardSourceUpload(CreateDashboardSourceUploadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDashboardSourceUploadWithOptions(request, runtime);
     }
 
     /**
@@ -546,6 +776,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
+     * <li>Only the dashboard owner (<code>OWNER</code>) can delete the dashboard. Callers with <code>EDIT</code> or <code>READ</code> permissions, or without permissions, receive a <code>403 Forbidden.Dashboard</code> error.</li>
+     * <li>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</li>
+     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a specified dashboard.</p>
+     * 
+     * @param request DeleteDashboardRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteDashboardResponse
+     */
+    public DeleteDashboardResponse deleteDashboardWithOptions(DeleteDashboardRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            body.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteDashboard"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteDashboardResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only the dashboard owner (<code>OWNER</code>) can delete the dashboard. Callers with <code>EDIT</code> or <code>READ</code> permissions, or without permissions, receive a <code>403 Forbidden.Dashboard</code> error.</li>
+     * <li>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</li>
+     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a specified dashboard.</p>
+     * 
+     * @param request DeleteDashboardRequest
+     * @return DeleteDashboardResponse
+     */
+    public DeleteDashboardResponse deleteDashboard(DeleteDashboardRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteDashboardWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
      * <li>Deletion permissions:<ul>
      * <li>You can delete only custom skills that you have permission to modify.</li>
      * <li>You must be the creator of the skill or the root account of the tenant that has permission to manage the tenant-level skill. Official skills cannot be deleted.</li>
@@ -613,6 +905,112 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteSkillResponse deleteSkill(DeleteSkillRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteSkillWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Permissions:<ul>
+     * <li><code>OWNER</code> or <code>EDIT</code> can execute queries on any saved version and can set <code>AutoPin=true</code>.</li>
+     * <li><code>READ</code> can only trigger query execution on the <code>PublishedVersion</code> (for real-time queries or filter switching by readers). Setting <code>AutoPin=true</code> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <code>429 Throttling.Dashboard</code>.</li>
+     * </ul>
+     * </li>
+     * <li>Write operations and <code>AutoPin</code> semantics (RAM authorization is required for write operations):<ul>
+     * <li><code>AutoPin=true</code> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <code>Revision</code>, and the current <code>FilterValues</code> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <code>AutoPin=true</code> is only allowed for the current latest version or a published version. Calls to other historical versions return <code>409 Conflict.VersionNotPinnable</code>.</li>
+     * <li>If <code>AutoPin=true</code> and <code>FilterValues</code> change, <code>QueryIds</code> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <code>400 InvalidParameter</code>.</li>
+     * <li><code>ReuseSucceededResults=true</code> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <code>AutoPin=true</code> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</li>
+     * <li>When <code>AutoPin=true</code> and all queries in the batch hit <code>REUSED</code>, the server synchronously completes pinning with a new batch and returns the original <code>ExecutionId</code>. Because the original execution belongs to the old batch, subsequent polling of <code>GetDashboardExecution</code> may observe <code>AutoPinStatus: &quot;SUPERSEDED&quot;</code>. In this case, call <code>GetDashboard</code> with <code>IncludeContent=true</code> to verify the version binding results.</li>
+     * </ul>
+     * </li>
+     * <li>If <code>QueryIds</code> is omitted, all queries declared in the target version are executed. If <code>QueryIds</code> is provided, only the specified queries (1 to 50, no duplicates) are executed.</li>
+     * <li>This operation asynchronously returns an execution receipt (<code>ExecutionId</code>). Poll <code>GetDashboardExecution</code> (strictly read-only, including <code>AutoPinStatus</code>) until the status changes to <code>SUCCEEDED</code>, and then call <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.</p>
+     * 
+     * @param tmpReq ExecuteDashboardQueriesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ExecuteDashboardQueriesResponse
+     */
+    public ExecuteDashboardQueriesResponse executeDashboardQueriesWithOptions(ExecuteDashboardQueriesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ExecuteDashboardQueriesShrinkRequest request = new ExecuteDashboardQueriesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.queryIds)) {
+            request.queryIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.queryIds, "QueryIds", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.autoPin)) {
+            body.put("AutoPin", request.autoPin);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardVersion)) {
+            body.put("DashboardVersion", request.dashboardVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterValues)) {
+            body.put("FilterValues", request.filterValues);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.queryIdsShrink)) {
+            body.put("QueryIds", request.queryIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reuseSucceededResults)) {
+            body.put("ReuseSucceededResults", request.reuseSucceededResults);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ExecuteDashboardQueries"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ExecuteDashboardQueriesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Permissions:<ul>
+     * <li><code>OWNER</code> or <code>EDIT</code> can execute queries on any saved version and can set <code>AutoPin=true</code>.</li>
+     * <li><code>READ</code> can only trigger query execution on the <code>PublishedVersion</code> (for real-time queries or filter switching by readers). Setting <code>AutoPin=true</code> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <code>429 Throttling.Dashboard</code>.</li>
+     * </ul>
+     * </li>
+     * <li>Write operations and <code>AutoPin</code> semantics (RAM authorization is required for write operations):<ul>
+     * <li><code>AutoPin=true</code> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <code>Revision</code>, and the current <code>FilterValues</code> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <code>AutoPin=true</code> is only allowed for the current latest version or a published version. Calls to other historical versions return <code>409 Conflict.VersionNotPinnable</code>.</li>
+     * <li>If <code>AutoPin=true</code> and <code>FilterValues</code> change, <code>QueryIds</code> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <code>400 InvalidParameter</code>.</li>
+     * <li><code>ReuseSucceededResults=true</code> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <code>AutoPin=true</code> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</li>
+     * <li>When <code>AutoPin=true</code> and all queries in the batch hit <code>REUSED</code>, the server synchronously completes pinning with a new batch and returns the original <code>ExecutionId</code>. Because the original execution belongs to the old batch, subsequent polling of <code>GetDashboardExecution</code> may observe <code>AutoPinStatus: &quot;SUPERSEDED&quot;</code>. In this case, call <code>GetDashboard</code> with <code>IncludeContent=true</code> to verify the version binding results.</li>
+     * </ul>
+     * </li>
+     * <li>If <code>QueryIds</code> is omitted, all queries declared in the target version are executed. If <code>QueryIds</code> is provided, only the specified queries (1 to 50, no duplicates) are executed.</li>
+     * <li>This operation asynchronously returns an execution receipt (<code>ExecutionId</code>). Poll <code>GetDashboardExecution</code> (strictly read-only, including <code>AutoPinStatus</code>) until the status changes to <code>SUCCEEDED</code>, and then call <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.</p>
+     * 
+     * @param request ExecuteDashboardQueriesRequest
+     * @return ExecuteDashboardQueriesResponse
+     */
+    public ExecuteDashboardQueriesResponse executeDashboardQueries(ExecuteDashboardQueriesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.executeDashboardQueriesWithOptions(request, runtime);
     }
 
     /**
@@ -805,6 +1203,240 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetAgentSessionModelResponse getAgentSessionModel(GetAgentSessionModelRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getAgentSessionModelWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>You can query by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight <code>Dashboard</code> metadata is returned.</li>
+     * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the caller\&quot;s permissions:<ul>
+     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime <code>Content</code>, host configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
+     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, and <code>GmtCreate</code>, as well as <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are strictly excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
+     * </ul>
+     * </li>
+     * <li>Callers with only <code>READ</code> permissions can only read the <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is uniformly returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when a non-published <code>DashboardVersion</code> is specified.</li>
+     * <li>Data reading loop: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the metadata or unified version content of a single dashboard.</p>
+     * 
+     * @param request GetDashboardRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDashboardResponse
+     */
+    public GetDashboardResponse getDashboardWithOptions(GetDashboardRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardVersion)) {
+            body.put("DashboardVersion", request.dashboardVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeContent)) {
+            body.put("IncludeContent", request.includeContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDashboard"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDashboardResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>You can query by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight <code>Dashboard</code> metadata is returned.</li>
+     * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the caller\&quot;s permissions:<ul>
+     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime <code>Content</code>, host configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
+     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, and <code>GmtCreate</code>, as well as <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are strictly excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
+     * </ul>
+     * </li>
+     * <li>Callers with only <code>READ</code> permissions can only read the <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is uniformly returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when a non-published <code>DashboardVersion</code> is specified.</li>
+     * <li>Data reading loop: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the metadata or unified version content of a single dashboard.</p>
+     * 
+     * @param request GetDashboardRequest
+     * @return GetDashboardResponse
+     */
+    public GetDashboardResponse getDashboard(GetDashboardRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getDashboardWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</li>
+     * <li>Users with <code>OWNER</code> or <code>EDIT</code> permissions can query the query executions under the dashboard. Users with <code>READ</code> permissions can only query the execution records initiated by themselves in the current <code>PublishedVersion</code>.</li>
+     * <li><code>Status</code> state machine:<ul>
+     * <li>Non-terminal states: <code>QUEUED</code> (queued) and <code>RUNNING</code> (executing or writing results). The caller can continue polling.</li>
+     * <li>Terminal states: <code>SUCCEEDED</code> (execution succeeded, and you can call <code>GetDashboardExecutionResult</code> to read the results), <code>FAILED</code> (execution failed, see <code>Error</code> for details), <code>CANCELLED</code> (cancelled), and <code>EXPIRED</code> (the execution deadline <code>DeadlineAt</code> is exceeded, and you must call <code>ExecuteDashboardQueries</code> again).</li>
+     * </ul>
+     * </li>
+     * <li>When the execution is initiated by <code>ExecuteDashboardQueries(AutoPin=true)</code>, <code>AutoPinStatus</code> is additionally returned: <code>PENDING</code> (waiting for the entire batch to complete pinning), <code>PINNED</code> (the current batch is pinned), <code>SUPERSEDED</code> (overwritten by a newer batch), and <code>FAILED</code> (failures or timeouts exist in the batch, or pinning validation fails).</li>
+     * <li>The <code>Error</code> object is returned only in non-success terminal states or when a failure occurs. You can use <code>Error.Retryable</code> to determine whether a retry is recommended.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the latest status and diagnostic information of a single dashboard query execution.</p>
+     * 
+     * @param request GetDashboardExecutionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDashboardExecutionResponse
+     */
+    public GetDashboardExecutionResponse getDashboardExecutionWithOptions(GetDashboardExecutionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionId)) {
+            body.put("ExecutionId", request.executionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDashboardExecution"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDashboardExecutionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</li>
+     * <li>Users with <code>OWNER</code> or <code>EDIT</code> permissions can query the query executions under the dashboard. Users with <code>READ</code> permissions can only query the execution records initiated by themselves in the current <code>PublishedVersion</code>.</li>
+     * <li><code>Status</code> state machine:<ul>
+     * <li>Non-terminal states: <code>QUEUED</code> (queued) and <code>RUNNING</code> (executing or writing results). The caller can continue polling.</li>
+     * <li>Terminal states: <code>SUCCEEDED</code> (execution succeeded, and you can call <code>GetDashboardExecutionResult</code> to read the results), <code>FAILED</code> (execution failed, see <code>Error</code> for details), <code>CANCELLED</code> (cancelled), and <code>EXPIRED</code> (the execution deadline <code>DeadlineAt</code> is exceeded, and you must call <code>ExecuteDashboardQueries</code> again).</li>
+     * </ul>
+     * </li>
+     * <li>When the execution is initiated by <code>ExecuteDashboardQueries(AutoPin=true)</code>, <code>AutoPinStatus</code> is additionally returned: <code>PENDING</code> (waiting for the entire batch to complete pinning), <code>PINNED</code> (the current batch is pinned), <code>SUPERSEDED</code> (overwritten by a newer batch), and <code>FAILED</code> (failures or timeouts exist in the batch, or pinning validation fails).</li>
+     * <li>The <code>Error</code> object is returned only in non-success terminal states or when a failure occurs. You can use <code>Error.Retryable</code> to determine whether a retry is recommended.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the latest status and diagnostic information of a single dashboard query execution.</p>
+     * 
+     * @param request GetDashboardExecutionRequest
+     * @return GetDashboardExecutionResponse
+     */
+    public GetDashboardExecutionResponse getDashboardExecution(GetDashboardExecutionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getDashboardExecutionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Permission rules:<ul>
+     * <li>Callers with only <code>READ</code> permissions can read the execution results pinned to the current published version (<code>PinnedExecutionId</code>), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns <code>404 Execution.NotFound</code>.</li>
+     * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can read published results and successful trial run results that are not yet pinned.</li>
+     * </ul>
+     * </li>
+     * <li>Only execution results with a status of <code>SUCCEEDED</code> are readable. If the execution is not finished, <code>409 Execution.NotFinished</code> is returned. If the result has expired, <code>409 Execution.ResultExpired</code> is returned.</li>
+     * <li><code>Rows</code> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <code>Columns</code>. Cell types can be string, number, boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings, and <code>DATETIME</code> values are uniformly output in ISO 8601 UTC format.</li>
+     * <li>Use <code>NextToken</code> (an opaque pagination token returned by the server) and <code>MaxResults</code> (1 to 500 rows per page, default 100) for pagination. Do not pass <code>NextToken</code> for the first page query. When there are no more rows, <code>NextToken</code> is empty or not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves paginated tabular result data for a dashboard query execution.</p>
+     * 
+     * @param request GetDashboardExecutionResultRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDashboardExecutionResultResponse
+     */
+    public GetDashboardExecutionResultResponse getDashboardExecutionResultWithOptions(GetDashboardExecutionResultRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionId)) {
+            body.put("ExecutionId", request.executionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            body.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            body.put("NextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDashboardExecutionResult"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDashboardExecutionResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Permission rules:<ul>
+     * <li>Callers with only <code>READ</code> permissions can read the execution results pinned to the current published version (<code>PinnedExecutionId</code>), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns <code>404 Execution.NotFound</code>.</li>
+     * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can read published results and successful trial run results that are not yet pinned.</li>
+     * </ul>
+     * </li>
+     * <li>Only execution results with a status of <code>SUCCEEDED</code> are readable. If the execution is not finished, <code>409 Execution.NotFinished</code> is returned. If the result has expired, <code>409 Execution.ResultExpired</code> is returned.</li>
+     * <li><code>Rows</code> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <code>Columns</code>. Cell types can be string, number, boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings, and <code>DATETIME</code> values are uniformly output in ISO 8601 UTC format.</li>
+     * <li>Use <code>NextToken</code> (an opaque pagination token returned by the server) and <code>MaxResults</code> (1 to 500 rows per page, default 100) for pagination. Do not pass <code>NextToken</code> for the first page query. When there are no more rows, <code>NextToken</code> is empty or not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves paginated tabular result data for a dashboard query execution.</p>
+     * 
+     * @param request GetDashboardExecutionResultRequest
+     * @return GetDashboardExecutionResultResponse
+     */
+    public GetDashboardExecutionResultResponse getDashboardExecutionResult(GetDashboardExecutionResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getDashboardExecutionResultWithOptions(request, runtime);
     }
 
     /**
@@ -1173,6 +1805,150 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
+     * <li>Only callers with <code>OWNER</code> or <code>EDIT</code> permissions can query the version history. Callers with <code>READ</code> or no permissions will receive a <code>403 Forbidden.Dashboard</code> error.</li>
+     * <li>Versions are returned in descending order of version number, with the latest version first.</li>
+     * <li>Cursor-based pagination is used. If the response returns a non-empty <code>NextToken</code>, use it as the <code>NextToken</code> in the next request to retrieve more results. If no more results are available, <code>NextToken</code> is empty or not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of historical versions of a dashboard by using paging.</p>
+     * 
+     * @param request ListDashboardVersionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDashboardVersionsResponse
+     */
+    public ListDashboardVersionsResponse listDashboardVersionsWithOptions(ListDashboardVersionsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            body.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            body.put("NextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDashboardVersions"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDashboardVersionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only callers with <code>OWNER</code> or <code>EDIT</code> permissions can query the version history. Callers with <code>READ</code> or no permissions will receive a <code>403 Forbidden.Dashboard</code> error.</li>
+     * <li>Versions are returned in descending order of version number, with the latest version first.</li>
+     * <li>Cursor-based pagination is used. If the response returns a non-empty <code>NextToken</code>, use it as the <code>NextToken</code> in the next request to retrieve more results. If no more results are available, <code>NextToken</code> is empty or not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of historical versions of a dashboard by using paging.</p>
+     * 
+     * @param request ListDashboardVersionsRequest
+     * @return ListDashboardVersionsResponse
+     */
+    public ListDashboardVersionsResponse listDashboardVersions(ListDashboardVersionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listDashboardVersionsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
+     * <li>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</li>
+     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the dashboards accessible to the current caller by using paging.</p>
+     * 
+     * @param request ListDashboardsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDashboardsResponse
+     */
+    public ListDashboardsResponse listDashboardsWithOptions(ListDashboardsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            body.put("Keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            body.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            body.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            body.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            body.put("SortOrder", request.sortOrder);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDashboards"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDashboardsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
+     * <li>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</li>
+     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the dashboards accessible to the current caller by using paging.</p>
+     * 
+     * @param request ListDashboardsRequest
+     * @return ListDashboardsResponse
+     */
+    public ListDashboardsResponse listDashboards(ListDashboardsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listDashboardsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
      * <li>For text sessions, pass <code>ModelType=text</code> and use <code>MaxResults</code> and <code>NextToken</code> for paging. Obtain the model identifier from <code>Models[].Id</code> and pass it as <code>Params.modelId</code> to SetAgentSessionModel.</li>
      * <li>Visibility in the model catalog does not mean the target session supports the model. After setting the model, refer to the return value of SetAgentSessionModel or the query result of GetAgentSessionModel.</li>
      * <li><code>ThinkingLevels</code> and <code>ThinkingLevel</code> are used for optional thinking level configurations and do not affect the integration flow for selecting a model only.</li>
@@ -1505,6 +2281,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions. Returns <code>403 Forbidden.Dashboard</code> if you lack the required permissions.</li>
+     * <li>When the target version is in snapshot pattern (<code>viewMode: &quot;snapshot&quot;</code>), all queries in the version must have been executed by using <code>ExecuteDashboardQueries</code> (Settings <code>AutoPin=true</code>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <code>409 Dashboard.ResultsNotPinned</code> if any query lacks pinned valid results. Returns <code>400 InvalidParameter</code> if the pinned results do not meet the output contract or budget limits. The real-time mode (<code>viewMode: &quot;live&quot;</code>) does not require pre-pinned query results.</li>
+     * <li>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <code>409 Conflict</code>.</li>
+     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrent control. Returns <code>409 Conflict.ResourceVersion</code> if the dashboard has been modified by another request.</li>
+     * <li>After the version is published, callers with only <code>READ</code> permissions can retrieve the published version and its compiled runtime content by calling <code>GetDashboard</code> (Settings <code>IncludeContent=true</code>).</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Publishes a specified version of a dashboard as an externally visible version.</p>
+     * 
+     * @param request PublishDashboardVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PublishDashboardVersionResponse
+     */
+    public PublishDashboardVersionResponse publishDashboardVersionWithOptions(PublishDashboardVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardVersion)) {
+            body.put("DashboardVersion", request.dashboardVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            body.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PublishDashboardVersion"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PublishDashboardVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions. Returns <code>403 Forbidden.Dashboard</code> if you lack the required permissions.</li>
+     * <li>When the target version is in snapshot pattern (<code>viewMode: &quot;snapshot&quot;</code>), all queries in the version must have been executed by using <code>ExecuteDashboardQueries</code> (Settings <code>AutoPin=true</code>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <code>409 Dashboard.ResultsNotPinned</code> if any query lacks pinned valid results. Returns <code>400 InvalidParameter</code> if the pinned results do not meet the output contract or budget limits. The real-time mode (<code>viewMode: &quot;live&quot;</code>) does not require pre-pinned query results.</li>
+     * <li>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <code>409 Conflict</code>.</li>
+     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrent control. Returns <code>409 Conflict.ResourceVersion</code> if the dashboard has been modified by another request.</li>
+     * <li>After the version is published, callers with only <code>READ</code> permissions can retrieve the published version and its compiled runtime content by calling <code>GetDashboard</code> (Settings <code>IncludeContent=true</code>).</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Publishes a specified version of a dashboard as an externally visible version.</p>
+     * 
+     * @param request PublishDashboardVersionRequest
+     * @return PublishDashboardVersionResponse
+     */
+    public PublishDashboardVersionResponse publishDashboardVersion(PublishDashboardVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.publishDashboardVersionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
      * <li>Read <code>data.sessionId</code>, <code>data.requestId</code>, and <code>data.options</code> from the <code>permission_request</code> notification of PromptAgentSession or LoadAgentSession. This operation uses the interaction ID, not the tool invocation ID or the server-side RequestId.</li>
      * <li>When selecting an action, use the <code>optionId</code> actually provided in the notification. For Q&amp;A scenarios, you must also write the question key and answer text into <code>answers</code>. Do not pass this field for regular tool approvals.</li>
      * <li><code>accepted=true</code> only indicates that the reply has been accepted. Subsequent output is still read through Prompt/Load. <code>false</code> indicates that the reply is not adopted this time. You should reload the current interaction and not automatically change to approve other requests.</li>
@@ -1572,6 +2418,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ReplyAgentSessionResponse replyAgentSession(ReplyAgentSessionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.replyAgentSessionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <code>ChangeOrigin</code> of the new version as <code>MANUAL</code> and the <code>RestoredFromVersion</code> as the source version number.</li>
+     * <li>You must have <code>OWNER</code> or <code>EDIT</code> permissions. If you lack the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
+     * <li>The new version generated by the restoration is not automatically published. To make it take effect, call <code>PublishDashboardVersion</code>.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Restores a dashboard to a specified historical version and generates a new version.</p>
+     * 
+     * @param request RestoreDashboardVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RestoreDashboardVersionResponse
+     */
+    public RestoreDashboardVersionResponse restoreDashboardVersionWithOptions(RestoreDashboardVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardVersion)) {
+            body.put("DashboardVersion", request.dashboardVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            body.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RestoreDashboardVersion"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RestoreDashboardVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <code>ChangeOrigin</code> of the new version as <code>MANUAL</code> and the <code>RestoredFromVersion</code> as the source version number.</li>
+     * <li>You must have <code>OWNER</code> or <code>EDIT</code> permissions. If you lack the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
+     * <li>The new version generated by the restoration is not automatically published. To make it take effect, call <code>PublishDashboardVersion</code>.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Restores a dashboard to a specified historical version and generates a new version.</p>
+     * 
+     * @param request RestoreDashboardVersionRequest
+     * @return RestoreDashboardVersionResponse
+     */
+    public RestoreDashboardVersionResponse restoreDashboardVersion(RestoreDashboardVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.restoreDashboardVersionWithOptions(request, runtime);
     }
 
     /**
@@ -1788,6 +2702,108 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateAgentResponse updateAgent(UpdateAgentRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateAgentWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Supports two types of updates. Both types are protected by the <code>ExpectedRevision</code> optimistic concurrency lock:<ul>
+     * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <code>FilterValues</code> or <code>CommitMessage</code> alone.</li>
+     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code>. Choose one of these parameters. You can also pass it with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>. After the server performs static compilation and security validation, a new version is created. The <code>Version</code> and the latest <code>Revision</code> are returned. The <code>Patch</code> parameter is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code>. Direct modification of HTML is not supported.</li>
+     * </ul>
+     * </li>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>An optimistic concurrency conflict returns a <code>409 Conflict.ResourceVersion</code> error. Call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates dashboard metadata or creates a new version based on source code or a partial patch.</p>
+     * 
+     * @param request UpdateDashboardRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateDashboardResponse
+     */
+    public UpdateDashboardResponse updateDashboardWithOptions(UpdateDashboardRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commitMessage)) {
+            body.put("CommitMessage", request.commitMessage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dashboardId)) {
+            body.put("DashboardId", request.dashboardId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            body.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterValues)) {
+            body.put("FilterValues", request.filterValues);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.patch)) {
+            body.put("Patch", request.patch);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            body.put("Source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceUploadId)) {
+            body.put("SourceUploadId", request.sourceUploadId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("Title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateDashboard"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateDashboardResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Supports two types of updates. Both types are protected by the <code>ExpectedRevision</code> optimistic concurrency lock:<ul>
+     * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <code>FilterValues</code> or <code>CommitMessage</code> alone.</li>
+     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code>. Choose one of these parameters. You can also pass it with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>. After the server performs static compilation and security validation, a new version is created. The <code>Version</code> and the latest <code>Revision</code> are returned. The <code>Patch</code> parameter is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code>. Direct modification of HTML is not supported.</li>
+     * </ul>
+     * </li>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>An optimistic concurrency conflict returns a <code>409 Conflict.ResourceVersion</code> error. Call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates dashboard metadata or creates a new version based on source code or a partial patch.</p>
+     * 
+     * @param request UpdateDashboardRequest
+     * @return UpdateDashboardResponse
+     */
+    public UpdateDashboardResponse updateDashboard(UpdateDashboardRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateDashboardWithOptions(request, runtime);
     }
 
     /**
