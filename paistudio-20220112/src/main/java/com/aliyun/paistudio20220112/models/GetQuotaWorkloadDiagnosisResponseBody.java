@@ -106,12 +106,86 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
 
     }
 
+    public static class GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis extends TeaModel {
+        @NameInMap("AvailableNodeNames")
+        public java.util.List<String> availableNodeNames;
+
+        /**
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("SchedulableNum")
+        public Integer schedulableNum;
+
+        /**
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("TaskNum")
+        public Integer taskNum;
+
+        @NameInMap("TotalNodes")
+        public java.util.List<NodeSnapshot> totalNodes;
+
+        @NameInMap("UnschedulableNodes")
+        public java.util.List<UnschedulableNodeDetail> unschedulableNodes;
+
+        public static GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis build(java.util.Map<String, ?> map) throws Exception {
+            GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis self = new GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis();
+            return TeaModel.build(map, self);
+        }
+
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis setAvailableNodeNames(java.util.List<String> availableNodeNames) {
+            this.availableNodeNames = availableNodeNames;
+            return this;
+        }
+        public java.util.List<String> getAvailableNodeNames() {
+            return this.availableNodeNames;
+        }
+
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis setSchedulableNum(Integer schedulableNum) {
+            this.schedulableNum = schedulableNum;
+            return this;
+        }
+        public Integer getSchedulableNum() {
+            return this.schedulableNum;
+        }
+
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis setTaskNum(Integer taskNum) {
+            this.taskNum = taskNum;
+            return this;
+        }
+        public Integer getTaskNum() {
+            return this.taskNum;
+        }
+
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis setTotalNodes(java.util.List<NodeSnapshot> totalNodes) {
+            this.totalNodes = totalNodes;
+            return this;
+        }
+        public java.util.List<NodeSnapshot> getTotalNodes() {
+            return this.totalNodes;
+        }
+
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis setUnschedulableNodes(java.util.List<UnschedulableNodeDetail> unschedulableNodes) {
+            this.unschedulableNodes = unschedulableNodes;
+            return this;
+        }
+        public java.util.List<UnschedulableNodeDetail> getUnschedulableNodes() {
+            return this.unschedulableNodes;
+        }
+
+    }
+
     public static class GetQuotaWorkloadDiagnosisResponseBodyDiagnosis extends TeaModel {
         /**
          * <p>The resource diagnostic information.</p>
          */
         @NameInMap("ResourceDiagnosis")
         public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis resourceDiagnosis;
+
+        @NameInMap("SchedulingDiagnosis")
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis schedulingDiagnosis;
 
         /**
          * <p>The workload ID.</p>
@@ -133,6 +207,14 @@ public class GetQuotaWorkloadDiagnosisResponseBody extends TeaModel {
         }
         public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis getResourceDiagnosis() {
             return this.resourceDiagnosis;
+        }
+
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosis setSchedulingDiagnosis(GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis schedulingDiagnosis) {
+            this.schedulingDiagnosis = schedulingDiagnosis;
+            return this;
+        }
+        public GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis getSchedulingDiagnosis() {
+            return this.schedulingDiagnosis;
         }
 
         public GetQuotaWorkloadDiagnosisResponseBodyDiagnosis setWorkloadId(String workloadId) {

@@ -11,20 +11,23 @@ public class ComponentSpec extends TeaModel {
     public Location codeDir;
 
     /**
-     * <p>The command used for submit the job.</p>
+     * <p>The command used to submit the job.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>python -m training_utils.launch</p>
      */
     @NameInMap("Command")
     public String command;
 
     /**
-     * <p>The hype parameter used by the algorithm.</p>
+     * <p>The list of hyperparameter settings.</p>
      */
     @NameInMap("HyperParameters")
     public java.util.List<HyperParameterDefinition> hyperParameters;
 
     /**
-     * <p>The docker image used by the job of this algorithm.</p>
+     * <p>The Docker image used to run the algorithm job.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,13 +37,13 @@ public class ComponentSpec extends TeaModel {
     public String image;
 
     /**
-     * <p>The input for the algorithm.</p>
+     * <p>The list of input data channel configurations.</p>
      */
     @NameInMap("InputChannels")
     public java.util.List<Channel> inputChannels;
 
     /**
-     * <p>Job type of the training job while running the algorithm.</p>
+     * <p>The type of training job used when running the algorithm.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,19 +53,19 @@ public class ComponentSpec extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The output metrics of the algorithm.</p>
+     * <p>The list of metric definitions.</p>
      */
     @NameInMap("MetricDefinitions")
     public java.util.List<MetricDefinition> metricDefinitions;
 
     /**
-     * <p>The outputs of the algorithm.</p>
+     * <p>The list of output data channel configurations.</p>
      */
     @NameInMap("OutputChannels")
     public java.util.List<Channel> outputChannels;
 
     /**
-     * <p>Resource requirements.</p>
+     * <p>The list of resource requirement configurations.</p>
      */
     @NameInMap("ResourceRequirements")
     public java.util.List<ConditionExpression> resourceRequirements;

@@ -32,7 +32,7 @@ public class EcsSpec extends TeaModel {
     public String ecsImageId;
 
     /**
-     * <p>The number of Elastic RDMA Interface (ERI) network interface controllers.</p>
+     * <p>The number of ERIs.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -50,7 +50,7 @@ public class EcsSpec extends TeaModel {
     public Integer gpu;
 
     /**
-     * <p>The GPU computing unit specifications.</p>
+     * <p>The GPU compute unit specification.</p>
      * 
      * <strong>example:</strong>
      * <p>A100</p>
@@ -68,6 +68,8 @@ public class EcsSpec extends TeaModel {
     public Integer gpuMemory;
 
     /**
+     * <p>The GPU model.</p>
+     * 
      * <strong>example:</strong>
      * <p>A100</p>
      */
@@ -102,7 +104,7 @@ public class EcsSpec extends TeaModel {
     public String machineModel;
 
     /**
-     * <p>The memory resources.</p>
+     * <p>The amount of memory resources.</p>
      * 
      * <strong>example:</strong>
      * <p>92</p>
@@ -156,6 +158,8 @@ public class EcsSpec extends TeaModel {
     public Boolean supportGPUShare;
 
     /**
+     * <p>Specifies whether RDMA is supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>False</p>
      */
@@ -163,7 +167,7 @@ public class EcsSpec extends TeaModel {
     public Boolean supportRDMA;
 
     /**
-     * <p>Specifies whether setting the network interface controller index is supported.</p>
+     * <p>Specifies whether the network card index can be set.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>

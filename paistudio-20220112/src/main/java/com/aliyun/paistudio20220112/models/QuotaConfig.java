@@ -79,6 +79,12 @@ public class QuotaConfig extends TeaModel {
     @NameInMap("IsEncryptedResource")
     public Boolean isEncryptedResource;
 
+    @NameInMap("NodeBindingModes")
+    public java.util.List<String> nodeBindingModes;
+
+    @NameInMap("NonBlockingScheduleConfig")
+    public NonBlockingScheduleConfig nonBlockingScheduleConfig;
+
     /**
      * <p>The oversold resource usage configuration.</p>
      */
@@ -228,6 +234,22 @@ public class QuotaConfig extends TeaModel {
     }
     public Boolean getIsEncryptedResource() {
         return this.isEncryptedResource;
+    }
+
+    public QuotaConfig setNodeBindingModes(java.util.List<String> nodeBindingModes) {
+        this.nodeBindingModes = nodeBindingModes;
+        return this;
+    }
+    public java.util.List<String> getNodeBindingModes() {
+        return this.nodeBindingModes;
+    }
+
+    public QuotaConfig setNonBlockingScheduleConfig(NonBlockingScheduleConfig nonBlockingScheduleConfig) {
+        this.nonBlockingScheduleConfig = nonBlockingScheduleConfig;
+        return this;
+    }
+    public NonBlockingScheduleConfig getNonBlockingScheduleConfig() {
+        return this.nonBlockingScheduleConfig;
     }
 
     public QuotaConfig setOversoldUsageConfig(OversoldUsageConfig oversoldUsageConfig) {
