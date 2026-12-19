@@ -1,0 +1,140 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.qwenb2bchat20261218.models;
+
+import com.aliyun.tea.*;
+
+public class OpenServiceResponseBody extends TeaModel {
+    /**
+     * <p>网关拒绝或处理失败时返回。成功响应没有此对象；平台在抵达业务网关前产生的错误遵循 OpenAPI 公共错误结构。</p>
+     */
+    @NameInMap("error")
+    public OpenServiceResponseBodyError error;
+
+    /**
+     * <p>OPENING 或 ACTIVE 时返回的订单号；其他状态省略，无默认值。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2000000000000001</p>
+     */
+    @NameInMap("orderId")
+    public String orderId;
+
+    /**
+     * <p>ACTIVE 时返回的 SP 实例 ID；其他状态省略，无默认值。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sp-example-001</p>
+     */
+    @NameInMap("spInstanceId")
+    public String spInstanceId;
+
+    /**
+     * <p>调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。</p>
+     * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>OPENING</p>
+     */
+    @NameInMap("status")
+    public String status;
+
+    public static OpenServiceResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        OpenServiceResponseBody self = new OpenServiceResponseBody();
+        return TeaModel.build(map, self);
+    }
+
+    public OpenServiceResponseBody setError(OpenServiceResponseBodyError error) {
+        this.error = error;
+        return this;
+    }
+    public OpenServiceResponseBodyError getError() {
+        return this.error;
+    }
+
+    public OpenServiceResponseBody setOrderId(String orderId) {
+        this.orderId = orderId;
+        return this;
+    }
+    public String getOrderId() {
+        return this.orderId;
+    }
+
+    public OpenServiceResponseBody setSpInstanceId(String spInstanceId) {
+        this.spInstanceId = spInstanceId;
+        return this;
+    }
+    public String getSpInstanceId() {
+        return this.spInstanceId;
+    }
+
+    public OpenServiceResponseBody setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
+    }
+
+    public static class OpenServiceResponseBodyError extends TeaModel {
+        /**
+         * <p>错误码列表见接口说明。请求校验、鉴权、授权、配额及开通处理错误都使用此位置。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>INVALID_REQUEST</p>
+         */
+        @NameInMap("code")
+        public String code;
+
+        /**
+         * <p>对应错误的可读说明，不应依赖固定文案判断。开通处理错误可能返回 service activation failed。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>invalid request</p>
+         */
+        @NameInMap("message")
+        public String message;
+
+        /**
+         * <p>服务生成的请求关联号，用于排查本次调用。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>open-service-001</p>
+         */
+        @NameInMap("requestId")
+        public String requestId;
+
+        public static OpenServiceResponseBodyError build(java.util.Map<String, ?> map) throws Exception {
+            OpenServiceResponseBodyError self = new OpenServiceResponseBodyError();
+            return TeaModel.build(map, self);
+        }
+
+        public OpenServiceResponseBodyError setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public OpenServiceResponseBodyError setMessage(String message) {
+            this.message = message;
+            return this;
+        }
+        public String getMessage() {
+            return this.message;
+        }
+
+        public OpenServiceResponseBodyError setRequestId(String requestId) {
+            this.requestId = requestId;
+            return this;
+        }
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+    }
+
+}
