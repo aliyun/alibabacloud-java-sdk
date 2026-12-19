@@ -8790,6 +8790,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ResourceCode", request.resourceCode);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.usageKey)) {
+            query.put("UsageKey", request.usageKey);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.useTime)) {
             query.put("UseTime", request.useTime);
         }
@@ -9109,10 +9113,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the consumption details of inspiration points.</p>
+     * <p>Queries the consumption details of inspiration credits.</p>
      * 
      * @param request QueryInspirationConsumeRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9168,10 +9172,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plugin.</p>
+     * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the consumption details of inspiration points.</p>
+     * <p>Queries the consumption details of inspiration credits.</p>
      * 
      * @param request QueryInspirationConsumeRecordsRequest
      * @return QueryInspirationConsumeRecordsResponse

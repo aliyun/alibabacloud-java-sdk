@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
     /**
-     * <p>The detailed cause of the access denial.</p>
+     * <p>The detailed reason why access is denied.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -14,7 +14,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Indicates whether retries are allowed.</p>
+     * <p>Specifies whether retries are allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -56,7 +56,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>Indicates whether the deletion is successful.</p>
+     * <p>Indicates whether the deletion was successful.</p>
      */
     @NameInMap("Module")
     public QueryInspirationConsumeRecordsResponseBodyModule module;
@@ -192,7 +192,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
 
     public static class QueryInspirationConsumeRecordsResponseBodyModuleData extends TeaModel {
         /**
-         * <p>The number of consumed inspiration points.</p>
+         * <p>The amount of consumed inspiration credits.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -201,13 +201,22 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         public Long amount;
 
         /**
-         * <p>The exact number of consumed inspiration points. The value is a string that supports decimal display.</p>
+         * <p>The exact amount of consumed inspiration credits. The value is a string that supports decimal display.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
          */
         @NameInMap("AmountStr")
         public String amountStr;
+
+        /**
+         * <p>The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SITE</p>
+         */
+        @NameInMap("AttributionType")
+        public String attributionType;
 
         /**
          * <p>The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
@@ -222,7 +231,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
          * <p>The consumption type.</p>
          * 
          * <strong>example:</strong>
-         * <p>1 round of conversation</p>
+         * <p>1 conversation turn</p>
          */
         @NameInMap("ConsumeType")
         public String consumeType;
@@ -254,6 +263,24 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         @NameInMap("SceneName")
         public String sceneName;
 
+        /**
+         * <p>The verified site instance ID. This parameter is returned only for site consumption.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS202612180000000001</p>
+         */
+        @NameInMap("SiteId")
+        public String siteId;
+
+        /**
+         * <p>The metering event ID under the same primary payment account. This parameter may be empty for legacy records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iv1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</p>
+         */
+        @NameInMap("SourceEventId")
+        public String sourceEventId;
+
         public static QueryInspirationConsumeRecordsResponseBodyModuleData build(java.util.Map<String, ?> map) throws Exception {
             QueryInspirationConsumeRecordsResponseBodyModuleData self = new QueryInspirationConsumeRecordsResponseBodyModuleData();
             return TeaModel.build(map, self);
@@ -273,6 +300,14 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         }
         public String getAmountStr() {
             return this.amountStr;
+        }
+
+        public QueryInspirationConsumeRecordsResponseBodyModuleData setAttributionType(String attributionType) {
+            this.attributionType = attributionType;
+            return this;
+        }
+        public String getAttributionType() {
+            return this.attributionType;
         }
 
         public QueryInspirationConsumeRecordsResponseBodyModuleData setConsumeTime(String consumeTime) {
@@ -315,11 +350,27 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
             return this.sceneName;
         }
 
+        public QueryInspirationConsumeRecordsResponseBodyModuleData setSiteId(String siteId) {
+            this.siteId = siteId;
+            return this;
+        }
+        public String getSiteId() {
+            return this.siteId;
+        }
+
+        public QueryInspirationConsumeRecordsResponseBodyModuleData setSourceEventId(String sourceEventId) {
+            this.sourceEventId = sourceEventId;
+            return this;
+        }
+        public String getSourceEventId() {
+            return this.sourceEventId;
+        }
+
     }
 
     public static class QueryInspirationConsumeRecordsResponseBodyModuleNext extends TeaModel {
         /**
-         * <p>The number of consumed inspiration points.</p>
+         * <p>The amount of consumed inspiration credits.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -328,7 +379,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         public Long amount;
 
         /**
-         * <p>The exact number of consumed inspiration points. The value is a string that supports decimal display.</p>
+         * <p>The exact amount of consumed inspiration credits. The value is a string that supports decimal display.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -349,7 +400,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
          * <p>The consumption type.</p>
          * 
          * <strong>example:</strong>
-         * <p>1 round of conversation</p>
+         * <p>1 conversation turn</p>
          */
         @NameInMap("ConsumeType")
         public String consumeType;
@@ -477,7 +528,7 @@ public class QueryInspirationConsumeRecordsResponseBody extends TeaModel {
         public Boolean prePage;
 
         /**
-         * <p>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. Narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
+         * <p>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. In this case, narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
          */
         @NameInMap("ResultLimit")
         public Boolean resultLimit;

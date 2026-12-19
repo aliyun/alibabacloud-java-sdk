@@ -32,7 +32,7 @@ public class PushResourceMeasureRequest extends TeaModel {
     public String belongIdType;
 
     /**
-     * <p>The business ID associated with this push, such as the session ID, task ID, or file ID.</p>
+     * <p>The business ID associated with the current push, such as a session ID, task ID, or file ID.</p>
      * 
      * <strong>example:</strong>
      * <p>WS20250801154628000001</p>
@@ -41,7 +41,7 @@ public class PushResourceMeasureRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.</p>
+     * <p>The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;MD5&quot;:&quot;8ba46100bd898461f0f589704f2fad25&quot;,&quot;driver&quot;:&quot;vhd&quot;,&quot;flag&quot;:&quot;769&quot;,&quot;imds_support&quot;:&quot;v1&quot;,&quot;io_optimized&quot;:true,&quot;nvme_supported&quot;:false,&quot;uefi_preferred&quot;:false}</p>
@@ -66,6 +66,15 @@ public class PushResourceMeasureRequest extends TeaModel {
      */
     @NameInMap("ResourceCode")
     public String resourceCode;
+
+    /**
+     * <p>The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>iv1:baas:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+     */
+    @NameInMap("UsageKey")
+    public String usageKey;
 
     /**
      * <p>The usage time. Format: yyyy-MM-dd HH:mm:ss.</p>
@@ -144,6 +153,14 @@ public class PushResourceMeasureRequest extends TeaModel {
     }
     public String getResourceCode() {
         return this.resourceCode;
+    }
+
+    public PushResourceMeasureRequest setUsageKey(String usageKey) {
+        this.usageKey = usageKey;
+        return this;
+    }
+    public String getUsageKey() {
+        return this.usageKey;
     }
 
     public PushResourceMeasureRequest setUseTime(String useTime) {
