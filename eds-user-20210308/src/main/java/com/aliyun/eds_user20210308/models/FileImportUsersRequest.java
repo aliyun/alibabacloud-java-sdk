@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FileImportUsersRequest extends TeaModel {
     /**
-     * <p>The automatic lock time for convenience accounts, in the YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The automatic lock time of the convenience account, in the YYYY-MM-DD HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2027-12-31 18:00:00</p>
@@ -32,13 +32,13 @@ public class FileImportUsersRequest extends TeaModel {
     public String filePath;
 
     /**
-     * <p>Specifies whether to set the imported accounts as local administrators of cloud desktops.</p>
+     * <p>Specifies whether to set the imported account as the local administrator of the cloud desktop.</p>
      */
     @NameInMap("IsLocalAdmin")
     public Boolean isLocalAdmin;
 
     /**
-     * <p>The activation type of the convenience accounts to import.</p>
+     * <p>The activation type of the convenience account to import.</p>
      * 
      * <strong>example:</strong>
      * <p>Normal</p>
@@ -47,7 +47,7 @@ public class FileImportUsersRequest extends TeaModel {
     public String ownerType;
 
     /**
-     * <p>The password validity period of the imported accounts, in days.</p>
+     * <p>The password validity period of the imported account, in days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

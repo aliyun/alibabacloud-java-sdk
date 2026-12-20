@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FileImportUsersResponseBody extends TeaModel {
     /**
-     * <p>The batch number of this user import.</p>
+     * <p>The batch number of the current user import.</p>
      * 
      * <strong>example:</strong>
      * <p>1000123456789012</p>

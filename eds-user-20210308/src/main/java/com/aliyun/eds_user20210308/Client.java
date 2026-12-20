@@ -1695,7 +1695,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of convenience users, such as usernames, email addresses, and remarks.</p>
+     * <p>Queries the information about convenience accounts, such as usernames, email addresses, and remarks.</p>
      * 
      * @param tmpReq DescribeUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1811,7 +1811,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of convenience users, such as usernames, email addresses, and remarks.</p>
+     * <p>Queries the information about convenience accounts, such as usernames, email addresses, and remarks.</p>
      * 
      * @param request DescribeUsersRequest
      * @return DescribeUsersResponse
@@ -3269,7 +3269,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Processes a third-party application key.</p>
+     * <p>Processes keys.</p>
      * 
      * @param request OperateThirdAppSecretsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3305,7 +3305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Processes a third-party application key.</p>
+     * <p>Processes keys.</p>
      * 
      * @param request OperateThirdAppSecretsRequest
      * @return OperateThirdAppSecretsResponse
@@ -3313,6 +3313,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public OperateThirdAppSecretsResponse operateThirdAppSecrets(OperateThirdAppSecretsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.operateThirdAppSecretsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.</p>
+     * 
+     * @param tmpReq PrepareMcpAuthorizationRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PrepareMcpAuthorizationResponse
+     */
+    public PrepareMcpAuthorizationResponse prepareMcpAuthorizationWithOptions(PrepareMcpAuthorizationRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        PrepareMcpAuthorizationShrinkRequest request = new PrepareMcpAuthorizationShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.resource)) {
+            request.resourceShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.resource, "Resource", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.businessChannel)) {
+            body.put("BusinessChannel", request.businessChannel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
+            body.put("EndUserId", request.endUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expiration)) {
+            body.put("Expiration", request.expiration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceShrink)) {
+            body.put("Resource", request.resourceShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PrepareMcpAuthorization"),
+            new TeaPair("version", "2021-03-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PrepareMcpAuthorizationResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.</p>
+     * 
+     * @param request PrepareMcpAuthorizationRequest
+     * @return PrepareMcpAuthorizationResponse
+     */
+    public PrepareMcpAuthorizationResponse prepareMcpAuthorization(PrepareMcpAuthorizationRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.prepareMcpAuthorizationWithOptions(request, runtime);
     }
 
     /**

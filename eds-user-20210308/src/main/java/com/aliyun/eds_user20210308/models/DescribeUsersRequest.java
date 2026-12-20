@@ -23,13 +23,13 @@ public class DescribeUsersRequest extends TeaModel {
     public java.util.List<String> endUserIds;
 
     /**
-     * <p>The list of usernames (EndUserId) to be exactly excluded.</p>
+     * <p>The list of usernames (EndUserId) to exclude by exact match.</p>
      */
     @NameInMap("ExcludeEndUserIds")
     public java.util.List<String> excludeEndUserIds;
 
     /**
-     * <p>The ID of the user group used to exclude convenience users.</p>
+     * <p>Excludes convenience accounts that belong to the specified user group.</p>
      * 
      * <strong>example:</strong>
      * <p>ug-12341234****</p>
@@ -38,7 +38,7 @@ public class DescribeUsersRequest extends TeaModel {
     public String excludeGroupId;
 
     /**
-     * <p>The fuzzy search string, which supports matching usernames (EndUserId) and email addresses (Email). This field supports wildcards (*). For example, if you set this field to <code>a*m</code>, all results whose username or email address starts with <code>a</code> and ends with <code>m</code> are returned.</p>
+     * <p>The fuzzy search string. This parameter supports matching usernames (EndUserId) and email addresses (Email). Wildcards (*) are supported. For example, if you set this parameter to <code>a*m</code>, all results where the username or email address starts with <code>a</code> and ends with <code>m</code> are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>a*m</p>
@@ -47,7 +47,7 @@ public class DescribeUsersRequest extends TeaModel {
     public String filter;
 
     /**
-     * <p>The fuzzy match condition map for user information, which supports usernames, nicknames, mobile phone numbers, email addresses, remarks, and employee IDs.</p>
+     * <p>The fuzzy match condition map for user information. This parameter supports matching usernames, nicknames, phone numbers, email addresses, remarks, and employee IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;nameFilter&quot;:&quot;alice&quot;}</p>
@@ -56,7 +56,7 @@ public class DescribeUsersRequest extends TeaModel {
     public java.util.Map<String, String> filterMap;
 
     /**
-     * <p>Filters users based on the assignment relationships of specified resources. The map key is the resource type.</p>
+     * <p>Filters users based on the assignment relationship of specified resources. The mapping key is the resource type.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;App&quot;:&quot;aig-example123456****&quot;}</p>
@@ -74,7 +74,7 @@ public class DescribeUsersRequest extends TeaModel {
     public java.util.Map<String, Boolean> filterWithAssignedResources;
 
     /**
-     * <p>The user group ID for exact match.</p>
+     * <p>The user group ID for exact match. Queries the list of accounts that belong to the specified user group.</p>
      * 
      * <strong>example:</strong>
      * <p>ug-12341234****</p>
@@ -92,9 +92,9 @@ public class DescribeUsersRequest extends TeaModel {
     public Boolean isQueryAllSubOrgs;
 
     /**
-     * <p>The number of entries to return on each page in a paging query.</p>
+     * <p>The number of entries to return per page for paging.  </p>
      * <ul>
-     * <li>Valid values: 1 to 500.</li>
+     * <li>Valid values: 1 to 500.  </li>
      * <li>Default value: 200.</li>
      * </ul>
      * 
@@ -105,7 +105,7 @@ public class DescribeUsersRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token for the next query. You do not need to specify this parameter for the first call. If a query does not return all results, a non-empty NextToken is returned. You can use the returned NextToken to continue the query.</p>
+     * <p>The pagination token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, a non-empty NextToken is returned. You can use the returned NextToken in subsequent queries to retrieve the remaining results.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -114,7 +114,7 @@ public class DescribeUsersRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The organization ID for exact match.</p>
+     * <p>The organization ID for exact match. Queries the list of accounts that belong to the specified organization.</p>
      * 
      * <strong>example:</strong>
      * <p>org-4mdgc1cocc59z****</p>

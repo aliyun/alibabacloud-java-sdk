@@ -14,7 +14,7 @@ public class CancelSaseTasksRequest extends TeaModel {
     public String businessChannel;
 
     /**
-     * <p>The IDs of the SASE tasks to cancel.</p>
+     * <p>The list of SASE task IDs to cancel.</p>
      */
     @NameInMap("TaskIds")
     public java.util.List<String> taskIds;

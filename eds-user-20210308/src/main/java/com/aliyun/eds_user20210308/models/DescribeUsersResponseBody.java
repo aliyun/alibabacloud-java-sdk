@@ -32,7 +32,7 @@ public class DescribeUsersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The collection of convenience user information.</p>
+     * <p>The collection of convenience account information.</p>
      */
     @NameInMap("Users")
     public java.util.List<DescribeUsersResponseBodyUsers> users;
@@ -76,7 +76,7 @@ public class DescribeUsersResponseBody extends TeaModel {
 
     public static class DescribeUsersResponseBodyUsersExtrasResourcePolicyList extends TeaModel {
         /**
-         * <p>The resource policy ID.</p>
+         * <p>The ID of the resource policy.</p>
          * 
          * <strong>example:</strong>
          * <p>policy-example</p>
@@ -85,10 +85,10 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String policyId;
 
         /**
-         * <p>The resource policy name.</p>
+         * <p>The Policy Name of the resource policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例资源策略</p>
+         * <p>Sample resource policy</p>
          */
         @NameInMap("PolicyName")
         public String policyName;
@@ -157,7 +157,7 @@ public class DescribeUsersResponseBody extends TeaModel {
 
     public static class DescribeUsersResponseBodyUsersGroups extends TeaModel {
         /**
-         * <p>The user group ID.</p>
+         * <p>The ID of the user group.</p>
          * 
          * <strong>example:</strong>
          * <p>ug-12341234****</p>
@@ -166,7 +166,7 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String groupId;
 
         /**
-         * <p>The user group name.</p>
+         * <p>The name of the user group.</p>
          * 
          * <strong>example:</strong>
          * <p>User Group 1</p>
@@ -199,7 +199,7 @@ public class DescribeUsersResponseBody extends TeaModel {
 
     public static class DescribeUsersResponseBodyUsersOrgs extends TeaModel {
         /**
-         * <p>The department ID.</p>
+         * <p>The ID of the department.</p>
          * 
          * <strong>example:</strong>
          * <p>org-4mdgc1cocc59z****</p>
@@ -208,7 +208,7 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String orgId;
 
         /**
-         * <p>The department name.</p>
+         * <p>The name of the department.</p>
          * 
          * <strong>example:</strong>
          * <p>Department 1</p>
@@ -342,7 +342,10 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String endUserId;
 
         /**
-         * <p>The name of the externally imported user. This field is not publicly available.</p>
+         * <p>The name of the externally imported user.</p>
+         * <blockquote>
+         * <p>This field is not yet available for public use.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>Ma**</p>
@@ -357,13 +360,13 @@ public class DescribeUsersResponseBody extends TeaModel {
         public DescribeUsersResponseBodyUsersExtras extras;
 
         /**
-         * <p>The collection of user groups to which the convenience user belongs.</p>
+         * <p>The collection of user groups to which the convenience account belongs.</p>
          */
         @NameInMap("Groups")
         public java.util.List<DescribeUsersResponseBodyUsersGroups> groups;
 
         /**
-         * <p>The convenience user ID.</p>
+         * <p>The ID of the convenience account.</p>
          * 
          * <strong>example:</strong>
          * <p>4205**</p>
@@ -372,7 +375,7 @@ public class DescribeUsersResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see <a href="https://help.aliyun.com/document_detail/214472.html">Create a convenience user</a>.</p>
+         * <p>Indicates whether the user is a user administrator. If the convenience user is created with the administrator activation type, you must specify a user administrator. Notifications, such as password resets initiated by end users through the client, are sent to the email address or mobile phone number of the user administrator. For more information, see <a href="https://help.aliyun.com/document_detail/214472.html">Create a convenience user</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -404,7 +407,10 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String nickName;
 
         /**
-         * <p><strong>[Deprecated]</strong> The ID of the department to which the convenience user belongs.</p>
+         * <p>The ID of the department to which the convenience account belongs.</p>
+         * <blockquote>
+         * <p><strong>[Deprecated]</strong> This parameter will be deprecated soon.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>org-4mdgc1cocc59z****</p>
@@ -413,16 +419,16 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String orgId;
 
         /**
-         * <p>The collection of departments to which the convenience user belongs.</p>
+         * <p>The collection of departments to which the convenience account belongs.</p>
          */
         @NameInMap("Orgs")
         public java.util.List<DescribeUsersResponseBodyUsersOrgs> orgs;
 
         /**
-         * <p>The convenience user type. Valid values:</p>
+         * <p>The convenience account type. Valid values:</p>
          * <ul>
-         * <li>Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.</li>
-         * <li>User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.</li>
+         * <li>Administrator-activated: The administrator sets the username and password. User notifications, such as password reset notifications, are sent to the email address or mobile phone number of the administrator.</li>
+         * <li>User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications, such as cloud desktop activation notifications that contain the initial password, are sent to the email address or mobile phone number of the user.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -474,7 +480,7 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String realNickName;
 
         /**
-         * <p>The remark of the convenience user.</p>
+         * <p>The remark of the convenience account.</p>
          * 
          * <strong>example:</strong>
          * <p>Test user.</p>
@@ -492,7 +498,7 @@ public class DescribeUsersResponseBody extends TeaModel {
         public Long status;
 
         /**
-         * <p>The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.</p>
+         * <p>The enterprise identity source type of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>FEISHU</p>
@@ -501,7 +507,7 @@ public class DescribeUsersResponseBody extends TeaModel {
         public String userSource;
 
         /**
-         * <p>The globally unique ID of the convenience user.</p>
+         * <p>The globally unique ID of the convenience account.</p>
          * 
          * <strong>example:</strong>
          * <p>41fd1254d8f7****</p>
