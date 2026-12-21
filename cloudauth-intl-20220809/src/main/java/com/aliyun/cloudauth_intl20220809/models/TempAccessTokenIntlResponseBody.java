@@ -79,13 +79,13 @@ public class TempAccessTokenIntlResponseBody extends TeaModel {
          * <p>The AccessKey ID of the temporary credential for file upload.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>LTAI***************</p>
          */
         @NameInMap("AccessKeyId")
         public String accessKeyId;
 
         /**
-         * <p>The AccessKey Secret of the temporary credential.</p>
+         * <p>The temporary authorization secret.</p>
          * 
          * <strong>example:</strong>
          * <p>3hxuRpEJ3Jv2Rtzyg4HooFCYqps762XcNtzhn19wQymk</p>
@@ -124,7 +124,7 @@ public class TempAccessTokenIntlResponseBody extends TeaModel {
          * <p>The security token of the temporary credential for file upload.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>CAISzgJ1q6Ft5B********************</p>
          */
         @NameInMap("SecurityToken")
         public String securityToken;

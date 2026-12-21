@@ -10,7 +10,7 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
      * <strong>example:</strong>
      * <p>{
      *     &quot;address_rule&quot;: &quot;Includes Adrress Hangzhou***&quot;,
-     *     &quot;name_rule&quot;: &quot;Includes Name Zhang*&quot;,
+     *     &quot;name_rule&quot;: &quot;Includes Name  Zhang*&quot;,
      *     &quot;date_of_issue_rule&quot;: &quot;Whthin 2026.05.20&quot;
      * }</p>
      */
@@ -18,7 +18,7 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     public String checkRuleConfig;
 
     /**
-     * <p>The Base64-encoded image. If you use the IdOcrPictureBase64 parameter to pass the Base64-encoded photo, check the photo size and do not pass oversized photos.</p>
+     * <p>The Base64-encoded image. If you use IdOcrPictureBase64 to pass the photo, check the photo size and do not upload excessively large photos.</p>
      * 
      * <strong>example:</strong>
      * <p>base64</p>
@@ -27,7 +27,7 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     public String credentialOcrPictureBase64;
 
     /**
-     * <p>The URL of the image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+     * <p>The image URL. The URL must be a publicly accessible HTTP or HTTPS link.</p>
      * 
      * <strong>example:</strong>
      * <p>https://***</p>
@@ -38,7 +38,7 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     /**
      * <p>The credential type. Valid values:</p>
      * <ul>
-     * <li>01: transaction credentials, including electronic bills for utilities such as water, electricity, and gas, as well as credit card statements.</li>
+     * <li>01: transaction credential, including electronic bill images for utilities and credit cards</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -51,7 +51,7 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     /**
      * <p>The material input type. Valid values:</p>
      * <ul>
-     * <li>IMAGE: image. This is the default value.</li>
+     * <li>IMAGE: Image. This is the default value.</li>
      * <li>PDF: PDF format.</li>
      * </ul>
      * 
@@ -62,10 +62,10 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     public String fileInputType;
 
     /**
-     * <p>Specifies whether to enable tampering detection. Valid values:</p>
+     * <p>Specifies whether to enable tamper detection. Valid values:</p>
      * <ul>
-     * <li>true: enabled.</li>
-     * <li>false: disabled.</li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -78,8 +78,8 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the quality check. Valid values:</p>
      * <ul>
-     * <li>Y: enabled.</li>
-     * <li>N: disabled.</li>
+     * <li>Y: Enabled.</li>
+     * <li>N: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -104,8 +104,8 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable translation. Valid values:</p>
      * <ul>
-     * <li>0: disabled.</li>
-     * <li>1: enabled.</li>
+     * <li>0: Disabled.</li>
+     * <li>1: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -117,8 +117,8 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable OCR result standardization. Valid values:</p>
      * <ul>
-     * <li>0: disabled.</li>
-     * <li>1: enabled.</li>
+     * <li>0: Disabled.</li>
+     * <li>1: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -128,7 +128,7 @@ public class CredentialRecognitionIntlRequest extends TeaModel {
     public String ocrValueStandard;
 
     /**
-     * <p>The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.</p>
+     * <p>The product solution to be integrated. Valid values: CREDENTIAL_RECOGNITION.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FaceSearchAdvanceRequest extends TeaModel {
     /**
-     * <p>The codes of the face databases created in the console. You can query up to 10 face databases at a time. Separate multiple face database codes with commas.</p>
+     * <p>The codes of the face libraries created in the console. You can query up to 10 face libraries at a time. Separate multiple face library codes with commas.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,8 +17,8 @@ public class FaceSearchAdvanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the face quality check feature. By default, this feature is disabled. Valid values:</p>
      * <ul>
-     * <li>N: disabled</li>
-     * <li>Y: enabled</li>
+     * <li>N: disables the feature.</li>
+     * <li>Y: enables the feature.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class FaceSearchAdvanceRequest extends TeaModel {
     public String faceQualityCheck;
 
     /**
-     * <p>The custom user identifier defined by the merchant, or other identifiers that can identify the user, such as a phone number or email address. Desensitize or hash this field in advance.</p>
+     * <p>The custom user ID defined by the merchant, or other user identifiers such as a phone number or email address. Mask or hash this field in advance.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -50,7 +50,7 @@ public class FaceSearchAdvanceRequest extends TeaModel {
     public String returnFaces;
 
     /**
-     * <p>The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload oversized images.</p>
+     * <p>The Base64-encoded image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.</p>
      * 
      * <strong>example:</strong>
      * <p>base64</p>

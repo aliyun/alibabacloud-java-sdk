@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FaceQualityCheckRequest extends TeaModel {
     /**
-     * <p>The custom user ID or other identifier that can identify a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.</p>
+     * <p>The custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, such as by hashing the value.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -14,7 +14,7 @@ public class FaceQualityCheckRequest extends TeaModel {
     public String merchantUserId;
 
     /**
-     * <p>The Base64-encoded string of the image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.</p>
+     * <p>The Base64-encoded string of the photo. If you use Base64 encoding to pass the face photo, check the photo size and do not upload excessively large photos.</p>
      * 
      * <strong>example:</strong>
      * <p>base64</p>
@@ -23,7 +23,7 @@ public class FaceQualityCheckRequest extends TeaModel {
     public String sourceFacePicture;
 
     /**
-     * <p>The file stream of the face image.</p>
+     * <p>The face image file transmitted as a file stream.</p>
      * 
      * <strong>example:</strong>
      * <p>InputStream</p>

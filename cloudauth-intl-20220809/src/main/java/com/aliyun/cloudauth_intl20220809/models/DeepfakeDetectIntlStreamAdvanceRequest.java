@@ -14,12 +14,10 @@ public class DeepfakeDetectIntlStreamAdvanceRequest extends TeaModel {
     public String faceBase64;
 
     /**
-     * <p>The input stream of the image.</p>
+     * <p>The file stream of the face image.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>InputStream</p>
      */
     @NameInMap("FaceFile")
     public java.io.InputStream faceFileObject;
@@ -27,10 +25,11 @@ public class DeepfakeDetectIntlStreamAdvanceRequest extends TeaModel {
     /**
      * <p>The input type of the face material. Valid values:</p>
      * <ul>
-     * <li>IMAGE: face image. This is the default value.</li>
+     * <li>IMAGE (default): face image.</li>
      * <li>VIDEO: face video.</li>
      * </ul>
-     * <p>Note: Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.</p>
+     * <p>Note
+     * Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>IMAGE</p>
@@ -48,7 +47,8 @@ public class DeepfakeDetectIntlStreamAdvanceRequest extends TeaModel {
     public String faceUrl;
 
     /**
-     * <p>The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time period, and the latter part can be a random or incremental sequence.</p>
+     * <p>The unique identifier of the merchant request. The value is a 32-character alphanumeric string.</p>
+     * <p>The prefix consists of a custom merchant abbreviation, the middle part can contain a timestamp, and the suffix can be a random or incremental sequence.</p>
      * 
      * <strong>example:</strong>
      * <p>e0c34a***353888</p>
@@ -57,7 +57,7 @@ public class DeepfakeDetectIntlStreamAdvanceRequest extends TeaModel {
     public String merchantBizId;
 
     /**
-     * <p>The product solution to be integrated. Valid values: FACE_DEEPFAKE.</p>
+     * <p>The product solution to integrate. Valid value: FACE_DEEPFAKE.</p>
      * 
      * <strong>example:</strong>
      * <p>FACE_DEEPFAKE</p>
@@ -66,7 +66,8 @@ public class DeepfakeDetectIntlStreamAdvanceRequest extends TeaModel {
     public String productCode;
 
     /**
-     * <p>The custom authentication scenario ID, which is used to query related records by entering this scenario ID in the console. The value must be 10 characters in length and can contain letters, digits, and underscores.</p>
+     * <p>The custom authentication scene ID. You can use this ID to query related records in the console.</p>
+     * <p>The value must be a 10-character string that consists of letters, digits, and underscores.</p>
      * 
      * <strong>example:</strong>
      * <p>123****123</p>

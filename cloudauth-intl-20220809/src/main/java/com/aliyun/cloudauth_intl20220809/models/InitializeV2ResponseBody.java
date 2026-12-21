@@ -14,7 +14,7 @@ public class InitializeV2ResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response message.</p>
+     * <p>The return message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class InitializeV2ResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result.</p>
+     * <p>The return result.</p>
      */
     @NameInMap("Result")
     public InitializeV2ResponseBodyResult result;
@@ -79,7 +79,7 @@ public class InitializeV2ResponseBody extends TeaModel {
          * <p>The client configuration.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>yJ6aW1JZCI6****</p>
          */
         @NameInMap("ClientCfg")
         public String clientCfg;
@@ -87,7 +87,7 @@ public class InitializeV2ResponseBody extends TeaModel {
         /**
          * <p>The standard encryption protocol for authentication.</p>
          * <blockquote>
-         * <p>This field is required when integrating H5 web pages by using an embedded iframe.</p>
+         * <p>This field is required when you integrate an H5 web page by using an embedded iframe.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

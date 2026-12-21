@@ -99,8 +99,8 @@ public class CredentialRecognitionIntlResponseBody extends TeaModel {
         /**
          * <p>The extraction result. Valid values:</p>
          * <ul>
-         * <li>S: success.</li>
-         * <li>F: failure.</li>
+         * <li>S: Success.</li>
+         * <li>F: Failure.</li>
          * </ul>
          * 
          * <strong>example:</strong>

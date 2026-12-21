@@ -452,10 +452,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * <p>Determines whether the current device is located in an allowed country based on device-related information.</p>
      * 
      * <b>summary</b> : 
-     * <p>地址核验</p>
+     * <p>Verifies the device address.</p>
      * 
      * @param request AddressVerifyProRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -495,10 +495,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * <p>Determines whether the current device is located in an allowed country based on device-related information.</p>
      * 
      * <b>summary</b> : 
-     * <p>地址核验</p>
+     * <p>Verifies the device address.</p>
      * 
      * @param request AddressVerifyProRequest
      * @return AddressVerifyProResponse
@@ -742,7 +742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the detailed results of an authentication transaction. This API operation is part of the SDK integration solution and must be used in conjunction with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). After the client completes authentication, your server calls this operation by using the TransactionId to query Alibaba Cloud for the detailed results of the authentication. This operation only queries the results and does not trigger or perform verification.</p>
+     * <p>Queries the detailed results of an authentication transaction. This operation is part of the SDK integration solution and must be used with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). Purpose: After client-side authentication is completed, your server calls this operation by using the TransactionId to query the detailed authentication results from Alibaba Cloud. This operation only queries the results and does not trigger or perform verification.</p>
      * 
      * @param request CheckResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -790,7 +790,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the detailed results of an authentication transaction. This API operation is part of the SDK integration solution and must be used in conjunction with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). After the client completes authentication, your server calls this operation by using the TransactionId to query Alibaba Cloud for the detailed results of the authentication. This operation only queries the results and does not trigger or perform verification.</p>
+     * <p>Queries the detailed results of an authentication transaction. This operation is part of the SDK integration solution and must be used with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). Purpose: After client-side authentication is completed, your server calls this operation by using the TransactionId to query the detailed authentication results from Alibaba Cloud. This operation only queries the results and does not trigger or perform verification.</p>
      * 
      * @param request CheckResultRequest
      * @return CheckResultResponse
@@ -900,10 +900,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.</p>
+     * <p>Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uploads credential images, including utility bills and credit card statements, and uses Qwen-VL to intelligently fetch billing addresses and names through this API operation.</p>
+     * <p>Uploads credential images, such as utility and credit card bills, and uses Qwen-VL to intelligently fetch the billing address and name through this API operation.</p>
      * 
      * @param request CredentialRecognitionIntlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -977,10 +977,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.</p>
+     * <p>Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uploads credential images, including utility bills and credit card statements, and uses Qwen-VL to intelligently fetch billing addresses and names through this API operation.</p>
+     * <p>Uploads credential images, such as utility and credit card bills, and uses Qwen-VL to intelligently fetch the billing address and name through this API operation.</p>
      * 
      * @param request CredentialRecognitionIntlRequest
      * @return CredentialRecognitionIntlResponse
@@ -1176,7 +1176,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Initializes the credential recognition OCR process and retrieves a transaction ID.</p>
+     * <p>Initializes the credential recognition OCR operation to obtain a transactionId.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits credential recognition information.</p>
@@ -1261,7 +1261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Initializes the credential recognition OCR process and retrieves a transaction ID.</p>
+     * <p>Initializes the credential recognition OCR operation to obtain a transactionId.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits credential recognition information.</p>
@@ -1624,10 +1624,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
+     * <p>Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides the API for the face deepfake detection service.</p>
+     * <p>Detects deepfake risks in facial images.</p>
      * 
      * @param request DeepfakeDetectIntlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1681,10 +1681,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
+     * <p>Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides the API for the face deepfake detection service.</p>
+     * <p>Detects deepfake risks in facial images.</p>
      * 
      * @param request DeepfakeDetectIntlRequest
      * @return DeepfakeDetectIntlResponse
@@ -1696,10 +1696,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Detects deepfake risks in face images by using algorithms. Covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence levels.</p>
+     * <p>Uploads a face image and uses algorithms to detect deepfake risks. This operation covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides face deepfake detection capabilities for ID Verification, which can be integrated independently through API operations.</p>
+     * <p>Provides face deepfake detection capabilities for ID Verification, which can be independently integrated through API operations.</p>
      * 
      * @param request DeepfakeDetectIntlStreamRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1755,10 +1755,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Detects deepfake risks in face images by using algorithms. Covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence levels.</p>
+     * <p>Uploads a face image and uses algorithms to detect deepfake risks. This operation covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides face deepfake detection capabilities for ID Verification, which can be integrated independently through API operations.</p>
+     * <p>Provides face deepfake detection capabilities for ID Verification, which can be independently integrated through API operations.</p>
      * 
      * @param request DeepfakeDetectIntlStreamRequest
      * @return DeepfakeDetectIntlStreamResponse
@@ -2657,6 +2657,232 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Submits the portrait-side photo of an ID document and a face photo to synchronously perform ID OCR recognition, ID quality and anti-spoofing checks, passive liveness detection, and face comparison on the server. This operation also supports optional verification against authoritative data sources and returns the authentication result in a single response. No SDK or H5 page integration is required.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs server-side eKYC authentication.</p>
+     * 
+     * @param request EkycMinVerifyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EkycMinVerifyResponse
+     */
+    public EkycMinVerifyResponse ekycMinVerifyWithOptions(EkycMinVerifyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.authorizationTime)) {
+            body.put("AuthorizationTime", request.authorizationTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authorize)) {
+            body.put("Authorize", request.authorize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.docType)) {
+            body.put("DocType", request.docType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.email)) {
+            body.put("Email", request.email);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.faceAttributeCheck)) {
+            body.put("FaceAttributeCheck", request.faceAttributeCheck);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.facePicture)) {
+            body.put("FacePicture", request.facePicture);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.facePictureFile)) {
+            body.put("FacePictureFile", request.facePictureFile);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.facePictureUrl)) {
+            body.put("FacePictureUrl", request.facePictureUrl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.faceQualityCheck)) {
+            body.put("FaceQualityCheck", request.faceQualityCheck);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idOcrPicture)) {
+            body.put("IdOcrPicture", request.idOcrPicture);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idOcrPictureFile)) {
+            body.put("IdOcrPictureFile", request.idOcrPictureFile);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idOcrPictureUrl)) {
+            body.put("IdOcrPictureUrl", request.idOcrPictureUrl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idSpoof)) {
+            body.put("IdSpoof", request.idSpoof);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idThreshold)) {
+            body.put("IdThreshold", request.idThreshold);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.merchantUserId)) {
+            body.put("MerchantUserId", request.merchantUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mobile)) {
+            body.put("Mobile", request.mobile);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ocrValueStandard)) {
+            body.put("OcrValueStandard", request.ocrValueStandard);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EkycMinVerify"),
+            new TeaPair("version", "2022-08-09"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EkycMinVerifyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the portrait-side photo of an ID document and a face photo to synchronously perform ID OCR recognition, ID quality and anti-spoofing checks, passive liveness detection, and face comparison on the server. This operation also supports optional verification against authoritative data sources and returns the authentication result in a single response. No SDK or H5 page integration is required.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs server-side eKYC authentication.</p>
+     * 
+     * @param request EkycMinVerifyRequest
+     * @return EkycMinVerifyResponse
+     */
+    public EkycMinVerifyResponse ekycMinVerify(EkycMinVerifyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.ekycMinVerifyWithOptions(request, runtime);
+    }
+
+    public EkycMinVerifyResponse ekycMinVerifyAdvance(EkycMinVerifyAdvanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        // Step 0: init client
+        com.aliyun.credentials.models.CredentialModel credentialModel = null;
+        if (com.aliyun.teautil.Common.isUnset(_credential)) {
+            throw new TeaException(TeaConverter.buildMap(
+                new TeaPair("code", "InvalidCredentials"),
+                new TeaPair("message", "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details.")
+            ));
+        }
+
+        credentialModel = _credential.getCredential();
+        String accessKeyId = credentialModel.accessKeyId;
+        String accessKeySecret = credentialModel.accessKeySecret;
+        String securityToken = credentialModel.securityToken;
+        String credentialType = credentialModel.type;
+        String openPlatformEndpoint = _openPlatformEndpoint;
+        if (com.aliyun.teautil.Common.empty(openPlatformEndpoint)) {
+            openPlatformEndpoint = "openplatform.aliyuncs.com";
+        }
+
+        if (com.aliyun.teautil.Common.isUnset(credentialType)) {
+            credentialType = "access_key";
+        }
+
+        com.aliyun.teaopenapi.models.Config authConfig = com.aliyun.teaopenapi.models.Config.build(TeaConverter.buildMap(
+            new TeaPair("accessKeyId", accessKeyId),
+            new TeaPair("accessKeySecret", accessKeySecret),
+            new TeaPair("securityToken", securityToken),
+            new TeaPair("type", credentialType),
+            new TeaPair("endpoint", openPlatformEndpoint),
+            new TeaPair("protocol", _protocol),
+            new TeaPair("regionId", _regionId)
+        ));
+        com.aliyun.teaopenapi.Client authClient = new com.aliyun.teaopenapi.Client(authConfig);
+        java.util.Map<String, String> authRequest = TeaConverter.buildMap(
+            new TeaPair("Product", "Cloudauth-intl"),
+            new TeaPair("RegionId", _regionId)
+        );
+        com.aliyun.teaopenapi.models.OpenApiRequest authReq = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(authRequest))
+        ));
+        com.aliyun.teaopenapi.models.Params authParams = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AuthorizeFileUpload"),
+            new TeaPair("version", "2019-12-19"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        java.util.Map<String, Object> authResponse = new java.util.HashMap<>();
+        com.aliyun.fileform.models.FileField fileObj = new com.aliyun.fileform.models.FileField();
+        java.util.Map<String, Object> ossHeader = new java.util.HashMap<>();
+        java.util.Map<String, Object> tmpBody = new java.util.HashMap<>();
+        Boolean useAccelerate = false;
+        java.util.Map<String, String> authResponseBody = new java.util.HashMap<>();
+        EkycMinVerifyRequest ekycMinVerifyReq = new EkycMinVerifyRequest();
+        com.aliyun.openapiutil.Client.convert(request, ekycMinVerifyReq);
+        if (!com.aliyun.teautil.Common.isUnset(request.facePictureFileObject)) {
+            Object tmpResp0 = authClient.callApi(authParams, authReq, runtime);
+            authResponse = com.aliyun.teautil.Common.assertAsMap(tmpResp0);
+            tmpBody = com.aliyun.teautil.Common.assertAsMap(authResponse.get("body"));
+            useAccelerate = com.aliyun.teautil.Common.assertAsBoolean(tmpBody.get("UseAccelerate"));
+            authResponseBody = com.aliyun.teautil.Common.stringifyMapValue(tmpBody);
+            fileObj = com.aliyun.fileform.models.FileField.build(TeaConverter.buildMap(
+                new TeaPair("filename", authResponseBody.get("ObjectKey")),
+                new TeaPair("content", request.facePictureFileObject),
+                new TeaPair("contentType", "")
+            ));
+            ossHeader = TeaConverter.buildMap(
+                new TeaPair("host", authResponseBody.get("Endpoint")),
+                new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
+                new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
+                new TeaPair("Signature", authResponseBody.get("Signature")),
+                new TeaPair("key", authResponseBody.get("ObjectKey")),
+                new TeaPair("file", fileObj),
+                new TeaPair("success_action_status", "201")
+            );
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
+            ekycMinVerifyReq.facePictureFile = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idOcrPictureFileObject)) {
+            Object tmpResp1 = authClient.callApi(authParams, authReq, runtime);
+            authResponse = com.aliyun.teautil.Common.assertAsMap(tmpResp1);
+            tmpBody = com.aliyun.teautil.Common.assertAsMap(authResponse.get("body"));
+            useAccelerate = com.aliyun.teautil.Common.assertAsBoolean(tmpBody.get("UseAccelerate"));
+            authResponseBody = com.aliyun.teautil.Common.stringifyMapValue(tmpBody);
+            fileObj = com.aliyun.fileform.models.FileField.build(TeaConverter.buildMap(
+                new TeaPair("filename", authResponseBody.get("ObjectKey")),
+                new TeaPair("content", request.idOcrPictureFileObject),
+                new TeaPair("contentType", "")
+            ));
+            ossHeader = TeaConverter.buildMap(
+                new TeaPair("host", authResponseBody.get("Endpoint")),
+                new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
+                new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
+                new TeaPair("Signature", authResponseBody.get("Signature")),
+                new TeaPair("key", authResponseBody.get("ObjectKey")),
+                new TeaPair("file", fileObj),
+                new TeaPair("success_action_status", "201")
+            );
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
+            ekycMinVerifyReq.idOcrPictureFile = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
+        }
+
+        EkycMinVerifyResponse ekycMinVerifyResp = this.ekycMinVerifyWithOptions(ekycMinVerifyReq, runtime);
+        return ekycMinVerifyResp;
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Provides a server-side-only API for the eKYC solution.</p>
      * 
@@ -2982,7 +3208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</p>
+     * <p>Accepts a face image and returns the attribute fields of the primary face. The primary face is the one closest to the camera, with the largest facial area, and clearly visible.</p>
      * 
      * <b>summary</b> : 
      * <p>Checks face attributes.</p>
@@ -3029,7 +3255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</p>
+     * <p>Accepts a face image and returns the attribute fields of the primary face. The primary face is the one closest to the camera, with the largest facial area, and clearly visible.</p>
      * 
      * <b>summary</b> : 
      * <p>Checks face attributes.</p>
@@ -3392,7 +3618,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs cross-comparison of faces.</p>
+     * <p>Performs a cross-comparison of faces.</p>
      * 
      * @param request FaceCrossCompareIntlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3466,7 +3692,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs cross-comparison of faces.</p>
+     * <p>Performs a cross-comparison of faces.</p>
      * 
      * @param request FaceCrossCompareIntlRequest
      * @return FaceCrossCompareIntlResponse
@@ -3906,10 +4132,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits a face image and returns the quality score and qualification result.</p>
+     * <p>Submits a face image and returns a quality score and a pass or fail result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks the quality of a face.</p>
+     * <p>Checks the quality of a face image.</p>
      * 
      * @param request FaceQualityCheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3953,10 +4179,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits a face image and returns the quality score and qualification result.</p>
+     * <p>Submits a face image and returns a quality score and a pass or fail result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks the quality of a face.</p>
+     * <p>Checks the quality of a face image.</p>
      * 
      * @param request FaceQualityCheckRequest
      * @return FaceQualityCheckResponse
@@ -4056,7 +4282,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</p>
+     * <p>Submits a face image to perform a 1:N search in a specified face library and checks whether the person already exists.</p>
      * 
      * <b>summary</b> : 
      * <p>Searches for a face.</p>
@@ -4115,7 +4341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</p>
+     * <p>Submits a face image to perform a 1:N search in a specified face library and checks whether the person already exists.</p>
      * 
      * <b>summary</b> : 
      * <p>Searches for a face.</p>
@@ -5116,7 +5342,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product editions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to launch the SDK and complete the authentication. This operation only creates the session and does not perform verification.</p>
+     * <p>Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product solutions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to invoke the SDK and complete the authentication. This operation only creates the session and does not perform verification.</p>
      * 
      * @param tmpReq InitializeV2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -5404,7 +5630,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product editions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to launch the SDK and complete the authentication. This operation only creates the session and does not perform verification.</p>
+     * <p>Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product solutions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to invoke the SDK and complete the authentication. This operation only creates the session and does not perform verification.</p>
      * 
      * @param request InitializeV2Request
      * @return InitializeV2Response

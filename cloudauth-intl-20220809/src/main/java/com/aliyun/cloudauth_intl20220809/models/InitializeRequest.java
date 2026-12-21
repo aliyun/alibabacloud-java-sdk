@@ -8,7 +8,7 @@ public class InitializeRequest extends TeaModel {
      * <p><warning>This feature is not supported by the <strong>Web SDK</strong>. To use this feature, refer to the App SDK integration guide.</warning></p>
      * <p>Specifies whether to enable strict face quality detection. Valid values:</p>
      * <ul>
-     * <li>Y: Enable. This is the default value.</li>
+     * <li>Y: Enable (default).</li>
      * <li>N: Disable.</li>
      * </ul>
      * 
@@ -19,7 +19,7 @@ public class InitializeRequest extends TeaModel {
     public String appQualityCheck;
 
     /**
-     * <p>Specifies whether to enable authoritative identity verification. This parameter is currently applicable only to second-generation ID cards in the Chinese mainland and is used for IDV products.</p>
+     * <p>Specifies whether to enable authoritative identity verification. Currently, this feature applies only to second-generation ID cards in the Chinese mainland. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -28,7 +28,7 @@ public class InitializeRequest extends TeaModel {
     public String authorize;
 
     /**
-     * <p>The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to be captured based on the specific document type code. For documents that are not configured, only the front page is captured.</p>
+     * <p>The automatic document page classification configuration. This configuration takes effect only when DocType is a country or region code. You can specify the capture pages based on the specific document type code. For documents that are not configured, only the front side is captured.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;BRA01001&quot;:&quot;01&quot;,&quot;BRA01002&quot;:&quot;01,02&quot;}</p>
@@ -55,7 +55,7 @@ public class InitializeRequest extends TeaModel {
     public String callbackToken;
 
     /**
-     * <p>The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the transactionId, passed, and subcode fields.</p>
+     * <p>The callback notification URL for authentication results. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the transactionId, passed, and subcode fields.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://www.aliyun.com?callbackToken=1000004826&transactionId=shaxxxx&passed=Y&subCode=200">https://www.aliyun.com?callbackToken=1000004826&amp;transactionId=shaxxxx&amp;passed=Y&amp;subCode=200</a></p>
@@ -77,7 +77,7 @@ public class InitializeRequest extends TeaModel {
     public String chameleonFrameEnable;
 
     /**
-     * <p>Specifies whether to crop the image. This parameter is applicable to IDV products.</p>
+     * <p>Specifies whether to crop the image. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>N</p>
@@ -87,24 +87,20 @@ public class InitializeRequest extends TeaModel {
 
     /**
      * <p>The date of birth on the document, in the format of YYMMDD (6 digits).</p>
-     * <p>This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
+     * <p>Required when <strong>MRTDInput = 2</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>900101</p>
      */
     @NameInMap("DateOfBirth")
     public String dateOfBirth;
 
     /**
      * <p>The expiration date on the document, in the format of YYMMDD (6 digits).</p>
-     * <p>This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
+     * <p>Required when <strong>MRTDInput = 2</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>300101</p>
      */
     @NameInMap("DateOfExpiry")
     public String dateOfExpiry;
@@ -137,7 +133,7 @@ public class InitializeRequest extends TeaModel {
      * <p>The photo capture mode for document collection. Valid values:</p>
      * <ul>
      * <li>manual: Manual capture.</li>
-     * <li>auto: Automatic capture. This is the default value.</li>
+     * <li>auto: Automatic capture (default).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,12 +143,12 @@ public class InitializeRequest extends TeaModel {
     public String docScanMode;
 
     /**
-     * <p>The type of the identity document.</p>
+     * <p>The document type.</p>
      * <blockquote>
      * <p>For the eKYC_PRO and ID_OCR_MAX solutions, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr">https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr</a></p>
      * </blockquote>
      * <blockquote>
-     * <p>For the ID_OCR, eKYC, and eYKC_MIN solutions, see the identity document type list in the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7">https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7</a></p>
+     * <p>For the ID_OCR, eKYC, and eYKC_MIN solutions, see the document type list in the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7">https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7</a></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -162,15 +158,15 @@ public class InitializeRequest extends TeaModel {
     public String docType;
 
     /**
-     * <p>Specifies whether to store a video for evidence. Valid values:</p>
+     * <p>Specifies whether to store the evidence video. Valid values:</p>
      * <ul>
-     * <li><p>N: Not required. This is the default value.</p>
+     * <li><p>N: Not required (default).</p>
      * </li>
      * <li><p>Y: A video of the user&quot;s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>Because video files are large, the system discards video files when the network is unstable to prioritize the transmission of images required for authentication.</p>
+     * <p>Because video files are large, the system drops video files when the network is unstable to prioritize the transmission of images required for authentication.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -181,12 +177,10 @@ public class InitializeRequest extends TeaModel {
 
     /**
      * <p>The document number.</p>
-     * <p>This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
+     * <p>Required when <strong>MRTDInput = 2</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>610112********0012</p>
      */
     @NameInMap("DocumentNumber")
     public String documentNumber;
@@ -196,7 +190,7 @@ public class InitializeRequest extends TeaModel {
      * <ul>
      * <li><p><strong>0</strong>: Not editable.</p>
      * </li>
-     * <li><p><strong>1</strong>: Editable. This is the default value.</p>
+     * <li><p><strong>1</strong> (default): Editable.</p>
      * </li>
      * </ul>
      * 
@@ -230,11 +224,7 @@ public class InitializeRequest extends TeaModel {
     public String experienceCode;
 
     /**
-     * <p>Specifies whether to return additional face attribute information. Valid values:</p>
-     * <ul>
-     * <li>N: Do not return. This is the default value.</li>
-     * <li>Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.</li>
-     * </ul>
+     * <p>Specifies whether to return additional face attribute information. Valid values: N: Do not return (default). Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.</p>
      * 
      * <strong>example:</strong>
      * <p>N</p>
@@ -243,7 +233,7 @@ public class InitializeRequest extends TeaModel {
     public String faceAttributeCheck;
 
     /**
-     * <p>The face databases to be compared.</p>
+     * <p>The face databases for comparison.</p>
      * 
      * <strong>example:</strong>
      * <p>0e0c34a77f</p>
@@ -252,7 +242,7 @@ public class InitializeRequest extends TeaModel {
     public String faceGroupCodes;
 
     /**
-     * <p>The Base64-encoded string of the photo. If you choose to pass the face photo by using the FacePictureBase64 parameter, check the photo size and do not pass an oversized photo.</p>
+     * <p>The Base64-encoded photo. If you choose to pass the face photo by using FacePictureBase64, check the photo size and do not pass an oversized photo.</p>
      * 
      * <strong>example:</strong>
      * <p>Base64</p>
@@ -264,7 +254,7 @@ public class InitializeRequest extends TeaModel {
      * <p>The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>https://****.jpeg</p>
      */
     @NameInMap("FacePictureUrl")
     public String facePictureUrl;
@@ -279,7 +269,7 @@ public class InitializeRequest extends TeaModel {
     public String faceRegisterGroupCode;
 
     /**
-     * <p>The threshold for face verification.</p>
+     * <p>The face verification threshold.</p>
      * 
      * <strong>example:</strong>
      * <p>0.5</p>
@@ -288,7 +278,7 @@ public class InitializeRequest extends TeaModel {
     public String faceVerifyThreshold;
 
     /**
-     * <p>The quality of the face image. This parameter is applicable to IDV products.</p>
+     * <p>The quality of the face image. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -297,7 +287,7 @@ public class InitializeRequest extends TeaModel {
     public String idFaceQuality;
 
     /**
-     * <p>Specifies whether to enable document anti-spoofing detection. This parameter is applicable to IDV products.</p>
+     * <p>Specifies whether to enable document anti-spoofing detection. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -306,12 +296,12 @@ public class InitializeRequest extends TeaModel {
     public String idSpoof;
 
     /**
-     * <p>The custom threshold mode for OCR quality detection. Valid values:</p>
+     * <p>The custom OCR quality detection threshold mode. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Standard mode.</li>
      * <li><strong>1</strong>: Strict mode.</li>
      * <li><strong>2</strong>: Loose mode.</li>
-     * <li><strong>3</strong>: Quality detection disabled. This is the default value.</li>
+     * <li><strong>3</strong> (default): Disable quality detection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -324,7 +314,7 @@ public class InitializeRequest extends TeaModel {
      * <p>The forced centering configuration. Specifies whether to intercept when an off-center face is detected on the client. Valid values:</p>
      * <ul>
      * <li>Y: Intercept. The client prompts the user to scan their face again.</li>
-     * <li>N: Do not intercept. This is the default value. The largest face in the scanning screen is sent to the server for security detection.</li>
+     * <li>N (default): Do not intercept. The largest face in the scanning frame is sent to the server for security detection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -334,7 +324,7 @@ public class InitializeRequest extends TeaModel {
     public String isForceFaceCentered;
 
     /**
-     * <p>The language configuration. This parameter is applicable to IDV products.</p>
+     * <p>The language configuration. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -343,7 +333,7 @@ public class InitializeRequest extends TeaModel {
     public String languageConfig;
 
     /**
-     * <p>The input source of the MRTD verification parameter. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:</p>
+     * <p>The input source for MRTD verification parameters. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:</p>
      * <ul>
      * <li><p><strong>0</strong>: User input.</p>
      * </li>
@@ -360,7 +350,7 @@ public class InitializeRequest extends TeaModel {
     public String MRTDInput;
 
     /**
-     * <p>The custom unique business identifier on the merchant side, used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Ensure that the value is unique.</p>
+     * <p>The custom unique business identifier on the merchant side, used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure the value is unique.</p>
      * 
      * <strong>example:</strong>
      * <p>e0c34a***353888</p>
@@ -369,7 +359,7 @@ public class InitializeRequest extends TeaModel {
     public String merchantBizId;
 
     /**
-     * <p>The custom user ID or another identifier that can identify a specific user, such as a mobile phone number or email address. It is highly recommended to desensitize the value of this field in advance, for example, by hashing the value.</p>
+     * <p>A custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, such as by hashing the value.</p>
      * 
      * <strong>example:</strong>
      * <p>1221****6543</p>
@@ -387,7 +377,7 @@ public class InitializeRequest extends TeaModel {
     public String metaInfo;
 
     /**
-     * <p>The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.</p>
+     * <p>The Indonesian phone number. The format must be verified (starting with +62, followed by 9 to 11 digits). This field takes effect only when Authorize is set to T.</p>
      * <blockquote>
      * <ul>
      * <li>This field is required only when the Indonesian data source is enabled.</li>
@@ -401,9 +391,9 @@ public class InitializeRequest extends TeaModel {
     public String mobile;
 
     /**
-     * <p>The type of liveness detection to be performed. Valid values:</p>
+     * <p>The type of liveness detection to perform. Valid values:</p>
      * <ul>
-     * <li><p><strong>LIVENESS</strong>: Blink liveness detection. This is the default value.</p>
+     * <li><p><strong>LIVENESS</strong> (default): Blink liveness detection.</p>
      * </li>
      * <li><p><strong>PHOTINUS_LIVENESS</strong>: Dual detection of blink liveness and photinus liveness.</p>
      * </li>
@@ -425,7 +415,7 @@ public class InitializeRequest extends TeaModel {
      * <p>Specifies whether to intercept when multiple faces are detected on the client. Valid values:</p>
      * <ul>
      * <li>Y: Intercept. The client prompts the user to scan their face again.</li>
-     * <li>N: Do not intercept. This is the default value. The largest face in the scanning screen is sent to the server for security detection.</li>
+     * <li>N (default): Do not intercept. The largest face in the scanning frame is sent to the server for security detection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -435,7 +425,7 @@ public class InitializeRequest extends TeaModel {
     public String needMultiFaceCheck;
 
     /**
-     * <p>Specifies whether to enable OCR. This parameter is applicable to IDV products.</p>
+     * <p>Specifies whether to enable OCR. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -446,7 +436,7 @@ public class InitializeRequest extends TeaModel {
     /**
      * <p>Specifies whether to return additional standardized format fields for OCR recognition. Valid values:</p>
      * <ul>
-     * <li><p>0: No. This is the default value.</p>
+     * <li><p>0: No (default).</p>
      * </li>
      * <li><p>1: Yes.</p>
      * </li>
@@ -459,15 +449,15 @@ public class InitializeRequest extends TeaModel {
     public String ocrValueStandard;
 
     /**
-     * <p>The configuration of the pages to be captured. Separate multiple pages with commas (,). Valid values:</p>
+     * <p>The capture page configuration. Separate multiple pages with commas. Valid values:</p>
      * <ul>
-     * <li><p><strong>01</strong>: The portrait side of the identity document.</p>
+     * <li><p><strong>01</strong>: The portrait side of the document.</p>
      * </li>
-     * <li><p><strong>01,02</strong>: The portrait side and the back side of the identity document.</p>
+     * <li><p><strong>01,02</strong>: The portrait side and the back side of the document.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>When this value is set to 01,02, only Chinese ID cards and Vietnamese ID cards are supported.</p>
+     * <p>When this value is set to 01,02, only Chinese ID cards and Vietnamese ID cards are currently supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -479,15 +469,15 @@ public class InitializeRequest extends TeaModel {
     /**
      * <p>Specifies whether to allow degraded processing when compatibility issues occur during mobile H5 authentication. Valid values:</p>
      * <ul>
-     * <li><p><strong>url</strong>: Degradation supported. This is the default value. The page displays the authentication URL, and the user can copy the URL to open it or switch browsers to continue the authentication flow.</p>
+     * <li><p><strong>url</strong> (default): Degradation is supported. The page displays the authentication URL. Users can copy the URL to open it or switch browsers to continue authentication.</p>
      * </li>
-     * <li><p><strong>keep</strong>: Degradation not supported. The error cause is directly returned, and the authentication flow ends.</p>
+     * <li><p><strong>keep</strong>: Degradation is not supported. The system directly returns the error cause and ends the authentication flow.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
      * <li>This switch is not supported on the PC client.</li>
-     * <li>If the business application scenario is to complete authentication in a web page embedded in an app, we recommend that you set this parameter to keep to disable URL degradation.</li>
+     * <li>If the business scenario uses an embedded web page in an app for authentication, set this parameter to keep to disable URL degradation.</li>
      * </ul>
      * </blockquote>
      * 
@@ -510,10 +500,10 @@ public class InitializeRequest extends TeaModel {
     public String productCode;
 
     /**
-     * <p>The sequence of document and face verification. Valid values:</p>
+     * <p>The sequence orchestration for document and face verification. Valid values:</p>
      * <ul>
-     * <li>DOC_FACE: Document first, then face. This is the default value.</li>
-     * <li>FACE_DOC: Face first, then document.</li>
+     * <li>DOC_FACE (default)</li>
+     * <li>FACE_DOC</li>
      * </ul>
      * <p>Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.</p>
      * 
@@ -542,7 +532,7 @@ public class InitializeRequest extends TeaModel {
     public String returnUrl;
 
     /**
-     * <p>Specifies whether to save the face photo.</p>
+     * <p>Specifies whether to save the face picture.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -551,7 +541,7 @@ public class InitializeRequest extends TeaModel {
     public String saveFacePicture;
 
     /**
-     * <p>The scene code. This parameter is applicable to IDV products.</p>
+     * <p>The scenario code. This parameter is an input parameter for IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>123****123</p>
@@ -562,8 +552,8 @@ public class InitializeRequest extends TeaModel {
     /**
      * <p>The pattern that represents different security levels of the authentication flow. Valid values:</p>
      * <ul>
-     * <li>01: Normal pattern. This is the default value.</li>
-     * <li>02: safe mode. This is a relatively strict pattern and is active in high-risk scenarios. This parameter is applicable to IDV products.</li>
+     * <li>01: Normal pattern (default).</li>
+     * <li>02: safe mode. A relatively strict pattern that is active in high-risk scenarios. This parameter is an input parameter for IDV products.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -575,7 +565,7 @@ public class InitializeRequest extends TeaModel {
     /**
      * <p>Specifies whether to display the album upload entry during the document OCR recognition phase. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: Display. This is the default value.</p>
+     * <li><p><strong>1</strong>: Display (default).</p>
      * </li>
      * <li><p><strong>0</strong>: Do not display.</p>
      * </li>
@@ -590,7 +580,7 @@ public class InitializeRequest extends TeaModel {
     /**
      * <p>Specifies whether to display the guide page. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: Display. This is the default value.</p>
+     * <li><p><strong>1</strong>: Display (default).</p>
      * </li>
      * <li><p><strong>0</strong>: Do not display.</p>
      * </li>
@@ -605,7 +595,7 @@ public class InitializeRequest extends TeaModel {
     /**
      * <p>Specifies whether to display the recognition result page during the document OCR recognition phase. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: Display. This is the default value.</p>
+     * <li><p><strong>1</strong>: Display (default).</p>
      * </li>
      * <li><p><strong>0</strong>: Do not display.</p>
      * </li>
@@ -618,7 +608,7 @@ public class InitializeRequest extends TeaModel {
     public String showOcrResult;
 
     /**
-     * <p>The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template and pass it through this parameter. For more information, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60">Customize IDV UI styles</a>.</p>
+     * <p>The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it through this API. For more information, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60">Customize IDV UI styles</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -632,7 +622,7 @@ public class InitializeRequest extends TeaModel {
     public String styleConfig;
 
     /**
-     * <p>The Base64-encoded string of the portrait photo.</p>
+     * <p>The Base64-encoded portrait photo.</p>
      * 
      * <strong>example:</strong>
      * <p>base64</p>
@@ -650,7 +640,10 @@ public class InitializeRequest extends TeaModel {
     public String targetFacePictureUrl;
 
     /**
-     * <p>The custom action pool configuration for liveness detection. This parameter is required when Model is set to TEMPLATE. Configuration rules: Separate multiple action codes with commas (,). Best Practices: Include at least one frontal face action (such as blinking), and the total number of actions should not exceed 3. Action code lookup table:</p>
+     * <p>The custom action pool configuration for liveness detection.
+     * This parameter is required when Model is set to TEMPLATE.
+     * Configuration rules: Separate multiple action codes with commas. Best Practices: Include at least one frontal face action (such as blinking), and keep the total number of actions to a maximum of 3.
+     * Action code lookup table:</p>
      * <ul>
      * <li>Blink: 01</li>
      * <li>Open Mouth: 02</li>
@@ -668,7 +661,7 @@ public class InitializeRequest extends TeaModel {
     public String templateConfig;
 
     /**
-     * <p><strong>[Deprecated]</strong> The random mode is no longer recommended, and this field is deprecated.</p>
+     * <p><strong>[Deprecated]</strong> Random mode is no longer recommended. This field is deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -677,7 +670,8 @@ public class InitializeRequest extends TeaModel {
     public String templateRanCount;
 
     /**
-     * <p>The execution sequence of liveness detection actions in TemplateConfig. This parameter is required when Model is set to TEMPLATE. Valid values:</p>
+     * <p>The execution sequence of liveness detection actions in TemplateConfig.
+     * This parameter is required when Model is set to TEMPLATE.</p>
      * <ul>
      * <li>Seq: Execute from left to right in the sequence configured in TemplateConfig.</li>
      * </ul>
@@ -689,11 +683,7 @@ public class InitializeRequest extends TeaModel {
     public String templateType;
 
     /**
-     * <p>Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values:</p>
-     * <ul>
-     * <li>Y: Overwrite.</li>
-     * <li>N: Do not overwrite and return that the UserId already exists.</li>
-     * </ul>
+     * <p>Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values: Y: Overwrite. N: Do not overwrite and return that the UserId already exists.</p>
      * 
      * <strong>example:</strong>
      * <p>N</p>

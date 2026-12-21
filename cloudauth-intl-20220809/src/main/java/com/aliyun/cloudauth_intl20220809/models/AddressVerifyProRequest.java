@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class AddressVerifyProRequest extends TeaModel {
     /**
+     * <p>The list of allowed countries and regions. Only PHL (Philippines) is supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>PHL</p>
      */
@@ -12,6 +14,8 @@ public class AddressVerifyProRequest extends TeaModel {
     public String allowedCountry;
 
     /**
+     * <p>The device token collected by the client SDK.</p>
+     * 
      * <strong>example:</strong>
      * <p>Tk9SSUQuMS*****************ZDNmNWY5NzQxOW1o</p>
      */
@@ -19,6 +23,8 @@ public class AddressVerifyProRequest extends TeaModel {
     public String deviceToken;
 
     /**
+     * <p>The product solution to be integrated. Valid values: ADD_VERIFY_PRO.</p>
+     * 
      * <strong>example:</strong>
      * <p>ADD_VERIFY_PRO</p>
      */

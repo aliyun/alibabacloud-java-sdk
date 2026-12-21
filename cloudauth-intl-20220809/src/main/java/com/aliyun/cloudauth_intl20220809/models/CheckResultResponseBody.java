@@ -79,7 +79,7 @@ public class CheckResultResponseBody extends TeaModel {
          * <p>The authentication result.</p>
          * 
          * <strong>example:</strong>
-         * <p>**</p>
+         * <p>Y</p>
          */
         @NameInMap("EkycResult")
         public String ekycResult;
@@ -88,7 +88,7 @@ public class CheckResultResponseBody extends TeaModel {
          * <p>The extended basic information.</p>
          * 
          * <strong>example:</strong>
-         * <p>**</p>
+         * <p>{&quot;certNo&quot;:&quot;610112******<strong>0012&quot;,&quot;certName&quot;:&quot;zhang</strong>&quot;}</p>
          */
         @NameInMap("ExtBasicInfo")
         public String extBasicInfo;
@@ -124,7 +124,7 @@ public class CheckResultResponseBody extends TeaModel {
          * <p>The risk information.</p>
          * 
          * <strong>example:</strong>
-         * <p>**</p>
+         * <p>{&quot;ekycResultRisk&quot;:&quot;NoRisk&quot;}</p>
          */
         @NameInMap("ExtRiskInfo")
         public String extRiskInfo;
@@ -132,8 +132,8 @@ public class CheckResultResponseBody extends TeaModel {
         /**
          * <p>The detailed verification results of the data source. The following descriptions use the Indonesian data source as an example:</p>
          * <ul>
-         * <li><strong>govId, fullName, dob</strong>: A comparison score of 1.0 indicates an exact match with the official data source information. A score lower than 1.0 indicates a mismatch. </li>
-         * <li><strong>selfiePhoto</strong>: A comparison score greater than 0.8 indicates a match with the official data source information. A score lower than or equal to 0.8 indicates a mismatch. </li>
+         * <li><strong>govId, fullName, and dob</strong>: A comparison score of 1.0 indicates that the information is completely consistent with the official data source. A score lower than 1.0 indicates inconsistency. </li>
+         * <li><strong>selfiePhoto</strong>: A comparison score greater than 0.8 indicates that the information is consistent with the official data source. A score lower than or equal to 0.8 indicates inconsistency. </li>
          * <li><strong>liveness</strong>: A score higher than 0.95 indicates a liveness detection risk. </li>
          * <li><strong>imgManipulationScore</strong>: A score higher than 0.95 indicates an image tampering risk.</li>
          * </ul>
@@ -152,7 +152,7 @@ public class CheckResultResponseBody extends TeaModel {
         public String extSourceInfo;
 
         /**
-         * <p>Specifies whether the authentication is passed. Valid values:</p>
+         * <p>Specifies whether the authentication passed. Valid values:</p>
          * <ul>
          * <li>Y: Passed.</li>
          * <li>N: Not passed.</li>

@@ -32,7 +32,7 @@ public class DeepfakeDetectIntlResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned result information.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("ResultObject")
     public DeepfakeDetectIntlResponseBodyResultObject resultObject;
@@ -91,6 +91,14 @@ public class DeepfakeDetectIntlResponseBody extends TeaModel {
 
         /**
          * <p>The map of risk scores.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *  &quot;SuspectPSFace&quot;: &quot;0.9796&quot;,
+         *  &quot;SuspectRemake&quot;: &quot;0.0000&quot;,
+         *  &quot;SuspectDeepForgery&quot;: &quot;0.9500&quot;,
+         *  &quot;SuspectAIGCFace&quot;: &quot;0.0001&quot;
+         *  }</p>
          */
         @NameInMap("RiskScore")
         public java.util.Map<String, String> riskScore;
@@ -102,7 +110,7 @@ public class DeepfakeDetectIntlResponseBody extends TeaModel {
          * <li><strong>SuspectPSFace</strong>: Suspected synthetic attack.  </li>
          * <li><strong>SuspectWarterMark</strong>: Suspected watermark.  </li>
          * <li><strong>SuspectTemple</strong>: Suspected template attack.  </li>
-         * <li><strong>SuspectAIGCFace</strong>: Suspected AIGC-generated face.  </li>
+         * <li><strong>SuspectAIGCFace</strong>: Suspected AI-generated face.  </li>
          * <li><strong>SuspectRemake</strong>: Suspected recaptured face.</li>
          * </ul>
          * 
@@ -112,6 +120,12 @@ public class DeepfakeDetectIntlResponseBody extends TeaModel {
         @NameInMap("RiskTag")
         public String riskTag;
 
+        /**
+         * <p>The unique identifier of the authentication request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hksb7ba1b28130d24e015d69********</p>
+         */
         @NameInMap("TransactionId")
         public String transactionId;
 

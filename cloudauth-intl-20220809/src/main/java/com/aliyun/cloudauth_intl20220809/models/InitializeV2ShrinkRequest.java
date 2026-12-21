@@ -19,7 +19,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String appQualityCheck;
 
     /**
-     * <p>Specifies whether to enable authoritative identity verification. This feature currently applies only to second-generation ID cards in the Chinese mainland. This parameter is applicable to IDV products.</p>
+     * <p>Specifies whether to enable authoritative identity verification. Currently, this feature applies only to the second-generation identity cards of the Chinese mainland. This parameter is applicable to IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>T</p>
@@ -28,7 +28,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String authorize;
 
     /**
-     * <p>The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to collect based on the specific document type code. For documents that are not configured, only the front side is collected.</p>
+     * <p>The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to be captured based on the specific document type code. For documents that are not configured, only the front side is captured.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;BRA01001&quot;:&quot;01&quot;,&quot;BRA01002&quot;:&quot;01,02&quot;}</p>
@@ -55,7 +55,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String callbackToken;
 
     /**
-     * <p>The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls this URL and automatically appends the transactionId, passed, and subcode fields.</p>
+     * <p>The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically appends the transactionId, passed, and subcode fields.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://www.aliyun.com?callbackToken=1000004826&transactionId=shaxxxx&passed=Y&subCode=200">https://www.aliyun.com?callbackToken=1000004826&amp;transactionId=shaxxxx&amp;passed=Y&amp;subCode=200</a></p>
@@ -86,7 +86,8 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String crop;
 
     /**
-     * <p>The date of birth on the document, in the YYMMDD format (6 digits). This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
+     * <p>The date of birth on the document, in the YYMMDD format (6 digits).</p>
+     * <p>This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>900101</p>
@@ -95,7 +96,8 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String dateOfBirth;
 
     /**
-     * <p>The expiration date on the document, in the YYMMDD format (6 digits). This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
+     * <p>The expiration date on the document, in the YYMMDD format (6 digits).</p>
+     * <p>This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>301231</p>
@@ -122,7 +124,10 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String docNo;
 
     /**
-     * <p>The custom configuration passed by the customer to specify whether to collect more pages.</p>
+     * <p>The custom configuration passed by the customer to specify whether to capture more pages.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;OCR_ID_BACK&quot;]</p>
      */
     @NameInMap("DocPageConfig")
     public String docPageConfigShrink;
@@ -141,12 +146,12 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String docScanMode;
 
     /**
-     * <p>The document type. </p>
+     * <p>The type of the identity document.</p>
      * <blockquote>
-     * <p>For the eKYC_PRO and ID_OCR_MAX editions, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr">https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr</a></p>
+     * <p>For the eKYC_PRO and ID_OCR_MAX solutions, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr">https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr</a></p>
      * </blockquote>
      * <blockquote>
-     * <p>For the ID_OCR, eKYC, and eYKC_MIN editions, see the document type list in the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7">https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7</a></p>
+     * <p>For the ID_OCR, eKYC, and eYKC_MIN solutions, see the identity document type list in the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7">https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7</a></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -160,11 +165,11 @@ public class InitializeV2ShrinkRequest extends TeaModel {
      * <ul>
      * <li><p>N: No. This is the default value.</p>
      * </li>
-     * <li><p>Y: Yes. During the authentication process, a video of the user&quot;s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.</p>
+     * <li><p>Y: Yes. During the authentication process, a video of the user&quot;s face scanning process (a 1- to 2-second video file) is captured and returned by using the query operation.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.</p>
+     * <p>Note: Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -174,18 +179,17 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String docVideo;
 
     /**
-     * <p>The document number. This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
+     * <p>The document number.</p>
+     * <p>This parameter is required when <strong>MRTDInput</strong> is set to <strong>2</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>610112**********0012</p>
      */
     @NameInMap("DocumentNumber")
     public String documentNumber;
 
     /**
-     * <p>Specifies whether the recognition result page is editable during the document OCR stage. Valid values:</p>
+     * <p>Specifies whether the recognition result page can be edited during the document OCR phase. Valid values:</p>
      * <ul>
      * <li><p><strong>0</strong>: Not editable.</p>
      * </li>
@@ -222,7 +226,11 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String experienceCode;
 
     /**
-     * <p>Specifies whether to return additional face attribute information. Valid values: N: Do not return. This is the default value. Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.</p>
+     * <p>Specifies whether to return additional face attribute information. Valid values:</p>
+     * <ul>
+     * <li>N: Do not return. This is the default value.</li>
+     * <li>Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>N</p>
@@ -231,7 +239,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String faceAttributeCheck;
 
     /**
-     * <p>The face databases for comparison.</p>
+     * <p>The face libraries to be compared.</p>
      * 
      * <strong>example:</strong>
      * <p>0e0c34a77f</p>
@@ -240,7 +248,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String faceGroupCodes;
 
     /**
-     * <p>The Base64-encoded string of the photo. If you choose to pass the face photo by using FacePictureBase64, check the photo size and do not pass an excessively large photo.</p>
+     * <p>The Base64-encoded string of the photo. If you choose to pass the face photo by using the FacePictureBase64 parameter, check the photo size and do not pass an excessively large photo.</p>
      * 
      * <strong>example:</strong>
      * <p>Base64</p>
@@ -258,7 +266,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String facePictureFile;
 
     /**
-     * <p>The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+     * <p>The URL of the face photo. The URL must be an HTTP or HTTPS link accessible over the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://digital-face-prod8.oss-cn-hangzhou.aliyuncs.com/1669520556530-expo/default/face/20221127114236530_w3kx2e6t.jpg">https://digital-face-prod8.oss-cn-hangzhou.aliyuncs.com/1669520556530-expo/default/face/20221127114236530_w3kx2e6t.jpg</a></p>
@@ -267,7 +275,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String facePictureUrl;
 
     /**
-     * <p>The face database for registration.</p>
+     * <p>The face library used for registration.</p>
      * 
      * <strong>example:</strong>
      * <p>0e0c34a77f</p>
@@ -318,10 +326,10 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String idThreshold;
 
     /**
-     * <p>The forced centering configuration. Specifies whether to intercept the request when an off-center face is detected on the terminal. Valid values:</p>
+     * <p>The forced centering configuration. Specifies whether to intercept the request when the terminal detects an off-center face. Valid values:</p>
      * <ul>
      * <li>Y: Intercept. The client prompts the user to scan their face again.</li>
-     * <li>N: Do not intercept. This is the default value. The system extracts the largest face from the face scanning screen and sends it to the server for security detection.</li>
+     * <li>N: Do not intercept. The system extracts the largest face from the face scanning screen and sends it to the server for security detection. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -340,7 +348,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String languageConfig;
 
     /**
-     * <p>The input source of the MRTD verification parameter. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:</p>
+     * <p>The input source of the Machine Readable Travel Document (MRTD) verification parameters. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:</p>
      * <ul>
      * <li><p><strong>0</strong>: User input.</p>
      * </li>
@@ -357,7 +365,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String MRTDInput;
 
     /**
-     * <p>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.</p>
+     * <p>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can contain letters and digits, and must be up to 32 characters in length. Make sure that the value is unique.</p>
      * 
      * <strong>example:</strong>
      * <p>e0c34a***353888</p>
@@ -384,7 +392,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String metaInfo;
 
     /**
-     * <p>The Indonesian phone number. The format must be verified. It must start with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.</p>
+     * <p>The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.</p>
      * <blockquote>
      * <ul>
      * <li>This field is required only when the Indonesian data source is enabled.</li>
@@ -398,17 +406,17 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String mobile;
 
     /**
-     * <p>The type of liveness detection to perform. Valid values:</p>
+     * <p>The type of liveness detection to be performed. Valid values:</p>
      * <ul>
-     * <li><p><strong>LIVENESS</strong>: Liveness detection based on blinking. This is the default value.</p>
+     * <li><p><strong>LIVENESS</strong>: Liveness detection based on blinking actions. This is the default value.</p>
      * </li>
-     * <li><p><strong>PHOTINUS_LIVENESS</strong>: Dual liveness detection based on blinking and photinus.</p>
+     * <li><p><strong>PHOTINUS_LIVENESS</strong>: Dual liveness detection based on blinking actions and photinus liveness.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>For supported SDK versions, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/sdk-publishing-record?spm=a2c63.p38356.0.i99">SDK release notes</a>.</li>
-     * <li>Dual liveness detection based on photinus is not supported on PCs.</li>
+     * <li>For the supported SDK versions for integration, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/sdk-publishing-record?spm=a2c63.p38356.0.i99">SDK release notes</a>.</li>
+     * <li>Dual photinus liveness detection is not supported on the PC client.</li>
      * </ul>
      * </blockquote>
      * 
@@ -419,10 +427,10 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String model;
 
     /**
-     * <p>Specifies whether to intercept the request when multiple faces are detected on the terminal. Valid values:</p>
+     * <p>Specifies whether to intercept the request when the terminal detects multiple faces. Valid values:</p>
      * <ul>
      * <li>Y: Intercept. The client prompts the user to scan their face again.</li>
-     * <li>N: Do not intercept. This is the default value. The system extracts the largest face from the face scanning screen and sends it to the server for security detection.</li>
+     * <li>N: Do not intercept. The system extracts the largest face from the face scanning screen and sends it to the server for security detection. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -432,7 +440,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String needMultiFaceCheck;
 
     /**
-     * <p>Specifies whether to enable OCR. This parameter is applicable to IDV products.</p>
+     * <p>Specifies whether to enable optical character recognition (OCR). This parameter is applicable to IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -441,11 +449,9 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String ocr;
 
     /**
-     * <p>Specifies whether to return additional standardized OCR recognition fields. Valid values:</p>
-     * <ul>
-     * <li>0: No. This is the default value.</li>
-     * <li>1: Yes.</li>
-     * </ul>
+     * <p>Specifies whether to return additional standardized format fields for OCR recognition. Valid values:</p>
+     * <p>0: No. This is the default value.</p>
+     * <p>1: Yes.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -454,15 +460,15 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String ocrValueStandard;
 
     /**
-     * <p>The configuration of the pages to collect. Separate multiple pages with commas (,). Valid values:</p>
+     * <p>The configuration of the pages to be captured. Separate multiple pages with commas (,). Valid values:</p>
      * <ul>
-     * <li><p><strong>01</strong>: The portrait side of the document.</p>
+     * <li><p><strong>01</strong>: The portrait side of the identity document.</p>
      * </li>
-     * <li><p><strong>01,02</strong>: The portrait and back sides of the document.</p>
+     * <li><p><strong>01,02</strong>: The portrait side and the back side of the identity document.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you set this parameter to 01,02, only Chinese ID cards and Vietnamese ID cards are supported.</p>
+     * <p>Note: When this value is set to 01,02, only Chinese and Vietnamese identity cards are currently supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -474,15 +480,15 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to allow degraded processing when compatibility issues occur during mobile H5 authentication. Valid values:</p>
      * <ul>
-     * <li><p><strong>url</strong>: Allow degradation. This is the default value. The page displays the authentication URL, and the user can copy the URL to open it or switch browsers to continue the authentication.</p>
+     * <li><p><strong>url</strong>: Degradation is supported. The page displays the authentication URL, and the user can copy the URL to open it or switch to another browser to continue the authentication. This is the default value.</p>
      * </li>
-     * <li><p><strong>keep</strong>: Do not allow degradation. The system directly returns the error cause and ends the authentication process.</p>
+     * <li><p><strong>keep</strong>: Degradation is not supported. The system directly returns the error cause and ends the authentication flow.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This switch is not supported on PCs.</li>
-     * <li>If the business scenario involves completing authentication in an embedded web page within an app, we recommend that you set this parameter to keep to disable URL degradation.</li>
+     * <li>This switch is not supported on the PC client.</li>
+     * <li>If your business scenario uses an in-app web page for authentication, we recommend setting this parameter to keep to prevent URL degradation.</li>
      * </ul>
      * </blockquote>
      * 
@@ -493,9 +499,9 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String procedurePriority;
 
     /**
-     * <p>The product edition to integrate. </p>
+     * <p>The product solution to be integrated.</p>
      * <blockquote>
-     * <p>Note: For more information, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1">https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1</a></p>
+     * <p>Note For more information, see the official documentation: <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1">https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1</a></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -510,9 +516,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
      * <li>DOC_FACE: Document verification followed by face verification. This is the default value.</li>
      * <li>FACE_DOC: Face verification followed by document verification.</li>
      * </ul>
-     * <blockquote>
      * <p>Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.</p>
-     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>DOC_FACE</p>
@@ -521,7 +525,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String productFlow;
 
     /**
-     * <p>The number of duplicate faces returned.</p>
+     * <p>The number of duplicate faces to be returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -558,10 +562,8 @@ public class InitializeV2ShrinkRequest extends TeaModel {
 
     /**
      * <p>The pattern that represents different security levels of the authentication flow. Valid values:</p>
-     * <ul>
-     * <li>01: Normal pattern. This is the default value.</li>
-     * <li>02: safe mode. This is a relatively strict pattern that is active in high-risk scenarios. This parameter is applicable to IDV products.</li>
-     * </ul>
+     * <p>01: Normal pattern. This is the default value.
+     * 02: safe mode. This is a relatively strict pattern and is active in high-risk scenarios. This parameter is applicable to IDV products.</p>
      * 
      * <strong>example:</strong>
      * <p>01</p>
@@ -570,7 +572,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String securityLevel;
 
     /**
-     * <p>Specifies whether to display the album upload entry during the document OCR stage. Valid values:</p>
+     * <p>Specifies whether to display the album upload entry during the document OCR phase. Valid values:</p>
      * <ul>
      * <li><p><strong>1</strong>: Display. This is the default value.</p>
      * </li>
@@ -600,7 +602,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String showGuidePage;
 
     /**
-     * <p>Specifies whether to display the recognition result page during the document OCR stage. Valid values:</p>
+     * <p>Specifies whether to display the recognition result page during the document OCR phase. Valid values:</p>
      * <ul>
      * <li><p><strong>1</strong>: Display. This is the default value.</p>
      * </li>
@@ -615,7 +617,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String showOcrResult;
 
     /**
-     * <p>The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it through this operation. For more information, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60">Customize IDV UI styles</a>.</p>
+     * <p>The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it by using this operation. For more information, see <a href="https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60">Customize IDV UI styles</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -638,7 +640,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String targetFacePicture;
 
     /**
-     * <p>The file stream of the base face image.</p>
+     * <p>The file stream of the face photo in the base library.</p>
      * 
      * <strong>example:</strong>
      * <p>InputStream</p>
@@ -647,7 +649,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String targetFacePictureFile;
 
     /**
-     * <p>The URL of the portrait photo. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+     * <p>The URL of the portrait photo. The URL must be an HTTP or HTTPS link accessible over the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://www.xxxxx.com/1.jpg">https://www.xxxxx.com/1.jpg</a></p>
@@ -658,7 +660,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     /**
      * <p>The custom action pool configuration for liveness detection. This parameter is required when Model is set to TEMPLATE.
      * Configuration rules: Separate multiple action codes with commas (,). Best Practices: We recommend that you include at least one frontal face action (such as blinking) and keep the total number of actions to a maximum of 3.
-     * Action code lookup table:</p>
+     * Action lookup table:</p>
      * <ul>
      * <li>Blink: 01</li>
      * <li>Open Mouth: 02</li>
@@ -676,7 +678,7 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String templateConfig;
 
     /**
-     * <p><strong>[Deprecated]</strong> The random mode is no longer recommended. This field is deprecated.</p>
+     * <p><strong>[Deprecated]</strong> The random mode is no longer recommended, and this field is deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -697,7 +699,11 @@ public class InitializeV2ShrinkRequest extends TeaModel {
     public String templateType;
 
     /**
-     * <p>Specifies whether to overwrite the existing face with the current face if MerchantUserId already exists during automatic registration. Valid values: Y: Overwrite. N: Do not overwrite and return a message indicating that the UserId already exists.</p>
+     * <p>Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values:</p>
+     * <ul>
+     * <li>Y: Overwrite.</li>
+     * <li>N: Do not overwrite, and return a message indicating that the UserId already exists.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>N</p>

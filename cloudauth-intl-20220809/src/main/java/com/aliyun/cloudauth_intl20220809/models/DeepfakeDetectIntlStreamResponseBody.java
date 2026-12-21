@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeepfakeDetectIntlStreamResponseBody extends TeaModel {
     /**
-     * <p>The return code.</p>
+     * <p>The response code.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -14,7 +14,7 @@ public class DeepfakeDetectIntlStreamResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class DeepfakeDetectIntlStreamResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result information.</p>
+     * <p>The returned result information.</p>
      */
     @NameInMap("ResultObject")
     public DeepfakeDetectIntlStreamResponseBodyResultObject resultObject;
@@ -91,12 +91,20 @@ public class DeepfakeDetectIntlStreamResponseBody extends TeaModel {
 
         /**
          * <p>The risk score map.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *  &quot;SuspectPSFace&quot;: &quot;0.9796&quot;,
+         *  &quot;SuspectRemake&quot;: &quot;0.0000&quot;,
+         *  &quot;SuspectDeepForgery&quot;: &quot;0.9500&quot;,
+         *  &quot;SuspectAIGCFace&quot;: &quot;0.0001&quot;
+         *  }</p>
          */
         @NameInMap("RiskScore")
         public java.util.Map<String, String> riskScore;
 
         /**
-         * <p>The risk tags. Multiple tags are separated by commas (,). Valid values:</p>
+         * <p>The risk tags. Multiple tags are separated by commas (,), including:</p>
          * <ul>
          * <li>SuspectDeepForgery: suspected deepfake.</li>
          * <li>SuspectPSFace: suspected synthetic attack.</li>

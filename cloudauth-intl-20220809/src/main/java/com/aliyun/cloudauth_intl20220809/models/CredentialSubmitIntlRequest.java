@@ -9,16 +9,16 @@ public class CredentialSubmitIntlRequest extends TeaModel {
      * 
      * <strong>example:</strong>
      * <p>{
-     *     &quot;address_rule&quot;: &quot;Includes Adrress Hangzhou***&quot;,
-     *     &quot;name_rule&quot;: &quot;Includes Name  Zhang*&quot;,
-     *     &quot;date_of_issue_rule&quot;: &quot;Whthin 2026.05.20&quot;
+     *     &quot;address_rule&quot;: &quot;Includes Address Hangzhou***&quot;,
+     *     &quot;name_rule&quot;: &quot;Includes Name Zhang*&quot;,
+     *     &quot;date_of_issue_rule&quot;: &quot;Within 2026.05.20&quot;
      * }</p>
      */
     @NameInMap("CheckRuleConfig")
     public String checkRuleConfig;
 
     /**
-     * <p>The Base64-encoded image. If you choose this method to upload the image, check the image size and do not upload an excessively large image.</p>
+     * <p>The Base64-encoded image. If you choose to pass the photo in this way, check the photo size and do not pass an excessively large photo.</p>
      * 
      * <strong>example:</strong>
      * <p>base64</p>
@@ -27,7 +27,7 @@ public class CredentialSubmitIntlRequest extends TeaModel {
     public String credentialOcrPictureBase64;
 
     /**
-     * <p>The image URL, which must be a publicly accessible HTTP or HTTPS link.</p>
+     * <p>The image URL, which must be an HTTP or HTTPS link accessible over the Internet.</p>
      * 
      * <strong>example:</strong>
      * <p>https://***</p>
@@ -78,7 +78,11 @@ public class CredentialSubmitIntlRequest extends TeaModel {
     public String fraudCheck;
 
     /**
-     * <p>Specifies whether to enable quality detection. Valid values: Y: Enabled. N: Disabled.</p>
+     * <p>Specifies whether to enable quality check. Valid values:</p>
+     * <ul>
+     * <li>Y: Enabled.</li>
+     * <li>N: Disabled.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Y</p>
@@ -87,7 +91,7 @@ public class CredentialSubmitIntlRequest extends TeaModel {
     public String idQuality;
 
     /**
-     * <p>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The identifier can be up to 32 characters in length and can contain letters and digits. Make sure that the identifier is unique.</p>
+     * <p>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -110,7 +114,11 @@ public class CredentialSubmitIntlRequest extends TeaModel {
     public String ocrArea;
 
     /**
-     * <p>Specifies whether to enable translation. Valid values: 0: Disabled. 1: Enabled.</p>
+     * <p>Specifies whether to enable translation. Valid values:</p>
+     * <ul>
+     * <li>0: Disabled.</li>
+     * <li>1: Enabled.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -119,7 +127,11 @@ public class CredentialSubmitIntlRequest extends TeaModel {
     public String ocrTranslation;
 
     /**
-     * <p>Specifies whether to enable OCR result standardization. Valid values: 0: Disabled. 1: Enabled.</p>
+     * <p>Specifies whether to enable OCR result standardization. Valid values:</p>
+     * <ul>
+     * <li>0: Disabled.</li>
+     * <li>1: Enabled.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -138,7 +150,7 @@ public class CredentialSubmitIntlRequest extends TeaModel {
     public String productCode;
 
     /**
-     * <p>The custom authentication scene ID, which is used to query related records in the console. The ID can be up to 10 characters in length and can contain letters, digits, and underscores (_).</p>
+     * <p>The custom authentication scene ID, which is used to query related records by entering this scene ID in the console. The value can be up to 10 characters in length and can contain letters, digits, and underscores.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

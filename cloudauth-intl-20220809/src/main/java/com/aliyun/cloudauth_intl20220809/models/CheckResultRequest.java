@@ -8,7 +8,7 @@ public class CheckResultRequest extends TeaModel {
      * <p>The additional information to return.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>{&quot;extInfo&quot;:&quot;****&quot;}</p>
      */
     @NameInMap("ExtraImageControlList")
     public String extraImageControlList;
@@ -27,7 +27,7 @@ public class CheckResultRequest extends TeaModel {
     public String isReturnImage;
 
     /**
-     * <p>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the identifier is unique.</p>
+     * <p>The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.</p>
      * 
      * <strong>example:</strong>
      * <p>djs20d***9-dsskc</p>

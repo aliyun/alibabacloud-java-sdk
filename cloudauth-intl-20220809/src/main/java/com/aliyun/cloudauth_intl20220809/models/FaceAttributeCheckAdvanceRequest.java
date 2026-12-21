@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FaceAttributeCheckAdvanceRequest extends TeaModel {
     /**
-     * <p>The custom user ID or another identifier that identifies a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.</p>
+     * <p>The custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, for example, by hashing the value.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -14,7 +14,7 @@ public class FaceAttributeCheckAdvanceRequest extends TeaModel {
     public String merchantUserId;
 
     /**
-     * <p>The Base64-encoded image. If you pass the face image by using Base64 encoding, check the image size and do not pass oversized images.</p>
+     * <p>The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload an excessively large image.</p>
      * 
      * <strong>example:</strong>
      * <p>base64</p>
@@ -23,7 +23,7 @@ public class FaceAttributeCheckAdvanceRequest extends TeaModel {
     public String sourceFacePicture;
 
     /**
-     * <p>The portrait image, transmitted as a file stream.</p>
+     * <p>The face image transmitted as a file stream.</p>
      * 
      * <strong>example:</strong>
      * <p>InputStream</p>
@@ -32,7 +32,7 @@ public class FaceAttributeCheckAdvanceRequest extends TeaModel {
     public java.io.InputStream sourceFacePictureFileObject;
 
     /**
-     * <p>The URL of the portrait image, which must be an HTTP or HTTPS link accessible over the Internet.</p>
+     * <p>The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
      * 
      * <strong>example:</strong>
      * <p>https://***face1.jpeg</p>

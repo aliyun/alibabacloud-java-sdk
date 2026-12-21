@@ -14,7 +14,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The return result.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("Result")
     public FaceCrossCompareIntlResponseBodyResult result;
@@ -76,7 +76,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
 
     public static class FaceCrossCompareIntlResponseBodyResult extends TeaModel {
         /**
-         * <p>The comparison score between A and B. Valid values: 0 to 1.</p>
+         * <p>The comparison score of A against B. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9999999999999999</p>
@@ -85,7 +85,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
         public Double faceComparisonScoreA2B;
 
         /**
-         * <p>The comparison score between B and C. Valid values: 0 to 1.</p>
+         * <p>The comparison score of B against C. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9999999999999999</p>
@@ -94,7 +94,7 @@ public class FaceCrossCompareIntlResponseBody extends TeaModel {
         public Double faceComparisonScoreB2C;
 
         /**
-         * <p>The comparison score between C and A. Valid values: 0 to 1.</p>
+         * <p>The comparison score of C against A. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9999999999999999</p>

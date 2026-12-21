@@ -14,7 +14,7 @@ public class FaceQualityCheckResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,10 +32,21 @@ public class FaceQualityCheckResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The return result.</p>
+     * <p>The returned result.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;SubCode&quot;: &quot;200&quot;, &quot;ExtFaceInfo&quot;: &quot;***&quot;, &quot;Passed&quot;: &quot;Y&quot;}</p>
+     * <p>{
+     *     &quot;Passed&quot;: &quot;Y&quot;,
+     *     &quot;ExtFaceInfo&quot;: {
+     *       &quot;FaceQualityScore&quot;: 74.39,
+     *       &quot;SharpnessScore&quot;: 79.59,
+     *       &quot;KaOcclusionScore&quot;: 100,
+     *       &quot;OcclusionScore&quot;: 99.99,
+     *       &quot;IlluminationScore&quot;: 79.3
+     *     },
+     *     &quot;SubCode&quot;: &quot;200&quot;,
+     *     &quot;TransactionId&quot;: &quot;shsf35a86887d3c3e9**********&quot;
+     *   }</p>
      */
     @NameInMap("Result")
     public FaceQualityCheckResponseBodyResult result;
@@ -187,7 +198,7 @@ public class FaceQualityCheckResponseBody extends TeaModel {
         public FaceQualityCheckResponseBodyResultExtFaceInfo extFaceInfo;
 
         /**
-         * <p>Indicates whether the verification is passed. Valid values:</p>
+         * <p>Indicates whether the authentication is passed. Valid values:</p>
          * <ul>
          * <li>Y: Passed.</li>
          * <li>N: Failed.</li>
@@ -200,7 +211,7 @@ public class FaceQualityCheckResponseBody extends TeaModel {
         public String passed;
 
         /**
-         * <p>The description of the verification result.</p>
+         * <p>The description of the authentication result.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -209,7 +220,7 @@ public class FaceQualityCheckResponseBody extends TeaModel {
         public String subCode;
 
         /**
-         * <p>The unique identifier of the verification request.</p>
+         * <p>The unique identifier of the authentication request.</p>
          * 
          * <strong>example:</strong>
          * <p>shsf35a86887d3c3e937a2fed304764e</p>

@@ -35,7 +35,18 @@ public class FaceSearchResponseBody extends TeaModel {
      * <p>The returned result.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;SubCode&quot;: &quot;200&quot;, &quot;ExtFaceInfo&quot;: &quot;***&quot;, &quot;Passed&quot;: &quot;Y&quot;}</p>
+     * <p>{
+     *     &quot;Passed&quot;: &quot;Y&quot;,
+     *     &quot;ExtFaceInfo&quot;: {
+     *       &quot;FaceQualityScore&quot;: 74.39,
+     *       &quot;SharpnessScore&quot;: 79.59,
+     *       &quot;KaOcclusionScore&quot;: 100,
+     *       &quot;OcclusionScore&quot;: 99.99,
+     *       &quot;IlluminationScore&quot;: 79.3
+     *     },
+     *     &quot;SubCode&quot;: &quot;200&quot;,
+     *     &quot;TransactionId&quot;: &quot;hksb7ba1b28130d24e015d694361****&quot;
+     *   }</p>
      */
     @NameInMap("Result")
     public FaceSearchResponseBodyResult result;
@@ -173,9 +184,9 @@ public class FaceSearchResponseBody extends TeaModel {
     public static class FaceSearchResponseBodyResult extends TeaModel {
         /**
          * <p>The duplicate face search result. This parameter is returned when a similar face is retrieved.</p>
-         * <p>The following fields are returned:</p>
+         * <p>The returned fields are defined as follows:</p>
          * <ul>
-         * <li>faceGroupCode: the code of the face database to which the similar face belongs.</li>
+         * <li>faceGroupCode: the code of the face library to which the similar face belongs.</li>
          * <li>faceId: the ID of the similar face.</li>
          * <li>merchantUserId: the unique user ID of the similar face.</li>
          * <li>score: the similarity score of the similar face.</li>
@@ -209,10 +220,10 @@ public class FaceSearchResponseBody extends TeaModel {
         public FaceSearchResponseBodyResultExtFaceInfo extFaceInfo;
 
         /**
-         * <p>Indicates whether the authentication is passed. Valid values:</p>
+         * <p>Indicates whether the authentication is passed.</p>
          * <ul>
-         * <li>Y: passed</li>
-         * <li>N: failed</li>
+         * <li>Y: passed.</li>
+         * <li>N: not passed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
