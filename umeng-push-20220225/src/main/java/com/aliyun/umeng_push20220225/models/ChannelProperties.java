@@ -35,6 +35,13 @@ public class ChannelProperties extends TeaModel {
     @NameInMap("oppoChannelId")
     public String oppoChannelId;
 
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;private_msg_template_id&quot;:&quot;oppo_template_id&quot;,&quot;private_title_parameters&quot;:{&quot;city&quot;:&quot;北京&quot;},&quot;private_content_parameters&quot;:{&quot;cityCode&quot;:123,&quot;userName&quot;:&quot;Tome&quot;}}</p>
+     */
+    @NameInMap("oppoMsgTemplate")
+    public java.util.Map<String, ?> oppoMsgTemplate;
+
     @NameInMap("oppoNotifyLevel")
     public String oppoNotifyLevel;
 
@@ -81,6 +88,13 @@ public class ChannelProperties extends TeaModel {
 
     @NameInMap("xiaomiChannelId")
     public String xiaomiChannelId;
+
+    /**
+     * <strong>example:</strong>
+     * <p>{&quot;template_id&quot;:&quot;abc&quot;,&quot;template_param&quot;:{&quot;name&quot;:&quot;lily&quot;}}</p>
+     */
+    @NameInMap("xiaomiExtraProperties")
+    public java.util.Map<String, ?> xiaomiExtraProperties;
 
     public static ChannelProperties build(java.util.Map<String, ?> map) throws Exception {
         ChannelProperties self = new ChannelProperties();
@@ -159,6 +173,14 @@ public class ChannelProperties extends TeaModel {
         return this.oppoChannelId;
     }
 
+    public ChannelProperties setOppoMsgTemplate(java.util.Map<String, ?> oppoMsgTemplate) {
+        this.oppoMsgTemplate = oppoMsgTemplate;
+        return this;
+    }
+    public java.util.Map<String, ?> getOppoMsgTemplate() {
+        return this.oppoMsgTemplate;
+    }
+
     public ChannelProperties setOppoNotifyLevel(String oppoNotifyLevel) {
         this.oppoNotifyLevel = oppoNotifyLevel;
         return this;
@@ -229,6 +251,14 @@ public class ChannelProperties extends TeaModel {
     }
     public String getXiaomiChannelId() {
         return this.xiaomiChannelId;
+    }
+
+    public ChannelProperties setXiaomiExtraProperties(java.util.Map<String, ?> xiaomiExtraProperties) {
+        this.xiaomiExtraProperties = xiaomiExtraProperties;
+        return this;
+    }
+    public java.util.Map<String, ?> getXiaomiExtraProperties() {
+        return this.xiaomiExtraProperties;
     }
 
 }
