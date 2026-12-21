@@ -15,7 +15,7 @@ public class ModifyP2pDesktopEgressModeRequest extends TeaModel {
     public String desktopId;
 
     /**
-     * <p>The P2P single-desktop egress mode. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).</p>
+     * <p>The egress mode for a single P2P desktop. Valid values: DIRECT (direct cloud egress) and BACKFLOW (user backflow).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

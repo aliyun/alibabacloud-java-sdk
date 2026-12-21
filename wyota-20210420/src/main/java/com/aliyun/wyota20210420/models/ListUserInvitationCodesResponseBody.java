@@ -161,6 +161,15 @@ public class ListUserInvitationCodesResponseBody extends TeaModel {
 
     public static class ListUserInvitationCodesResponseBodyData extends TeaModel {
         /**
+         * <p>企业 AD 域名；便捷账号为空。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>corp.example.com</p>
+         */
+        @NameInMap("AdDomain")
+        public String adDomain;
+
+        /**
          * <p>The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.</p>
          * 
          * <strong>example:</strong>
@@ -260,6 +269,15 @@ public class ListUserInvitationCodesResponseBody extends TeaModel {
         public String userName;
 
         /**
+         * <p>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AD</p>
+         */
+        @NameInMap("UserType")
+        public String userType;
+
+        /**
          * <p>The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.</p>
          * 
          * <strong>example:</strong>
@@ -280,6 +298,14 @@ public class ListUserInvitationCodesResponseBody extends TeaModel {
         public static ListUserInvitationCodesResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListUserInvitationCodesResponseBodyData self = new ListUserInvitationCodesResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public ListUserInvitationCodesResponseBodyData setAdDomain(String adDomain) {
+            this.adDomain = adDomain;
+            return this;
+        }
+        public String getAdDomain() {
+            return this.adDomain;
         }
 
         public ListUserInvitationCodesResponseBodyData setBindTime(String bindTime) {
@@ -368,6 +394,14 @@ public class ListUserInvitationCodesResponseBody extends TeaModel {
         }
         public String getUserName() {
             return this.userName;
+        }
+
+        public ListUserInvitationCodesResponseBodyData setUserType(String userType) {
+            this.userType = userType;
+            return this;
+        }
+        public String getUserType() {
+            return this.userType;
         }
 
         public ListUserInvitationCodesResponseBodyData setUuid(String uuid) {

@@ -616,6 +616,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateUserInvitationCodeResponse createUserInvitationCodeWithOptions(CreateUserInvitationCodeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.adDomain)) {
+            body.put("AdDomain", request.adDomain);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
             body.put("EndUserId", request.endUserId);
         }
@@ -626,6 +630,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.terminalGroupId)) {
             body.put("TerminalGroupId", request.terminalGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userType)) {
+            body.put("UserType", request.userType);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.validityMinutes)) {
@@ -1725,6 +1733,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListUserInvitationCodesResponse listUserInvitationCodesWithOptions(ListUserInvitationCodesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.adDomain)) {
+            body.put("AdDomain", request.adDomain);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
             body.put("EndUserId", request.endUserId);
         }
@@ -1755,6 +1767,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.userName)) {
             body.put("UserName", request.userName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userType)) {
+            body.put("UserType", request.userType);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1851,7 +1867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the P2P single-desktop egress mode.</p>
+     * <p>Modifies the egress mode of a single P2P desktop.</p>
      * 
      * @param request ModifyP2pDesktopEgressModeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1891,7 +1907,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the P2P single-desktop egress mode.</p>
+     * <p>Modifies the egress mode of a single P2P desktop.</p>
      * 
      * @param request ModifyP2pDesktopEgressModeRequest
      * @return ModifyP2pDesktopEgressModeResponse

@@ -107,6 +107,15 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
 
     public static class CreateUserInvitationCodeResponseBodyData extends TeaModel {
         /**
+         * <p>企业 AD 域名；便捷账号为空。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>corp.example.com</p>
+         */
+        @NameInMap("AdDomain")
+        public String adDomain;
+
+        /**
          * <p>The binding time when the terminal uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</p>
          * 
          * <strong>example:</strong>
@@ -203,6 +212,15 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String userName;
 
         /**
+         * <p>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AD</p>
+         */
+        @NameInMap("UserType")
+        public String userType;
+
+        /**
          * <p>The UUID of the terminal that uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</p>
          * 
          * <strong>example:</strong>
@@ -223,6 +241,14 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public static CreateUserInvitationCodeResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             CreateUserInvitationCodeResponseBodyData self = new CreateUserInvitationCodeResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public CreateUserInvitationCodeResponseBodyData setAdDomain(String adDomain) {
+            this.adDomain = adDomain;
+            return this;
+        }
+        public String getAdDomain() {
+            return this.adDomain;
         }
 
         public CreateUserInvitationCodeResponseBodyData setBindTime(String bindTime) {
@@ -311,6 +337,14 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         }
         public String getUserName() {
             return this.userName;
+        }
+
+        public CreateUserInvitationCodeResponseBodyData setUserType(String userType) {
+            this.userType = userType;
+            return this;
+        }
+        public String getUserType() {
+            return this.userType;
         }
 
         public CreateUserInvitationCodeResponseBodyData setUuid(String uuid) {

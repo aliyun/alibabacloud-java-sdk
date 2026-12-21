@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListUserInvitationCodesRequest extends TeaModel {
     /**
+     * <p>按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>corp.example.com</p>
+     */
+    @NameInMap("AdDomain")
+    public String adDomain;
+
+    /**
      * <p>The user logon name. Queries all matching records of the user by exact match of the logon name.</p>
      * 
      * <strong>example:</strong>
@@ -76,9 +85,26 @@ public class ListUserInvitationCodesRequest extends TeaModel {
     @NameInMap("UserName")
     public String userName;
 
+    /**
+     * <p>按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AD</p>
+     */
+    @NameInMap("UserType")
+    public String userType;
+
     public static ListUserInvitationCodesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListUserInvitationCodesRequest self = new ListUserInvitationCodesRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListUserInvitationCodesRequest setAdDomain(String adDomain) {
+        this.adDomain = adDomain;
+        return this;
+    }
+    public String getAdDomain() {
+        return this.adDomain;
     }
 
     public ListUserInvitationCodesRequest setEndUserId(String endUserId) {
@@ -143,6 +169,14 @@ public class ListUserInvitationCodesRequest extends TeaModel {
     }
     public String getUserName() {
         return this.userName;
+    }
+
+    public ListUserInvitationCodesRequest setUserType(String userType) {
+        this.userType = userType;
+        return this;
+    }
+    public String getUserType() {
+        return this.userType;
     }
 
 }
