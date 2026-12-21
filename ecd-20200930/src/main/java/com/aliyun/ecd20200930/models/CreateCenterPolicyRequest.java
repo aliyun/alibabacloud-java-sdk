@@ -71,6 +71,33 @@ public class CreateCenterPolicyRequest extends TeaModel {
     public java.util.List<CreateCenterPolicyRequestAppScreenshotBuckets> appScreenshotBuckets;
 
     /**
+     * <p>The color of the mobile screenshot reminder prompt text in hexadecimal format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>#000000</p>
+     */
+    @NameInMap("AppScreenshotNoticeColor")
+    public String appScreenshotNoticeColor;
+
+    /**
+     * <p>The English prompt text for mobile screenshot reminders.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</p>
+     */
+    @NameInMap("AppScreenshotNoticeEn")
+    public String appScreenshotNoticeEn;
+
+    /**
+     * <p>The Chinese prompt text for mobile screenshot reminders.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Taking screenshots or recording the screen of a cloud desktop is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and logged for auditing. Violations will be penalized in accordance with company policies.</p>
+     */
+    @NameInMap("AppScreenshotNoticeZh")
+    public String appScreenshotNoticeZh;
+
+    /**
      * <p>The client IP address whitelist. After this parameter is configured, only IP addresses in the whitelisted CIDR blocks can access the cloud desktop.</p>
      */
     @NameInMap("AuthorizeAccessPolicyRule")
@@ -187,7 +214,7 @@ public class CreateCenterPolicyRequest extends TeaModel {
      * <p>The clipboard scope.</p>
      * 
      * <strong>example:</strong>
-     * <p>GLOBAL</p>
+     * <p>global</p>
      */
     @NameInMap("ClipboardScope")
     public String clipboardScope;
@@ -667,6 +694,15 @@ public class CreateCenterPolicyRequest extends TeaModel {
      */
     @NameInMap("MemorySingleRateLimit")
     public Integer memorySingleRateLimit;
+
+    /**
+     * <p>The MindCenter policy configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</p>
+     */
+    @NameInMap("MindCenterConfig")
+    public String mindCenterConfig;
 
     /**
      * <p>Specifies whether to provide a restart button in the floating ball of the cloud computer when you connect to the cloud computer from a mobile client (Android client&lt;props=&quot;china&quot;&gt; and iOS client).</p>
@@ -1462,6 +1498,30 @@ public class CreateCenterPolicyRequest extends TeaModel {
         return this.appScreenshotBuckets;
     }
 
+    public CreateCenterPolicyRequest setAppScreenshotNoticeColor(String appScreenshotNoticeColor) {
+        this.appScreenshotNoticeColor = appScreenshotNoticeColor;
+        return this;
+    }
+    public String getAppScreenshotNoticeColor() {
+        return this.appScreenshotNoticeColor;
+    }
+
+    public CreateCenterPolicyRequest setAppScreenshotNoticeEn(String appScreenshotNoticeEn) {
+        this.appScreenshotNoticeEn = appScreenshotNoticeEn;
+        return this;
+    }
+    public String getAppScreenshotNoticeEn() {
+        return this.appScreenshotNoticeEn;
+    }
+
+    public CreateCenterPolicyRequest setAppScreenshotNoticeZh(String appScreenshotNoticeZh) {
+        this.appScreenshotNoticeZh = appScreenshotNoticeZh;
+        return this;
+    }
+    public String getAppScreenshotNoticeZh() {
+        return this.appScreenshotNoticeZh;
+    }
+
     public CreateCenterPolicyRequest setAuthorizeAccessPolicyRule(java.util.List<CreateCenterPolicyRequestAuthorizeAccessPolicyRule> authorizeAccessPolicyRule) {
         this.authorizeAccessPolicyRule = authorizeAccessPolicyRule;
         return this;
@@ -1956,6 +2016,14 @@ public class CreateCenterPolicyRequest extends TeaModel {
     }
     public Integer getMemorySingleRateLimit() {
         return this.memorySingleRateLimit;
+    }
+
+    public CreateCenterPolicyRequest setMindCenterConfig(String mindCenterConfig) {
+        this.mindCenterConfig = mindCenterConfig;
+        return this;
+    }
+    public String getMindCenterConfig() {
+        return this.mindCenterConfig;
     }
 
     public CreateCenterPolicyRequest setMobileRestart(String mobileRestart) {

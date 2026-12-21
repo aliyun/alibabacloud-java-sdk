@@ -65,9 +65,6 @@ public class DescribePolicyGroupsRequest extends TeaModel {
 
     /**
      * <p>The IDs of the cloud desktop policies.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>system-all-enabled-policy</p>
      */
     @NameInMap("PolicyGroupId")
     public java.util.List<String> policyGroupId;

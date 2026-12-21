@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDesktopChargeTypeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically pay for the order when you change the billing method to subscription.</p>
+     * <p>Specifies whether automatic payment is enabled for the order fees when you change to the subscription billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -27,17 +27,17 @@ public class ModifyDesktopChargeTypeRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ecd-gx2x1dhsmucyy****</p>
+     * <p>[&quot;ecd-gx2x1dhsmucyy****&quot;]</p>
      */
     @NameInMap("DesktopId")
     public java.util.List<String> desktopId;
 
     /**
-     * <p>The subscription duration of the cloud desktop when you change the billing method to subscription. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.</p>
+     * <p>The subscription duration of the cloud desktop when you change to the subscription billing method. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.</p>
      * <ul>
      * <li>If PeriodUnit is set to Week, the valid value is 1.</li>
-     * <li>If PeriodUnit is set to Month, valid values for this parameter are 1, 2, 3, and 6.</li>
-     * <li>If PeriodUnit is set to Year, valid values for this parameter are 1, 2, 3, 4, and 5.</li>
+     * <li>If PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.</li>
+     * <li>If PeriodUnit is set to Year, valid values are 1, 2, 3, 4, and 5.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class ModifyDesktopChargeTypeRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The unit of the subscription duration when you change the billing method to subscription.</p>
+     * <p>The unit of the subscription duration when you change to the subscription billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -56,7 +56,7 @@ public class ModifyDesktopChargeTypeRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The ID of the promotion.</p>
+     * <p>The promotion ID.</p>
      * 
      * <strong>example:</strong>
      * <p>50003836003****</p>
@@ -75,7 +75,7 @@ public class ModifyDesktopChargeTypeRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID for resource ownership in the reseller mode. You do not need to specify this parameter in the non-reseller mode.</p>
+     * <p>The user ID of the resource owner in reseller mode. You do not need to specify this parameter if you are not in reseller mode.</p>
      * 
      * <strong>example:</strong>
      * <p>1422724566551XXX</p>
@@ -85,7 +85,7 @@ public class ModifyDesktopChargeTypeRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is in closed beta and is not publicly available.</p>
+     * <p>This parameter is in invitational preview and is not available to the public.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

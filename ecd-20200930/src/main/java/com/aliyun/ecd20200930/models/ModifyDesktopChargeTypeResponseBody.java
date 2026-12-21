@@ -11,7 +11,7 @@ public class ModifyDesktopChargeTypeResponseBody extends TeaModel {
     public java.util.List<String> desktopId;
 
     /**
-     * <p>The ID of the order.</p>
+     * <p>The order ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -20,7 +20,7 @@ public class ModifyDesktopChargeTypeResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -29,7 +29,7 @@ public class ModifyDesktopChargeTypeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the file transfer task.</p>
+     * <p>The file transfer task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>task_abc123</p>

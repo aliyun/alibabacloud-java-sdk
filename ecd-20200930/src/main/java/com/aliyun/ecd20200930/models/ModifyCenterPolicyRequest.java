@@ -71,6 +71,33 @@ public class ModifyCenterPolicyRequest extends TeaModel {
     public java.util.List<ModifyCenterPolicyRequestAppScreenshotBuckets> appScreenshotBuckets;
 
     /**
+     * <p>The color of the mobile screenshot reminder text in hexadecimal format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>#000000</p>
+     */
+    @NameInMap("AppScreenshotNoticeColor")
+    public String appScreenshotNoticeColor;
+
+    /**
+     * <p>The mobile screenshot reminder text (English).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</p>
+     */
+    @NameInMap("AppScreenshotNoticeEn")
+    public String appScreenshotNoticeEn;
+
+    /**
+     * <p>The mobile screenshot reminder text (Chinese).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚</p>
+     */
+    @NameInMap("AppScreenshotNoticeZh")
+    public String appScreenshotNoticeZh;
+
+    /**
      * <p>The list of client IP address whitelists to add.</p>
      */
     @NameInMap("AuthorizeAccessPolicyRule")
@@ -187,7 +214,7 @@ public class ModifyCenterPolicyRequest extends TeaModel {
      * <p>The effective scope of the clipboard.</p>
      * 
      * <strong>example:</strong>
-     * <p>GLOBAL</p>
+     * <p>global</p>
      */
     @NameInMap("ClipboardScope")
     public String clipboardScope;
@@ -654,6 +681,15 @@ public class ModifyCenterPolicyRequest extends TeaModel {
      */
     @NameInMap("MemorySingleRateLimit")
     public Integer memorySingleRateLimit;
+
+    /**
+     * <p>The MindCenter policy configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</p>
+     */
+    @NameInMap("MindCenterConfig")
+    public String mindCenterConfig;
 
     /**
      * <p>Specifies whether to provide a restart button in the floating ball of the cloud desktop when you connect to the cloud desktop from a mobile client (Android client&lt;props=&quot;china&quot;&gt; and iOS client).</p>
@@ -1470,6 +1506,30 @@ public class ModifyCenterPolicyRequest extends TeaModel {
         return this.appScreenshotBuckets;
     }
 
+    public ModifyCenterPolicyRequest setAppScreenshotNoticeColor(String appScreenshotNoticeColor) {
+        this.appScreenshotNoticeColor = appScreenshotNoticeColor;
+        return this;
+    }
+    public String getAppScreenshotNoticeColor() {
+        return this.appScreenshotNoticeColor;
+    }
+
+    public ModifyCenterPolicyRequest setAppScreenshotNoticeEn(String appScreenshotNoticeEn) {
+        this.appScreenshotNoticeEn = appScreenshotNoticeEn;
+        return this;
+    }
+    public String getAppScreenshotNoticeEn() {
+        return this.appScreenshotNoticeEn;
+    }
+
+    public ModifyCenterPolicyRequest setAppScreenshotNoticeZh(String appScreenshotNoticeZh) {
+        this.appScreenshotNoticeZh = appScreenshotNoticeZh;
+        return this;
+    }
+    public String getAppScreenshotNoticeZh() {
+        return this.appScreenshotNoticeZh;
+    }
+
     public ModifyCenterPolicyRequest setAuthorizeAccessPolicyRule(java.util.List<ModifyCenterPolicyRequestAuthorizeAccessPolicyRule> authorizeAccessPolicyRule) {
         this.authorizeAccessPolicyRule = authorizeAccessPolicyRule;
         return this;
@@ -1956,6 +2016,14 @@ public class ModifyCenterPolicyRequest extends TeaModel {
     }
     public Integer getMemorySingleRateLimit() {
         return this.memorySingleRateLimit;
+    }
+
+    public ModifyCenterPolicyRequest setMindCenterConfig(String mindCenterConfig) {
+        this.mindCenterConfig = mindCenterConfig;
+        return this;
+    }
+    public String getMindCenterConfig() {
+        return this.mindCenterConfig;
     }
 
     public ModifyCenterPolicyRequest setMobileRestart(String mobileRestart) {

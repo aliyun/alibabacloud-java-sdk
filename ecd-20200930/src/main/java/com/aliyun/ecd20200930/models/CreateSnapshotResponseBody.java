@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSnapshotResponseBody extends TeaModel {
     /**
-     * <p>The ID of the region.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>3EB7FCEE-D731-4948-85A3-4B2C341CA983</p>

@@ -14,10 +14,10 @@ public class DescribeVulDetailsRequest extends TeaModel {
     public String aliasName;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese</li>
-     * <li>en: English</li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeVulDetailsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The RPM name. You can call <a href="https://help.aliyun.com/document_detail/223907.html">DescribeVulList</a> to obtain this value.</p>
+     * <p>The RPM name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,8 +49,8 @@ public class DescribeVulDetailsRequest extends TeaModel {
     /**
      * <p>The vulnerability type. Valid values:</p>
      * <ul>
-     * <li>cve: Linux software vulnerability</li>
-     * <li>sys: Windows system vulnerability</li>
+     * <li>cve: Linux software vulnerability.</li>
+     * <li>sys: Windows system vulnerability.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

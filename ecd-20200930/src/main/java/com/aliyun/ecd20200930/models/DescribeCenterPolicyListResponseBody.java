@@ -771,6 +771,33 @@ public class DescribeCenterPolicyListResponseBody extends TeaModel {
         public java.util.List<DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBuckets> appScreenshotBuckets;
 
         /**
+         * <p>The color of the mobile screenshot reminder text in hexadecimal format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>#000000</p>
+         */
+        @NameInMap("AppScreenshotNoticeColor")
+        public String appScreenshotNoticeColor;
+
+        /**
+         * <p>The mobile screenshot reminder text in English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</p>
+         */
+        @NameInMap("AppScreenshotNoticeEn")
+        public String appScreenshotNoticeEn;
+
+        /**
+         * <p>The mobile screenshot reminder text in Chinese.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚</p>
+         */
+        @NameInMap("AppScreenshotNoticeZh")
+        public String appScreenshotNoticeZh;
+
+        /**
          * <p>The IP address whitelist for client access.</p>
          */
         @NameInMap("AuthorizeAccessPolicyRules")
@@ -1456,6 +1483,15 @@ public class DescribeCenterPolicyListResponseBody extends TeaModel {
          */
         @NameInMap("MemorySingleRateLimit")
         public Integer memorySingleRateLimit;
+
+        /**
+         * <p>The MindCenter policy configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</p>
+         */
+        @NameInMap("MindCenterConfig")
+        public String mindCenterConfig;
 
         /**
          * <p>Specifies whether to provide a restart button on the floating ball when you connect to a cloud desktop from a mobile client (Android client&lt;props=&quot;china&quot;&gt; and iOS client).</p>
@@ -2272,6 +2308,30 @@ public class DescribeCenterPolicyListResponseBody extends TeaModel {
             return this.appScreenshotBuckets;
         }
 
+        public DescribeCenterPolicyListResponseBodyDescribePolicyGroups setAppScreenshotNoticeColor(String appScreenshotNoticeColor) {
+            this.appScreenshotNoticeColor = appScreenshotNoticeColor;
+            return this;
+        }
+        public String getAppScreenshotNoticeColor() {
+            return this.appScreenshotNoticeColor;
+        }
+
+        public DescribeCenterPolicyListResponseBodyDescribePolicyGroups setAppScreenshotNoticeEn(String appScreenshotNoticeEn) {
+            this.appScreenshotNoticeEn = appScreenshotNoticeEn;
+            return this;
+        }
+        public String getAppScreenshotNoticeEn() {
+            return this.appScreenshotNoticeEn;
+        }
+
+        public DescribeCenterPolicyListResponseBodyDescribePolicyGroups setAppScreenshotNoticeZh(String appScreenshotNoticeZh) {
+            this.appScreenshotNoticeZh = appScreenshotNoticeZh;
+            return this;
+        }
+        public String getAppScreenshotNoticeZh() {
+            return this.appScreenshotNoticeZh;
+        }
+
         public DescribeCenterPolicyListResponseBodyDescribePolicyGroups setAuthorizeAccessPolicyRules(java.util.List<DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules> authorizeAccessPolicyRules) {
             this.authorizeAccessPolicyRules = authorizeAccessPolicyRules;
             return this;
@@ -2822,6 +2882,14 @@ public class DescribeCenterPolicyListResponseBody extends TeaModel {
         }
         public Integer getMemorySingleRateLimit() {
             return this.memorySingleRateLimit;
+        }
+
+        public DescribeCenterPolicyListResponseBodyDescribePolicyGroups setMindCenterConfig(String mindCenterConfig) {
+            this.mindCenterConfig = mindCenterConfig;
+            return this;
+        }
+        public String getMindCenterConfig() {
+            return this.mindCenterConfig;
         }
 
         public DescribeCenterPolicyListResponseBodyDescribePolicyGroups setMobileRestart(String mobileRestart) {

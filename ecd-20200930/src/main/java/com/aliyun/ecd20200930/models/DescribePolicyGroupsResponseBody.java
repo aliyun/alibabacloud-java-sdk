@@ -891,6 +891,33 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
         public java.util.List<DescribePolicyGroupsResponseBodyDescribePolicyGroupsAppScreenshotBuckets> appScreenshotBuckets;
 
         /**
+         * <p>The color of the mobile screenshot reminder text in hexadecimal format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>#000000</p>
+         */
+        @NameInMap("AppScreenshotNoticeColor")
+        public String appScreenshotNoticeColor;
+
+        /**
+         * <p>The mobile screenshot reminder text in English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.</p>
+         */
+        @NameInMap("AppScreenshotNoticeEn")
+        public String appScreenshotNoticeEn;
+
+        /**
+         * <p>The mobile screenshot reminder text in Chinese.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Taking screenshots or recording the screen of cloud computers is prohibited. Your screenshot and screen recording activities, along with the captured content, are reported to the administrator in real time and recorded for auditing. Violations will be penalized according to company policies</p>
+         */
+        @NameInMap("AppScreenshotNoticeZh")
+        public String appScreenshotNoticeZh;
+
+        /**
          * <p>The list of client IP address whitelists. Only IP addresses in the whitelisted CIDR blocks can access the cloud computer.</p>
          */
         @NameInMap("AuthorizeAccessPolicyRules")
@@ -1557,6 +1584,15 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
          */
         @NameInMap("MemorySingleRateLimit")
         public Integer memorySingleRateLimit;
+
+        /**
+         * <p>The MindCenter policy configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;items&quot;:[&quot;English&quot;,1],&quot;enabled&quot;:true}</p>
+         */
+        @NameInMap("MindCenterConfig")
+        public String mindCenterConfig;
 
         /**
          * <p>Specifies whether to provide a restart button in the floating menu of the cloud desktop when you connect to the cloud desktop from a mobile client, including Android and iOS clients.</p>
@@ -2383,6 +2419,30 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
             return this.appScreenshotBuckets;
         }
 
+        public DescribePolicyGroupsResponseBodyDescribePolicyGroups setAppScreenshotNoticeColor(String appScreenshotNoticeColor) {
+            this.appScreenshotNoticeColor = appScreenshotNoticeColor;
+            return this;
+        }
+        public String getAppScreenshotNoticeColor() {
+            return this.appScreenshotNoticeColor;
+        }
+
+        public DescribePolicyGroupsResponseBodyDescribePolicyGroups setAppScreenshotNoticeEn(String appScreenshotNoticeEn) {
+            this.appScreenshotNoticeEn = appScreenshotNoticeEn;
+            return this;
+        }
+        public String getAppScreenshotNoticeEn() {
+            return this.appScreenshotNoticeEn;
+        }
+
+        public DescribePolicyGroupsResponseBodyDescribePolicyGroups setAppScreenshotNoticeZh(String appScreenshotNoticeZh) {
+            this.appScreenshotNoticeZh = appScreenshotNoticeZh;
+            return this;
+        }
+        public String getAppScreenshotNoticeZh() {
+            return this.appScreenshotNoticeZh;
+        }
+
         public DescribePolicyGroupsResponseBodyDescribePolicyGroups setAuthorizeAccessPolicyRules(java.util.List<DescribePolicyGroupsResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules> authorizeAccessPolicyRules) {
             this.authorizeAccessPolicyRules = authorizeAccessPolicyRules;
             return this;
@@ -2925,6 +2985,14 @@ public class DescribePolicyGroupsResponseBody extends TeaModel {
         }
         public Integer getMemorySingleRateLimit() {
             return this.memorySingleRateLimit;
+        }
+
+        public DescribePolicyGroupsResponseBodyDescribePolicyGroups setMindCenterConfig(String mindCenterConfig) {
+            this.mindCenterConfig = mindCenterConfig;
+            return this;
+        }
+        public String getMindCenterConfig() {
+            return this.mindCenterConfig;
         }
 
         public DescribePolicyGroupsResponseBodyDescribePolicyGroups setMobileRestart(String mobileRestart) {

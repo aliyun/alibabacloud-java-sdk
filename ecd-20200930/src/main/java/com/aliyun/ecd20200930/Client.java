@@ -2842,6 +2842,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AppScreenshotBuckets", request.appScreenshotBuckets);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.appScreenshotNoticeColor)) {
+            query.put("AppScreenshotNoticeColor", request.appScreenshotNoticeColor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.appScreenshotNoticeEn)) {
+            query.put("AppScreenshotNoticeEn", request.appScreenshotNoticeEn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.appScreenshotNoticeZh)) {
+            query.put("AppScreenshotNoticeZh", request.appScreenshotNoticeZh);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.authorizeAccessPolicyRule)) {
             query.put("AuthorizeAccessPolicyRule", request.authorizeAccessPolicyRule);
         }
@@ -3088,6 +3100,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.memorySingleRateLimit)) {
             query.put("MemorySingleRateLimit", request.memorySingleRateLimit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mindCenterConfig)) {
+            query.put("MindCenterConfig", request.mindCenterConfig);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.mobileRestart)) {
@@ -5981,10 +5997,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The cloud computer must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</p>
+     * <p>The cloud desktop must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.</p>
+     * <p>Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.</p>
      * 
      * @param request CreateSnapshotRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6003,6 +6019,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.retentionDays)) {
+            query.put("RetentionDays", request.retentionDays);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.snapshotName)) {
@@ -6032,10 +6052,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The cloud computer must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</p>
+     * <p>The cloud desktop must be in the <strong>Running</strong> or <strong>Stopped</strong> state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.</p>
+     * <p>Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.</p>
      * 
      * @param request CreateSnapshotRequest
      * @return CreateSnapshotResponse
@@ -14506,7 +14526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Object Storage Service (OSS) path associated with a specified user.</p>
+     * <p>Queries the Object Storage Service (OSS) paths associated with a specified user.</p>
      * 
      * @param request DescribeUserOssPathRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14538,7 +14558,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Object Storage Service (OSS) path associated with a specified user.</p>
+     * <p>Queries the Object Storage Service (OSS) paths associated with a specified user.</p>
      * 
      * @param request DescribeUserOssPathRequest
      * @return DescribeUserOssPathResponse
@@ -16334,7 +16354,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the on-device network redirection credential.</p>
+     * <p>Obtains the on-device network redirection credentials.</p>
      * 
      * @param request GetP2PTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16370,7 +16390,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the on-device network redirection credential.</p>
+     * <p>Obtains the on-device network redirection credentials.</p>
      * 
      * @param request GetP2PTokenRequest
      * @return GetP2PTokenResponse
@@ -18209,6 +18229,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AppScreenshotBuckets", request.appScreenshotBuckets);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.appScreenshotNoticeColor)) {
+            query.put("AppScreenshotNoticeColor", request.appScreenshotNoticeColor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.appScreenshotNoticeEn)) {
+            query.put("AppScreenshotNoticeEn", request.appScreenshotNoticeEn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.appScreenshotNoticeZh)) {
+            query.put("AppScreenshotNoticeZh", request.appScreenshotNoticeZh);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.authorizeAccessPolicyRule)) {
             query.put("AuthorizeAccessPolicyRule", request.authorizeAccessPolicyRule);
         }
@@ -18451,6 +18483,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.memorySingleRateLimit)) {
             query.put("MemorySingleRateLimit", request.memorySingleRateLimit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mindCenterConfig)) {
+            query.put("MindCenterConfig", request.mindCenterConfig);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.mobileRestart)) {
@@ -19176,8 +19212,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</li>
-     * <li>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</li>
-     * <li>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+     * <li>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<ul>
+     * <li>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</li>
+     * <li>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</li>
+     * </ul>
+     * </li>
+     * <li>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
      * &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</li>
      * </ul>
      * 
@@ -19248,8 +19288,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see <a href="https://help.aliyun.com/document_detail/188395.html">Billing overview</a>.</li>
-     * <li>When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.</li>
-     * <li>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+     * <li>Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:<ul>
+     * <li>When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.</li>
+     * <li>When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.</li>
+     * </ul>
+     * </li>
+     * <li>After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
      * &lt;props=&quot;china&quot;&gt;When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see <a href="https://help.aliyun.com/document_detail/439964.html">Change the billing method from subscription to pay-as-you-go</a>.</li>
      * </ul>
      * 

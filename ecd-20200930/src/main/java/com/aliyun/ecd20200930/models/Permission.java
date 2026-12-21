@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class Permission extends TeaModel {
     /**
      * <p>The creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2018-12-12T07:28:38Z</p>
      */
     @NameInMap("CreateTime")
     public String createTime;
@@ -14,7 +17,7 @@ public class Permission extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例安全组规则</p>
+     * <p>Sample security group rule</p>
      */
     @NameInMap("Description")
     public String description;
@@ -30,30 +33,45 @@ public class Permission extends TeaModel {
 
     /**
      * <p>The protocol type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>TCP</p>
      */
     @NameInMap("IpProtocol")
     public String ipProtocol;
 
     /**
      * <p>The NIC type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>intranet</p>
      */
     @NameInMap("NicType")
     public String nicType;
 
     /**
      * <p>The policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Accept</p>
      */
     @NameInMap("Policy")
     public String policy;
 
     /**
      * <p>The port range.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>80/80</p>
      */
     @NameInMap("PortRange")
     public String portRange;
 
     /**
      * <p>The priority.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("Priority")
     public String priority;
@@ -69,6 +87,9 @@ public class Permission extends TeaModel {
 
     /**
      * <p>The source port range.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>80/80</p>
      */
     @NameInMap("SourcePortRange")
     public String sourcePortRange;
