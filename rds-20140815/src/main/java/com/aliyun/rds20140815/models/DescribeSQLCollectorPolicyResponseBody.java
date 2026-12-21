@@ -16,8 +16,8 @@ public class DescribeSQLCollectorPolicyResponseBody extends TeaModel {
     /**
      * <p>The status of the SQL Explorer (SQL Audit) feature. Valid values:</p>
      * <ul>
-     * <li><strong>Enable</strong>: Enabled.</li>
-     * <li><strong>Disabled</strong>: Disabled.</li>
+     * <li><strong>Enable</strong>: The feature is enabled.</li>
+     * <li><strong>Disabled</strong>: The feature is disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeSQLCollectorPolicyResponseBody extends TeaModel {
     public String SQLCollectorStatus;
 
     /**
-     * <p>A reserved parameter.</p>
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

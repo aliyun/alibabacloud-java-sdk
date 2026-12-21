@@ -19,7 +19,7 @@ public class DescribeHostWebShellRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>Example****Passw0rd!</p>
      */
     @NameInMap("AccountPassword")
     public String accountPassword;

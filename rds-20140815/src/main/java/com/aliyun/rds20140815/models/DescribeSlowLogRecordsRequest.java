@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSlowLogRecordsRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Valid values: any positive integer up to the maximum value of the Integer data type.</p>
+     * <p>The page number. Valid values: any positive integer up to the maximum value of the Integer type.</p>
      * <blockquote>
      * <p>Default value: <strong>1</strong>.</p>
      * </blockquote>
@@ -82,7 +82,7 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the slow query log details of the SQL statement.</p>
+     * <p>The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the details of the slow query log for the SQL statement.</p>
      * 
      * <strong>example:</strong>
      * <p>U2FsdGVk****</p>

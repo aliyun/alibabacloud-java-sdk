@@ -14,8 +14,16 @@ public class DescribeAuditStoragePriceRequest extends TeaModel {
     public Float assumedStorageGB;
 
     /**
-     * <p>The instance ID. It must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.</p>
-     * <p>This parameter is required.</p>
+     * <p>The commodity code of the ApsaraDB RDS instance to be purchased. This parameter and DBInstanceId are mutually exclusive. For the China site, supported values include rds, bards, rords, rds_rordspre_public_cn, and rds_serverless_public_cn. For the international site, the corresponding _intl commodities are supported. Use the actual commodity from the buy page. The account site is determined by the gateway identity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>bards</p>
+     */
+    @NameInMap("CommodityCode")
+    public String commodityCode;
+
+    /**
+     * <p>The ID of the instance. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-example</p>
@@ -43,6 +51,14 @@ public class DescribeAuditStoragePriceRequest extends TeaModel {
     }
     public Float getAssumedStorageGB() {
         return this.assumedStorageGB;
+    }
+
+    public DescribeAuditStoragePriceRequest setCommodityCode(String commodityCode) {
+        this.commodityCode = commodityCode;
+        return this;
+    }
+    public String getCommodityCode() {
+        return this.commodityCode;
     }
 
     public DescribeAuditStoragePriceRequest setDBInstanceId(String DBInstanceId) {

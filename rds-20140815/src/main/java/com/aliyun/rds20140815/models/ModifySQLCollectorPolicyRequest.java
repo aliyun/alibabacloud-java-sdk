@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySQLCollectorPolicyRequest extends TeaModel {
     /**
-     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.</p>
+     * <p>Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class ModifySQLCollectorPolicyRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.</p>
+     * <p>The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmx****</p>
@@ -36,7 +36,7 @@ public class ModifySQLCollectorPolicyRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Specifies whether to enable or disable the SQL Explorer (SQL Audit) feature. Valid values:</p>
+     * <p>Specifies whether to enable or disable SQL Explorer (SQL Audit). Valid values:</p>
      * <ul>
      * <li><strong>Enable</strong></li>
      * <li><strong>Disabled</strong></li>

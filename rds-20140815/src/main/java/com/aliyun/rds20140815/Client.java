@@ -9368,13 +9368,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.</p>
+     * <p>Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.</p>
      * 
      * @param request DescribeADInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9426,13 +9426,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for SQL Server</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the Active Directory (AD) domain information of the current instance, including the domain join status, domain name, and associated account.</p>
+     * <p>Queries the Active Directory (AD) domain information of the instance, including the domain join status, domain name, and associated account.</p>
      * 
      * @param request DescribeADInfoRequest
      * @return DescribeADInfoResponse
@@ -10268,10 +10268,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+     * <p>Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
      * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-     * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.</p>
+     * The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list price of log storage, the latest storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.</p>
@@ -10285,6 +10285,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.assumedStorageGB)) {
             query.put("AssumedStorageGB", request.assumedStorageGB);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.commodityCode)) {
+            query.put("CommodityCode", request.commodityCode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
@@ -10314,10 +10318,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use the ApsaraDB RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the International site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
-     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage capacity from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage capacity (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage capacity remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
+     * <p>Use the RDS endpoint in the region where the instance resides. The instance region affects the quote, and the site to which the calling account belongs determines the pricing center and currency. The China site returns Chinese Yuan (CNY), and the international site returns US Dollars (USD). Use the currency and unit price returned by the API operation. Do not determine the currency based on the browser language or manually convert quotes across different sites.
+     * If AssumedStorageGB is specified, the estimation is calculated based on the specified capacity. If omitted, the estimation is calculated based on the billable storage volume from the latest sample. EstimateHours defaults to 24 hours. Estimated cost = Storage volume (GB) × List price per GB per hour × Number of hours, where 1 GB equals 2^30 bytes. For example, if the storage volume remains at 1.5 GB and the list price is 0.00025 CNY/GB/hour, the estimated cost for 720 hours is 0.27 CNY. The estimation does not place an order or activate the service. The actual cost is subject to the bill.
      * If PriceStatus is UNAVAILABLE, the unit price is temporarily unavailable. Do not display it as zero or switch the pricing center. The retrieved usage data remains valid. If UsageStatus is PENDING, it indicates that the usage is pending collection. In this case, if no capacity is specified, EstimateSource is NONE, and the API operation does not return an estimated amount. Pending collection does not mean the usage is zero. This API operation already returns usage information, so there is no need to call DescribeAuditStorageUsage again in the same display scenario.
-     * The API operation verifies instance ownership based on the caller identity. You do not need to pass callerUid or callerBid.</p>
+     * The API operation verifies instance ownership based on the identity of the caller. You do not need to pass callerUid or callerBid.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list price of log storage, the latest storage usage, and the estimated cost assuming constant capacity for an ApsaraDB RDS for MySQL instance.</p>
@@ -13528,12 +13532,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13589,12 +13593,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -15070,17 +15074,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</p>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -15164,17 +15168,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL<blockquote>
-     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node</a>.</p>
+     * <p>Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy node in each unit. For more information, see <a href="https://help.aliyun.com/document_detail/2555466.html">Promotion: Free dedicated dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</p>
+     * <p>Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.</p>
      * </blockquote>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data of an ApsaraDB RDS for MySQL instance</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data of an ApsaraDB RDS for PostgreSQL instance</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/194241.html">View monitoring data for ApsaraDB RDS for MySQL</a></li>
+     * <li><a href="https://help.aliyun.com/document_detail/418275.html">View monitoring data for ApsaraDB RDS for PostgreSQL</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -16530,17 +16534,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>The ApsaraDB RDS instance must meet the following requirements:<ul>
      * <li>Region: This feature is supported in all regions except China (Zhangjiakou).</li>
-     * <li>Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.</li>
-     * <li>Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.</li>
-     * <li>Network type: VPC. To change the network type, see <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</li>
-     * <li>Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the <strong>creation time</strong> of an instance in the <strong>Running Status</strong> section of the <strong>Basic Information</strong> page.</li>
+     * <li>Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.</li>
+     * <li>Instance type: general-purpose and dedicated. Shared instances are not supported.</li>
+     * <li>Network type: VPC. To change the network type, refer to <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</li>
+     * <li>Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the <strong>creation time</strong> of an instance in the <strong>Running Status</strong> section of the <strong>Basic Information</strong> page.</li>
      * </ul>
      * </li>
      * <li>The logon account must be an <strong>Alibaba Cloud account</strong>.</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
      * <a href="https://help.aliyun.com/document_detail/354862.html">Create a host account and log on</a></p>
      * </blockquote>
      * 
@@ -16613,17 +16617,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>The ApsaraDB RDS instance must meet the following requirements:<ul>
      * <li>Region: This feature is supported in all regions except China (Zhangjiakou).</li>
-     * <li>Instance edition: Basic Edition, High Availability Edition (SQL Server 2012 or later), and Cluster Edition.</li>
-     * <li>Instance type: General-purpose and dedicated instance types. Shared instance types are not supported.</li>
-     * <li>Network type: VPC. To change the network type, see <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</li>
-     * <li>Creation time: High Availability Edition and Cluster Edition instances must be created on or after January 1, 2021. Basic Edition instances must be created on or after September 2, 2022. You can view the <strong>creation time</strong> of an instance in the <strong>Running Status</strong> section of the <strong>Basic Information</strong> page.</li>
+     * <li>Instance edition: Basic Edition, High-availability Edition (2012 or later), and Cluster Edition.</li>
+     * <li>Instance type: general-purpose and dedicated. Shared instances are not supported.</li>
+     * <li>Network type: VPC. To change the network type, refer to <a href="https://help.aliyun.com/document_detail/95707.html">Change the network type</a>.</li>
+     * <li>Creation time: Instances of the High-availability Edition and Cluster Edition must be created on or after January 1, 2021. Instances of the Basic Edition must be created on or after September 2, 2022. You can view the <strong>creation time</strong> of an instance in the <strong>Running Status</strong> section of the <strong>Basic Information</strong> page.</li>
      * </ul>
      * </li>
      * <li>The logon account must be an <strong>Alibaba Cloud account</strong>.</li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
      * <a href="https://help.aliyun.com/document_detail/354862.html">Create a host account and log on</a></p>
      * </blockquote>
      * 
@@ -17900,8 +17904,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
-     * <p>RDS PostgreSQL.</p>
+     * <h3>Applicable engine</h3>
+     * <p>ApsaraDB RDS for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.</p>
@@ -17968,8 +17972,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engines</h3>
-     * <p>RDS PostgreSQL.</p>
+     * <h3>Applicable engine</h3>
+     * <p>ApsaraDB RDS for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.</p>
@@ -21570,10 +21574,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
+     * <p>This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> API operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</p>
+     * <p>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.</p>
      * 
      * @param request DescribeSQLCollectorPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21629,10 +21633,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
+     * <p>This API operation is deprecated. It can still be called, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> API operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.</p>
+     * <p>Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but can still be called.</p>
      * 
      * @param request DescribeSQLCollectorPolicyRequest
      * @return DescribeSQLCollectorPolicyResponse
@@ -21718,7 +21722,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -21729,10 +21733,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</li>
+     * <li>This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</li>
      * <li>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <strong>Form</strong> request parameter set to <strong>File</strong>.</li>
-     * <li>Files exported by using this operation are retained for only 2 days.<blockquote>
-     * <p>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
+     * <li>Exported files are retained for only 2 days.<blockquote>
+     * <p>If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -21798,7 +21802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported database engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
@@ -21809,10 +21813,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.</li>
+     * <li>This operation does not support querying the SQL Explorer list for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</li>
      * <li>This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the <a href="https://help.aliyun.com/document_detail/610533.html">DescribeSQLLogRecords</a> operation with the <strong>Form</strong> request parameter set to <strong>File</strong>.</li>
-     * <li>Files exported by using this operation are retained for only 2 days.<blockquote>
-     * <p>If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
+     * <li>Exported files are retained for only 2 days.<blockquote>
+     * <p>If DAS Enterprise Edition V2 or Enterprise Edition V3 is activated and its SQL Explorer and audit features are used, exported files are retained for 7 days. You can call the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation to query the activated Enterprise Edition information.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -21830,16 +21834,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</p>
+     * <p>This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</li>
-     * <li>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</li>
+     * <li>You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.</li>
+     * <li>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.</li>
      * <li>When this API operation generates an audit file (the <strong>Form</strong> request parameter is set to <strong>File</strong>), it records up to 1 million log entries and does not support filtering logs by keyword.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</p>
+     * <p><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</p>
      * 
      * @param request DescribeSQLLogRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21927,16 +21931,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> API operation.</p>
+     * <p>This API operation has stopped maintenance: Normal invocation of this API operation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the <a href="https://help.aliyun.com/document_detail/2360999.html">GetDasSQLLogHotData</a> operation instead.</p>
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.</li>
-     * <li>This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.</li>
+     * <li>You can invoke this API operation up to 1,000 times per minute per user (including the Alibaba Cloud account and Resource Access Management (RAM) users), regardless of whether the invocation succeeded or failed.</li>
+     * <li>This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of MySQL instances.</li>
      * <li>When this API operation generates an audit file (the <strong>Form</strong> request parameter is set to <strong>File</strong>), it records up to 1 million log entries and does not support filtering logs by keyword.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.</p>
+     * <p><em>[Deprecated]</em>* Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.</p>
      * 
      * @param request DescribeSQLLogRecordsRequest
      * @return DescribeSQLLogRecordsResponse
@@ -22390,20 +22394,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
      * <li>The response parameters of this API operation are updated every minute.</li>
-     * <li>There may be a delay when you call this API operation to retrieve data. Wait for the response.</li>
-     * <li>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</li>
+     * <li>A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.</li>
+     * <li>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the slow query log details of an instance.</p>
+     * <p>Queries the details of slow query logs for an instance.</p>
      * 
      * @param request DescribeSlowLogRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22481,20 +22485,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
-     * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
-     * <li>ApsaraDB RDS for MariaDB</li>
+     * <li>RDS MySQL</li>
+     * <li>RDS PostgreSQL</li>
+     * <li>RDS SQL Server</li>
+     * <li>RDS MariaDB</li>
      * </ul>
      * <h3>Precautions</h3>
      * <ul>
      * <li>The response parameters of this API operation are updated every minute.</li>
-     * <li>There may be a delay when you call this API operation to retrieve data. Wait for the response.</li>
-     * <li>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</li>
+     * <li>A delay may occur when you call this API operation to retrieve data. Wait patiently for the response.</li>
+     * <li>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SQLHash field will change when you call this API operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm for slow SQL queries</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the slow query log details of an instance.</p>
+     * <p>Queries the details of slow query logs for an instance.</p>
      * 
      * @param request DescribeSlowLogRecordsRequest
      * @return DescribeSlowLogRecordsResponse
@@ -22522,7 +22526,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.</li>
      * <li>If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.</li>
-     * <li>Starting September 1, 2024, the value of the <strong>SQLHash</strong> field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</li>
+     * <li>Starting September 1, 2024, the values of the <strong>SQLHash</strong> field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>.
+     * <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>
+     * <a href="https://help.aliyun.com/document_detail/2845725.html">【通知】SQL模板化算法优化</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -22614,7 +22620,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Slow query log statistics are not collected in real time. A delay of 6 to 8 hours may occur.</li>
      * <li>If the response is empty, check whether the StartTime and EndTime parameters meet the UTC format requirements. If they do, no slow query logs exist within the specified time range.</li>
-     * <li>Starting September 1, 2024, the value of the <strong>SQLHash</strong> field will change when you call this operation due to the optimization of the SQL template algorithm. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</li>
+     * <li>Starting September 1, 2024, the values of the <strong>SQLHash</strong> field will change due to the optimization of the SQL template algorithm when you call this operation. For more information, see <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>.
+     * <a href="~~2845725~~">[Notice] Optimization of the SQL template algorithm</a>
+     * <a href="https://help.aliyun.com/document_detail/2845725.html">【通知】SQL模板化算法优化</a></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -32965,7 +32973,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</p>
+     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. <strong>[Deprecated]</strong> This operation is no longer maintained, but you can still call it.</p>
      * 
      * @param request ModifySQLCollectorPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -33024,7 +33032,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.</p>
+     * <p>Enables or disables the SQL Explorer (SQL Audit) feature for an instance. <strong>[Deprecated]</strong> This operation is no longer maintained, but you can still call it.</p>
      * 
      * @param request ModifySQLCollectorPolicyRequest
      * @return ModifySQLCollectorPolicyResponse

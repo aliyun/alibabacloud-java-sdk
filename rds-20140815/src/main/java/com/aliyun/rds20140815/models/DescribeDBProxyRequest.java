@@ -15,7 +15,7 @@ public class DescribeDBProxyRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Deprecated. You do not need to configure this parameter.</p>
+     * <p>This parameter is deprecated. You do not need to configure it.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>

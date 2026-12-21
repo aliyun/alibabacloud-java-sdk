@@ -8,7 +8,7 @@ public class DescribeHostWebShellResponseBody extends TeaModel {
      * <p>The WebShell logon URL.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p><a href="https://example.com/webshell?ticket=sample">https://example.com/webshell?ticket=sample</a></p>
      */
     @NameInMap("LoginUrl")
     public String loginUrl;

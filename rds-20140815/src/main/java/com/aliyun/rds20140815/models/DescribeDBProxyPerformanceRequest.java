@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBProxyPerformanceRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to query the ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The reserved parameter. You do not need to configure this parameter.</p>
+     * <p>A reserved parameter. No configuration is required.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>
@@ -37,13 +37,15 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String DBProxyInstanceType;
 
     /**
-     * <p>The aggregation dimension. Valid values:</p>
+     * <p>The aggregation dimension. You cannot specify both service and server at the same time. Valid values:</p>
      * <ul>
-     * <li>service: aggregates monitoring metrics by proxy endpoint.</li>
-     * <li>node: aggregates monitoring metrics by proxy node.</li>
-     * <li>server: aggregates monitoring metrics by database node.</li>
+     * <li><p>service: aggregates monitoring metrics by proxy endpoint.</p>
+     * </li>
+     * <li><p>node: aggregates monitoring metrics by proxy node.</p>
+     * </li>
+     * <li><p>server: aggregates monitoring metrics by database node.</p>
+     * </li>
      * </ul>
-     * <p>You cannot specify both service and server at the same time.</p>
      * 
      * <strong>example:</strong>
      * <p>service,node
@@ -64,7 +66,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The performance metric.</p>
+     * <p>The performance metrics.</p>
      * <p>ApsaraDB RDS for MySQL supports only <strong>Maxscale_CpuUsage</strong>: CPU utilization.</p>
      * <p>ApsaraDB RDS for PostgreSQL supports the following performance metrics:</p>
      * <ul>
@@ -89,7 +91,7 @@ public class DescribeDBProxyPerformanceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query the ID.</p>
+     * <p>The region ID. You can call the DescribeRegions operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

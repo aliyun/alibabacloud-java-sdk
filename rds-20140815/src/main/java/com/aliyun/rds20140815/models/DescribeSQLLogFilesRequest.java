@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSQLLogFilesRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
+     * <p>The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class DescribeSQLLogFilesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Valid values: <strong>1 to 100000</strong>.
+     * <p>The page number. Valid values: <strong>1</strong> to <strong>100000</strong>.
      * Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class DescribeSQLLogFilesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: <strong>30 to 200</strong>. Default value: <strong>30</strong>.</p>
+     * <p>The number of entries per page. Valid values: <strong>30</strong> to <strong>200</strong>. Default value: <strong>30</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
