@@ -11,7 +11,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
     public java.util.List<ListKVCacheStoreAttachInfoResponseBodyAttachInfos> attachInfos;
 
     /**
-     * <p>The query token, which is used to query the next batch of data.</p>
+     * <p>The query token. This token is used to query the next batch of data.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAARbaCuN6hiD08qrLdwJ9Fh3NUkN7qf+fcWj7joK8M6tU</p>
@@ -47,7 +47,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned for paging in a paged query.</p>
+     * <p>The total number of entries returned for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -110,7 +110,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
 
     public static class ListKVCacheStoreAttachInfoResponseBodyAttachInfos extends TeaModel {
         /**
-         * <p>The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.</p>
+         * <p>The time of the last mount operation. The time follows the ISO 8601 standard. If the instance is not mounted, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-20T08:30:00Z</p>
@@ -128,7 +128,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
         public Long capacity;
 
         /**
-         * <p>The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.</p>
+         * <p>The NVMe controller SN. This parameter is returned only when protocol is set to nvme.</p>
          * 
          * <strong>example:</strong>
          * <p>kvaaaaaaaaaaaaaaaa</p>
@@ -164,7 +164,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
         public String mountPointId;
 
         /**
-         * <p>The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.</p>
+         * <p>The NGUID of the NVMe channel device. This parameter is returned only when protocol is set to nvme.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-0000-0000-000000000001</p>
@@ -191,7 +191,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.</p>
+         * <p>The mount status. Valid values: Attaching, Attached, and Detaching. The record is deleted and not returned after the unmount operation is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>Attached</p>
@@ -209,7 +209,7 @@ public class ListKVCacheStoreAttachInfoResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The ID of the compute-side VSC.</p>
+         * <p>The compute-side VSC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsc-001</p>

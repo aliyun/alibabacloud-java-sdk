@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     /**
-     * <p>The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.</p>
+     * <p>The compute instance ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-dhag651dsda</p>
+     */
+    @NameInMap("InstanceId")
+    public String instanceId;
+
+    /**
+     * <p>The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("KvcsIds")
@@ -22,7 +31,7 @@ public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.</p>
+     * <p>The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.</p>
      * 
      * <strong>example:</strong>
      * <p>your-client-token</p>
@@ -31,7 +40,7 @@ public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.</p>
+     * <p>The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -40,7 +49,7 @@ public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The settings for the number of entries per page for paging in a paged query.</p>
+     * <p>The settings for the number of entries per page in paging.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -49,7 +58,7 @@ public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID, such as cn-hangzhou.</p>
+     * <p>The region ID. Example: cn-hangzhou.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +68,7 @@ public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.</p>
+     * <p>The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.</p>
      * 
      * <strong>example:</strong>
      * <p>vsc-dhag651dsda</p>
@@ -70,6 +79,14 @@ public class ListKVCacheStoreAttachInfoRequest extends TeaModel {
     public static ListKVCacheStoreAttachInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         ListKVCacheStoreAttachInfoRequest self = new ListKVCacheStoreAttachInfoRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListKVCacheStoreAttachInfoRequest setInstanceId(String instanceId) {
+        this.instanceId = instanceId;
+        return this;
+    }
+    public String getInstanceId() {
+        return this.instanceId;
     }
 
     public ListKVCacheStoreAttachInfoRequest setKvcsIds(java.util.List<String> kvcsIds) {

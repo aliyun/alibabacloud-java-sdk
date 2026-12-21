@@ -463,7 +463,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</p>
+     * <p>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</p>
      * <ul>
      * <li>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</li>
      * <li>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</li>
@@ -480,6 +480,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListKVCacheStoreAttachInfoResponse listKVCacheStoreAttachInfoWithOptions(ListKVCacheStoreAttachInfoRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.kvcsIds)) {
             query.put("KvcsIds", request.kvcsIds);
         }
@@ -527,7 +531,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.</p>
+     * <p>This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.</p>
      * <ul>
      * <li>A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.</li>
      * <li>This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.</li>
