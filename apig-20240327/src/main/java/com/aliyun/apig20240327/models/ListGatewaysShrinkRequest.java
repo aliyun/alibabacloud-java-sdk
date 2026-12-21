@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGatewaysShrinkRequest extends TeaModel {
     /**
-     * <p>The gateway ID for exact match.</p>
+     * <p>The gateway ID for exact match queries.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cpv4sqdl****</p>
@@ -23,7 +23,7 @@ public class ListGatewaysShrinkRequest extends TeaModel {
     public String gatewayType;
 
     /**
-     * <p>The keyword for exact match search. The search is case-insensitive.</p>
+     * <p>The keyword for case-insensitive full match searches.</p>
      * 
      * <strong>example:</strong>
      * <p>dev</p>
@@ -32,7 +32,7 @@ public class ListGatewaysShrinkRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The gateway name for exact match.</p>
+     * <p>The gateway name for exact match queries.</p>
      * 
      * <strong>example:</strong>
      * <p>itemcenter-gateway</p>
@@ -59,7 +59,7 @@ public class ListGatewaysShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The resource group.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aekzq6bzz5uyg2q</p>

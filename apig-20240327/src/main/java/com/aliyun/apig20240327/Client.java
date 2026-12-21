@@ -1486,6 +1486,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a consumer authorization rule.</p>
      * 
@@ -1540,6 +1543,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a consumer authorization rule.</p>
      * 
@@ -5914,6 +5920,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("gatewayId", request.gatewayId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.includeModelConcurrency)) {
+            query.put("includeModelConcurrency", request.includeModelConcurrency);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.includeModelRpm)) {
             query.put("includeModelRpm", request.includeModelRpm);
         }
@@ -5957,8 +5967,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves consumer authorization rules.</p>
+     * <p>Retrieves a consumer authorization rule.</p>
      * 
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      * 
@@ -5987,8 +6000,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves consumer authorization rules.</p>
+     * <p>Retrieves a consumer authorization rule.</p>
      * 
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      * @return GetConsumerAuthorizationRuleResponse
@@ -6345,7 +6361,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.</p>
+     * <p>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6371,7 +6387,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.</p>
+     * <p>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</p>
      * @return GetGatewayResponse
      */
     public GetGatewayResponse getGateway(String gatewayId) throws Exception {
@@ -7230,6 +7246,47 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getModelApiWithOptions(httpApiId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the concurrency throttling rules for a model.</p>
+     * 
+     * @param request GetModelConcurrencyLimitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetModelConcurrencyLimitResponse
+     */
+    public GetModelConcurrencyLimitResponse getModelConcurrencyLimitWithOptions(String gatewayId, String modelId, GetModelConcurrencyLimitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetModelConcurrencyLimit"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/gateways/" + com.aliyun.openapiutil.Client.getEncodeParam(gatewayId) + "/model-concurrency/" + com.aliyun.openapiutil.Client.getEncodeParam(modelId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetModelConcurrencyLimitResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the concurrency throttling rules for a model.</p>
+     * 
+     * @param request GetModelConcurrencyLimitRequest
+     * @return GetModelConcurrencyLimitResponse
+     */
+    public GetModelConcurrencyLimitResponse getModelConcurrencyLimit(String gatewayId, String modelId, GetModelConcurrencyLimitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getModelConcurrencyLimitWithOptions(gatewayId, modelId, request, headers, runtime);
     }
 
     /**
@@ -8833,8 +8890,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of consumer authorization rules.</p>
+     * <p>Retrieves a list of consumer authorization rules.</p>
      * 
      * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
      * 
@@ -8879,8 +8939,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of consumer authorization rules.</p>
+     * <p>Retrieves a list of consumer authorization rules.</p>
      * 
      * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
      * 
@@ -14847,7 +14910,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the attribute parameters of a gateway.</p>
+     * <p>Updates the feature parameters of a gateway.</p>
      * 
      * @param request UpdateGatewayFeatureRequest
      * @param headers map
@@ -14881,7 +14944,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the attribute parameters of a gateway.</p>
+     * <p>Updates the feature parameters of a gateway.</p>
      * 
      * @param request UpdateGatewayFeatureRequest
      * @return UpdateGatewayFeatureResponse
@@ -15836,6 +15899,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateModelApiWithOptions(httpApiId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the concurrency throttling rules for a model.</p>
+     * 
+     * @param request UpdateModelConcurrencyLimitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateModelConcurrencyLimitResponse
+     */
+    public UpdateModelConcurrencyLimitResponse updateModelConcurrencyLimitWithOptions(String gatewayId, String modelId, UpdateModelConcurrencyLimitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.consumerGroups)) {
+            body.put("consumerGroups", request.consumerGroups);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.consumers)) {
+            body.put("consumers", request.consumers);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            body.put("expectedRevision", request.expectedRevision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.globalConcurrency)) {
+            body.put("globalConcurrency", request.globalConcurrency);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateModelConcurrencyLimit"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/gateways/" + com.aliyun.openapiutil.Client.getEncodeParam(gatewayId) + "/model-concurrency/" + com.aliyun.openapiutil.Client.getEncodeParam(modelId) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateModelConcurrencyLimitResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the concurrency throttling rules for a model.</p>
+     * 
+     * @param request UpdateModelConcurrencyLimitRequest
+     * @return UpdateModelConcurrencyLimitResponse
+     */
+    public UpdateModelConcurrencyLimitResponse updateModelConcurrencyLimit(String gatewayId, String modelId, UpdateModelConcurrencyLimitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateModelConcurrencyLimitWithOptions(gatewayId, modelId, request, headers, runtime);
     }
 
     /**

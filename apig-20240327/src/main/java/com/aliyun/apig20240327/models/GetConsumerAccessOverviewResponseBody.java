@@ -279,6 +279,175 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
 
     }
 
+    public static class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups extends TeaModel {
+        /**
+         * <p>The maximum number of concurrent requests on this model for each member of the group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
+         */
+        @NameInMap("concurrency")
+        public Long concurrency;
+
+        /**
+         * <p>The stable consumer group ID corresponding to the inherited rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>csg-example01</p>
+         */
+        @NameInMap("consumerGroupId")
+        public String consumerGroupId;
+
+        /**
+         * <p>The current name of the consumer group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>team-apps</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        public static GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups build(java.util.Map<String, ?> map) throws Exception {
+            GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups self = new GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups();
+            return TeaModel.build(map, self);
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups setConcurrency(Long concurrency) {
+            this.concurrency = concurrency;
+            return this;
+        }
+        public Long getConcurrency() {
+            return this.concurrency;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups setConsumerGroupId(String consumerGroupId) {
+            this.consumerGroupId = consumerGroupId;
+            return this;
+        }
+        public String getConsumerGroupId() {
+            return this.consumerGroupId;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+    }
+
+    public static class GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits extends TeaModel {
+        /**
+         * <p>The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
+         */
+        @NameInMap("consumerConcurrency")
+        public Long consumerConcurrency;
+
+        /**
+         * <p>The groups to which the current consumer belongs and that have configured limits on this model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;name&quot;:&quot;team-apps&quot;,&quot;concurrency&quot;:300}]</p>
+         */
+        @NameInMap("consumerGroups")
+        public java.util.List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups> consumerGroups;
+
+        /**
+         * <p>The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
+         */
+        @NameInMap("effectiveConcurrency")
+        public Long effectiveConcurrency;
+
+        /**
+         * <p>The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1800</p>
+         */
+        @NameInMap("globalConcurrency")
+        public Long globalConcurrency;
+
+        /**
+         * <p>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>msc-example01</p>
+         */
+        @NameInMap("modelId")
+        public String modelId;
+
+        /**
+         * <p>Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("pending")
+        public Boolean pending;
+
+        public static GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits build(java.util.Map<String, ?> map) throws Exception {
+            GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits self = new GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits();
+            return TeaModel.build(map, self);
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits setConsumerConcurrency(Long consumerConcurrency) {
+            this.consumerConcurrency = consumerConcurrency;
+            return this;
+        }
+        public Long getConsumerConcurrency() {
+            return this.consumerConcurrency;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits setConsumerGroups(java.util.List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups> consumerGroups) {
+            this.consumerGroups = consumerGroups;
+            return this;
+        }
+        public java.util.List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups> getConsumerGroups() {
+            return this.consumerGroups;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits setEffectiveConcurrency(Long effectiveConcurrency) {
+            this.effectiveConcurrency = effectiveConcurrency;
+            return this;
+        }
+        public Long getEffectiveConcurrency() {
+            return this.effectiveConcurrency;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits setGlobalConcurrency(Long globalConcurrency) {
+            this.globalConcurrency = globalConcurrency;
+            return this;
+        }
+        public Long getGlobalConcurrency() {
+            return this.globalConcurrency;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits setModelId(String modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public String getModelId() {
+            return this.modelId;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits setPending(Boolean pending) {
+            this.pending = pending;
+            return this;
+        }
+        public Boolean getPending() {
+            return this.pending;
+        }
+
+    }
+
     public static class GetConsumerAccessOverviewResponseBodyDataModelRpmLimitsConsumerGroups extends TeaModel {
         /**
          * <p>The stable consumer group ID corresponding to the inherited rule.</p>
@@ -1392,6 +1561,15 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         public java.util.List<GetConsumerAccessOverviewResponseBodyDataImpacts> impacts;
 
         /**
+         * <p>The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;consumerConcurrency&quot;:300,&quot;globalConcurrency&quot;:1800}]</p>
+         */
+        @NameInMap("modelConcurrencyLimits")
+        public java.util.List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits> modelConcurrencyLimits;
+
+        /**
          * <p>The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.</p>
          * 
          * <strong>example:</strong>
@@ -1462,6 +1640,14 @@ public class GetConsumerAccessOverviewResponseBody extends TeaModel {
         }
         public java.util.List<GetConsumerAccessOverviewResponseBodyDataImpacts> getImpacts() {
             return this.impacts;
+        }
+
+        public GetConsumerAccessOverviewResponseBodyData setModelConcurrencyLimits(java.util.List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits> modelConcurrencyLimits) {
+            this.modelConcurrencyLimits = modelConcurrencyLimits;
+            return this;
+        }
+        public java.util.List<GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits> getModelConcurrencyLimits() {
+            return this.modelConcurrencyLimits;
         }
 
         public GetConsumerAccessOverviewResponseBodyData setModelRpmLimits(java.util.List<GetConsumerAccessOverviewResponseBodyDataModelRpmLimits> modelRpmLimits) {

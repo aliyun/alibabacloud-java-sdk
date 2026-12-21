@@ -15,6 +15,15 @@ public class GetConsumerAccessOverviewRequest extends TeaModel {
     public String gatewayId;
 
     /**
+     * <p>Specifies whether to query the model concurrency limits. Default value: false. When set to true, modelConcurrencyLimits is returned for dedicated instances.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("includeModelConcurrency")
+    public Boolean includeModelConcurrency;
+
+    /**
      * <p>Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.</p>
      * 
      * <strong>example:</strong>
@@ -43,6 +52,14 @@ public class GetConsumerAccessOverviewRequest extends TeaModel {
     }
     public String getGatewayId() {
         return this.gatewayId;
+    }
+
+    public GetConsumerAccessOverviewRequest setIncludeModelConcurrency(Boolean includeModelConcurrency) {
+        this.includeModelConcurrency = includeModelConcurrency;
+        return this;
+    }
+    public Boolean getIncludeModelConcurrency() {
+        return this.includeModelConcurrency;
     }
 
     public GetConsumerAccessOverviewRequest setIncludeModelRpm(Boolean includeModelRpm) {

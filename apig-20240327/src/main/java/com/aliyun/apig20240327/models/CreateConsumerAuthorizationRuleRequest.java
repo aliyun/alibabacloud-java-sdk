@@ -11,7 +11,7 @@ public class CreateConsumerAuthorizationRuleRequest extends TeaModel {
     public java.util.List<AuthorizationResourceInfo> authorizationResourceInfos;
 
     /**
-     * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
+     * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
      * 
      * <strong>example:</strong>
      * <p>LongTerm</p>
@@ -20,7 +20,7 @@ public class CreateConsumerAuthorizationRuleRequest extends TeaModel {
     public String expireMode;
 
     /**
-     * <p>The expiration timestamp.</p>
+     * <p>The expiration time.</p>
      * 
      * <strong>example:</strong>
      * <p>1750852089975</p>
