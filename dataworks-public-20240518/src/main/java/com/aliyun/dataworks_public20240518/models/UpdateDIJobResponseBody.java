@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDIJobResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AAC30B35-820D-5F3E-A42C-E96BB****</p>
@@ -14,12 +14,10 @@ public class UpdateDIJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The request was successful.</p>
-     * </li>
-     * <li><p><code>false</code>: The request failed.</p>
-     * </li>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

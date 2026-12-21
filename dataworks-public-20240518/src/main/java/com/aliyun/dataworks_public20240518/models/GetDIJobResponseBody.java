@@ -112,7 +112,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <p>The synchronization type that requires periodic scheduling. Valid values:</p>
          * <ul>
          * <li>Full: full data synchronization.</li>
-         * <li>OfflineIncremental: batch incremental data synchronization.</li>
+         * <li>OfflineIncremental: offline incremental synchronization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,11 +155,11 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoJobSettingsDdlHandlingSettings extends TeaModel {
         /**
-         * <p>The handling action. Valid values:</p>
+         * <p>The action to be performed. Valid values:</p>
          * <ul>
          * <li>Ignore: ignores the DDL statement.</li>
          * <li>Critical: reports an error.</li>
-         * <li>Normal: handles the DDL statement normally.</li>
+         * <li>Normal: processes the DDL statement normally.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -211,10 +211,10 @@ public class GetDIJobResponseBody extends TeaModel {
         /**
          * <p>The name of the setting. Valid values:</p>
          * <ul>
-         * <li>src.offline.datasource.max.connection: the maximum number of connections to the source for batch tasks.</li>
+         * <li>src.offline.datasource.max.connection: the maximum number of connections to the source for offline batch tasks.</li>
          * <li>dst.offline.truncate: specifies whether to truncate the destination table.</li>
-         * <li>runtime.offline.speed.limit.enable: specifies whether to enable throttling for batch tasks.</li>
-         * <li>runtime.offline.concurrent: the concurrency of batch synchronization tasks.</li>
+         * <li>runtime.offline.speed.limit.enable: specifies whether to enable throttling for offline batch tasks.</li>
+         * <li>runtime.offline.concurrent: the concurrency of offline batch synchronization tasks.</li>
          * <li>runtime.enable.auto.create.schema: specifies whether to automatically create a schema at the destination.</li>
          * <li>runtime.realtime.concurrent: the concurrency of real-time tasks.</li>
          * <li>runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.</li>
@@ -268,8 +268,8 @@ public class GetDIJobResponseBody extends TeaModel {
          * <ul>
          * <li>Example: {&quot;destinationChannelSettings&quot;:{&quot;kafkaClientProperties&quot;:[{&quot;key&quot;:&quot;linger.ms&quot;,&quot;value&quot;:&quot;100&quot;}],&quot;keyColumns&quot;:[&quot;col3&quot;],&quot;writeMode&quot;:&quot;canal&quot;}}</li>
          * <li>kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.</li>
-         * <li>keyColumns: the Kafka columns to which data is written.</li>
-         * <li>writeMode: the format in which data is written to Kafka. Valid values: json and canal.</li>
+         * <li>keyColumns: the columns whose values are written to Kafka.</li>
+         * <li>writeMode: the write format for Kafka. Valid values: json and canal.</li>
          * </ul>
          * <ol start="2">
          * <li>Holo2Holo</li>
@@ -277,7 +277,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <ul>
          * <li><p>Example: {&quot;destinationChannelSettings&quot;:{&quot;conflictMode&quot;:&quot;replace&quot;,&quot;dynamicColumnAction&quot;:&quot;replay&quot;,&quot;writeMode&quot;:&quot;replay&quot;}}</p>
          * </li>
-         * <li><p>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).</p>
+         * <li><p>conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore the conflict).</p>
          * </li>
          * <li><p>writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).</p>
          * </li>
@@ -292,7 +292,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public String channelSettings;
 
         /**
-         * <p>The column type mappings.</p>
+         * <p>The column data type mappings.</p>
          */
         @NameInMap("ColumnDataTypeSettings")
         public java.util.List<GetDIJobResponseBodyPagingInfoJobSettingsColumnDataTypeSettings> columnDataTypeSettings;
@@ -364,7 +364,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettings extends TeaModel {
         /**
-         * <p>The number of compute units (CUs) of the scheduling resource group used by the batch synchronization task.</p>
+         * <p>The number of compute units (CUs) of the scheduling resource group used by the offline synchronization task.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>
@@ -373,7 +373,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public Double requestedCu;
 
         /**
-         * <p>The name of the data integration resource group used for batch synchronization.</p>
+         * <p>The name of the Data Integration resource group used for offline synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>di_resourcegroup_v1</p>
@@ -406,7 +406,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSettings extends TeaModel {
         /**
-         * <p>The number of CUs of the data integration resource group used for real-time synchronization.</p>
+         * <p>The number of CUs of the Data Integration resource group used for real-time synchronization.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>
@@ -415,7 +415,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public Double requestedCu;
 
         /**
-         * <p>The name of the data integration resource group used by the real-time task.</p>
+         * <p>The name of the Data Integration resource group used by the real-time task.</p>
          * 
          * <strong>example:</strong>
          * <p>di_resourcegroup_v1</p>
@@ -448,7 +448,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoResourceSettingsScheduleResourceSettings extends TeaModel {
         /**
-         * <p>The number of CUs of the data integration resource group used by the batch scheduling task.</p>
+         * <p>The number of CUs of the Data Integration resource group used by the offline scheduling task.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>
@@ -457,7 +457,7 @@ public class GetDIJobResponseBody extends TeaModel {
         public Double requestedCu;
 
         /**
-         * <p>The name of the scheduling resource group used by the batch scheduling task.</p>
+         * <p>The name of the scheduling resource group used by the offline scheduling task.</p>
          * 
          * <strong>example:</strong>
          * <p>schedual_resourcegroup_v1</p>
@@ -490,7 +490,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfoResourceSettings extends TeaModel {
         /**
-         * <p>The batch synchronization resources.</p>
+         * <p>The offline synchronization resources.</p>
          */
         @NameInMap("OfflineResourceSettings")
         public GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettings offlineResourceSettings;
@@ -842,16 +842,16 @@ public class GetDIJobResponseBody extends TeaModel {
          * <li>If not specified, the default rule is to add no columns and perform no replication.</li>
          * <li>columnName: the name of the added column.</li>
          * <li>columnValueType: the value type of the added column. Valid values: Constant and Variable.</li>
-         * <li>columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</li>
+         * <li>columnValue: the value of the added column. When columnValueType is Constant, the value is a custom constant of the String type. When columnValueType is Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).</li>
          * </ul>
          * <ol start="3">
-         * <li>Specify the primary key column names for the destination table (DefinePrimaryKey)</li>
+         * <li>Specify the primary key column names of the destination table (DefinePrimaryKey)</li>
          * </ol>
          * <ul>
          * <li>Example: {&quot;columns&quot;:[&quot;ukcolumn1&quot;,&quot;ukcolumn2&quot;]}</li>
          * <li>If not specified, the source primary key columns are used by default.</li>
-         * <li>When the destination is an existing table: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
-         * <li>When the destination uses automatic table creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
+         * <li>When the destination is an existing table: the Data Integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
+         * <li>When the destination table requires automatic creation: the Data Integration system performs automatic creation of the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.</li>
          * </ul>
          * <ol start="4">
          * <li>DML handling rule (HandleDml)</li>
@@ -860,9 +860,9 @@ public class GetDIJobResponseBody extends TeaModel {
          * <li>Example:
          * {&quot;dmlPolicies&quot;:[{&quot;dmlType&quot;:&quot;Delete&quot;,&quot;dmlAction&quot;:&quot;Filter&quot;,&quot;filterCondition&quot;:&quot;id &gt; 1&quot;}]}</li>
          * <li>If not specified, the default rule is Normal for Insert, Update, and Delete.</li>
-         * <li>dmlType: the DML operations type. Valid values: Insert, Update, and Delete.</li>
-         * <li>dmlAction: the DML handling policy. Valid values: Normal (normal handling), Ignore (ignore), Filter (conditional normal handling, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</li>
-         * <li>filterCondition: the DML filter condition, used when dmlAction is set to Filter.</li>
+         * <li>dmlType: the DML operation type. Valid values: Insert, Update, and Delete.</li>
+         * <li>dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).</li>
+         * <li>filterCondition: the DML filter condition, used when dmlAction is Filter.</li>
          * </ul>
          * <ol start="5">
          * <li>Incremental condition (DefineIncrementalCondition)</li>
@@ -878,7 +878,7 @@ public class GetDIJobResponseBody extends TeaModel {
          * <ul>
          * <li>Example:
          * {&quot;cronExpress&quot;:&quot; * * * * * *&quot;, &quot;cycleType&quot;:&quot;1&quot;}</li>
-         * <li>Specifies the scheduling parameters for the periodic task.</li>
+         * <li>Specifies the scheduling parameters for the periodically scheduled task.</li>
          * </ul>
          * <ol start="7">
          * <li>Specify the partition key (DefinePartitionKey)</li>
@@ -959,7 +959,7 @@ public class GetDIJobResponseBody extends TeaModel {
 
     public static class GetDIJobResponseBodyPagingInfo extends TeaModel {
         /**
-         * <p><strong>[Deprecated]</strong> This field is deprecated. Use the Id field instead.</p>
+         * <p><strong>[Deprecated]</strong> Use the Id field instead.</p>
          * 
          * <strong>example:</strong>
          * <p>32601</p>
@@ -993,6 +993,196 @@ public class GetDIJobResponseBody extends TeaModel {
         public String destinationDataSourceType;
 
         /**
+         * <p>The code content in script mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;resourceSettings&quot;: {
+         *         &quot;realtimeResourceSettings&quot;: {
+         *             &quot;requestedCu&quot;: 2,
+         *             &quot;resourceGroupIdentifier&quot;: &quot;Serverless_res_group_123_456&quot;
+         *         },
+         *         &quot;offlineResourceSettings&quot;: {
+         *             &quot;requestedCu&quot;: 2,
+         *             &quot;resourceGroupIdentifier&quot;: &quot;Serverless_res_group_123_456&quot;
+         *         }
+         *     },
+         *     &quot;tableMappings&quot;: [
+         *         {
+         *             &quot;sourceObjectSelectionRules&quot;: [
+         *                 {
+         *                     &quot;expression&quot;: &quot;autotest_hologres&quot;,
+         *                     &quot;action&quot;: &quot;Include&quot;,
+         *                     &quot;expressionType&quot;: &quot;Exact&quot;,
+         *                     &quot;objectType&quot;: &quot;Datasource&quot;
+         *                 },
+         *                 {
+         *                     &quot;expression&quot;: &quot;auto_holo_2661647&quot;,
+         *                     &quot;action&quot;: &quot;Include&quot;,
+         *                     &quot;expressionType&quot;: &quot;Exact&quot;,
+         *                     &quot;objectType&quot;: &quot;Table&quot;
+         *                 },
+         *                 {
+         *                     &quot;expression&quot;: &quot;public&quot;,
+         *                     &quot;action&quot;: &quot;Include&quot;,
+         *                     &quot;expressionType&quot;: &quot;Exact&quot;,
+         *                     &quot;objectType&quot;: &quot;Schema&quot;
+         *                 }
+         *             ],
+         *             &quot;transformationRules&quot;: [
+         *                 {
+         *                     &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *                     &quot;ruleActionType&quot;: &quot;SourceSchema&quot;,
+         *                     &quot;ruleName&quot;: &quot;SourceSchema_Table_BStf8aXPSCJjOWGe&quot;
+         *                 },
+         *                 {
+         *                     &quot;ruleTargetType&quot;: &quot;Schema&quot;,
+         *                     &quot;ruleActionType&quot;: &quot;Rename&quot;,
+         *                     &quot;ruleName&quot;: &quot;Rename_Schema_3qWNOIsljtInvKJy&quot;
+         *                 },
+         *                 {
+         *                     &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *                     &quot;ruleActionType&quot;: &quot;Rename&quot;,
+         *                     &quot;ruleName&quot;: &quot;Rename_Table_o3PVQq1aIKDGoVVW&quot;
+         *                 },
+         *                 {
+         *                     &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *                     &quot;ruleActionType&quot;: &quot;DefineDstTableSettings&quot;,
+         *                     &quot;ruleName&quot;: &quot;DefineDstTableSettings_Table_BhJltOmOCIc81fzi&quot;
+         *                 },
+         *                 {
+         *                     &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *                     &quot;ruleActionType&quot;: &quot;ColumnMapping&quot;,
+         *                     &quot;ruleName&quot;: &quot;ColumnMapping_Table_nP4hJPX1wh2W3fpo&quot;
+         *                 }
+         *             ]
+         *         }
+         *     ],
+         *     &quot;sourceDataSourceSettings&quot;: [
+         *         {
+         *             &quot;dataSourceProperties&quot;: {
+         *                 &quot;timeZone&quot;: &quot;Asia/Shanghai&quot;
+         *             },
+         *             &quot;dataSourceName&quot;: &quot;autotest_hologres&quot;
+         *         }
+         *     ],
+         *     &quot;jobSettings&quot;: {
+         *         &quot;runtimeSettings&quot;: [</p>
+         * <pre><code>    ],
+         *     &quot;ddlHandlingSettings&quot;: [
+         * 
+         *     ],
+         *     &quot;columnDataTypeSettings&quot;: [
+         * 
+         *     ],
+         *     &quot;cycleScheduleSettings&quot;: {
+         * 
+         *     },
+         *     &quot;channelSettings&quot;: {
+         *         &quot;destinationChannelSettings&quot;: {
+         *             &quot;conflictMode&quot;: &quot;replace&quot;,
+         *             &quot;dynamicColumnAction&quot;: &quot;replay&quot;,
+         *             &quot;writeMode&quot;: &quot;replay&quot;
+         *         },
+         *         &quot;sourceChannelSettings&quot;: {
+         * 
+         *         }
+         *     }
+         * },
+         * &quot;destinationDataSourceType&quot;: &quot;Hologres&quot;,
+         * &quot;transformationRules&quot;: [
+         *     {
+         *         &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *         &quot;ruleName&quot;: &quot;SourceSchema_Table_BStf8aXPSCJjOWGe&quot;,
+         *         &quot;ruleActionType&quot;: &quot;SourceSchema&quot;,
+         *         &quot;ruleExpression&quot;: {
+         *             &quot;columns&quot;: [
+         *                 {
+         *                     &quot;name&quot;: &quot;id&quot;,
+         *                     &quot;category&quot;: &quot;normal&quot;,
+         *                     &quot;type&quot;: &quot;BIGINT&quot;
+         *                 },
+         *                 {
+         *                     &quot;name&quot;: &quot;decimal&quot;,
+         *                     &quot;category&quot;: &quot;normal&quot;,
+         *                     &quot;type&quot;: &quot;DECIMAL&quot;
+         *                 }
+         *             ]
+         *         }
+         *     },
+         *     {
+         *         &quot;ruleTargetType&quot;: &quot;Schema&quot;,
+         *         &quot;ruleName&quot;: &quot;Rename_Schema_3qWNOIsljtInvKJy&quot;,
+         *         &quot;ruleActionType&quot;: &quot;Rename&quot;,
+         *         &quot;ruleExpression&quot;: {
+         *             &quot;expression&quot;: &quot;public&quot;
+         *         }
+         *     },
+         *     {
+         *         &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *         &quot;ruleName&quot;: &quot;Rename_Table_o3PVQq1aIKDGoVVW&quot;,
+         *         &quot;ruleActionType&quot;: &quot;Rename&quot;,
+         *         &quot;ruleExpression&quot;: {
+         *             &quot;expression&quot;: &quot;auto_holo_2661647_dst&quot;
+         *         }
+         *     },
+         *     {
+         *         &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *         &quot;ruleName&quot;: &quot;DefineDstTableSettings_Table_BhJltOmOCIc81fzi&quot;,
+         *         &quot;ruleActionType&quot;: &quot;DefineDstTableSettings&quot;,
+         *         &quot;ruleExpression&quot;: {
+         *             &quot;ddlString&quot;: &quot;BEGIN;
+         * </code></pre>
+         * <p>CREATE TABLE IF NOT EXISTS public.auto_holo_2661647_dst (
+         *    id          BIGINT PRIMARY KEY,
+         *    &quot;decimal&quot;   DECIMAL(38,18)
+         * );
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;time_to_live_in_seconds&quot;, &quot;3153600000&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;orientation&quot;, &quot;column&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;binlog.level&quot;, &quot;replica&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;binlog.ttl&quot;, &quot;2592000&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;bitmap_columns&quot;, &quot;&quot;text&quot;,&quot;char&quot;,&quot;varchar&quot;&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;dictionary_encoding_columns&quot;, &quot;&quot;text&quot;:auto,&quot;bytea&quot;:auto,&quot;char&quot;:auto,&quot;varchar&quot;:auto&quot;);
+         * CALL SET_TABLE_PROPERTY(&quot;public.auto_holo_2661647_dst&quot;, &quot;distribution_key&quot;, &quot;&quot;id&quot;&quot;);
+         * COMMIT;
+         * &quot;,
+         *                 &quot;ddlType&quot;: &quot;STRUCT&quot;
+         *             }
+         *         },
+         *         {
+         *             &quot;ruleTargetType&quot;: &quot;Table&quot;,
+         *             &quot;ruleName&quot;: &quot;ColumnMapping_Table_nP4hJPX1wh2W3fpo&quot;,
+         *             &quot;ruleActionType&quot;: &quot;ColumnMapping&quot;,
+         *             &quot;ruleExpression&quot;: {
+         *                 &quot;columnMapping&quot;: [
+         *                     {
+         *                         &quot;sourceColName&quot;: &quot;id&quot;,
+         *                         &quot;dstColName&quot;: &quot;id&quot;
+         *                     },
+         *                     {
+         *                         &quot;sourceColName&quot;: &quot;decimal&quot;,
+         *                         &quot;dstColName&quot;: &quot;decimal&quot;
+         *                     }
+         *                 ]
+         *             }
+         *         }
+         *     ],
+         *     &quot;migrationType&quot;: &quot;FullAndRealtimeIncremental&quot;,
+         *     &quot;destinationDataSourceSettings&quot;: [
+         *         {
+         *             &quot;dataSourceProperties&quot;: {</p>
+         * <pre><code>        },
+         *         &quot;dataSourceName&quot;: &quot;autotest_hologres&quot;
+         *     }
+         * ],
+         * &quot;sourceDataSourceType&quot;: &quot;Hologres&quot;
+         * </code></pre>
+         * <p>}</p>
+         */
+        @NameInMap("FileSpec")
+        public String fileSpec;
+
+        /**
          * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
@@ -1018,14 +1208,14 @@ public class GetDIJobResponseBody extends TeaModel {
 
         /**
          * <p>The status of the task.
-         * Synchronization status. Valid values:</p>
+         * Valid values:</p>
          * <ul>
-         * <li>Finished: The task is completed successfully.</li>
-         * <li>Failed: The task failed.</li>
-         * <li>Running: The task is running.</li>
-         * <li>Initialized: The task is initialized but not started.</li>
-         * <li>Stopping: The task is being stopped.</li>
-         * <li>Stop: The task is stopped.</li>
+         * <li>Finished: the task ran successfully and has finished.</li>
+         * <li>Failed: the task failed to run.</li>
+         * <li>Running: the task is running.</li>
+         * <li>Initialized: the task is initialized but not started.</li>
+         * <li>Stopping: the task is being stopped.</li>
+         * <li>Stop: the task is stopped.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1037,11 +1227,11 @@ public class GetDIJobResponseBody extends TeaModel {
         /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><p>DatabaseRealtimeMigration: real-time synchronization for the entire database. Synchronizes multiple tables from multiple source databases in streaming mode. Supports full data only, incremental data only, or both full and incremental data.</p>
+         * <li><p>DatabaseRealtimeMigration: performs stream synchronization for multiple tables in multiple source databases. Supports full synchronization only, incremental synchronization only, or full and incremental synchronization.</p>
          * </li>
-         * <li><p>DatabaseOfflineMigration: batch synchronization for the entire database. Synchronizes multiple tables from multiple source databases in batch mode. Supports full data only, incremental data only, or both full and incremental data.</p>
+         * <li><p>DatabaseOfflineMigration: performs batch synchronization for multiple tables in multiple source databases. Supports full synchronization only, incremental synchronization only, or full and incremental synchronization.</p>
          * </li>
-         * <li><p>SingleTableRealtimeMigration: real-time synchronization for a single table. Synchronizes a single source table in streaming mode.</p>
+         * <li><p>SingleTableRealtimeMigration: performs stream synchronization for a single source table.</p>
          * </li>
          * </ul>
          * 
@@ -1054,11 +1244,11 @@ public class GetDIJobResponseBody extends TeaModel {
         /**
          * <p>The synchronization type. Valid values:</p>
          * <ul>
-         * <li>FullAndRealtimeIncremental: full and real-time incremental data synchronization (real-time synchronization for the entire database).</li>
-         * <li>RealtimeIncremental: real-time incremental data synchronization (real-time synchronization for a single table).</li>
-         * <li>Full: full data synchronization (batch synchronization for the entire database).</li>
-         * <li>OfflineIncremental: batch incremental data synchronization (batch synchronization for the entire database).</li>
-         * <li>FullAndOfflineIncremental: full and batch incremental data synchronization (batch synchronization for the entire database).</li>
+         * <li>FullAndRealtimeIncremental: full and real-time incremental synchronization (real-time synchronization for the entire database).</li>
+         * <li>RealtimeIncremental: real-time incremental synchronization (real-time synchronization for a single table).</li>
+         * <li>Full: full synchronization (offline synchronization for the entire database).</li>
+         * <li>OfflineIncremental: offline incremental synchronization (offline synchronization for the entire database).</li>
+         * <li>FullAndOfflineIncremental: full and offline incremental synchronization (offline synchronization for the entire database).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1198,6 +1388,14 @@ public class GetDIJobResponseBody extends TeaModel {
         }
         public String getDestinationDataSourceType() {
             return this.destinationDataSourceType;
+        }
+
+        public GetDIJobResponseBodyPagingInfo setFileSpec(String fileSpec) {
+            this.fileSpec = fileSpec;
+            return this;
+        }
+        public String getFileSpec() {
+            return this.fileSpec;
         }
 
         public GetDIJobResponseBodyPagingInfo setId(Long id) {

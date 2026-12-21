@@ -186,7 +186,7 @@ public class ListCrossCloudImportPipelineRunItemsResponseBody extends TeaModel {
 
     public static class ListCrossCloudImportPipelineRunItemsResponseBodyData extends TeaModel {
         /**
-         * <p>The page number. Pages start from 1.</p>
+         * <p>The page number, starting at 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

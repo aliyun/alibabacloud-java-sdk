@@ -44,8 +44,8 @@ public class ListDataAssetsRequest extends TeaModel {
     /**
      * <p>The workspace environment to which the data asset belongs. Valid values:</p>
      * <ul>
-     * <li>Dev: Development environment.</li>
-     * <li>Prod: Production environment.</li>
+     * <li>Dev: development environment.</li>
+     * <li>Prod: production environment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class ListDataAssetsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The page number. Pages start from 1. Default value: 1.</p>
+     * <p>The page number. Page numbers start at 1. The default value is 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -91,10 +91,10 @@ public class ListDataAssetsRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The list of tags associated with the data assets. This parameter is used to filter query results based on tags:</p>
+     * <p>The tags used to filter data assets.</p>
      * <ul>
-     * <li>Multiple values are evaluated with an OR logical operator. For example, if you specify <code>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</code>, the system queries data assets that contain any of the specified tags.</li>
-     * <li>If this parameter is not specified or is left empty, no tag-based filtering is performed.</li>
+     * <li>If you specify multiple tags, a data asset is returned if it has any of them. For example, <code>[&quot;key1:v1&quot;, &quot;key2:v1&quot;, &quot;key3:v1&quot;]</code> matches assets that have at least one of these three tags.</li>
+     * <li>If you omit this parameter or leave it empty, the results are not filtered by tag.</li>
      * </ul>
      */
     @NameInMap("Tags")
@@ -187,8 +187,8 @@ public class ListDataAssetsRequest extends TeaModel {
 
     public static class ListDataAssetsRequestTags extends TeaModel {
         /**
-         * <p>The custom tag key entered by the user.</p>
-         * <p>The key can be up to 64 characters long. It cannot start with <code>dw:</code> and can contain only Chinese characters, English letters, digits, and these special characters: <code>-@#*&lt;&gt;|[]()+=&amp;%$!~</code>.</p>
+         * <p>The custom tag key.</p>
+         * <p>The key can be up to 64 characters long and cannot start with <code>dw:</code>. It can contain only Chinese characters, English letters, digits, and the following special characters: <code>-@#*&lt;&gt;|[]()+=&amp;%$!~</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>

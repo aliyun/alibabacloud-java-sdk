@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentSessionConfigRequest extends TeaModel {
     /**
-     * <p>The request ID of the caller.</p>
+     * <p>The ID of the caller request.</p>
      * 
      * <strong>example:</strong>
      * <p>session-config-001</p>

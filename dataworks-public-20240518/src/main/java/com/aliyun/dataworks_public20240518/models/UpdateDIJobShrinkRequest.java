@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDIJobShrinkRequest extends TeaModel {
     /**
-     * <p>This parameter is deprecated. Use the <code>Id</code> parameter instead.</p>
+     * <p><strong>[Deprecated]</strong> Use the Id parameter instead.</p>
      * 
      * <strong>example:</strong>
      * <p>11588</p>
@@ -15,7 +15,7 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public Long DIJobId;
 
     /**
-     * <p>The description of the synchronization job.</p>
+     * <p>The description of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>DI Job Demo</p>
@@ -24,7 +24,7 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The job configuration in script mode.</p>
+     * <p>The code content in script mode.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -214,7 +214,7 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public String fileSpec;
 
     /**
-     * <p>The ID of the synchronization job.</p>
+     * <p>The task ID. You must specify at least one of Id and DIJobId. DIJobId is deprecated, so we recommend that you use Id. You can obtain the task ID from <code>DIJobs[].Id</code> returned by calling the ListDIJobs operation with the ProjectId parameter specified.</p>
      * 
      * <strong>example:</strong>
      * <p>11588</p>
@@ -223,13 +223,13 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The settings for the synchronization job. This includes DDL handling settings, data type mappings for columns between the source and destination, and runtime parameters.</p>
+     * <p>The settings at the synchronization task level, including DDL handling policies, column data type mapping policies between the source and destination, and task runtime parameters.</p>
      */
     @NameInMap("JobSettings")
     public String jobSettingsShrink;
 
     /**
-     * <p>The owner of the synchronization job.</p>
+     * <p>The owner of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>95279527</p>
@@ -238,7 +238,7 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can call the <a href="https://help.aliyun.com/document_detail/178393.html">ListProjects</a> operation to get the workspace ID.</p>
+     * <p>The DataWorks workspace ID. You can obtain the workspace ID by calling the <a href="https://help.aliyun.com/document_detail/178393.html">ListProjects</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>
@@ -247,13 +247,13 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>The resource settings.</p>
+     * <p>The resource settings. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error. The ResourceGroupIdentifier must belong to a resource group visible in the workspace where the task resides. You can obtain valid values by calling the ListResourceGroups operation with the ProjectId parameter specified. If the resource group is not within the visible scope, the API returns a 400 error.</p>
      */
     @NameInMap("ResourceSettings")
     public String resourceSettingsShrink;
 
     /**
-     * <p>A list of object transformation mappings. Each mapping specifies a set of selection rules for source objects and a list of transformation rules that apply to the selected objects.</p>
+     * <p>The list of synchronization object transformation mappings. Each element in the list describes a set of source synchronization object selection rules and a list of synchronization object transformation rules applied to the selected objects. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error.</p>
      * <blockquote>
      * <p>[ { &quot;SourceObjectSelectionRules&quot;:[ { &quot;ObjectType&quot;:&quot;Database&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;biz_db&quot; }, { &quot;ObjectType&quot;:&quot;Schema&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;s1&quot; }, { &quot;ObjectType&quot;:&quot;Table&quot;, &quot;Action&quot;:&quot;Include&quot;, &quot;ExpressionType&quot;:&quot;Exact&quot;, &quot;Expression&quot;:&quot;table1&quot; } ], &quot;TransformationRuleNames&quot;:[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot; } ] } ]</p>
      * </blockquote>
@@ -262,7 +262,7 @@ public class UpdateDIJobShrinkRequest extends TeaModel {
     public String tableMappingsShrink;
 
     /**
-     * <p>A list of transformation rule definitions.</p>
+     * <p>The list of synchronization object transformation rule definitions.</p>
      * <blockquote>
      * <p>[ { &quot;RuleName&quot;:&quot;my_database_rename_rule&quot;, &quot;RuleActionType&quot;:&quot;Rename&quot;, &quot;RuleTargetType&quot;:&quot;Schema&quot;, &quot;RuleExpression&quot;:&quot;{&quot;expression&quot;:&quot;${srcDatasoureName}_${srcDatabaseName}&quot;}&quot; } ]</p>
      * </blockquote>

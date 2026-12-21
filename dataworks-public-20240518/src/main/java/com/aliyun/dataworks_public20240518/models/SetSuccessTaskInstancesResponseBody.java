@@ -14,7 +14,7 @@ public class SetSuccessTaskInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The batch results keyed by task instance ID. In each result, <code>Success</code> indicates whether the instance was marked as successful. If an operation fails for an instance, see its <code>Message</code> field.</p>
+     * <p>The results of the batch operation, with task instance IDs as keys. The <code>Success</code> field in each item indicates whether the instance was marked as successful. If the operation fails, you can view the <code>Message</code> field for details.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;10001&quot;: {&quot;Success&quot;: false, &quot;Message&quot;: &quot;The instance does not exist.&quot;}}</p>

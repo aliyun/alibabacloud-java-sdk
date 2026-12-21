@@ -965,10 +965,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
+     * <h2>请求说明</h2>
+     * <ul>
+     * <li><strong>Filter</strong> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <code>table</code> 字段来指定要查询的表名。</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Applies incremental updates to multiple nodes.</p>
+     * <p>批量查询数据源的表详情</p>
+     * 
+     * @param tmpReq BatchGetDataSourceTablesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BatchGetDataSourceTablesResponse
+     */
+    public BatchGetDataSourceTablesResponse batchGetDataSourceTablesWithOptions(BatchGetDataSourceTablesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        BatchGetDataSourceTablesShrinkRequest request = new BatchGetDataSourceTablesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tables)) {
+            request.tablesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tables, "Tables", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceId)) {
+            body.put("DataSourceId", request.dataSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            body.put("ProjectId", request.projectId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            body.put("ResourceGroupId", request.resourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tablesShrink)) {
+            body.put("Tables", request.tablesShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BatchGetDataSourceTables"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new BatchGetDataSourceTablesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>请求说明</h2>
+     * <ul>
+     * <li><strong>Filter</strong> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <code>table</code> 字段来指定要查询的表名。</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>批量查询数据源的表详情</p>
+     * 
+     * @param request BatchGetDataSourceTablesRequest
+     * @return BatchGetDataSourceTablesResponse
+     */
+    public BatchGetDataSourceTablesResponse batchGetDataSourceTables(BatchGetDataSourceTablesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.batchGetDataSourceTablesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Applies incremental updates to multiple tasks in a batch.</p>
      * 
      * @param tmpReq BatchUpdateTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1010,10 +1084,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation requires DataWorks Basic Edition or a higher edition.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Applies incremental updates to multiple nodes.</p>
+     * <p>Applies incremental updates to multiple tasks in a batch.</p>
      * 
      * @param request BatchUpdateTasksRequest
      * @return BatchUpdateTasksResponse
@@ -3567,6 +3641,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateDataSourceSharedRuleResponse createDataSourceSharedRule(CreateDataSourceSharedRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createDataSourceSharedRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定数据源建表</p>
+     * 
+     * @param request CreateDataSourceTableRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDataSourceTableResponse
+     */
+    public CreateDataSourceTableResponse createDataSourceTableWithOptions(CreateDataSourceTableRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceId)) {
+            body.put("DataSourceId", request.dataSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ddl)) {
+            body.put("Ddl", request.ddl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            body.put("ProjectId", request.projectId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            body.put("ResourceGroupId", request.resourceGroupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDataSourceTable"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDataSourceTableResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>指定数据源建表</p>
+     * 
+     * @param request CreateDataSourceTableRequest
+     * @return CreateDataSourceTableResponse
+     */
+    public CreateDataSourceTableResponse createDataSourceTable(CreateDataSourceTableRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDataSourceTableWithOptions(request, runtime);
     }
 
     /**
@@ -10291,6 +10421,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <code>dataworks:DisableProjectExtension</code> operation permission is also required.
+     * <strong>Confirm the impact scope before disabling.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</p>
+     * <ol>
+     * <li>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <code>ExtensionCode</code> of the extension to be disabled.</li>
+     * <li>Pass in <code>ProjectId</code> and <code>ExtensionCode</code>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</li>
+     * <li>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <code>Extensions</code> no longer contains the target <code>ExtensionCode</code>. If multiple events are bound, check them separately.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+     * <strong>Common issues and solutions</strong></li>
+     * </ol>
+     * <ul>
+     * <li>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</li>
+     * <li>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Dissociates a specified workspace from a workspace-level extension.</p>
+     * 
+     * @param request DisableProjectExtensionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DisableProjectExtensionResponse
+     */
+    public DisableProjectExtensionResponse disableProjectExtensionWithOptions(DisableProjectExtensionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.extensionCode)) {
+            body.put("ExtensionCode", request.extensionCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            body.put("ProjectId", request.projectId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DisableProjectExtension"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DisableProjectExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <code>dataworks:DisableProjectExtension</code> operation permission is also required.
+     * <strong>Confirm the impact scope before disabling.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</p>
+     * <ol>
+     * <li>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <code>ExtensionCode</code> of the extension to be disabled.</li>
+     * <li>Pass in <code>ProjectId</code> and <code>ExtensionCode</code>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</li>
+     * <li>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <code>Extensions</code> no longer contains the target <code>ExtensionCode</code>. If multiple events are bound, check them separately.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+     * <strong>Common issues and solutions</strong></li>
+     * </ol>
+     * <ul>
+     * <li>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</li>
+     * <li>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Dissociates a specified workspace from a workspace-level extension.</p>
+     * 
+     * @param request DisableProjectExtensionRequest
+     * @return DisableProjectExtensionResponse
+     */
+    public DisableProjectExtensionResponse disableProjectExtension(DisableProjectExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.disableProjectExtensionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <ol>
      * <li>DataWorks Basic Edition or a higher edition is required.</li>
      * <li><strong>Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.</strong></li>
@@ -10651,6 +10859,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public EnableProcessDefinitionResponse enableProcessDefinition(EnableProcessDefinitionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.enableProcessDefinitionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <code>dataworks:EnableProjectExtension</code> permission.</p>
+     * <ol>
+     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</li>
+     * <li>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request is successful, check whether the returned <code>Extensions</code> for the event contains the target <code>ExtensionCode</code>.
+     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * </ol>
+     * <ul>
+     * <li>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</li>
+     * <li>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables a workspace-level extension for a specified workspace.</p>
+     * 
+     * @param request EnableProjectExtensionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EnableProjectExtensionResponse
+     */
+    public EnableProjectExtensionResponse enableProjectExtensionWithOptions(EnableProjectExtensionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.extensionCode)) {
+            body.put("ExtensionCode", request.extensionCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            body.put("ProjectId", request.projectId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EnableProjectExtension"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EnableProjectExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <code>dataworks:EnableProjectExtension</code> permission.</p>
+     * <ol>
+     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</li>
+     * <li>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request is successful, check whether the returned <code>Extensions</code> for the event contains the target <code>ExtensionCode</code>.
+     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * </ol>
+     * <ul>
+     * <li>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</li>
+     * <li>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables a workspace-level extension for a specified workspace.</p>
+     * 
+     * @param request EnableProjectExtensionRequest
+     * @return EnableProjectExtensionResponse
+     */
+    public EnableProjectExtensionResponse enableProjectExtension(EnableProjectExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.enableProjectExtensionWithOptions(request, runtime);
     }
 
     /**
@@ -11227,7 +11513,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</p>
+     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the active model, execution mode, and reasoning effort of a ready agent session.</p>
@@ -11276,7 +11562,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.</p>
+     * <p>Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the active model, execution mode, and reasoning effort of a ready agent session.</p>
@@ -12296,7 +12582,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the import pipeline run for a cross-cloud deployment package.</p>
+     * <p>Queries the import process of a cross-cloud release package.</p>
      * 
      * @param request GetCrossCloudImportPipelineRunRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12332,7 +12618,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the import pipeline run for a cross-cloud deployment package.</p>
+     * <p>Queries the import process of a cross-cloud release package.</p>
      * 
      * @param request GetCrossCloudImportPipelineRunRequest
      * @return GetCrossCloudImportPipelineRunResponse
@@ -12436,10 +12722,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a data integration task.</p>
+     * <p>Queries a Data Integration task.</p>
      * 
      * @param request GetDIJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12467,10 +12753,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or higher to use this feature.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a data integration task.</p>
+     * <p>Queries a Data Integration task.</p>
      * 
      * @param request GetDIJobRequest
      * @return GetDIJobResponse
@@ -13254,6 +13540,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetDeploymentPackageResponse getDeploymentPackage(GetDeploymentPackageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getDeploymentPackageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * <strong>FAQ and troubleshooting</strong></p>
+     * <ul>
+     * <li>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</li>
+     * <li>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.</p>
+     * 
+     * @param request GetExtensionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetExtensionResponse
+     */
+    public GetExtensionResponse getExtensionWithOptions(GetExtensionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.extensionCode)) {
+            body.put("ExtensionCode", request.extensionCode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetExtension"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetExtensionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
+     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * <strong>FAQ and troubleshooting</strong></p>
+     * <ul>
+     * <li>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</li>
+     * <li>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.</p>
+     * 
+     * @param request GetExtensionRequest
+     * @return GetExtensionResponse
+     */
+    public GetExtensionResponse getExtension(GetExtensionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getExtensionWithOptions(request, runtime);
     }
 
     /**
@@ -16470,10 +16820,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</p>
+     * <p>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <code>NextToken</code> to retrieve the next page. The response omits <code>NextToken</code> on the last page.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.</p>
+     * <p>Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.</p>
      * 
      * @param request ListAgentModelsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16509,10 +16859,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.</p>
+     * <p>Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use <code>NextToken</code> to retrieve the next page. The response omits <code>NextToken</code> on the last page.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.</p>
+     * <p>Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.</p>
      * 
      * @param request ListAgentModelsRequest
      * @return ListAgentModelsResponse
@@ -16746,7 +17096,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of custom monitoring alert rules.</p>
+     * <p>Queries custom monitoring alert rules by page.</p>
      * 
      * @param tmpReq ListAlertRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16812,7 +17162,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of custom monitoring alert rules.</p>
+     * <p>Queries custom monitoring alert rules by page.</p>
      * 
      * @param request ListAlertRulesRequest
      * @return ListAlertRulesResponse
@@ -17745,7 +18095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the deployment items of a cross-cloud export pipeline.</p>
+     * <p>Queries the release items of a cross-cloud export pipeline.</p>
      * 
      * @param request ListCrossCloudExportPipelineRunItemsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17789,7 +18139,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the deployment items of a cross-cloud export pipeline.</p>
+     * <p>Queries the release items of a cross-cloud export pipeline.</p>
      * 
      * @param request ListCrossCloudExportPipelineRunItemsRequest
      * @return ListCrossCloudExportPipelineRunItemsResponse
@@ -17801,7 +18151,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the release items of a cross-cloud import pipeline.</p>
+     * <p>Lists the release items for a cross-cloud import pipeline run.</p>
      * 
      * @param request ListCrossCloudImportPipelineRunItemsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17845,7 +18195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the release items of a cross-cloud import pipeline.</p>
+     * <p>Lists the release items for a cross-cloud import pipeline run.</p>
      * 
      * @param request ListCrossCloudImportPipelineRunItemsRequest
      * @return ListCrossCloudImportPipelineRunItemsResponse
@@ -18517,10 +18867,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Requires DataWorks Enterprise Edition or later.</p>
+     * <p>DataWorks Enterprise Edition or later is required.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of tags.</p>
+     * <p>Queries a list of tags.</p>
      * 
      * @param request ListDataAssetTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18548,10 +18898,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Requires DataWorks Enterprise Edition or later.</p>
+     * <p>DataWorks Enterprise Edition or later is required.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of tags.</p>
+     * <p>Queries a list of tags.</p>
      * 
      * @param request ListDataAssetTagsRequest
      * @return ListDataAssetTagsResponse
@@ -18563,10 +18913,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists DataWorks data assets associated with tags, with pagination.</p>
+     * <p>Returns a paginated list of DataWorks data assets associated with tags.</p>
      * 
      * @param tmpReq ListDataAssetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18604,10 +18954,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists DataWorks data assets associated with tags, with pagination.</p>
+     * <p>Returns a paginated list of DataWorks data assets associated with tags.</p>
      * 
      * @param request ListDataAssetsRequest
      * @return ListDataAssetsResponse
@@ -19237,6 +19587,86 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h2>请求说明</h2>
+     * <p>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询数据源的表</p>
+     * 
+     * @param request ListDataSourceTablesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDataSourceTablesResponse
+     */
+    public ListDataSourceTablesResponse listDataSourceTablesWithOptions(ListDataSourceTablesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceId)) {
+            body.put("DataSourceId", request.dataSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.database)) {
+            body.put("Database", request.database);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            body.put("ProjectId", request.projectId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            body.put("ResourceGroupId", request.resourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schema)) {
+            body.put("Schema", request.schema);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            body.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDataSourceTables"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDataSourceTablesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>请求说明</h2>
+     * <p>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询数据源的表</p>
+     * 
+     * @param request ListDataSourceTablesRequest
+     * @return ListDataSourceTablesResponse
+     */
+    public ListDataSourceTablesResponse listDataSourceTables(ListDataSourceTablesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listDataSourceTablesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <ol>
      * <li>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</li>
      * <li>You must have at least one of the following roles in the DataWorks workspace:</li>
@@ -19785,6 +20215,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
+     * <ul>
+     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</li>
+     * <li>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</li>
+     * <li>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * <li>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</li>
+     * <li>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</p>
+     * 
+     * @param request ListEnabledExtensionsForProjectRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListEnabledExtensionsForProjectResponse
+     */
+    public ListEnabledExtensionsForProjectResponse listEnabledExtensionsForProjectWithOptions(ListEnabledExtensionsForProjectRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.eventCode)) {
+            body.put("EventCode", request.eventCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fileType)) {
+            body.put("FileType", request.fileType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            body.put("ProjectId", request.projectId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListEnabledExtensionsForProject"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListEnabledExtensionsForProjectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
+     * <ul>
+     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</li>
+     * <li>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</li>
+     * <li>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * <li>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</li>
+     * <li>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</p>
+     * 
+     * @param request ListEnabledExtensionsForProjectRequest
+     * @return ListEnabledExtensionsForProjectResponse
+     */
+    public ListEnabledExtensionsForProjectResponse listEnabledExtensionsForProject(ListEnabledExtensionsForProjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listEnabledExtensionsForProjectWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <ol>
      * <li>DataWorks Professional Edition or a higher edition is required.</li>
      * </ol>
@@ -19831,6 +20337,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListEntitiesInMetaCollectionResponse listEntitiesInMetaCollection(ListEntitiesInMetaCollectionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listEntitiesInMetaCollectionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</p>
+     * <ul>
+     * <li>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</li>
+     * <li>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</li>
+     * <li>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * <li>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</li>
+     * <li>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</p>
+     * 
+     * @param request ListExtensionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListExtensionsResponse
+     */
+    public ListExtensionsResponse listExtensionsWithOptions(ListExtensionsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListExtensions"),
+            new TeaPair("version", "2024-05-18"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListExtensionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</p>
+     * <ul>
+     * <li>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</li>
+     * <li>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</li>
+     * <li>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * <strong>FAQ and troubleshooting</strong></li>
+     * <li>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</li>
+     * <li>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</p>
+     * 
+     * @param request ListExtensionsRequest
+     * @return ListExtensionsResponse
+     */
+    public ListExtensionsResponse listExtensions(ListExtensionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listExtensionsWithOptions(request, runtime);
     }
 
     /**
@@ -26345,7 +26923,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</p>
+     * <p>Updates the runtime configuration of a ready and idle session. Specify at least one of <code>ModelId</code>, <code>Mode</code>, or <code>ReasoningEffort</code>. An empty update returns <code>INVALID_SESSION_INITIAL_CONFIG</code>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <code>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</code>, or times out, call <code>GetAgentSessionConfig</code> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.</p>
@@ -26394,7 +26972,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.</p>
+     * <p>Updates the runtime configuration of a ready and idle session. Specify at least one of <code>ModelId</code>, <code>Mode</code>, or <code>ReasoningEffort</code>. An empty update returns <code>INVALID_SESSION_INITIAL_CONFIG</code>. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns <code>SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN</code>, or times out, call <code>GetAgentSessionConfig</code> to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.</p>
@@ -26409,7 +26987,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Marks multiple task instances as successful.</p>
@@ -26454,7 +27032,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Basic Edition or later to use this operation.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Marks multiple task instances as successful.</p>
@@ -28537,10 +29115,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This feature requires DataWorks Basic Edition or higher.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Update a Data Integration task.</p>
+     * <p>Updates a Data Integration task.</p>
      * 
      * @param tmpReq UpdateDIJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28628,10 +29206,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This feature requires DataWorks Basic Edition or higher.</p>
+     * <p>You must purchase DataWorks Basic Edition or a higher edition to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Update a Data Integration task.</p>
+     * <p>Updates a Data Integration task.</p>
      * 
      * @param request UpdateDIJobRequest
      * @return UpdateDIJobResponse

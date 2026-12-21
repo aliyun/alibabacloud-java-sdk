@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAlertRulesShrinkRequest extends TeaModel {
     /**
-     * <p>Filters by alert rule name. Partial name matching is supported.</p>
+     * <p>Filters alert rules by name. Partial name matching is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>error_rule</p>
@@ -23,7 +23,7 @@ public class ListAlertRulesShrinkRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The page number. Minimum value: 1.</p>
+     * <p>The page number. The minimum value is 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class ListAlertRulesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Maximum value: 100.</p>
+     * <p>The number of entries per page. The maximum value is 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class ListAlertRulesShrinkRequest extends TeaModel {
     public String receiver;
 
     /**
-     * <p>The IDs of the scheduling tasks.</p>
+     * <p>The list of scheduling task IDs.</p>
      */
     @NameInMap("TaskIds")
     public String taskIdsShrink;

@@ -42,7 +42,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
 
     public static class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions extends TeaModel {
         /**
-         * <p>The display name. This field is used only for display purposes. If no name is provided at runtime, the candidate value is used.</p>
+         * <p>Used only for display. If no name is provided at runtime, the candidate value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>Plan</p>
@@ -51,7 +51,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The candidate value. Pass this value to the corresponding Mode or ReasoningEffort field during configuration.</p>
+         * <p>Pass this value to the corresponding Mode or ReasoningEffort field when setting the configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>plan</p>
@@ -84,7 +84,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
 
     public static class SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions extends TeaModel {
         /**
-         * <p>The UI category. mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.</p>
+         * <p>The value mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.</p>
          * 
          * <strong>example:</strong>
          * <p>mode</p>
@@ -93,7 +93,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The current selected value. This value is consistent with the corresponding effective field in the same response.</p>
+         * <p>Matches the corresponding active setting in the same response.</p>
          * 
          * <strong>example:</strong>
          * <p>plan</p>
@@ -102,7 +102,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String currentValue;
 
         /**
-         * <p>The configuration ID. mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.</p>
+         * <p>The value mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>mode</p>
@@ -111,13 +111,13 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The candidate options for the current session. The options are returned in the runtime order and are still verified by the server during actual configuration.</p>
+         * <p>Returned in the runtime order. The actual settings are still verified by the server.</p>
          */
         @NameInMap("Options")
         public java.util.List<SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions> options;
 
         /**
-         * <p>The configuration type. A value of select indicates single selection from candidate values.</p>
+         * <p>The value select indicates single selection from candidate values.</p>
          * 
          * <strong>example:</strong>
          * <p>select</p>
@@ -174,13 +174,13 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
 
     public static class SetAgentSessionConfigResponseBodyJsonRpcResponseResult extends TeaModel {
         /**
-         * <p>The modes and reasoning effort levels reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh the options based on the latest response each time. To query model candidates, call ListAgentModels.</p>
+         * <p>The modes and reasoning efforts reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh this field based on the latest response each time. To query model candidates, call ListAgentModels.</p>
          */
         @NameInMap("ConfigOptions")
         public java.util.List<SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions> configOptions;
 
         /**
-         * <p>The current execution mode. This field is omitted if the value is not provided at runtime.</p>
+         * <p>Omitted if the value is not provided at runtime.</p>
          * 
          * <strong>example:</strong>
          * <p>plan</p>
@@ -189,7 +189,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The ID of the effective model. This value corresponds to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.</p>
+         * <p>The model ID corresponding to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3.8-max</p>
@@ -198,7 +198,7 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String modelId;
 
         /**
-         * <p>The effective reasoning effort. This field is omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.</p>
+         * <p>Omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.</p>
          * 
          * <strong>example:</strong>
          * <p>medium</p>
@@ -265,13 +265,13 @@ public class SetAgentSessionConfigResponseBody extends TeaModel {
         public String jsonrpc;
 
         /**
-         * <p>The current session configuration.</p>
+         * <p>The current configuration of the session.</p>
          */
         @NameInMap("Result")
         public SetAgentSessionConfigResponseBodyJsonRpcResponseResult result;
 
         /**
-         * <p>The UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The Unix timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1789549200000</p>

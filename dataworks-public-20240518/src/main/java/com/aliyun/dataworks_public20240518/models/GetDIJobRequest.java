@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDIJobRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> This field is deprecated. Use the Id field instead.</p>
+     * <p><strong>[Deprecated]</strong> Use the Id field instead.</p>
      * 
      * <strong>example:</strong>
      * <p>11588</p>
@@ -15,7 +15,7 @@ public class GetDIJobRequest extends TeaModel {
     public Long DIJobId;
 
     /**
-     * <p>The ID of the data integration synchronization task. You can obtain the ID from the <code>PagingInfo.DIJobs[].Id</code> parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</p>
+     * <p>The ID of the Data Integration synchronization task. You can obtain the ID from <code>PagingInfo.DIJobs[].Id</code> returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs">ListDIJobs</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>11588</p>
@@ -33,7 +33,7 @@ public class GetDIJobRequest extends TeaModel {
     public Long projectId;
 
     /**
-     * <p>Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.</p>
+     * <p>Specifies whether to return detailed configuration information, including TransformationRules, TableMappings, and JobSettings. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

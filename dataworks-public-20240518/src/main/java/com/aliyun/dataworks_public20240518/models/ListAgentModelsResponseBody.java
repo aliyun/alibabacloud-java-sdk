@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentModelsResponseBody extends TeaModel {
     /**
-     * <p>The recommended value for regular chat models available to the current caller and region. This is not the saved default model for the workspace, nor the current model for the session. This field is not returned when no regular models are available.</p>
+     * <p>The recommended regular chat model available to the current caller in the current region. This recommendation is independent of the workspace&quot;s saved default model and the session&quot;s current model. The field is omitted if no regular chat model is available.</p>
      * 
      * <strong>example:</strong>
      * <p>qwen3.8-max</p>
@@ -23,13 +23,13 @@ public class ListAgentModelsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The authorized and enabled chat and Fast candidates on the current page.</p>
+     * <p>The chat and Fast candidate models on this page that are enabled and authorized for use.</p>
      */
     @NameInMap("Models")
     public java.util.List<ListAgentModelsResponseBodyModels> models;
 
     /**
-     * <p>This field is omitted on the last page.</p>
+     * <p>The token for the next page. This field is omitted on the last page.</p>
      * 
      * <strong>example:</strong>
      * <p>cXdlbjMuOC1tYXg</p>
@@ -93,7 +93,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
 
     public static class ListAgentModelsResponseBodyModelsReasoning extends TeaModel {
         /**
-         * <p>Specifies whether thinking can be disabled. Returned only when this capability is confirmed. A value of true allows using none to disable thinking, and a value of false indicates that thinking cannot be disabled. Absence of this field indicates that it is undeclared and cannot be inferred as false.</p>
+         * <p>This field is returned only when the capability is confirmed. A value of <code>true</code> means you can use <code>none</code> to disable reasoning. A value of <code>false</code> means reasoning cannot be disabled. If the field is omitted, the capability is undeclared.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -102,7 +102,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public Boolean canDisable;
 
         /**
-         * <p>Returned only when an authoritative default tier is declared, and the value must be one of the values in Efforts. Absence of this field does not mean that thinking is disabled.</p>
+         * <p>The default reasoning effort level. This field is returned only when an authoritative declaration specifies a default level, and its value is one of the entries in <code>Efforts</code>. If the field is omitted, you cannot infer whether reasoning is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>medium</p>
@@ -111,7 +111,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public String defaultEffort;
 
         /**
-         * <p>Returns only the tiers actually supported by the current model. For models that are known to support thinking but can only toggle it on or off, this field can be omitted or return an empty array. none and default are control values, not depth tiers.</p>
+         * <p>The reasoning effort levels supported by the current model. For models that support reasoning only as an on or off setting, the field may be omitted or returned as an empty array. The control values <code>none</code> and <code>default</code> are excluded from the effort levels.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;low&quot;,&quot;medium&quot;,&quot;xhigh&quot;]</p>
@@ -120,7 +120,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public java.util.List<String> efforts;
 
         /**
-         * <p>A value of known indicates that the capability is confirmed. A value of unknown indicates that an authoritative declaration is currently missing. In this case, only Status is returned, and no inference is made about support or tiers.</p>
+         * <p>The capability confirmation status. A value of <code>known</code> means the capability is confirmed. A value of <code>unknown</code> means no authoritative declaration is available. In that case, the response returns only <code>Status</code> for the reasoning capability, leaving support and effort levels undetermined.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Specifies whether thinking is supported. Returned when the status is known. A value of false indicates that thinking is confirmed to be unsupported. This field is not returned when the status is unknown.</p>
+         * <p>Indicates whether the model supports reasoning. This field is returned when <code>Status</code> is <code>known</code>. A value of <code>false</code> means the model is confirmed to lack reasoning support. The field is omitted when <code>Status</code> is <code>unknown</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -187,7 +187,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
 
     public static class ListAgentModelsResponseBodyModels extends TeaModel {
         /**
-         * <p>The model display name.</p>
+         * <p>The display name of the model.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>Returns the isDefaultFastModel Boolean value of the model in the current governance directory as is, without additionally inferring independent Fast models. This flag does not indicate that the model is exclusively for Fast use, nor does it indicate that it cannot be used for regular sessions.</p>
+         * <p>The model&quot;s <code>isDefaultFastModel</code> Boolean value, taken directly from the current governance directory. The API does not infer a separate Fast model. This flag alone does not determine whether the model can be used in regular sessions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public Boolean isDefaultFastModel;
 
         /**
-         * <p>The model identifier. You can directly specify a known valid model to create a session without calling this list first. The actual availability is subject to validation by the session API.</p>
+         * <p>The model identifier. You can specify a known valid model when creating a session without calling this operation first. The session API validates whether the model is available for use.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class ListAgentModelsResponseBody extends TeaModel {
         public String modelId;
 
         /**
-         * <p>Returned based on the current model, invocation protocol, and capability declaration. Unknown does not mean unsupported.</p>
+         * <p>Reasoning capabilities for the current model, invocation protocol, and declared capabilities. When support is unknown, whether the model supports reasoning is unconfirmed.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Reasoning")

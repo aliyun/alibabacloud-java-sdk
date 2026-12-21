@@ -11,7 +11,7 @@ public class ListDataAssetsResponseBody extends TeaModel {
     public ListDataAssetsResponseBodyPagingInfo pagingInfo;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0bc1ec92159376</p>
@@ -110,7 +110,7 @@ public class ListDataAssetsResponseBody extends TeaModel {
         public Boolean autoTraceEnabled;
 
         /**
-         * <p>The creator of the mapping relationship between the data asset and the tag.</p>
+         * <p>The user who created the mapping between the data asset and the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -229,8 +229,8 @@ public class ListDataAssetsResponseBody extends TeaModel {
         /**
          * <p>The workspace environment to which the data asset belongs. Valid values:</p>
          * <ul>
-         * <li>Dev: Development environment.</li>
-         * <li>Prod: Production environment.</li>
+         * <li>Dev: development environment.</li>
+         * <li>Prod: production environment.</li>
          * </ul>
          * 
          * <strong>example:</strong>

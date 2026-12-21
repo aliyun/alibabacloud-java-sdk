@@ -11,7 +11,7 @@ public class GetCrossCloudImportPipelineRunResponseBody extends TeaModel {
     public GetCrossCloudImportPipelineRunResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>req-cross-cloud</p>
@@ -59,7 +59,7 @@ public class GetCrossCloudImportPipelineRunResponseBody extends TeaModel {
 
     public static class GetCrossCloudImportPipelineRunResponseBodyData extends TeaModel {
         /**
-         * <p>The error code returned when the operation fails.</p>
+         * <p>The error code returned when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>DeploymentFailed</p>
@@ -68,7 +68,7 @@ public class GetCrossCloudImportPipelineRunResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The reason returned when the operation fails.</p>
+         * <p>The reason for the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>Deployment failed</p>
@@ -77,7 +77,7 @@ public class GetCrossCloudImportPipelineRunResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The ID of the import pipeline run in the destination workspace.</p>
+         * <p>The ID of the import process in the destination workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>d4ac6c7f-bd3a-42a9-8ed1-c17efa3ef656</p>
@@ -86,7 +86,7 @@ public class GetCrossCloudImportPipelineRunResponseBody extends TeaModel {
         public String importPipelineRunId;
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>req-cross-cloud</p>
@@ -95,7 +95,7 @@ public class GetCrossCloudImportPipelineRunResponseBody extends TeaModel {
         public String requestId;
 
         /**
-         * <p>The status of the deployment pipeline run in the destination workspace.</p>
+         * <p>The status of the release process at the destination.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
