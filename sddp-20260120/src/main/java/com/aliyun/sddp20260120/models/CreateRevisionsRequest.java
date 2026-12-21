@@ -17,7 +17,7 @@ public class CreateRevisionsRequest extends TeaModel {
     public Boolean isSyncReadOnlyResult;
 
     /**
-     * <p>The list of detection results to be corrected. Each item corresponds to a column to be corrected. No correction records are created if the list is empty.</p>
+     * <p>The list of detection results to be corrected. Each item corresponds to a column to be corrected. If the list is empty, no correction records are created.</p>
      */
     @NameInMap("RevisionList")
     public java.util.List<CreateRevisionsRequestRevisionList> revisionList;
@@ -62,7 +62,7 @@ public class CreateRevisionsRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection result.</p>
+         * <p>The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -74,7 +74,7 @@ public class CreateRevisionsRequest extends TeaModel {
          * <p>The name of the database.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample name</p>
+         * <p>SampleName</p>
          */
         @NameInMap("DataSourceName")
         public String dataSourceName;
@@ -89,7 +89,7 @@ public class CreateRevisionsRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The product code.</p>
+         * <p>The product name.</p>
          * 
          * <strong>example:</strong>
          * <p>RDS</p>
@@ -116,7 +116,7 @@ public class CreateRevisionsRequest extends TeaModel {
         public Long revisionRiskLevelId;
 
         /**
-         * <p>The ID of the detection rule used after correction.</p>
+         * <p>The ID of the detection rule to be used after correction.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -134,7 +134,7 @@ public class CreateRevisionsRequest extends TeaModel {
         public String tableName;
 
         /**
-         * <p>The ID of the task that generated the detection result to be corrected.</p>
+         * <p>The ID of the task that generated the detection results to be corrected.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

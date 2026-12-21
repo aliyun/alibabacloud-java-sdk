@@ -14,13 +14,13 @@ public class ListDataMaskingInstancesResponseBody extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of records returned in this query.</p>
+     * <p>The list of records returned in the current query.</p>
      */
     @NameInMap("Items")
     public java.util.List<ListDataMaskingInstancesResponseBodyItems> items;
 
     /**
-     * <p>The number of entries returned per page in this query.</p>
+     * <p>The number of entries returned per page in the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class ListDataMaskingInstancesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The request ID. You can use the ID to locate this API call.</p>
+     * <p>The ID of the request. You can use the ID to locate the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>7C6D8E9F-1234-5678-ABCD-0123456789AB</p>
@@ -111,7 +111,7 @@ public class ListDataMaskingInstancesResponseBody extends TeaModel {
         public String encryptionAlgorithm;
 
         /**
-         * <p>The ID of the KMS key used by the instance. This parameter may not be returned in local key scenarios.</p>
+         * <p>The ID of the Key Management Service (KMS) key used by the instance. This parameter may not be returned in local key scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-1234-1234-12345678****</p>
@@ -147,6 +147,15 @@ public class ListDataMaskingInstancesResponseBody extends TeaModel {
         public String instanceId;
 
         /**
+         * <p>The member accounts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890</p>
+         */
+        @NameInMap("MemberAccount")
+        public Long memberAccount;
+
+        /**
          * <p>The code of the cloud service.</p>
          * 
          * <strong>example:</strong>
@@ -156,7 +165,12 @@ public class ListDataMaskingInstancesResponseBody extends TeaModel {
         public String productCode;
 
         /**
-         * <p>The ID of the cloud service type. Valid values: 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).</p>
+         * <p>The ID of the cloud service type. Valid values:</p>
+         * <ul>
+         * <li>5: RDS.</li>
+         * <li>8: POLARDB.</li>
+         * <li>27: PolarDBX2.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -233,6 +247,14 @@ public class ListDataMaskingInstancesResponseBody extends TeaModel {
         }
         public String getInstanceId() {
             return this.instanceId;
+        }
+
+        public ListDataMaskingInstancesResponseBodyItems setMemberAccount(Long memberAccount) {
+            this.memberAccount = memberAccount;
+            return this;
+        }
+        public Long getMemberAccount() {
+            return this.memberAccount;
         }
 
         public ListDataMaskingInstancesResponseBodyItems setProductCode(String productCode) {

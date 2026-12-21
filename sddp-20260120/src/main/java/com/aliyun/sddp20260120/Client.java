@@ -109,6 +109,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateAuditRuleResponse createAuditRuleWithOptions(CreateAuditRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aggConfig)) {
+            query.put("AggConfig", request.aggConfig);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.category)) {
             query.put("Category", request.category);
         }
@@ -212,6 +216,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateAuditRuleResponse createAuditRule(CreateAuditRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createAuditRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+     * After the request passes the verification, the service processes the authorization asynchronously. A returned <code>RequestId</code> indicates that the request is accepted. You can call <code>ListDataAssets</code> to query the feature status of the assets.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.</p>
+     * 
+     * @param tmpReq CreateDataAssetRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDataAssetResponse
+     */
+    public CreateDataAssetResponse createDataAssetWithOptions(CreateDataAssetRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateDataAssetShrinkRequest request = new CreateDataAssetShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.dataAssetList)) {
+            request.dataAssetListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.dataAssetList, "DataAssetList", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataAssetListShrink)) {
+            query.put("DataAssetList", request.dataAssetListShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDataAsset"),
+            new TeaPair("version", "2026-01-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDataAssetResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+     * After the request passes the verification, the service processes the authorization asynchronously. A returned <code>RequestId</code> indicates that the request is accepted. You can call <code>ListDataAssets</code> to query the feature status of the assets.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.</p>
+     * 
+     * @param request CreateDataAssetRequest
+     * @return CreateDataAssetResponse
+     */
+    public CreateDataAssetResponse createDataAsset(CreateDataAssetRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDataAssetWithOptions(request, runtime);
     }
 
     /**
@@ -1136,13 +1202,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-     * When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-     * The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-     * Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</p>
+     * <p>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+     * When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+     * Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+     * Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries instances with column encryption.</p>
+     * <p>Queries column-encrypted instances.</p>
      * 
      * @param request ListDataMaskingInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1173,6 +1239,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
             query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.managedAccount)) {
+            query.put("ManagedAccount", request.managedAccount);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.maskingStatus)) {
@@ -1238,13 +1308,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
-     * When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
-     * The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
-     * Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</p>
+     * <p>Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+     * When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+     * Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+     * Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries instances with column encryption.</p>
+     * <p>Queries column-encrypted instances.</p>
      * 
      * @param request ListDataMaskingInstancesRequest
      * @return ListDataMaskingInstancesResponse
