@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWatermarkEmbedTaskResponseBody extends TeaModel {
     /**
-     * <p>The <strong>business error code</strong>. &quot;OK&quot; is returned if the request is successful.</p>
+     * <p>The <strong>business error code</strong>. If the request is successful, &quot;OK&quot; is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class CreateWatermarkEmbedTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The <strong>HTTP status code</strong>. 200 is returned if the request is successful.</p>
+     * <p>The <strong>HTTP status code</strong>. If the request is successful, 200 is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class CreateWatermarkEmbedTaskResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the invisible watermark embedding task, which is used to call the GetWatermarkEmbedTaskResult operation to query the result.</p>
+     * <p>The ID of the invisible watermark embedding task. You can use this ID to call the GetWatermarkEmbedTaskResult operation to query the result.</p>
      * 
      * <strong>example:</strong>
      * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>

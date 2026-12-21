@@ -14,16 +14,7 @@ public class ExtractTextWatermarkRequest extends TeaModel {
     public Boolean fromStart;
 
     /**
-     * <p>Specifies whether to return the hit point details in PointsDetailJson.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
-    @NameInMap("IncludePoints")
-    public Boolean includePoints;
-
-    /**
-     * <p>The Base64-encoded UTF-8 text to be detected. The size limit is 260 KiB based on the decoded raw UTF-8 byte count.</p>
+     * <p>The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,14 +34,6 @@ public class ExtractTextWatermarkRequest extends TeaModel {
     }
     public Boolean getFromStart() {
         return this.fromStart;
-    }
-
-    public ExtractTextWatermarkRequest setIncludePoints(Boolean includePoints) {
-        this.includePoints = includePoints;
-        return this;
-    }
-    public Boolean getIncludePoints() {
-        return this.includePoints;
     }
 
     public ExtractTextWatermarkRequest setText(String text) {

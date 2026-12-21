@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     /**
-     * <p><strong>The image abnormality reason.</strong> This parameter is returned only when <code>Status</code> is <code>succeeded</code>.</p>
+     * <p><strong>The image abnormality reason.</strong> This parameter is returned only when Status is set to succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>Blurry main subject</p>
@@ -14,7 +14,7 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     public String abnormalityReason;
 
     /**
-     * <p><strong>The image abnormality score.</strong> Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when <code>Status</code> is <code>succeeded</code>.</p>
+     * <p><strong>The image abnormality score.</strong> Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when Status is set to succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>0.9667</p>
@@ -23,7 +23,7 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     public Float abnormalityScore;
 
     /**
-     * <p><strong>Business error code.</strong> &quot;OK&quot; is returned if the request is successful.</p>
+     * <p><strong>The business error code.</strong> OK is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -32,7 +32,7 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p><strong>HTTP status code.</strong> The value 200 is returned if the request is successful.</p>
+     * <p><strong>The HTTP status code.</strong> 200 is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The failure reason when the task fails. This parameter is returned only when <code>Status</code> is <code>failed</code>.</p>
+     * <p>The failure cause of the task. This parameter is returned only when Status is set to failed.</p>
      * 
      * <strong>example:</strong>
      * <p>poll timeout: no result within 30m0s</p>
@@ -59,7 +59,7 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The original downstream detection result as a JSON string. <code>AbnormalityScore</code> and <code>AbnormalityReason</code> are parsed from this original result. The original result is retained for troubleshooting and to pass through new fields added by the upstream service.</p>
+     * <p>The original downstream detection result in JSON string format. The AbnormalityScore and AbnormalityReason parameters are parsed from this original result. The original result is retained for troubleshooting and to pass through new upstream fields.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;image_abnormality_score&quot;: 0.75, &quot;image_abnormality_reason&quot;: &quot;Blurry main subject&quot;}</p>
@@ -68,7 +68,7 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     public String result;
 
     /**
-     * <p>The risk code. <strong>[Deprecated]</strong> This field is deprecated and meaningless. To determine whether an abnormality exists, check fields such as AbnormalityScore, AbnormalityReason, and Result.</p>
+     * <p>The risk code. <strong>This field is deprecated and meaningless</strong>. To determine whether an abnormality exists, check the AbnormalityScore, AbnormalityReason, and Result fields.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;0&quot;</p>
@@ -79,9 +79,9 @@ public class GetImageDefectDetectionTaskResultResponseBody extends TeaModel {
     /**
      * <p><strong>The task status.</strong> Valid values:</p>
      * <ul>
-     * <li><code>running</code>: The task is running.</li>
-     * <li><code>succeeded</code>: The task is completed.</li>
-     * <li><code>failed</code>: The task failed.</li>
+     * <li>running: The task is running.</li>
+     * <li>succeeded: The task is completed.</li>
+     * <li>failed: The task failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

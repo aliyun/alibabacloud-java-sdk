@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     /**
-     * <p><strong>The business error code.</strong> OK is returned if the request is successful.</p>
+     * <p><strong>The business error code.</strong> A value of &quot;OK&quot; is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p><strong>The HTTP status code.</strong> 200 is returned if the request is successful.</p>
+     * <p><strong>The HTTP status code.</strong> A value of 200 is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,16 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.</p>
+     * <p>The task status. Valid values:</p>
+     * <ul>
+     * <li>queueing: The task is queued.</li>
+     * <li>submitting: The task is being submitted.</li>
+     * <li>running: The task is running.</li>
+     * <li>succeeded: <strong>desired state</strong>, successful.</li>
+     * <li>failed: <strong>desired state</strong>, failed.</li>
+     * </ul>
+     * <p>Normal lifecycle of a task:
+     * queueing -&gt; submitting -&gt; running -&gt; succeeded</p>
      * 
      * <strong>example:</strong>
      * <p>succeeded</p>
@@ -68,7 +77,7 @@ public class GetWatermarkEmbedTaskResultResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.</p>
+     * <p>The pre-signed URL used to access the watermarked file. This parameter is returned only when Status is succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://oss-bucket.example.com/aideepsign/">https://oss-bucket.example.com/aideepsign/</a>...</p>

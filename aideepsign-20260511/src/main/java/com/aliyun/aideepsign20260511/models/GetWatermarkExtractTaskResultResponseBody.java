@@ -42,7 +42,7 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The cause of the task failure. This parameter is returned only when Status is failed.</p>
+     * <p>The cause of the failure when the task fails. This parameter is returned only when Status is failed.</p>
      * 
      * <strong>example:</strong>
      * <p>The request has failed due to a temporary failure of the server.</p>
@@ -62,10 +62,13 @@ public class GetWatermarkExtractTaskResultResponseBody extends TeaModel {
     /**
      * <p>The task status. Valid values:</p>
      * <ul>
+     * <li>queueing: The task is queued.</li>
+     * <li>submitting: The task is being submitted.</li>
      * <li>running: The task is running.</li>
-     * <li>succeeded: The task is completed.</li>
-     * <li>failed: The task failed.</li>
+     * <li>succeeded: The task is successful. This is a <strong>final state</strong>.</li>
+     * <li>failed: The task fails. This is a <strong>final state</strong>.</li>
      * </ul>
+     * <p>The normal lifecycle of a task: queueing -&gt; submitting -&gt; running -&gt; succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>succeeded</p>

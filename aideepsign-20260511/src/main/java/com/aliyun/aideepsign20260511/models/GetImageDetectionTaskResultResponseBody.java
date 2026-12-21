@@ -17,9 +17,9 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
      * <p>The actual detection mode executed. Valid values:</p>
      * <ul>
      * <li>aigc: AIGC detection only.</li>
-     * <li>tamper: Tampering detection.
-     * This parameter is returned only when Status is succeeded.</li>
+     * <li>tamper: Tampering detection.</li>
      * </ul>
+     * <p>This parameter is returned only when Status is succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>tamper</p>
@@ -37,7 +37,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned. In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.</p>
+     * <p>The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned (see the following table). In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.</p>
      */
     @NameInMap("Labels")
     public java.util.List<GetImageDetectionTaskResultResponseBodyLabels> labels;
@@ -63,10 +63,10 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
     /**
      * <p>The task status. Valid values:</p>
      * <ul>
-     * <li>pending: The task is waiting.</li>
-     * <li>running: The task is running.</li>
-     * <li>succeeded: The task is completed.</li>
-     * <li>failed: The task failed.</li>
+     * <li>pending: Waiting.</li>
+     * <li>running: Running.</li>
+     * <li>succeeded: Completed.</li>
+     * <li>failed: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -237,7 +237,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p><strong>AIGC dimension risk label</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>High risk</p>
+         * <p>高风险</p>
          */
         @NameInMap("Risk")
         public String risk;
@@ -296,7 +296,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p>The local PS/AI editing dimension risk label.</p>
          * 
          * <strong>example:</strong>
-         * <p>High risk</p>
+         * <p>高风险</p>
          */
         @NameInMap("Risk")
         public String risk;
@@ -352,7 +352,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         public java.util.List<Float> bbox;
 
         /**
-         * <p>The tampering confidence of the region. Valid values: 0 to 1.</p>
+         * <p>The tampering confidence level of the region. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.67</p>
@@ -388,7 +388,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p>The description of the PS tampering localization result.</p>
          * 
          * <strong>example:</strong>
-         * <p>1 suspected PS-modified region found</p>
+         * <p>One suspected PS-modified region found</p>
          */
         @NameInMap("Desc")
         public String desc;
@@ -436,13 +436,13 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p>The recapture/copy dimension risk label.</p>
          * 
          * <strong>example:</strong>
-         * <p>High risk</p>
+         * <p>高风险</p>
          */
         @NameInMap("Risk")
         public String risk;
 
         /**
-         * <p><strong>Recapture/copy detection score</strong>. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copying.</p>
+         * <p><strong>Recapture/copy detection score</strong>. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copy.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9998</p>
@@ -504,7 +504,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         public String imgType;
 
         /**
-         * <p>The PS tampering localization results.</p>
+         * <p>The PS tampering localization result.</p>
          */
         @NameInMap("PsLoc")
         public GetImageDetectionTaskResultResponseBodyTamperBaseResultsPsLoc psLoc;
@@ -573,7 +573,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         public String aiWatermark;
 
         /**
-         * <p><strong>Basic algorithm detection results</strong>, which include multi-dimensional detection scores and risk labels.</p>
+         * <p><strong>Basic algorithm detection results</strong>, including multi-dimensional detection scores and risk labels.</p>
          */
         @NameInMap("BaseResults")
         public GetImageDetectionTaskResultResponseBodyTamperBaseResults baseResults;
@@ -582,13 +582,13 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p>The final conclusion.</p>
          * 
          * <strong>example:</strong>
-         * <p>The metadata data analytics result is verified as high risk.</p>
+         * <p>The data analytics result of the metadata is verified as high risk.</p>
          */
         @NameInMap("FinalConclusion")
         public String finalConclusion;
 
         /**
-         * <p>The comprehensive analysis results of the large model.</p>
+         * <p>The comprehensive analysis result of the large language model.</p>
          * 
          * <strong>example:</strong>
          * <p>The image is detected to have AI generation traces, with an AIGC detection score of 0.95. Further verification of the image source is recommended</p>
@@ -597,16 +597,16 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
         public String llmResult;
 
         /**
-         * <p>The metadata AI flag. This parameter is always returned.</p>
+         * <p>The metadata AI identifier. This parameter is always returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>High risk</p>
+         * <p>高风险</p>
          */
         @NameInMap("MetadataAiFlag")
         public String metadataAiFlag;
 
         /**
-         * <p>The source of the metadata AI flag. This parameter is generated only in large model mode and is empty in small model mode.</p>
+         * <p>The source of the metadata AI identifier. This parameter is generated only in large model mode and is empty in small model mode.</p>
          * 
          * <strong>example:</strong>
          * <p>Tongyi</p>
@@ -618,7 +618,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p><strong>Determination result</strong>. This parameter is always returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>High risk</p>
+         * <p>高风险</p>
          */
         @NameInMap("RiskLevel")
         public String riskLevel;

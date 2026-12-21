@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetWatermarkSignTaskResultRequest extends TeaModel {
     /**
-     * <p>The idempotency parameter.</p>
+     * <p>The idempotency token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>123xxx321</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
-     * <p>The ID of the merged task returned by the CreateWatermarkSignTask operation.</p>
+     * <p>The ID of the combined task returned by the CreateWatermarkSignTask operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

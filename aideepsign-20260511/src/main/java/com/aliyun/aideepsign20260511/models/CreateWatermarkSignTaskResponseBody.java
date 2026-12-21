@@ -14,7 +14,7 @@ public class CreateWatermarkSignTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code. If the request is successful, <code>200</code> is returned.</p>
+     * <p>The HTTP status code. If the request is successful, 200 is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class CreateWatermarkSignTaskResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the combined task. You can use this ID to query the task result by calling GetWatermarkSignTaskResult.</p>
+     * <p>The ID of the combined task, which is used for subsequent GetWatermarkSignTaskResult queries.</p>
      * 
      * <strong>example:</strong>
      * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>

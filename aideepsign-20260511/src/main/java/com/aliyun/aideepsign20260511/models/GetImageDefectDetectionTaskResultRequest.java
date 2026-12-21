@@ -14,7 +14,7 @@ public class GetImageDefectDetectionTaskResultRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The task ID returned by <code>CreateImageDefectDetectionTask</code>.</p>
+     * <p>The task ID returned by CreateImageDefectDetectionTask.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

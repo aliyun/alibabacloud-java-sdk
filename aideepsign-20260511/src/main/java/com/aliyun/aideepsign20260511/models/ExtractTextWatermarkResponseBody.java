@@ -14,7 +14,7 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The decision code. Valid values: 100: A watermark with the specified key is detected. 10: Insufficient evidence to draw a conclusion.</p>
+     * <p>The decision code. A value of 100 indicates that a watermark with the specified key is detected. A value of 10 indicates insufficient evidence to draw a conclusion.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -59,22 +59,7 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The hierarchical hit statistics. Each element contains <code>Layer</code> (the watermark layer identifier), <code>Detected</code> (the number of candidate points in the layer), and <code>Matched</code> (the number of matched points in the layer).</p>
-     */
-    @NameInMap("PointSummary")
-    public java.util.List<ExtractTextWatermarkResponseBodyPointSummary> pointSummary;
-
-    /**
-     * <p>The hit point details in JSON format. This parameter is returned when <code>IncludePoints</code> is set to <code>true</code>. The size of the returned data may be large.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{...}</p>
-     */
-    @NameInMap("PointsDetailJson")
-    public String pointsDetailJson;
-
-    /**
-     * <p>The probability of a suspected watermark. This parameter is returned only when the watermark is suspected.</p>
+     * <p>The probability of a possible watermark. This parameter is returned only when the decision code is 10.</p>
      * 
      * <strong>example:</strong>
      * <p>0.42</p>
@@ -171,22 +156,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
         return this.message;
     }
 
-    public ExtractTextWatermarkResponseBody setPointSummary(java.util.List<ExtractTextWatermarkResponseBodyPointSummary> pointSummary) {
-        this.pointSummary = pointSummary;
-        return this;
-    }
-    public java.util.List<ExtractTextWatermarkResponseBodyPointSummary> getPointSummary() {
-        return this.pointSummary;
-    }
-
-    public ExtractTextWatermarkResponseBody setPointsDetailJson(String pointsDetailJson) {
-        this.pointsDetailJson = pointsDetailJson;
-        return this;
-    }
-    public String getPointsDetailJson() {
-        return this.pointsDetailJson;
-    }
-
     public ExtractTextWatermarkResponseBody setPossibleWatermarkProbability(Double possibleWatermarkProbability) {
         this.possibleWatermarkProbability = possibleWatermarkProbability;
         return this;
@@ -225,65 +194,6 @@ public class ExtractTextWatermarkResponseBody extends TeaModel {
     }
     public java.util.List<String> getWarnings() {
         return this.warnings;
-    }
-
-    public static class ExtractTextWatermarkResponseBodyPointSummary extends TeaModel {
-        /**
-         * <p>The number of candidate points in the layer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>485</p>
-         */
-        @NameInMap("Detected")
-        public Integer detected;
-
-        /**
-         * <p>The watermark layer identifier.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>content_formal</p>
-         */
-        @NameInMap("Layer")
-        public String layer;
-
-        /**
-         * <p>The number of matched points in the layer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>485</p>
-         */
-        @NameInMap("Matched")
-        public Integer matched;
-
-        public static ExtractTextWatermarkResponseBodyPointSummary build(java.util.Map<String, ?> map) throws Exception {
-            ExtractTextWatermarkResponseBodyPointSummary self = new ExtractTextWatermarkResponseBodyPointSummary();
-            return TeaModel.build(map, self);
-        }
-
-        public ExtractTextWatermarkResponseBodyPointSummary setDetected(Integer detected) {
-            this.detected = detected;
-            return this;
-        }
-        public Integer getDetected() {
-            return this.detected;
-        }
-
-        public ExtractTextWatermarkResponseBodyPointSummary setLayer(String layer) {
-            this.layer = layer;
-            return this;
-        }
-        public String getLayer() {
-            return this.layer;
-        }
-
-        public ExtractTextWatermarkResponseBodyPointSummary setMatched(Integer matched) {
-            this.matched = matched;
-            return this;
-        }
-        public Integer getMatched() {
-            return this.matched;
-        }
-
     }
 
 }

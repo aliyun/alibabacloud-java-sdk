@@ -169,10 +169,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <code>TaskId</code> for querying the result. The size of a single file cannot exceed 800 MiB.
-     * You can declare the content source, software name, and custom business data by using the optional <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> parameters. This information is written into the content credentials of the signature file.
-     * A successful creation only indicates that the request is accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the final status and signing result.
-     * This operation is independent of the synchronous <code>SignUserImage</code> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
+     * <p>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a C2PA content credential signing task for a specified file and returns the task ID.</p>
@@ -206,6 +206,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.fileUrl)) {
             query.put("FileUrl", request.fileUrl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ingredientFileUrl)) {
+            query.put("IngredientFileUrl", request.ingredientFileUrl);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.objectKey)) {
@@ -251,10 +255,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <code>TaskId</code> for querying the result. The size of a single file cannot exceed 800 MiB.
-     * You can declare the content source, software name, and custom business data by using the optional <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> parameters. This information is written into the content credentials of the signature file.
-     * A successful creation only indicates that the request is accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the final status and signing result.
-     * This operation is independent of the synchronous <code>SignUserImage</code> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
+     * <p>Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
+     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
+     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a C2PA content credential signing task for a specified file and returns the task ID.</p>
@@ -272,10 +276,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</li>
-     * <li><strong>ImageUrl is required</strong> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</li>
-     * <li>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</li>
-     * <li>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</li>
-     * <li>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</li>
+     * <li><strong>ImageUrl is required</strong> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></li>
+     * <li>A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.</li>
+     * <li>If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.</li>
+     * <li>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -318,10 +322,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.</li>
-     * <li><strong>ImageUrl is required</strong> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a>.</li>
-     * <li>After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.</li>
-     * <li>If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.</li>
-     * <li>The image size must not exceed 10 MB. Detection fails for images that exceed this limit.</li>
+     * <li><strong>ImageUrl is required</strong> and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single file or the URLs of multiple files</a></li>
+     * <li>A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.</li>
+     * <li>If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.</li>
+     * <li>The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -735,11 +739,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
-     * <li><strong>FileType</strong> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</li>
+     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
+     * <li><strong>FileType</strong> must match the actual file type, and the file type specified for extraction must match the one specified for embedding.</li>
      * <li>The maximum supported file size is <strong>150 MB</strong>.</li>
-     * <li>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</li>
-     * <li>Video duration limit: ≤ 180s.</li>
+     * <li>Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.</li>
+     * <li>Video duration limit: ≤ 600 seconds.</li>
      * <li>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</li>
      * <li>If the submission fails, no task record is created, and a synchronous error is returned directly.
      * Supported file formats (input/output)<table>
@@ -752,25 +756,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>image</td>
-     * <td>JPEG, JPG, PNG, BMP, WEBP</td>
-     * <td>Same as the input format</td>
+     * <td>JPEG/JPG, PNG, BMP, WEBP</td>
+     * <td>Retains the original input format</td>
      * </tr>
      * <tr>
      * <td>video</td>
      * <td>MP4, MOV, MKV, AVI, TS</td>
-     * <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+     * <td>Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input</td>
      * </tr>
      * <tr>
      * <td>audio</td>
      * <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
-     * <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+     * <td>Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input</td>
      * </tr>
      * </tbody></table>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</p>
+     * <p>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.</p>
      * 
      * @param request CreateWatermarkEmbedTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -824,11 +828,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
-     * <li><strong>FileType</strong> must match the actual file type. The file type specified for extraction must also match the one specified for embedding.</li>
+     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
+     * <li><strong>FileType</strong> must match the actual file type, and the file type specified for extraction must match the one specified for embedding.</li>
      * <li>The maximum supported file size is <strong>150 MB</strong>.</li>
-     * <li>Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.</li>
-     * <li>Video duration limit: ≤ 180s.</li>
+     * <li>Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.</li>
+     * <li>Video duration limit: ≤ 600 seconds.</li>
      * <li>The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.</li>
      * <li>If the submission fails, no task record is created, and a synchronous error is returned directly.
      * Supported file formats (input/output)<table>
@@ -841,25 +845,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>image</td>
-     * <td>JPEG, JPG, PNG, BMP, WEBP</td>
-     * <td>Same as the input format</td>
+     * <td>JPEG/JPG, PNG, BMP, WEBP</td>
+     * <td>Retains the original input format</td>
      * </tr>
      * <tr>
      * <td>video</td>
      * <td>MP4, MOV, MKV, AVI, TS</td>
-     * <td>Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input</td>
+     * <td>Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input</td>
      * </tr>
      * <tr>
      * <td>audio</td>
      * <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR</td>
-     * <td>Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input</td>
+     * <td>Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input</td>
      * </tr>
      * </tbody></table>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.</p>
+     * <p>Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.</p>
      * 
      * @param request CreateWatermarkEmbedTaskRequest
      * @return CreateWatermarkEmbedTaskResponse
@@ -873,11 +877,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Site and file accessibility</strong>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</li>
-     * <li><strong>FileType must match the embedding type</strong>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</li>
-     * <li><strong>Region isolation</strong>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <code>Detected=false</code> (with a prompt in <code>Message</code>), and no irrelevant content from the local region is returned.</li>
+     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
+     * <li><strong>FileType must be consistent with the embedding time</strong>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</li>
+     * <li><strong>Region isolation</strong>: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <code>Detected=false</code> (with a prompt in <code>Message</code>), and no irrelevant content from the local region is returned.</li>
      * <li><strong>File size limit</strong>: The maximum file size is <strong>150 MB</strong>.</li>
-     * <li><strong>Processing duration</strong>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+     * <li><strong>Processing time</strong>: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
      * Supported file formats (input)<table>
      * <thead>
      * <tr>
@@ -888,8 +892,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>image</td>
-     * <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
-     * <td>No media artifacts. Returns Detected and watermark content.</td>
+     * <td>JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side)</td>
+     * <td>No media artifacts. Returns Detected and the watermark content.</td>
      * </tr>
      * <tr>
      * <td>video</td>
@@ -898,7 +902,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td>audio</td>
-     * <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+     * <td>wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content</td>
      * <td>Same as above</td>
      * </tr>
      * </tbody></table>
@@ -952,11 +956,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Site and file accessibility</strong>: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\&quot;s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a>.</li>
-     * <li><strong>FileType must match the embedding type</strong>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</li>
-     * <li><strong>Region isolation</strong>: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <code>Detected=false</code> (with a prompt in <code>Message</code>), and no irrelevant content from the local region is returned.</li>
+     * <li><strong>Site and file accessibility</strong>: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\&quot;s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. <strong>First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -&gt; regions in the Chinese mainland, Singapore site -&gt; ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.</strong> References: <a href="https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects">How to obtain the URL of a single object or the URLs of multiple objects</a></li>
+     * <li><strong>FileType must be consistent with the embedding time</strong>: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.</li>
+     * <li><strong>Region isolation</strong>: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning <code>Detected=false</code> (with a prompt in <code>Message</code>), and no irrelevant content from the local region is returned.</li>
      * <li><strong>File size limit</strong>: The maximum file size is <strong>150 MB</strong>.</li>
-     * <li><strong>Processing duration</strong>: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+     * <li><strong>Processing time</strong>: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
      * Supported file formats (input)<table>
      * <thead>
      * <tr>
@@ -967,8 +971,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>image</td>
-     * <td>JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side)</td>
-     * <td>No media artifacts. Returns Detected and watermark content.</td>
+     * <td>JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side)</td>
+     * <td>No media artifacts. Returns Detected and the watermark content.</td>
      * </tr>
      * <tr>
      * <td>video</td>
@@ -977,7 +981,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td>audio</td>
-     * <td>WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content</td>
+     * <td>wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content</td>
      * <td>Same as above</td>
      * </tr>
      * </tbody></table>
@@ -997,7 +1001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
+     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a combined task for invisible watermark embedding and C2PA signing.</p>
@@ -1027,6 +1031,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.fileUrl)) {
             query.put("FileUrl", request.fileUrl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ingredientFileUrl)) {
+            query.put("IngredientFileUrl", request.ingredientFileUrl);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.level)) {
@@ -1080,7 +1088,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
+     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a combined task for invisible watermark embedding and C2PA signing.</p>
@@ -1225,18 +1233,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</li>
-     * <li>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</li>
-     * <li>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</li>
-     * <li>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</li>
-     * <li>The prompt channel participates only in the embedding process and is not returned in the response.</li>
-     * <li>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</li>
+     * <li>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <strong>The prompt channel is not processed and serves only as auxiliary context.</strong> Each channel must contain Base64-encoded UTF-8 text.</li>
+     * <li>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</li>
+     * <li>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <code>Watermarked=false</code>. This does not indicate a request failure.</li>
+     * <li>Supported languages are Chinese and English. Other languages will result in a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
+     * <li>The prompt channel only participates in the embedding process and is not returned in the response.
+     * This API belongs to the same algorithm family as the <code>EmbedStreamingTextWatermark</code> and <code>EmbedTextWatermark</code> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+     * <thead>
+     * <tr>
+     * <th>Scenario</th>
+     * <th>Operation</th>
+     * <th>Key features</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Text is fully generated, single content channel</td>
+     * <td>EmbedTextWatermark</td>
+     * <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
+     * </tr>
+     * <tr>
+     * <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+     * <td>EmbedMultiChannelTextWatermark</td>
+     * <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+     * </tr>
+     * <tr>
+     * <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+     * <td>EmbedStreamingTextWatermark</td>
+     * <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+     * </tr>
+     * <tr>
+     * <td>Selection guidelines:</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * </li>
+     * </ul>
+     * <ol>
+     * <li>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</li>
+     * <li>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</li>
+     * <li>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</li>
+     * </ol>
+     * <ul>
+     * <li>For longer text (≤ 256 KiB), use the <code>EmbedStreamingTextWatermark</code> operation.</li>
      * <li>The watermark content is generated by the server and cannot be customized.</li>
-     * <li>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</li>
+     * <li>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</p>
+     * <p>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</p>
      * 
      * @param request EmbedMultiChannelTextWatermarkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1278,18 +1323,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</li>
-     * <li>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</li>
-     * <li>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</li>
-     * <li>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</li>
-     * <li>The prompt channel participates only in the embedding process and is not returned in the response.</li>
-     * <li>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</li>
+     * <li>This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. <strong>The prompt channel is not processed and serves only as auxiliary context.</strong> Each channel must contain Base64-encoded UTF-8 text.</li>
+     * <li>You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.</li>
+     * <li>If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with <code>Watermarked=false</code>. This does not indicate a request failure.</li>
+     * <li>Supported languages are Chinese and English. Other languages will result in a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
+     * <li>The prompt channel only participates in the embedding process and is not returned in the response.
+     * This API belongs to the same algorithm family as the <code>EmbedStreamingTextWatermark</code> and <code>EmbedTextWatermark</code> operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:<table>
+     * <thead>
+     * <tr>
+     * <th>Scenario</th>
+     * <th>Operation</th>
+     * <th>Key features</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Text is fully generated, single content channel</td>
+     * <td>EmbedTextWatermark</td>
+     * <td>Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB.</td>
+     * </tr>
+     * <tr>
+     * <td>Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context</td>
+     * <td>EmbedMultiChannelTextWatermark</td>
+     * <td>Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB.</td>
+     * </tr>
+     * <tr>
+     * <td>Text is being generated in a streaming manner and requires publishing with watermarks during generation</td>
+     * <td>EmbedStreamingTextWatermark</td>
+     * <td>Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB.</td>
+     * </tr>
+     * <tr>
+     * <td>Selection guidelines:</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * </li>
+     * </ul>
+     * <ol>
+     * <li>If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</li>
+     * <li>The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.</li>
+     * <li>The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.</li>
+     * </ol>
+     * <ul>
+     * <li>For longer text (≤ 256 KiB), use the <code>EmbedStreamingTextWatermark</code> operation.</li>
      * <li>The watermark content is generated by the server and cannot be customized.</li>
-     * <li>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</li>
+     * <li>All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</p>
+     * <p>Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.</p>
      * 
      * @param request EmbedMultiChannelTextWatermarkRequest
      * @return EmbedMultiChannelTextWatermarkResponse
@@ -1303,19 +1385,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</li>
-     * <li>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</li>
-     * <li>Each frame synchronously returns the cumulative watermarked full text up to the current point.</li>
-     * <li>Supported languages are Chinese and English. Other languages are not supported.</li>
-     * <li>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</li>
-     * <li>Output parameters are Base64-encoded text and must be decoded before publishing.</li>
-     * <li>The <code>Content</code> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</li>
-     * <li>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</li>
-     * <li>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</li>
+     * <li>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</li>
+     * <li>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</li>
+     * <li>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</li>
+     * <li>Chinese and English are supported. Other languages are not supported.</li>
+     * <li>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</li>
+     * <li>Output parameters are text with Base64 encoding and must be decoded before publishing.</li>
+     * <li>The <code>Content</code> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</li>
+     * <li>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</li>
+     * <li>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Embeds invisible watermarks frame by frame into streaming output text.</p>
+     * <p>Embeds invisible watermarks into text in streaming output frame by frame.</p>
      * 
      * @param request EmbedStreamingTextWatermarkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1381,19 +1463,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</li>
-     * <li>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</li>
-     * <li>Each frame synchronously returns the cumulative watermarked full text up to the current point.</li>
-     * <li>Supported languages are Chinese and English. Other languages are not supported.</li>
-     * <li>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</li>
-     * <li>Output parameters are Base64-encoded text and must be decoded before publishing.</li>
-     * <li>The <code>Content</code> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</li>
-     * <li>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</li>
-     * <li>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</li>
+     * <li>This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.</li>
+     * <li>The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.</li>
+     * <li>Each frame returns the cumulative watermarked full text up to the current point in synchronization.</li>
+     * <li>Chinese and English are supported. Other languages are not supported.</li>
+     * <li>All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.</li>
+     * <li>Output parameters are text with Base64 encoding and must be decoded before publishing.</li>
+     * <li>The <code>Content</code> field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.</li>
+     * <li>The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.</li>
+     * <li>Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Embeds invisible watermarks frame by frame into streaming output text.</p>
+     * <p>Embeds invisible watermarks into text in streaming output frame by frame.</p>
      * 
      * @param request EmbedStreamingTextWatermarkRequest
      * @return EmbedStreamingTextWatermarkResponse
@@ -1405,15 +1487,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request instructions</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</li>
+     * <li>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</li>
      * <li>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</li>
-     * <li>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <code>Watermarked=false</code>.</li>
+     * <li>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <code>Watermarked</code> is set to <code>false</code>.</li>
      * <li>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</li>
      * <li>Only Chinese and English are supported. Other languages will result in a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
-     * <li>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</li>
+     * <li>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+     * EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+     * <thead>
+     * <tr>
+     * <th>Scenario</th>
+     * <th>API operation</th>
+     * <th>Key features</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Text is fully generated, single body channel</td>
+     * <td>EmbedTextWatermark</td>
+     * <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+     * </tr>
+     * <tr>
+     * <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+     * <td>EmbedMultiChannelTextWatermark</td>
+     * <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+     * </tr>
+     * <tr>
+     * <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+     * <td>EmbedStreamingTextWatermark</td>
+     * <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+     * </tr>
+     * <tr>
+     * <td>Selection guidelines:</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * </li>
      * </ul>
+     * <ol>
+     * <li>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</li>
+     * <li>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</li>
+     * <li>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</li>
+     * </ol>
      * 
      * <b>summary</b> : 
      * <p>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</p>
@@ -1448,15 +1565,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request instructions</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</li>
+     * <li>This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</li>
      * <li>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</li>
-     * <li>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <code>Watermarked=false</code>.</li>
+     * <li>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <code>Watermarked</code> is set to <code>false</code>.</li>
      * <li>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</li>
      * <li>Only Chinese and English are supported. Other languages will result in a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
-     * <li>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</li>
+     * <li>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+     * EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:<table>
+     * <thead>
+     * <tr>
+     * <th>Scenario</th>
+     * <th>API operation</th>
+     * <th>Key features</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>Text is fully generated, single body channel</td>
+     * <td>EmbedTextWatermark</td>
+     * <td>Returns the full watermarked text in one request; decoded size ≤ 64 KiB</td>
+     * </tr>
+     * <tr>
+     * <td>Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context</td>
+     * <td>EmbedMultiChannelTextWatermark</td>
+     * <td>Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB</td>
+     * </tr>
+     * <tr>
+     * <td>Text is generated in a streaming manner, requiring watermark embedding during generation</td>
+     * <td>EmbedStreamingTextWatermark</td>
+     * <td>Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB</td>
+     * </tr>
+     * <tr>
+     * <td>Selection guidelines:</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * </li>
      * </ul>
+     * <ol>
+     * <li>If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.</li>
+     * <li>The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.</li>
+     * <li>The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.</li>
+     * </ol>
      * 
      * <b>summary</b> : 
      * <p>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</p>
@@ -1471,19 +1623,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</li>
+     * <li>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</li>
      * <li>Supported languages are Chinese and English. Other languages return a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
      * <li>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</li>
      * <li>The watermark content is generated by the server and cannot be customized.</li>
      * <li>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</li>
-     * <li>If <code>Detected</code> is <code>false</code> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</li>
-     * <li>The optional parameter <code>FromStart</code> specifies whether to start scanning from the beginning of the text. The default value is <code>false</code>. The <code>IncludePoints</code> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</li>
+     * <li>When <code>Detected</code> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</li>
+     * <li>The optional parameter <code>FromStart</code> specifies whether to start scanning from the beginning of the text. Default value: <code>false</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</p>
+     * <p>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</p>
      * 
      * @param request ExtractTextWatermarkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1494,10 +1646,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.fromStart)) {
             query.put("FromStart", request.fromStart);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.includePoints)) {
-            query.put("IncludePoints", request.includePoints);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.text)) {
@@ -1523,19 +1671,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</li>
+     * <li>This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</li>
      * <li>Supported languages are Chinese and English. Other languages return a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
      * <li>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</li>
      * <li>The watermark content is generated by the server and cannot be customized.</li>
      * <li>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</li>
-     * <li>If <code>Detected</code> is <code>false</code> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</li>
-     * <li>The optional parameter <code>FromStart</code> specifies whether to start scanning from the beginning of the text. The default value is <code>false</code>. The <code>IncludePoints</code> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</li>
+     * <li>When <code>Detected</code> is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.</li>
+     * <li>The optional parameter <code>FromStart</code> specifies whether to start scanning from the beginning of the text. Default value: <code>false</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</p>
+     * <p>Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.</p>
      * 
      * @param request ExtractTextWatermarkRequest
      * @return ExtractTextWatermarkResponse
@@ -1610,12 +1758,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation queries the execution status and results of an image defect detection task created by calling <code>CreateImageDefectDetectionTask</code>. Make sure to follow these polling conventions:</p>
+     * <p>This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:</p>
      * <ul>
-     * <li><strong>Recommended polling interval of no less than 5 seconds</strong>: When a task is in the <code>running</code> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</li>
-     * <li><strong>Total timeout of 30 minutes</strong>: If no result is received within 30 minutes after the task is created, the server marks the task as <code>failed</code> and attaches the message <code>poll timeout: no result within 30m0s</code>. After that, the task no longer initiates new query requests to the downstream service.</li>
-     * <li>After a task reaches the <code>succeeded</code> or <code>failed</code> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
-     * Note that the content in the <code>Result</code> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</li>
+     * <li><strong>Set the polling interval to at least 5 seconds</strong>: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.</li>
+     * <li><strong>Set the total timeout to 30 minutes</strong>: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.</li>
+     * <li>After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+     * Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1656,12 +1804,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation queries the execution status and results of an image defect detection task created by calling <code>CreateImageDefectDetectionTask</code>. Make sure to follow these polling conventions:</p>
+     * <p>This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:</p>
      * <ul>
-     * <li><strong>Recommended polling interval of no less than 5 seconds</strong>: When a task is in the <code>running</code> state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.</li>
-     * <li><strong>Total timeout of 30 minutes</strong>: If no result is received within 30 minutes after the task is created, the server marks the task as <code>failed</code> and attaches the message <code>poll timeout: no result within 30m0s</code>. After that, the task no longer initiates new query requests to the downstream service.</li>
-     * <li>After a task reaches the <code>succeeded</code> or <code>failed</code> desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
-     * Note that the content in the <code>Result</code> field may be HTML-escaped JSON data. You must unescape the data before parsing it.</li>
+     * <li><strong>Set the polling interval to at least 5 seconds</strong>: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.</li>
+     * <li><strong>Set the total timeout to 30 minutes</strong>: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.</li>
+     * <li>After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+     * Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1681,8 +1829,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</p>
      * <h2>Precautions</h2>
      * <ul>
-     * <li>Make sure that you use a valid TaskId for the query.</li>
-     * <li>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</li>
+     * <li>Make sure to use a valid TaskId for the query.</li>
+     * <li>If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1726,8 +1874,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Call this operation to query the execution status and results of a specified image detection task, including AIGC detection labels and tampering detection results. Poll the task at an interval of 2 to 5 seconds until the task status changes to succeeded or failed.</p>
      * <h2>Precautions</h2>
      * <ul>
-     * <li>Make sure that you use a valid TaskId for the query.</li>
-     * <li>If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.</li>
+     * <li>Make sure to use a valid TaskId for the query.</li>
+     * <li>If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1997,15 +2145,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation queries the execution status and results of an invisible watermark embedding task created by calling <code>CreateWatermarkEmbedTask</code>.</li>
-     * <li>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</li>
-     * <li><strong>Polling recommendation</strong>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</li>
+     * <li>This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.</li>
+     * <li>Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</li>
+     * <li><strong>Polling recommendation</strong>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</li>
      * <li><strong>Timeout mechanism</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</li>
-     * <li>When the task status is <code>succeeded</code> or <code>failed</code>, the task reaches the desired state, and the result does not change afterwards.</li>
+     * <li>When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and download URL of an invisible watermark embedding task.</p>
+     * <p>Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.</p>
      * 
      * @param request GetWatermarkEmbedTaskResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2043,15 +2191,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation queries the execution status and results of an invisible watermark embedding task created by calling <code>CreateWatermarkEmbedTask</code>.</li>
-     * <li>The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</li>
-     * <li><strong>Polling recommendation</strong>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</li>
+     * <li>This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.</li>
+     * <li>Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.</li>
+     * <li><strong>Polling recommendation</strong>: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.</li>
      * <li><strong>Timeout mechanism</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.</li>
-     * <li>When the task status is <code>succeeded</code> or <code>failed</code>, the task reaches the desired state, and the result does not change afterwards.</li>
+     * <li>When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and download URL of an invisible watermark embedding task.</p>
+     * <p>Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.</p>
      * 
      * @param request GetWatermarkEmbedTaskResultRequest
      * @return GetWatermarkEmbedTaskResultResponse
@@ -2063,11 +2211,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Polling recommendation</strong>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</li>
-     * <li><strong>Timeout handling</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</li>
-     * <li><strong>Final state confirmation</strong>: succeeded and failed are final states. The results do not change after a task reaches a final state.</li>
+     * <li><strong>Polling recommendation</strong>: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</li>
+     * <li><strong>Timeout handling</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.</li>
+     * <li><strong>Final state confirmation</strong>: succeeded and failed are final states. The result does not change after a task reaches a final state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2107,11 +2255,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request notes</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Polling recommendation</strong>: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).</li>
-     * <li><strong>Timeout handling</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.</li>
-     * <li><strong>Final state confirmation</strong>: succeeded and failed are final states. The results do not change after a task reaches a final state.</li>
+     * <li><strong>Polling recommendation</strong>: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).</li>
+     * <li><strong>Timeout handling</strong>: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.</li>
+     * <li><strong>Final state confirmation</strong>: succeeded and failed are final states. The result does not change after a task reaches a final state.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2127,10 +2275,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</p>
+     * <p>Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</p>
+     * <p>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</p>
      * 
      * @param request GetWatermarkSignTaskResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2166,10 +2314,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</p>
+     * <p>Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</p>
+     * <p>Queries the task result of the combined node for invisible watermark embedding and C2PA signing.</p>
      * 
      * @param request GetWatermarkSignTaskResultRequest
      * @return GetWatermarkSignTaskResultResponse
@@ -2177,6 +2325,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetWatermarkSignTaskResultResponse getWatermarkSignTaskResult(GetWatermarkSignTaskResultRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getWatermarkSignTaskResultWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Recursively counts the files in the caller\&quot;s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the number of files in an OSS directory before C2PA batch signing.</p>
+     * 
+     * @param request ListOssObjectRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListOssObjectResponse
+     */
+    public ListOssObjectResponse listOssObjectWithOptions(ListOssObjectRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bucketName)) {
+            query.put("BucketName", request.bucketName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.bucketRegionId)) {
+            query.put("BucketRegionId", request.bucketRegionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourcePrefix)) {
+            query.put("SourcePrefix", request.sourcePrefix);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListOssObject"),
+            new TeaPair("version", "2026-05-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListOssObjectResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Recursively counts the files in the caller\&quot;s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the number of files in an OSS directory before C2PA batch signing.</p>
+     * 
+     * @param request ListOssObjectRequest
+     * @return ListOssObjectResponse
+     */
+    public ListOssObjectResponse listOssObject(ListOssObjectRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listOssObjectWithOptions(request, runtime);
     }
 
     /**
