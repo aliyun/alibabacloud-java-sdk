@@ -61,6 +61,9 @@ public class QueryDeviceInfoResponseBody extends TeaModel {
 
         /**
          * <p>The device brand.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HUAWEI</p>
          */
         @NameInMap("Brand")
         public String brand;
@@ -103,6 +106,9 @@ public class QueryDeviceInfoResponseBody extends TeaModel {
 
         /**
          * <p>The device model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>VOG-AL00</p>
          */
         @NameInMap("Model")
         public String model;

@@ -25,7 +25,7 @@ public class PushMessageToAndroidRequest extends TeaModel {
     public String body;
 
     /**
-     * <p>A custom ID for the push task. If \<code>JobKey\\</code> is not empty, this field is included in the receipt logs. For more information, see <a href="https://help.aliyun.com/document_detail/434651.html">Receipt logs</a>.</p>
+     * <p>A custom ID for the push task. If `JobKey` is not empty, this field is included in the receipt logs. For more information, see <a href="https://help.aliyun.com/document_detail/434651.html">Receipt logs</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -66,17 +66,17 @@ public class PushMessageToAndroidRequest extends TeaModel {
     public String target;
 
     /**
-     * <p>Set this parameter based on the value of \<code>Target\\</code>. Use commas (,) to separate multiple values. If you exceed the limit, send the pushes in batches.</p>
+     * <p>Set this parameter based on the value of `Target`. Use commas (,) to separate multiple values. If you exceed the limit, send the pushes in batches.</p>
      * <ul>
-     * <li><p>If \<code>Target\\</code> is set to \<code>DEVICE\\</code>, specify device IDs. Example: <code>deviceid111,deviceid1111</code>. You can specify up to 1,000 device IDs.</p>
+     * <li><p>If `Target` is set to `DEVICE`, specify device IDs. Example: <code>deviceid111,deviceid1111</code>. You can specify up to 1,000 device IDs.</p>
      * </li>
-     * <li><p>If \<code>Target\\</code> is set to \<code>ACCOUNT\\</code>, specify account IDs. Example: <code>account111,account222</code>. You can specify up to 1,000 account IDs.</p>
+     * <li><p>If `Target` is set to `ACCOUNT`, specify account IDs. Example: <code>account111,account222</code>. You can specify up to 1,000 account IDs.</p>
      * </li>
-     * <li><p>If \<code>Target\\</code> is set to \<code>ALIAS\\</code>, specify aliases. Example: <code>alias111,alias222</code>. You can specify up to 1,000 aliases.</p>
+     * <li><p>If `Target` is set to `ALIAS`, specify aliases. Example: <code>alias111,alias222</code>. You can specify up to 1,000 aliases.</p>
      * </li>
-     * <li><p>If \<code>Target\\</code> is set to \<code>TAG\\</code>, you can specify one or more tags. For more information about the format, see <a href="https://help.aliyun.com/document_detail/434847.html">Tag format</a>.</p>
+     * <li><p>If `Target` is set to `TAG`, you can specify one or more tags. For more information about the format, see <a href="https://help.aliyun.com/document_detail/434847.html">Tag format</a>.</p>
      * </li>
-     * <li><p>If \<code>Target\\</code> is set to \<code>ALL\\</code>, set the value to <strong>all</strong>.</p>
+     * <li><p>If `Target` is set to `ALL`, set the value to <strong>all</strong>.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

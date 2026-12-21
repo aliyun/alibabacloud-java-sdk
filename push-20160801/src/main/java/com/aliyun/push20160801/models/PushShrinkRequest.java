@@ -1548,7 +1548,7 @@ public class PushShrinkRequest extends TeaModel {
     public String iOSNotificationThreadId;
 
     /**
-     * <p>The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].</p>
+     * <p>The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1].</p>
      * 
      * <strong>example:</strong>
      * <p>0.01</p>
@@ -1590,7 +1590,7 @@ public class PushShrinkRequest extends TeaModel {
      * <p>The subtitle of the iOS notification (iOS 10 and later).</p>
      * 
      * <strong>example:</strong>
-     * <p>su\&quot;b</p>
+     * <p>su&quot;b</p>
      */
     @NameInMap("iOSSubtitle")
     public String iOSSubtitle;
