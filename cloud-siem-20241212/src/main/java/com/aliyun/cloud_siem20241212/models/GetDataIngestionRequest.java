@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataIngestionRequest extends TeaModel {
     /**
-     * <p>The ID of the data ingestion to query.</p>
+     * <p>The ID of the data ingestion that you want to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,11 @@ public class GetDataIngestionRequest extends TeaModel {
     public String dataIngestionId;
 
     /**
-     * <p>The display language of the response. Valid values: zh: Chinese. en: English.</p>
+     * <p>The display language of the returned content. Valid values:</p>
+     * <ul>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -33,7 +37,7 @@ public class GetDataIngestionRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The user ID of the member.</p>
+     * <p>The user ID for the member perspective.</p>
      * 
      * <strong>example:</strong>
      * <p>173326****</p>

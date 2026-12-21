@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelCopilotTurnResponseBody extends TeaModel {
     /**
-     * <p>The API version number, which is &quot;1.0.0&quot;.</p>
+     * <p>The API version, which is &quot;1.0.0&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>v1.2</p>
@@ -77,7 +77,7 @@ public class CancelCopilotTurnResponseBody extends TeaModel {
         public String conversationId;
 
         /**
-         * <p>The creation time in ISO 8601 format and the UTC time zone.</p>
+         * <p>The creation time in ISO 8601 format in the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-23T02:13:49Z</p>
@@ -131,7 +131,7 @@ public class CancelCopilotTurnResponseBody extends TeaModel {
         public Long reasoningTokens;
 
         /**
-         * <p>Specifies whether retries are allowed.</p>
+         * <p>Indicates whether retries are allowed.</p>
          */
         @NameInMap("RetryAllowed")
         public Boolean retryAllowed;

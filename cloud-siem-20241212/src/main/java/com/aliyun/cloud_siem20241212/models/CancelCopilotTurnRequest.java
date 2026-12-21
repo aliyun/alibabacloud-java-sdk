@@ -28,10 +28,10 @@ public class CancelCopilotTurnRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class CancelCopilotTurnRequest extends TeaModel {
     public String traceId;
 
     /**
-     * <p>The turn ID, which is obtained from the streaming response of CreateCopilotChat.</p>
+     * <p>The ID of the conversation turn, obtained from the streaming response of CreateCopilotChat.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

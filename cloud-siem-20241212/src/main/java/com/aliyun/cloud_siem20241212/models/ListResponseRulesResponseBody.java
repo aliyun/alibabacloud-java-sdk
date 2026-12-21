@@ -128,6 +128,15 @@ public class ListResponseRulesResponseBody extends TeaModel {
 
     public static class ListResponseRulesResponseBodyResponseRules extends TeaModel {
         /**
+         * <p>The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f47ac10b58cc4372a5670e02b2c3d479d953f519dda84eddb5724607520171a3</p>
+         */
+        @NameInMap("ContentHash")
+        public String contentHash;
+
+        /**
          * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
@@ -170,6 +179,15 @@ public class ListResponseRulesResponseBody extends TeaModel {
          */
         @NameInMap("ResponseExecutionCondition")
         public String responseExecutionCondition;
+
+        /**
+         * <p>The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WATCH</p>
+         */
+        @NameInMap("ResponseExecutionMode")
+        public String responseExecutionMode;
 
         /**
          * <p>The ID of the automatic response rule.</p>
@@ -261,6 +279,14 @@ public class ListResponseRulesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public ListResponseRulesResponseBodyResponseRules setContentHash(String contentHash) {
+            this.contentHash = contentHash;
+            return this;
+        }
+        public String getContentHash() {
+            return this.contentHash;
+        }
+
         public ListResponseRulesResponseBodyResponseRules setCreateTime(Long createTime) {
             this.createTime = createTime;
             return this;
@@ -291,6 +317,14 @@ public class ListResponseRulesResponseBody extends TeaModel {
         }
         public String getResponseExecutionCondition() {
             return this.responseExecutionCondition;
+        }
+
+        public ListResponseRulesResponseBodyResponseRules setResponseExecutionMode(String responseExecutionMode) {
+            this.responseExecutionMode = responseExecutionMode;
+            return this;
+        }
+        public String getResponseExecutionMode() {
+            return this.responseExecutionMode;
         }
 
         public ListResponseRulesResponseBodyResponseRules setResponseRuleId(String responseRuleId) {

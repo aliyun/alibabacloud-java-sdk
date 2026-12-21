@@ -23,7 +23,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The Security Operations agent conversation turn.</p>
+     * <p>The security operations agent conversation turn.</p>
      */
     @NameInMap("Turn")
     public GetCopilotTurnResponseBodyTurn turn;
@@ -68,7 +68,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
         public String clientMessageId;
 
         /**
-         * <p>The Security Operations agent conversation ID.</p>
+         * <p>The security operations agent conversation ID.</p>
          * 
          * <strong>example:</strong>
          * <p>54b6c969-4b75-47be-9f43-71f88aeb****</p>
@@ -77,7 +77,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
         public String conversationId;
 
         /**
-         * <p>The creation time. The time is in ISO 8601 format and includes a time zone offset.</p>
+         * <p>The creation time in ISO 8601 format, including the time zone offset.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T10:17:46.398+08:00</p>
@@ -131,7 +131,7 @@ public class GetCopilotTurnResponseBody extends TeaModel {
         public Long reasoningTokens;
 
         /**
-         * <p>Indicates whether retries are allowed.</p>
+         * <p>Indicates whether a retry is allowed.</p>
          */
         @NameInMap("RetryAllowed")
         public Boolean retryAllowed;

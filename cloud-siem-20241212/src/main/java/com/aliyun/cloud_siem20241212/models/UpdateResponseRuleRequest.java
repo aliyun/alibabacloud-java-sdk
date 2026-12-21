@@ -84,6 +84,15 @@ public class UpdateResponseRuleRequest extends TeaModel {
     public String responseExecutionCondition;
 
     /**
+     * <p>The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WATCH</p>
+     */
+    @NameInMap("ResponseExecutionMode")
+    public String responseExecutionMode;
+
+    /**
      * <p>The ID of the automated response rule.</p>
      * 
      * <strong>example:</strong>
@@ -205,6 +214,14 @@ public class UpdateResponseRuleRequest extends TeaModel {
     }
     public String getResponseExecutionCondition() {
         return this.responseExecutionCondition;
+    }
+
+    public UpdateResponseRuleRequest setResponseExecutionMode(String responseExecutionMode) {
+        this.responseExecutionMode = responseExecutionMode;
+        return this;
+    }
+    public String getResponseExecutionMode() {
+        return this.responseExecutionMode;
     }
 
     public UpdateResponseRuleRequest setResponseRuleId(String responseRuleId) {

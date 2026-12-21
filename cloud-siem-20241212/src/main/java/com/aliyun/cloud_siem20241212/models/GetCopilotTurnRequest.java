@@ -15,7 +15,7 @@ public class GetCopilotTurnRequest extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The language of the returned messages. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -28,7 +28,7 @@ public class GetCopilotTurnRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
      * <li>ap-southeast-1: Assets are located outside China.</li>
@@ -41,7 +41,7 @@ public class GetCopilotTurnRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The trace ID used to accurately query call information.</p>
+     * <p>The trace ID used to precisely query call information.</p>
      * 
      * <strong>example:</strong>
      * <p>550e8400e29b41d4a71644665544****</p>

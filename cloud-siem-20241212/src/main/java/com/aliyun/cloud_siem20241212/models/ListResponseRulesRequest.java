@@ -57,6 +57,15 @@ public class ListResponseRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("ReadOnly")
+    public Boolean readOnly;
+
+    /**
      * <p>The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
@@ -85,6 +94,24 @@ public class ListResponseRulesRequest extends TeaModel {
      */
     @NameInMap("ResponseActionType")
     public String responseActionType;
+
+    /**
+     * <p>Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WATCH</p>
+     */
+    @NameInMap("ResponseExecutionMode")
+    public String responseExecutionMode;
+
+    /**
+     * <p>The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>403235</p>
+     */
+    @NameInMap("ResponseRuleId")
+    public Long responseRuleId;
 
     /**
      * <p>The name of the automatic response rule.</p>
@@ -202,6 +229,14 @@ public class ListResponseRulesRequest extends TeaModel {
         return this.pageSize;
     }
 
+    public ListResponseRulesRequest setReadOnly(Boolean readOnly) {
+        this.readOnly = readOnly;
+        return this;
+    }
+    public Boolean getReadOnly() {
+        return this.readOnly;
+    }
+
     public ListResponseRulesRequest setRegionId(String regionId) {
         this.regionId = regionId;
         return this;
@@ -216,6 +251,22 @@ public class ListResponseRulesRequest extends TeaModel {
     }
     public String getResponseActionType() {
         return this.responseActionType;
+    }
+
+    public ListResponseRulesRequest setResponseExecutionMode(String responseExecutionMode) {
+        this.responseExecutionMode = responseExecutionMode;
+        return this;
+    }
+    public String getResponseExecutionMode() {
+        return this.responseExecutionMode;
+    }
+
+    public ListResponseRulesRequest setResponseRuleId(Long responseRuleId) {
+        this.responseRuleId = responseRuleId;
+        return this;
+    }
+    public Long getResponseRuleId() {
+        return this.responseRuleId;
     }
 
     public ListResponseRulesRequest setResponseRuleName(String responseRuleName) {

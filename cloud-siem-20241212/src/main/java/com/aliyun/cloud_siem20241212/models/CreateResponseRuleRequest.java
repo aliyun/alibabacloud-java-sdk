@@ -84,6 +84,15 @@ public class CreateResponseRuleRequest extends TeaModel {
     public String responseExecutionCondition;
 
     /**
+     * <p>The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WATCH</p>
+     */
+    @NameInMap("ResponseExecutionMode")
+    public String responseExecutionMode;
+
+    /**
      * <p>The name of the automated response rule.</p>
      * 
      * <strong>example:</strong>
@@ -205,6 +214,14 @@ public class CreateResponseRuleRequest extends TeaModel {
     }
     public String getResponseExecutionCondition() {
         return this.responseExecutionCondition;
+    }
+
+    public CreateResponseRuleRequest setResponseExecutionMode(String responseExecutionMode) {
+        this.responseExecutionMode = responseExecutionMode;
+        return this;
+    }
+    public String getResponseExecutionMode() {
+        return this.responseExecutionMode;
     }
 
     public CreateResponseRuleRequest setResponseRuleName(String responseRuleName) {

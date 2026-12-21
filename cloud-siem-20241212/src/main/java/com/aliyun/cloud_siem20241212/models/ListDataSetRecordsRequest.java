@@ -18,13 +18,13 @@ public class ListDataSetRecordsRequest extends TeaModel {
      * <p>The ID of the dataset record.</p>
      * 
      * <strong>example:</strong>
-     * <p>tf-t0-3-record</p>
+     * <p>record-demo</p>
      */
     @NameInMap("DataSetRecordId")
     public String dataSetRecordId;
 
     /**
-     * <p>The fuzzy match filter for fields. The value is a JSON string. Example:
+     * <p>The fuzzy match condition for fields, specified as a JSON string. Example:
      * {&quot;field1&quot;:&quot;value1&quot;,&quot;field2&quot;:&quot;value2&quot;}</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class ListDataSetRecordsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.</p>
+     * <p>The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -65,10 +65,10 @@ public class ListDataSetRecordsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The sort direction. Valid values:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>desc (default)</li>
-     * <li>asc</li>
+     * <li>desc (default): Descending order.</li>
+     * <li>asc: Ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,8 +80,8 @@ public class ListDataSetRecordsRequest extends TeaModel {
     /**
      * <p>The field by which to sort the results. Valid values:</p>
      * <ul>
-     * <li>updatetime (default)</li>
-     * <li>createtime</li>
+     * <li>updatetime (default): Update time.</li>
+     * <li>createtime: Creation time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,10 +109,10 @@ public class ListDataSetRecordsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside China.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>

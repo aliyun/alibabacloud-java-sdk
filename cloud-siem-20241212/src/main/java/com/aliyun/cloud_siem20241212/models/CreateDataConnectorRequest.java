@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataConnectorRequest extends TeaModel {
     /**
-     * <p>The ID of the configuration item for the Kafka or S3 instance connected to the data connector in the multi-cloud configuration.</p>
+     * <p>The ID of the configuration item for the Kafka or S3 instance connected to the collector in the multi-cloud configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>kafkaconsumer-ap-guangzhou.cls.tencentyun.com:9095_xxxxx</p>
@@ -32,7 +32,7 @@ public class CreateDataConnectorRequest extends TeaModel {
     public String authConfigVendor;
 
     /**
-     * <p>The configuration information of the data connector.</p>
+     * <p>The configuration information of the collector.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,12 +42,12 @@ public class CreateDataConnectorRequest extends TeaModel {
     public String dataConnectorConfig;
 
     /**
-     * <p>The enabling status. Valid values:</p>
+     * <p>The enabled status. Valid values:</p>
      * <ul>
-     * <li>&quot;enabled&quot;</li>
-     * <li>&quot;disabled&quot;</li>
+     * <li>enabled</li>
+     * <li>disabled</li>
      * </ul>
-     * <p>Default value: &quot;enabled&quot;.</p>
+     * <p>Default value: enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>enabled</p>
@@ -56,10 +56,12 @@ public class CreateDataConnectorRequest extends TeaModel {
     public String dataConnectorStatus;
 
     /**
-     * <p>The type of the data connector. Valid values:
-     * ● &quot;oss&quot;
-     * ● &quot;s3&quot;
-     * ● &quot;kafka&quot;</p>
+     * <p>The type of the collector. Valid values:</p>
+     * <ul>
+     * <li>oss</li>
+     * <li>s3</li>
+     * <li>kafka</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -122,10 +124,10 @@ public class CreateDataConnectorRequest extends TeaModel {
     public String logStoreName;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -146,9 +148,9 @@ public class CreateDataConnectorRequest extends TeaModel {
     /**
      * <p>The type of the source data source. Examples:</p>
      * <ul>
-     * <li>&quot;oss&quot;</li>
-     * <li>&quot;kafka&quot;</li>
-     * <li>&quot;s3&quot;</li>
+     * <li>oss</li>
+     * <li>kafka</li>
+     * <li>s3</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

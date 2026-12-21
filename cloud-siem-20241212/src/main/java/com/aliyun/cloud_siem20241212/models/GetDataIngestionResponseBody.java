@@ -81,7 +81,7 @@ public class GetDataIngestionResponseBody extends TeaModel {
          * <p>The data ingestion mode. Valid values:</p>
          * <ul>
          * <li>realtime</li>
-         * <li>scan.</li>
+         * <li>scan</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class GetDataIngestionResponseBody extends TeaModel {
          * <ul>
          * <li>ingested</li>
          * <li>uningested</li>
-         * <li>abnormal.</li>
+         * <li>abnormal</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class GetDataIngestionResponseBody extends TeaModel {
         public String dataIngestionState;
 
         /**
-         * <p>The status code for the abnormal data ingestion state.</p>
+         * <p>The state code for the abnormal data ingestion.</p>
          * 
          * <strong>example:</strong>
          * <p>UserUnauthorized</p>
@@ -148,7 +148,7 @@ public class GetDataIngestionResponseBody extends TeaModel {
          * <p>The data ingestion type. Valid values:</p>
          * <ul>
          * <li>preset</li>
-         * <li>custom.</li>
+         * <li>custom</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -10,7 +10,7 @@ public class GetDataStorageRequest extends TeaModel {
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</p>
+     * <p>Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -19,10 +19,10 @@ public class GetDataStorageRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside China.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class GetDataStorageRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose perspective the administrator switches to.</p>
+     * <p>The ID of the user whose perspective the administrator assumes.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -41,7 +41,7 @@ public class GetDataStorageRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>Specifies whether to query the status of the automatic discovery index switch for the Logstore. By default, the switch is not queried. If this parameter is set to true, the system queries the switch status for Security Center native logs and standardized Logstores.</p>
+     * <p>Specifies whether to query the status of the automatic discovery index for the Logstore. By default, this is not queried. If set to true, the switch status of Security Center native logs and standardized Logstores is queried.</p>
      */
     @NameInMap("WithAutoKeyDetect")
     public Boolean withAutoKeyDetect;

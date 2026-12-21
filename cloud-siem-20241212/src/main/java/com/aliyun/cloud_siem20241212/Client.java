@@ -31,10 +31,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</p>
+     * <p>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</p>
      * 
      * <b>summary</b> : 
-     * <p>Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.</p>
+     * <p>Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.</p>
      * 
      * @param request CancelCopilotTurnRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -82,10 +82,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</p>
+     * <p>Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.</p>
      * 
      * <b>summary</b> : 
-     * <p>Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.</p>
+     * <p>Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.</p>
      * 
      * @param request CancelCopilotTurnRequest
      * @return CancelCopilotTurnResponse
@@ -415,11 +415,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a data connector.</p>
+     * <p>Creates a collector.</p>
      * 
      * @param request CreateDataConnectorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -503,11 +502,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a data connector.</p>
+     * <p>Creates a collector.</p>
      * 
      * @param request CreateDataConnectorRequest
      * @return CreateDataConnectorResponse
@@ -1575,6 +1573,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionCondition)) {
             body.put("ResponseExecutionCondition", request.responseExecutionCondition);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionMode)) {
+            body.put("ResponseExecutionMode", request.responseExecutionMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.responseRuleName)) {
@@ -3066,10 +3068,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</p>
+     * <p>Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the conversation turn status of the Security Operations agent.</p>
+     * <p>Retrieves the status of a security operations agent conversation turn.</p>
      * 
      * @param request GetCopilotTurnRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3117,10 +3119,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</p>
+     * <p>Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the conversation turn status of the Security Operations agent.</p>
+     * <p>Retrieves the status of a security operations agent conversation turn.</p>
      * 
      * @param request GetCopilotTurnRequest
      * @return GetCopilotTurnResponse
@@ -3132,7 +3134,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.</p>
+     * <p>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of the security operations agent conversation turn based on the conversation ID and client message ID.</p>
@@ -3183,7 +3185,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.</p>
+     * <p>Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of the security operations agent conversation turn based on the conversation ID and client message ID.</p>
@@ -3256,7 +3258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</p>
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a data connector.</p>
@@ -3307,7 +3309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</p>
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of a data connector.</p>
@@ -3322,10 +3324,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries data ingestion details based on the data ingestion ID.</p>
+     * <p>Queries the details of a data ingestion based on the data ingestion ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries data ingestion details.</p>
+     * <p>Queries the details of a data ingestion.</p>
      * 
      * @param request GetDataIngestionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3369,10 +3371,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries data ingestion details based on the data ingestion ID.</p>
+     * <p>Queries the details of a data ingestion based on the data ingestion ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries data ingestion details.</p>
+     * <p>Queries the details of a data ingestion.</p>
      * 
      * @param request GetDataIngestionRequest
      * @return GetDataIngestionResponse
@@ -3384,10 +3386,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</p>
+     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of user logs in Log Management.</p>
+     * <p>Retrieves the details of user logs in log management.</p>
      * 
      * @param request GetDataStorageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3431,10 +3433,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</p>
+     * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of user logs in Log Management.</p>
+     * <p>Retrieves the details of user logs in log management.</p>
      * 
      * @param request GetDataStorageRequest
      * @return GetDataStorageResponse
@@ -6494,12 +6496,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("PageSize", request.pageSize);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.readOnly)) {
+            body.put("ReadOnly", request.readOnly);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             body.put("RegionId", request.regionId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.responseActionType)) {
             body.put("ResponseActionType", request.responseActionType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionMode)) {
+            body.put("ResponseExecutionMode", request.responseExecutionMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseRuleId)) {
+            body.put("ResponseRuleId", request.responseRuleId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.responseRuleName)) {
@@ -8764,6 +8778,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionCondition)) {
             body.put("ResponseExecutionCondition", request.responseExecutionCondition);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionMode)) {
+            body.put("ResponseExecutionMode", request.responseExecutionMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.responseRuleId)) {
