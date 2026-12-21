@@ -14,7 +14,7 @@ public class PublishDashboardVersionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The incremented dashboard Revision after a successful publish. Use this value as ExpectedRevision in subsequent write operations.</p>
+     * <p>The incremented Revision of the dashboard after a successful publish. Pass this value as ExpectedRevision in subsequent write operations.</p>
      * 
      * <strong>example:</strong>
      * <p>dash_0123456789abcdef0123456789abcdef.3</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDashboardSourceUploadResponseBody extends TeaModel {
     /**
-     * <p>The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration will return a 410 SourceUpload.Expired error.</p>
+     * <p>The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration return <code>410 SourceUpload.Expired</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>1795166100000</p>
@@ -14,7 +14,7 @@ public class CreateDashboardSourceUploadResponseBody extends TeaModel {
     public Long expiresAt;
 
     /**
-     * <p>The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the file field. Keep them secure to prevent leakage.</p>
+     * <p>The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the <code>file</code> field. Keep them secure to prevent leakage.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;tmp-resource/0123456789abcdef0123456789abcdef/source.json&quot;,&quot;policy&quot;:&quot;eyJleHBpcmF0aW9uIjoiMjAyNi0xMS0yMFQwOToxNTowMFoifQ==&quot;,&quot;OSSAccessKeyId&quot;:&quot;STS.ExampleAccessKeyId&quot;,&quot;signature&quot;:&quot;exampleSignatureValue=&quot;,&quot;x-oss-security-token&quot;:&quot;exampleSecurityToken&quot;,&quot;x-oss-forbid-overwrite&quot;:&quot;true&quot;,&quot;Content-Type&quot;:&quot;application/json&quot;}</p>
@@ -32,7 +32,7 @@ public class CreateDashboardSourceUploadResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the signed temporary upload ticket. After the upload is complete, pass this value as is to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</p>
+     * <p>The ID of the signed temporary upload ticket. After the upload is complete, pass this ID as is to the <code>SourceUploadId</code> parameter of <code>CreateDashboard</code> or <code>UpdateDashboard</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>dsu_exampleUploadTicketPayload.0123456789abcdef0123456789abcdef0123456789a</p>

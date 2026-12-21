@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDashboardsResponseBody extends TeaModel {
     /**
-     * <p>The list of metadata for accessible dashboards on the current page.</p>
+     * <p>The list of accessible dashboard metadata on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}]</p>
@@ -14,7 +14,7 @@ public class ListDashboardsResponseBody extends TeaModel {
     public java.util.List<ListDashboardsResponseBodyDashboards> dashboards;
 
     /**
-     * <p>The actual maximum number of results per page that takes effect for this query.</p>
+     * <p>The actual maximum number of results per page applied in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListDashboardsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The opaque pagination token required to query the next page. This field is empty or not returned when the last page is reached.</p>
+     * <p>The opaque pagination token required to query the next page. This field is empty or not returned if the last page is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345</p>
@@ -32,7 +32,7 @@ public class ListDashboardsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The unique identity of the request, used for Tracing Analysis and troubleshooting.</p>
+     * <p>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</p>
@@ -88,7 +88,7 @@ public class ListDashboardsResponseBody extends TeaModel {
         public String dashboardId;
 
         /**
-         * <p>The description of the dashboard. The length cannot exceed 2,000 characters. If not set, an empty string is returned.</p>
+         * <p>The description of the dashboard. The description can be up to 2,000 characters in length. If not set, an empty string is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Displays daily revenue and order trends for core channels</p>
@@ -115,7 +115,7 @@ public class ListDashboardsResponseBody extends TeaModel {
         public Long gmtModified;
 
         /**
-         * <p>The latest saved version number of the dashboard. It monotonically increases starting from 1.</p>
+         * <p>The latest saved version number of the dashboard. The version number monotonically increases starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -124,7 +124,7 @@ public class ListDashboardsResponseBody extends TeaModel {
         public String latestVersion;
 
         /**
-         * <p>The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The length must be 1 to 128 characters.</p>
+         * <p>The URL name of the dashboard. It must be unique within the same tenant and can contain only lowercase letters, digits, underscores, and hyphens. The name must be 1 to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>revenue-dashboard</p>
@@ -133,7 +133,12 @@ public class ListDashboardsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The permission level of the current caller on the dashboard. Valid values: OWNER (owner, including override rights for the Alibaba Cloud account administrator), EDIT (editable), and READ (read-only).</p>
+         * <p>The permission level of the current caller on the dashboard. Valid values:</p>
+         * <ul>
+         * <li>OWNER: Owner, including override rights for the primary account administrator.</li>
+         * <li>EDIT: Editable.</li>
+         * <li>READ: Read-only.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>OWNER</p>
@@ -151,7 +156,7 @@ public class ListDashboardsResponseBody extends TeaModel {
         public String publishedVersion;
 
         /**
-         * <p>The concurrency control version number of the dashboard (opaque string). You must pass this value as is for ExpectedRevision when performing subsequent write operations.</p>
+         * <p>The concurrency control version of the dashboard. This is an opaque string. You must pass this value as ExpectedRevision in subsequent write operations.</p>
          * 
          * <strong>example:</strong>
          * <p>dash_0123456789abcdef0123456789abcdef.2</p>
@@ -160,7 +165,7 @@ public class ListDashboardsResponseBody extends TeaModel {
         public String revision;
 
         /**
-         * <p>The display title of the dashboard. The length must be 1 to 128 characters.</p>
+         * <p>The display title of the dashboard. The title must be 1 to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Revenue Overview Dashboard</p>

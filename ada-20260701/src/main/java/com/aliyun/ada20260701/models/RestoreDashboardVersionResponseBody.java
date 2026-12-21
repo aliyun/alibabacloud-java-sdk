@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RestoreDashboardVersionResponseBody extends TeaModel {
     /**
-     * <p>The unique identity of the request. It is used for Tracing Analysis and troubleshooting.</p>
+     * <p>The unique identity of the request, which is used for Tracing Analysis and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>0A1B2C3D-4E5F-6789-ABCD-EF0123456789</p>
@@ -14,7 +14,7 @@ public class RestoreDashboardVersionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The incremented dashboard <code>Revision</code> after a successful restoration. Pass this value as <code>ExpectedRevision</code> for subsequent write operations.</p>
+     * <p>The incremented <code>Revision</code> of the dashboard after a successful restoration. Pass this value as <code>ExpectedRevision</code> in subsequent write operations.</p>
      * 
      * <strong>example:</strong>
      * <p>dash_0123456789abcdef0123456789abcdef.4</p>

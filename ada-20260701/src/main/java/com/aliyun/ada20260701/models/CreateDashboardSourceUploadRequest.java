@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDashboardSourceUploadRequest extends TeaModel {
     /**
-     * <p>The Object Storage Service (OSS) upload endpoint type. Valid values: PUBLIC (Internet endpoint, default) and VPC (Alibaba Cloud internal VPC endpoint).</p>
+     * <p>The Object Storage Service (OSS) upload endpoint type. Valid values: <code>PUBLIC</code> (Internet endpoint, default) and <code>VPC</code> (Alibaba Cloud internal VPC endpoint).</p>
      * 
      * <strong>example:</strong>
      * <p>PUBLIC</p>

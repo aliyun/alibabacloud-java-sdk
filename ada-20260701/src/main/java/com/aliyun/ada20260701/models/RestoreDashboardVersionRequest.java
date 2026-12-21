@@ -25,7 +25,7 @@ public class RestoreDashboardVersionRequest extends TeaModel {
     public String dashboardVersion;
 
     /**
-     * <p>The current <code>Revision</code> of the dashboard, passed as is for optimistic locking verification. If the value does not match, a <code>409 Conflict.ResourceVersion</code> error is returned.</p>
+     * <p>The current <code>Revision</code> of the dashboard, which is passed as-is for optimistic locking validation. If the value does not match, a <code>409 Conflict.ResourceVersion</code> error is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

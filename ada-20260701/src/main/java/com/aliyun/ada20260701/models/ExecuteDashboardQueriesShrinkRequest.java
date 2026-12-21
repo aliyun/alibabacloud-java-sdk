@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecuteDashboardQueriesShrinkRequest extends TeaModel {
     /**
-     * <p>Default value: <code>false</code>. If this parameter is set to <code>true</code> (only allowed for <code>EDIT</code> or <code>OWNER</code>), the results are automatically pinned to the target version and the current <code>FilterValues</code> are confirmed after all queries in the batch succeed. If the target is a published version, the data for readers is updated immediately.</p>
+     * <p>Default value: false. If set to true, which is only allowed for the EDIT or OWNER role, the results are automatically pinned to the target version and the current FilterValues are confirmed after all queries in the batch succeed. If the target is a published version, the data for readers is updated immediately.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -34,7 +34,7 @@ public class ExecuteDashboardQueriesShrinkRequest extends TeaModel {
     public String dashboardVersion;
 
     /**
-     * <p>The filter value mapping used for this execution. The value is a JSON object string where the key is <code>filterId</code>. The size cannot exceed 2 MiB. If this parameter is not specified, the saved filter values of the target version are used.</p>
+     * <p>The filter value mapping used for this execution. The value is a JSON object string where the keys are filterId values. The size cannot exceed 2 MiB. If this parameter is not provided, the saved filter values of the target version are used.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -43,7 +43,7 @@ public class ExecuteDashboardQueriesShrinkRequest extends TeaModel {
     public String filterValues;
 
     /**
-     * <p>The array of logical query IDs to be executed. You can specify 1 to 50 items, and duplicates are not allowed. If this parameter is omitted, all queries in the target version are executed.</p>
+     * <p>The array of logical query IDs to execute. You can specify 1 to 50 unique IDs. If this parameter is omitted, all queries in the target version are executed.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;q_revenue_daily&quot;]</p>
@@ -52,7 +52,7 @@ public class ExecuteDashboardQueriesShrinkRequest extends TeaModel {
     public String queryIdsShrink;
 
     /**
-     * <p>Specifies whether to reuse pinned successful results that have identical inputs. Default value: <code>false</code>. If this parameter is set to <code>true</code> and a reuse hit occurs, the corresponding item returns <code>Status: &quot;REUSED&quot;</code>. Only pinned results are reused, and unpinned executions are not reused. The <code>READ</code> role does not reuse author results.</p>
+     * <p>Specifies whether to reuse pinned, successful results that have identical inputs. Default value: false. If set to true and a reuse match is found, the corresponding item returns Status: &quot;REUSED&quot;. Only pinned results are reused, and unpinned executions are not reused. Users with the READ role cannot reuse author results.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

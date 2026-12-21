@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDashboardExecutionResultResponseBody extends TeaModel {
     /**
-     * <p>An ordered array of column metadata for the result set, including <code>Name</code>, <code>Type</code>, and <code>Nullable</code>. The order matches the cell order in each row of <code>Rows</code>.</p>
+     * <p>The ordered array of column metadata for the result set, including <code>Name</code>, <code>Type</code>, and <code>Nullable</code>. The order matches the cell order in each row of <code>Rows</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Name&quot;:&quot;dt&quot;,&quot;Type&quot;:&quot;DATE&quot;,&quot;Nullable&quot;:false},{&quot;Name&quot;:&quot;revenue&quot;,&quot;Type&quot;:&quot;DECIMAL&quot;,&quot;Nullable&quot;:false}]</p>
@@ -32,7 +32,7 @@ public class GetDashboardExecutionResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>A serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings.</p>
+     * <p>The serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, Boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings.</p>
      * 
      * <strong>example:</strong>
      * <p>[[&quot;2026-11-19&quot;,&quot;128450.5&quot;],[&quot;2026-11-20&quot;,&quot;135210.0&quot;]]</p>

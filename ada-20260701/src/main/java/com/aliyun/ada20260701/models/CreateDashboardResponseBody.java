@@ -8,7 +8,7 @@ public class CreateDashboardResponseBody extends TeaModel {
      * <p>The metadata object of the created dashboard.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue overview dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends of core channels.&quot;,&quot;LatestVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.1&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140000000}</p>
+     * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends of core channels.&quot;,&quot;LatestVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.1&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140000000}</p>
      */
     @NameInMap("Dashboard")
     public CreateDashboardResponseBodyDashboard dashboard;
@@ -23,7 +23,7 @@ public class CreateDashboardResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The initial version number generated for the newly created dashboard, which is usually <code>1</code>.</p>
+     * <p>The initial version number generated for the newly created dashboard, which is typically <code>1</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -71,7 +71,7 @@ public class CreateDashboardResponseBody extends TeaModel {
         public String dashboardId;
 
         /**
-         * <p>The description of the dashboard, which can be up to 2,000 characters in length. If not set, it is an empty string.</p>
+         * <p>The description of the dashboard. The length cannot exceed 2,000 characters. If not set, it is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Displays the daily revenue and order trends of core channels</p>
@@ -107,7 +107,7 @@ public class CreateDashboardResponseBody extends TeaModel {
         public String latestVersion;
 
         /**
-         * <p>The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and is 1 to 128 characters in length.</p>
+         * <p>The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and the length is 1 to 128 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>revenue-dashboard</p>
@@ -116,7 +116,7 @@ public class CreateDashboardResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The permission level of the current caller for the dashboard. Valid values: <code>OWNER</code> (owner, including the override permission of the Alibaba Cloud account administrator), <code>EDIT</code> (editable), and <code>READ</code> (read-only).</p>
+         * <p>The permission level of the current caller for the dashboard. Valid values: <code>OWNER</code> (owner, including the override permission of the primary account administrator), <code>EDIT</code> (editable), and <code>READ</code> (read-only).</p>
          * 
          * <strong>example:</strong>
          * <p>OWNER</p>
@@ -134,7 +134,7 @@ public class CreateDashboardResponseBody extends TeaModel {
         public String publishedVersion;
 
         /**
-         * <p>The concurrency control version number of the dashboard, which is an opaque string. You must pass it as is for <code>ExpectedRevision</code> when performing subsequent write operations.</p>
+         * <p>The concurrency control version number of the dashboard as an opaque string. You must pass it as is for <code>ExpectedRevision</code> when performing subsequent write operations.</p>
          * 
          * <strong>example:</strong>
          * <p>dash_0123456789abcdef0123456789abcdef.2</p>
@@ -143,10 +143,10 @@ public class CreateDashboardResponseBody extends TeaModel {
         public String revision;
 
         /**
-         * <p>The display title of the dashboard, which is 1 to 128 characters in length.</p>
+         * <p>The display title of the dashboard. The length is 1 to 128 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Revenue overview dashboard</p>
+         * <p>Revenue Overview Dashboard</p>
          */
         @NameInMap("Title")
         public String title;

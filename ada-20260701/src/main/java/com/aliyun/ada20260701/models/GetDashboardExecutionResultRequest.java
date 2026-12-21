@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDashboardExecutionResultRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the associated dashboard.</p>
+     * <p>The unique identifier of the dashboard.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDashboardExecutionResultRequest extends TeaModel {
     public String dashboardId;
 
     /**
-     * <p>The query execution ID. This can be obtained from the <code>PinnedExecutionId</code> returned by <code>GetDashboard</code> when <code>IncludeContent=true</code>, or the <code>ExecutionId</code> returned by <code>ExecuteDashboardQueries</code>.</p>
+     * <p>The query execution ID. This can be the <code>PinnedExecutionId</code> returned by <code>GetDashboard</code> when <code>IncludeContent=true</code>, or the <code>ExecutionId</code> returned by <code>ExecuteDashboardQueries</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class GetDashboardExecutionResultRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The <code>NextToken</code> (opaque pagination token) returned from the previous page. Do not specify this parameter for the first page query.</p>
+     * <p>The <code>NextToken</code> (opaque pagination token) returned from the previous page. Do not pass this parameter when querying the first page.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJrIjoicmVzdWx0In0.0123456789abcdef012345</p>

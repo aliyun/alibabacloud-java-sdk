@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDashboardsRequest extends TeaModel {
     /**
-     * <p>Filters dashboards by substring match on the display title (or the URL name if no title is set). The length cannot exceed 128 characters.</p>
+     * <p>Filters dashboards by substring match on the display title. If no title is set, the URL name is used. The keyword can be up to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>Revenue</p>
@@ -23,7 +23,7 @@ public class ListDashboardsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Filters dashboards by exact match on the URL name. The length cannot exceed 128 characters.</p>
+     * <p>Filters dashboards by exact URL name. The name can be up to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>revenue-dashboard</p>
@@ -32,7 +32,7 @@ public class ListDashboardsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The NextToken (opaque pagination token) returned from the previous page, used to retrieve the next page of data. Do not pass this parameter when querying the first page.</p>
+     * <p>The NextToken returned from the previous page. This opaque pagination token is used to retrieve the next page of data. Do not specify this parameter for the first query.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345</p>
@@ -41,7 +41,11 @@ public class ListDashboardsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The field to sort by. Valid values: UPDATED_AT (sort by last modified time, default) and CREATED_AT (sort by creation time).</p>
+     * <p>The field by which to sort the results. Valid values:</p>
+     * <ul>
+     * <li>UPDATED_AT: Sort by last modified time. This is the default value.</li>
+     * <li>CREATED_AT: Sort by creation time.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>UPDATED_AT</p>
@@ -50,7 +54,11 @@ public class ListDashboardsRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The sort order. Valid values: DESC (descending order, default) and ASC (ascending order).</p>
+     * <p>The sort order. Valid values:</p>
+     * <ul>
+     * <li>DESC: Descending order. This is the default value.</li>
+     * <li>ASC: Ascending order.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>DESC</p>

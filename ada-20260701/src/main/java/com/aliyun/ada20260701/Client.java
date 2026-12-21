@@ -97,15 +97,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Permission rules:<ul>
-     * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can cancel queries that execute under this dashboard.</li>
-     * <li>Callers with only <code>READ</code> permissions can only cancel queries that they initiated to execute in the current published version (<code>PublishedVersion</code>). Querying or canceling execution records of other users or non-published versions returns <code>404 Execution.NotFound</code>.</li>
-     * <li>If the caller does not have access permissions for the dashboard, <code>403 Forbidden.Dashboard</code> is returned.</li>
+     * <li>Users who invoke this operation with <code>OWNER</code> or <code>EDIT</code> permissions can cancel the query execute for this dashboard.</li>
+     * <li>Users who invoke this operation with only <code>READ</code> permissions can only cancel the query execute that they initiated in the current published version (<code>PublishedVersion</code>). Querying or canceling the execute records of other users or non-published versions returns <code>404 Execution.NotFound</code>.</li>
+     * <li>Returns <code>403 Forbidden.Dashboard</code> if the user has no access permissions to the dashboard.</li>
      * </ul>
      * </li>
      * <li>Cancellation results:<ul>
-     * <li>A returned <code>Status: &quot;CANCELLED&quot;</code> indicates that the job is still in the queue and has been directly marked as canceled locally.</li>
-     * <li>A returned <code>Status: &quot;CANCELLING&quot;</code> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <code>GetDashboardExecution</code> to check the final status.</li>
-     * <li>A returned <code>Status: &quot;ALREADY_FINISHED&quot;</code> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</li>
+     * <li>Returns <code>Status: &quot;CANCELLED&quot;</code> if the job is still in the queue and has been directly marked as canceled locally.</li>
+     * <li>Returns <code>Status: &quot;CANCELLING&quot;</code> if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use <code>GetDashboardExecution</code> to check the final status.</li>
+     * <li>Returns <code>Status: &quot;ALREADY_FINISHED&quot;</code> if the job reached a desired state (succeeded or failed) before cancellation.</li>
      * </ul>
      * </li>
      * </ul>
@@ -149,15 +149,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Permission rules:<ul>
-     * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can cancel queries that execute under this dashboard.</li>
-     * <li>Callers with only <code>READ</code> permissions can only cancel queries that they initiated to execute in the current published version (<code>PublishedVersion</code>). Querying or canceling execution records of other users or non-published versions returns <code>404 Execution.NotFound</code>.</li>
-     * <li>If the caller does not have access permissions for the dashboard, <code>403 Forbidden.Dashboard</code> is returned.</li>
+     * <li>Users who invoke this operation with <code>OWNER</code> or <code>EDIT</code> permissions can cancel the query execute for this dashboard.</li>
+     * <li>Users who invoke this operation with only <code>READ</code> permissions can only cancel the query execute that they initiated in the current published version (<code>PublishedVersion</code>). Querying or canceling the execute records of other users or non-published versions returns <code>404 Execution.NotFound</code>.</li>
+     * <li>Returns <code>403 Forbidden.Dashboard</code> if the user has no access permissions to the dashboard.</li>
      * </ul>
      * </li>
      * <li>Cancellation results:<ul>
-     * <li>A returned <code>Status: &quot;CANCELLED&quot;</code> indicates that the job is still in the queue and has been directly marked as canceled locally.</li>
-     * <li>A returned <code>Status: &quot;CANCELLING&quot;</code> indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke <code>GetDashboardExecution</code> to check the final status.</li>
-     * <li>A returned <code>Status: &quot;ALREADY_FINISHED&quot;</code> indicates that the job reached a desired state (succeeded or failed) before the cancellation.</li>
+     * <li>Returns <code>Status: &quot;CANCELLED&quot;</code> if the job is still in the queue and has been directly marked as canceled locally.</li>
+     * <li>Returns <code>Status: &quot;CANCELLING&quot;</code> if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use <code>GetDashboardExecution</code> to check the final status.</li>
+     * <li>Returns <code>Status: &quot;ALREADY_FINISHED&quot;</code> if the job reached a desired state (succeeded or failed) before cancellation.</li>
      * </ul>
      * </li>
      * </ul>
@@ -171,6 +171,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CancelDashboardExecutionResponse cancelDashboardExecution(CancelDashboardExecutionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.cancelDashboardExecutionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.</li>
+     * <li>Strictly enforces tenant isolation. Returns <code>404 ResourceNotFound</code> if the task does not exist or does not belong to the current Alibaba Cloud account.</li>
+     * <li>Tasks in the desired state (<code>succeeded</code>, <code>failed</code>, or <code>cancelled</code>) cannot be canceled. The API returns <code>409 EmbodiedOperator.OperationConflict</code>.</li>
+     * <li>When a cancellation is initiated for an active task, the API returns <code>CancelRequested: true</code>. The <code>State</code> typically changes to <code>cancelling</code>, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll <code>GetEmbodiedOperatorTask</code> to confirm the desired state.</li>
+     * <li>Repeated cancellation calls for a task already in the <code>cancelling</code> state are idempotent and return the current state.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Cancels an operator task.</p>
+     * 
+     * @param request CancelEmbodiedOperatorTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CancelEmbodiedOperatorTaskResponse
+     */
+    public CancelEmbodiedOperatorTaskResponse cancelEmbodiedOperatorTaskWithOptions(CancelEmbodiedOperatorTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            body.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CancelEmbodiedOperatorTask"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CancelEmbodiedOperatorTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.</li>
+     * <li>Strictly enforces tenant isolation. Returns <code>404 ResourceNotFound</code> if the task does not exist or does not belong to the current Alibaba Cloud account.</li>
+     * <li>Tasks in the desired state (<code>succeeded</code>, <code>failed</code>, or <code>cancelled</code>) cannot be canceled. The API returns <code>409 EmbodiedOperator.OperationConflict</code>.</li>
+     * <li>When a cancellation is initiated for an active task, the API returns <code>CancelRequested: true</code>. The <code>State</code> typically changes to <code>cancelling</code>, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll <code>GetEmbodiedOperatorTask</code> to confirm the desired state.</li>
+     * <li>Repeated cancellation calls for a task already in the <code>cancelling</code> state are idempotent and return the current state.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Cancels an operator task.</p>
+     * 
+     * @param request CancelEmbodiedOperatorTaskRequest
+     * @return CancelEmbodiedOperatorTaskResponse
+     */
+    public CancelEmbodiedOperatorTaskResponse cancelEmbodiedOperatorTask(CancelEmbodiedOperatorTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.cancelEmbodiedOperatorTaskWithOptions(request, runtime);
     }
 
     /**
@@ -327,11 +389,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>You must specify either <code>Source</code> or <code>SourceUploadId</code>, but not both. To use the upload method, first call <code>CreateDashboardSourceUpload</code> to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass the <code>SourceUploadId</code>.</li>
-     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor object.</li>
-     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and overwrite the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overwrites <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
-     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server uses the generated <code>DashboardId</code> by default.</li>
+     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor.</li>
+     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and override the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overrides <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
+     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server defaults to the generated <code>DashboardId</code>.</li>
      * <li>Repeated calls using the same <code>SourceUploadId</code> are idempotent and return the same dashboard and initial version.</li>
-     * <li>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <code>ExecuteDashboardQueries(AutoPin=true)</code> and polling <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>, and then call <code>PublishDashboardVersion</code>.</li>
+     * <li>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<code>ExecuteDashboardQueries(AutoPin=true)</code> → poll <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>), and then call <code>PublishDashboardVersion</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -393,11 +455,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>You must specify either <code>Source</code> or <code>SourceUploadId</code>, but not both. To use the upload method, first call <code>CreateDashboardSourceUpload</code> to obtain a ticket and upload the envelope JSON (<code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>), and then pass the <code>SourceUploadId</code>.</li>
-     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor object.</li>
-     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and overwrite the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overwrites <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
-     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server uses the generated <code>DashboardId</code> by default.</li>
+     * <li>If the uploaded envelope already contains <code>filterValues</code>, do not pass <code>FilterValues</code> again in the request. If <code>FilterValues</code> is omitted, the server automatically populates it with the default filter values from the descriptor.</li>
+     * <li><code>Title</code> and <code>Description</code> are persisted in the dashboard body and override the fields with the same names in <code>Source.descriptor.metadata</code>. <code>CommitMessage</code> similarly overrides <code>descriptor.commitMessage</code>. To modify metadata later, call <code>UpdateDashboard</code>.</li>
+     * <li><code>Name</code> must be unique within the current tenant. If <code>Name</code> is not provided, the server defaults to the generated <code>DashboardId</code>.</li>
      * <li>Repeated calls using the same <code>SourceUploadId</code> are idempotent and return the same dashboard and initial version.</li>
-     * <li>Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling <code>ExecuteDashboardQueries(AutoPin=true)</code> and polling <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>, and then call <code>PublishDashboardVersion</code>.</li>
+     * <li>Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (<code>ExecuteDashboardQueries(AutoPin=true)</code> → poll <code>GetDashboardExecution</code> until <code>Status=SUCCEEDED</code> and <code>AutoPinStatus=PINNED</code>), and then call <code>PublishDashboardVersion</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -414,13 +476,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</li>
-     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</li>
-     * <li>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
+     * <li>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned <code>FormFields</code> and <code>UploadUrl</code>. Finally, pass the <code>UploadId</code> to the <code>SourceUploadId</code> parameter of <code>CreateDashboard</code> or <code>UpdateDashboard</code>.</li>
+     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the <code>SizeBytes</code> value passed in the request (1 byte to 2 MiB).</li>
+     * <li><code>UploadUrl</code>, <code>FormFields</code>, and <code>UploadId</code> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a temporary upload ticket for the dashboard authoring source.</p>
+     * <p>Creates a temporary upload ticket for the dashboard author source.</p>
      * 
      * @param request CreateDashboardSourceUploadRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -457,13 +519,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.</li>
-     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).</li>
-     * <li>UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
+     * <li>If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP <code>POST</code> request with <code>multipart/form-data</code> to upload the envelope JSON file according to the returned <code>FormFields</code> and <code>UploadUrl</code>. Finally, pass the <code>UploadId</code> to the <code>SourceUploadId</code> parameter of <code>CreateDashboard</code> or <code>UpdateDashboard</code>.</li>
+     * <li>The uploaded file content must be a UTF-8 encoded JSON object envelope: <code>{&quot;source&quot;: {...}, &quot;filterValues&quot;?: {...}}</code>. The actual byte length must strictly match the <code>SizeBytes</code> value passed in the request (1 byte to 2 MiB).</li>
+     * <li><code>UploadUrl</code>, <code>FormFields</code>, and <code>UploadId</code> contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a temporary upload ticket for the dashboard authoring source.</p>
+     * <p>Creates a temporary upload ticket for the dashboard author source.</p>
      * 
      * @param request CreateDashboardSourceUploadRequest
      * @return CreateDashboardSourceUploadResponse
@@ -776,8 +838,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Only the dashboard owner (<code>OWNER</code>) can delete the dashboard. Callers with <code>EDIT</code> or <code>READ</code> permissions, or without permissions, receive a <code>403 Forbidden.Dashboard</code> error.</li>
-     * <li>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</li>
+     * <li>Only the dashboard owner (<code>OWNER</code>) can delete the dashboard. Callers with <code>EDIT</code> or <code>READ</code> permissions, or those without permissions, receive a <code>403 Forbidden.Dashboard</code> error.</li>
+     * <li>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.</li>
      * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
      * </ul>
      * 
@@ -819,8 +881,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Only the dashboard owner (<code>OWNER</code>) can delete the dashboard. Callers with <code>EDIT</code> or <code>READ</code> permissions, or without permissions, receive a <code>403 Forbidden.Dashboard</code> error.</li>
-     * <li>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.</li>
+     * <li>Only the dashboard owner (<code>OWNER</code>) can delete the dashboard. Callers with <code>EDIT</code> or <code>READ</code> permissions, or those without permissions, receive a <code>403 Forbidden.Dashboard</code> error.</li>
+     * <li>After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.</li>
      * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
      * </ul>
      * 
@@ -911,19 +973,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Permissions:<ul>
-     * <li><code>OWNER</code> or <code>EDIT</code> can execute queries on any saved version and can set <code>AutoPin=true</code>.</li>
-     * <li><code>READ</code> can only trigger query execution on the <code>PublishedVersion</code> (for real-time queries or filter switching by readers). Setting <code>AutoPin=true</code> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <code>429 Throttling.Dashboard</code>.</li>
+     * <li>Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.</li>
+     * <li>Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.</li>
      * </ul>
      * </li>
-     * <li>Write operations and <code>AutoPin</code> semantics (RAM authorization is required for write operations):<ul>
-     * <li><code>AutoPin=true</code> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <code>Revision</code>, and the current <code>FilterValues</code> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <code>AutoPin=true</code> is only allowed for the current latest version or a published version. Calls to other historical versions return <code>409 Conflict.VersionNotPinnable</code>.</li>
-     * <li>If <code>AutoPin=true</code> and <code>FilterValues</code> change, <code>QueryIds</code> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <code>400 InvalidParameter</code>.</li>
-     * <li><code>ReuseSucceededResults=true</code> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <code>AutoPin=true</code> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</li>
-     * <li>When <code>AutoPin=true</code> and all queries in the batch hit <code>REUSED</code>, the server synchronously completes pinning with a new batch and returns the original <code>ExecutionId</code>. Because the original execution belongs to the old batch, subsequent polling of <code>GetDashboardExecution</code> may observe <code>AutoPinStatus: &quot;SUPERSEDED&quot;</code>. In this case, call <code>GetDashboard</code> with <code>IncludeContent=true</code> to verify the version binding results.</li>
+     * <li>Write operations and AutoPin semantics (RAM authorization is required for write operations):<ul>
+     * <li>AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.</li>
+     * <li>If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.</li>
+     * <li>ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</li>
+     * <li>When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: &quot;SUPERSEDED&quot;. In this case, call GetDashboard with IncludeContent=true to verify the version binding results.</li>
      * </ul>
      * </li>
-     * <li>If <code>QueryIds</code> is omitted, all queries declared in the target version are executed. If <code>QueryIds</code> is provided, only the specified queries (1 to 50, no duplicates) are executed.</li>
-     * <li>This operation asynchronously returns an execution receipt (<code>ExecutionId</code>). Poll <code>GetDashboardExecution</code> (strictly read-only, including <code>AutoPinStatus</code>) until the status changes to <code>SUCCEEDED</code>, and then call <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * <li>If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.</li>
+     * <li>This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -987,19 +1049,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Permissions:<ul>
-     * <li><code>OWNER</code> or <code>EDIT</code> can execute queries on any saved version and can set <code>AutoPin=true</code>.</li>
-     * <li><code>READ</code> can only trigger query execution on the <code>PublishedVersion</code> (for real-time queries or filter switching by readers). Setting <code>AutoPin=true</code> and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns <code>429 Throttling.Dashboard</code>.</li>
+     * <li>Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.</li>
+     * <li>Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.</li>
      * </ul>
      * </li>
-     * <li>Write operations and <code>AutoPin</code> semantics (RAM authorization is required for write operations):<ul>
-     * <li><code>AutoPin=true</code> indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the <code>Revision</code>, and the current <code>FilterValues</code> are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. <code>AutoPin=true</code> is only allowed for the current latest version or a published version. Calls to other historical versions return <code>409 Conflict.VersionNotPinnable</code>.</li>
-     * <li>If <code>AutoPin=true</code> and <code>FilterValues</code> change, <code>QueryIds</code> must cover all queries affected by the changed filters. Otherwise, the submission phase returns <code>400 InvalidParameter</code>.</li>
-     * <li><code>ReuseSucceededResults=true</code> only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous <code>AutoPin=true</code> failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</li>
-     * <li>When <code>AutoPin=true</code> and all queries in the batch hit <code>REUSED</code>, the server synchronously completes pinning with a new batch and returns the original <code>ExecutionId</code>. Because the original execution belongs to the old batch, subsequent polling of <code>GetDashboardExecution</code> may observe <code>AutoPinStatus: &quot;SUPERSEDED&quot;</code>. In this case, call <code>GetDashboard</code> with <code>IncludeContent=true</code> to verify the version binding results.</li>
+     * <li>Write operations and AutoPin semantics (RAM authorization is required for write operations):<ul>
+     * <li>AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.</li>
+     * <li>If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.</li>
+     * <li>ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.</li>
+     * <li>When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: &quot;SUPERSEDED&quot;. In this case, call GetDashboard with IncludeContent=true to verify the version binding results.</li>
      * </ul>
      * </li>
-     * <li>If <code>QueryIds</code> is omitted, all queries declared in the target version are executed. If <code>QueryIds</code> is provided, only the specified queries (1 to 50, no duplicates) are executed.</li>
-     * <li>This operation asynchronously returns an execution receipt (<code>ExecutionId</code>). Poll <code>GetDashboardExecution</code> (strictly read-only, including <code>AutoPinStatus</code>) until the status changes to <code>SUCCEEDED</code>, and then call <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * <li>If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.</li>
+     * <li>This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1208,14 +1270,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can query by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight <code>Dashboard</code> metadata is returned.</li>
-     * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the caller\&quot;s permissions:<ul>
-     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime <code>Content</code>, host configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
-     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, and <code>GmtCreate</code>, as well as <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are strictly excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
+     * <li>Supports querying by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight metadata <code>Dashboard</code> is returned.</li>
+     * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the permissions of the caller:<ul>
+     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime content <code>Content</code>, dashboard configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
+     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, <code>GmtCreate</code>, and <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
      * </ul>
      * </li>
-     * <li>Callers with only <code>READ</code> permissions can only read the <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is uniformly returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when a non-published <code>DashboardVersion</code> is specified.</li>
-     * <li>Data reading loop: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * <li>Callers with only <code>READ</code> permissions can only read <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when an unpublished <code>DashboardVersion</code> is specified.</li>
+     * <li>Data retrieval workflow: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1264,14 +1326,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can query by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight <code>Dashboard</code> metadata is returned.</li>
-     * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the caller\&quot;s permissions:<ul>
-     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime <code>Content</code>, host configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
-     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, and <code>GmtCreate</code>, as well as <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are strictly excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
+     * <li>Supports querying by <code>DashboardId</code> or <code>Name</code>. Specify only one of these parameters. If <code>IncludeContent</code> is not specified or is set to <code>false</code>, only the lightweight metadata <code>Dashboard</code> is returned.</li>
+     * <li>When <code>IncludeContent</code> is set to <code>true</code>, the response parameters are filtered based on the permissions of the caller:<ul>
+     * <li>All authorized roles (<code>READ</code>, <code>EDIT</code>, and <code>OWNER</code>) return the server-compiled secure runtime content <code>Content</code>, dashboard configurations (<code>ViewMode</code>, <code>RefreshPolicy</code>, <code>RefreshIntervalSeconds</code>, <code>TimeZone</code>, <code>Filters</code>, <code>InsightSlots</code>, <code>HasUnpublishedChanges</code>, <code>PublishedVersion</code>, and <code>DataUpdateTime</code>), and the binding and pinned result references for each query.</li>
+     * <li>Only the <code>EDIT</code> and <code>OWNER</code> roles return edit-mode fields (<code>Source</code>, <code>FilterValues</code>, <code>CommitMessage</code>, <code>ChangeOrigin</code>, <code>RestoredFromVersion</code>, <code>GmtCreate</code>, and <code>ConnectorId</code>, <code>Sql</code>, <code>Dialect</code>, and <code>ExecutionConfig</code> for each query). These fields are excluded for the <code>READ</code> role, and <code>HasUnpublishedChanges</code> is always <code>false</code>.</li>
      * </ul>
      * </li>
-     * <li>Callers with only <code>READ</code> permissions can only read the <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is uniformly returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when a non-published <code>DashboardVersion</code> is specified.</li>
-     * <li>Data reading loop: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
+     * <li>Callers with only <code>READ</code> permissions can only read <code>PublishedVersion</code>. A <code>403 Forbidden.Dashboard</code> error is returned for unpublished versions, unauthorized access, non-existent <code>Name</code> values, or when an unpublished <code>DashboardVersion</code> is specified.</li>
+     * <li>Data retrieval workflow: When <code>ViewMode</code> is <code>SNAPSHOT</code>, the system preferentially calls <code>GetDashboardExecutionResult</code> by <code>Queries[].PinnedExecutionId</code> to read pinned data in pages. When <code>ViewMode</code> is <code>LIVE</code>, the reader switches filters, or the pinned results have expired, the system calls <code>ExecuteDashboardQueries</code> for asynchronous execution, polls <code>GetDashboardExecution</code> until the status is <code>SUCCEEDED</code>, and then calls <code>GetDashboardExecutionResult</code> to read the data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1288,15 +1350,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</li>
-     * <li>Users with <code>OWNER</code> or <code>EDIT</code> permissions can query the query executions under the dashboard. Users with <code>READ</code> permissions can only query the execution records initiated by themselves in the current <code>PublishedVersion</code>.</li>
-     * <li><code>Status</code> state machine:<ul>
-     * <li>Non-terminal states: <code>QUEUED</code> (queued) and <code>RUNNING</code> (executing or writing results). The caller can continue polling.</li>
-     * <li>Terminal states: <code>SUCCEEDED</code> (execution succeeded, and you can call <code>GetDashboardExecutionResult</code> to read the results), <code>FAILED</code> (execution failed, see <code>Error</code> for details), <code>CANCELLED</code> (cancelled), and <code>EXPIRED</code> (the execution deadline <code>DeadlineAt</code> is exceeded, and you must call <code>ExecuteDashboardQueries</code> again).</li>
+     * <li>This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.</li>
+     * <li>Users with the <code>OWNER</code> or <code>EDIT</code> role can query the execution records of queries in the dashboard. Users with the <code>READ</code> role can only query the execution records that they initiated in the current <code>PublishedVersion</code>.</li>
+     * <li><code>Status</code> state machine description:<ul>
+     * <li>Non-terminal states: <code>QUEUED</code> (queued) and <code>RUNNING</code> (executing or writing results). The caller can continue to poll.</li>
+     * <li>Terminal states: <code>SUCCEEDED</code> (execution succeeded, and you can call <code>GetDashboardExecutionResult</code> to read the results), <code>FAILED</code> (execution failed, see <code>Error</code> for details), <code>CANCELLED</code> (canceled), and <code>EXPIRED</code> (the execution deadline <code>DeadlineAt</code> is exceeded, and you must call <code>ExecuteDashboardQueries</code> again).</li>
      * </ul>
      * </li>
-     * <li>When the execution is initiated by <code>ExecuteDashboardQueries(AutoPin=true)</code>, <code>AutoPinStatus</code> is additionally returned: <code>PENDING</code> (waiting for the entire batch to complete pinning), <code>PINNED</code> (the current batch is pinned), <code>SUPERSEDED</code> (overwritten by a newer batch), and <code>FAILED</code> (failures or timeouts exist in the batch, or pinning validation fails).</li>
-     * <li>The <code>Error</code> object is returned only in non-success terminal states or when a failure occurs. You can use <code>Error.Retryable</code> to determine whether a retry is recommended.</li>
+     * <li>If the execution is initiated by <code>ExecuteDashboardQueries(AutoPin=true)</code>, the <code>AutoPinStatus</code> parameter is additionally returned. Valid values: <code>PENDING</code> (waiting for the entire batch to complete pinning), <code>PINNED</code> (the current batch is pinned), <code>SUPERSEDED</code> (overwritten by a newer batch), and <code>FAILED</code> (a failure or timeout occurred in the batch, or the pinning validation failed).</li>
+     * <li>The <code>Error</code> object is returned only when the execution reaches a non-success terminal state or fails. You can use <code>Error.Retryable</code> to determine whether a retry is recommended.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1337,15 +1399,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.</li>
-     * <li>Users with <code>OWNER</code> or <code>EDIT</code> permissions can query the query executions under the dashboard. Users with <code>READ</code> permissions can only query the execution records initiated by themselves in the current <code>PublishedVersion</code>.</li>
-     * <li><code>Status</code> state machine:<ul>
-     * <li>Non-terminal states: <code>QUEUED</code> (queued) and <code>RUNNING</code> (executing or writing results). The caller can continue polling.</li>
-     * <li>Terminal states: <code>SUCCEEDED</code> (execution succeeded, and you can call <code>GetDashboardExecutionResult</code> to read the results), <code>FAILED</code> (execution failed, see <code>Error</code> for details), <code>CANCELLED</code> (cancelled), and <code>EXPIRED</code> (the execution deadline <code>DeadlineAt</code> is exceeded, and you must call <code>ExecuteDashboardQueries</code> again).</li>
+     * <li>This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.</li>
+     * <li>Users with the <code>OWNER</code> or <code>EDIT</code> role can query the execution records of queries in the dashboard. Users with the <code>READ</code> role can only query the execution records that they initiated in the current <code>PublishedVersion</code>.</li>
+     * <li><code>Status</code> state machine description:<ul>
+     * <li>Non-terminal states: <code>QUEUED</code> (queued) and <code>RUNNING</code> (executing or writing results). The caller can continue to poll.</li>
+     * <li>Terminal states: <code>SUCCEEDED</code> (execution succeeded, and you can call <code>GetDashboardExecutionResult</code> to read the results), <code>FAILED</code> (execution failed, see <code>Error</code> for details), <code>CANCELLED</code> (canceled), and <code>EXPIRED</code> (the execution deadline <code>DeadlineAt</code> is exceeded, and you must call <code>ExecuteDashboardQueries</code> again).</li>
      * </ul>
      * </li>
-     * <li>When the execution is initiated by <code>ExecuteDashboardQueries(AutoPin=true)</code>, <code>AutoPinStatus</code> is additionally returned: <code>PENDING</code> (waiting for the entire batch to complete pinning), <code>PINNED</code> (the current batch is pinned), <code>SUPERSEDED</code> (overwritten by a newer batch), and <code>FAILED</code> (failures or timeouts exist in the batch, or pinning validation fails).</li>
-     * <li>The <code>Error</code> object is returned only in non-success terminal states or when a failure occurs. You can use <code>Error.Retryable</code> to determine whether a retry is recommended.</li>
+     * <li>If the execution is initiated by <code>ExecuteDashboardQueries(AutoPin=true)</code>, the <code>AutoPinStatus</code> parameter is additionally returned. Valid values: <code>PENDING</code> (waiting for the entire batch to complete pinning), <code>PINNED</code> (the current batch is pinned), <code>SUPERSEDED</code> (overwritten by a newer batch), and <code>FAILED</code> (a failure or timeout occurred in the batch, or the pinning validation failed).</li>
+     * <li>The <code>Error</code> object is returned only when the execution reaches a non-success terminal state or fails. You can use <code>Error.Retryable</code> to determine whether a retry is recommended.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1367,13 +1429,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can read published results and successful trial run results that are not yet pinned.</li>
      * </ul>
      * </li>
-     * <li>Only execution results with a status of <code>SUCCEEDED</code> are readable. If the execution is not finished, <code>409 Execution.NotFinished</code> is returned. If the result has expired, <code>409 Execution.ResultExpired</code> is returned.</li>
-     * <li><code>Rows</code> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <code>Columns</code>. Cell types can be string, number, boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings, and <code>DATETIME</code> values are uniformly output in ISO 8601 UTC format.</li>
-     * <li>Use <code>NextToken</code> (an opaque pagination token returned by the server) and <code>MaxResults</code> (1 to 500 rows per page, default 100) for pagination. Do not pass <code>NextToken</code> for the first page query. When there are no more rows, <code>NextToken</code> is empty or not returned.</li>
+     * <li>Only execution results with the <code>SUCCEEDED</code> status are readable. If the execution is not finished, <code>409 Execution.NotFinished</code> is returned. If the result has expired, <code>409 Execution.ResultExpired</code> is returned.</li>
+     * <li><code>Rows</code> is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in <code>Columns</code>. Cell types can be string, number, Boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings, and <code>DATETIME</code> values are uniformly output in ISO 8601 UTC format.</li>
+     * <li>Use <code>NextToken</code> (an opaque pagination token returned by the server) and <code>MaxResults</code> (1 to 500 rows per page, default 100) for pagination. Do not pass <code>NextToken</code> when querying the first page. <code>NextToken</code> is empty or not returned when there are no more rows.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves paginated tabular result data for a dashboard query execution.</p>
+     * <p>Retrieves the paginated tabular result data of a dashboard query execution.</p>
      * 
      * @param request GetDashboardExecutionResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1423,13 +1485,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>Callers with <code>OWNER</code> or <code>EDIT</code> permissions can read published results and successful trial run results that are not yet pinned.</li>
      * </ul>
      * </li>
-     * <li>Only execution results with a status of <code>SUCCEEDED</code> are readable. If the execution is not finished, <code>409 Execution.NotFinished</code> is returned. If the result has expired, <code>409 Execution.ResultExpired</code> is returned.</li>
-     * <li><code>Rows</code> is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in <code>Columns</code>. Cell types can be string, number, boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings, and <code>DATETIME</code> values are uniformly output in ISO 8601 UTC format.</li>
-     * <li>Use <code>NextToken</code> (an opaque pagination token returned by the server) and <code>MaxResults</code> (1 to 500 rows per page, default 100) for pagination. Do not pass <code>NextToken</code> for the first page query. When there are no more rows, <code>NextToken</code> is empty or not returned.</li>
+     * <li>Only execution results with the <code>SUCCEEDED</code> status are readable. If the execution is not finished, <code>409 Execution.NotFinished</code> is returned. If the result has expired, <code>409 Execution.ResultExpired</code> is returned.</li>
+     * <li><code>Rows</code> is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in <code>Columns</code>. Cell types can be string, number, Boolean, or <code>null</code>. <code>DECIMAL</code> values are uniformly output as strings, and <code>DATETIME</code> values are uniformly output in ISO 8601 UTC format.</li>
+     * <li>Use <code>NextToken</code> (an opaque pagination token returned by the server) and <code>MaxResults</code> (1 to 500 rows per page, default 100) for pagination. Do not pass <code>NextToken</code> when querying the first page. <code>NextToken</code> is empty or not returned when there are no more rows.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves paginated tabular result data for a dashboard query execution.</p>
+     * <p>Retrieves the paginated tabular result data of a dashboard query execution.</p>
      * 
      * @param request GetDashboardExecutionResultRequest
      * @return GetDashboardExecutionResultResponse
@@ -1437,6 +1499,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetDashboardExecutionResultResponse getDashboardExecutionResult(GetDashboardExecutionResultRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getDashboardExecutionResultWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.</li>
+     * <li>Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.</li>
+     * <li>When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.</li>
+     * <li>Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.</li>
+     * <li>Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.</li>
+     * <li>ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of an operator task.</p>
+     * 
+     * @param request GetEmbodiedOperatorTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetEmbodiedOperatorTaskResponse
+     */
+    public GetEmbodiedOperatorTaskResponse getEmbodiedOperatorTaskWithOptions(GetEmbodiedOperatorTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetEmbodiedOperatorTask"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetEmbodiedOperatorTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.</li>
+     * <li>Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.</li>
+     * <li>When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.</li>
+     * <li>Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.</li>
+     * <li>Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.</li>
+     * <li>ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of an operator task.</p>
+     * 
+     * @param request GetEmbodiedOperatorTaskRequest
+     * @return GetEmbodiedOperatorTaskResponse
+     */
+    public GetEmbodiedOperatorTaskResponse getEmbodiedOperatorTask(GetEmbodiedOperatorTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getEmbodiedOperatorTaskWithOptions(request, runtime);
     }
 
     /**
@@ -1807,7 +1933,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Only callers with <code>OWNER</code> or <code>EDIT</code> permissions can query the version history. Callers with <code>READ</code> or no permissions will receive a <code>403 Forbidden.Dashboard</code> error.</li>
      * <li>Versions are returned in descending order of version number, with the latest version first.</li>
-     * <li>Cursor-based pagination is used. If the response returns a non-empty <code>NextToken</code>, use it as the <code>NextToken</code> in the next request to retrieve more results. If no more results are available, <code>NextToken</code> is empty or not returned.</li>
+     * <li>Cursor-based pagination is used. If the response returns a non-empty <code>NextToken</code>, use it as the <code>NextToken</code> for the next request to retrieve more results. If no more results are available, <code>NextToken</code> is empty or not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1854,7 +1980,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Only callers with <code>OWNER</code> or <code>EDIT</code> permissions can query the version history. Callers with <code>READ</code> or no permissions will receive a <code>403 Forbidden.Dashboard</code> error.</li>
      * <li>Versions are returned in descending order of version number, with the latest version first.</li>
-     * <li>Cursor-based pagination is used. If the response returns a non-empty <code>NextToken</code>, use it as the <code>NextToken</code> in the next request to retrieve more results. If no more results are available, <code>NextToken</code> is empty or not returned.</li>
+     * <li>Cursor-based pagination is used. If the response returns a non-empty <code>NextToken</code>, use it as the <code>NextToken</code> for the next request to retrieve more results. If no more results are available, <code>NextToken</code> is empty or not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1871,13 +1997,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
-     * <li>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</li>
-     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</li>
+     * <li>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
+     * <li>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</li>
+     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the dashboards accessible to the current caller by using paging.</p>
+     * <p>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</p>
      * 
      * @param request ListDashboardsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1930,13 +2056,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
-     * <li>Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.</li>
-     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.</li>
+     * <li>Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.</li>
+     * <li>Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.</li>
+     * <li>Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the dashboards accessible to the current caller by using paging.</p>
+     * <p>Performs a paged query to list the dashboards accessible to the current invoker with paging support.</p>
      * 
      * @param request ListDashboardsRequest
      * @return ListDashboardsResponse
@@ -1944,6 +2070,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListDashboardsResponse listDashboards(ListDashboardsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listDashboardsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.</li>
+     * <li>Supports combined filtering by <code>OperatorId</code>, <code>Keyword</code>, and <code>Statuses</code>. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.</li>
+     * <li>The <code>NextToken</code> is attached to the current invoke operation and the set of filter conditions. You can adjust <code>MaxResults</code> when fetching the next page, but changing any filter condition invalidates the original token and returns a <code>400 InvalidNextToken</code> error.</li>
+     * <li>The default value of <code>MaxResults</code> is <code>20</code>. If you pass <code>0</code>, the default value is used. If you pass a value greater than <code>100</code>, it is processed as <code>100</code>.</li>
+     * <li>If undeclared or duplicate query parameters are passed, a <code>400 InvalidParameter</code> error is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of operator tasks.</p>
+     * 
+     * @param request ListEmbodiedOperatorTasksRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListEmbodiedOperatorTasksResponse
+     */
+    public ListEmbodiedOperatorTasksResponse listEmbodiedOperatorTasksWithOptions(ListEmbodiedOperatorTasksRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("Keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            query.put("OperatorId", request.operatorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.statuses)) {
+            query.put("Statuses", request.statuses);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListEmbodiedOperatorTasks"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListEmbodiedOperatorTasksResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.</li>
+     * <li>Supports combined filtering by <code>OperatorId</code>, <code>Keyword</code>, and <code>Statuses</code>. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.</li>
+     * <li>The <code>NextToken</code> is attached to the current invoke operation and the set of filter conditions. You can adjust <code>MaxResults</code> when fetching the next page, but changing any filter condition invalidates the original token and returns a <code>400 InvalidNextToken</code> error.</li>
+     * <li>The default value of <code>MaxResults</code> is <code>20</code>. If you pass <code>0</code>, the default value is used. If you pass a value greater than <code>100</code>, it is processed as <code>100</code>.</li>
+     * <li>If undeclared or duplicate query parameters are passed, a <code>400 InvalidParameter</code> error is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of operator tasks.</p>
+     * 
+     * @param request ListEmbodiedOperatorTasksRequest
+     * @return ListEmbodiedOperatorTasksResponse
+     */
+    public ListEmbodiedOperatorTasksResponse listEmbodiedOperatorTasks(ListEmbodiedOperatorTasksRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listEmbodiedOperatorTasksWithOptions(request, runtime);
     }
 
     /**
@@ -2281,15 +2485,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions. Returns <code>403 Forbidden.Dashboard</code> if you lack the required permissions.</li>
-     * <li>When the target version is in snapshot pattern (<code>viewMode: &quot;snapshot&quot;</code>), all queries in the version must have been executed by using <code>ExecuteDashboardQueries</code> (Settings <code>AutoPin=true</code>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <code>409 Dashboard.ResultsNotPinned</code> if any query lacks pinned valid results. Returns <code>400 InvalidParameter</code> if the pinned results do not meet the output contract or budget limits. The real-time mode (<code>viewMode: &quot;live&quot;</code>) does not require pre-pinned query results.</li>
-     * <li>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <code>409 Conflict</code>.</li>
-     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrent control. Returns <code>409 Conflict.ResourceVersion</code> if the dashboard has been modified by another request.</li>
-     * <li>After the version is published, callers with only <code>READ</code> permissions can retrieve the published version and its compiled runtime content by calling <code>GetDashboard</code> (Settings <code>IncludeContent=true</code>).</li>
+     * <li>Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.</li>
+     * <li>When the target version is in snapshot pattern (viewMode: &quot;snapshot&quot;), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: &quot;live&quot;), query results do not need to be pinned in advance.</li>
+     * <li>Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.</li>
+     * <li>Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.</li>
+     * <li>After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Publishes a specified version of a dashboard as an externally visible version.</p>
+     * <p>Publishes a specified version of a dashboard as a publicly visible version.</p>
      * 
      * @param request PublishDashboardVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2330,15 +2534,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions. Returns <code>403 Forbidden.Dashboard</code> if you lack the required permissions.</li>
-     * <li>When the target version is in snapshot pattern (<code>viewMode: &quot;snapshot&quot;</code>), all queries in the version must have been executed by using <code>ExecuteDashboardQueries</code> (Settings <code>AutoPin=true</code>) to automatically pin valid results. The results must meet the output contract and budget limits. Returns <code>409 Dashboard.ResultsNotPinned</code> if any query lacks pinned valid results. Returns <code>400 InvalidParameter</code> if the pinned results do not meet the output contract or budget limits. The real-time mode (<code>viewMode: &quot;live&quot;</code>) does not require pre-pinned query results.</li>
-     * <li>Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns <code>409 Conflict</code>.</li>
-     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrent control. Returns <code>409 Conflict.ResourceVersion</code> if the dashboard has been modified by another request.</li>
-     * <li>After the version is published, callers with only <code>READ</code> permissions can retrieve the published version and its compiled runtime content by calling <code>GetDashboard</code> (Settings <code>IncludeContent=true</code>).</li>
+     * <li>Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.</li>
+     * <li>When the target version is in snapshot pattern (viewMode: &quot;snapshot&quot;), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: &quot;live&quot;), query results do not need to be pinned in advance.</li>
+     * <li>Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.</li>
+     * <li>Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.</li>
+     * <li>After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Publishes a specified version of a dashboard as an externally visible version.</p>
+     * <p>Publishes a specified version of a dashboard as a publicly visible version.</p>
      * 
      * @param request PublishDashboardVersionRequest
      * @return PublishDashboardVersionResponse
@@ -2423,9 +2627,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <code>ChangeOrigin</code> of the new version as <code>MANUAL</code> and the <code>RestoredFromVersion</code> as the source version number.</li>
-     * <li>You must have <code>OWNER</code> or <code>EDIT</code> permissions. If you lack the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
-     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
+     * <li>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The <code>ChangeOrigin</code> of the new version is recorded as <code>MANUAL</code>, and the <code>RestoredFromVersion</code> is recorded as the source version number.</li>
+     * <li>You must have <code>OWNER</code> or <code>EDIT</code> permissions. If you do not have the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>Optimistic concurrency control is implemented by using <code>ExpectedRevision</code>. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
      * <li>The new version generated by the restoration is not automatically published. To make it take effect, call <code>PublishDashboardVersion</code>.</li>
      * </ul>
      * 
@@ -2471,9 +2675,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the <code>ChangeOrigin</code> of the new version as <code>MANUAL</code> and the <code>RestoredFromVersion</code> as the source version number.</li>
-     * <li>You must have <code>OWNER</code> or <code>EDIT</code> permissions. If you lack the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
-     * <li>Uses <code>ExpectedRevision</code> for optimistic concurrency control. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
+     * <li>The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The <code>ChangeOrigin</code> of the new version is recorded as <code>MANUAL</code>, and the <code>RestoredFromVersion</code> is recorded as the source version number.</li>
+     * <li>You must have <code>OWNER</code> or <code>EDIT</code> permissions. If you do not have the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>Optimistic concurrency control is implemented by using <code>ExpectedRevision</code>. If the dashboard has been modified by another request, a <code>409 Conflict.ResourceVersion</code> error is returned.</li>
      * <li>The new version generated by the restoration is not automatically published. To make it take effect, call <code>PublishDashboardVersion</code>.</li>
      * </ul>
      * 
@@ -2615,6 +2819,110 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
+     * <li>Submits a fully managed embodied operator task. Currently, <code>embodied_precheck_mc</code> (post-collection video quality check, default version <code>v1.0.0</code>) is publicly available.</li>
+     * <li>A successful acceptance only indicates that the task has been created and a <code>TaskId</code> and an initial <code>State</code> (typically <code>accepted</code>) are returned. It does not mean that the remote execution is complete. Use <code>GetEmbodiedOperatorTask</code> to query the execution status, progress, and actual result directory.</li>
+     * <li><code>ClientToken</code> provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns <code>409 EmbodiedOperator.IdempotencyConflict</code>.</li>
+     * <li>The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, <code>403 EmbodiedOperator.AccessDenied</code> is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, <code>409 McOperatorProductNotOpened</code>, <code>McOperatorProductInactive</code>, or <code>EmbodiedOperator.McProductNotReady</code> is returned, respectively.</li>
+     * <li><code>TargetSourceId</code> is only allowed for native OSS HTTPS signed videos (<code>OSS_VIDEO</code> without <code>SourceId</code>) or read-only public datasets (<code>DATASET_VERSION</code>) of <code>embodied_precheck_mc</code>. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns <code>400 InvalidParameter</code>. For the preceding two input types, if only the customer <code>OutputUri</code> is specified without <code>TargetSourceId</code>, <code>403 Forbidden</code> is returned. After <code>TargetSourceId</code> is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.</li>
+     * <li>For a single-video quality check task (<code>OSS_VIDEO</code>), if <code>OutputUri</code> is explicitly specified, the report is written to this directory with the file name <code>&lt;TaskId&gt;.json</code>. If no directory is specified or batch input (<code>OSS_PATH</code> or <code>DATASET_VERSION</code>) is used, refer to the actual result directory returned by <code>GetEmbodiedOperatorTask</code>. <code>OutputUri</code> must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.</li>
+     * <li>In <code>DATASET_VERSION</code> mode, if <code>VersionId</code> is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same <code>ClientToken</code> will not drift due to the release of a new version.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an operator task.</p>
+     * 
+     * @param tmpReq SubmitEmbodiedOperatorTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitEmbodiedOperatorTaskResponse
+     */
+    public SubmitEmbodiedOperatorTaskResponse submitEmbodiedOperatorTaskWithOptions(SubmitEmbodiedOperatorTaskRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SubmitEmbodiedOperatorTaskShrinkRequest request = new SubmitEmbodiedOperatorTaskShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.input)) {
+            request.inputShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.input, "Input", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.parameters)) {
+            request.parametersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.parameters, "Parameters", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inputShrink)) {
+            body.put("Input", request.inputShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorId)) {
+            body.put("OperatorId", request.operatorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatorVersion)) {
+            body.put("OperatorVersion", request.operatorVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.outputUri)) {
+            body.put("OutputUri", request.outputUri);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parametersShrink)) {
+            body.put("Parameters", request.parametersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetSourceId)) {
+            body.put("TargetSourceId", request.targetSourceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitEmbodiedOperatorTask"),
+            new TeaPair("version", "2026-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitEmbodiedOperatorTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Submits a fully managed embodied operator task. Currently, <code>embodied_precheck_mc</code> (post-collection video quality check, default version <code>v1.0.0</code>) is publicly available.</li>
+     * <li>A successful acceptance only indicates that the task has been created and a <code>TaskId</code> and an initial <code>State</code> (typically <code>accepted</code>) are returned. It does not mean that the remote execution is complete. Use <code>GetEmbodiedOperatorTask</code> to query the execution status, progress, and actual result directory.</li>
+     * <li><code>ClientToken</code> provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns <code>409 EmbodiedOperator.IdempotencyConflict</code>.</li>
+     * <li>The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, <code>403 EmbodiedOperator.AccessDenied</code> is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, <code>409 McOperatorProductNotOpened</code>, <code>McOperatorProductInactive</code>, or <code>EmbodiedOperator.McProductNotReady</code> is returned, respectively.</li>
+     * <li><code>TargetSourceId</code> is only allowed for native OSS HTTPS signed videos (<code>OSS_VIDEO</code> without <code>SourceId</code>) or read-only public datasets (<code>DATASET_VERSION</code>) of <code>embodied_precheck_mc</code>. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns <code>400 InvalidParameter</code>. For the preceding two input types, if only the customer <code>OutputUri</code> is specified without <code>TargetSourceId</code>, <code>403 Forbidden</code> is returned. After <code>TargetSourceId</code> is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.</li>
+     * <li>For a single-video quality check task (<code>OSS_VIDEO</code>), if <code>OutputUri</code> is explicitly specified, the report is written to this directory with the file name <code>&lt;TaskId&gt;.json</code>. If no directory is specified or batch input (<code>OSS_PATH</code> or <code>DATASET_VERSION</code>) is used, refer to the actual result directory returned by <code>GetEmbodiedOperatorTask</code>. <code>OutputUri</code> must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.</li>
+     * <li>In <code>DATASET_VERSION</code> mode, if <code>VersionId</code> is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same <code>ClientToken</code> will not drift due to the release of a new version.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an operator task.</p>
+     * 
+     * @param request SubmitEmbodiedOperatorTaskRequest
+     * @return SubmitEmbodiedOperatorTaskResponse
+     */
+    public SubmitEmbodiedOperatorTaskResponse submitEmbodiedOperatorTask(SubmitEmbodiedOperatorTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitEmbodiedOperatorTaskWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
      * <li><code>Name</code> is used only to locate the agent and cannot be modified after creation.</li>
      * <li>Each agent can be bound to only one knowledge base.</li>
      * <li><code>Tools</code> is updated according to the rules below. If <code>Skills</code> or <code>KnowledgeBases</code> is not passed, the original value is retained. If a non-empty array is passed, it replaces the original value entirely. If an empty array is passed, the corresponding binding is removed. Other optional fields retain their original values if not passed.</li>
@@ -2707,13 +3015,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Supports two types of updates. Both types are protected by the <code>ExpectedRevision</code> optimistic concurrency lock:<ul>
-     * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <code>FilterValues</code> or <code>CommitMessage</code> alone.</li>
-     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code>. Choose one of these parameters. You can also pass it with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>. After the server performs static compilation and security validation, a new version is created. The <code>Version</code> and the latest <code>Revision</code> are returned. The <code>Patch</code> parameter is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code>. Direct modification of HTML is not supported.</li>
+     * <li>Supports two types of updates (both protected by the <code>ExpectedRevision</code> optimistic concurrency lock):<ul>
+     * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code> (at least one is required). This does not create a new version or change the currently published version number. <code>FilterValues</code> or <code>CommitMessage</code> cannot be passed alone.</li>
+     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code> (choose one; can be passed along with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>). After static compilation and security validation on the server side, a new version is created and the <code>Version</code> and latest <code>Revision</code> are returned. <code>Patch</code> is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code> (direct modification of HTML is not supported).</li>
      * </ul>
      * </li>
-     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
-     * <li>An optimistic concurrency conflict returns a <code>409 Conflict.ResourceVersion</code> error. Call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>An optimistic concurrency conflict returns <code>409 Conflict.ResourceVersion</code>. The caller should call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2786,13 +3094,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Supports two types of updates. Both types are protected by the <code>ExpectedRevision</code> optimistic concurrency lock:<ul>
-     * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code>. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass <code>FilterValues</code> or <code>CommitMessage</code> alone.</li>
-     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code>. Choose one of these parameters. You can also pass it with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>. After the server performs static compilation and security validation, a new version is created. The <code>Version</code> and the latest <code>Revision</code> are returned. The <code>Patch</code> parameter is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code>. Direct modification of HTML is not supported.</li>
+     * <li>Supports two types of updates (both protected by the <code>ExpectedRevision</code> optimistic concurrency lock):<ul>
+     * <li><strong>Metadata-only update</strong>: Pass only <code>Name</code>, <code>Title</code>, or <code>Description</code> (at least one is required). This does not create a new version or change the currently published version number. <code>FilterValues</code> or <code>CommitMessage</code> cannot be passed alone.</li>
+     * <li><strong>Content version update</strong>: Pass <code>Source</code>, <code>SourceUploadId</code>, or <code>Patch</code> (choose one; can be passed along with <code>Name</code>, <code>Title</code>, <code>Description</code>, <code>FilterValues</code>, or <code>CommitMessage</code>). After static compilation and security validation on the server side, a new version is created and the <code>Version</code> and latest <code>Revision</code> are returned. <code>Patch</code> is limited to 64 KiB and only allows partial merging of <code>meta</code>, <code>filters</code>, and <code>queries</code> (direct modification of HTML is not supported).</li>
      * </ul>
      * </li>
-     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have the required permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
-     * <li>An optimistic concurrency conflict returns a <code>409 Conflict.ResourceVersion</code> error. Call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
+     * <li>Requires <code>OWNER</code> or <code>EDIT</code> permissions for the dashboard. If you do not have permissions, a <code>403 Forbidden.Dashboard</code> error is returned.</li>
+     * <li>An optimistic concurrency conflict returns <code>409 Conflict.ResourceVersion</code>. The caller should call <code>GetDashboard</code> again to obtain the latest <code>Revision</code> and then retry.</li>
      * </ul>
      * 
      * <b>summary</b> : 
