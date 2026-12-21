@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSasAttachRecordsResponseBody extends TeaModel {
     /**
-     * <p>The list of RASP probe onboarding records, which can include host or SAE application onboarding records.</p>
+     * <p>The list of RASP probe access records, which can include host or SAE application access records.</p>
      */
     @NameInMap("AccessList")
     public java.util.List<DescribeSasAttachRecordsResponseBodyAccessList> accessList;
@@ -20,7 +20,7 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of onboarding records. When SAE records are involved, the filtering and merging rules for the list and count are not completely consistent. This value is not guaranteed to be equal to the total number of entries counted based on the list rules.</p>
+     * <p>The total number of access records. When SAE records are involved, the filtering and merging rules for the list and count are not completely consistent. This value is not guaranteed to be equal to the total number of records counted according to the list rules.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -59,7 +59,7 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
 
     public static class DescribeSasAttachRecordsResponseBodyAccessList extends TeaModel {
         /**
-         * <p>The total number of onboarded assets.</p>
+         * <p>The total number of accessed assets.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -68,7 +68,7 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
         public Long allAttachNum;
 
         /**
-         * <p>The type of the onboarded asset. Valid values:</p>
+         * <p>The type of the accessed asset. Valid values:</p>
          * <ul>
          * <li>host: Host.</li>
          * <li>sae: SAE application.</li>
@@ -81,7 +81,7 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
         public String assetType;
 
         /**
-         * <p>The region ID of the onboarded asset.</p>
+         * <p>The region ID of the accessed asset.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -92,11 +92,11 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
         /**
          * <p>The accessed state of the RASP probe. Valid values:</p>
          * <ul>
-         * <li>0: All onboarded.</li>
-         * <li>1: Partially onboarded.</li>
-         * <li>2: Onboarding failed.</li>
-         * <li>3: Onboarding.</li>
-         * <li>4: Not onboarded.</li>
+         * <li>0: All accessed.</li>
+         * <li>1: Partially accessed.</li>
+         * <li>2: Access failed.</li>
+         * <li>3: Accessing.</li>
+         * <li>4: Not accessed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
         public Long attachState;
 
         /**
-         * <p>The RASP probe onboarding switch. Valid values:</p>
+         * <p>The RASP probe access switch. Valid values:</p>
          * <ul>
          * <li>ON: Enabled.</li>
          * <li>OFF: Disabled.</li>
@@ -130,11 +130,11 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
         /**
          * <p>The RASP probe installation status. Valid values:</p>
          * <ul>
-         * <li>0: Installed.</li>
+         * <li>0: Installation succeeded.</li>
          * <li>1: Installing.</li>
          * <li>2: Installation failed.</li>
          * <li>3: Installation timed out.</li>
-         * <li>4: Uninstalled.</li>
+         * <li>4: Uninstallation succeeded.</li>
          * <li>5: Uninstalling.</li>
          * <li>6: Uninstallation failed.</li>
          * <li>7: Uninstallation timed out.</li>
@@ -174,7 +174,7 @@ public class DescribeSasAttachRecordsResponseBody extends TeaModel {
         public String intranetIp;
 
         /**
-         * <p>The number of successfully onboarded assets.</p>
+         * <p>The number of successfully accessed assets.</p>
          * 
          * <strong>example:</strong>
          * <p>998</p>

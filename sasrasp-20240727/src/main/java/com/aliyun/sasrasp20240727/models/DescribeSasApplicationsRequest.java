@@ -64,8 +64,8 @@ public class DescribeSasApplicationsRequest extends TeaModel {
     /**
      * <p>The protection pattern. Valid values:</p>
      * <ul>
-     * <li>monitor: monitoring</li>
-     * <li>block: blocking</li>
+     * <li>monitor: Monitoring.</li>
+     * <li>block: Blocking.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,11 +99,11 @@ public class DescribeSasApplicationsRequest extends TeaModel {
     /**
      * <p>The sort field. Valid values:</p>
      * <ul>
-     * <li>authorizedProcess: the number of authorized processes</li>
-     * <li>accessedProcess: the number of accessed processes</li>
-     * <li>attackCount: attack statistics</li>
+     * <li>authorizedProcess: The number of authorized processes.</li>
+     * <li>accessedProcess: The number of accessed processes.</li>
+     * <li>attackCount: The attack statistics.</li>
      * </ul>
-     * <p>The number of processes is counted based on active instances. Attack statistics refer to the number of alerts in the last 30 days. If this parameter is not specified, the application groups are sorted in descending order of creation time, with the most recently created application groups displayed first. If a sort field is specified, a maximum of 10,000 matched application groups are sorted and paginated.</p>
+     * <p>The number of processes is counted based on active instances. The attack statistics indicate the number of alerts in the last 30 days. If this parameter is not specified, the application groups are sorted in descending order of creation time, with the most recently created application groups displayed first. If a sort field is specified, a maximum of 10,000 matched application groups are sorted and paginated.</p>
      * 
      * <strong>example:</strong>
      * <p>attackCount</p>
@@ -114,8 +114,8 @@ public class DescribeSasApplicationsRequest extends TeaModel {
     /**
      * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>asc: ascending order</li>
-     * <li>desc: descending order</li>
+     * <li>asc: Ascending order.</li>
+     * <li>desc: Descending order.</li>
      * </ul>
      * <p>Default value: desc.</p>
      * 

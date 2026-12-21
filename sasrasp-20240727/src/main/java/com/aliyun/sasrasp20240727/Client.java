@@ -31,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the attack prevention counters.</p>
+     * <p>Retrieves attack prevention counts.</p>
      * 
      * @param request DescribeAttackProtectionCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -71,7 +71,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the attack prevention counters.</p>
+     * <p>Retrieves attack prevention counts.</p>
      * 
      * @param request DescribeAttackProtectionCountRequest
      * @return DescribeAttackProtectionCountResponse
@@ -205,7 +205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</p>
+     * <p>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.</p>
      * 
      * @param request DescribeSaeMsgByPodListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -243,7 +243,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App Engine (SAE) application based on a list of pod IDs.</p>
+     * <p>Queries the Runtime Application Self-Protection (RASP) accessed state of pods in a Serverless App DPI engine (SAE) application based on a list of pod IDs.</p>
      * 
      * @param request DescribeSaeMsgByPodListRequest
      * @return DescribeSaeMsgByPodListResponse
@@ -339,7 +339,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</p>
+     * <p>Queries the RASP probe access records for a specified application by paging.</p>
      * 
      * @param request DescribeSasAttachRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -429,7 +429,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on the RASP probe onboarding records of a specified application by using paging.</p>
+     * <p>Queries the RASP probe access records for a specified application by paging.</p>
      * 
      * @param request DescribeSasAttachRecordsRequest
      * @return DescribeSasAttachRecordsResponse
@@ -441,7 +441,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</p>
+     * <p>Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.</p>
      * 
      * @param request DescribeSasEcsAttachMsgRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -487,7 +487,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Runtime Application Self-Protection (RASP) onboarding details of a specified ECS asset by using paging.</p>
+     * <p>Performs a paging query to retrieve the runtime application self-protection (RASP) onboarding details of a specified ECS asset.</p>
      * 
      * @param request DescribeSasEcsAttachMsgRequest
      * @return DescribeSasEcsAttachMsgResponse
@@ -499,7 +499,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</p>
+     * <p>Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.</p>
      * 
      * @param request DescribeSasInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -579,7 +579,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query to retrieve application protection instances and their associated applications, hosts, and RASP agents.</p>
+     * <p>Queries application protection instances and their associated applications, hosts, and RASP agent information by paging.</p>
      * 
      * @param request DescribeSasInstancesRequest
      * @return DescribeSasInstancesResponse

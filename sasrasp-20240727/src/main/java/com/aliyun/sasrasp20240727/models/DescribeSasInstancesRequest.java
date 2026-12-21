@@ -38,7 +38,7 @@ public class DescribeSasInstancesRequest extends TeaModel {
     public String applicationId;
 
     /**
-     * <p>Specifies whether to query only instances that have triggered circuit breaking for protection. If you set this parameter to true, only instances with circuit breaking triggered are returned. If you set this parameter to false or do not specify this parameter, instances are not filtered by circuit breaking status.</p>
+     * <p>Specifies whether to query only instances for which protection circuit breaking is triggered. If you set this parameter to true, only instances for which circuit breaking is triggered are returned. If you set this parameter to false or leave it empty, instances are not filtered by circuit breaking status.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -62,7 +62,7 @@ public class DescribeSasInstancesRequest extends TeaModel {
     public String hostName;
 
     /**
-     * <p>The compatibility parameter. This parameter does not take effect. Use HostName instead.</p>
+     * <p>A compatibility parameter that does not take effect. Use HostName instead.</p>
      * 
      * <strong>example:</strong>
      * <p>myhost</p>
@@ -80,7 +80,7 @@ public class DescribeSasInstancesRequest extends TeaModel {
     public String ip;
 
     /**
-     * <p>The page number to query. Pages start from 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

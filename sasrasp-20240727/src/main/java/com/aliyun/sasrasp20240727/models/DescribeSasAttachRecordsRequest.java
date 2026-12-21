@@ -15,7 +15,7 @@ public class DescribeSasAttachRecordsRequest extends TeaModel {
     public String applicationId;
 
     /**
-     * <p>The region ID of the onboarded asset.</p>
+     * <p>The region ID of the accessed asset.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -26,11 +26,11 @@ public class DescribeSasAttachRecordsRequest extends TeaModel {
     /**
      * <p>The accessed state of the RASP probe. Valid values:</p>
      * <ul>
-     * <li>0: All onboarded.</li>
-     * <li>1: Partially onboarded.</li>
-     * <li>2: Onboarding failed.</li>
-     * <li>3: Onboarding.</li>
-     * <li>4: Not onboarded.</li>
+     * <li>0: All accessed.</li>
+     * <li>1: Partially accessed.</li>
+     * <li>2: Access failed.</li>
+     * <li>3: Accessing.</li>
+     * <li>4: Not accessed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class DescribeSasAttachRecordsRequest extends TeaModel {
     public Long attachState;
 
     /**
-     * <p>The RASP probe onboarding switch. Valid values:</p>
+     * <p>The RASP probe access switch. Valid values:</p>
      * <ul>
      * <li>ON: Enabled.</li>
      * <li>OFF: Disabled.</li>
@@ -70,16 +70,16 @@ public class DescribeSasAttachRecordsRequest extends TeaModel {
     /**
      * <p>The RASP probe installation status. The value is a numeric string and has the same meaning as the response parameter InstallState. Valid values:</p>
      * <ul>
-     * <li>0: Installed.</li>
+     * <li>0: Installation succeeded.</li>
      * <li>1: Installing.</li>
      * <li>2: Installation failed.</li>
      * <li>3: Installation timed out.</li>
-     * <li>4: Uninstalled.</li>
+     * <li>4: Uninstallation succeeded.</li>
      * <li>5: Uninstalling.</li>
      * <li>6: Uninstallation failed.</li>
      * <li>7: Uninstallation timed out.</li>
      * </ul>
-     * <p>The list and count of host onboarding records are filtered based on this parameter. The list of SAE onboarding records is not filtered based on this parameter. If SaeAppId is specified, the SAE count is filtered based on this parameter. If SaeAppId is not specified, neither the merged SAE list nor the count is filtered based on this parameter.</p>
+     * <p>The list and count of host access records are filtered by this parameter. The list of SAE access records is not filtered by this parameter. If SaeAppId is specified, the SAE count is filtered by this parameter. If SaeAppId is not specified, neither the merged SAE list nor the count is filtered by this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -144,7 +144,7 @@ public class DescribeSasAttachRecordsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The ID of the Serverless App Engine (SAE) application under the current account. The application is not required to belong to the application group specified by ApplicationId.</p>
+     * <p>The application ID of Serverless App Engine (SAE) under the current account. The application is not required to belong to the application group specified by ApplicationId.</p>
      * 
      * <strong>example:</strong>
      * <p>7171a6ca-d1cd-4928-8642-7d5cfe69****</p>
