@@ -14,7 +14,16 @@ public class ExtractTextWatermarkRequest extends TeaModel {
     public Boolean fromStart;
 
     /**
-     * <p>The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.</p>
+     * <p>The optional custom key. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to detect the watermark.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my-team-key-01</p>
+     */
+    @NameInMap("Subkey")
+    public String subkey;
+
+    /**
+     * <p>The Base64-encoded UTF-8 text to check. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,6 +43,14 @@ public class ExtractTextWatermarkRequest extends TeaModel {
     }
     public Boolean getFromStart() {
         return this.fromStart;
+    }
+
+    public ExtractTextWatermarkRequest setSubkey(String subkey) {
+        this.subkey = subkey;
+        return this;
+    }
+    public String getSubkey() {
+        return this.subkey;
     }
 
     public ExtractTextWatermarkRequest setText(String text) {

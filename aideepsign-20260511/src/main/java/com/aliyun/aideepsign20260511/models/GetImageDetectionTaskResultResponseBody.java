@@ -600,7 +600,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p>The metadata AI identifier. This parameter is always returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>高风险</p>
+         * <p>high risk</p>
          */
         @NameInMap("MetadataAiFlag")
         public String metadataAiFlag;
@@ -618,7 +618,7 @@ public class GetImageDetectionTaskResultResponseBody extends TeaModel {
          * <p><strong>Determination result</strong>. This parameter is always returned.</p>
          * 
          * <strong>example:</strong>
-         * <p>高风险</p>
+         * <p>high risk</p>
          */
         @NameInMap("RiskLevel")
         public String riskLevel;

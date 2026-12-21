@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EmbedTextWatermarkResponseBody extends TeaModel {
     /**
-     * <p>The business error code. &quot;OK&quot; is returned if the request is successful.</p>
+     * <p>The business error code. OK is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class EmbedTextWatermarkResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The number of input bytes confirmed as committed by the algorithm.</p>
+     * <p>The number of input bytes committed by the algorithm.</p>
      * 
      * <strong>example:</strong>
      * <p>2048</p>
@@ -23,7 +23,7 @@ public class EmbedTextWatermarkResponseBody extends TeaModel {
     public Long committedBytes;
 
     /**
-     * <p>The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. You must decode it before publishing.</p>
+     * <p>The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. The text must be decoded before publishing.</p>
      * 
      * <strong>example:</strong>
      * <p>5paH5q2j...</p>
@@ -41,7 +41,7 @@ public class EmbedTextWatermarkResponseBody extends TeaModel {
     public String httpStatusCode;
 
     /**
-     * <p>The request-level description or error cause. For extraction operations, this provides the determination description upon success.</p>
+     * <p>The request-level description or error cause. For extraction operations, this indicates the determination description when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -68,7 +68,7 @@ public class EmbedTextWatermarkResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short to provide sufficient embedding positions. This is not a failure.</p>
+     * <p>Indicates whether the watermark is actually embedded. A value of false indicates that the text is too short and is returned as-is, which is not a failure.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

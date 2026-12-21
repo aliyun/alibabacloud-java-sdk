@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EmbedTextWatermarkRequest extends TeaModel {
     /**
-     * <p>The Base64-encoded UTF-8 text. The maximum size is 64 KiB based on the decoded raw UTF-8 bytes.</p>
+     * <p>The Base64-encoded UTF-8 text. The maximum size of the decoded raw UTF-8 bytes is 64 KiB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -13,6 +13,15 @@ public class EmbedTextWatermarkRequest extends TeaModel {
      */
     @NameInMap("Content")
     public String content;
+
+    /**
+     * <p>The optional custom key, which must be 4 to 128 characters in length and can contain only letters, digits, and hyphens. Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to ensure successful detection.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my-team-key-01</p>
+     */
+    @NameInMap("Subkey")
+    public String subkey;
 
     public static EmbedTextWatermarkRequest build(java.util.Map<String, ?> map) throws Exception {
         EmbedTextWatermarkRequest self = new EmbedTextWatermarkRequest();
@@ -25,6 +34,14 @@ public class EmbedTextWatermarkRequest extends TeaModel {
     }
     public String getContent() {
         return this.content;
+    }
+
+    public EmbedTextWatermarkRequest setSubkey(String subkey) {
+        this.subkey = subkey;
+        return this;
+    }
+    public String getSubkey() {
+        return this.subkey;
     }
 
 }

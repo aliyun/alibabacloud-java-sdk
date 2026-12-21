@@ -31,6 +31,15 @@ public class EmbedMultiChannelTextWatermarkRequest extends TeaModel {
     @NameInMap("ReasoningContent")
     public String reasoningContent;
 
+    /**
+     * <p>The optional custom key, which must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to successfully detect the watermark.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my-team-key-01</p>
+     */
+    @NameInMap("Subkey")
+    public String subkey;
+
     public static EmbedMultiChannelTextWatermarkRequest build(java.util.Map<String, ?> map) throws Exception {
         EmbedMultiChannelTextWatermarkRequest self = new EmbedMultiChannelTextWatermarkRequest();
         return TeaModel.build(map, self);
@@ -58,6 +67,14 @@ public class EmbedMultiChannelTextWatermarkRequest extends TeaModel {
     }
     public String getReasoningContent() {
         return this.reasoningContent;
+    }
+
+    public EmbedMultiChannelTextWatermarkRequest setSubkey(String subkey) {
+        this.subkey = subkey;
+        return this;
+    }
+    public String getSubkey() {
+        return this.subkey;
     }
 
 }

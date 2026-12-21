@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EmbedStreamingTextWatermarkRequest extends TeaModel {
     /**
-     * <p>The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and <code>ReasoningContent</code> must be non-empty. The total size of all decoded text must not exceed 256 KiB.</p>
+     * <p>The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and ReasoningContent must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.</p>
      * 
      * <strong>example:</strong>
      * <p>5paH5q2j...</p>
@@ -23,7 +23,7 @@ public class EmbedStreamingTextWatermarkRequest extends TeaModel {
     public Long contentCommittedBytes;
 
     /**
-     * <p>Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.</p>
+     * <p>Specifies whether this is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class EmbedStreamingTextWatermarkRequest extends TeaModel {
     public Boolean isFinal;
 
     /**
-     * <p>The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.</p>
+     * <p>The prompt, encoded in Base64. The size must be less than or equal to 64 KiB. The value must be identical to the first frame in every subsequent frame.</p>
      * 
      * <strong>example:</strong>
      * <p>6K+35L2c...</p>
@@ -41,7 +41,7 @@ public class EmbedStreamingTextWatermarkRequest extends TeaModel {
     public String prompt;
 
     /**
-     * <p>Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.</p>
+     * <p>The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -68,7 +68,16 @@ public class EmbedStreamingTextWatermarkRequest extends TeaModel {
     public String reasoningContent;
 
     /**
-     * <p>The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.</p>
+     * <p>The optional custom subkey. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If you do not specify this parameter, the server automatically assigns a key based on the tenant. You must use the same key for embedding and extraction to successfully detect the watermark.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my-team-key-01</p>
+     */
+    @NameInMap("Subkey")
+    public String subkey;
+
+    /**
+     * <p>The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must be less than or equal to 260 KiB.</p>
      * 
      * <strong>example:</strong>
      * <p>...</p>
@@ -144,6 +153,14 @@ public class EmbedStreamingTextWatermarkRequest extends TeaModel {
     }
     public String getReasoningContent() {
         return this.reasoningContent;
+    }
+
+    public EmbedStreamingTextWatermarkRequest setSubkey(String subkey) {
+        this.subkey = subkey;
+        return this;
+    }
+    public String getSubkey() {
+        return this.subkey;
     }
 
     public EmbedStreamingTextWatermarkRequest setWatermarkedContent(String watermarkedContent) {
