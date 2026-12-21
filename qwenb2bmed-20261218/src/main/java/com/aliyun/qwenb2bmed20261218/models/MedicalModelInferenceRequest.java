@@ -5,179 +5,58 @@ import com.aliyun.tea.*;
 
 public class MedicalModelInferenceRequest extends TeaModel {
     /**
-     * <p>条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>my-app</p>
-     */
-    @NameInMap("appId")
-    public String appId;
-
-    /**
-     * <p>可选字符串，省略不补值，原样传递；不作为鉴权身份。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>medical-qa</p>
-     */
-    @NameInMap("appScene")
-    public String appScene;
-
-    /**
-     * <p>必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。</p>
-     * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>GATEWAY</p>
-     */
-    @NameInMap("historyOwner")
-    public String historyOwner;
-
-    /**
-     * <p>必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。</p>
-     * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>med-model-text-001</p>
-     */
-    @NameInMap("requestId")
-    public String requestId;
-
-    /**
-     * <p>必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。</p>
-     * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>med-model-text-001-session</p>
-     */
-    @NameInMap("sessionId")
-    public String sessionId;
-
-    /**
-     * <p>可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。</p>
-     */
-    @NameInMap("userInfo")
-    public MedicalModelInferenceRequestUserInfo userInfo;
-
-    /**
-     * <p>必填。按对话顺序提供非空消息数组，每项包含 role 和 content，最后一条为本轮 user 消息。</p>
+     * <p>Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.</p>
      * <p>This parameter is required.</p>
      */
-    @NameInMap("messages")
-    public java.util.List<MedicalModelInferenceRequestMessages> messages;
+    @NameInMap("communication")
+    public MedicalModelInferenceRequestCommunication communication;
 
     /**
-     * <p>必填。Plus 填 med_qwen4-vl-125，Flash 填 qwen3-vl-32-fec7xzpvec。每次请求选择一个已开通的模型。取值区分大小写，首尾不能有空白字符。</p>
+     * <p>Required. Specify an object that contains messages.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>med_qwen4-vl-125</p>
      */
-    @NameInMap("modelName")
-    public String modelName;
+    @NameInMap("data")
+    public MedicalModelInferenceRequestData data;
 
     /**
-     * <p>可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。</p>
+     * <p>Required. Specify modelName. We recommend that you explicitly specify the Boolean value for responseStreaming.</p>
+     * <p>This parameter is required.</p>
      */
-    @NameInMap("outputAudio")
-    public Boolean outputAudio;
-
-    /**
-     * <p>建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
-    @NameInMap("responseStreaming")
-    public Boolean responseStreaming;
+    @NameInMap("params")
+    public MedicalModelInferenceRequestParams params;
 
     public static MedicalModelInferenceRequest build(java.util.Map<String, ?> map) throws Exception {
         MedicalModelInferenceRequest self = new MedicalModelInferenceRequest();
         return TeaModel.build(map, self);
     }
 
-    public MedicalModelInferenceRequest setAppId(String appId) {
-        this.appId = appId;
+    public MedicalModelInferenceRequest setCommunication(MedicalModelInferenceRequestCommunication communication) {
+        this.communication = communication;
         return this;
     }
-    public String getAppId() {
-        return this.appId;
+    public MedicalModelInferenceRequestCommunication getCommunication() {
+        return this.communication;
     }
 
-    public MedicalModelInferenceRequest setAppScene(String appScene) {
-        this.appScene = appScene;
+    public MedicalModelInferenceRequest setData(MedicalModelInferenceRequestData data) {
+        this.data = data;
         return this;
     }
-    public String getAppScene() {
-        return this.appScene;
+    public MedicalModelInferenceRequestData getData() {
+        return this.data;
     }
 
-    public MedicalModelInferenceRequest setHistoryOwner(String historyOwner) {
-        this.historyOwner = historyOwner;
+    public MedicalModelInferenceRequest setParams(MedicalModelInferenceRequestParams params) {
+        this.params = params;
         return this;
     }
-    public String getHistoryOwner() {
-        return this.historyOwner;
+    public MedicalModelInferenceRequestParams getParams() {
+        return this.params;
     }
 
-    public MedicalModelInferenceRequest setRequestId(String requestId) {
-        this.requestId = requestId;
-        return this;
-    }
-    public String getRequestId() {
-        return this.requestId;
-    }
-
-    public MedicalModelInferenceRequest setSessionId(String sessionId) {
-        this.sessionId = sessionId;
-        return this;
-    }
-    public String getSessionId() {
-        return this.sessionId;
-    }
-
-    public MedicalModelInferenceRequest setUserInfo(MedicalModelInferenceRequestUserInfo userInfo) {
-        this.userInfo = userInfo;
-        return this;
-    }
-    public MedicalModelInferenceRequestUserInfo getUserInfo() {
-        return this.userInfo;
-    }
-
-    public MedicalModelInferenceRequest setMessages(java.util.List<MedicalModelInferenceRequestMessages> messages) {
-        this.messages = messages;
-        return this;
-    }
-    public java.util.List<MedicalModelInferenceRequestMessages> getMessages() {
-        return this.messages;
-    }
-
-    public MedicalModelInferenceRequest setModelName(String modelName) {
-        this.modelName = modelName;
-        return this;
-    }
-    public String getModelName() {
-        return this.modelName;
-    }
-
-    public MedicalModelInferenceRequest setOutputAudio(Boolean outputAudio) {
-        this.outputAudio = outputAudio;
-        return this;
-    }
-    public Boolean getOutputAudio() {
-        return this.outputAudio;
-    }
-
-    public MedicalModelInferenceRequest setResponseStreaming(Boolean responseStreaming) {
-        this.responseStreaming = responseStreaming;
-        return this;
-    }
-    public Boolean getResponseStreaming() {
-        return this.responseStreaming;
-    }
-
-    public static class MedicalModelInferenceRequestUserInfo extends TeaModel {
+    public static class MedicalModelInferenceRequestCommunicationUserInfo extends TeaModel {
         /**
-         * <p>可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。</p>
+         * <p>Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.</p>
          * 
          * <strong>example:</strong>
          * <p>device-001</p>
@@ -186,7 +65,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String deviceId;
 
         /**
-         * <p>可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</p>
+         * <p>Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -195,7 +74,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String userId;
 
         /**
-         * <p>可选字符串，省略不补值。</p>
+         * <p>Optional string. If omitted, no default value is added.</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.2.10</p>
@@ -204,20 +83,20 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String userIp;
 
         /**
-         * <p>可选字符串，省略不补值。</p>
+         * <p>Optional string. If omitted, no default value is added.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例用户</p>
+         * <p>SampleUser</p>
          */
         @NameInMap("userName")
         public String userName;
 
-        public static MedicalModelInferenceRequestUserInfo build(java.util.Map<String, ?> map) throws Exception {
-            MedicalModelInferenceRequestUserInfo self = new MedicalModelInferenceRequestUserInfo();
+        public static MedicalModelInferenceRequestCommunicationUserInfo build(java.util.Map<String, ?> map) throws Exception {
+            MedicalModelInferenceRequestCommunicationUserInfo self = new MedicalModelInferenceRequestCommunicationUserInfo();
             return TeaModel.build(map, self);
         }
 
-        public MedicalModelInferenceRequestUserInfo setDeviceId(String deviceId) {
+        public MedicalModelInferenceRequestCommunicationUserInfo setDeviceId(String deviceId) {
             this.deviceId = deviceId;
             return this;
         }
@@ -225,7 +104,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
             return this.deviceId;
         }
 
-        public MedicalModelInferenceRequestUserInfo setUserId(String userId) {
+        public MedicalModelInferenceRequestCommunicationUserInfo setUserId(String userId) {
             this.userId = userId;
             return this;
         }
@@ -233,7 +112,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
             return this.userId;
         }
 
-        public MedicalModelInferenceRequestUserInfo setUserIp(String userIp) {
+        public MedicalModelInferenceRequestCommunicationUserInfo setUserIp(String userIp) {
             this.userIp = userIp;
             return this;
         }
@@ -241,7 +120,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
             return this.userIp;
         }
 
-        public MedicalModelInferenceRequestUserInfo setUserName(String userName) {
+        public MedicalModelInferenceRequestCommunicationUserInfo setUserName(String userName) {
             this.userName = userName;
             return this;
         }
@@ -251,19 +130,129 @@ public class MedicalModelInferenceRequest extends TeaModel {
 
     }
 
-    public static class MedicalModelInferenceRequestMessages extends TeaModel {
+    public static class MedicalModelInferenceRequestCommunication extends TeaModel {
         /**
-         * <p>必填。首次调试可传非空文本，其他内容类型须符合所选服务的授权和格式要求。</p>
+         * <p>Conditionally required. If the credential is bound to a fixed application, you can omit this parameter. If you specify this parameter, the value must be the same as the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can specify a custom name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-app</p>
+         */
+        @NameInMap("appId")
+        public String appId;
+
+        /**
+         * <p>Optional string. If omitted, no default value is added and the parameter is passed as is. This parameter is not used for authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>medical-qa</p>
+         */
+        @NameInMap("appScene")
+        public String appScene;
+
+        /**
+         * <p>Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. To ensure session persistence, keep the value consistent within the same session.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>体检报告中的血红蛋白这一项是什么意思？</p>
+         * <p>GATEWAY</p>
+         */
+        @NameInMap("historyOwner")
+        public String historyOwner;
+
+        /**
+         * <p>Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>med-model-text-001</p>
+         */
+        @NameInMap("requestId")
+        public String requestId;
+
+        /**
+         * <p>Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>med-model-text-001-session</p>
+         */
+        @NameInMap("sessionId")
+        public String sessionId;
+
+        /**
+         * <p>Optional object. If omitted, the user identity remains anonymous. If explicitly provided, the value is verified based on the credential rules.</p>
+         */
+        @NameInMap("userInfo")
+        public MedicalModelInferenceRequestCommunicationUserInfo userInfo;
+
+        public static MedicalModelInferenceRequestCommunication build(java.util.Map<String, ?> map) throws Exception {
+            MedicalModelInferenceRequestCommunication self = new MedicalModelInferenceRequestCommunication();
+            return TeaModel.build(map, self);
+        }
+
+        public MedicalModelInferenceRequestCommunication setAppId(String appId) {
+            this.appId = appId;
+            return this;
+        }
+        public String getAppId() {
+            return this.appId;
+        }
+
+        public MedicalModelInferenceRequestCommunication setAppScene(String appScene) {
+            this.appScene = appScene;
+            return this;
+        }
+        public String getAppScene() {
+            return this.appScene;
+        }
+
+        public MedicalModelInferenceRequestCommunication setHistoryOwner(String historyOwner) {
+            this.historyOwner = historyOwner;
+            return this;
+        }
+        public String getHistoryOwner() {
+            return this.historyOwner;
+        }
+
+        public MedicalModelInferenceRequestCommunication setRequestId(String requestId) {
+            this.requestId = requestId;
+            return this;
+        }
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+        public MedicalModelInferenceRequestCommunication setSessionId(String sessionId) {
+            this.sessionId = sessionId;
+            return this;
+        }
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        public MedicalModelInferenceRequestCommunication setUserInfo(MedicalModelInferenceRequestCommunicationUserInfo userInfo) {
+            this.userInfo = userInfo;
+            return this;
+        }
+        public MedicalModelInferenceRequestCommunicationUserInfo getUserInfo() {
+            return this.userInfo;
+        }
+
+    }
+
+    public static class MedicalModelInferenceRequestDataMessages extends TeaModel {
+        /**
+         * <p>Required. For initial debugging, you can pass non-empty text. Other content types must meet the authorization and format requirements of the selected service.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>What does the hemoglobin item in the physical examination report mean?</p>
          */
         @NameInMap("content")
         public Object content;
 
         /**
-         * <p>必填。本轮消息填 user，历史消息按对话顺序填写 user 或 assistant。</p>
+         * <p>Required. Set this parameter to user for the current message. For historical messages, set this parameter to user or assistant in conversation order.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -272,12 +261,12 @@ public class MedicalModelInferenceRequest extends TeaModel {
         @NameInMap("role")
         public String role;
 
-        public static MedicalModelInferenceRequestMessages build(java.util.Map<String, ?> map) throws Exception {
-            MedicalModelInferenceRequestMessages self = new MedicalModelInferenceRequestMessages();
+        public static MedicalModelInferenceRequestDataMessages build(java.util.Map<String, ?> map) throws Exception {
+            MedicalModelInferenceRequestDataMessages self = new MedicalModelInferenceRequestDataMessages();
             return TeaModel.build(map, self);
         }
 
-        public MedicalModelInferenceRequestMessages setContent(Object content) {
+        public MedicalModelInferenceRequestDataMessages setContent(Object content) {
             this.content = content;
             return this;
         }
@@ -285,12 +274,92 @@ public class MedicalModelInferenceRequest extends TeaModel {
             return this.content;
         }
 
-        public MedicalModelInferenceRequestMessages setRole(String role) {
+        public MedicalModelInferenceRequestDataMessages setRole(String role) {
             this.role = role;
             return this;
         }
         public String getRole() {
             return this.role;
+        }
+
+    }
+
+    public static class MedicalModelInferenceRequestData extends TeaModel {
+        /**
+         * <p>Required. Provide a non-empty array of messages in conversation order. Each item must contain role and content. The last message must be the user message for the current turn.</p>
+         * <p>This parameter is required.</p>
+         */
+        @NameInMap("messages")
+        public java.util.List<MedicalModelInferenceRequestDataMessages> messages;
+
+        public static MedicalModelInferenceRequestData build(java.util.Map<String, ?> map) throws Exception {
+            MedicalModelInferenceRequestData self = new MedicalModelInferenceRequestData();
+            return TeaModel.build(map, self);
+        }
+
+        public MedicalModelInferenceRequestData setMessages(java.util.List<MedicalModelInferenceRequestDataMessages> messages) {
+            this.messages = messages;
+            return this;
+        }
+        public java.util.List<MedicalModelInferenceRequestDataMessages> getMessages() {
+            return this.messages;
+        }
+
+    }
+
+    public static class MedicalModelInferenceRequestParams extends TeaModel {
+        /**
+         * <p>Required. Set this parameter to med_qwen4-vl-125 for Plus or qwen3-vl-32-fec7xzpvec for Flash. Select one activated model for each request. The value is case-sensitive and cannot contain leading or trailing whitespace characters.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>med_qwen4-vl-125</p>
+         */
+        @NameInMap("modelName")
+        public String modelName;
+
+        /**
+         * <p>Optional. After you enable voice output, set this parameter to the Boolean value true to read the response aloud. If you set this parameter to false or omit it, audio is not requested.</p>
+         */
+        @NameInMap("outputAudio")
+        public Boolean outputAudio;
+
+        /**
+         * <p>We recommend that you explicitly specify a JSON Boolean value. A value of false returns a complete JSON object, and a value of true returns an SSE stream. If omitted, the service returns an SSE stream if the received Accept header contains text/event-stream or X-DashScope-SSE is set to enable. Otherwise, the service returns a complete JSON object.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("responseStreaming")
+        public Boolean responseStreaming;
+
+        public static MedicalModelInferenceRequestParams build(java.util.Map<String, ?> map) throws Exception {
+            MedicalModelInferenceRequestParams self = new MedicalModelInferenceRequestParams();
+            return TeaModel.build(map, self);
+        }
+
+        public MedicalModelInferenceRequestParams setModelName(String modelName) {
+            this.modelName = modelName;
+            return this;
+        }
+        public String getModelName() {
+            return this.modelName;
+        }
+
+        public MedicalModelInferenceRequestParams setOutputAudio(Boolean outputAudio) {
+            this.outputAudio = outputAudio;
+            return this;
+        }
+        public Boolean getOutputAudio() {
+            return this.outputAudio;
+        }
+
+        public MedicalModelInferenceRequestParams setResponseStreaming(Boolean responseStreaming) {
+            this.responseStreaming = responseStreaming;
+            return this;
+        }
+        public Boolean getResponseStreaming() {
+            return this.responseStreaming;
         }
 
     }

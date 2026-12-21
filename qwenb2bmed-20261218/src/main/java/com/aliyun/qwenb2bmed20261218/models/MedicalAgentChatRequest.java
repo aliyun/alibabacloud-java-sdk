@@ -5,196 +5,58 @@ import com.aliyun.tea.*;
 
 public class MedicalAgentChatRequest extends TeaModel {
     /**
-     * <p>条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>my-app</p>
-     */
-    @NameInMap("appId")
-    public String appId;
-
-    /**
-     * <p>可选字符串，省略不补值，原样传递；不作为鉴权身份。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>medical-qa</p>
-     */
-    @NameInMap("appScene")
-    public String appScene;
-
-    /**
-     * <p>必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。</p>
-     * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>GATEWAY</p>
-     */
-    @NameInMap("historyOwner")
-    public String historyOwner;
-
-    /**
-     * <p>必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。</p>
-     * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>med-agent-text-001</p>
-     */
-    @NameInMap("requestId")
-    public String requestId;
-
-    /**
-     * <p>必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。</p>
-     * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>med-agent-text-001-session</p>
-     */
-    @NameInMap("sessionId")
-    public String sessionId;
-
-    /**
-     * <p>可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。</p>
-     */
-    @NameInMap("userInfo")
-    public MedicalAgentChatRequestUserInfo userInfo;
-
-    /**
-     * <p>必填。按对话顺序提供非空消息数组，每项包含 role 和 content，最后一条为本轮 user 消息。</p>
+     * <p>Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.</p>
      * <p>This parameter is required.</p>
      */
-    @NameInMap("messages")
-    public java.util.List<MedicalAgentChatRequestMessages> messages;
+    @NameInMap("communication")
+    public MedicalAgentChatRequestCommunication communication;
 
     /**
-     * <p>可选。支持深度思考的医疗问答使用字符串 &quot;true&quot; 开启，&quot;false&quot; 关闭。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
-    @NameInMap("deepthink")
-    public String deepthink;
-
-    /**
-     * <p>必填。医疗问答用 med_qa。体检报告解读用 medical_report，须已开通该能力，并在本轮提交文字问题和 PDF。</p>
+     * <p>Required. Pass an object that contains messages.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>med_qa</p>
      */
-    @NameInMap("directAgent")
-    public String directAgent;
+    @NameInMap("data")
+    public MedicalAgentChatRequestData data;
 
     /**
-     * <p>可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。</p>
+     * <p>Required. Specify directAgent. Explicitly specify the Boolean value for responseStreaming.</p>
+     * <p>This parameter is required.</p>
      */
-    @NameInMap("outputAudio")
-    public Boolean outputAudio;
-
-    /**
-     * <p>建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
-    @NameInMap("responseStreaming")
-    public Boolean responseStreaming;
+    @NameInMap("params")
+    public MedicalAgentChatRequestParams params;
 
     public static MedicalAgentChatRequest build(java.util.Map<String, ?> map) throws Exception {
         MedicalAgentChatRequest self = new MedicalAgentChatRequest();
         return TeaModel.build(map, self);
     }
 
-    public MedicalAgentChatRequest setAppId(String appId) {
-        this.appId = appId;
+    public MedicalAgentChatRequest setCommunication(MedicalAgentChatRequestCommunication communication) {
+        this.communication = communication;
         return this;
     }
-    public String getAppId() {
-        return this.appId;
+    public MedicalAgentChatRequestCommunication getCommunication() {
+        return this.communication;
     }
 
-    public MedicalAgentChatRequest setAppScene(String appScene) {
-        this.appScene = appScene;
+    public MedicalAgentChatRequest setData(MedicalAgentChatRequestData data) {
+        this.data = data;
         return this;
     }
-    public String getAppScene() {
-        return this.appScene;
+    public MedicalAgentChatRequestData getData() {
+        return this.data;
     }
 
-    public MedicalAgentChatRequest setHistoryOwner(String historyOwner) {
-        this.historyOwner = historyOwner;
+    public MedicalAgentChatRequest setParams(MedicalAgentChatRequestParams params) {
+        this.params = params;
         return this;
     }
-    public String getHistoryOwner() {
-        return this.historyOwner;
+    public MedicalAgentChatRequestParams getParams() {
+        return this.params;
     }
 
-    public MedicalAgentChatRequest setRequestId(String requestId) {
-        this.requestId = requestId;
-        return this;
-    }
-    public String getRequestId() {
-        return this.requestId;
-    }
-
-    public MedicalAgentChatRequest setSessionId(String sessionId) {
-        this.sessionId = sessionId;
-        return this;
-    }
-    public String getSessionId() {
-        return this.sessionId;
-    }
-
-    public MedicalAgentChatRequest setUserInfo(MedicalAgentChatRequestUserInfo userInfo) {
-        this.userInfo = userInfo;
-        return this;
-    }
-    public MedicalAgentChatRequestUserInfo getUserInfo() {
-        return this.userInfo;
-    }
-
-    public MedicalAgentChatRequest setMessages(java.util.List<MedicalAgentChatRequestMessages> messages) {
-        this.messages = messages;
-        return this;
-    }
-    public java.util.List<MedicalAgentChatRequestMessages> getMessages() {
-        return this.messages;
-    }
-
-    public MedicalAgentChatRequest setDeepthink(String deepthink) {
-        this.deepthink = deepthink;
-        return this;
-    }
-    public String getDeepthink() {
-        return this.deepthink;
-    }
-
-    public MedicalAgentChatRequest setDirectAgent(String directAgent) {
-        this.directAgent = directAgent;
-        return this;
-    }
-    public String getDirectAgent() {
-        return this.directAgent;
-    }
-
-    public MedicalAgentChatRequest setOutputAudio(Boolean outputAudio) {
-        this.outputAudio = outputAudio;
-        return this;
-    }
-    public Boolean getOutputAudio() {
-        return this.outputAudio;
-    }
-
-    public MedicalAgentChatRequest setResponseStreaming(Boolean responseStreaming) {
-        this.responseStreaming = responseStreaming;
-        return this;
-    }
-    public Boolean getResponseStreaming() {
-        return this.responseStreaming;
-    }
-
-    public static class MedicalAgentChatRequestUserInfo extends TeaModel {
+    public static class MedicalAgentChatRequestCommunicationUserInfo extends TeaModel {
         /**
-         * <p>可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。</p>
+         * <p>Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.</p>
          * 
          * <strong>example:</strong>
          * <p>device-001</p>
@@ -203,7 +65,7 @@ public class MedicalAgentChatRequest extends TeaModel {
         public String deviceId;
 
         /**
-         * <p>可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</p>
+         * <p>Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -212,7 +74,7 @@ public class MedicalAgentChatRequest extends TeaModel {
         public String userId;
 
         /**
-         * <p>可选字符串，省略不补值。</p>
+         * <p>Optional string. If omitted, no default value is added.</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.2.10</p>
@@ -221,20 +83,20 @@ public class MedicalAgentChatRequest extends TeaModel {
         public String userIp;
 
         /**
-         * <p>可选字符串，省略不补值。</p>
+         * <p>Optional string. If omitted, no default value is added.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例用户</p>
+         * <p>Sample user</p>
          */
         @NameInMap("userName")
         public String userName;
 
-        public static MedicalAgentChatRequestUserInfo build(java.util.Map<String, ?> map) throws Exception {
-            MedicalAgentChatRequestUserInfo self = new MedicalAgentChatRequestUserInfo();
+        public static MedicalAgentChatRequestCommunicationUserInfo build(java.util.Map<String, ?> map) throws Exception {
+            MedicalAgentChatRequestCommunicationUserInfo self = new MedicalAgentChatRequestCommunicationUserInfo();
             return TeaModel.build(map, self);
         }
 
-        public MedicalAgentChatRequestUserInfo setDeviceId(String deviceId) {
+        public MedicalAgentChatRequestCommunicationUserInfo setDeviceId(String deviceId) {
             this.deviceId = deviceId;
             return this;
         }
@@ -242,7 +104,7 @@ public class MedicalAgentChatRequest extends TeaModel {
             return this.deviceId;
         }
 
-        public MedicalAgentChatRequestUserInfo setUserId(String userId) {
+        public MedicalAgentChatRequestCommunicationUserInfo setUserId(String userId) {
             this.userId = userId;
             return this;
         }
@@ -250,7 +112,7 @@ public class MedicalAgentChatRequest extends TeaModel {
             return this.userId;
         }
 
-        public MedicalAgentChatRequestUserInfo setUserIp(String userIp) {
+        public MedicalAgentChatRequestCommunicationUserInfo setUserIp(String userIp) {
             this.userIp = userIp;
             return this;
         }
@@ -258,7 +120,7 @@ public class MedicalAgentChatRequest extends TeaModel {
             return this.userIp;
         }
 
-        public MedicalAgentChatRequestUserInfo setUserName(String userName) {
+        public MedicalAgentChatRequestCommunicationUserInfo setUserName(String userName) {
             this.userName = userName;
             return this;
         }
@@ -268,19 +130,129 @@ public class MedicalAgentChatRequest extends TeaModel {
 
     }
 
-    public static class MedicalAgentChatRequestMessages extends TeaModel {
+    public static class MedicalAgentChatRequestCommunication extends TeaModel {
         /**
-         * <p>必填。医疗问答可填文本或图文内容块。报告解读使用数组，同时提供非空文本块和 type 为 file_url 的文件块，PDF 地址填写在 fileUrl.url。</p>
+         * <p>Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-app</p>
+         */
+        @NameInMap("appId")
+        public String appId;
+
+        /**
+         * <p>Optional string. If omitted, no default value is added and the parameter is passed as is. It is not used for authentication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>medical-qa</p>
+         */
+        @NameInMap("appScene")
+        public String appScene;
+
+        /**
+         * <p>Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping the value consistent within the same session.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>体检报告中的血红蛋白这一项是什么意思？</p>
+         * <p>GATEWAY</p>
+         */
+        @NameInMap("historyOwner")
+        public String historyOwner;
+
+        /**
+         * <p>Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>med-agent-text-001</p>
+         */
+        @NameInMap("requestId")
+        public String requestId;
+
+        /**
+         * <p>Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>med-agent-text-001-session</p>
+         */
+        @NameInMap("sessionId")
+        public String sessionId;
+
+        /**
+         * <p>Optional object. If omitted, the user identity remains anonymous. If explicitly provided, it is validated against the credential rules.</p>
+         */
+        @NameInMap("userInfo")
+        public MedicalAgentChatRequestCommunicationUserInfo userInfo;
+
+        public static MedicalAgentChatRequestCommunication build(java.util.Map<String, ?> map) throws Exception {
+            MedicalAgentChatRequestCommunication self = new MedicalAgentChatRequestCommunication();
+            return TeaModel.build(map, self);
+        }
+
+        public MedicalAgentChatRequestCommunication setAppId(String appId) {
+            this.appId = appId;
+            return this;
+        }
+        public String getAppId() {
+            return this.appId;
+        }
+
+        public MedicalAgentChatRequestCommunication setAppScene(String appScene) {
+            this.appScene = appScene;
+            return this;
+        }
+        public String getAppScene() {
+            return this.appScene;
+        }
+
+        public MedicalAgentChatRequestCommunication setHistoryOwner(String historyOwner) {
+            this.historyOwner = historyOwner;
+            return this;
+        }
+        public String getHistoryOwner() {
+            return this.historyOwner;
+        }
+
+        public MedicalAgentChatRequestCommunication setRequestId(String requestId) {
+            this.requestId = requestId;
+            return this;
+        }
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+        public MedicalAgentChatRequestCommunication setSessionId(String sessionId) {
+            this.sessionId = sessionId;
+            return this;
+        }
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        public MedicalAgentChatRequestCommunication setUserInfo(MedicalAgentChatRequestCommunicationUserInfo userInfo) {
+            this.userInfo = userInfo;
+            return this;
+        }
+        public MedicalAgentChatRequestCommunicationUserInfo getUserInfo() {
+            return this.userInfo;
+        }
+
+    }
+
+    public static class MedicalAgentChatRequestDataMessages extends TeaModel {
+        /**
+         * <p>Required. For medical Q&amp;A, you can specify a text or image-text content block. For report interpretation, use an array and provide both a non-empty text block and a file block with type set to file_url. Specify the PDF URL in fileUrl.url.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>What does the hemoglobin item in the physical examination report mean?</p>
          */
         @NameInMap("content")
         public Object content;
 
         /**
-         * <p>必填。本轮消息填 user，历史消息按对话顺序填写 user 或 assistant。</p>
+         * <p>Required. Set to user for the current message. For historical messages, set to user or assistant in conversational order.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -289,12 +261,12 @@ public class MedicalAgentChatRequest extends TeaModel {
         @NameInMap("role")
         public String role;
 
-        public static MedicalAgentChatRequestMessages build(java.util.Map<String, ?> map) throws Exception {
-            MedicalAgentChatRequestMessages self = new MedicalAgentChatRequestMessages();
+        public static MedicalAgentChatRequestDataMessages build(java.util.Map<String, ?> map) throws Exception {
+            MedicalAgentChatRequestDataMessages self = new MedicalAgentChatRequestDataMessages();
             return TeaModel.build(map, self);
         }
 
-        public MedicalAgentChatRequestMessages setContent(Object content) {
+        public MedicalAgentChatRequestDataMessages setContent(Object content) {
             this.content = content;
             return this;
         }
@@ -302,12 +274,109 @@ public class MedicalAgentChatRequest extends TeaModel {
             return this.content;
         }
 
-        public MedicalAgentChatRequestMessages setRole(String role) {
+        public MedicalAgentChatRequestDataMessages setRole(String role) {
             this.role = role;
             return this;
         }
         public String getRole() {
             return this.role;
+        }
+
+    }
+
+    public static class MedicalAgentChatRequestData extends TeaModel {
+        /**
+         * <p>Required. Provide a non-empty array of messages in conversational order. Each item must include role and content. The last message must be the user message for the current turn.</p>
+         * <p>This parameter is required.</p>
+         */
+        @NameInMap("messages")
+        public java.util.List<MedicalAgentChatRequestDataMessages> messages;
+
+        public static MedicalAgentChatRequestData build(java.util.Map<String, ?> map) throws Exception {
+            MedicalAgentChatRequestData self = new MedicalAgentChatRequestData();
+            return TeaModel.build(map, self);
+        }
+
+        public MedicalAgentChatRequestData setMessages(java.util.List<MedicalAgentChatRequestDataMessages> messages) {
+            this.messages = messages;
+            return this;
+        }
+        public java.util.List<MedicalAgentChatRequestDataMessages> getMessages() {
+            return this.messages;
+        }
+
+    }
+
+    public static class MedicalAgentChatRequestParams extends TeaModel {
+        /**
+         * <p>Optional. For medical Q&amp;A that supports deep thinking, set to the string &quot;true&quot; to enable it or &quot;false&quot; to disable it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("deepthink")
+        public String deepthink;
+
+        /**
+         * <p>Required. Set to med_qa for medical Q&amp;A. Set to medical_report for physical examination report interpretation. You must have activated this capability and submitted a text question and a PDF file in the current turn.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>med_qa</p>
+         */
+        @NameInMap("directAgent")
+        public String directAgent;
+
+        /**
+         * <p>Optional. After you activate voice output, set to true to read the response aloud. Set to false or omit this parameter to skip audio requests.</p>
+         */
+        @NameInMap("outputAudio")
+        public Boolean outputAudio;
+
+        /**
+         * <p>Explicitly specify a JSON Boolean value. Set to false to return a complete JSON response or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, it returns a complete JSON response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("responseStreaming")
+        public Boolean responseStreaming;
+
+        public static MedicalAgentChatRequestParams build(java.util.Map<String, ?> map) throws Exception {
+            MedicalAgentChatRequestParams self = new MedicalAgentChatRequestParams();
+            return TeaModel.build(map, self);
+        }
+
+        public MedicalAgentChatRequestParams setDeepthink(String deepthink) {
+            this.deepthink = deepthink;
+            return this;
+        }
+        public String getDeepthink() {
+            return this.deepthink;
+        }
+
+        public MedicalAgentChatRequestParams setDirectAgent(String directAgent) {
+            this.directAgent = directAgent;
+            return this;
+        }
+        public String getDirectAgent() {
+            return this.directAgent;
+        }
+
+        public MedicalAgentChatRequestParams setOutputAudio(Boolean outputAudio) {
+            this.outputAudio = outputAudio;
+            return this;
+        }
+        public Boolean getOutputAudio() {
+            return this.outputAudio;
+        }
+
+        public MedicalAgentChatRequestParams setResponseStreaming(Boolean responseStreaming) {
+            this.responseStreaming = responseStreaming;
+            return this;
+        }
+        public Boolean getResponseStreaming() {
+            return this.responseStreaming;
         }
 
     }

@@ -31,20 +31,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。</li>
-     * <li>调用前需先通过 <code>QwenB2BMed / OpenService</code> 开通千问健康服务。</li>
+     * <li>This operation is designed for the Qwen health agent and supports medical and health Q&amp;A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.</li>
+     * <li>Before calling this operation, activate the Qwen health service through <code>QwenB2BMed / OpenService</code>.</li>
      * </ul>
-     * <h2>关键参数要点</h2>
+     * <h2>Key parameter guidelines</h2>
      * <ul>
-     * <li><strong>直达医疗 Agent</strong>：<code>params.directAgent</code> 必填，支持 <code>med_qa</code>（医疗问答）以及已授权账号下的 <code>medical_report</code>（体检报告解读，支持图片/PDF 输入）。</li>
-     * <li><strong>流式与深度思考</strong>：<code>params.responseStreaming</code> 设为 <code>true</code> 可开启 SSE 流式返回（以 <code>complete</code> / <code>error</code> 事件结束）；<code>params.deepthink</code> 控制深度思考。</li>
-     * <li><strong>会话与身份</strong>：<code>communication.appId</code> 请填写业务应用标识，<code>communication.historyOwner</code> 支持 <code>CLIENT</code> 或 <code>GATEWAY</code>（仅当设置为 <code>GATEWAY</code> 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 <code>communication.requestId</code> 唯一，便于排查。</li>
+     * <li><strong>Direct access to the medical agent</strong>: <code>params.directAgent</code> is required. Valid values: <code>med_qa</code> for medical Q&amp;A, and <code>medical_report</code> for physical examination report interpretation (supports image and PDF input) for accounts with authorization.</li>
+     * <li><strong>Streaming and deep thinking</strong>: Set <code>params.responseStreaming</code> to <code>true</code> to enable Server-Sent Events (SSE) streaming responses (which end with a <code>complete</code> or <code>error</code> event). Use <code>params.deepthink</code> to control deep thinking.</li>
+     * <li><strong>Session and identity</strong>: Specify the business application ID in <code>communication.appId</code>. <code>communication.historyOwner</code> supports <code>CLIENT</code> or <code>GATEWAY</code>. The Qwen service stores historical session information only when it is set to <code>GATEWAY</code>. Ensure the <code>communication.requestId</code> is unique for each request to facilitate troubleshooting.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>向千问医疗 Agent 提问并获取回答</p>
+     * <p>Sends a query to the Qwen medical agent and retrieves the response.</p>
      * 
      * @param request MedicalAgentChatRequest
      * @param headers map
@@ -54,28 +54,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public MedicalAgentChatResponse medicalAgentChatWithOptions(MedicalAgentChatRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
-            body.put("appId", request.appId);
+        if (!com.aliyun.teautil.Common.isUnset(request.communication)) {
+            body.put("communication", request.communication);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.appScene)) {
-            body.put("appScene", request.appScene);
+        if (!com.aliyun.teautil.Common.isUnset(request.data)) {
+            body.put("data", request.data);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.historyOwner)) {
-            body.put("historyOwner", request.historyOwner);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.requestId)) {
-            body.put("requestId", request.requestId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
-            body.put("sessionId", request.sessionId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.userInfo)) {
-            body.put("userInfo", request.userInfo);
+        if (!com.aliyun.teautil.Common.isUnset(request.params)) {
+            body.put("params", request.params);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -98,20 +86,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。</li>
-     * <li>调用前需先通过 <code>QwenB2BMed / OpenService</code> 开通千问健康服务。</li>
+     * <li>This operation is designed for the Qwen health agent and supports medical and health Q&amp;A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.</li>
+     * <li>Before calling this operation, activate the Qwen health service through <code>QwenB2BMed / OpenService</code>.</li>
      * </ul>
-     * <h2>关键参数要点</h2>
+     * <h2>Key parameter guidelines</h2>
      * <ul>
-     * <li><strong>直达医疗 Agent</strong>：<code>params.directAgent</code> 必填，支持 <code>med_qa</code>（医疗问答）以及已授权账号下的 <code>medical_report</code>（体检报告解读，支持图片/PDF 输入）。</li>
-     * <li><strong>流式与深度思考</strong>：<code>params.responseStreaming</code> 设为 <code>true</code> 可开启 SSE 流式返回（以 <code>complete</code> / <code>error</code> 事件结束）；<code>params.deepthink</code> 控制深度思考。</li>
-     * <li><strong>会话与身份</strong>：<code>communication.appId</code> 请填写业务应用标识，<code>communication.historyOwner</code> 支持 <code>CLIENT</code> 或 <code>GATEWAY</code>（仅当设置为 <code>GATEWAY</code> 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 <code>communication.requestId</code> 唯一，便于排查。</li>
+     * <li><strong>Direct access to the medical agent</strong>: <code>params.directAgent</code> is required. Valid values: <code>med_qa</code> for medical Q&amp;A, and <code>medical_report</code> for physical examination report interpretation (supports image and PDF input) for accounts with authorization.</li>
+     * <li><strong>Streaming and deep thinking</strong>: Set <code>params.responseStreaming</code> to <code>true</code> to enable Server-Sent Events (SSE) streaming responses (which end with a <code>complete</code> or <code>error</code> event). Use <code>params.deepthink</code> to control deep thinking.</li>
+     * <li><strong>Session and identity</strong>: Specify the business application ID in <code>communication.appId</code>. <code>communication.historyOwner</code> supports <code>CLIENT</code> or <code>GATEWAY</code>. The Qwen service stores historical session information only when it is set to <code>GATEWAY</code>. Ensure the <code>communication.requestId</code> is unique for each request to facilitate troubleshooting.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>向千问医疗 Agent 提问并获取回答</p>
+     * <p>Sends a query to the Qwen medical agent and retrieves the response.</p>
      * 
      * @param request MedicalAgentChatRequest
      * @return MedicalAgentChatResponse
@@ -124,20 +112,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。</li>
-     * <li>调用前需先通过 <code>QwenB2BMed / OpenService</code> 开通千问健康服务。</li>
+     * <li>This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.</li>
+     * <li>Before you call this operation, you must activate the Qwen Health service by using <code>QwenB2BMed / OpenService</code>.</li>
      * </ul>
-     * <h2>关键参数要点</h2>
+     * <h2>Key parameter guidelines</h2>
      * <ul>
-     * <li><strong>模型选择</strong>：<code>params.modelName</code> 必填，请传入已授权的精确模型名（例如 <code>med_qwen4-vl-125</code>、<code>qwen3-vl-32-fec7xzpvec</code>），字段需严格使用小驼峰命名。</li>
-     * <li><strong>流式与多模态</strong>：<code>params.responseStreaming</code> 设为 <code>true</code> 可开启 SSE 流式返回（以 <code>complete</code> / <code>error</code> 事件结束）；<code>data.messages[].content</code> 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。</li>
-     * <li><strong>会话与身份</strong>：<code>communication.appId</code> 请填写业务应用标识，<code>communication.historyOwner</code> 支持 <code>CLIENT</code> 或 <code>GATEWAY</code>（仅当设置为 <code>GATEWAY</code> 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 <code>communication.requestId</code> 唯一，便于排查。</li>
+     * <li><strong>Model selection</strong>: <code>params.modelName</code> is required. Specify an authorized exact model name, such as <code>med_qwen4-vl-125</code> or <code>qwen3-vl-32-fec7xzpvec</code>. The field must strictly use lower camel case.</li>
+     * <li><strong>Streaming and multimodality</strong>: Set <code>params.responseStreaming</code> to <code>true</code> to enable Server-Sent Events (SSE) streaming responses, which end with a <code>complete</code> or <code>error</code> event. <code>data.messages[].content</code> supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.</li>
+     * <li><strong>Session and identity</strong>: Specify the business application ID in <code>communication.appId</code>. <code>communication.historyOwner</code> supports <code>CLIENT</code> or <code>GATEWAY</code>. The Qwen service stores historical session information only when this parameter is set to <code>GATEWAY</code>. We recommend that you ensure the <code>communication.requestId</code> of each request is unique to facilitate troubleshooting.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>指定医疗模型进行推理</p>
+     * <p>Performs inference by using a specified medical model.</p>
      * 
      * @param request MedicalModelInferenceRequest
      * @param headers map
@@ -147,28 +135,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public MedicalModelInferenceResponse medicalModelInferenceWithOptions(MedicalModelInferenceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.appId)) {
-            body.put("appId", request.appId);
+        if (!com.aliyun.teautil.Common.isUnset(request.communication)) {
+            body.put("communication", request.communication);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.appScene)) {
-            body.put("appScene", request.appScene);
+        if (!com.aliyun.teautil.Common.isUnset(request.data)) {
+            body.put("data", request.data);
         }
 
-        if (!com.aliyun.teautil.Common.isUnset(request.historyOwner)) {
-            body.put("historyOwner", request.historyOwner);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.requestId)) {
-            body.put("requestId", request.requestId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
-            body.put("sessionId", request.sessionId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.userInfo)) {
-            body.put("userInfo", request.userInfo);
+        if (!com.aliyun.teautil.Common.isUnset(request.params)) {
+            body.put("params", request.params);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -191,20 +167,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。</li>
-     * <li>调用前需先通过 <code>QwenB2BMed / OpenService</code> 开通千问健康服务。</li>
+     * <li>This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.</li>
+     * <li>Before you call this operation, you must activate the Qwen Health service by using <code>QwenB2BMed / OpenService</code>.</li>
      * </ul>
-     * <h2>关键参数要点</h2>
+     * <h2>Key parameter guidelines</h2>
      * <ul>
-     * <li><strong>模型选择</strong>：<code>params.modelName</code> 必填，请传入已授权的精确模型名（例如 <code>med_qwen4-vl-125</code>、<code>qwen3-vl-32-fec7xzpvec</code>），字段需严格使用小驼峰命名。</li>
-     * <li><strong>流式与多模态</strong>：<code>params.responseStreaming</code> 设为 <code>true</code> 可开启 SSE 流式返回（以 <code>complete</code> / <code>error</code> 事件结束）；<code>data.messages[].content</code> 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。</li>
-     * <li><strong>会话与身份</strong>：<code>communication.appId</code> 请填写业务应用标识，<code>communication.historyOwner</code> 支持 <code>CLIENT</code> 或 <code>GATEWAY</code>（仅当设置为 <code>GATEWAY</code> 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 <code>communication.requestId</code> 唯一，便于排查。</li>
+     * <li><strong>Model selection</strong>: <code>params.modelName</code> is required. Specify an authorized exact model name, such as <code>med_qwen4-vl-125</code> or <code>qwen3-vl-32-fec7xzpvec</code>. The field must strictly use lower camel case.</li>
+     * <li><strong>Streaming and multimodality</strong>: Set <code>params.responseStreaming</code> to <code>true</code> to enable Server-Sent Events (SSE) streaming responses, which end with a <code>complete</code> or <code>error</code> event. <code>data.messages[].content</code> supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.</li>
+     * <li><strong>Session and identity</strong>: Specify the business application ID in <code>communication.appId</code>. <code>communication.historyOwner</code> supports <code>CLIENT</code> or <code>GATEWAY</code>. The Qwen service stores historical session information only when this parameter is set to <code>GATEWAY</code>. We recommend that you ensure the <code>communication.requestId</code> of each request is unique to facilitate troubleshooting.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>指定医疗模型进行推理</p>
+     * <p>Performs inference by using a specified medical model.</p>
      * 
      * @param request MedicalModelInferenceRequest
      * @return MedicalModelInferenceResponse
@@ -217,22 +193,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>使用说明</h2>
+     * <h2>Usage notes</h2>
      * <ul>
-     * <li>本接口用于为当前阿里云主账号申请开通千问健康服务。</li>
-     * <li>仅需使用阿里云 OpenAPI 鉴权（<code>qwenb2bmed:OpenService</code>），支持阿里云主账号或 RAM 用户调用（<strong>不支持 STS 临时角色</strong>），无需额外业务凭据。</li>
-     * <li>发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 <code>{}</code>），无需传入业务参数；<strong>调用即提交开通申请</strong>。</li>
-     * <li>返回 <code>OPENING</code> 表示已受理，<code>ACTIVE</code> / <code>ALREADY_OPENED</code> 表示已开通。</li>
+     * <li>This operation submits an activation request for the Qwen Health service for the current Alibaba Cloud account.</li>
+     * <li>Only Alibaba Cloud OpenAPI authentication (<code>qwenb2bmed:OpenService</code>) is required. This operation can be called by an Alibaba Cloud account or a RAM user (<strong>STS temporary roles are not supported</strong>). No additional business credentials are required.</li>
+     * <li>Send an HTTPS POST request with an empty body (or only an empty JSON object <code>{}</code>). No business parameters are required. <strong>Calling this operation submits the activation request</strong>.</li>
+     * <li>A return value of <code>OPENING</code> indicates that the request is accepted. <code>ACTIVE</code> or <code>ALREADY_OPENED</code> indicates that the service is activated.</li>
      * </ul>
-     * <h2>常见业务错误</h2>
+     * <h2>Common business errors</h2>
      * <ul>
-     * <li><code>400 INVALID_REQUEST</code>：请保持请求正文留空或 <code>{}</code>，勿传多余字段。</li>
-     * <li><code>403 NANTIANMEN_ACCOUNT_UNVERIFIED</code>：请使用主账号或获授权 RAM 用户，勿使用 STS 临时角色。</li>
-     * <li><code>409 NANTIANMEN_ACCOUNT_ALREADY_BOUND</code> / <code>NANTIANMEN_ORDER_OWNERSHIP_CONFLICT</code>：当前账号或订单存在归属冲突，请提供请求号联系支持。</li>
+     * <li><code>400 INVALID_REQUEST</code>: Keep the request body empty or set it to <code>{}</code>. Do not pass extra fields.</li>
+     * <li><code>403 NANTIANMEN_ACCOUNT_UNVERIFIED</code>: Use an Alibaba Cloud account or an authorized RAM user. Do not use an STS temporary role.</li>
+     * <li><code>409 NANTIANMEN_ACCOUNT_ALREADY_BOUND</code> / <code>NANTIANMEN_ORDER_OWNERSHIP_CONFLICT</code>: An ownership conflict exists for the current account or order. Provide the request ID and contact support.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>为当前阿里云主账号申请开通千问健康服务。</p>
+     * <p>Submits an activation request for the Qwen Health service for the current Alibaba Cloud account.</p>
      * 
      * @param request OpenServiceRequest
      * @param headers map
@@ -260,22 +236,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>使用说明</h2>
+     * <h2>Usage notes</h2>
      * <ul>
-     * <li>本接口用于为当前阿里云主账号申请开通千问健康服务。</li>
-     * <li>仅需使用阿里云 OpenAPI 鉴权（<code>qwenb2bmed:OpenService</code>），支持阿里云主账号或 RAM 用户调用（<strong>不支持 STS 临时角色</strong>），无需额外业务凭据。</li>
-     * <li>发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 <code>{}</code>），无需传入业务参数；<strong>调用即提交开通申请</strong>。</li>
-     * <li>返回 <code>OPENING</code> 表示已受理，<code>ACTIVE</code> / <code>ALREADY_OPENED</code> 表示已开通。</li>
+     * <li>This operation submits an activation request for the Qwen Health service for the current Alibaba Cloud account.</li>
+     * <li>Only Alibaba Cloud OpenAPI authentication (<code>qwenb2bmed:OpenService</code>) is required. This operation can be called by an Alibaba Cloud account or a RAM user (<strong>STS temporary roles are not supported</strong>). No additional business credentials are required.</li>
+     * <li>Send an HTTPS POST request with an empty body (or only an empty JSON object <code>{}</code>). No business parameters are required. <strong>Calling this operation submits the activation request</strong>.</li>
+     * <li>A return value of <code>OPENING</code> indicates that the request is accepted. <code>ACTIVE</code> or <code>ALREADY_OPENED</code> indicates that the service is activated.</li>
      * </ul>
-     * <h2>常见业务错误</h2>
+     * <h2>Common business errors</h2>
      * <ul>
-     * <li><code>400 INVALID_REQUEST</code>：请保持请求正文留空或 <code>{}</code>，勿传多余字段。</li>
-     * <li><code>403 NANTIANMEN_ACCOUNT_UNVERIFIED</code>：请使用主账号或获授权 RAM 用户，勿使用 STS 临时角色。</li>
-     * <li><code>409 NANTIANMEN_ACCOUNT_ALREADY_BOUND</code> / <code>NANTIANMEN_ORDER_OWNERSHIP_CONFLICT</code>：当前账号或订单存在归属冲突，请提供请求号联系支持。</li>
+     * <li><code>400 INVALID_REQUEST</code>: Keep the request body empty or set it to <code>{}</code>. Do not pass extra fields.</li>
+     * <li><code>403 NANTIANMEN_ACCOUNT_UNVERIFIED</code>: Use an Alibaba Cloud account or an authorized RAM user. Do not use an STS temporary role.</li>
+     * <li><code>409 NANTIANMEN_ACCOUNT_ALREADY_BOUND</code> / <code>NANTIANMEN_ORDER_OWNERSHIP_CONFLICT</code>: An ownership conflict exists for the current account or order. Provide the request ID and contact support.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>为当前阿里云主账号申请开通千问健康服务。</p>
+     * <p>Submits an activation request for the Qwen Health service for the current Alibaba Cloud account.</p>
      * 
      * @param request OpenServiceRequest
      * @return OpenServiceResponse

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OpenServiceResponseBody extends TeaModel {
     /**
-     * <p>关联本次开通申请的订单 ID，存在时返回。</p>
+     * <p>The ID of the order associated with the activation request.</p>
      * 
      * <strong>example:</strong>
      * <p>2000000000000001</p>
@@ -14,7 +14,7 @@ public class OpenServiceResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>服务实例 ID</p>
+     * <p>The service instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>
@@ -23,7 +23,7 @@ public class OpenServiceResponseBody extends TeaModel {
     public String spInstanceId;
 
     /**
-     * <p>调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。</p>
+     * <p>The service activation status.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
