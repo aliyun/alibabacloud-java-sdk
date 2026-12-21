@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUserClawInstanceRequest extends TeaModel {
     /**
-     * <p>The instance ID used for exact match filtering. If you do not specify this parameter, all matched instances are returned.</p>
+     * <p>The instance ID for exact filtering. If you do not specify this parameter, all matched instances are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b</p>
@@ -14,7 +14,7 @@ public class ListUserClawInstanceRequest extends TeaModel {
     public String clawId;
 
     /**
-     * <p>The current page number. Default value: 1. Note: The server currently only echoes this value and does not actually paginate the list.</p>
+     * <p>The page number. Default value: 1. Note: The server currently only echoes this value and does not actually paginate the list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ListUserClawInstanceRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>A reserved parameter. The server does not use this parameter in the current version, and specifying it does not take effect.</p>
+     * <p>A reserved parameter. The current version of the server does not use this parameter. Specifying this parameter does not take effect.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -32,7 +32,7 @@ public class ListUserClawInstanceRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries per page. Default value: 20. Note: The server currently only echoes this value and does not actually paginate the list. All matched instances are returned.</p>
+     * <p>The number of entries to return on each page. Default value: 20. Note: The server currently only echoes this value and does not actually paginate the list. All matched instances are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

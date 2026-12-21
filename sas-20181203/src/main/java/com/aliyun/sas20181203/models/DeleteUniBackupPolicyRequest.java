@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteUniBackupPolicyRequest extends TeaModel {
     /**
-     * <p>The ID of the anti-ransomware policy.</p>
-     * <blockquote>
-     * <p> You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the IDs of anti-ransomware policies. You must specify at least one of the PolicyId parameter and the <strong>PolicyIds</strong> parameter.</p>
-     * </blockquote>
+     * <p>The ID of the database anti-ransomware backup policy. You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the value of this parameter. This parameter and the <strong>PolicyIds</strong> parameter cannot both be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -17,10 +14,7 @@ public class DeleteUniBackupPolicyRequest extends TeaModel {
     public Long policyId;
 
     /**
-     * <p>The IDs of anti-ransomware policies.</p>
-     * <blockquote>
-     * <p> You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the IDs of anti-ransomware policies. You must specify at least one of the <strong>PolicyId</strong> parameter and the PolicyIds parameter.</p>
-     * </blockquote>
+     * <p>The IDs of the database anti-ransomware backup policies. You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the value of this parameter. This parameter and the <strong>PolicyId</strong> parameter cannot both be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>123,124</p>

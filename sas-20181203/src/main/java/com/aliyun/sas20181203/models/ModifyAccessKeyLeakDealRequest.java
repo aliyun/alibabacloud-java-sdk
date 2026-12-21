@@ -17,13 +17,13 @@ public class ModifyAccessKeyLeakDealRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The list of AccessKey leak record IDs.</p>
+     * <p>The IDs of the AccessKey leak records.</p>
      */
     @NameInMap("IdList")
     public java.util.List<Long> idList;
 
     /**
-     * <p>The remarks for processing the AccessKey leak record.</p>
+     * <p>The remarks for handling the AccessKey leak record.</p>
      * 
      * <strong>example:</strong>
      * <p>disabled.</p>
@@ -32,11 +32,11 @@ public class ModifyAccessKeyLeakDealRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The method used to process the AccessKey leak information. Valid values:</p>
+     * <p>The method used to process AccessKey leak information. Valid values:</p>
      * <ul>
-     * <li><strong>manual</strong>: Manually processes the record.</li>
-     * <li><strong>disable</strong>: Disables the AccessKey.</li>
-     * <li><strong>add-whitelist</strong>: Adds the AccessKey to the whitelist.</li>
+     * <li><strong>manual</strong>: Manual processing.</li>
+     * <li><strong>disable</strong>: Disable.</li>
+     * <li><strong>add-whitelist</strong>: Add to the whitelist.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

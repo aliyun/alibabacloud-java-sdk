@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetVendorModulesPermissionRequest extends TeaModel {
     /**
-     * <p>The cloud vendor identifier. Required. The value is validated against the vendor enumeration in a case-insensitive manner. If the value is invalid, -101 (InvalidParameter) is returned. Valid values:</p>
+     * <p>The cloud provider identifier. Required. The value is validated against the provider enumeration in a case-insensitive manner. If the value is invalid, the error code -101 (InvalidParameter) is returned. Valid values:</p>
      * <ul>
      * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
      * <li><strong>OUT</strong>: Off-cloud</li>
@@ -39,21 +39,21 @@ public class GetVendorModulesPermissionRequest extends TeaModel {
      * <li><strong>SASE_EDR</strong>: SASE_EDR</li>
      * <li><strong>ACS</strong>: ACS</li>
      * <li><strong>VOLCENGINE</strong>: Volcengine</li>
-     * <li><strong>RDS_CUSTOM</strong>: RDS Custom</li>
+     * <li><strong>RDS_CUSTOM</strong>: Semi-managed RDS</li>
      * <li><strong>google</strong>: Google Cloud</li>
-     * <li><strong>StateCloud</strong>: China Telecom Cloud</li>
+     * <li><strong>StateCloud</strong>: e-Surfing Cloud</li>
      * <li><strong>BaiduCloud</strong>: Baidu AI Cloud</li>
      * <li><strong>UCloud</strong>: UCloud</li>
      * <li><strong>KingsoftCloud</strong>: Kingsoft Cloud</li>
      * <li><strong>OracleCloud</strong>: Oracle Cloud</li>
      * <li><strong>ALIYUN_ENS</strong>: Alibaba Cloud ENS</li>
      * <li><strong>Dify</strong>: Dify</li>
-     * <li><strong>Bailian</strong>: Model Studio</li>
+     * <li><strong>Bailian</strong>: Bailian</li>
      * <li><strong>PAIAgent</strong>: PAIAgent</li>
      * <li><strong>VolcanoCloud</strong>: VolcanoCloud</li>
      * <li><strong>OpenClaw</strong>: OpenClaw</li>
      * <li><strong>AgentRun</strong>: AgentRun
-     * Only vendors configured in the server-side permission configuration (for multi-cloud authorization scenarios) return permission data. For other valid values, Data is empty.</li>
+     * Permission data is returned only for providers configured in the server-side permission configuration for multi-cloud authorization scenarios. For other valid values, the Data parameter is empty.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -103,9 +103,6 @@ public class CreateBackupPolicyRequest extends TeaModel {
 
     /**
      * <p>Specifies the UUIDs of the servers to protect.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;

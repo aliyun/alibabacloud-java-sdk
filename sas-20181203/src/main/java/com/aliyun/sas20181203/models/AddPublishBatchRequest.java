@@ -27,8 +27,8 @@ public class AddPublishBatchRequest extends TeaModel {
     /**
      * <p>The asset selection dimension. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: machine instance</li>
-     * <li><strong>1</strong>: machine group</li>
+     * <li><strong>0</strong>: server instance</li>
+     * <li><strong>1</strong>: server group</li>
      * <li><strong>2</strong>: VPC-connected instance ID</li>
      * </ul>
      * 

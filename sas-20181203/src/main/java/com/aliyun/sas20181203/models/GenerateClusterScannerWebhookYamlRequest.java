@@ -7,7 +7,8 @@ public class GenerateClusterScannerWebhookYamlRequest extends TeaModel {
     /**
      * <p>The ID of the container cluster.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> API to obtain this parameter from the ClusterId field.</p>
+     * <p>You can invoke the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter from the ClusterId field.
+     * Note: This parameter only supports the ClusterId of container service ACK clusters. Self-managed Kubernetes clusters or clusters registered by using GenerateK8sAccessInfo are not supported by this operation. You can invoke the DescribeContainerServiceK8sClusters operation to query active ACK clusters.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,10 +19,10 @@ public class GenerateClusterScannerWebhookYamlRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Indicates whether the incremental scan switch is enabled. Values:</p>
+     * <p>Specifies whether incremental scanning is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Not enabled</li>
-     * <li><strong>1</strong>: Enabled</li>
+     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -18,9 +18,6 @@ public class CreateFileDetectUploadUrlRequest extends TeaModel {
      * <blockquote>
      * <p><strong>HashKeyList</strong> and <strong>HashKeyContextList</strong> cannot be empty at the same time.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>CreateFileDetectUploadUrl</p>
      */
     @NameInMap("HashKeyList")
     public java.util.List<String> hashKeyList;

@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class InstallHybridProxyRequest extends TeaModel {
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
+     * <p>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>proxy-test</p>
@@ -14,7 +15,8 @@ public class InstallHybridProxyRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The installation code.</p>
+     * <p>The client installation code.</p>
+     * <p>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Z9c8SA</p>
@@ -23,7 +25,8 @@ public class InstallHybridProxyRequest extends TeaModel {
     public String installCode;
 
     /**
-     * <p>The UUIDs of the proxy servers.</p>
+     * <p>The list of UUIDs for the proxy machines.</p>
+     * <p>This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.</p>
      */
     @NameInMap("YundunUuids")
     public java.util.List<String> yundunUuids;

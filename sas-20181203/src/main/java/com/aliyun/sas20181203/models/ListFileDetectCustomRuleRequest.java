@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFileDetectCustomRuleRequest extends TeaModel {
     /**
-     * <p>The current page number. Default value: 1.</p>
+     * <p>The page number. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -43,11 +43,11 @@ public class ListFileDetectCustomRuleRequest extends TeaModel {
     /**
      * <p>The risk level. Valid values:</p>
      * <ul>
-     * <li><p><strong>high</strong>: High-risk.</p>
+     * <li><p><strong>high</strong>: high risk</p>
      * </li>
-     * <li><p><strong>medium</strong>: Medium-risk.</p>
+     * <li><p><strong>medium</strong>: medium risk</p>
      * </li>
-     * <li><p><strong>low</strong>: Low-risk.</p>
+     * <li><p><strong>low</strong>: low risk</p>
      * </li>
      * </ul>
      * 
@@ -60,9 +60,9 @@ public class ListFileDetectCustomRuleRequest extends TeaModel {
     /**
      * <p>The product type for which the rule takes effect. Valid values:</p>
      * <ul>
-     * <li><strong>OSS</strong>: Object Storage Service (OSS) file detection.</li>
-     * <li><strong>NAS</strong>: File Storage NAS file detection.
-     * If this parameter is not specified, rules are not filtered by product.</li>
+     * <li><strong>OSS</strong>: Object Storage Service (OSS) file detection</li>
+     * <li><strong>NAS</strong>: File Storage NAS file detection
+     * If you do not specify this parameter, the rules are not filtered by product type.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -74,9 +74,9 @@ public class ListFileDetectCustomRuleRequest extends TeaModel {
     /**
      * <p>The enabling status. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: Disabled.</p>
+     * <li><p><strong>0</strong>: disabled</p>
      * </li>
-     * <li><p><strong>1</strong>: Enabled.</p>
+     * <li><p><strong>1</strong>: enabled</p>
      * </li>
      * </ul>
      * 

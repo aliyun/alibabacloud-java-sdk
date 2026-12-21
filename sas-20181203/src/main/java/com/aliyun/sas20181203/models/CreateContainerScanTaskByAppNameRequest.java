@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateContainerScanTaskByAppNameRequest extends TeaModel {
     /**
-     * <p>The container application names.</p>
+     * <p>The names of the container applications.</p>
      * 
      * <strong>example:</strong>
      * <p>app-centos-01</p>

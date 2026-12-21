@@ -42,7 +42,7 @@ public class UpdateUserClawResponseBody extends TeaModel {
 
     public static class UpdateUserClawResponseBodyData extends TeaModel {
         /**
-         * <p>The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal string without hyphens, formatted as a UUID.</p>
+         * <p>The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal UUID without hyphens.</p>
          * 
          * <strong>example:</strong>
          * <p>b7e2f9a4c1d84e6f9a0b3c5d7e8f1a2b</p>

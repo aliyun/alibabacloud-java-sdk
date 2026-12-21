@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetFileDetectReportRequest extends TeaModel {
     /**
-     * <p>The event ID that corresponds to the file to be detected.</p>
+     * <p>The ID of the event associated with the detected file. You must specify at least one of the EventId and FileHash parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>81****</p>
@@ -14,20 +14,21 @@ public class GetFileDetectReportRequest extends TeaModel {
     public Long eventId;
 
     /**
-     * <p>The field that you want to query. You can enter multiple fields and separate them with commas (,).</p>
+     * <p>The fields to query. You can specify multiple values separated by commas.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li><p><strong>ThreatTypes</strong>: the type of the threat intelligence event</p>
+     * <li><p><strong>ThreatTypes</strong>: the type of the threat intelligence event.</p>
      * </li>
-     * <li><p><strong>Intelligences</strong>: the threat intelligence event</p>
+     * <li><p><strong>Intelligences</strong>: the threat intelligence event.</p>
      * </li>
-     * <li><p><strong>ThreatLevel</strong>: the level of the threat intelligence event</p>
+     * <li><p><strong>ThreatLevel</strong>: the threat intelligence level.</p>
      * </li>
-     * <li><p><strong>Basic</strong>: the basic information about the report (the scan result)</p>
+     * <li><p><strong>Basic</strong>: the basic information of the report, such as the scan result.</p>
      * </li>
-     * <li><p><strong>Sandbox</strong>: the cloud sandbox check report</p>
+     * <li><p><strong>Sandbox</strong>: the detailed detection report of the cloud sandbox.</p>
      * </li>
      * </ul>
+     * <p>Note: The preceding values may not be accepted when SourceType is set to object_scan. Verify the available values by calling the operation without the Field parameter, or contact the product team to confirm the valid values.</p>
      * 
      * <strong>example:</strong>
      * <p>Basic,ThreatTypes,Intelligences,Sandbox</p>
@@ -36,7 +37,7 @@ public class GetFileDetectReportRequest extends TeaModel {
     public String field;
 
     /**
-     * <p>The hash value of the file to be detected.</p>
+     * <p>The hash value of the file to be detected. You must specify at least one of the EventId and FileHash parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>b63917332950e5d219d0737ffe31****</p>
@@ -45,12 +46,10 @@ public class GetFileDetectReportRequest extends TeaModel {
     public String fileHash;
 
     /**
-     * <p>The language of the content within the request and response. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,12 +59,10 @@ public class GetFileDetectReportRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The data source type. Valid values:</p>
+     * <p>The type of the data source. Valid values:</p>
      * <ul>
-     * <li><p><strong>machine</strong>: host alerts</p>
-     * </li>
-     * <li><p><strong>object_scan</strong>: file detection alerts</p>
-     * </li>
+     * <li><strong>machine</strong>: alerts for hosts.</li>
+     * <li><strong>object_scan</strong>: alerts for file detection.</li>
      * </ul>
      * 
      * <strong>example:</strong>

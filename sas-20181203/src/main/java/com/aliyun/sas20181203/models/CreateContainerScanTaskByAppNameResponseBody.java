@@ -59,7 +59,7 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
 
     public static class CreateContainerScanTaskByAppNameResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether you can continue to create scan tasks. Valid values:</p>
+         * <p>Specifies whether you can continue to create scan tasks. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: You can continue to create scan tasks.</li>
          * <li><strong>false</strong>: You cannot continue to create scan tasks.</li>
@@ -72,7 +72,7 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         public Boolean canCreate;
 
         /**
-         * <p>The timestamp when image information was collected. Unit: milliseconds.</p>
+         * <p>The timestamp when the image information was collected. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1644286364150</p>
@@ -81,7 +81,7 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         public Long collectTime;
 
         /**
-         * <p>The timestamp when the scan task started running. Unit: milliseconds.</p>
+         * <p>The timestamp when the scan task started to run. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1644286364150</p>
@@ -110,11 +110,11 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         /**
          * <p>The execution result of the scan task. Valid values:</p>
          * <ul>
-         * <li><strong>SUCCESS</strong>: The scan task was executed successfully.</li>
+         * <li><strong>SUCCESS</strong>: The scan task is executed successfully.</li>
          * <li><strong>TASK_NOT_SUPPORT_REGION</strong>: The image is in a region that does not support scanning.</li>
          * </ul>
          * <blockquote>
-         * <p>For the regions that support image security scanning, see the table of supported regions after the response parameters table in this topic.</p>
+         * <p>For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -126,10 +126,10 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         /**
          * <p>The status of the scan task. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: Initializing.</li>
-         * <li><strong>PRE_ANALYZER</strong>: Pre-analyzing.</li>
-         * <li><strong>SUCCESS</strong>: Succeeded.</li>
-         * <li><strong>FAIL</strong>: Failed.</li>
+         * <li><strong>INIT</strong>: Initializing</li>
+         * <li><strong>PRE_ANALYZER</strong>: Pre-analyzing</li>
+         * <li><strong>SUCCESS</strong>: Succeeded</li>
+         * <li><strong>FAIL</strong>: Failed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The total number of containers to scan.</p>
+         * <p>The total number of containers to be scanned.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

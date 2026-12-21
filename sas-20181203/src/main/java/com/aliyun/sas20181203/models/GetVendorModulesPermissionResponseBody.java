@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetVendorModulesPermissionResponseBody extends TeaModel {
     /**
-     * <p>The vendor module permission information object, which includes the vendor identifier (Vendor) and the module permission list (ModulePermissionInfoList). If the Vendor validation fails, an error is returned. If the server-side dynamic configuration is empty or does not contain an entry for the vendor, Data is empty.</p>
+     * <p>The provider module permission information object, which includes the provider identifier (Vendor) and the module permission list (ModulePermissionInfoList). If the Vendor validation fails, an error is returned. If the server-side dynamic configuration is empty or does not contain an entry for the provider, the Data parameter is empty.</p>
      */
     @NameInMap("Data")
     public GetVendorModulesPermissionResponseBodyData data;
@@ -56,7 +56,7 @@ public class GetVendorModulesPermissionResponseBody extends TeaModel {
 
     public static class GetVendorModulesPermissionResponseBodyDataModulePermissionInfoList extends TeaModel {
         /**
-         * <p>The permission module identifier. The full set of system module constants includes: HOST (servers), SIEM (threat detection and response), CSPM (cloud product configuration check), action_trial (log audit), AGENTLESS, AI_AGENT_PLATFORM, and K8S (Kubernetes read-only authorization). The actual set of returned modules is determined by the server-side dynamic configuration based on the vendor.</p>
+         * <p>The permission module identifier. The full set of system module constants includes HOST (host), SIEM (threat analysis and response), CSPM (cloud service configuration check), action_trial (log audit), AGENTLESS, AI_AGENT_PLATFORM, and K8S (Kubernetes read-only authorization). The actual set of returned modules is determined by the server-side dynamic configuration based on the provider.</p>
          * 
          * <strong>example:</strong>
          * <p>HOST</p>
@@ -65,7 +65,7 @@ public class GetVendorModulesPermissionResponseBody extends TeaModel {
         public String module;
 
         /**
-         * <p>The list of role names required to authorize the module (the IAM role names on the cloud vendor side). The values are derived from the server-side dynamic configuration and change as the backend configuration changes.</p>
+         * <p>The list of role names required to authorize the module, which are the IAM role names on the cloud provider side. The values are derived from the server-side dynamic configuration and change as the backend configuration changes.</p>
          */
         @NameInMap("RoleList")
         public java.util.List<String> roleList;
@@ -95,13 +95,13 @@ public class GetVendorModulesPermissionResponseBody extends TeaModel {
 
     public static class GetVendorModulesPermissionResponseBodyData extends TeaModel {
         /**
-         * <p>The module permission list. Each item represents a permission module for the vendor and includes the module identifier (Module) and the list of role names required to authorize the module (RoleList).</p>
+         * <p>The module permission list. Each item represents a permission module for the provider and includes the module identifier (Module) and the list of role names required to authorize the module (RoleList).</p>
          */
         @NameInMap("ModulePermissionInfoList")
         public java.util.List<GetVendorModulesPermissionResponseBodyDataModulePermissionInfoList> modulePermissionInfoList;
 
         /**
-         * <p>The cloud vendor identifier. It echoes the vendor of the matched permission configuration entry and is the same as the Vendor parameter in the request.</p>
+         * <p>The cloud provider identifier. It echoes the provider of the matched permission configuration entry and is consistent with the Vendor parameter in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>google</p>

@@ -17,6 +17,10 @@ public class OperateSuspiciousTargetConfigRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

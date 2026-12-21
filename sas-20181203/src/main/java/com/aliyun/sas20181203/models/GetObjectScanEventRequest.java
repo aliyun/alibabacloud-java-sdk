@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetObjectScanEventRequest extends TeaModel {
     /**
-     * <p>The ID of the alert event.</p>
+     * <p>The event ID.</p>
      * 
      * <strong>example:</strong>
      * <p>81****</p>
@@ -14,12 +14,10 @@ public class GetObjectScanEventRequest extends TeaModel {
     public String eventId;
 
     /**
-     * <p>The language of the content in the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>

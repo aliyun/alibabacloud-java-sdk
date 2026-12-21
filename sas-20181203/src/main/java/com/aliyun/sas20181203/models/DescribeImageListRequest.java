@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageListRequest extends TeaModel {
     /**
-     * <p>The page number of the current page. Pages start from 1. Default value: 1.</p>
+     * <p>The page number of the page to return. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeImageListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The name of the image repository. This parameter supports exact match filtering. If you do not specify this parameter, no filter is applied.</p>
+     * <p>The name of the image repository. Exact match filtering is applied. If you do not specify this parameter, no filter is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>opa-test</p>
@@ -34,8 +34,8 @@ public class DescribeImageListRequest extends TeaModel {
     /**
      * <p>The risk status of the image for exact match filtering. Valid values:</p>
      * <ul>
-     * <li><strong>YES</strong>: Risks exist.</li>
-     * <li><strong>NO</strong>: No risks exist.</li>
+     * <li><strong>YES</strong>: The image has risks.</li>
+     * <li><strong>NO</strong>: The image has no risks.</li>
      * </ul>
      * 
      * <strong>example:</strong>

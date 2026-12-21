@@ -49,6 +49,10 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
     @NameInMap("NoTargetAsOn")
     public Boolean noTargetAsOn;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -78,6 +78,10 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     @NameInMap("RegionIdKey")
     public String regionIdKey;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

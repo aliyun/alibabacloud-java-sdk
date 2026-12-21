@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeSasAssetStatisticsColumnRequest extends TeaModel {
     /**
-     * <pre><code>http(s)://[Endpoint]/?Action=DescribeSasAssetStatisticsColumn
-     * &amp;&lt;Common request parameters&gt;
-     * </code></pre>
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.</p>
      * 
      * <strong>example:</strong>
-     * <p>1.2.3.4</p>
+     * <p>1.2.XXX.XXX</p>
      */
     @NameInMap("SourceIp")
     public String sourceIp;

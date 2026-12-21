@@ -20,7 +20,7 @@ public class DescribeVulCheckTaskStatusDetailResponseBody extends TeaModel {
     public java.util.List<DescribeVulCheckTaskStatusDetailResponseBodyTaskStatuses> taskStatuses;
 
     /**
-     * <p>The total number of vulnerability subtasks for the server.</p>
+     * <p>The total number of vulnerability subtasks corresponding to the server.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class DescribeVulCheckTaskStatusDetailResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The check completion status. Valid values:</p>
+         * <p>The completion status of the check. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Unprocessed.</li>
          * <li><strong>1</strong>: Collecting.</li>
@@ -86,10 +86,10 @@ public class DescribeVulCheckTaskStatusDetailResponseBody extends TeaModel {
         /**
          * <p>The vulnerability type. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability</li>
-         * <li><strong>sys</strong>: Windows system vulnerability</li>
-         * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>sca</strong>: SCA vulnerability</li>
+         * <li><strong>cve</strong>: Linux software vulnerability.</li>
+         * <li><strong>sys</strong>: Windows system vulnerability.</li>
+         * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+         * <li><strong>sca</strong>: SCA vulnerability.</li>
          * </ul>
          * 
          * <strong>example:</strong>

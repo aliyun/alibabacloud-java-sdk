@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ExportCspmAiReportRequest extends TeaModel {
     /**
-     * <p><strong>Specifies whether to forcibly re-export.</strong> Default value: <code>false</code>.</p>
+     * <p>Specifies whether to forcibly re-export the report. Default value: <code>false</code>.</p>
      */
     @NameInMap("Force")
     public Boolean force;
 
     /**
-     * <p><strong>The idempotency key.</strong></p>
+     * <p>The idempotency key.</p>
      * 
      * <strong>example:</strong>
      * <p>export-rpt-202605190001-001</p>
@@ -20,7 +20,7 @@ public class ExportCspmAiReportRequest extends TeaModel {
     public String idempotentKey;
 
     /**
-     * <p><strong>The CSPM AI report task ID.</strong></p>
+     * <p>The task ID of the CSPM AI report.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

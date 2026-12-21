@@ -40,6 +40,10 @@ public class UpdateStrictEventNameRequest extends TeaModel {
     @NameInMap("Operator")
     public String operator;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

@@ -4,6 +4,10 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class UpdateCommonSwitchConfigRequest extends TeaModel {
+    /**
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

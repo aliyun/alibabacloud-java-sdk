@@ -55,7 +55,7 @@ public class SubmitCspmAiReportRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The report name. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_&lt;13-digit millisecond timestamp&gt; format.</p>
+     * <p>The name of the report. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_&lt;13-digit millisecond timestamp&gt; format.</p>
      * 
      * <strong>example:</strong>
      * <p>CSPM AI intelligent report</p>
@@ -82,7 +82,7 @@ public class SubmitCspmAiReportRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative values:</p>
+     * <p>The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative valid values:</p>
      * <ul>
      * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
      * <li><strong>TENCENT</strong>: Tencent Cloud</li>

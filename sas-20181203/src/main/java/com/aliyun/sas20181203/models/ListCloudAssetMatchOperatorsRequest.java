@@ -17,6 +17,10 @@ public class ListCloudAssetMatchOperatorsRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

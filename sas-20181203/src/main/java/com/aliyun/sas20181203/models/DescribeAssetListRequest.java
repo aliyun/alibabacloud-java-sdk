@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAssetListRequest extends TeaModel {
     /**
-     * <p>The page number of the current page. Pages start from 1. Default value: 1.</p>
+     * <p>The page number of the current page. Pages start from page 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeAssetListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The advanced filter conditions. The value is a JSON string. Supported keys: <strong>assetType</strong> (the machine_type encoding of the asset type, multiple values separated by commas), <strong>tag</strong> (the tag ID, multiple values separated by commas), <strong>safeStatus</strong> (healthCheck for baseline risks, vul for vulnerabilities, or suspicious for alerts, used to filter risky assets), <strong>region</strong> (the region, multiple values separated by commas), <strong>clientStatus</strong> (online, offline, or pause, multiple values separated by commas), <strong>groupId</strong> (the group ID, multiple values separated by commas), <strong>os</strong> (linux or windows, multiple values separated by commas), <strong>remark</strong> (fuzzy match for public or private IP addresses or instance names), <strong>status</strong> (the running status of the instance, such as Running), and <strong>importentAssetName</strong> (the enumeration constant name for importance: IMPORTANTASSETCODE, GENERALASSETCODE, or TESTASSETCODE).</p>
+     * <p>The advanced filter conditions. The value is a JSON string. Supported keys: <strong>assetType</strong> (the asset type, which is the machine_type code. Separate multiple values with commas), <strong>tag</strong> (the tag ID. Separate multiple values with commas), <strong>safeStatus</strong> (healthCheck=baseline/vul=vulnerability/suspicious=alert. Filters risky assets), <strong>region</strong> (the region. Separate multiple values with commas), <strong>clientStatus</strong> (online/offline/pause. Separate multiple values with commas), <strong>groupId</strong> (the group ID. Separate multiple values with commas), <strong>os</strong> (linux/windows. Separate multiple values with commas), <strong>remark</strong> (the public IP, private IP, or instance name for fuzzy match), <strong>status</strong> (the running status of the instance, such as Running), and <strong>importentAssetName</strong> (the importance enumeration constant name: IMPORTANTASSETCODE, GENERALASSETCODE, or TESTASSETCODE).</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;assetType&quot;:&quot;0&quot;,&quot;clientStatus&quot;:&quot;online&quot;}</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryPreCheckDatabaseRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the server database backup client.</p>
+     * <p>The unique identifier of the database backup client on the server.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -18,12 +18,12 @@ public class QueryPreCheckDatabaseRequest extends TeaModel {
     public String instanceUuid;
 
     /**
-     * <p>The ID of the database pre-check task.</p>
+     * <p>The ID of the database precheck task.</p>
      * <blockquote>
      * <p>You can call the <a href="~~StartPreCheckDatabase~~">StartPreCheckDatabase</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.</p>
-     * <p>Call DescribeUniBackupDatabase to obtain the InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required by this operation.</p>
+     * <p>Call DescribeUniBackupDatabase to obtain InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.</p>
      * 
      * <strong>example:</strong>
      * <p>t-000bc9nqwxsbyvod****</p>

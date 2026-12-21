@@ -7,7 +7,7 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
     /**
      * <p>The name of the proxy cluster. You can view the name in the Security Center console.</p>
      * <blockquote>
-     * <p><strong>ProxyUuid</strong> and <strong>ClusterName</strong> cannot be left empty at the same time. If neither is provided, the API returns an HTTP 400 error with the error code -101.</p>
+     * <p><strong>ProxyUuid</strong> and <strong>ClusterName</strong> cannot be empty at the same time. If neither is provided, the API returns an HTTP 400 error with the error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The page number of the current page returned in a paging query.</p>
+     * <p>The page number of the current page returned during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +26,7 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
      * <p>The UUID of the proxy node.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeHybridProxyList~~">DescribeHybridProxyList</a> operation to obtain this parameter from the ProxyList[].ProxyUuid field in the response.
-     * <strong>ProxyUuid</strong> and <strong>ClusterName</strong> cannot be left empty at the same time. If neither is provided, the API returns an HTTP 400 error with the error code -101.</p>
+     * <strong>ProxyUuid</strong> and <strong>ClusterName</strong> cannot be empty at the same time. If neither is provided, the API returns an HTTP 400 error with the error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The unique key of the Security Center client. You can obtain the UUID of the Security Center client installed on a server by querying the asset.</p>
+     * <p>The unique key of the Security Center client. You can query the asset to obtain the UUID of the Security Center client installed on the server.</p>
      * 
      * <strong>example:</strong>
      * <p>80d2f7d6-31a9-4d7f-8ff4-7ecc42f89ca****</p>

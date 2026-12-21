@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeContainerServiceK8sClusterKritisStatusResponseBody extends TeaModel {
     /**
-     * <p>The Kritis status information of the Container Service for Kubernetes cluster.</p>
+     * <p>The Kritis status information of the ACK cluster.</p>
      */
     @NameInMap("KritisStatus")
     public DescribeContainerServiceK8sClusterKritisStatusResponseBodyKritisStatus kritisStatus;

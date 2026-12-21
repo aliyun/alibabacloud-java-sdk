@@ -11,7 +11,7 @@ public class DescribeAssetListResponseBody extends TeaModel {
     public java.util.List<DescribeAssetListResponseBodyAssetList> assetList;
 
     /**
-     * <p>The page number of the current page. Pages start from 1.</p>
+     * <p>The page number of the current page. Pages start from page 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeAssetListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of assets that meet the filter conditions.</p>
+     * <p>The total number of assets that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -93,22 +93,22 @@ public class DescribeAssetListResponseBody extends TeaModel {
 
     public static class DescribeAssetListResponseBodyAssetList extends TeaModel {
         /**
-         * <p>The encoding of the asset type, which is the machine_type encoding in character string format. Valid values:</p>
+         * <p>The encoding of the asset type, which is the machine_type encoding in string format. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: ECS cloud server</li>
+         * <li><strong>0</strong>: ECS server</li>
          * <li><strong>1</strong>: SLB load balancing</li>
          * <li><strong>2</strong>: NAT gateway</li>
          * <li><strong>3</strong>: ApsaraDB RDS instance</li>
          * <li><strong>4</strong>: ApsaraDB for MongoDB instance</li>
          * <li><strong>5</strong>: ApsaraDB for Redis instance</li>
-         * <li><strong>6</strong>: container image</li>
-         * <li><strong>7</strong>: container</li>
+         * <li><strong>6</strong>: Container image</li>
+         * <li><strong>7</strong>: Container</li>
          * <li><strong>8</strong>: ACK cluster</li>
          * <li><strong>9</strong>: VPC</li>
          * <li><strong>11</strong>: ActionTrail</li>
-         * <li><strong>12</strong>: Alibaba Cloud CDN</li>
+         * <li><strong>12</strong>: CDN</li>
          * <li><strong>13</strong>: SSL Certificates Service</li>
-         * <li><strong>14</strong>: Apsara DevOps</li>
+         * <li><strong>14</strong>: Yunxiao</li>
          * <li><strong>15</strong>: RAM</li>
          * <li><strong>16</strong>: Anti-DDoS</li>
          * <li><strong>17</strong>: WAF</li>
@@ -128,10 +128,10 @@ public class DescribeAssetListResponseBody extends TeaModel {
         public String assetType;
 
         /**
-         * <p>The status of the agent. Valid values:</p>
+         * <p>The status of the client (agent). Valid values:</p>
          * <ul>
-         * <li><strong>online</strong>: The agent is online and protected.</li>
-         * <li><strong>offline</strong>: The agent is offline and unprotected.</li>
+         * <li><strong>online</strong>: The client is online and protected.</li>
+         * <li><strong>offline</strong>: The client is offline and unprotected.</li>
          * <li><strong>pause</strong>: Protection is paused.</li>
          * </ul>
          * 
@@ -169,7 +169,7 @@ public class DescribeAssetListResponseBody extends TeaModel {
         public String intranetIp;
 
         /**
-         * <p>The IP address of the asset. The IP address can be a public or private IP address based on the IP address type.</p>
+         * <p>The IP address of the asset. The IP address is a public or private IP address based on the IP address type.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>
@@ -200,7 +200,7 @@ public class DescribeAssetListResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The name of the region. The name is rendered in the language specified by the Lang parameter.</p>
+         * <p>The name of the region. The name is rendered based on the language specified by the Lang parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>China (Hangzhou)</p>

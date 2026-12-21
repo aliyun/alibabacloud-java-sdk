@@ -49,6 +49,10 @@ public class ListOperationCheckRequest extends TeaModel {
     @NameInMap("OperationTaskInstances")
     public java.util.List<ListOperationCheckRequestOperationTaskInstances> operationTaskInstances;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

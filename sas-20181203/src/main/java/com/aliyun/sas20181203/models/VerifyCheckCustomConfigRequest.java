@@ -31,6 +31,10 @@ public class VerifyCheckCustomConfigRequest extends TeaModel {
     @NameInMap("RepairConfigs")
     public java.util.List<VerifyCheckCustomConfigRequestRepairConfigs> repairConfigs;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

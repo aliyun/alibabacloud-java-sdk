@@ -17,7 +17,7 @@ public class GetCheckAiAnalysisRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The list of analysis types. If this parameter is not specified or is empty, all types are returned.</p>
+     * <p>The list of analysis types. If this parameter is not specified or is left empty, all types are returned.</p>
      */
     @NameInMap("Types")
     public java.util.List<String> types;

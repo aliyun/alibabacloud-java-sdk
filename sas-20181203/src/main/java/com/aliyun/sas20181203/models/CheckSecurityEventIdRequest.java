@@ -9,9 +9,6 @@ public class CheckSecurityEventIdRequest extends TeaModel {
      * <blockquote>
      * <p>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to retrieve this parameter.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;1234567&quot;,&quot;98765432&quot;]</p>
      */
     @NameInMap("SecurityEventIds")
     public java.util.List<String> securityEventIds;

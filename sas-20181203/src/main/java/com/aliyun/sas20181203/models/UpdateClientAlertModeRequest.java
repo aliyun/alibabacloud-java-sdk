@@ -17,6 +17,10 @@ public class UpdateClientAlertModeRequest extends TeaModel {
     @NameInMap("Mode")
     public String mode;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1766185894104675</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

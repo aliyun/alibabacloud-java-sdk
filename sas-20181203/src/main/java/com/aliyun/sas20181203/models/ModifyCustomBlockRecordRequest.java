@@ -15,7 +15,7 @@ public class ModifyCustomBlockRecordRequest extends TeaModel {
     public String blockIp;
 
     /**
-     * <p>The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:</p>
+     * <p>The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:</p>
      * <ul>
      * <li><strong>in</strong>: Inbound.</li>
      * <li><strong>out</strong>: Outbound.</li>

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DataEndpointsValue extends TeaModel {
     /**
+     * <p>The shared public network access endpoint domain name, which is used to call the service API of the management center over the Internet.</p>
+     * 
      * <strong>example:</strong>
      * <p>tds.cn-hangzhou.aliyuncs.com</p>
      */
@@ -12,6 +14,8 @@ public class DataEndpointsValue extends TeaModel {
     public String shareEndpoint;
 
     /**
+     * <p>The VPC internal network access endpoint domain name, which is used to call the service API of the management center from the VPC internal network. This endpoint is paired with the ShareEndpoint.</p>
+     * 
      * <strong>example:</strong>
      * <p>vpc-endpoint.example.com</p>
      */
