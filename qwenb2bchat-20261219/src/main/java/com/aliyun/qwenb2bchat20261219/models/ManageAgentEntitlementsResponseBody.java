@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ManageAgentEntitlementsResponseBody extends TeaModel {
     /**
-     * <p>当前权益版本，NONE 表示没有当前版本。</p>
+     * <p>The current entitlement edition. A value of NONE indicates that no current edition is available.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
     public String edition;
 
     /**
-     * <p>当前权益是否可用。</p>
+     * <p>Indicates whether the current entitlement is available.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,13 +25,13 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
     public Boolean effective;
 
     /**
-     * <p>失败时返回错误码、说明和请求关联号。</p>
+     * <p>The error details returned when the request fails, including the error code, error message, and request ID.</p>
      */
     @NameInMap("error")
     public ManageAgentEntitlementsResponseBodyError error;
 
     /**
-     * <p>当前权益状态。</p>
+     * <p>The current entitlement status.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,7 +79,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
 
     public static class ManageAgentEntitlementsResponseBodyError extends TeaModel {
         /**
-         * <p>可供程序识别的错误码。</p>
+         * <p>The error code that can be identified by programs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -89,7 +89,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>可读的错误说明。</p>
+         * <p>The human-readable error message.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class ManageAgentEntitlementsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>用于排查的请求关联号。</p>
+         * <p>The request ID used for troubleshooting.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

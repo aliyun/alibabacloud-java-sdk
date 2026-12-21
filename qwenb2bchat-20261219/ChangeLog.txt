@@ -1,3 +1,10 @@
+2026-12-21 Version: 2.0.0
+- Update API Chat: add request parameters body.
+- Update API Chat: delete request parameters communication.
+- Update API Chat: delete request parameters data.
+- Update API Chat: delete request parameters params.
+
+
 2026-12-19 Version: 1.0.1
 - Generated java 2026-12-19 for QwenB2BChat.
 

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OpenServiceResponseBody extends TeaModel {
     /**
-     * <p>网关拒绝或处理失败时返回。成功响应没有此对象；平台在抵达业务网关前产生的错误遵循 OpenAPI 公共错误结构。</p>
+     * <p>The details of a non-2xx error response. This field is mutually exclusive with the status, orderId, and spInstanceId fields in a normal response.</p>
      */
     @NameInMap("error")
     public OpenServiceResponseBodyError error;
 
     /**
-     * <p>OPENING 或 ACTIVE 时返回的订单号；其他状态省略，无默认值。</p>
+     * <p>The order ID returned when the status is OPENING or ACTIVE. This field is omitted for other statuses and has no default value.</p>
      * 
      * <strong>example:</strong>
      * <p>2000000000000001</p>
@@ -20,7 +20,7 @@ public class OpenServiceResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>ACTIVE 时返回的 SP 实例 ID；其他状态省略，无默认值。</p>
+     * <p>The ID of the service instance.</p>
      * 
      * <strong>example:</strong>
      * <p>sp-example-001</p>
@@ -29,7 +29,7 @@ public class OpenServiceResponseBody extends TeaModel {
     public String spInstanceId;
 
     /**
-     * <p>调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。</p>
+     * <p>The service activation status.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -77,7 +77,7 @@ public class OpenServiceResponseBody extends TeaModel {
 
     public static class OpenServiceResponseBodyError extends TeaModel {
         /**
-         * <p>错误码列表见接口说明。请求校验、鉴权、授权、配额及开通处理错误都使用此位置。</p>
+         * <p>The error code that can be recognized by programs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class OpenServiceResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>对应错误的可读说明，不应依赖固定文案判断。开通处理错误可能返回 service activation failed。</p>
+         * <p>The error message.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class OpenServiceResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>服务生成的请求关联号，用于排查本次调用。</p>
+         * <p>The request ID of the current call.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
