@@ -14,7 +14,7 @@ public class ListAlertMetricGroupsRequest extends TeaModel {
     public String alertMetricGroupId;
 
     /**
-     * <p>Filters alert metric groups by the prefix of the group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.</p>
+     * <p>Filters the results by the prefix of the alert metric group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>group-</p>
@@ -41,7 +41,7 @@ public class ListAlertMetricGroupsRequest extends TeaModel {
     public Boolean includeDetails;
 
     /**
-     * <p>Specifies the display language for the alert metric group content. If <code>en</code> is specified, the English version of the group content is queried. The value <code>en</code> is case-insensitive.</p>
+     * <p>Specifies the display language for the alert metric group content. If you specify <code>en</code>, the English version of the group content is queried. The value <code>en</code> is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>

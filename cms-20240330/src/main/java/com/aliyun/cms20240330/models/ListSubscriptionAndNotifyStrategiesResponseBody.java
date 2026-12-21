@@ -14,7 +14,7 @@ public class ListSubscriptionAndNotifyStrategiesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token used to query the next page. To query the next page, pass this value as the <code>nextToken</code> parameter in the next request. If an empty string is returned, no more pages are available.</p>
+     * <p>The pagination token used to query the next page. To query the next page, pass this value as the nextToken parameter in the next request. If an empty string is returned, no more pages are available.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJwIjoyLCJzIjoyMH0</p>

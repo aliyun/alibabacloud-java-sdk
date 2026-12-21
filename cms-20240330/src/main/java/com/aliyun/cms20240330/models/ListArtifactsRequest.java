@@ -24,7 +24,7 @@ public class ListArtifactsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to query the next page. Use the nextToken value from the previous response.</p>
+     * <p>The token used to query the next page. Use the <code>nextToken</code> value from the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>agents/1234567890123456/de-report-demo/home/starops/missions/mission-report-demo/artifacts/summary.md</p>

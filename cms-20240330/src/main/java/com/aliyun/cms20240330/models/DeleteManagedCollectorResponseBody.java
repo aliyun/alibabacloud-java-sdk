@@ -14,7 +14,7 @@ public class DeleteManagedCollectorResponseBody extends TeaModel {
     public String collectorId;
 
     /**
-     * <p>The unique ID of the request, used to locate server-side requests and troubleshoot issues.</p>
+     * <p>The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -23,7 +23,7 @@ public class DeleteManagedCollectorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.</p>
+     * <p>The revision number of the instance, which indicates the instance change revision accepted by the control plane. When you update the instance, pass the current value obtained from the query to expectedVersion.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,16 +32,7 @@ public class DeleteManagedCollectorResponseBody extends TeaModel {
     public Long revision;
 
     /**
-     * <p>Instance status of the instance. Valid values:</p>
-     * <ul>
-     * <li>Creating: The instance is being created.</li>
-     * <li>Running: The instance is running.</li>
-     * <li>Updating: The instance is being updated.</li>
-     * <li>Failed: The instance failed.</li>
-     * <li>Deleting: The instance is being deleted.</li>
-     * <li>Deleted: The instance is deleted.
-     * Instance status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</li>
-     * </ul>
+     * <p>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after the operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>Deleting</p>

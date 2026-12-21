@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataPipelinesRequest extends TeaModel {
     /**
-     * <p>The maximum number of results per page.</p>
+     * <p>The maximum number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListDataPipelinesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next page token.</p>
+     * <p>The token for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjEwfQ==</p>

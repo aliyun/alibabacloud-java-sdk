@@ -8,13 +8,13 @@ public class QueryEntityPortraitResponseBody extends TeaModel {
      * <p>The evidence.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;text&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;timestamp&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;entities&quot;:[&quot;nodepool&quot;]}]</p>
+     * <p>[{&quot;id&quot;:&quot;mem_01&quot;,&quot;text&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;,&quot;factType&quot;:&quot;world&quot;,&quot;timestamp&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;tags&quot;:[&quot;infrastructure&quot;],&quot;entities&quot;:[&quot;nodepool&quot;]}]</p>
      */
     @NameInMap("items")
     public java.util.List<QueryEntityPortraitResponseBodyItems> items;
 
     /**
-     * <p>The raw evidence chunks. This field is empty if need_raw_evidence is set to false.</p>
+     * <p>The raw evidence chunks. This field is empty if needRawEvidence is set to false.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -26,7 +26,7 @@ public class QueryEntityPortraitResponseBody extends TeaModel {
      * <p>The source facts corresponding to the evidence.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;mem_01&quot;:{&quot;text&quot;:&quot;节点池使用按量付费弹性节点。&quot;}}</p>
+     * <p>{&quot;mem_01&quot;:{&quot;text&quot;:&quot;The node pool uses pay-as-you-go elastic nodes.&quot;}}</p>
      */
     @NameInMap("sourceFacts")
     public java.util.Map<String, ?> sourceFacts;
@@ -127,7 +127,7 @@ public class QueryEntityPortraitResponseBody extends TeaModel {
         public String text;
 
         /**
-         * <p>The fact timestamp. This value is null if the evidence has no timestamp.</p>
+         * <p>The fact time in ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the evidence has no time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>

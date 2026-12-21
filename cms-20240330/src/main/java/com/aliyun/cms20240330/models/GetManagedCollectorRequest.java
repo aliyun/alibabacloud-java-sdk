@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetManagedCollectorRequest extends TeaModel {
     /**
-     * <p>Specifies whether to return the effective native YAML. If you set this parameter to true, collector.configYaml is returned. Default value: false, which indicates that the configuration body is not returned.</p>
+     * <p>Specifies whether to return the effective native YAML configuration. If set to true, the collector.configYaml field is returned. Default value: false, which indicates that the configuration body is not returned.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

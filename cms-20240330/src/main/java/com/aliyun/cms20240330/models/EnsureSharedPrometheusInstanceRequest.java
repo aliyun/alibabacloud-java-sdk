@@ -5,12 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnsureSharedPrometheusInstanceRequest extends TeaModel {
     /**
-     * <p>The language of the returned information. Valid values:</p>
-     * <ul>
-     * <li>zh: Chinese.</li>
-     * <li>en: English.
-     * Default value: zh.</li>
-     * </ul>
+     * <p>The language of the returned information. Valid values: zh for Chinese and en for English. Default value: zh.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -19,7 +14,7 @@ public class EnsureSharedPrometheusInstanceRequest extends TeaModel {
     public String aliyunLang;
 
     /**
-     * <p>The share scope. Currently, only Workspace is supported, which indicates the shared Prometheus instance for the workspace in the requested region. Workspaces in the same region share the same instance, and no additional instances are created. Policy and Environment are not currently supported.</p>
+     * <p>The sharing scope. Currently, only Workspace is supported, which indicates that the workspace shares a Prometheus instance in the requested region. Regions within the same workspace share the same instance, and no additional instances are created. Policy and Environment are not currently supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

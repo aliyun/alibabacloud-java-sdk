@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateManagedCollectorResponseBody extends TeaModel {
     /**
-     * <p>The instance identity of the managed Collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
+     * <p>The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
      * 
      * <strong>example:</strong>
      * <p>mc-0123456789abcdef0123456789abcdef</p>
@@ -14,7 +14,7 @@ public class CreateManagedCollectorResponseBody extends TeaModel {
     public String collectorId;
 
     /**
-     * <p>The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.</p>
+     * <p>The unique identifier of the request. It is used to locate server-side requests and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -23,7 +23,7 @@ public class CreateManagedCollectorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The revision number of the instance, which indicates the instance change revision accepted by the control plane. When you update the instance, pass the current value obtained from the query operation to expectedVersion.</p>
+     * <p>The revision number of the instance, which indicates the instance change revision accepted by the control plane. When updating, pass the current value obtained from the query to expectedVersion.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class CreateManagedCollectorResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.</p>
+     * <p>The control plane dry run result. It is returned only for dry run requests and does not start the Collector.</p>
      */
     @NameInMap("validation")
     public CreateManagedCollectorResponseBodyValidation validation;
@@ -93,7 +93,7 @@ public class CreateManagedCollectorResponseBody extends TeaModel {
 
     public static class CreateManagedCollectorResponseBodyValidation extends TeaModel {
         /**
-         * <p>Indicates whether this change involves listener adjustments for the private network receiver protocols. Valid values:</p>
+         * <p>Indicates whether the current change involves listener adjustments for the private network receiving protocols. Valid values:</p>
          * <ul>
          * <li>true: Adjustment is required.</li>
          * <li>false: Adjustment is not required.</li>
@@ -106,7 +106,7 @@ public class CreateManagedCollectorResponseBody extends TeaModel {
         public Boolean listenersChange;
 
         /**
-         * <p>Indicates whether this change involves workload replacement. Valid values:</p>
+         * <p>Indicates whether the current change involves workload replacement. Valid values:</p>
          * <ul>
          * <li>true: Replacement is required.</li>
          * <li>false: Replacement is not required.</li>
@@ -119,7 +119,7 @@ public class CreateManagedCollectorResponseBody extends TeaModel {
         public Boolean podReplacement;
 
         /**
-         * <p>Indicates whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open source version is run.</p>
+         * <p>Indicates whether the current control plane dry run is successful. A value of true indicates that the validation is successful. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open-source version runs.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

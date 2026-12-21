@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReflectEntityPortraitRequest extends TeaModel {
     /**
-     * <p>Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.</p>
+     * <p>Specifies the cognitive dimension for inference. Only one dimension can be specified. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
      * 
      * <strong>example:</strong>
      * <p>infrastructure</p>
@@ -27,13 +27,13 @@ public class ReflectEntityPortraitRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>What is the auto scaling policy for the node pool in this cluster?</p>
+     * <p>What is the auto scaling policy for the node pool of this cluster?</p>
      */
     @NameInMap("question")
     public String question;
 
     /**
-     * <p>The required JSON Schema for the answer.</p>
+     * <p>The JSON Schema that the answer is required to conform to.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;summary&quot;:{&quot;type&quot;:&quot;string&quot;}}}</p>

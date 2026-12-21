@@ -512,7 +512,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
 
     public static class GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends TeaModel {
         /**
-         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.</p>
+         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>target-license-key</p>
@@ -530,7 +530,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.</p>
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -1326,7 +1326,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
 
     public static class GetDataPipelineResponseBodyPipelineProcessorsConfigTarget extends TeaModel {
         /**
-         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.</p>
+         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>target-license-key</p>
@@ -1344,7 +1344,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.</p>
+         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -1450,7 +1450,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public java.util.List<GetDataPipelineResponseBodyPipelineProcessorsConfigRules> rules;
 
         /**
-         * <p>The effective scope of the pipeline processing.</p>
+         * <p>The effective scope of pipeline processing.</p>
          */
         @NameInMap("scope")
         public GetDataPipelineResponseBodyPipelineProcessorsConfigScope scope;
@@ -1858,7 +1858,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
 
     public static class GetDataPipelineResponseBodyPipeline extends TeaModel {
         /**
-         * <p>The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.</p>
+         * <p>The creation time in UTC format compliant with ISO 8601, such as 2026-08-10T05:00:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
@@ -1922,7 +1922,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String signalType;
 
         /**
-         * <p>The output destinations.</p>
+         * <p>The output destination.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("sinks")
@@ -1955,7 +1955,7 @@ public class GetDataPipelineResponseBody extends TeaModel {
         public String statusMessage;
 
         /**
-         * <p>The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.</p>
+         * <p>The update time in UTC format compliant with ISO 8601, such as 2026-08-10T05:10:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateManagedCollectorRequest extends TeaModel {
     /**
-     * <p>The idempotency token, which is required for create and update requests that are not dry runs. The token must be 1 to 64 printable ASCII characters in length. Use the original value when you retry the same request, and use a new value for different configuration changes.</p>
+     * <p>The idempotency token. It is required for create and update requests that are not dry runs. The length is 1 to 64 printable ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.</p>
      * 
      * <strong>example:</strong>
      * <p>collector-create-20261210-001</p>
@@ -14,7 +14,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When you switch versions, submit the complete configYaml that matches the target version at the same time.</p>
+     * <p>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.</p>
      * 
      * <strong>example:</strong>
      * <p>0.165.0</p>
@@ -23,7 +23,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public String collectorVersion;
 
     /**
-     * <p>The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</p>
+     * <p>The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</p>
      * 
      * <strong>example:</strong>
      * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
@@ -32,7 +32,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public String configYaml;
 
     /**
-     * <p>Specifies whether to perform only a control plane dry run. If you set this parameter to true, only the dry run result is returned, and no instance is created or updated. If you set this parameter to false, the actual changes are processed. Default value: false.</p>
+     * <p>Specifies whether to perform a control plane dry run only. A value of true returns only the dry run results without creating or updating the instance. A value of false accepts the actual changes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,7 +41,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. The update request is rejected if the revision does not match.</p>
+     * <p>The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. If the revision does not match, the current update is not accepted.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public Long expectedVersion;
 
     /**
-     * <p>The set of enabled OTLP receiver protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
+     * <p>The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;grpc&quot;, &quot;http&quot;]</p>
@@ -59,7 +59,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public java.util.List<String> protocols;
 
     /**
-     * <p>Specifies whether to restore the previous running configuration. If you set this parameter to true, do not submit new values for collectorVersion, configYaml, protocols, or tlsSecretRef at the same time. Default value: false.</p>
+     * <p>Specifies whether to restore the previous running configuration. If set to true, do not submit it together with new values for collectorVersion, configYaml, protocols, or tlsSecretRef. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -68,7 +68,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public Boolean restorePrevious;
 
     /**
-     * <p>The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.</p>
+     * <p>The configurations or results of delivering Collector self-monitoring logs and metrics to the customer&quot;s Simple Log Service (SLS) project.</p>
      */
     @NameInMap("telemetry")
     public UpdateManagedCollectorRequestTelemetry telemetry;
@@ -183,7 +183,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
         public String project;
 
         /**
-         * <p>The region ID of the destination SLS project for self-monitoring. This value must be consistent with the actual region of the specified project.</p>
+         * <p>The region ID of the destination SLS project for self-monitoring. It must be consistent with the actual region of the specified project.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>

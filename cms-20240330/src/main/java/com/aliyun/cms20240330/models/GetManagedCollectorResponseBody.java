@@ -60,7 +60,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public java.util.Map<String, Long> ports;
 
         /**
-         * <p>The server name used by the client to verify the TLS certificate of the receiver. It is used in conjunction with the private access address.</p>
+         * <p>The server name used by the client to validate the receiver TLS certificate. It is used in conjunction with the private access address.</p>
          * 
          * <strong>example:</strong>
          * <p>collector.example.com</p>
@@ -101,7 +101,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
 
     public static class GetManagedCollectorResponseBodyCollectorLastChange extends TeaModel {
         /**
-         * <p>The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.</p>
+         * <p>The reason for the result or the desensitized diagnostic information. This parameter can be empty if there is no diagnostic reason.</p>
          * 
          * <strong>example:</strong>
          * <p>ConfigurationRestored</p>
@@ -160,7 +160,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
 
     public static class GetManagedCollectorResponseBodyCollectorNetwork extends TeaModel {
         /**
-         * <p>The enabled OTLP receiving protocols, which can include grpc and http, corresponding to ports 4317 and 4318 respectively.</p>
+         * <p>The enabled OTLP receiving protocols. The collection can include grpc and http, which correspond to ports 4317 and 4318 respectively.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;grpc&quot;, &quot;http&quot;]</p>
@@ -169,7 +169,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public java.util.List<String> protocols;
 
         /**
-         * <p>The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.</p>
+         * <p>The resource specifications for running the collector. Currently, standard is supported. If omitted, the platform standard specifications are used.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>
@@ -279,7 +279,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String deliveryStatus;
 
         /**
-         * <p>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.</p>
+         * <p>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-10T02:00:00Z</p>
@@ -288,7 +288,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String lastDeliveredAt;
 
         /**
-         * <p>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</p>
+         * <p>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>WaitingForLogSample</p>
@@ -297,7 +297,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String reason;
 
         /**
-         * <p>The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.</p>
+         * <p>The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.</p>
          * 
          * <strong>example:</strong>
          * <p>managed-collector-logs-0123456789abcdef</p>
@@ -355,7 +355,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String deliveryStatus;
 
         /**
-         * <p>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.</p>
+         * <p>The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-10T02:00:00Z</p>
@@ -364,7 +364,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String lastDeliveredAt;
 
         /**
-         * <p>The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.</p>
+         * <p>The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>WaitingForLogSample</p>
@@ -373,7 +373,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String reason;
 
         /**
-         * <p>The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.</p>
+         * <p>The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.</p>
          * 
          * <strong>example:</strong>
          * <p>managed-collector-logs-0123456789abcdef</p>
@@ -437,7 +437,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public GetManagedCollectorResponseBodyCollectorTelemetryLogs logs;
 
         /**
-         * <p>The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring monitoring metrics.</p>
+         * <p>The target storage, status, success time, and diagnostic reason for self-monitoring metrics delivery.</p>
          */
         @NameInMap("metrics")
         public GetManagedCollectorResponseBodyCollectorTelemetryMetrics metrics;
@@ -452,7 +452,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The region ID of the target Simple Log Service project for self-monitoring. It must be the same as the actual region of the specified project.</p>
+         * <p>The region ID of the target Simple Log Service project for self-monitoring. The region ID must be the same as the actual region of the specified project.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -614,7 +614,7 @@ public class GetManagedCollectorResponseBody extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The name of the workspace. The workspace must exist under the current account and in the requested region. For the default workspace, use default.</p>
+         * <p>The name of the workspace. The workspace must exist in the current account and the requested region. Set this parameter to default to use the default workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

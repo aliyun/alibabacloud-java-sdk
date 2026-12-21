@@ -202,7 +202,7 @@ public class CreateDataPipelineRequest extends TeaModel {
 
     public static class CreateDataPipelineRequestOutputsProcessorsConfigRules extends TeaModel {
         /**
-         * <p>The length of the prefix to retain.</p>
+         * <p>The length of the retained prefix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -211,7 +211,7 @@ public class CreateDataPipelineRequest extends TeaModel {
         public Integer keepPrefix;
 
         /**
-         * <p>The length of the suffix to retain.</p>
+         * <p>The length of the retained suffix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -588,7 +588,7 @@ public class CreateDataPipelineRequest extends TeaModel {
 
     public static class CreateDataPipelineRequestOutputsProcessorsConfigTarget extends TeaModel {
         /**
-         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * <p>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>target-license-key</p>
@@ -606,7 +606,7 @@ public class CreateDataPipelineRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * <p>The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -893,7 +893,7 @@ public class CreateDataPipelineRequest extends TeaModel {
 
     public static class CreateDataPipelineRequestOutputs extends TeaModel {
         /**
-         * <p>The name of the output.</p>
+         * <p>The output name.</p>
          * 
          * <strong>example:</strong>
          * <p>checkout_route</p>
@@ -1016,7 +1016,7 @@ public class CreateDataPipelineRequest extends TeaModel {
 
     public static class CreateDataPipelineRequestProcessorsConfigRules extends TeaModel {
         /**
-         * <p>The length of the prefix to retain.</p>
+         * <p>The length of the retained prefix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1025,7 +1025,7 @@ public class CreateDataPipelineRequest extends TeaModel {
         public Integer keepPrefix;
 
         /**
-         * <p>The length of the suffix to retain.</p>
+         * <p>The length of the retained suffix.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1402,7 +1402,7 @@ public class CreateDataPipelineRequest extends TeaModel {
 
     public static class CreateDataPipelineRequestProcessorsConfigTarget extends TeaModel {
         /**
-         * <p>The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * <p>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>target-license-key</p>
@@ -1420,7 +1420,7 @@ public class CreateDataPipelineRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * <p>The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>

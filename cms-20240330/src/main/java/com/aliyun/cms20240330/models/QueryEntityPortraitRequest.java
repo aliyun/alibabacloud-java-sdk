@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryEntityPortraitRequest extends TeaModel {
     /**
-     * <p>Specifies the cognitive dimension to restrict the search. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
+     * <p>Restricts retrieval to a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</p>
      * 
      * <strong>example:</strong>
      * <p>infrastructure</p>
@@ -32,7 +32,7 @@ public class QueryEntityPortraitRequest extends TeaModel {
     public Boolean needRawEvidence;
 
     /**
-     * <p>Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, only time-based sorting and weighting are applied.</p>
+     * <p>Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, results are only weighted by time sorting.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,11 +41,11 @@ public class QueryEntityPortraitRequest extends TeaModel {
     public Boolean strictTimeFilter;
 
     /**
-     * <p>The observed anomaly or issue to verify.</p>
+     * <p>The observed anomaly or issue to investigate.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Pods remain in the Pending state after the node pool scales out</p>
+     * <p>Pods remain in the Pending state after the node pool is elastically scaled out</p>
      */
     @NameInMap("symptom")
     public String symptom;

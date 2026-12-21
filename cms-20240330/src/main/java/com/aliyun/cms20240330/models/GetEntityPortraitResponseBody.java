@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEntityPortraitResponseBody extends TeaModel {
     /**
-     * <p>The entity identifier.</p>
+     * <p>The entity ID.</p>
      * 
      * <strong>example:</strong>
      * <p>c1a2b3c4d5e6f7890</p>
@@ -23,7 +23,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
     public String entityType;
 
     /**
-     * <p>The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.</p>
+     * <p>The profile sections grouped by cognitive dimension. Each section includes the architecture source text, extraction progress, and summary context. Inspection source text is not included here and can be obtained by querying evidence or reasoning.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;dimension&quot;:&quot;infrastructure&quot;,&quot;name&quot;:&quot;基础设施与运行底座&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;context&quot;:&quot;节点池使用按量付费弹性节点。&quot;,&quot;sourceDocuments&quot;:[{&quot;docSlug&quot;:&quot;vpc-plan&quot;,&quot;title&quot;:&quot;生产集群 VPC 规划&quot;,&quot;source&quot;:&quot;gitops&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;}],&quot;extractionStatus&quot;:&quot;ready&quot;,&quot;structuredOutput&quot;:{&quot;nodePool&quot;:&quot;spot&quot;},&quot;isStale&quot;:false,&quot;refreshPaused&quot;:false,&quot;lastRefreshedAt&quot;:&quot;2026-12-01T06:00:00Z&quot;,&quot;unconsolidatedUpdates&quot;:[]}]</p>
@@ -79,7 +79,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
 
     public static class GetEntityPortraitResponseBodySectionsSourceDocuments extends TeaModel {
         /**
-         * <p>The original architecture text at the time of writing.</p>
+         * <p>The original text of the architecture document at the time of writing.</p>
          * 
          * <strong>example:</strong>
          * <p>The node pool uses pay-as-you-go elastic nodes</p>
@@ -97,7 +97,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String docSlug;
 
         /**
-         * <p>The source of the architecture document. This is null if no source is provided.</p>
+         * <p>The source of the architecture document. If no source is provided, this parameter is null.</p>
          * 
          * <strong>example:</strong>
          * <p>gitops</p>
@@ -109,7 +109,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The title of the architecture document. This is null if no title is provided.</p>
+         * <p>The title of the architecture document. If no title is provided, this parameter is null.</p>
          * 
          * <strong>example:</strong>
          * <p>Production cluster VPC planning</p>
@@ -161,7 +161,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
 
     public static class GetEntityPortraitResponseBodySections extends TeaModel {
         /**
-         * <p>The profile content, which is the same text as the context.</p>
+         * <p>The main profile text, which is identical to the context.</p>
          * 
          * <strong>example:</strong>
          * <p>The node pool uses pay-as-you-go elastic nodes</p>
@@ -170,7 +170,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The profile context after extraction and summarization. This is an empty string if the summary has not been generated.</p>
+         * <p>The profile context after summary extraction. If the summary has not been generated, this parameter is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>The node pool uses pay-as-you-go elastic nodes</p>
@@ -179,7 +179,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String context;
 
         /**
-         * <p>The dimension identifier.</p>
+         * <p>The dimension ID.</p>
          * 
          * <strong>example:</strong>
          * <p>infrastructure</p>
@@ -188,14 +188,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String dimension;
 
         /**
-         * <p>The extraction progress. Valid values:</p>
-         * <ul>
-         * <li>none: No original architecture text is available.</li>
-         * <li>pending: The original text is saved, but fact extraction is not complete.</li>
-         * <li>extracting: Facts are extracted, but the summary is not up to date.</li>
-         * <li>ready: The summary is up to date.</li>
-         * <li>failed: The most recent summary refresh failed.</li>
-         * </ul>
+         * <p>The extraction progress. Valid values: none (no architecture source text is available), pending (the source text is saved but fact extraction is incomplete), extracting (facts are extracted but the summary is not up to date), ready (the summary is up to date), and failed (the most recent summary refresh failed).</p>
          * 
          * <strong>example:</strong>
          * <p>ready</p>
@@ -204,7 +197,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String extractionStatus;
 
         /**
-         * <p>The fact types read for this dimension.</p>
+         * <p>The types of facts read for this dimension.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;observation&quot;]</p>
@@ -213,7 +206,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public java.util.List<String> factTypes;
 
         /**
-         * <p>Specifies whether the profile is stale.</p>
+         * <p>Indicates whether the profile is stale.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -222,7 +215,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public Boolean isStale;
 
         /**
-         * <p>The memory watermark read by the profile. This is null if the profile has not been refreshed.</p>
+         * <p>The memory watermark read by the profile. If the profile has not been refreshed, this parameter is null.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T11:51:00Z</p>
@@ -234,7 +227,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String lastMemorySeenAt;
 
         /**
-         * <p>The time of the last refresh. This is null if the profile has not been refreshed.</p>
+         * <p>The time of the most recent refresh. If the profile has not been refreshed, this parameter is null.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T06:00:00Z</p>
@@ -255,7 +248,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the profile refresh is paused.</p>
+         * <p>Indicates whether the profile refresh is paused.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -264,7 +257,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public Boolean refreshPaused;
 
         /**
-         * <p>The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.</p>
+         * <p>The architecture source documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;docSlug&quot;:&quot;vpc-plan&quot;,&quot;title&quot;:&quot;生产集群 VPC 规划&quot;,&quot;source&quot;:&quot;gitops&quot;,&quot;content&quot;:&quot;节点池使用按量付费弹性节点。&quot;}]</p>
@@ -273,7 +266,7 @@ public class GetEntityPortraitResponseBody extends TeaModel {
         public java.util.List<GetEntityPortraitResponseBodySectionsSourceDocuments> sourceDocuments;
 
         /**
-         * <p>The structured output. This is null if no structured results are available.</p>
+         * <p>The structured output. If no structured result is available, this parameter is null.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;nodePool&quot;:&quot;spot&quot;}</p>

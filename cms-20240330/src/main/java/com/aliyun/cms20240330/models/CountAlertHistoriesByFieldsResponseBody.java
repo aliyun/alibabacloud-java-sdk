@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CountAlertHistoriesByFieldsResponseBody extends TeaModel {
     /**
-     * <p>The aggregation data. The key is the name of the field used for grouping.</p>
+     * <p>The key is the name of the field used for grouping.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;workspace&quot;:{&quot;test2&quot;:15}}</p>

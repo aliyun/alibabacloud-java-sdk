@@ -309,7 +309,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeConditionsField field;
 
         /**
-         * <p>The match type.</p>
+         * <p>The matching method.</p>
          * 
          * <strong>example:</strong>
          * <p>EXACT</p>
@@ -356,7 +356,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricName extends TeaModel {
         /**
-         * <p>The match type.</p>
+         * <p>The matching method.</p>
          * 
          * <strong>example:</strong>
          * <p>EXACT</p>
@@ -398,7 +398,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeServiceName extends TeaModel {
         /**
-         * <p>The match type.</p>
+         * <p>The matching method.</p>
          * 
          * <strong>example:</strong>
          * <p>EXACT</p>
@@ -443,7 +443,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public java.util.List<UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeConditions> conditions;
 
         /**
-         * <p>The scope of the metric name.</p>
+         * <p>The scope of metric names.</p>
          */
         @NameInMap("metricName")
         public UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricName metricName;
@@ -512,7 +512,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget extends TeaModel {
         /**
-         * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * <p>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>target-license-key</p>
@@ -521,7 +521,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String licenseKey;
 
         /**
-         * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+         * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -530,7 +530,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * <p>The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -636,7 +636,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public java.util.List<UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules> rules;
 
         /**
-         * <p>The effective scope of the pipeline processing processor.</p>
+         * <p>The effective scope of pipeline processing.</p>
          */
         @NameInMap("scope")
         public UpdateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope scope;
@@ -1123,7 +1123,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeConditionsField field;
 
         /**
-         * <p>The match type.</p>
+         * <p>The matching method.</p>
          * 
          * <strong>example:</strong>
          * <p>EXACT</p>
@@ -1170,7 +1170,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName extends TeaModel {
         /**
-         * <p>The match type.</p>
+         * <p>The matching method.</p>
          * 
          * <strong>example:</strong>
          * <p>EXACT</p>
@@ -1212,7 +1212,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeServiceName extends TeaModel {
         /**
-         * <p>The match type.</p>
+         * <p>The matching method.</p>
          * 
          * <strong>example:</strong>
          * <p>EXACT</p>
@@ -1257,7 +1257,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public java.util.List<UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeConditions> conditions;
 
         /**
-         * <p>The scope of the metric name.</p>
+         * <p>The scope of metric names.</p>
          */
         @NameInMap("metricName")
         public UpdateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName metricName;
@@ -1326,7 +1326,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipelineProcessorsConfigTarget extends TeaModel {
         /**
-         * <p>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</p>
+         * <p>The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>target-license-key</p>
@@ -1335,7 +1335,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String licenseKey;
 
         /**
-         * <p>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</p>
+         * <p>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -1344,7 +1344,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</p>
+         * <p>The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -1772,7 +1772,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String runMode;
 
         /**
-         * <p>The read start point.</p>
+         * <p>The start position.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1858,7 +1858,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
 
     public static class UpdateDataPipelineResponseBodyPipeline extends TeaModel {
         /**
-         * <p>The creation time in UTC format based on the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.</p>
+         * <p>The creation time in UTC in ISO 8601 format, such as 2026-08-10T05:00:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
@@ -1922,7 +1922,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String signalType;
 
         /**
-         * <p>The output destination.</p>
+         * <p>The output destinations.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("sinks")
@@ -1955,7 +1955,7 @@ public class UpdateDataPipelineResponseBody extends TeaModel {
         public String statusMessage;
 
         /**
-         * <p>The update time in UTC format based on the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.</p>
+         * <p>The update time in UTC in ISO 8601 format, such as 2026-08-10T05:10:00Z.</p>
          * <p>This parameter is required.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateManagedCollectorResponseBody extends TeaModel {
     /**
-     * <p>The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
+     * <p>The managed Collector instance identity. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.</p>
      * 
      * <strong>example:</strong>
      * <p>mc-0123456789abcdef0123456789abcdef</p>
@@ -14,7 +14,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
     public String collectorId;
 
     /**
-     * <p>The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -23,7 +23,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The instance revision number, which indicates the instance change revision accepted by the control plane. Pass the current value obtained from a query to expectedVersion when you update the instance.</p>
+     * <p>The instance revision number, which indicates the instance change revision accepted by the control plane. When updating, pass the current value obtained from the query to expectedVersion.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
     public Long revision;
 
     /**
-     * <p>Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
+     * <p>The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>Updating</p>
@@ -41,7 +41,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.</p>
+     * <p>The control plane dry run results. This is returned only for dry run requests and does not start the Collector.</p>
      */
     @NameInMap("validation")
     public UpdateManagedCollectorResponseBodyValidation validation;
@@ -93,10 +93,10 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
 
     public static class UpdateManagedCollectorResponseBodyValidation extends TeaModel {
         /**
-         * <p>Specifies whether this change involves listener adjustments for the private network receiver protocols. Valid values:</p>
+         * <p>Specifies whether the current change involves listener adjustments for the private network receiving protocols. Valid values:</p>
          * <ul>
-         * <li>true: Adjustment is required.</li>
-         * <li>false: Adjustment is not required.</li>
+         * <li>true: Required.</li>
+         * <li>false: Not required.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,10 +106,10 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         public Boolean listenersChange;
 
         /**
-         * <p>Specifies whether this change involves workload replacement. Valid values:</p>
+         * <p>Specifies whether the current change involves workload replacement. Valid values:</p>
          * <ul>
-         * <li>true: Replacement is required.</li>
-         * <li>false: Replacement is not required.</li>
+         * <li>true: Required.</li>
+         * <li>false: Not required.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class UpdateManagedCollectorResponseBody extends TeaModel {
         public Boolean podReplacement;
 
         /**
-         * <p>Specifies whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector or replace the configuration compatibility verification after the target open-source version runs.</p>
+         * <p>Specifies whether the current control plane dry run is passed. A value of true indicates that the validation is passed. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open-source version is running.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

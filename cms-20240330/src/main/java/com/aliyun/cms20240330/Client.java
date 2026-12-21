@@ -322,7 +322,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Counts the number of alert history records grouped by field values.</p>
+     * <p>Counts the number of alert history records grouped by specified field values.</p>
      * 
      * @param tmpReq CountAlertHistoriesByFieldsRequest
      * @param headers map
@@ -430,7 +430,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Counts the number of alert history records grouped by field values.</p>
+     * <p>Counts the number of alert history records grouped by specified field values.</p>
      * 
      * @param request CountAlertHistoriesByFieldsRequest
      * @return CountAlertHistoriesByFieldsResponse
@@ -732,6 +732,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.createAlertActionWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation creates an event integration.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an integration.</p>
+     * 
+     * @param request CreateAlertEventIntegrationPolicyRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAlertEventIntegrationPolicyResponse
+     */
+    public CreateAlertEventIntegrationPolicyResponse createAlertEventIntegrationPolicyWithOptions(CreateAlertEventIntegrationPolicyRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(request.body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAlertEventIntegrationPolicy"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertEventIntegrationPolicies"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAlertEventIntegrationPolicyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation creates an event integration.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an integration.</p>
+     * 
+     * @param request CreateAlertEventIntegrationPolicyRequest
+     * @return CreateAlertEventIntegrationPolicyResponse
+     */
+    public CreateAlertEventIntegrationPolicyResponse createAlertEventIntegrationPolicy(CreateAlertEventIntegrationPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createAlertEventIntegrationPolicyWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3670,10 +3724,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a data pipeline from a specified workspace.</p>
+     * <p>Deletes a data pipeline in a specified workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a DataPipeline.</p>
+     * <p>Deletes a data pipeline.</p>
      * 
      * @param request DeleteDataPipelineRequest
      * @param headers map
@@ -3701,10 +3755,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a data pipeline from a specified workspace.</p>
+     * <p>Deletes a data pipeline in a specified workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a DataPipeline.</p>
+     * <p>Deletes a data pipeline.</p>
      * 
      * @param request DeleteDataPipelineRequest
      * @return DeleteDataPipelineResponse
@@ -3893,10 +3947,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an architecture document from the entity portrait.</p>
+     * <p>Deletes an architecture document from the entity profile.</p>
      * 
      * @param request DeleteEntityPortraitRequest
      * @param headers map
@@ -3924,10 +3978,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</p>
+     * <p>Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an architecture document from the entity portrait.</p>
+     * <p>Deletes an architecture document from the entity profile.</p>
      * 
      * @param request DeleteEntityPortraitRequest
      * @return DeleteEntityPortraitResponse
@@ -4081,10 +4135,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</p>
      * 
      * @param request DeleteManagedCollectorRequest
      * @param headers map
@@ -4112,10 +4166,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.</p>
      * 
      * @param request DeleteManagedCollectorRequest
      * @return DeleteManagedCollectorResponse
@@ -4561,7 +4615,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the RUM symbol files.</p>
+     * <p>Deletes RUM symbol files.</p>
      * 
      * @param request DeleteRumSymbolFilesRequest
      * @param headers map
@@ -4603,7 +4657,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the RUM symbol files.</p>
+     * <p>Deletes RUM symbol files.</p>
      * 
      * @param request DeleteRumSymbolFilesRequest
      * @return DeleteRumSymbolFilesResponse
@@ -6881,10 +6935,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
+     * <p>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the profile of an entity.</p>
+     * <p>Retrieves the cognitive profile of an entity.</p>
      * 
      * @param request GetEntityPortraitRequest
      * @param headers map
@@ -6918,10 +6972,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
+     * <p>Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the profile of an entity.</p>
+     * <p>Retrieves the cognitive profile of an entity.</p>
      * 
      * @param request GetEntityPortraitRequest
      * @return GetEntityPortraitResponse
@@ -6934,10 +6988,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the fact graph of an entity profile.</p>
+     * <p>Retrieves the fact graph for an entity portrait.</p>
      * 
      * @param request GetEntityPortraitGraphRequest
      * @param headers map
@@ -6983,10 +7037,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
+     * <p>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the fact graph of an entity profile.</p>
+     * <p>Retrieves the fact graph for an entity portrait.</p>
      * 
      * @param request GetEntityPortraitGraphRequest
      * @return GetEntityPortraitGraphResponse
@@ -6999,7 +7053,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</p>
+     * <p>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the status of an entity portrait.</p>
@@ -7030,7 +7084,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</p>
+     * <p>Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the status of an entity portrait.</p>
@@ -7355,10 +7409,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</p>
      * 
      * @param request GetManagedCollectorRequest
      * @param headers map
@@ -7392,10 +7446,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.</p>
      * 
      * @param request GetManagedCollectorRequest
      * @return GetManagedCollectorResponse
@@ -9241,7 +9295,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the alert metric groups of CloudMonitor 2.0.</p>
+     * <p>Queries the alert metric groups in CloudMonitor 2.0.</p>
      * 
      * @param request ListAlertMetricGroupsRequest
      * @param headers map
@@ -9299,7 +9353,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the alert metric groups of CloudMonitor 2.0.</p>
+     * <p>Queries the alert metric groups in CloudMonitor 2.0.</p>
      * 
      * @param request ListAlertMetricGroupsRequest
      * @return ListAlertMetricGroupsResponse
@@ -9312,7 +9366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the alert metrics for CloudMonitor 2.0.</p>
+     * <p>Queries the list of alert metrics for CloudMonitor 2.0.</p>
      * 
      * @param request ListAlertMetricsRequest
      * @param headers map
@@ -9366,7 +9420,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the alert metrics for CloudMonitor 2.0.</p>
+     * <p>Queries the list of alert metrics for CloudMonitor 2.0.</p>
      * 
      * @param request ListAlertMetricsRequest
      * @return ListAlertMetricsResponse
@@ -10005,7 +10059,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries data pipelines in a specified workspace by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of DataPipelines.</p>
+     * <p>Queries the list of data pipelines.</p>
      * 
      * @param request ListDataPipelinesRequest
      * @param headers map
@@ -10046,7 +10100,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries data pipelines in a specified workspace by using paging.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of DataPipelines.</p>
+     * <p>Queries the list of data pipelines.</p>
      * 
      * @param request ListDataPipelinesRequest
      * @return ListDataPipelinesResponse
@@ -10944,6 +10998,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Retrieves the resource information of the access center policy.</p>
+     * 
+     * @param tmpReq ListIntegrationPolicyResourcesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListIntegrationPolicyResourcesResponse
+     */
+    public ListIntegrationPolicyResourcesResponse listIntegrationPolicyResourcesWithOptions(String policyId, ListIntegrationPolicyResourcesRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListIntegrationPolicyResourcesShrinkRequest request = new ListIntegrationPolicyResourcesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.labelSelectors)) {
+            request.labelSelectorsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.labelSelectors, "labelSelectors", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.kind)) {
+            query.put("kind", request.kind);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.labelSelectorsShrink)) {
+            query.put("labelSelectors", request.labelSelectorsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespace)) {
+            query.put("namespace", request.namespace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListIntegrationPolicyResources"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/integration-policies/" + com.aliyun.openapiutil.Client.getEncodeParam(policyId) + "/resources"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListIntegrationPolicyResourcesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the resource information of the access center policy.</p>
+     * 
+     * @param request ListIntegrationPolicyResourcesRequest
+     * @return ListIntegrationPolicyResourcesResponse
+     */
+    public ListIntegrationPolicyResourcesResponse listIntegrationPolicyResources(String policyId, ListIntegrationPolicyResourcesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listIntegrationPolicyResourcesWithOptions(policyId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Retrieves the ServiceMonitor information of an Integration Center policy.</p>
      * 
      * @param request ListIntegrationPolicyServiceMonitorsRequest
@@ -11147,10 +11262,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * <p>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * <p>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</p>
      * 
      * @param request ListManagedCollectorRuntimeVersionsRequest
      * @param headers map
@@ -11188,10 +11303,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * <p>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * <p>Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.</p>
      * 
      * @param request ListManagedCollectorRuntimeVersionsRequest
      * @return ListManagedCollectorRuntimeVersionsResponse
@@ -11204,10 +11319,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * <p>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</p>
+     * <p>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</p>
      * 
      * @param request ListManagedCollectorsRequest
      * @param headers map
@@ -11257,10 +11372,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * <p>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</p>
+     * <p>Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.</p>
      * 
      * @param request ListManagedCollectorsRequest
      * @return ListManagedCollectorsResponse
@@ -12547,7 +12662,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</p>
+     * <p>Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</p>
      * 
      * @param tmpReq ListWorkspaceAddonReleasesRequest
      * @param headers map
@@ -12602,7 +12717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</p>
+     * <p>Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.</p>
      * 
      * @param request ListWorkspaceAddonReleasesRequest
      * @return ListWorkspaceAddonReleasesResponse
@@ -12800,7 +12915,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</p>
+     * <p>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</p>
      * 
      * <b>summary</b> : 
      * <p>Previews a data pipeline.</p>
@@ -12869,7 +12984,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.</p>
+     * <p>Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.</p>
      * 
      * <b>summary</b> : 
      * <p>Previews a data pipeline.</p>
@@ -13088,7 +13203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries evidence for an entity profile.</p>
@@ -13145,7 +13260,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.</p>
+     * <p>Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries evidence for an entity profile.</p>
@@ -13161,10 +13276,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</p>
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs inference based on an entity profile.</p>
+     * <p>Performs inference based on an entity portrait.</p>
      * 
      * @param request ReflectEntityPortraitRequest
      * @param headers map
@@ -13210,10 +13325,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</p>
+     * <p>Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs inference based on an entity profile.</p>
+     * <p>Performs inference based on an entity portrait.</p>
      * 
      * @param request ReflectEntityPortraitRequest
      * @return ReflectEntityPortraitResponse
@@ -14590,7 +14705,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the specified data pipeline with the full candidate configuration.</p>
+     * <p>Modifies the specified data pipeline by using a full candidate configuration.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a data pipeline.</p>
@@ -14651,7 +14766,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the specified data pipeline with the full candidate configuration.</p>
+     * <p>Modifies the specified data pipeline by using a full candidate configuration.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a data pipeline.</p>
@@ -14977,10 +15092,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request UpdateManagedCollectorRequest
      * @param headers map
@@ -15046,10 +15161,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request UpdateManagedCollectorRequest
      * @return UpdateManagedCollectorResponse
@@ -15845,7 +15960,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adjusts the execution order of event processing flows.</p>
+     * <p>Modifies the execution order of an event processing flow.</p>
      * 
      * @param request UpdateTransformerSortIdRequest
      * @param headers map
@@ -15883,7 +15998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adjusts the execution order of event processing flows.</p>
+     * <p>Modifies the execution order of an event processing flow.</p>
      * 
      * @param request UpdateTransformerSortIdRequest
      * @return UpdateTransformerSortIdResponse
@@ -16118,10 +16233,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</p>
+     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</p>
      * 
      * <b>summary</b> : 
-     * <p>Writes entity profile materials.</p>
+     * <p>Writes materials to an entity profile.</p>
      * 
      * @param request WriteEntityPortraitRequest
      * @param headers map
@@ -16183,10 +16298,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</p>
+     * <p>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.</p>
      * 
      * <b>summary</b> : 
-     * <p>Writes entity profile materials.</p>
+     * <p>Writes materials to an entity profile.</p>
      * 
      * @param request WriteEntityPortraitRequest
      * @return WriteEntityPortraitResponse

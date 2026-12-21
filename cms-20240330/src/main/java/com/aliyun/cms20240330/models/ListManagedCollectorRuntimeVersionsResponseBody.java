@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
     /**
-     * <p>The query results on the current page. To query the next page, use the nextToken value in the response.</p>
+     * <p>The query results on the current page. To query the next page, use the nextToken value returned in the response.</p>
      */
     @NameInMap("items")
     public java.util.List<ListManagedCollectorRuntimeVersionsResponseBodyItems> items;
@@ -20,7 +20,7 @@ public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>An empty value indicates that no more pages are available.</p>
+     * <p>The pagination token for the next page. An empty value indicates that no more pages are available.</p>
      * 
      * <strong>example:</strong>
      * <p>MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w</p>
@@ -29,7 +29,7 @@ public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use this ID to locate the request on the server and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -76,7 +76,7 @@ public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
 
     public static class ListManagedCollectorRuntimeVersionsResponseBodyItems extends TeaModel {
         /**
-         * <p>The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.</p>
+         * <p>The open-source version number of the Collector. The available values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.</p>
          * 
          * <strong>example:</strong>
          * <p>0.165.0</p>
@@ -94,7 +94,7 @@ public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
         public java.util.List<String> components;
 
         /**
-         * <p>The initial native YAML example for this version. Before creating an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.</p>
+         * <p>The initial native YAML example for this version. Before you create an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.</p>
          * 
          * <strong>example:</strong>
          * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
@@ -103,7 +103,7 @@ public class ListManagedCollectorRuntimeVersionsResponseBody extends TeaModel {
         public String exampleYaml;
 
         /**
-         * <p>Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates other available versions.</p>
+         * <p>Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates that the version is available but not recommended.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

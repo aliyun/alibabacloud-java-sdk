@@ -14,7 +14,7 @@ public class GetServiceDictionaryRequest extends TeaModel {
     public java.util.Map<String, ?> metaKeys;
 
     /**
-     * <p>The type of the dictionary to query. Valid values: <code>exception</code> (exception), <code>exceptionType</code> (exception type), <code>exceptionMessage</code> (exception message), <code>sql</code> (SQL), and <code>api</code> (API).</p>
+     * <p>The type of the dictionary to query. Valid values: <code>exception</code> (exception), <code>exceptionType</code> (exception type), <code>exceptionMessage</code> (exception message), <code>sql</code> (SQL statement), and <code>api</code> (API operation).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
