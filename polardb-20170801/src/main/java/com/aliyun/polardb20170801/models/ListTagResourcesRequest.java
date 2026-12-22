@@ -37,9 +37,6 @@ public class ListTagResourcesRequest extends TeaModel {
      * <li>If you specify the ResourceId.N parameter, you can add up to 50 cluster IDs at a time.</li>
      * </ul>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;pc-***************&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;

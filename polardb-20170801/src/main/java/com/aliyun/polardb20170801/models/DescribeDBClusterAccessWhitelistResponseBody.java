@@ -10,17 +10,6 @@ public class DescribeDBClusterAccessWhitelistResponseBody extends TeaModel {
     @NameInMap("Items")
     public DescribeDBClusterAccessWhitelistResponseBodyItems items;
 
-    /**
-     * <strong>example:</strong>
-     * <p>[
-     *     {
-     *       &quot;ProjectId&quot;: &quot;proj-xxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
-     *       &quot;SecurityIps&quot;: &quot;192.168.1.1,192.168.2.0/24&quot;,
-     *       &quot;DefaultOpen&quot;: false,
-     *       &quot;Revision&quot;: 3
-     *     }
-     *   ]</p>
-     */
     @NameInMap("ProjectItems")
     public DescribeDBClusterAccessWhitelistResponseBodyProjectItems projectItems;
 

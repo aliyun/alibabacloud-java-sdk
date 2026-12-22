@@ -43,9 +43,6 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>The ID of the cluster.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;pc-***************&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -68,9 +65,6 @@ public class UntagResourcesRequest extends TeaModel {
 
     /**
      * <p>The tag key.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;type&quot;]</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

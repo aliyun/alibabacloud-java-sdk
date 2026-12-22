@@ -23,9 +23,6 @@ public class TagResourcesRequest extends TeaModel {
     /**
      * <p>The ID of the target cluster.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[&quot;pc-***************&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;

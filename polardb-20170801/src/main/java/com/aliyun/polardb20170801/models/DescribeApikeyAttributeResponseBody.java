@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class DescribeApikeyAttributeResponseBody extends TeaModel {
     /**
      * <p>The list of consumer objects.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;consumer&quot;:{&quot;consumerId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;name&quot;:&quot;campaign-user-1&quot;,&quot;consumerGroupId&quot;:&quot;cg-example&quot;,&quot;consumerTag&quot;:&quot;campaign-user-1&quot;,&quot;apiKey&quot;:&quot;sk-****&quot;,&quot;status&quot;:&quot;Active&quot;,&quot;gmtCreated&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;expireTime&quot;:&quot;2026-12-21T09:42:13Z&quot;,&quot;budgetLimit&quot;:12345,&quot;budgetUsed&quot;:271,&quot;budgetRemaining&quot;:12074},&quot;usageStatistics&quot;:[{&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;dimensionType&quot;:&quot;Consumer&quot;,&quot;dimensionRefId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;totalInputToken&quot;:&quot;1200&quot;,&quot;totalOutputToken&quot;:&quot;300&quot;,&quot;totalCacheToken&quot;:&quot;0&quot;,&quot;totalCostPoints&quot;:&quot;271&quot;,&quot;monthlyInputToken&quot;:&quot;1200&quot;,&quot;monthlyOutputToken&quot;:&quot;300&quot;,&quot;monthlyCacheToken&quot;:&quot;0&quot;,&quot;monthlyCostPoints&quot;:&quot;271&quot;,&quot;totalToken&quot;:&quot;1500&quot;,&quot;monthlyToken&quot;:&quot;1500&quot;}]}]</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeApikeyAttributeResponseBodyItems> items;
@@ -51,7 +54,34 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String apiKey;
 
         /**
-         * <p>The user group ID.</p>
+         * <p>The total quota of the current API key, in points. This parameter is not returned if the API key does not have an independent quota or the quota cannot be queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12345</p>
+         */
+        @NameInMap("BudgetLimit")
+        public Long budgetLimit;
+
+        /**
+         * <p>The remaining quota of the current API key, in points. The remaining quota is calculated by subtracting the used quota from the total quota, with a minimum value of 0. This parameter is not returned if any quota is unknown.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12074</p>
+         */
+        @NameInMap("BudgetRemaining")
+        public Long budgetRemaining;
+
+        /**
+         * <p>The used quota of the current API key, in points. Quota control takes effect asynchronously, so the used quota may exceed the total quota. This parameter is not returned if the quota cannot be queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>271</p>
+         */
+        @NameInMap("BudgetUsed")
+        public Long budgetUsed;
+
+        /**
+         * <p>The ID of the consumer group.</p>
          * 
          * <strong>example:</strong>
          * <p>cg-bq6rcdjp02vt</p>
@@ -69,7 +99,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String consumerId;
 
         /**
-         * <p>The consumer tag.</p>
+         * <p>The tag of the consumer.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -78,13 +108,22 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String consumerTag;
 
         /**
-         * <p>The creation time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).</p>
+         * <p>The time when the consumer was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-07-18T07:32:30Z</p>
          */
         @NameInMap("CreateTime")
         public String createTime;
+
+        /**
+         * <p>The expiration time of the prepaid API key. The time follows the ISO 8601 standard and includes the time zone. This parameter is not returned if the expiration time is not set or cannot be queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-21T09:42:13Z</p>
+         */
+        @NameInMap("ExpireTime")
+        public String expireTime;
 
         /**
          * <p>The gateway instance ID.</p>
@@ -96,7 +135,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String gwClusterId;
 
         /**
-         * <p>The last modification time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).</p>
+         * <p>The time when the consumer was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-10T01:48:25Z</p>
@@ -105,7 +144,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String modifyTime;
 
         /**
-         * <p>The consumer name.</p>
+         * <p>The name of the consumer.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -114,7 +153,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The consumer status.</p>
+         * <p>The status of the consumer.</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -133,6 +172,30 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         }
         public String getApiKey() {
             return this.apiKey;
+        }
+
+        public DescribeApikeyAttributeResponseBodyItemsConsumer setBudgetLimit(Long budgetLimit) {
+            this.budgetLimit = budgetLimit;
+            return this;
+        }
+        public Long getBudgetLimit() {
+            return this.budgetLimit;
+        }
+
+        public DescribeApikeyAttributeResponseBodyItemsConsumer setBudgetRemaining(Long budgetRemaining) {
+            this.budgetRemaining = budgetRemaining;
+            return this;
+        }
+        public Long getBudgetRemaining() {
+            return this.budgetRemaining;
+        }
+
+        public DescribeApikeyAttributeResponseBodyItemsConsumer setBudgetUsed(Long budgetUsed) {
+            this.budgetUsed = budgetUsed;
+            return this;
+        }
+        public Long getBudgetUsed() {
+            return this.budgetUsed;
         }
 
         public DescribeApikeyAttributeResponseBodyItemsConsumer setConsumerGroupId(String consumerGroupId) {
@@ -165,6 +228,14 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public DescribeApikeyAttributeResponseBodyItemsConsumer setExpireTime(String expireTime) {
+            this.expireTime = expireTime;
+            return this;
+        }
+        public String getExpireTime() {
+            return this.expireTime;
         }
 
         public DescribeApikeyAttributeResponseBodyItemsConsumer setGwClusterId(String gwClusterId) {
@@ -212,7 +283,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String dimensionRefId;
 
         /**
-         * <p>The statistical dimension. Typically, the value is Consumer.</p>
+         * <p>The statistical dimension, which is typically Consumer.</p>
          * 
          * <strong>example:</strong>
          * <p>Consumer</p>
@@ -230,7 +301,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String gwClusterId;
 
         /**
-         * <p>The number of cached tokens for the current month.</p>
+         * <p>The number of cached tokens in the current month.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -239,7 +310,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String monthlyCacheToken;
 
         /**
-         * <p>The number of consumed points for the current month.</p>
+         * <p>The number of consumed points in the current month.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -248,7 +319,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String monthlyCostPoints;
 
         /**
-         * <p>The number of input tokens for the current month.</p>
+         * <p>The number of input tokens in the current month.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -257,7 +328,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String monthlyInputToken;
 
         /**
-         * <p>The number of output tokens for the current month.</p>
+         * <p>The number of output tokens in the current month.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -266,7 +337,7 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
         public String monthlyOutputToken;
 
         /**
-         * <p>The number of tokens for the current month.</p>
+         * <p>The number of tokens in the current month.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -433,12 +504,18 @@ public class DescribeApikeyAttributeResponseBody extends TeaModel {
     public static class DescribeApikeyAttributeResponseBodyItems extends TeaModel {
         /**
          * <p>The consumer information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;consumerId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;name&quot;:&quot;campaign-user-1&quot;,&quot;consumerGroupId&quot;:&quot;cg-example&quot;,&quot;consumerTag&quot;:&quot;campaign-user-1&quot;,&quot;apiKey&quot;:&quot;sk-****&quot;,&quot;status&quot;:&quot;Active&quot;,&quot;gmtCreated&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;expireTime&quot;:&quot;2026-12-21T09:42:13Z&quot;,&quot;budgetLimit&quot;:12345,&quot;budgetUsed&quot;:271,&quot;budgetRemaining&quot;:12074}</p>
          */
         @NameInMap("Consumer")
         public DescribeApikeyAttributeResponseBodyItemsConsumer consumer;
 
         /**
-         * <p>The usage statistics records for the consumer.</p>
+         * <p>The usage statistics records of the consumer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;dimensionType&quot;:&quot;Consumer&quot;,&quot;dimensionRefId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;totalInputToken&quot;:&quot;1200&quot;,&quot;totalOutputToken&quot;:&quot;300&quot;,&quot;totalCacheToken&quot;:&quot;0&quot;,&quot;totalCostPoints&quot;:&quot;271&quot;,&quot;monthlyInputToken&quot;:&quot;1200&quot;,&quot;monthlyOutputToken&quot;:&quot;300&quot;,&quot;monthlyCacheToken&quot;:&quot;0&quot;,&quot;monthlyCostPoints&quot;:&quot;271&quot;,&quot;totalToken&quot;:&quot;1500&quot;,&quot;monthlyToken&quot;:&quot;1500&quot;}]</p>
          */
         @NameInMap("UsageStatistics")
         public java.util.List<DescribeApikeyAttributeResponseBodyItemsUsageStatistics> usageStatistics;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DisableSearchServerlessRequest extends TeaModel {
     /**
-     * <p>The ID of the parent PolarDB primary cluster, which is used to locate the associated Search cluster. This is not the Search cluster ID. This operation affects only Search and does not affect DB Serverless.</p>
+     * <p>The ID of the parent PolarDB primary cluster. It is used to locate the associated Search cluster and is not the Search cluster ID. This operation only manages Search and does not affect DB Serverless.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
