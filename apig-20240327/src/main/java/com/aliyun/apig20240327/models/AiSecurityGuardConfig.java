@@ -50,7 +50,7 @@ public class AiSecurityGuardConfig extends TeaModel {
     public Boolean checkResponseImage;
 
     /**
-     * <p>The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.</p>
+     * <p>Matches consumers or consumer groups in order. The first match determines the guardrail configuration. An empty array clears the pending configuration.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>
@@ -322,7 +322,7 @@ public class AiSecurityGuardConfig extends TeaModel {
 
     public static class AiSecurityGuardConfigConsumerConfigBindings extends TeaModel {
         /**
-         * <p>The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.</p>
+         * <p>The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.</p>
          * 
          * <strong>example:</strong>
          * <p>exact</p>
@@ -331,13 +331,22 @@ public class AiSecurityGuardConfig extends TeaModel {
         public String matchType;
 
         /**
-         * <p>The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.</p>
+         * <p>The name. If the match type is exact, enter the full consumer name or group name. If the match type is prefix, enter the name prefix. If the match type is regexp, enter a regular expression. Group rules compare group names one by one. If the match type is all, enter an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>example-consumer</p>
          */
         @NameInMap("name")
         public String name;
+
+        /**
+         * <p>The matching subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, the match is based on the consumer. The all rule does not distinguish between matching subjects.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>consumer_group</p>
+         */
+        @NameInMap("subjectType")
+        public String subjectType;
 
         /**
          * <p>The ID of the bound security guardrail configuration. This parameter cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.</p>
@@ -367,6 +376,14 @@ public class AiSecurityGuardConfig extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public AiSecurityGuardConfigConsumerConfigBindings setSubjectType(String subjectType) {
+            this.subjectType = subjectType;
+            return this;
+        }
+        public String getSubjectType() {
+            return this.subjectType;
         }
 
         public AiSecurityGuardConfigConsumerConfigBindings setTemplateId(String templateId) {

@@ -10442,10 +10442,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
+     * <p>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of API operations.</p>
+     * <p>Retrieves the list of API operations.</p>
      * 
      * @param request ListHttpApiOperationsRequest
      * @param headers map
@@ -10527,10 +10527,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
+     * <p>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of API operations.</p>
+     * <p>Retrieves the list of API operations.</p>
      * 
      * @param request ListHttpApiOperationsRequest
      * @return ListHttpApiOperationsResponse

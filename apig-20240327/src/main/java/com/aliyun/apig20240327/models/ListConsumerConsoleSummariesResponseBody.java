@@ -582,6 +582,15 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
 
     public static class ListConsumerConsoleSummariesResponseBodyData extends TeaModel {
         /**
+         * <p>Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("agentIdentityImportEnabled")
+        public Boolean agentIdentityImportEnabled;
+
+        /**
          * <p>Specifies whether the query result is complete. A successful response returns a complete projection.</p>
          */
         @NameInMap("complete")
@@ -629,6 +638,14 @@ public class ListConsumerConsoleSummariesResponseBody extends TeaModel {
         public static ListConsumerConsoleSummariesResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListConsumerConsoleSummariesResponseBodyData self = new ListConsumerConsoleSummariesResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public ListConsumerConsoleSummariesResponseBodyData setAgentIdentityImportEnabled(Boolean agentIdentityImportEnabled) {
+            this.agentIdentityImportEnabled = agentIdentityImportEnabled;
+            return this;
+        }
+        public Boolean getAgentIdentityImportEnabled() {
+            return this.agentIdentityImportEnabled;
         }
 
         public ListConsumerConsoleSummariesResponseBodyData setComplete(Boolean complete) {

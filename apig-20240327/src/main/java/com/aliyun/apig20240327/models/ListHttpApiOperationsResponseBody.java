@@ -14,7 +14,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of API operations, including pagination information and API operation entries.</p>
+     * <p>The API operation list data, which includes pagination information and API operation entries.</p>
      */
     @NameInMap("data")
     public ListHttpApiOperationsResponseBodyData data;
