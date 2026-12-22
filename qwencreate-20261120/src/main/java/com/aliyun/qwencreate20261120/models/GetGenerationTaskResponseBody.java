@@ -136,6 +136,116 @@ public class GetGenerationTaskResponseBody extends TeaModel {
 
     }
 
+    public static class GetGenerationTaskResponseBodyDataUsage extends TeaModel {
+        /**
+         * <p>The sum of the input video duration and the output video duration, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10.75</p>
+         */
+        @NameInMap("duration")
+        public Double duration;
+
+        /**
+         * <p>The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5.23</p>
+         */
+        @NameInMap("inputVideoDuration")
+        public Double inputVideoDuration;
+
+        /**
+         * <p>The total duration of the actually generated videos, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5.52</p>
+         */
+        @NameInMap("outputVideoDuration")
+        public Double outputVideoDuration;
+
+        /**
+         * <p>The aspect ratio of the output video.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>16:9</p>
+         */
+        @NameInMap("ratio")
+        public String ratio;
+
+        /**
+         * <p>The output resolution tier. For example, 720 indicates 720p.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>720</p>
+         */
+        @NameInMap("sr")
+        public Integer sr;
+
+        /**
+         * <p>The number of generated videos.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("videoCount")
+        public Integer videoCount;
+
+        public static GetGenerationTaskResponseBodyDataUsage build(java.util.Map<String, ?> map) throws Exception {
+            GetGenerationTaskResponseBodyDataUsage self = new GetGenerationTaskResponseBodyDataUsage();
+            return TeaModel.build(map, self);
+        }
+
+        public GetGenerationTaskResponseBodyDataUsage setDuration(Double duration) {
+            this.duration = duration;
+            return this;
+        }
+        public Double getDuration() {
+            return this.duration;
+        }
+
+        public GetGenerationTaskResponseBodyDataUsage setInputVideoDuration(Double inputVideoDuration) {
+            this.inputVideoDuration = inputVideoDuration;
+            return this;
+        }
+        public Double getInputVideoDuration() {
+            return this.inputVideoDuration;
+        }
+
+        public GetGenerationTaskResponseBodyDataUsage setOutputVideoDuration(Double outputVideoDuration) {
+            this.outputVideoDuration = outputVideoDuration;
+            return this;
+        }
+        public Double getOutputVideoDuration() {
+            return this.outputVideoDuration;
+        }
+
+        public GetGenerationTaskResponseBodyDataUsage setRatio(String ratio) {
+            this.ratio = ratio;
+            return this;
+        }
+        public String getRatio() {
+            return this.ratio;
+        }
+
+        public GetGenerationTaskResponseBodyDataUsage setSr(Integer sr) {
+            this.sr = sr;
+            return this;
+        }
+        public Integer getSr() {
+            return this.sr;
+        }
+
+        public GetGenerationTaskResponseBodyDataUsage setVideoCount(Integer videoCount) {
+            this.videoCount = videoCount;
+            return this;
+        }
+        public Integer getVideoCount() {
+            return this.videoCount;
+        }
+
+    }
+
     public static class GetGenerationTaskResponseBodyData extends TeaModel {
         /**
          * <p>The error code returned when the task execution fails. This code is used to locate the cause of the task failure. The top-level code field indicates the result of the API call. For the task status, see data.taskStatus.</p>
@@ -206,6 +316,12 @@ public class GetGenerationTaskResponseBody extends TeaModel {
         @NameInMap("taskType")
         public String taskType;
 
+        /**
+         * <p>The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.</p>
+         */
+        @NameInMap("usage")
+        public GetGenerationTaskResponseBodyDataUsage usage;
+
         public static GetGenerationTaskResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetGenerationTaskResponseBodyData self = new GetGenerationTaskResponseBodyData();
             return TeaModel.build(map, self);
@@ -273,6 +389,14 @@ public class GetGenerationTaskResponseBody extends TeaModel {
         }
         public String getTaskType() {
             return this.taskType;
+        }
+
+        public GetGenerationTaskResponseBodyData setUsage(GetGenerationTaskResponseBodyDataUsage usage) {
+            this.usage = usage;
+            return this;
+        }
+        public GetGenerationTaskResponseBodyDataUsage getUsage() {
+            return this.usage;
         }
 
     }

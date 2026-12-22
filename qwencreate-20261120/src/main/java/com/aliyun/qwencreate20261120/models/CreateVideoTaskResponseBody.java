@@ -29,7 +29,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.</p>
+     * <p>The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-request-001</p>
@@ -76,7 +76,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
 
     public static class CreateVideoTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The error code when the task execution fails, which is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.</p>
+         * <p>The error code when the task execution fails, which is used to locate the cause of the failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameter</p>
@@ -112,7 +112,7 @@ public class CreateVideoTaskResponseBody extends TeaModel {
         public String submitTime;
 
         /**
-         * <p>The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.</p>
+         * <p>The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.</p>
          * 
          * <strong>example:</strong>
          * <p>tsk_8a7247f39b2c4d80a6e51c70fd93b142</p>
