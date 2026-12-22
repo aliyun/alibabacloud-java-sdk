@@ -454,7 +454,7 @@ public class GetDataAssetsGovernObjectResponseBody extends TeaModel {
 
     public static class GetDataAssetsGovernObjectResponseBodyGovernObjectInfo extends TeaModel {
         /**
-         * <p>The submission time.</p>
+         * <p>The report time in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-31 10:06:01</p>
@@ -502,7 +502,7 @@ public class GetDataAssetsGovernObjectResponseBody extends TeaModel {
          * <p>The properties.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;properties&quot;: {
+         * <p>{
          *                 &quot;gmt_create&quot;: &quot;2026-08-24 06:00:19.649&quot;,
          *                 &quot;index_compute_type&quot;: &quot;&quot;,
          *                 &quot;table_env&quot;: &quot;PROD&quot;,

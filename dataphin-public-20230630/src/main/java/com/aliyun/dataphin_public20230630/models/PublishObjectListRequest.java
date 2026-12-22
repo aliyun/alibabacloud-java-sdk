@@ -61,7 +61,7 @@ public class PublishObjectListRequest extends TeaModel {
 
     public static class PublishObjectListRequestPublishCommand extends TeaModel {
         /**
-         * <p>The publish message. The maximum string length is 1,024 characters.</p>
+         * <p>The publish information. The maximum length of the string is 1,024 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -74,7 +74,7 @@ public class PublishObjectListRequest extends TeaModel {
          * <p>Specifies whether to enable publish approval. Default value: false.</p>
          * 
          * <strong>example:</strong>
-         * <p>true/false</p>
+         * <p>true</p>
          */
         @NameInMap("OpenPublishApprove")
         public Boolean openPublishApprove;
@@ -90,7 +90,7 @@ public class PublishObjectListRequest extends TeaModel {
         public Long projectId;
 
         /**
-         * <p>The list of IDs of the submit records to be published. A maximum of 50 submit IDs are supported.</p>
+         * <p>The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("SubmitIdList")

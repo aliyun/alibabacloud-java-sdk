@@ -17,7 +17,7 @@ public class CreateDataServiceAppResponseBody extends TeaModel {
      * <p>The application ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>-809333788831</p>
+     * <p>770</p>
      */
     @NameInMap("Data")
     public Integer data;

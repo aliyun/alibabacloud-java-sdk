@@ -130,20 +130,20 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
         /**
          * <p>The data type of the parameter. Valid values:</p>
          * <ul>
-         * <li>3: long integer</li>
-         * <li>0: string</li>
-         * <li>4: single-precision floating-point number</li>
-         * <li>11: array</li>
-         * <li>8: binary data</li>
-         * <li>2: short integer</li>
-         * <li>10: date and time (yyyy-MM-dd HH:mm:ss)</li>
-         * <li>1: integer</li>
-         * <li>12: integer array</li>
-         * <li>9: high-precision decimal number</li>
-         * <li>6: byte</li>
-         * <li>5: double-precision floating-point number</li>
-         * <li>13: string array</li>
-         * <li>7: boolean value</li>
+         * <li>3: Long integer.</li>
+         * <li>0: String.</li>
+         * <li>4: Single-precision floating-point number.</li>
+         * <li>11: Array.</li>
+         * <li>8: Binary data.</li>
+         * <li>2: Short integer.</li>
+         * <li>10: Date and time in the yyyy-MM-dd HH:mm:ss format.</li>
+         * <li>1: Integer.</li>
+         * <li>12: Integer array.</li>
+         * <li>9: High-precision decimal number.</li>
+         * <li>6: Byte.</li>
+         * <li>5: Double-precision floating-point number.</li>
+         * <li>13: String array.</li>
+         * <li>7: Boolean.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,20 +239,20 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
         /**
          * <p>The data type of the parameter. Valid values:</p>
          * <ul>
-         * <li>3: long integer</li>
-         * <li>0: string</li>
-         * <li>4: single-precision floating-point number</li>
-         * <li>11: array</li>
-         * <li>8: binary data</li>
-         * <li>2: short integer</li>
-         * <li>10: date and time (yyyy-MM-dd HH:mm:ss)</li>
-         * <li>1: integer</li>
-         * <li>12: integer array</li>
-         * <li>9: high-precision decimal number</li>
-         * <li>6: byte</li>
-         * <li>5: double-precision floating-point number</li>
-         * <li>13: string array</li>
-         * <li>7: boolean value</li>
+         * <li>3: Long integer.</li>
+         * <li>0: String.</li>
+         * <li>4: Single-precision floating-point number.</li>
+         * <li>11: Array.</li>
+         * <li>8: Binary data.</li>
+         * <li>2: Short integer.</li>
+         * <li>10: Date and time in the yyyy-MM-dd HH:mm:ss format.</li>
+         * <li>1: Integer.</li>
+         * <li>12: Integer array.</li>
+         * <li>9: High-precision decimal number.</li>
+         * <li>6: Byte.</li>
+         * <li>5: Double-precision floating-point number.</li>
+         * <li>13: String array.</li>
+         * <li>7: Boolean.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -355,7 +355,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
         public Long appId;
 
         /**
-         * <p>The type of the permission.</p>
+         * <p>The permission type.</p>
          * 
          * <strong>example:</strong>
          * <p>Usage permission</p>
@@ -385,7 +385,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The validity period of the API permission in the development environment.</p>
+         * <p>The validity period of API permissions in the development environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2035-12-31</p>
@@ -394,7 +394,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
         public String devAuthPeriod;
 
         /**
-         * <p>The validity period of the API permission in the production environment.</p>
+         * <p>The validity period of API permissions in the production environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2035-12-31</p>
@@ -506,7 +506,7 @@ public class ListAuthorizedDataServiceApiDetailsResponseBody extends TeaModel {
         public java.util.List<ListAuthorizedDataServiceApiDetailsResponseBodyResultData> data;
 
         /**
-         * <p>The total number of returned entries.</p>
+         * <p>The total count.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

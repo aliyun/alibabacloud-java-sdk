@@ -9,7 +9,7 @@ public class DeleteDataServiceAppGroupRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>550980364236</p>
+     * <p>2862</p>
      */
     @NameInMap("GroupId")
     public Integer groupId;

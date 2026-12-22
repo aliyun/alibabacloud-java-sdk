@@ -580,7 +580,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
          * <p>The business date. The format is YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-04-01</p>
+         * <p>1767323045000</p>
          */
         @NameInMap("BizDate")
         public Long bizDate;
@@ -589,7 +589,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
          * <p>The scheduled date. The format is YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-04-02</p>
+         * <p>1767323045000</p>
          */
         @NameInMap("DueTime")
         public Long dueTime;
@@ -607,7 +607,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
          * <p>The time when the execution ended.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-04-12 00:25:02</p>
+         * <p>1767323105000</p>
          */
         @NameInMap("EndExecuteTime")
         public Long endExecuteTime;
@@ -649,7 +649,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
          * <p>The time when the execution started.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-04-12 00:00:00</p>
+         * <p>1767323045000</p>
          */
         @NameInMap("StartExecuteTime")
         public Long startExecuteTime;

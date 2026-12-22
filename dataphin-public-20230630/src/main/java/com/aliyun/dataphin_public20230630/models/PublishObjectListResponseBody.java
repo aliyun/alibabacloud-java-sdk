@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PublishObjectListResponseBody extends TeaModel {
     /**
-     * <p>The error code. OK indicates that the request is normal.</p>
+     * <p>The error code. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -107,7 +107,7 @@ public class PublishObjectListResponseBody extends TeaModel {
 
     public static class PublishObjectListResponseBodyPublishResult extends TeaModel {
         /**
-         * <p>The list of submit record IDs.</p>
+         * <p>The list of pending publish record IDs.</p>
          */
         @NameInMap("SubmitIdList")
         public java.util.List<Long> submitIdList;

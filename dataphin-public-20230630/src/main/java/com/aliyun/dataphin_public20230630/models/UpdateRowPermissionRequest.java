@@ -61,7 +61,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns extends TeaModel {
         /**
-         * <p>The description of the mapping column.</p>
+         * <p>The description of the mapped column.</p>
          * 
          * <strong>example:</strong>
          * <p>Business ID</p>
@@ -70,7 +70,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String columnDesc;
 
         /**
-         * <p>The name of the mapping column.</p>
+         * <p>The name of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The type of the mapping column.</p>
+         * <p>The type of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions extends TeaModel {
         /**
-         * <p>The name of the mapping column.</p>
+         * <p>The name of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String mappingColumnName;
 
         /**
-         * <p>The expression operator.</p>
+         * <p>The operator of the expression.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public java.util.List<?> subConditions;
 
         /**
-         * <p>The expression type.</p>
+         * <p>The type of the expression.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The operand values of the expression.</p>
+         * <p>The values of the expression operands.</p>
          */
         @NameInMap("Values")
         public java.util.List<String> values;
@@ -296,17 +296,17 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public Boolean isDelete;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Control business ID greater than 100</p>
+         * <p>Control business IDs greater than 100</p>
          */
         @NameInMap("RuleName")
         public String ruleName;
 
         /**
-         * <p>The rule scope type.</p>
+         * <p>The scope type of the rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -316,7 +316,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String scopeType;
 
         /**
-         * <p>The rule status.</p>
+         * <p>The status of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -387,7 +387,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommandTables extends TeaModel {
         /**
-         * <p>The table column.</p>
+         * <p>The column of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -397,7 +397,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
         public String columnName;
 
         /**
-         * <p>The name of the mapping column.</p>
+         * <p>The name of the mapped column.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -449,7 +449,7 @@ public class UpdateRowPermissionRequest extends TeaModel {
 
     public static class UpdateRowPermissionRequestUpdateRowPermissionCommand extends TeaModel {
         /**
-         * <p>The mapping columns.</p>
+         * <p>The mapped columns.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("MappingColumns")

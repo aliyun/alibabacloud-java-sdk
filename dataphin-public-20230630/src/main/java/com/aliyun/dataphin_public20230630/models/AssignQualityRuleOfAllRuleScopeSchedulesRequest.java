@@ -79,7 +79,7 @@ public class AssignQualityRuleOfAllRuleScopeSchedulesRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Average</p>
+         * <p>948193027</p>
          */
         @NameInMap("WatchId")
         public Long watchId;
