@@ -9309,6 +9309,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>查询DWS个人事件逻辑订阅详情</p>
+     * 
+     * @param request GetDwsEventSubscriptionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDwsEventSubscriptionResponse
+     */
+    public GetDwsEventSubscriptionResponse getDwsEventSubscriptionWithOptions(GetDwsEventSubscriptionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.subscriptionId)) {
+            body.put("subscriptionId", request.subscriptionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDwsEventSubscription"),
+            new TeaPair("version", "2023-04-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/ai/v1/dws/event/subscription/get"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDwsEventSubscriptionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询DWS个人事件逻辑订阅详情</p>
+     * 
+     * @param request GetDwsEventSubscriptionRequest
+     * @return GetDwsEventSubscriptionResponse
+     */
+    public GetDwsEventSubscriptionResponse getDwsEventSubscription(GetDwsEventSubscriptionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getDwsEventSubscriptionWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>查询单个日程详情</p>
      * 
      * @param request GetEventRequest
@@ -14797,7 +14844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>InvokeDesktopService2</p>
+     * <p>支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作</p>
      * 
      * @param request InvokeDesktopServiceRequest
      * @param headers InvokeDesktopServiceHeaders
@@ -14872,7 +14919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>InvokeDesktopService2</p>
+     * <p>支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作</p>
      * 
      * @param request InvokeDesktopServiceRequest
      * @return InvokeDesktopServiceResponse
@@ -15361,6 +15408,73 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         ListDriveSpacesHeaders headers = new ListDriveSpacesHeaders();
         return this.listDriveSpacesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询DWS个人事件逻辑订阅列表</p>
+     * 
+     * @param request ListDwsEventSubscriptionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDwsEventSubscriptionsResponse
+     */
+    public ListDwsEventSubscriptionsResponse listDwsEventSubscriptionsWithOptions(ListDwsEventSubscriptionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cursorId)) {
+            body.put("cursorId", request.cursorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.eventKey)) {
+            body.put("eventKey", request.eventKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeItems)) {
+            body.put("includeItems", request.includeItems);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            body.put("limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.state)) {
+            body.put("state", request.state);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
+            body.put("userId", request.userId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDwsEventSubscriptions"),
+            new TeaPair("version", "2023-04-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/ai/v1/dws/event/subscription/list"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDwsEventSubscriptionsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>分页查询DWS个人事件逻辑订阅列表</p>
+     * 
+     * @param request ListDwsEventSubscriptionsRequest
+     * @return ListDwsEventSubscriptionsResponse
+     */
+    public ListDwsEventSubscriptionsResponse listDwsEventSubscriptions(ListDwsEventSubscriptionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDwsEventSubscriptionsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -21930,6 +22044,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>应用订阅DWS个人事件</p>
+     * 
+     * @param request SubscribeDwsEventRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubscribeDwsEventResponse
+     */
+    public SubscribeDwsEventResponse subscribeDwsEventWithOptions(SubscribeDwsEventRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("clientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.eventKey)) {
+            body.put("eventKey", request.eventKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterConditions)) {
+            body.put("filterConditions", request.filterConditions);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userId)) {
+            body.put("userId", request.userId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubscribeDwsEvent"),
+            new TeaPair("version", "2023-04-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/ai/v1/dws/event/subscribe"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubscribeDwsEventResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>应用订阅DWS个人事件</p>
+     * 
+     * @param request SubscribeDwsEventRequest
+     * @return SubscribeDwsEventResponse
+     */
+    public SubscribeDwsEventResponse subscribeDwsEvent(SubscribeDwsEventRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.subscribeDwsEventWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>订阅文件变更事件</p>
      * 
      * @param tmpReq SubscribeEventRequest
@@ -22388,6 +22561,57 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         UnsubscribeCalendarHeaders headers = new UnsubscribeCalendarHeaders();
         return this.unsubscribeCalendarWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>应用取消订阅DWS个人事件</p>
+     * 
+     * @param request UnsubscribeDwsEventRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UnsubscribeDwsEventResponse
+     */
+    public UnsubscribeDwsEventResponse unsubscribeDwsEventWithOptions(UnsubscribeDwsEventRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filterConditions)) {
+            body.put("filterConditions", request.filterConditions);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.subscriptionId)) {
+            body.put("subscriptionId", request.subscriptionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UnsubscribeDwsEvent"),
+            new TeaPair("version", "2023-04-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/ai/v1/dws/event/unsubscribe"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UnsubscribeDwsEventResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>应用取消订阅DWS个人事件</p>
+     * 
+     * @param request UnsubscribeDwsEventRequest
+     * @return UnsubscribeDwsEventResponse
+     */
+    public UnsubscribeDwsEventResponse unsubscribeDwsEvent(UnsubscribeDwsEventRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.unsubscribeDwsEventWithOptions(request, headers, runtime);
     }
 
     /**
