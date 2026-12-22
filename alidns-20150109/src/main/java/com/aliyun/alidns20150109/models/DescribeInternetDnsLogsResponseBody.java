@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInternetDnsLogsResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the DNS resolution log query is precise.</p>
+     * <p>Indicates whether the DNS resolution log query is accurate.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -26,7 +26,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
     public DescribeInternetDnsLogsResponseBodyLogs logs;
 
     /**
-     * <p>The number of entries returned per page.</p>
+     * <p>The page size for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>

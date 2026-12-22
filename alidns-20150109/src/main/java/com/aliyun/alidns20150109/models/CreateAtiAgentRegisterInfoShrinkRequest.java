@@ -8,7 +8,7 @@ public class CreateAtiAgentRegisterInfoShrinkRequest extends TeaModel {
      * <p>The description of the agent capabilities.</p>
      * 
      * <strong>example:</strong>
-     * <p>支付服务</p>
+     * <p>Payment service</p>
      */
     @NameInMap("AgentDescription")
     public String agentDescription;
@@ -18,13 +18,13 @@ public class CreateAtiAgentRegisterInfoShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试Agent</p>
+     * <p>TestAgent</p>
      */
     @NameInMap("AgentDisplayName")
     public String agentDisplayName;
 
     /**
-     * <p>The endpoint domain name through which the agent provides services.</p>
+     * <p>The domain name of the endpoint that the agent uses to provide external services.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,6 +33,12 @@ public class CreateAtiAgentRegisterInfoShrinkRequest extends TeaModel {
     @NameInMap("AgentHost")
     public String agentHost;
 
+    /**
+     * <p>The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>agent.example.com</p>
+     */
     @NameInMap("AgentSubHost")
     public String agentSubHost;
 
@@ -47,7 +53,7 @@ public class CreateAtiAgentRegisterInfoShrinkRequest extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>Provides idempotency. Within 3 minutes, the same value takes effect only once.</p>
+     * <p>Ensures idempotency. The same value takes effect only once within 3 minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -55,6 +61,12 @@ public class CreateAtiAgentRegisterInfoShrinkRequest extends TeaModel {
     @NameInMap("ClientToken")
     public String clientToken;
 
+    /**
+     * <p>The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>INDEPENDENT</p>
+     */
     @NameInMap("DomainMode")
     public String domainMode;
 
@@ -63,13 +75,13 @@ public class CreateAtiAgentRegisterInfoShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;EndpointValue\&quot;:\&quot;<a href="http://www.baidu.com%5C%5C%22,%5C%5C%22EndpointType%5C%5C%22:%5C%5C%22http%5C%5C%22%7D%5D">http://www.baidu.com\\&quot;,\\&quot;EndpointType\\&quot;:\\&quot;http\\&quot;}]</a></p>
+     * <p>[{&quot;AgentUrl&quot;:&quot;<a href="https://www.example.com/mcp%22,%22Protocol%22:%22A2A%22,%22Transports%22:%5B%22STREAMABLE-HTTP%22%5D%7D%5D">https://www.example.com/mcp&quot;,&quot;Protocol&quot;:&quot;A2A&quot;,&quot;Transports&quot;:[&quot;STREAMABLE-HTTP&quot;]}]</a></p>
      */
     @NameInMap("Endpoints")
     public String endpointsShrink;
 
     /**
-     * <p>The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.</p>
+     * <p>The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

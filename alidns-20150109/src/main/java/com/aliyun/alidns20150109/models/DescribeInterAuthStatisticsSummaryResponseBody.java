@@ -14,7 +14,7 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
     public Integer curPage;
 
     /**
-     * <p>The paginated data.</p>
+     * <p>The paged data.</p>
      */
     @NameInMap("PageData")
     public java.util.List<DescribeInterAuthStatisticsSummaryResponseBodyPageData> pageData;
@@ -128,7 +128,7 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The domain name. Queries the transfer records of the specified domain name.</p>
+         * <p>The domain name, used to query the transfer records of a specified domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>nervermsf.com</p>
@@ -164,16 +164,16 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         public Long previousCount;
 
         /**
-         * <p>The protocol type of the DNS resolution query request. Valid values:</p>
+         * <p>The protocol type of the DNS query request. Valid values:</p>
          * <ul>
          * <li><p>UDP</p>
          * </li>
-         * <li><p>TCP.</p>
+         * <li><p>TCP</p>
          * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>TCP%DF\&quot;</p>
+         * <p>TCP%DF&quot;</p>
          */
         @NameInMap("Protocol")
         public String protocol;
@@ -224,7 +224,7 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         public String sourceIsp;
 
         /**
-         * <p>The source region for copying the image. If not specified, a random region is selected.</p>
+         * <p>The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shenzhen</p>

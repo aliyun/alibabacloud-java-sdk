@@ -6,8 +6,8 @@ import com.aliyun.tea.*;
 public class DescribeDomainsRequest extends TeaModel {
     /**
      * <p>The ID of the domain name group.</p>
-     * <p>If you leave this parameter empty or pass an empty string, all domain names are queried.</p>
-     * <p>If you set this parameter to defaultGroup, domain names in the default group are queried.</p>
+     * <p>If you leave this parameter empty or pass an empty string, the query is performed under all domain names.</p>
+     * <p>If you pass defaultGroup, the query is performed under the default group.</p>
      * 
      * <strong>example:</strong>
      * <p>defaultGroup</p>
@@ -16,7 +16,7 @@ public class DescribeDomainsRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The keyword. The search is performed in the %KeyWord% pattern and is not case-sensitive.</p>
+     * <p>The keyword. The search is performed in the &quot;%KeyWord%&quot; pattern and is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>com</p>
@@ -27,10 +27,8 @@ public class DescribeDomainsRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * <p>Default value: zh.</p>
      * 
@@ -41,7 +39,7 @@ public class DescribeDomainsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +48,7 @@ public class DescribeDomainsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The Settings for the number of entries per page in a paged query. The maximum value for paging is <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -70,12 +68,10 @@ public class DescribeDomainsRequest extends TeaModel {
     /**
      * <p>The search mode. Valid values:</p>
      * <ul>
-     * <li><p><strong>LIKE</strong>: fuzzy search</p>
-     * </li>
-     * <li><p><strong>EXACT</strong>: exact search</p>
-     * </li>
+     * <li><strong>LIKE</strong>: fuzzy search.</li>
+     * <li><strong>EXACT</strong>: exact search.</li>
      * </ul>
-     * <p>Default value: LIKE</p>
+     * <p>Default value: LIKE.</p>
      * 
      * <strong>example:</strong>
      * <p>LIKE</p>
@@ -86,12 +82,12 @@ public class DescribeDomainsRequest extends TeaModel {
     /**
      * <p>Specifies whether to query starred domain names. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong></p>
+     * <li><p><strong>true</strong>: yes.</p>
      * </li>
-     * <li><p><strong>false</strong></p>
+     * <li><p><strong>false</strong>: <strong>no</strong>.</p>
      * </li>
      * </ul>
-     * <p>Default value: true</p>
+     * <p>Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

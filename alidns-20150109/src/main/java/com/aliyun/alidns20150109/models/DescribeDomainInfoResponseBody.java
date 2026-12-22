@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainInfoResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the domain name was registered with Alibaba Cloud.</p>
+     * <p>Indicates whether the domain name is an Alibaba Cloud domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -17,7 +17,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public DescribeDomainInfoResponseBodyAvailableTtls availableTtls;
 
     /**
-     * <p>The time when the domain name was created.</p>
+     * <p>The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2015-12-12T09:23Z</p>
@@ -38,11 +38,11 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public String domainId;
 
     /**
-     * <p>The status of the logging feature.</p>
+     * <p>The status of the log switch.</p>
      * 
      * <strong>example:</strong>
-     * <p>CLOSE：关闭状态
-     * OPEN：开启状态</p>
+     * <p>CLOSE: Disabled status
+     * OPEN: Enabling status</p>
      */
     @NameInMap("DomainLoggingSwitchStatus")
     public String domainLoggingSwitchStatus;
@@ -75,7 +75,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public String groupName;
 
     /**
-     * <p>Indicates whether blackhole filtering is activated for the domain name.</p>
+     * <p>Indicates whether the domain name is under blackhole filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -84,13 +84,22 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public Boolean inBlackHole;
 
     /**
-     * <p>Indicates whether the domain name is being scrubbed.</p>
+     * <p>Indicates whether the domain name is under traffic scrubbing.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
      */
     @NameInMap("InClean")
     public Boolean inClean;
+
+    /**
+     * <p>The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2015-12-12T09:23Z</p>
+     */
+    @NameInMap("InstanceEndTime")
+    public String instanceEndTime;
 
     /**
      * <p>The ID of the Alibaba Cloud DNS instance.</p>
@@ -102,7 +111,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The type of the DNS request source line.</p>
+     * <p>The type of the source line for DNS resolution requests.</p>
      * 
      * <strong>example:</strong>
      * <p>region_province</p>
@@ -120,7 +129,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public Long minTtl;
 
     /**
-     * <p>The Punycode for the Chinese domain name.</p>
+     * <p>The Punycode of the domain name. This parameter is returned only for Chinese domain names.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -129,7 +138,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public String punyCode;
 
     /**
-     * <p>The list of DNS request source lines in a tree structure.</p>
+     * <p>The tree-structured list of source lines for DNS resolution requests.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;default&quot;:{},&quot;unicom&quot;:{},&quot;telecom&quot;:{},&quot;mobile&quot;:{},&quot;edu&quot;:{},&quot;oversea&quot;:{},&quot;baidu&quot;:{},&quot;biying&quot;:{},&quot;google&quot;:{}}</p>
@@ -150,7 +159,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public Boolean regionLines;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>remark</p>
@@ -177,7 +186,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Indicates whether secondary DNS is supported.</p>
+     * <p>Indicates whether secondary DNS is allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -186,12 +195,10 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public Boolean slaveDns;
 
     /**
-     * <p>Indicates whether the queried domain is a hosted subdomain. Valid values:</p>
+     * <p>Indicates whether the queried domain name is a hosted subdomain. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true</li>
+     * <li>false</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -203,12 +210,9 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     /**
      * <p>The edition ID of Alibaba Cloud DNS. Valid values:</p>
      * <ul>
-     * <li><p>version_enterprise_advanced: Ultimate Edition</p>
-     * </li>
-     * <li><p>version_personal: Personal Edition</p>
-     * </li>
-     * <li><p>mianfei: Free Edition</p>
-     * </li>
+     * <li>version_enterprise_advanced: Enterprise Ultimate Edition.</li>
+     * <li>version_personal: Personal Edition.</li>
+     * <li>mianfei: Free Edition.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -218,10 +222,10 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     public String versionCode;
 
     /**
-     * <p>The name of the Alibaba Cloud DNS edition.</p>
+     * <p>The edition name of Alibaba Cloud DNS.</p>
      * 
      * <strong>example:</strong>
-     * <p>企业旗舰版</p>
+     * <p>Enterprise Ultimate Edition</p>
      */
     @NameInMap("VersionName")
     public String versionName;
@@ -317,6 +321,14 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     }
     public Boolean getInClean() {
         return this.inClean;
+    }
+
+    public DescribeDomainInfoResponseBody setInstanceEndTime(String instanceEndTime) {
+        this.instanceEndTime = instanceEndTime;
+        return this;
+    }
+    public String getInstanceEndTime() {
+        return this.instanceEndTime;
     }
 
     public DescribeDomainInfoResponseBody setInstanceId(String instanceId) {

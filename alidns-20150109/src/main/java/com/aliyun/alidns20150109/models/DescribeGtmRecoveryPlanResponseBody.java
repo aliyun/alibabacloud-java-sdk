@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     /**
-     * <p>The time when the disaster recovery plan was created.</p>
+     * <p>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-08-11T05:04Z</p>
@@ -14,7 +14,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the disaster recovery plan was created. This value is a UNIX timestamp.</p>
+     * <p>The timestamp of the creation.</p>
      * 
      * <strong>example:</strong>
      * <p>1565499867000</p>
@@ -23,7 +23,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The number of abnormal address pools.</p>
+     * <p>The number of faulty address pools.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -35,7 +35,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public DescribeGtmRecoveryPlanResponseBodyFaultAddrPools faultAddrPools;
 
     /**
-     * <p>The time when the disaster recovery plan was last executed.</p>
+     * <p>The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-08-11T05:04Z</p>
@@ -44,7 +44,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String lastExecuteTime;
 
     /**
-     * <p>The time when the disaster recovery plan was last executed. This value is a UNIX timestamp.</p>
+     * <p>The timestamp of the last execution.</p>
      * 
      * <strong>example:</strong>
      * <p>1565505898000</p>
@@ -53,7 +53,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public Long lastExecuteTimestamp;
 
     /**
-     * <p>The time when the disaster recovery plan was last rolled back. The value is a string that represents a UNIX timestamp.</p>
+     * <p>The timestamp of the last rollback.</p>
      * 
      * <strong>example:</strong>
      * <p>1565505919000</p>
@@ -62,7 +62,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String lastRollbackTime;
 
     /**
-     * <p>The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp.</p>
+     * <p>The timestamp of the last rollback.</p>
      * 
      * <strong>example:</strong>
      * <p>1565505898000</p>
@@ -89,7 +89,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public Long recoveryPlanId;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>remark-example</p>
@@ -98,7 +98,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String remark;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0A5F4315-D6E8-435E-82DF-24F4C97D6999</p>
@@ -107,13 +107,13 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the disaster recovery plan:</p>
+     * <p>The status of the disaster recovery plan. Valid values:</p>
      * <ul>
-     * <li><p>UNEXECUTED: The disaster recovery plan is not executed.</p>
+     * <li><p>UNEXECUTED: The disaster recovery domain name is not executed.</p>
      * </li>
-     * <li><p>EXECUTED: The disaster recovery plan is being executed.</p>
+     * <li><p>EXECUTED: The disaster recovery domain name is executed.</p>
      * </li>
-     * <li><p>ROLLED_BACK: The disaster recovery plan is being rolled back.</p>
+     * <li><p>ROLLED_BACK: The disaster recovery plan is rolled back.</p>
      * </li>
      * </ul>
      * 
@@ -124,7 +124,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The time when the disaster recovery plan was last updated.</p>
+     * <p>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-29T13:20Z</p>
@@ -133,7 +133,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The time when the disaster recovery plan was last updated. This value is a UNIX timestamp.</p>
+     * <p>The timestamp of the update.</p>
      * 
      * <strong>example:</strong>
      * <p>1565505898000</p>

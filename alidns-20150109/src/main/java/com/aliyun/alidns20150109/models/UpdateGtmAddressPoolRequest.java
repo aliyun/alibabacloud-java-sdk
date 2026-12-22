@@ -31,7 +31,7 @@ public class UpdateGtmAddressPoolRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The minimum number of active addresses in the address pool.</p>
+     * <p>The minimum number of available addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -43,7 +43,7 @@ public class UpdateGtmAddressPoolRequest extends TeaModel {
      * <p>The name of the address pool.</p>
      * 
      * <strong>example:</strong>
-     * <p>名称</p>
+     * <p>Name</p>
      */
     @NameInMap("Name")
     public String name;
@@ -51,10 +51,8 @@ public class UpdateGtmAddressPoolRequest extends TeaModel {
     /**
      * <p>The type of the address pool. Valid values:</p>
      * <ul>
-     * <li><p>IP: IPv4 addresses</p>
-     * </li>
-     * <li><p>DOMAIN: Domain names</p>
-     * </li>
+     * <li>IP: IPv4 address</li>
+     * <li>DOMAIN: domain name</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -130,12 +128,9 @@ public class UpdateGtmAddressPoolRequest extends TeaModel {
         /**
          * <p>The mode. Valid values:</p>
          * <ul>
-         * <li><p><strong>SMART</strong>: Intelligent return</p>
-         * </li>
-         * <li><p><strong>ONLINE</strong>: Always online</p>
-         * </li>
-         * <li><p><strong>OFFLINE</strong>: Always offline</p>
-         * </li>
+         * <li><strong>SMART</strong>: intelligent return</li>
+         * <li><strong>ONLINE</strong>: always online</li>
+         * <li><strong>OFFLINE</strong>: always offline</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,7 +140,7 @@ public class UpdateGtmAddressPoolRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The address.</p>
+         * <p>The address in the address pool.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.XX.XX</p>

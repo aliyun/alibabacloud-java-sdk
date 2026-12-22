@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTransferDomainsRequest extends TeaModel {
     /**
-     * <p>The domain name. Use this parameter to query the transfer records of a specific domain name.</p>
+     * <p>The domain name. Specify a domain name to query its transfer records.</p>
      * 
      * <strong>example:</strong>
      * <p>example.top</p>
@@ -14,7 +14,7 @@ public class DescribeTransferDomainsRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The ID of the source account. Use this parameter to query the list of domain names transferred from this account to the current account.</p>
+     * <p>The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>1*******</p>
@@ -23,11 +23,12 @@ public class DescribeTransferDomainsRequest extends TeaModel {
     public Long fromUserId;
 
     /**
-     * <p>The language of the response.</p>
-     * <p>Valid values:</p>
-     * <p>zh: Chinese</p>
-     * <p>en: English</p>
-     * <p>The default value is zh.</p>
+     * <p>The language of the request and response. Valid values:</p>
+     * <ul>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.
+     * Default value: zh.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -36,7 +37,7 @@ public class DescribeTransferDomainsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The number of the current page. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -45,7 +46,7 @@ public class DescribeTransferDomainsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page. The maximum value is 100. The default value is 20.</p>
+     * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -54,7 +55,7 @@ public class DescribeTransferDomainsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The ID of the destination account. Use this parameter to query the list of domain names transferred from the current account to this account.</p>
+     * <p>The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.</p>
      * 
      * <strong>example:</strong>
      * <p>1*******</p>
@@ -63,12 +64,10 @@ public class DescribeTransferDomainsRequest extends TeaModel {
     public Long targetUserId;
 
     /**
-     * <p>The type of transfer. Valid values:</p>
+     * <p>The transfer type. Valid values:</p>
      * <ul>
-     * <li><p>IN: The list of domain names transferred to the current account.</p>
-     * </li>
-     * <li><p>OUT: The list of domain names transferred from the current account.</p>
-     * </li>
+     * <li>IN: domain names transferred to the current account.</li>
+     * <li>OUT: domain names transferred from the current account.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

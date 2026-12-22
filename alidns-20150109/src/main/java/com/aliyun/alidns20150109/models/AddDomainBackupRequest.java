@@ -17,12 +17,10 @@ public class AddDomainBackupRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -33,10 +31,8 @@ public class AddDomainBackupRequest extends TeaModel {
     /**
      * <p>The backup cycle. Valid values:</p>
      * <ul>
-     * <li><p>DAY: Backs up the domain once a day.</p>
-     * </li>
-     * <li><p>HOUR: Backs up the domain once an hour.</p>
-     * </li>
+     * <li>DAY: Once a day.</li>
+     * <li>HOUR: Once an hour.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

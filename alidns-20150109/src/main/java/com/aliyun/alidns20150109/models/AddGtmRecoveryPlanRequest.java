@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddGtmRecoveryPlanRequest extends TeaModel {
     /**
-     * <p>The IDs of the faulty address pools.</p>
+     * <p>The list of fault address pool IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AddGtmRecoveryPlanRequest extends TeaModel {
     public String faultAddrPool;
 
     /**
-     * <p>The language of the user.</p>
+     * <p>The user language.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>

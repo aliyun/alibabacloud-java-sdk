@@ -15,11 +15,11 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The type of the domain name. This parameter is not case-sensitive. Valid values:</p>
+     * <p>The domain name type. This parameter is case-insensitive. Valid values: </p>
      * <ul>
-     * <li><p>PUBLIC: authoritative domain name (default)</p>
+     * <li><p>PUBLIC: authoritative hosted domain name (default).</p>
      * </li>
-     * <li><p>CACHE: proxy domain name</p>
+     * <li><p>CACHE: authoritative proxy domain name.</p>
      * </li>
      * </ul>
      * 
@@ -30,8 +30,8 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String domainType;
 
     /**
-     * <p>The end date of the query. The format is <strong>YYYY-MM-DD</strong>.</p>
-     * <p>The default value is the current day.</p>
+     * <p>The end time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
+     * <p>Default value: the current day.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-07-04</p>
@@ -40,7 +40,7 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The keyword. The search is performed in the %KeyWord% format and is not case-sensitive.</p>
+     * <p>The keyword. The search is performed in the &quot;%Keyword%&quot; pattern and is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -49,14 +49,12 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned values. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
-     * <p>The default value is en.</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -65,7 +63,7 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -74,7 +72,7 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. The maximum value is <strong>100</strong>, the minimum value is <strong>1</strong>, and the default value is <strong>20</strong>.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Minimum value: <strong>1</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -83,12 +81,10 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The search mode for the keyword. Valid values:</p>
+     * <p>The search mode for keywords. Valid values:</p>
      * <ul>
-     * <li><p><strong>LIKE</strong>: fuzzy search (default)</p>
-     * </li>
-     * <li><p><strong>EXACT</strong>: exact match</p>
-     * </li>
+     * <li><strong>LIKE</strong>: fuzzy search (default).</li>
+     * <li><strong>EXACT</strong>: exact search.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -98,8 +94,8 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String searchMode;
 
     /**
-     * <p>The start date of the query. The format is <strong>YYYY-MM-DD</strong>.</p>
-     * <p>You can query data only from the last 90 days. The value of <code>StartDate</code> must be greater than or equal to the current date minus 90 days.</p>
+     * <p>The start time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
+     * <p>You can only query records from the last 90 days. That is, StartDate &gt;= Now - 90.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -109,14 +105,11 @@ public class DescribeRecordStatisticsSummaryRequest extends TeaModel {
     public String startDate;
 
     /**
-     * <p>The threshold for the number of DNS requests. This operation returns data for subdomains whose request count is less than or equal to this value.</p>
+     * <p>The threshold for the number of DNS resolution requests. This parameter is used to query domain names whose number of resolution requests is less than or equal to the specified threshold. The value must be an integer greater than or equal to 0. Examples:</p>
      * <ul>
-     * <li><p>If you set this parameter to 100, subdomains with a request count from 1 to 100 are returned.</p>
-     * </li>
-     * <li><p>If you leave this parameter empty, all subdomains that have DNS requests are returned.</p>
-     * </li>
-     * <li><p>If you set this parameter to 0, subdomains with no DNS requests are returned. If a domain name is added on the current day and has no requests, you can query its data on the next day.</p>
-     * </li>
+     * <li>If you set this parameter to 100, the system queries domain names that have 100 or fewer resolution requests within the specified time period.</li>
+     * <li>If you leave this parameter empty, the system queries all domain names that have resolution requests within the specified time period.</li>
+     * <li>If you set this parameter to 0, the system queries domain names that have no resolution requests within the specified time period. If a domain name is added on the current day and has no requests, you can query it the next day.</li>
      * </ul>
      * 
      * <strong>example:</strong>

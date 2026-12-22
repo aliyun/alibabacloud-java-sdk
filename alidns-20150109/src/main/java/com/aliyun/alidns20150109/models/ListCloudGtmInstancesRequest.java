@@ -7,9 +7,9 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh-CN: Chinese.</p>
+     * <li><p>zh-CN: Chinese</p>
      * </li>
-     * <li><p>en-US: English.</p>
+     * <li><p>en-US: English</p>
      * </li>
      * </ul>
      * 
@@ -20,6 +20,8 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
+     * <p>The billing method of the instance.</p>
+     * 
      * <strong>example:</strong>
      * <p>postpay/prepay</p>
      */
@@ -27,7 +29,7 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>A client token that is used to ensure the idempotence of the request. Generate a unique value on the client. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>
@@ -36,7 +38,7 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the GTM instance.</p>
+     * <p>The GTM instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-jmp3qnw****</p>
@@ -45,7 +47,7 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the instance. This helps you identify the business purpose of the instance.</p>
+     * <p>The name of the instance, which helps identify the business purpose of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -54,7 +56,7 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +66,7 @@ public class ListCloudGtmInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The paging Settings for a paged query specify the number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

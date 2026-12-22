@@ -8,7 +8,7 @@ public class ListCloudGtmInstancesResponseBody extends TeaModel {
     public ListCloudGtmInstancesResponseBodyInstances instances;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class ListCloudGtmInstancesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page. The maximum value is 100. The default value is 20.</p>
+     * <p>The paging Settings for a paged query specify the number of entries per page. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -26,7 +26,7 @@ public class ListCloudGtmInstancesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -44,7 +44,7 @@ public class ListCloudGtmInstancesResponseBody extends TeaModel {
     public Integer totalItems;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The total number of pages returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

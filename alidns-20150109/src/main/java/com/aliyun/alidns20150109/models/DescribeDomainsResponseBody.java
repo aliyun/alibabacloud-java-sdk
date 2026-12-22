@@ -8,7 +8,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
     public DescribeDomainsResponseBodyDomains domains;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The number of the current page. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The Settings for the number of entries per page in a paged query. The maximum value for paging is <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -35,7 +35,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of domain names.</p>
+     * <p>The total number of domain names in the list.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

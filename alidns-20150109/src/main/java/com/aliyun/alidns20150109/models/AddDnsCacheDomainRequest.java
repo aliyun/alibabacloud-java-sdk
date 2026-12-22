@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddDnsCacheDomainRequest extends TeaModel {
     /**
-     * <p>The maximum TTL for cached data from an origin fetch. The value must be an integer from 30 to 86400.</p>
+     * <p>The maximum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public Integer cacheTtlMax;
 
     /**
-     * <p>The minimum time-to-live (TTL) for cached data from an origin fetch. The value must be an integer from 30 to 86400.</p>
+     * <p>The minimum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,8 +25,8 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public Integer cacheTtlMin;
 
     /**
-     * <p>The domain name.&lt;props=&quot;china&quot;&gt; Call the <a href="https://help.aliyun.com/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query the domain name.
-     * &lt;props=&quot;intl&quot;&gt;Call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query the domain name.</p>
+     * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> to obtain the domain name.
+     * &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> to obtain the domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,8 +36,8 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The ID of the authoritative proxy instance.&lt;props=&quot;china&quot;&gt; Call the <a href="https://help.aliyun.com/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> operation to query the instance ID.
-     * &lt;props=&quot;intl&quot;&gt;Call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> operation to query the instance ID.</p>
+     * <p>The ID of the authoritative DNS proxy domain name instance. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> to obtain the instance ID.
+     * &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances</a> to obtain the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,12 +47,11 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The language of the request and response. The default value is zh. Valid values:</p>
+     * <p>Specifies the language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.
+     * Default value: <strong>zh</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,7 +61,7 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -71,14 +70,18 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>A list of origin DNS servers. You can specify up to 10 servers.</p>
+     * <p>The list of origin DNS servers. A maximum of 10 records are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SourceDnsServer")
     public java.util.List<AddDnsCacheDomainRequestSourceDnsServer> sourceDnsServer;
 
     /**
-     * <p>SUPPORT: The origin server supports EDNS.</p>
+     * <p>Specifies whether the origin server supports EDNS. Valid values:</p>
+     * <ul>
+     * <li>NOT_SUPPORT: Not supported.</li>
+     * <li>SUPPORT: Supported.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +91,7 @@ public class AddDnsCacheDomainRequest extends TeaModel {
     public String sourceEdns;
 
     /**
-     * <p>The protocol used for origin fetch. Valid values: TCP and UDP. The default value is UDP.</p>
+     * <p>The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -186,7 +189,7 @@ public class AddDnsCacheDomainRequest extends TeaModel {
         public String host;
 
         /**
-         * <p>The port of the origin DNS server.</p>
+         * <p>The server port of the origin DNS server.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

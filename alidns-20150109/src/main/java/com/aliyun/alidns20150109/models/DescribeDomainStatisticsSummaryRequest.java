@@ -15,7 +15,7 @@ public class DescribeDomainStatisticsSummaryRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The keyword. The search is performed in \<code>%KeyWord%\\</code> mode and is case-insensitive.</p>
+     * <p>The keyword. The search is performed in `%KeyWord%` mode and is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>

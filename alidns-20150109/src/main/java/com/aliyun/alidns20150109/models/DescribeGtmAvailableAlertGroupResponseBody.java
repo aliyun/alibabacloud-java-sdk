@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmAvailableAlertGroupResponseBody extends TeaModel {
     /**
-     * <p>The available alert contact groups.</p>
+     * <p>The available alert groups.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;研发组\&quot;,\&quot;GTM测试组\&quot;]</p>
+     * <p>[&quot;R&amp;D Group&quot;,&quot;GTM Test Group&quot;]</p>
      */
     @NameInMap("AvailableAlertGroup")
     public String availableAlertGroup;

@@ -11,7 +11,7 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
     public CreateAtiRegistrantResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The creation time (timestamp).</p>
+     * <p>The creation time. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -20,16 +20,16 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The name of the real-name registrant.</p>
+     * <p>The name of the real-name verified registrant.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhang XX</p>
+     * <p>John Doe</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The ID of the real-name registrant.</p>
+     * <p>The ID of the real-name verified registrant.</p>
      * 
      * <strong>example:</strong>
      * <p>2072277378616354816</p>
@@ -38,7 +38,7 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
     public String registrantId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -49,9 +49,9 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
     /**
      * <p>The real-name verification status. Valid values:</p>
      * <ul>
-     * <li>Approved.</li>
-     * <li>Pending review.</li>
-     * <li>Rejected.</li>
+     * <li>Approved</li>
+     * <li>Under review</li>
+     * <li>Rejected</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
 
     public static class CreateAtiRegistrantResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that is attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>CreateUser</p>
@@ -124,7 +124,7 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -133,7 +133,7 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -151,7 +151,7 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted diagnostic message.</p>
+         * <p>The encoded diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -160,10 +160,10 @@ public class CreateAtiRegistrantResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny.</li>
-         * <li>ImplicitDeny: implicit deny.</li>
+         * <li>ExplicitDeny: Explicitly denied.</li>
+         * <li>ImplicitDeny: Implicitly denied.</li>
          * </ul>
          * 
          * <strong>example:</strong>

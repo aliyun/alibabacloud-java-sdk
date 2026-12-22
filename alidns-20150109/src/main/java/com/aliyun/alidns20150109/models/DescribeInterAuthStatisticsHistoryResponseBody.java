@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
     /**
-     * <p>An array of data objects.</p>
+     * <p>The list of returned data.</p>
      */
     @NameInMap("Data")
     public java.util.List<DescribeInterAuthStatisticsHistoryResponseBodyData> data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -42,7 +42,7 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
 
     public static class DescribeInterAuthStatisticsHistoryResponseBodyData extends TeaModel {
         /**
-         * <p>The request count.</p>
+         * <p>The number of requests.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -54,13 +54,13 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
          * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>example.com</p>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         @NameInMap("DomainName")
         public String domainName;
 
         /**
-         * <p>The DNS query protocol.</p>
+         * <p>The protocol type of the DNS resolution query request:</p>
          * <ul>
          * <li><p>UDP</p>
          * </li>
@@ -75,7 +75,7 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The query type.</p>
+         * <p>The request record type.</p>
          * 
          * <strong>example:</strong>
          * <p>A</p>
@@ -84,7 +84,7 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
         public String qtype;
 
         /**
-         * <p>The success rate or ratio.</p>
+         * <p>The success rate or proportion.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -93,7 +93,7 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
         public Long ratio;
 
         /**
-         * <p>The timestamp of the data point in milliseconds.</p>
+         * <p>The statistical timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1706716800000</p>
@@ -105,7 +105,7 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
          * <p>The zone name.</p>
          * 
          * <strong>example:</strong>
-         * <p>mt2.cn</p>
+         * <p>example.com</p>
          */
         @NameInMap("ZoneName")
         public String zoneName;

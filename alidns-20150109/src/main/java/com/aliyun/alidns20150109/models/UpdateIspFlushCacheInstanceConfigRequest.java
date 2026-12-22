@@ -5,17 +5,31 @@ import com.aliyun.tea.*;
 
 public class UpdateIspFlushCacheInstanceConfigRequest extends TeaModel {
     /**
+     * <p>The ID of the cache refresh instance to modify.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>instance-123</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
+     * <p>The new name of the instance.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>updated-name</p>
      */
     @NameInMap("InstanceName")
     public String instanceName;
 
+    /**
+     * <p>The language of the response. Valid values: zh: Chinese, en: English.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 

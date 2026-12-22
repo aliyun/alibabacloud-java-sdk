@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial. This field is returned only when RAM authentication fails.</p>
+     * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public ListAtiAgentRegisterInfosResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -14,7 +14,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     public ListAtiAgentRegisterInfosResponseBodyAgentRegisterInfos agentRegisterInfos;
 
     /**
-     * <p>The maximum number of records to return in this request.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -23,7 +23,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query.</p>
+     * <p>The token that is used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -32,7 +32,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. The start value is 1. Default value: 1.</p>
+     * <p>The number of the page to return. Pages start from page 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in the Settings for the paging query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries returned per page during paging in a paged query. Settings: Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -50,7 +50,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -59,7 +59,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>11</p>
@@ -164,7 +164,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -173,7 +173,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>1046973331XXXX</p>
@@ -191,7 +191,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
@@ -200,7 +200,7 @@ public class ListAtiAgentRegisterInfosResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
          * <li>ExplicitDeny: explicit denial.</li>
          * <li>ImplicitDeny: implicit denial.</li>

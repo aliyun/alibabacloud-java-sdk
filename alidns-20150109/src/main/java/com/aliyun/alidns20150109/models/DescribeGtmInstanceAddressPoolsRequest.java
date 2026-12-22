@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmInstanceAddressPoolsRequest extends TeaModel {
     /**
-     * <p>The ID of the GTM instance.</p>
+     * <p>The GTM instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeGtmInstanceAddressPoolsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -33,7 +33,7 @@ public class DescribeGtmInstanceAddressPoolsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for a paged query. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The paging Settings that specify the number of entries per page for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

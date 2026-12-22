@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class SearchRecursionZonesShrinkRequest extends TeaModel {
     /**
-     * <p>The sort order. Valid values: <code>asc</code>: ascending. <code>desc</code>: descending.</p>
+     * <p>The sort order. Valid values:</p>
+     * <ul>
+     * <li>asc: ascending order.</li>
+     * <li>desc: descending order.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>asc</p>
@@ -20,7 +24,7 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public String effectiveScopesShrink;
 
     /**
-     * <p>The maximum number of entries to return. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries to return per query. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -29,7 +33,7 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results.</p>
+     * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -38,7 +42,11 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The sort field. Valid values: <code>UpdateTime</code>: the update time of the zone. <code>RecordCount</code>: the number of DNS records.</p>
+     * <p>The field by which to sort the results. Valid values:</p>
+     * <ul>
+     * <li>UpdateTime: update time.</li>
+     * <li>RecordCount: number of DNS records.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -47,7 +55,7 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The page number. Pages start at <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +65,7 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return per page. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,7 +75,7 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The remark for the zone. Fuzzy search is supported.</p>
+     * <p>The description of the address pool. Fuzzy search is supported for the description.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -76,7 +84,7 @@ public class SearchRecursionZonesShrinkRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The name of the zone.</p>
+     * <p>The domain name (zone name).</p>
      * 
      * <strong>example:</strong>
      * <p>cheng.suow.cc</p>

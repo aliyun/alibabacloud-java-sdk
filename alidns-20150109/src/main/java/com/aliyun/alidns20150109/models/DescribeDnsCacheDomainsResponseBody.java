@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
     /**
-     * <p>The list of domain names returned.</p>
+     * <p>The list of domain names retrieved in this request.</p>
      */
     @NameInMap("Domains")
     public java.util.List<DescribeDnsCacheDomainsResponseBodyDomains> domains;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page. The maximum value is 100. The default value is 20.</p>
+     * <p>The paging Settings for the number of entries per page during a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -102,7 +102,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String host;
 
         /**
-         * <p>The port of the origin DNS server.</p>
+         * <p>The Server Port of the origin DNS server.</p>
          * 
          * <strong>example:</strong>
          * <p>53</p>
@@ -135,7 +135,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
 
     public static class DescribeDnsCacheDomainsResponseBodyDomains extends TeaModel {
         /**
-         * <p>The maximum Time to Live (TTL) for cached data retrieved from the origin server. The value ranges from 30 to 86400.</p>
+         * <p>The maximum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.</p>
          * 
          * <strong>example:</strong>
          * <p>86400</p>
@@ -144,7 +144,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public Integer cacheTtlMax;
 
         /**
-         * <p>The minimum TTL for cached data retrieved from the origin server. The value ranges from 30 to 86400.</p>
+         * <p>The minimum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -153,7 +153,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public Integer cacheTtlMin;
 
         /**
-         * <p>The time when the domain name was added.</p>
+         * <p>The time when the domain name was added. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-10-17T06:13Z</p>
@@ -162,7 +162,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The timestamp that indicates when the domain name was added.</p>
+         * <p>The time when the domain name was added (timestamp).</p>
          * 
          * <strong>example:</strong>
          * <p>1660546144000</p>
@@ -171,7 +171,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public Long createTimestamp;
 
         /**
-         * <p>The ID of the authoritative proxy domain.</p>
+         * <p>The ID of the authoritative proxy domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>00efd71a-770e-*****************</p>
@@ -180,7 +180,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String domainId;
 
         /**
-         * <p>The name of the authoritative proxy domain.</p>
+         * <p>The name of the authoritative proxy domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -189,7 +189,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String domainName;
 
         /**
-         * <p>The expiration time of the instance.</p>
+         * <p>The expiration time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-02T16:00Z</p>
@@ -198,7 +198,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>The timestamp that indicates when the instance expires.</p>
+         * <p>The expiration time of the instance (timestamp).</p>
          * 
          * <strong>example:</strong>
          * <p>1692374400000</p>
@@ -207,7 +207,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public Long expireTimestamp;
 
         /**
-         * <p>The ID of the authoritative proxy domain instance.</p>
+         * <p>The instance ID of the authoritative proxy domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>i-7***</p>
@@ -216,7 +216,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>remark</p>
@@ -231,7 +231,11 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public java.util.List<DescribeDnsCacheDomainsResponseBodyDomainsSourceDnsServers> sourceDnsServers;
 
         /**
-         * <p>Indicates whether the origin server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.</p>
+         * <p>Specifies whether the origin server supports EDNS. Valid values:</p>
+         * <ul>
+         * <li>NOT_SUPPORT: Not supported.</li>
+         * <li>SUPPORT: Supported.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>SUPPORT</p>
@@ -240,7 +244,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String sourceEdns;
 
         /**
-         * <p>The origin protocol. Valid values: TCP and UDP. The default value is UDP.</p>
+         * <p>The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.</p>
          * 
          * <strong>example:</strong>
          * <p>UDP</p>
@@ -249,7 +253,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String sourceProtocol;
 
         /**
-         * <p>The time when the domain name was last updated.</p>
+         * <p>The last update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-22T03:40Z</p>
@@ -258,7 +262,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>The timestamp that indicates when the domain name was last updated.</p>
+         * <p>The last update time (timestamp).</p>
          * 
          * <strong>example:</strong>
          * <p>1671690491000</p>

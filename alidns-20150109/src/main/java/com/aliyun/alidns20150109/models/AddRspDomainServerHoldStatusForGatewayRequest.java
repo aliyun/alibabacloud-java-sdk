@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddRspDomainServerHoldStatusForGatewayRequest extends TeaModel {
     /**
-     * <p>An idempotency parameter.</p>
+     * <p>The idempotency parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class AddRspDomainServerHoldStatusForGatewayRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>实名认证通过，解除serverHold状态</p>
+     * <p>Real-name verification passed, serverHold status removed</p>
      */
     @NameInMap("StatusMsg")
     public String statusMsg;

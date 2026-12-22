@@ -14,7 +14,7 @@ public class ListAtiChangeLogsResponseBody extends TeaModel {
     public ListAtiChangeLogsResponseBodyLogs logs;
 
     /**
-     * <p>The current page number. Minimum value: 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class ListAtiChangeLogsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries in the address list.</p>
+     * <p>The total number of addresses in the address list.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -139,7 +139,7 @@ public class ListAtiChangeLogsResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authorization principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -157,7 +157,7 @@ public class ListAtiChangeLogsResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
@@ -166,10 +166,10 @@ public class ListAtiChangeLogsResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny</li>
-         * <li>ImplicitDeny: implicit deny</li>
+         * <li>ExplicitDeny: Explicit denial.</li>
+         * <li>ImplicitDeny: Implicit denial.</li>
          * </ul>
          * 
          * <strong>example:</strong>

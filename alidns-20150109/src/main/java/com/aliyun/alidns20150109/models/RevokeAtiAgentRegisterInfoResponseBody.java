@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial. This field is returned only when RAM authentication fails.</p>
+     * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -20,7 +20,11 @@ public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values: <code>true</code>: The request was successful. <code>false</code>: The request failed.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +63,7 @@ public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
 
     public static class RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>RemoveRspDomainServerHoldStatusForGatewayOte</p>
@@ -68,7 +72,7 @@ public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -77,7 +81,7 @@ public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the principal owner.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -95,7 +99,7 @@ public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded full diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -104,7 +108,7 @@ public class RevokeAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
          * <li>ExplicitDeny: Explicit deny.</li>
          * <li>ImplicitDeny: Implicit deny.</li>

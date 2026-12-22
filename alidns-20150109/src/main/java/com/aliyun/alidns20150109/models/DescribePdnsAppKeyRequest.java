@@ -4,12 +4,30 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class DescribePdnsAppKeyRequest extends TeaModel {
+    /**
+     * <p>The identifier of the Public DNS AppKey to query or manage.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456_789012</p>
+     */
     @NameInMap("AppKeyId")
     public String appKeyId;
 
+    /**
+     * <p>The verification code used to query the AppKey secret details.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456</p>
+     */
     @NameInMap("AuthCode")
     public String authCode;
 
+    /**
+     * <p>Specifies the language for the request and response. Valid values: zh for Chinese, en for English. Default value: zh.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 

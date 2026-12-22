@@ -29,7 +29,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String city;
 
     /**
-     * <p>The creation time (UNIX timestamp).</p>
+     * <p>The creation time (timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1533773400000</p>
@@ -38,7 +38,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String createTimestamp;
 
     /**
-     * <p>The document number of the registrant. The number can be up to 50 characters in length.</p>
+     * <p>The identity document number of the registrant. The number can be up to 50 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>110123456789122341</p>
@@ -47,7 +47,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String documentCode;
 
     /**
-     * <p>The document type of the registrant. For more information, see the appendix on document types.</p>
+     * <p>The type of the identity document of the registrant. For more information, see the appendix for identity document types.</p>
      * 
      * <strong>example:</strong>
      * <p>SFZ</p>
@@ -56,7 +56,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String documentType;
 
     /**
-     * <p>The email address. The address can be up to 300 characters in length.</p>
+     * <p>The email address. The email address can be up to 300 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:example@example.com">example@example.com</a></p>
@@ -74,7 +74,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The phone number of the registrant. The number can be up to 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.</p>
+     * <p>The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</p>
      * 
      * <strong>example:</strong>
      * <p>13112345678</p>
@@ -92,7 +92,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String registrantId;
 
     /**
-     * <p>The reason why the real-name verification was rejected.</p>
+     * <p>The reason for real-name verification rejection.</p>
      * 
      * <strong>example:</strong>
      * <p>Subject to the actual response</p>
@@ -110,20 +110,20 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The state or province.</p>
+     * <p>The province or state.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhejiang</p>
+     * <p>Zhejiang Province</p>
      */
     @NameInMap("State")
     public String state;
 
     /**
-     * <p>The real-name verification status. Valid values:</p>
+     * <p>The real-name verification review status. Valid values:</p>
      * <ul>
-     * <li>Approved.</li>
-     * <li>Under review.</li>
-     * <li>Rejected.</li>
+     * <li>Approved</li>
+     * <li>Under review</li>
+     * <li>Rejected</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The street address.</p>
+     * <p>The street.</p>
      * 
      * <strong>example:</strong>
      * <p>xx District, xx Street</p>
@@ -142,7 +142,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
     public String street;
 
     /**
-     * <p>The update time (UNIX timestamp).</p>
+     * <p>The update time (timestamp).</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -285,7 +285,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
 
     public static class DescribeAtiRegistrantResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>RemoveRspDomainServerHoldStatusForGatewayOte</p>
@@ -294,7 +294,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -303,7 +303,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -321,7 +321,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -330,10 +330,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny.</li>
-         * <li>ImplicitDeny: implicit deny.</li>
+         * <li>ExplicitDeny: Explicit denial.</li>
+         * <li>ImplicitDeny: Implicit denial.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmInstanceConfigEnableStatusRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response. Valid values: </p>
      * <ul>
      * <li><p><strong>zh-CN</strong>: Chinese.</p>
      * </li>
-     * <li><p><strong>en-US</strong> (default): English.</p>
+     * <li><p><strong>en-US</strong>: English. This is the default value.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class UpdateCloudGtmInstanceConfigEnableStatusRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>A client-generated token that is used to ensure the idempotence of the request. The token must be unique among different requests and can contain a maximum of 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>
@@ -29,8 +29,8 @@ public class UpdateCloudGtmInstanceConfigEnableStatusRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the domain name instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This results in two domain name instance configurations for the GTM instance. The ConfigId uniquely identifies a specific configuration.</p>
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/2797349.html">ListCloudGtmInstanceConfigs</a> operation to query the ConfigId of a domain name instance.</p>
+     * <p>The ID of the domain name instance configuration. You can configure both A and AAAA records for the same accessed domain name and the same GTM instance. In this case, two domain name instance configurations are generated for the same GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2797349.html">ListCloudGtmInstanceConfigs</a> operation to query the ConfigId of the domain name instance.</p>
      * 
      * <strong>example:</strong>
      * <p>Config-000****</p>
@@ -39,11 +39,11 @@ public class UpdateCloudGtmInstanceConfigEnableStatusRequest extends TeaModel {
     public String configId;
 
     /**
-     * <p>The enablement status of the domain name instance. Valid values:</p>
+     * <p>The enable status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p>enable: Enables the domain name instance.</p>
+     * <li><p>enable: Enabled.</p>
      * </li>
-     * <li><p>disable: Disables the domain name instance.</p>
+     * <li><p>disable: Disabled.</p>
      * </li>
      * </ul>
      * 
@@ -54,7 +54,7 @@ public class UpdateCloudGtmInstanceConfigEnableStatusRequest extends TeaModel {
     public String enableStatus;
 
     /**
-     * <p>The ID of the GTM 3.0 instance that you want to modify.</p>
+     * <p>The ID of the Global Traffic Manager (GTM) 3.0 instance that you want to modify.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-wwo3a3h****</p>

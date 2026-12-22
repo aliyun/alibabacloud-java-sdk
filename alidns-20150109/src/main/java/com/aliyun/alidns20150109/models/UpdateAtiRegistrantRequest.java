@@ -23,8 +23,8 @@ public class UpdateAtiRegistrantRequest extends TeaModel {
     public String city;
 
     /**
-     * <p>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.</p>
-     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -33,7 +33,7 @@ public class UpdateAtiRegistrantRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The document number of the registrant. The number cannot exceed 50 characters in length.</p>
+     * <p>The identity document number of the registrant. The number cannot exceed 50 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>11011239900307663x</p>
@@ -42,16 +42,16 @@ public class UpdateAtiRegistrantRequest extends TeaModel {
     public String documentCode;
 
     /**
-     * <p>The document image of the registrant (Base64-encoded). The original file size must be between 50 KB and 3 MB.</p>
+     * <p>The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.</p>
      * 
      * <strong>example:</strong>
-     * <p>Document image</p>
+     * <p>Identity document image</p>
      */
     @NameInMap("DocumentImage")
     public String documentImage;
 
     /**
-     * <p>The document type of the registrant. For more information, see the appendix on document types.</p>
+     * <p>The type of the identity document of the registrant. For more information, see the appendix for identity document types.</p>
      * 
      * <strong>example:</strong>
      * <p>SFZ</p>
@@ -60,7 +60,7 @@ public class UpdateAtiRegistrantRequest extends TeaModel {
     public String documentType;
 
     /**
-     * <p>The email address. The address cannot exceed 300 characters in length.</p>
+     * <p>The email address. The email address cannot exceed 300 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:example@example.com">example@example.com</a></p>
@@ -72,13 +72,13 @@ public class UpdateAtiRegistrantRequest extends TeaModel {
      * <p>The name of the registrant. The name cannot exceed 255 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhang XX</p>
+     * <p>John Doe</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The phone number of the registrant. The number cannot exceed 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.</p>
+     * <p>The phone number of the registrant. The phone number cannot exceed 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</p>
      * 
      * <strong>example:</strong>
      * <p>13112345678</p>
@@ -96,16 +96,16 @@ public class UpdateAtiRegistrantRequest extends TeaModel {
     public String registrantId;
 
     /**
-     * <p>The state or province.</p>
+     * <p>The state.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhejiang</p>
+     * <p>Zhejiang Province</p>
      */
     @NameInMap("State")
     public String state;
 
     /**
-     * <p>The street address.</p>
+     * <p>The street.</p>
      * 
      * <strong>example:</strong>
      * <p>XX District, XX Street</p>

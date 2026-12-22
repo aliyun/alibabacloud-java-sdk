@@ -7,10 +7,8 @@ public class DeleteCloudGtmAddressPoolRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh-CN: Chinese.</p>
-     * </li>
-     * <li><p>en-US (default): English.</p>
-     * </li>
+     * <li>zh-CN: Chinese.</li>
+     * <li>en-US: English. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DeleteCloudGtmAddressPoolRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The unique ID of the address pool.</p>
+     * <p>The ID of the IPAM pool.</p>
      * 
      * <strong>example:</strong>
      * <p>pool-89528023225442****</p>
@@ -29,7 +27,7 @@ public class DeleteCloudGtmAddressPoolRequest extends TeaModel {
     public String addressPoolId;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. Make sure that the token is unique for each request. The token can contain a maximum of 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain up to 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>

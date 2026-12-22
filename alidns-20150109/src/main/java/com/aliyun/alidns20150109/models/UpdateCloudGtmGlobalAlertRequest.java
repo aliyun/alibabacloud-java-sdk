@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language in which the response is returned. Valid values:</p>
      * <ul>
-     * <li><p><code>zh-CN</code>: Chinese</p>
+     * <li><p>zh-CN: Chinese.</p>
      * </li>
-     * <li><p><code>en-US</code>: English</p>
+     * <li><p>en-US: English.</p>
      * </li>
      * </ul>
      * 
@@ -20,19 +20,19 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>A list of alert configurations.</p>
+     * <p>The list of alert configurations.</p>
      */
     @NameInMap("AlertConfig")
     public java.util.List<UpdateCloudGtmGlobalAlertRequestAlertConfig> alertConfig;
 
     /**
-     * <p>A list of alert notification groups.</p>
+     * <p>The list of alert notification groups.</p>
      */
     @NameInMap("AlertGroup")
     public java.util.List<String> alertGroup;
 
     /**
-     * <p>A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>
@@ -79,12 +79,10 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
 
     public static class UpdateCloudGtmGlobalAlertRequestAlertConfig extends TeaModel {
         /**
-         * <p>Whether to send a DingTalk notification when an alert is triggered. Valid values:</p>
+         * <p>Specifies whether to configure DingTalk alert notifications. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: A DingTalk notification is sent.</p>
-         * </li>
-         * <li><p><code>false</code>: Do not send a DingTalk notification.</p>
-         * </li>
+         * <li>true: Configured. A DingTalk notification is sent when an alert is triggered.</li>
+         * <li>false: Not configured.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -94,11 +92,11 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
         public Boolean dingtalkNotice;
 
         /**
-         * <p>Whether to send an email notification when an alert is triggered. Valid values:</p>
+         * <p>Specifies whether to configure email alert notifications. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: An email notification is sent.</p>
+         * <li><p>true: Configured. An email notification is sent when an alert is triggered.</p>
          * </li>
-         * <li><p><code>false</code> or <code>null</code>: Do not send an email notification.</p>
+         * <li><p>false or null: Not configured.</p>
          * </li>
          * </ul>
          * 
@@ -111,13 +109,13 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
         /**
          * <p>The alert event type. Valid values:</p>
          * <ul>
-         * <li><p><code>addr_alert</code>: An address becomes unavailable.</p>
+         * <li><p>addr_alert: The address is unavailable.</p>
          * </li>
-         * <li><p><code>addr_resume</code>: An address becomes available.</p>
+         * <li><p>addr_resume: The address is available.</p>
          * </li>
-         * <li><p><code>addr_pool_unavailable</code>: An address pool becomes unavailable.</p>
+         * <li><p>addr_pool_unavailable: The address pool is unavailable.</p>
          * </li>
-         * <li><p><code>addr_pool_available</code>: An address pool becomes available.</p>
+         * <li><p>addr_pool_available: The address pool is available.</p>
          * </li>
          * </ul>
          * 
@@ -128,7 +126,7 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
         public String noticeType;
 
         /**
-         * <p>The alert threshold for queries per second (QPS).</p>
+         * <p>The queries per second (QPS) threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -137,14 +135,12 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
         public Long qpsThreshold;
 
         /**
-         * <p>Whether to send a text message notification when an alert is triggered. Valid values:</p>
+         * <p>Specifies whether to configure SMS alert notifications. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: A text message notification is sent.</p>
-         * </li>
-         * <li><p><code>false</code> or <code>null</code>: Do not send a text message notification.</p>
-         * </li>
+         * <li>true: Configured. An SMS notification is sent when an alert is triggered.</li>
+         * <li>false or null: Not configured.</li>
          * </ul>
-         * <p>Text message notifications are available only on the China site.</p>
+         * <p>SMS notifications are supported only on the Alibaba Cloud China site and are not supported on the Alibaba Cloud International site.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -153,7 +149,7 @@ public class UpdateCloudGtmGlobalAlertRequest extends TeaModel {
         public Boolean smsNotice;
 
         /**
-         * <p>The alert threshold.</p>
+         * <p>The threshold. This parameter is supported only for spike and drop metrics.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

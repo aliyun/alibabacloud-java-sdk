@@ -9,7 +9,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
      * <ul>
      * <li><p>round_robin: For a DNS request from any source, all addresses are returned. The addresses are rotated in each response.</p>
      * </li>
-     * <li><p>sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the \<code>SerialNumber\\</code>, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.</p>
+     * <li><p>sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the `SerialNumber`, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.</p>
      * </li>
      * <li><p>weight: A weight can be set for each address. DNS requests are resolved based on the specified weight ratio.</p>
      * </li>
@@ -166,9 +166,9 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The service recovery mode for a primary address that becomes available again when the load balancing policy is set to \<code>sequence\\</code>. Valid values:</p>
+     * <p>The service recovery mode for a primary address that becomes available again when the load balancing policy is set to `sequence`. Valid values:</p>
      * <ul>
-     * <li><p>preemptive: The system preferentially uses the address with a smaller \<code>SerialNumber\\</code>.</p>
+     * <li><p>preemptive: The system preferentially uses the address with a smaller `SerialNumber`.</p>
      * </li>
      * <li><p>non_preemptive: The system continues to use the current address.</p>
      * </li>

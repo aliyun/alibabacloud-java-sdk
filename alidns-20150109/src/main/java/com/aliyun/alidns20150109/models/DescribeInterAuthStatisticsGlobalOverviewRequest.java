@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeInterAuthStatisticsGlobalOverviewRequest extends TeaModel {
     /**
-     * <p>The language of the returned availability zone names. Valid values:</p>
+     * <p>Sets the language of the returned zone names. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh-CN</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en-US</strong> (default): English.</p>
-     * </li>
+     * <li><strong>zh-CN</strong>: Chinese.</li>
+     * <li><strong>en-US</strong> (default): English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DescribeInterAuthStatisticsGlobalOverviewRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>A unique, client-generated token to ensure the idempotence of the request. The token must be a string of ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>23445411234395894586....</p>
@@ -38,7 +36,7 @@ public class DescribeInterAuthStatisticsGlobalOverviewRequest extends TeaModel {
     public String overviewPeriod;
 
     /**
-     * <p>The ID of the region.</p>
+     * <p>The service region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>

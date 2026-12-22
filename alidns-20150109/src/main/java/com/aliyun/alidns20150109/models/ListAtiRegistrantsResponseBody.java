@@ -11,7 +11,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
     public ListAtiRegistrantsResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The maximum number of records to return in this request.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -29,7 +29,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. Minimum value: 1. Default value: 1.</p>
+     * <p>The current page number. Pages start from page 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of rows per page in a paged query. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -59,7 +59,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>224</p>
@@ -155,7 +155,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
 
     public static class ListAtiRegistrantsResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>AddRspDomainServerHoldStatusForGatewayOte</p>
@@ -164,7 +164,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -173,7 +173,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -191,7 +191,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -200,10 +200,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny.</li>
-         * <li>ImplicitDeny: implicit deny.</li>
+         * <li>ExplicitDeny: Explicit denial.</li>
+         * <li>ImplicitDeny: Implicit denial.</li>
          * </ul>
          * 
          * <strong>example:</strong>

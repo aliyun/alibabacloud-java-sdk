@@ -23,7 +23,7 @@ public class AddDnsGtmAddressPoolResponseBody extends TeaModel {
     public String monitorConfigId;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD5799335**B</p>

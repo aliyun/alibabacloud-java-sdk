@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class AddDnsGtmMonitorRequest extends TeaModel {
     /**
-     * <p>The ID of the address pool. You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools</a> operation to obtain the ID.</p>
+     * <p>The ID of the address pool. &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools</a> operation.
+     * &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstanceAddressPools</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,14 +36,14 @@ public class AddDnsGtmMonitorRequest extends TeaModel {
     public Integer interval;
 
     /**
-     * <p>The list of monitoring nodes.</p>
+     * <p>The list of monitoring city nodes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("IspCityNode")
     public java.util.List<AddDnsGtmMonitorRequestIspCityNode> ispCityNode;
 
     /**
-     * <p>The language of the response. Default value: en. Valid values: en, zh, and ja.</p>
+     * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -51,75 +52,53 @@ public class AddDnsGtmMonitorRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The extended information. The parameters vary based on the protocol type.</p>
+     * <p>The extension information, including the parameters required for health checks of different protocols:</p>
      * <ul>
-     * <li><p>HTTP or HTTPS</p>
+     * <li><p>HTTP(S):</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>host: The Host header.</p>
-     * </li>
-     * <li><p>path: The URL path.</p>
-     * </li>
-     * <li><p>code: The health check is considered abnormal if the returned HTTP status code is greater than this value.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>sni: Specifies whether to enable Server Name Indication (SNI). This parameter is used only when the health check protocol is HTTPS. Valid values:</p>
-     * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>port: the Health Check Port.</li>
+     * <li>host: the host Settings.</li>
+     * <li>path: the URL path.</li>
+     * <li>code: If the return code is greater than a certain value, the health check is considered failed.</li>
+     * <li>failureRate: the failure rate.</li>
+     * <li>sni: specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is HTTPS. Valid values:<ul>
+     * <li>true: enabled.</li>
+     * <li>false: disabled.</li>
      * </ul>
      * </li>
-     * <li><p>nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
-     * <li><p>PING</p>
+     * <li><p>PING:</p>
      * <ul>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>packetNum: The number of ping packets.</p>
-     * </li>
-     * <li><p>packetLossRate: The packet loss rate.</p>
-     * </li>
-     * <li><p>nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>failureRate: the failure rate.</li>
+     * <li>packetNum: the number of ping packets.</li>
+     * <li>packetLossRate: the ping packet loss rate.</li>
+     * <li>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
-     * <li><p>TCP</p>
+     * <li><p>TCP:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>port: the Health Check Port.</li>
+     * <li>failureRate: the failure rate.</li>
+     * <li>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter must be a JSON string.</p>
+     * <p>This field must be specified as a JSON character string.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -130,16 +109,12 @@ public class AddDnsGtmMonitorRequest extends TeaModel {
     public String monitorExtendInfo;
 
     /**
-     * <p>The health check protocol. Valid values:</p>
+     * <p>The protocol used for the health check. Valid values:</p>
      * <ul>
-     * <li><p>HTTP</p>
-     * </li>
-     * <li><p>HTTPS</p>
-     * </li>
-     * <li><p>PING</p>
-     * </li>
-     * <li><p>TCP</p>
-     * </li>
+     * <li>HTTP</li>
+     * <li>HTTPS</li>
+     * <li>PING</li>
+     * <li>TCP</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -239,7 +214,7 @@ public class AddDnsGtmMonitorRequest extends TeaModel {
         public String cityCode;
 
         /**
-         * <p>The carrier code of the monitoring node.</p>
+         * <p>The ISP code of the monitoring node.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAtiAgentRegisterInfoMarketRequest extends TeaModel {
     /**
-     * <p>The endpoint domain name through which the agent provides services externally.</p>
+     * <p>The domain name of the endpoint that the agent uses to provide external services.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -23,7 +23,7 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -32,7 +32,7 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The maximum number of entries to return in this request.</p>
+     * <p>The maximum number of entries to return for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -41,7 +41,7 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -49,6 +49,17 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends TeaModel {
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The trust and authentication level of the agent. Valid values:</p>
+     * <ul>
+     * <li>BASIC: Basic authentication.</li>
+     * <li>ENHANCED: Enhanced authentication.</li>
+     * <li>HIGHEST: Highest authentication.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>BASIC</p>
+     */
     @NameInMap("TrustLevel")
     public String trustLevel;
 

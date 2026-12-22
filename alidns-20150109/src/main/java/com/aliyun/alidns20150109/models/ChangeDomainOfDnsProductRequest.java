@@ -5,15 +5,12 @@ import com.aliyun.tea.*;
 
 public class ChangeDomainOfDnsProductRequest extends TeaModel {
     /**
-     * <p>Specifies whether to forcefully attach the domain name.
-     * Valid values:</p>
+     * <p>Specifies whether to forcibly bind the domain name. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: No</p>
-     * </li>
-     * <li><p><strong>true</strong>: Yes</p>
-     * </li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
-     * <p>The default value is <strong>false</strong>.</p>
+     * <p>Default value: <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -22,8 +19,9 @@ public class ChangeDomainOfDnsProductRequest extends TeaModel {
     public Boolean force;
 
     /**
-     * <p>The ID of the Cloud DNS product.
-     * You can obtain the ID by calling <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances</a>.</p>
+     * <p>The ID of the Alibaba Cloud DNS instance.
+     * &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> operation.
+     * &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances </a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,15 +31,12 @@ public class ChangeDomainOfDnsProductRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The language of the request and response.
-     * Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>The default value is <strong>zh</strong>.</p>
+     * <p>Default value: <strong>zh</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -50,7 +45,7 @@ public class ChangeDomainOfDnsProductRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The domain name that you want to attach. If you leave this parameter empty, the currently attached domain name is detached.</p>
+     * <p>The target domain name to bind. If this parameter is left empty, the domain name is unbound.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -59,7 +54,7 @@ public class ChangeDomainOfDnsProductRequest extends TeaModel {
     public String newDomain;
 
     /**
-     * <p>The client IP address.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>1.1.XX.XX</p>

@@ -23,7 +23,7 @@ public class AddDomainBackupResponseBody extends TeaModel {
     public String periodType;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>FD552816-FCC8-4832-B4A2-2DA0C2BA1688</p>

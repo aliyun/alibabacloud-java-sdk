@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddDnsGtmAccessStrategyResponseBody extends TeaModel {
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
@@ -14,7 +14,7 @@ public class AddDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The access policy ID.</p>
+     * <p>The ID of the access policy.</p>
      * 
      * <strong>example:</strong>
      * <p>testStrategyId1</p>

@@ -4,9 +4,21 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class CreatePdnsAppKeyRequest extends TeaModel {
+    /**
+     * <p>Specifies the language of the response.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The remark provided when creating the AppKey.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Test remark</p>
+     */
     @NameInMap("Remark")
     public String remark;
 

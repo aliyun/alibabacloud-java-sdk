@@ -8,7 +8,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
     public DescribeGtmInstancesResponseBodyGtmInstances gtmInstances;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The current page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page.</p>
+     * <p>The paging settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -26,7 +26,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>193B0163-7F93-42DF-AB05-ACEEB7D22707</p>
@@ -35,7 +35,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of items.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

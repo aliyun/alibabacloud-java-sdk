@@ -5,19 +5,23 @@ import com.aliyun.tea.*;
 
 public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extends TeaModel {
     /**
-     * <p>Detailed access-denied information. This field appears only when RAM authentication fails.</p>
+     * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>List of returned data items.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData data;
 
     /**
-     * <p>Indicates whether you can retry the request after failure. <code>true</code>: retry is allowed. <code>false</code>: retry is not allowed.</p>
+     * <p>Indicates whether the request can be retried if it fails. Valid values:</p>
+     * <ul>
+     * <li>true: The request can be retried.</li>
+     * <li>false: The request cannot be retried.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -26,7 +30,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
     public Boolean recoverableError;
 
     /**
-     * <p>Unique ID of the request.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0629502C-6224-5DC9-A8ED-2ED73A2E3931</p>
@@ -35,7 +39,11 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded. <code>true</code>: succeeded. <code>false</code>: failed.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -90,7 +98,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
 
     public static class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>UpdateRspDomainServerProhibitStatusForGatewayOte</p>
@@ -99,7 +107,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String authAction;
 
         /**
-         * <p>Display name of the authenticated entity.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -108,7 +116,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String authPrincipalDisplayName;
 
         /**
-         * <p>Owner ID of the authenticated entity.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -117,7 +125,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String authPrincipalOwnerId;
 
         /**
-         * <p>Identity type.</p>
+         * <p>The identity type.</p>
          * 
          * <strong>example:</strong>
          * <p>SubUser</p>
@@ -126,7 +134,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String authPrincipalType;
 
         /**
-         * <p>Encrypted diagnostic message.</p>
+         * <p>The encoded full diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
@@ -135,12 +143,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>Reason for authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li><p>ExplicitDeny</p>
-         * </li>
-         * <li><p>ImplicitDeny</p>
-         * </li>
+         * <li>ExplicitDeny: Explicitly denied.</li>
+         * <li>ImplicitDeny: Implicitly denied.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -150,7 +156,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String noPermissionType;
 
         /**
-         * <p>Policy type.</p>
+         * <p>The policy type.</p>
          * 
          * <strong>example:</strong>
          * <p>DlpSend</p>
@@ -223,7 +229,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
 
     public static class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataStatusList extends TeaModel {
         /**
-         * <p>Domain name.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -232,7 +238,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String domainName;
 
         /**
-         * <p>Current domain name status.</p>
+         * <p>The current domain status.</p>
          * 
          * <strong>example:</strong>
          * <p>serverUpdateProhibited</p>
@@ -241,10 +247,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String status;
 
         /**
-         * <p>Description of the domain name status.</p>
+         * <p>The domain status message.</p>
          * 
          * <strong>example:</strong>
-         * <p>实名认证未通过，增加serverUpdateProhibited状态</p>
+         * <p>Real-name verification failed, add the serverUpdateProhibited status</p>
          */
         @NameInMap("StatusMsg")
         public String statusMsg;
@@ -282,7 +288,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
 
     public static class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyData extends TeaModel {
         /**
-         * <p>Domain name.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -291,7 +297,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody extend
         public String domainName;
 
         /**
-         * <p>Status information for the task</p>
+         * <p>The task status information.</p>
          */
         @NameInMap("StatusList")
         public java.util.List<UpdateRspDomainServerProhibitStatusForGatewayOteResponseBodyDataStatusList> statusList;

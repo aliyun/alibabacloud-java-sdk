@@ -4,9 +4,18 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
+    /**
+     * <p>The overview of Public DNS user data.</p>
+     */
     @NameInMap("Data")
     public DescribePdnsAccountSummaryResponseBodyData data;
 
+    /**
+     * <p>The unique request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
@@ -32,24 +41,66 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
     }
 
     public static class DescribePdnsAccountSummaryResponseBodyData extends TeaModel {
+        /**
+         * <p>The number of domain names.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("DomainCount")
         public Long domainCount;
 
+        /**
+         * <p>The number of HTTP requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("HttpCount")
         public Long httpCount;
 
+        /**
+         * <p>The number of HTTPS requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("HttpsCount")
         public Long httpsCount;
 
+        /**
+         * <p>The number of subdomains.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("SubDomainCount")
         public Long subDomainCount;
 
+        /**
+         * <p>The number of threats.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("ThreatCount")
         public Long threatCount;
 
+        /**
+         * <p>The total number of requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("TotalCount")
         public Long totalCount;
 
+        /**
+         * <p>The Alibaba Cloud account ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12345</p>
+         */
         @NameInMap("UserId")
         public Long userId;
 

@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainStatisticsRequest extends TeaModel {
     /**
-     * <p>The domain name.&lt;props=&quot;china&quot;&gt; Call the <a href="https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.
-     * &lt;props=&quot;intl&quot;&gt;Call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+     * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query the domain name.
+     * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query the domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -15,11 +15,11 @@ public class DescribeDomainStatisticsRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The type of the domain name. Valid values:</p>
+     * <p>The domain name type. Valid values:</p>
      * <ul>
-     * <li><p>PUBLIC: The domain name is hosted on Alibaba Cloud DNS (default).</p>
+     * <li><p>PUBLIC: authoritative hosted domain name (default)</p>
      * </li>
-     * <li><p>CACHE: Alibaba Cloud DNS is used as a proxy for the domain name.</p>
+     * <li><p>CACHE: authoritative proxy domain name</p>
      * </li>
      * </ul>
      * 
@@ -30,8 +30,8 @@ public class DescribeDomainStatisticsRequest extends TeaModel {
     public String domainType;
 
     /**
-     * <p>The end date of the query. The format is <strong>YYYY-MM-DD</strong>.</p>
-     * <p>The default value is the current date.</p>
+     * <p>The end time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
+     * <p>The default value is the current day.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-07-04</p>
@@ -40,12 +40,10 @@ public class DescribeDomainStatisticsRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The language of the request and response.</p>
+     * <p>The language of the request and response messages.</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,8 +53,8 @@ public class DescribeDomainStatisticsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The start date of the query. The format is <strong>YYYY-MM-DD</strong>.</p>
-     * <p>You can query records only from the last 90 days. This means <code>StartDate &gt;= Now - 90</code>.</p>
+     * <p>The start time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
+     * <p>You can only query records from the last 90 days. Specifically, <code>StartDate &gt;= Now - 90</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

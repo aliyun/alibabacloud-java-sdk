@@ -46,7 +46,7 @@ public class UpdateRecursionRecordRequest extends TeaModel {
     public String requestSource;
 
     /**
-     * <p>The host record. This is the prefix of a domain name. Common prefixes are www, @, \* for wildcard DNS, and mail for mailboxes.</p>
+     * <p>The host record. This is the prefix of a domain name. Common prefixes are www, @, * for wildcard DNS, and mail for mailboxes.</p>
      * <p>For example, to resolve @.example.com, set the host record to &quot;@&quot;. Do not leave it empty.</p>
      * 
      * <strong>example:</strong>

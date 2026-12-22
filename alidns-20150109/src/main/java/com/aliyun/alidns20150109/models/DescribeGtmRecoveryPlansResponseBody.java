@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmRecoveryPlansResponseBody extends TeaModel {
     /**
-     * <p>The page number of the returned page. Pages start from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The current page number. The starting value is <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeGtmRecoveryPlansResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -26,7 +26,7 @@ public class DescribeGtmRecoveryPlansResponseBody extends TeaModel {
     public DescribeGtmRecoveryPlansResponseBodyRecoveryPlans recoveryPlans;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>2BA072CF-CA21-4A34-B6C2-227BE2C58079</p>
@@ -35,7 +35,7 @@ public class DescribeGtmRecoveryPlansResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total number of items.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDnsGtmAccessStrategyRequest extends TeaModel {
     /**
-     * <p>The language of some returned parameters. The default value is en. Valid values: en, zh, and ja.</p>
+     * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -14,7 +14,7 @@ public class DescribeDnsGtmAccessStrategyRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the access policy. For more information, see <a href="https://help.aliyun.com/document_detail/2357191.html">DescribeDnsGtmAccessStrategies</a>.</p>
+     * <p>The ID of the access policy. You can call the <a href="https://help.aliyun.com/document_detail/2357191.html">DescribeDnsGtmAccessStrategies</a> operation to obtain the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

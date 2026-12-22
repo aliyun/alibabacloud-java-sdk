@@ -8,7 +8,7 @@ public class DescribeDnsGtmAvailableAlertGroupResponseBody extends TeaModel {
      * <p>The available alert contact groups.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;测试报警组\&quot;,\&quot;研发报警组\&quot;]</p>
+     * <p>[&quot;测试报警组&quot;,&quot;研发报警组&quot;]</p>
      */
     @NameInMap("AvailableAlertGroup")
     public String availableAlertGroup;

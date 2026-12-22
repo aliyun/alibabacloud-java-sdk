@@ -127,7 +127,7 @@ public class CreateCloudGtmInstanceConfigRequest extends TeaModel {
     public String scheduleZoneName;
 
     /**
-     * <p>The global Time to Live (TTL) in seconds. This is the TTL for the access domain name that resolves to an address in an address pool. This value affects how long the DNS record is cached on a carrier\&quot;s local DNS server. You can specify a custom TTL.</p>
+     * <p>The global Time to Live (TTL) in seconds. This is the TTL for the access domain name that resolves to an address in an address pool. This value affects how long the DNS record is cached on a carrier&quot;s local DNS server. You can specify a custom TTL.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

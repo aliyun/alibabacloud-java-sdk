@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmMonitorTemplateRemarkResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -14,9 +14,9 @@ public class UpdateCloudGtmMonitorTemplateRemarkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation to modify the remark of the health check template was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: The operation succeeded.</p>
      * </li>
      * <li><p>false: The operation failed.</p>
      * </li>

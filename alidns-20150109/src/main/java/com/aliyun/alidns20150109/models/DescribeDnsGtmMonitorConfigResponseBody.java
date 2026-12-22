@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     /**
-     * <p>The time when the configuration was created.</p>
+     * <p>The creation time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -14,7 +14,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The timestamp that indicates when the configuration was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -53,68 +53,46 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     public String monitorConfigId;
 
     /**
-     * <p>The extended information. The parameters vary by protocol.</p>
+     * <p>The extended information. This includes the parameters required for health checks of different protocols:</p>
      * <ul>
-     * <li><p>For HTTP and HTTPS:</p>
+     * <li><p>HTTP(S):</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>host: The Host header.</p>
-     * </li>
-     * <li><p>path: The URL path.</p>
-     * </li>
-     * <li><p>code: The expected HTTP status code.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>sni: Specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is set to HTTPS.</p>
-     * <ul>
-     * <li><p>true: enables SNI.</p>
-     * </li>
-     * <li><p>false: disables SNI.</p>
-     * </li>
+     * <li>port: Health Check Port.</li>
+     * <li>host: the host setting.</li>
+     * <li>path: the URL path.</li>
+     * <li>code: the return code threshold.</li>
+     * <li>failureRate: the failure rate.</li>
+     * <li>sni: specifies whether to enable SNI. This parameter applies only to the HTTPS protocol.<ul>
+     * <li>true: enabled.</li>
+     * <li>false: disabled.</li>
      * </ul>
      * </li>
-     * <li><p>nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
-     * <li><p>For PING:</p>
+     * <li><p>PING:</p>
      * <ul>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>packetNum: The number of ping packets.</p>
-     * </li>
-     * <li><p>packetLossRate: The packet loss rate.</p>
-     * </li>
-     * <li><p>nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>failureRate: the failure rate.</li>
+     * <li>packetNum: the number of ping packets.</li>
+     * <li>packetLossRate: the ping packet loss rate.</li>
+     * <li>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
-     * <li><p>For TCP:</p>
+     * <li><p>TCP:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>port: Health Check Port.</li>
+     * <li>failureRate: the failure rate.</li>
+     * <li>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
@@ -122,7 +100,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;code\&quot;:200,\&quot;path\&quot;:\&quot;\\index.htm\&quot;,\&quot;host\&quot;:\&quot;aliyun.com\&quot;}</p>
+     * <p>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</p>
      */
     @NameInMap("MonitorExtendInfo")
     public String monitorExtendInfo;
@@ -130,14 +108,10 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     /**
      * <p>The health check protocol. Valid values:</p>
      * <ul>
-     * <li><p>HTTP</p>
-     * </li>
-     * <li><p>HTTPS</p>
-     * </li>
-     * <li><p>PING</p>
-     * </li>
-     * <li><p>TCP</p>
-     * </li>
+     * <li>HTTP</li>
+     * <li>HTTPS</li>
+     * <li>PING</li>
+     * <li>TCP</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,7 +121,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     public String protocolType;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -165,7 +139,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     public Integer timeout;
 
     /**
-     * <p>The time when the configuration was last updated.</p>
+     * <p>The update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-01-03T08:57Z</p>
@@ -174,7 +148,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The timestamp that indicates when the configuration was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>

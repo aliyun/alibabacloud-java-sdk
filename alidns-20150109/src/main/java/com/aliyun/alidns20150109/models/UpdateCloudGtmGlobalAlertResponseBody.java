@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmGlobalAlertResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B57C121B-A45F-44D8-A9B2-13E5A5044195</p>
@@ -14,12 +14,10 @@ public class UpdateCloudGtmGlobalAlertResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the global alert configuration was successfully updated. Valid values:</p>
+     * <p>Indicates whether the global alert configuration was updated. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The update was successful.</p>
-     * </li>
-     * <li><p><code>false</code>: The update failed.</p>
-     * </li>
+     * <li>true: The operation was successful.</li>
+     * <li>false: The operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

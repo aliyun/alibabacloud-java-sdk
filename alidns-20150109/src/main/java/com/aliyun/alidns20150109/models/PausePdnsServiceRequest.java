@@ -4,9 +4,21 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class PausePdnsServiceRequest extends TeaModel {
+    /**
+     * <p>Sets the language for requests and responses. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HTTP</p>
+     */
     @NameInMap("ServiceType")
     public String serviceType;
 

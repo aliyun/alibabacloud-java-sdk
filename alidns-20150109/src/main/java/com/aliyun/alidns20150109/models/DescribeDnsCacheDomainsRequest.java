@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDnsCacheDomainsRequest extends TeaModel {
     /**
-     * <p>The keyword. The search is performed in the \<code>%Keyword%\\</code> format. The search is case-insensitive.</p>
+     * <p>The keyword. The search is performed in the &quot;%Keyword%&quot; pattern and is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>a</p>
@@ -14,13 +14,11 @@ public class DescribeDnsCacheDomainsRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English
-     * The default value is <strong>zh</strong>.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.
+     * Default value: <strong>zh</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +28,7 @@ public class DescribeDnsCacheDomainsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -39,7 +37,7 @@ public class DescribeDnsCacheDomainsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries per page for paged queries. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries per page during a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

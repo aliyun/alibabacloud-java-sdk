@@ -24,7 +24,7 @@ public class ChangeDomainGroupRequest extends TeaModel {
      * </li>
      * <li><p>If GroupId is defaultGroup, the domain name is moved to the default group.</p>
      * </li>
-     * <li><p>If GroupId is a different value, the system checks if the group exists. If the group exists, the domain name\&quot;s group is updated. If the group does not exist, the group is not updated.</p>
+     * <li><p>If GroupId is a different value, the system checks if the group exists. If the group exists, the domain name&quot;s group is updated. If the group does not exist, the group is not updated.</p>
      * </li>
      * </ul>
      * 

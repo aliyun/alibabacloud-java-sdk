@@ -8,7 +8,7 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
      * <p>The description of the agent capabilities.</p>
      * 
      * <strong>example:</strong>
-     * <p>支付服务</p>
+     * <p>Payment service</p>
      */
     @NameInMap("AgentDescription")
     public String agentDescription;
@@ -18,13 +18,13 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试Agent</p>
+     * <p>TestAgent</p>
      */
     @NameInMap("AgentDisplayName")
     public String agentDisplayName;
 
     /**
-     * <p>The endpoint domain name through which the agent provides services.</p>
+     * <p>The domain name of the endpoint that the agent uses to provide external services.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,6 +33,12 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
     @NameInMap("AgentHost")
     public String agentHost;
 
+    /**
+     * <p>The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>agent.example.com</p>
+     */
     @NameInMap("AgentSubHost")
     public String agentSubHost;
 
@@ -47,7 +53,7 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>Provides idempotency. Within 3 minutes, the same value takes effect only once.</p>
+     * <p>Ensures idempotency. The same value takes effect only once within 3 minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -55,6 +61,12 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
     @NameInMap("ClientToken")
     public String clientToken;
 
+    /**
+     * <p>The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>INDEPENDENT</p>
+     */
     @NameInMap("DomainMode")
     public String domainMode;
 
@@ -63,13 +75,13 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;EndpointValue\&quot;:\&quot;<a href="http://www.baidu.com%5C%5C%22,%5C%5C%22EndpointType%5C%5C%22:%5C%5C%22http%5C%5C%22%7D%5D">http://www.baidu.com\\&quot;,\\&quot;EndpointType\\&quot;:\\&quot;http\\&quot;}]</a></p>
+     * <p>[{&quot;AgentUrl&quot;:&quot;<a href="https://www.example.com/mcp%22,%22Protocol%22:%22A2A%22,%22Transports%22:%5B%22STREAMABLE-HTTP%22%5D%7D%5D">https://www.example.com/mcp&quot;,&quot;Protocol&quot;:&quot;A2A&quot;,&quot;Transports&quot;:[&quot;STREAMABLE-HTTP&quot;]}]</a></p>
      */
     @NameInMap("Endpoints")
     public java.util.List<CreateAtiAgentRegisterInfoRequestEndpoints> endpoints;
 
     /**
-     * <p>The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.</p>
+     * <p>The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -157,9 +169,11 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
 
     public static class CreateAtiAgentRegisterInfoRequestEndpoints extends TeaModel {
         /**
-         * <p>The actual service address of the agent endpoint, which is the HTTPS entry point where the agent runs online. This is a required field with a maximum of 500 characters.</p>
-         * <p>Example: <a href="https://my-agent.example.com/mcp">https://my-agent.example.com/mcp</a></p>
-         * <p>After a caller discovers this agent through DNS, it can use this URL to initiate a connection directly. This is the address where the agent is actually online.</p>
+         * <p>The actual service address of the agent endpoint, which is the HTTPS entry point for the online agent. This field is required and can be up to 500 characters in length.</p>
+         * <ul>
+         * <li>Example: <a href="https://my-agent.example.com/mcp">https://my-agent.example.com/mcp</a></li>
+         * </ul>
+         * <p>Purpose: After a caller discovers the agent through DNS, the caller can use this URL to initiate a connection directly. This is the actual online address of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.example.com/mcp">https://www.example.com/mcp</a></p>
@@ -168,9 +182,9 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
         public String agentUrl;
 
         /**
-         * <p>An optional URL that points to the metadata description file of the agent (typically in JSON format). This allows other agents or clients to automatically discover the agent capabilities before connecting, including:</p>
+         * <p>An optional URL that points to the metadata description file of the agent, which is typically in JSON format. Purpose: This URL allows other agents or clients to automatically discover the capability descriptions of the agent before connecting, including:</p>
          * <ul>
-         * <li>Functions supported by the agent</li>
+         * <li>Features supported by the agent</li>
          * <li>Input/output formats</li>
          * <li>Version information</li>
          * <li>Other capability declarations</li>
@@ -179,18 +193,18 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
          * <strong>example:</strong>
          * <p>// <a href="https://my-agent.example.com/.well-known/agent.json">https://my-agent.example.com/.well-known/agent.json</a>
          * {
-         *   &quot;name&quot;: &quot;智能客服助手&quot;,
+         *   &quot;name&quot;: &quot;Smart Customer Service Assistant&quot;,
          *   &quot;version&quot;: &quot;1.2.0&quot;,
          *   &quot;protocol&quot;: &quot;MCP&quot;,
-         *   &quot;description&quot;: &quot;提供产品咨询、订单查询、售后服务的智能客服Agent&quot;,
+         *   &quot;description&quot;: &quot;An intelligent customer service agent that provides product consultation, order inquiry, and after-sales services.&quot;,
          *   &quot;capabilities&quot;: {
          *     &quot;tools&quot;: [
-         *       { &quot;name&quot;: &quot;order_query&quot;, &quot;description&quot;: &quot;查询订单状态&quot; },
-         *       { &quot;name&quot;: &quot;product_search&quot;, &quot;description&quot;: &quot;搜索产品信息&quot; },
-         *       { &quot;name&quot;: &quot;refund_request&quot;, &quot;description&quot;: &quot;发起退款申请&quot; }
+         *       { &quot;name&quot;: &quot;order_query&quot;, &quot;description&quot;: &quot;Query order status&quot; },
+         *       { &quot;name&quot;: &quot;product_search&quot;, &quot;description&quot;: &quot;Search product information&quot; },
+         *       { &quot;name&quot;: &quot;refund_request&quot;, &quot;description&quot;: &quot;Initiate a refund request&quot; }
          *     ],
          *     &quot;resources&quot;: [
-         *       { &quot;uri&quot;: &quot;faq://knowledge-base&quot;, &quot;description&quot;: &quot;FAQ知识库&quot; }
+         *       { &quot;uri&quot;: &quot;faq://knowledge-base&quot;, &quot;description&quot;: &quot;FAQ knowledge base&quot; }
          *     ]
          *   },
          *   &quot;endpoint&quot;: {
@@ -207,14 +221,14 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
         public String metadataUrl;
 
         /**
-         * <p>The communication protocol standard that the agent endpoint follows. This determines how the invoker interacts with the agent.</p>
-         * <p>Valid values:</p>
+         * <p>Specifies the communication protocol standard that the agent endpoint follows, which determines how callers interact with the agent:
+         * Protocol | Description</p>
          * <ul>
-         * <li>MCP: Model Context Protocol, an agent tool invocation protocol developed by Anthropic.</li>
-         * <li>A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.</li>
+         * <li>MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic.</li>
+         * <li>A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google.</li>
          * <li>OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).</li>
          * </ul>
-         * <p>When other agents or clients see this protocol identity, they know which method to use to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.</p>
+         * <p>Purpose: Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.</p>
          * 
          * <strong>example:</strong>
          * <p>A2A</p>
@@ -223,10 +237,10 @@ public class CreateAtiAgentRegisterInfoRequest extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The transport methods.</p>
+         * <p>The transport method.</p>
          * 
          * <strong>example:</strong>
-         * <p>STREAMABLE-HTTP</p>
+         * <p>[&quot;STREAMABLE-HTTP&quot;]</p>
          */
         @NameInMap("Transports")
         public java.util.List<String> transports;

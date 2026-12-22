@@ -11,7 +11,7 @@ public class UpdateDnsGtmInstanceGlobalConfigRequest extends TeaModel {
     public java.util.List<UpdateDnsGtmInstanceGlobalConfigRequestAlertConfig> alertConfig;
 
     /**
-     * <p>The alert contact group. The value is a JSON-formatted \<code>List\\&lt;string&gt;\\</code>.</p>
+     * <p>The alert contact group. The value is a JSON-formatted `List&lt;string&gt;`.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;test1&quot;,&quot;test2&quot;]</p>

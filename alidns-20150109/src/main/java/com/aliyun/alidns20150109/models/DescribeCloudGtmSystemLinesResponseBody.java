@@ -20,7 +20,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
      * <p>The data of the system lines in a tree structure. The complete data is not listed due to its large size.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;SystemLinesTree&quot;:&quot;[{\&quot;displayName\&quot;:\&quot;默认\&quot;,\&quot;id\&quot;:\&quot;default\&quot;,\&quot;isAvailable\&quot;:true,\&quot;name\&quot;:\&quot;默认\&quot;,\&quot;parentId\&quot;:\&quot;\&quot;}</p>
+     * <p>&quot;SystemLinesTree&quot;:&quot;[{&quot;displayName&quot;:&quot;默认&quot;,&quot;id&quot;:&quot;default&quot;,&quot;isAvailable&quot;:true,&quot;name&quot;:&quot;默认&quot;,&quot;parentId&quot;:&quot;&quot;}</p>
      */
     @NameInMap("SystemLinesTree")
     public String systemLinesTree;

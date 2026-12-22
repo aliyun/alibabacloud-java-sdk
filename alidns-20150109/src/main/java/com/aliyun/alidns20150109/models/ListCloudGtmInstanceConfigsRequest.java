@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned values. Valid values:</p>
      * <ul>
-     * <li><p>zh-CN: Chinese</p>
+     * <li><p>zh-CN: Chinese.</p>
      * </li>
-     * <li><p>en-US (default): English</p>
+     * <li><p>en-US: English. This is the default value.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. Generate a unique token for each request. The token can contain a maximum of 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>
@@ -29,11 +29,11 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The status of the domain name instance:</p>
+     * <p>The enable status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p>enable: The GTM instance uses intelligent scheduling policies.</p>
+     * <li><p>enable: Enabled. The intelligent scheduling policy of the GTM instance takes effect.</p>
      * </li>
-     * <li><p>disable: The intelligent scheduling policies of the GTM instance are unavailable.</p>
+     * <li><p>disable: Disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
      * </li>
      * </ul>
      * 
@@ -44,7 +44,7 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public String enableStatus;
 
     /**
-     * <p>The ID of the Global Traffic Manager (GTM) 3.0 instance.</p>
+     * <p>The instance ID of the Global Traffic Manager (GTM) 3.0.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-wwo3a3h****</p>
@@ -53,7 +53,7 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The GTM access domain name. The domain name is a combination of the host record (ScheduleHostname) and the root or subdomain (ScheduleZoneName).</p>
+     * <p>The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) followed by the root domain or subdomain (the value of the ScheduleZoneName parameter).</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -91,7 +91,7 @@ public class ListCloudGtmInstanceConfigsRequest extends TeaModel {
     public String scheduleDomainName;
 
     /**
-     * <p>The root domain, such as example.com, or subdomain, such as a.example.com, of the GTM access domain name. This is typically a domain name that is hosted in an authoritative zone in the Alibaba Cloud DNS console and belongs to the same account as the GTM instance.</p>
+     * <p>The root domain (such as example.com) or subdomain (such as a.example.com) of the GTM access domain name. In most cases, this is a domain name hosted in the authoritative resolution feature of the Alibaba Cloud DNS console to parse and manage under the account to which the GTM instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeAtiCertificateResponseBody extends TeaModel {
     /**
-     * <p>The access denied details. This field is returned only when RAM authentication fails.</p>
+     * <p>The details of the access denied error. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public DescribeAtiCertificateResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The agent host address.</p>
+     * <p>The host address of the agent.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -20,7 +20,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String agentHost;
 
     /**
-     * <p>The agent ID. After CNNIC real-name authentication, CNNIC assigns a unified agent ID. The agent ID serves as the unique identifier that binds the agent to the real-name authenticated registrant.</p>
+     * <p>The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.</p>
      * 
      * <strong>example:</strong>
      * <p>csp01860716@5e0964fd-951c-4e45-b518-d09d4d2db8ca</p>
@@ -43,7 +43,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----
      * MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSjANBgkqhkiG9w0BAQUFAD...
-     * （中间是一长串经过 Base64 编码的数据）
+     * (A long string of Base64-encoded data in the middle)
      * ...
      * -----END CERTIFICATE-----</p>
      */
@@ -53,8 +53,8 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     /**
      * <p>The certificate type. Valid values:</p>
      * <ul>
-     * <li>Server: server certificate.</li>
-     * <li>Identity: identity certificate.</li>
+     * <li>Server: server certificate</li>
+     * <li>Identity: identity certificate</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,7 +73,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The issuer information of the certificate, identified in Distinguished Names (DN) format.</p>
+     * <p>The issuer information of the certificate, which is identified by a distinguished name (DN).</p>
      * 
      * <strong>example:</strong>
      * <p>DigiCert Inc</p>
@@ -100,7 +100,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String notBefore;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
@@ -109,7 +109,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The Subject Alternative Name (SAN), which specifies additional identities for the certificate subject.</p>
+     * <p>The subject alternative name (SAN) of the certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;dNSName: example.com, dNSName: <a href="http://www.example.com">www.example.com</a>&quot;,</p>
@@ -118,7 +118,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String san;
 
     /**
-     * <p>The serial number that indicates the priority of the returned address. A smaller value indicates a higher priority.</p>
+     * <p>The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -127,7 +127,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String serialNumber;
 
     /**
-     * <p>The certificate source.</p>
+     * <p>The source of the certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>BYOC</p>
@@ -149,7 +149,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The certificate subject (owner), identified in DN format.</p>
+     * <p>The subject (owner) of the certificate, which is identified by a DN.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:eventbridge:cn-hangzhou:1825725063814405:eventstreaming/dsadsad123213-trigger1</p>
@@ -158,7 +158,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
     public String subject;
 
     /**
-     * <p>The DNS TLSA record value that stores the certificate public key fingerprint.</p>
+     * <p>The DNS TLSA record value that stores the public key fingerprint of the certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>3 1 1 2ea103e8c5ba3466ff7f94cc28336b40ce7432e55a2fc37e86b65e55737c45662</p>
@@ -326,7 +326,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
 
     public static class DescribeAtiCertificateResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>CreateUser</p>
@@ -335,7 +335,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authenticated principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -344,7 +344,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authenticated principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -362,7 +362,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted complete diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -371,10 +371,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: Explicit deny.</li>
-         * <li>ImplicitDeny: Implicit deny.</li>
+         * <li>ExplicitDeny: explicit deny</li>
+         * <li>ImplicitDeny: implicit deny</li>
          * </ul>
          * 
          * <strong>example:</strong>

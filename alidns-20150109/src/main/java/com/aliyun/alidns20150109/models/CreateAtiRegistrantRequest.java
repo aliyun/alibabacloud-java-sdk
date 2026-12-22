@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateAtiRegistrantRequest extends TeaModel {
     /**
-     * <p>The country or region of the registrant. Specify a 2-character country or region code (refer to GB/T 2659.1-2022).</p>
+     * <p>The country or region to which the registrant belongs. Specify a two-letter country or region code based on GB/T 2659.1-2022.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>CN</p>
+     * <p>China</p>
      */
     @NameInMap("Cc")
     public String cc;
 
     /**
-     * <p>The city of the registrant. The value cannot exceed 255 characters in length. If the country is China, the value must comply with GB/T 2260-2007.</p>
+     * <p>The city where the registrant is located. The city name can be up to 255 characters in length. If the country is China, the city name must comply with GB/T 2260-2007.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,9 +25,9 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String city;
 
     /**
-     * <p>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.</p>
+     * <p>Ensures the idempotence of the request. Generate a unique value from your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may vary.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The document number of the registrant. The number cannot exceed 50 characters in length.</p>
+     * <p>The identity document number of the registrant. The number can be up to 50 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,17 +47,17 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String documentCode;
 
     /**
-     * <p>The document image of the registrant (base64-encoded). The original file size must be between 50 KB and 3 MB.</p>
+     * <p>The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Document image</p>
+     * <p>Identity document image</p>
      */
     @NameInMap("DocumentImage")
     public String documentImage;
 
     /**
-     * <p>The document type of the registrant.</p>
+     * <p>The type of the identity document of the registrant.</p>
      * <table>
      * <thead>
      * <tr>
@@ -67,7 +67,7 @@ public class CreateAtiRegistrantRequest extends TeaModel {
      * </thead>
      * <tbody><tr>
      * <td>SFZ</td>
-     * <td>ID card</td>
+     * <td>Resident Identity Card</td>
      * </tr>
      * <tr>
      * <td>HZ</td>
@@ -75,19 +75,19 @@ public class CreateAtiRegistrantRequest extends TeaModel {
      * </tr>
      * <tr>
      * <td>ORG</td>
-     * <td>Organization code certificate</td>
+     * <td>Organization Code Certificate</td>
      * </tr>
      * <tr>
      * <td>YYZZ</td>
-     * <td>Business license</td>
+     * <td>Business License</td>
      * </tr>
      * <tr>
      * <td>BDDM</td>
-     * <td>Military unit code</td>
+     * <td>Military Unit Code</td>
      * </tr>
      * <tr>
      * <td>CHNSHXYD</td>
-     * <td>Unified Social Credit Code certificate of the People\&quot;s Republic of China</td>
+     * <td>Unified Social Credit Code Certificate of the People&quot;s Republic of China</td>
      * </tr>
      * <tr>
      * <td>GAJMTX</td>
@@ -99,43 +99,43 @@ public class CreateAtiRegistrantRequest extends TeaModel {
      * </tr>
      * <tr>
      * <td>GATLYCZD</td>
-     * <td>Registration certificate for permanent representative offices of tourism departments in Hong Kong, Macao, and Taiwan</td>
+     * <td>Approval and Registration Certificate for Resident Representative Offices of Tourism Departments in Hong Kong, Macao, and Taiwan Regions</td>
      * </tr>
      * <tr>
      * <td>GAXWZNDJ</td>
-     * <td>Registration certificate for permanent mainland journalist stations of Hong Kong and Macao news agencies</td>
+     * <td>Registration Certificate for Resident Journalist Offices of Hong Kong and Macao News Agencies in the Mainland</td>
      * </tr>
      * <tr>
      * <td>GZJGZY</td>
-     * <td>Notary office practice certificate</td>
+     * <td>Notary Public Practice Certificate</td>
      * </tr>
      * <tr>
      * <td>JDDWFW</td>
-     * <td>Military unit paid service license</td>
+     * <td>License for Paid External Services of Military Units</td>
      * </tr>
      * <tr>
      * <td>JGZ</td>
-     * <td>Military officer certificate</td>
+     * <td>Military Officer Certificate</td>
      * </tr>
      * <tr>
      * <td>JJHFR</td>
-     * <td>Foundation legal person registration certificate</td>
+     * <td>Registration Certificate for Foundation Legal Persons</td>
      * </tr>
      * <tr>
      * <td>LSZY</td>
-     * <td>Law firm practice license</td>
+     * <td>Law Firm Practice License</td>
      * </tr>
      * <tr>
      * <td>MBFQY</td>
-     * <td>Private non-enterprise unit registration certificate</td>
+     * <td>Registration Certificate for Private Non-Enterprise Units</td>
      * </tr>
      * <tr>
      * <td>MBXXBX</td>
-     * <td>Private school operating license</td>
+     * <td>School Running License for Private Schools</td>
      * </tr>
      * <tr>
      * <td>NCJTJJZZ</td>
-     * <td>Rural collective economic organization registration certificate</td>
+     * <td>Registration Certificate for Rural Collective Economic Organizations</td>
      * </tr>
      * <tr>
      * <td>QTTYDM</td>
@@ -143,67 +143,67 @@ public class CreateAtiRegistrantRequest extends TeaModel {
      * </tr>
      * <tr>
      * <td>SFJD</td>
-     * <td>Judicial appraisal license</td>
+     * <td>Judicial Appraisal License</td>
      * </tr>
      * <tr>
      * <td>SHTTFR</td>
-     * <td>Social organization legal person registration certificate</td>
+     * <td>Registration Certificate for Social Group Legal Persons</td>
      * </tr>
      * <tr>
      * <td>SHFWJG</td>
-     * <td>Social service institution registration certificate</td>
+     * <td>Registration Certificate for Social Service Agencies</td>
      * </tr>
      * <tr>
      * <td>SYDWFR</td>
-     * <td>Public institution legal person certificate</td>
+     * <td>Legal Person Certificate for Public Institutions</td>
      * </tr>
      * <tr>
      * <td>TYDM</td>
-     * <td>Unified Social Credit Code certificate</td>
+     * <td>Unified Social Credit Code Certificate</td>
      * </tr>
      * <tr>
      * <td>YLJGZY</td>
-     * <td>Medical institution practice license</td>
+     * <td>Medical Institution Practice License</td>
      * </tr>
      * <tr>
      * <td>ZCWYHDJZ</td>
-     * <td>Arbitration commission registration certificate</td>
+     * <td>Registration Certificate for Arbitration Commissions</td>
      * </tr>
      * <tr>
      * <td>ZJCS</td>
-     * <td>Religious activity venue registration certificate</td>
+     * <td>Registration Certificate for Religious Activity Venues</td>
      * </tr>
      * <tr>
      * <td>BJWSXX</td>
-     * <td>Operating license for schools for children of foreign embassy staff in Beijing</td>
+     * <td>School Running License for Children&quot;s Schools of Foreign Diplomatic Missions in Beijing</td>
      * </tr>
      * <tr>
      * <td>JWJG</td>
-     * <td>Certificate of overseas institution</td>
+     * <td>Certificate of Overseas Institution</td>
      * </tr>
      * <tr>
      * <td>JWFZFDBJ</td>
-     * <td>Registration certificate for representative offices of overseas non-governmental organizations</td>
+     * <td>Registration Certificate for Representative Offices of Overseas Non-Governmental Organizations</td>
      * </tr>
      * <tr>
      * <td>WGCZJG</td>
-     * <td>Registration certificate for permanent representative offices of foreign enterprises</td>
+     * <td>Registration Certificate for Resident Representative Offices of Foreign Enterprises</td>
      * </tr>
      * <tr>
      * <td>WGZHWH</td>
-     * <td>Registration certificate for foreign cultural centers in China</td>
+     * <td>Registration Certificate for Foreign Cultural Centers in China</td>
      * </tr>
      * <tr>
      * <td>WGZHXWJG</td>
-     * <td>Certificate for foreign news agencies in China</td>
+     * <td>Certificate for Foreign News Agencies in China</td>
      * </tr>
      * <tr>
      * <td>WJLSFZ</td>
-     * <td>Foreigner permanent residence ID card</td>
+     * <td>Foreign Permanent Resident ID Card</td>
      * </tr>
      * <tr>
      * <td>WLCZJG</td>
-     * <td>Registration certificate for permanent representative offices of foreign government tourism departments</td>
+     * <td>Approval and Registration Certificate for Resident Representative Offices of Foreign Government Tourism Departments</td>
      * </tr>
      * <tr>
      * <td>QT</td>
@@ -219,7 +219,7 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String documentType;
 
     /**
-     * <p>The email address. The address cannot exceed 300 characters in length.</p>
+     * <p>The email address. The email address can be up to 300 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -229,17 +229,17 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String email;
 
     /**
-     * <p>The name of the registrant. The name cannot exceed 255 characters in length.</p>
+     * <p>The name of the registrant. The name can be up to 255 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Zhang XX</p>
+     * <p>John Doe</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The phone number of the registrant. The value cannot exceed 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.</p>
+     * <p>The contact phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -249,7 +249,7 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String phone;
 
     /**
-     * <p>The province of the registrant. The value cannot exceed 255 characters in length. If the country is China, the value must comply with GB/T 2260-2007.</p>
+     * <p>The province where the registrant is located. The province name can be up to 255 characters in length. If the country is China, the province name must comply with GB/T 2260-2007.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class CreateAtiRegistrantRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>The address of the registrant. The value cannot exceed 255 characters in length.</p>
+     * <p>The street address of the registrant. The address can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>XX District, XX Street</p>

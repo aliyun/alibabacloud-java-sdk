@@ -4,9 +4,21 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class RemovePdnsAppKeyRequest extends TeaModel {
+    /**
+     * <p>The ID of the Public DNS AppKey to query or manage.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456_789012</p>
+     */
     @NameInMap("AppKeyId")
     public String appKeyId;
 
+    /**
+     * <p>Specifies the language of the response.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 

@@ -8,11 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
-        this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("cn-hangzhou", "alidns.aliyuncs.com"),
-            new TeaPair("public", "alidns.aliyuncs.com")
-        );
+        this._productId = "Alidns";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
+        this._endpointRule = "central";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("alidns", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -32,11 +31,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The end IP address of an IP address segment must be greater than or equal to its start IP address.
-     * The IP address ranges of segments cannot overlap across any custom lines for the domain name.</p>
+     * <p>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+     * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a custom line for a domain name.</p>
+     * <p>Adds a custom line to a domain name.</p>
      * 
      * @param request AddCustomLineRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -80,11 +79,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The end IP address of an IP address segment must be greater than or equal to its start IP address.
-     * The IP address ranges of segments cannot overlap across any custom lines for the domain name.</p>
+     * <p>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+     * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a custom line for a domain name.</p>
+     * <p>Adds a custom line to a domain name.</p>
      * 
      * @param request AddCustomLineRequest
      * @return AddCustomLineResponse
@@ -96,7 +95,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a domain name to the DNS authoritative proxy service.</p>
+     * <p>Adds an authoritative DNS proxy domain name based on the specified parameters.</p>
      * 
      * @param request AddDnsCacheDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -160,7 +159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a domain name to the DNS authoritative proxy service.</p>
+     * <p>Adds an authoritative DNS proxy domain name based on the specified parameters.</p>
      * 
      * @param request AddDnsCacheDomainRequest
      * @return AddDnsCacheDomainResponse
@@ -172,7 +171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an access strategy.</p>
+     * <p>Creates an access policy.</p>
      * 
      * @param request AddDnsGtmAccessStrategyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -268,7 +267,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an access strategy.</p>
+     * <p>Creates an access policy.</p>
      * 
      * @param request AddDnsGtmAccessStrategyRequest
      * @return AddDnsGtmAccessStrategyResponse
@@ -280,7 +279,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an address pool.</p>
+     * <p>Creates an address pool.</p>
      * 
      * @param request AddDnsGtmAddressPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -360,7 +359,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an address pool.</p>
+     * <p>Creates an address pool.</p>
      * 
      * @param request AddDnsGtmAddressPoolRequest
      * @return AddDnsGtmAddressPoolResponse
@@ -372,7 +371,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>**</p>
+     * <hr>
      * 
      * <b>summary</b> : 
      * <p>Creates a health check.</p>
@@ -435,7 +434,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>**</p>
+     * <hr>
      * 
      * <b>summary</b> : 
      * <p>Creates a health check.</p>
@@ -450,10 +449,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</p>
+     * <p>For information about domain name validity, see:
+     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a domain name.</p>
+     * <p>Adds a domain name based on the specified parameters.</p>
      * 
      * @param request AddDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -497,10 +498,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</p>
+     * <p>For information about domain name validity, see:
+     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a domain name.</p>
+     * <p>Adds a domain name based on the specified parameters.</p>
      * 
      * @param request AddDomainRequest
      * @return AddDomainResponse
@@ -512,7 +515,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a backup for a domain based on the specified domain name and backup cycle.</p>
+     * <p>Creates a backup for a domain name based on the specified domain name and backup cycle.</p>
      * 
      * @param request AddDomainBackupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -552,7 +555,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a backup for a domain based on the specified domain name and backup cycle.</p>
+     * <p>Creates a backup for a domain name based on the specified domain name and backup cycle.</p>
      * 
      * @param request AddDomainBackupRequest
      * @return AddDomainBackupResponse
@@ -564,7 +567,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a domain name group.</p>
+     * <p>Adds a domain name group based on the specified parameters.</p>
      * 
      * @param request AddDomainGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -600,7 +603,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a domain name group.</p>
+     * <p>Adds a domain name group based on the specified parameters.</p>
      * 
      * @param request AddDomainGroupRequest
      * @return AddDomainGroupResponse
@@ -612,7 +615,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a DNS record.</p>
+     * <p>Adds a DNS record based on the specified parameters.</p>
      * 
      * @param request AddDomainRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -676,7 +679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a DNS record.</p>
+     * <p>Adds a DNS record based on the specified parameters.</p>
      * 
      * @param request AddDomainRecordRequest
      * @return AddDomainRecordResponse
@@ -688,7 +691,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an access strategy based on the specified parameters.</p>
+     * <p>Creates an access policy.</p>
      * 
      * @param request AddGtmAccessStrategyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -740,7 +743,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an access strategy based on the specified parameters.</p>
+     * <p>Creates an access policy.</p>
      * 
      * @param request AddGtmAccessStrategyRequest
      * @return AddGtmAccessStrategyResponse
@@ -844,7 +847,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a health check.</p>
+     * <p>Creates a health check.</p>
      * 
      * @param request AddGtmMonitorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -904,7 +907,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a health check.</p>
+     * <p>Creates a health check.</p>
      * 
      * @param request AddGtmMonitorRequest
      * @return AddGtmMonitorResponse
@@ -916,7 +919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a disaster recovery plan.</p>
+     * <p>Creates a disaster recovery plan.</p>
      * 
      * @param request AddGtmRecoveryPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -960,7 +963,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a disaster recovery plan.</p>
+     * <p>Creates a disaster recovery plan.</p>
      * 
      * @param request AddGtmRecoveryPlanRequest
      * @return AddGtmRecoveryPlanResponse
@@ -973,14 +976,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.</li>
-     * <li>To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).</li>
-     * <li>By default, the list of DNS records is sorted from newest to oldest.</li>
-     * <li>You can specify a domain group ID (GroupId). The \<code>All Domains\\</code> group includes all domain names. The \<code>Default Group\\</code> includes domain names that are not assigned to a group.</li>
+     * <li>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</li>
+     * <li>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</li>
+     * <li>By default, the DNS record list is sorted in descending order of the time when the records were added.</li>
+     * <li>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds an authoritative record for recursive resolution.</p>
+     * <p>Creates a built-in authoritative resolution record for recursion parse.</p>
      * 
      * @param request AddRecursionRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1049,14 +1052,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.</li>
-     * <li>To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).</li>
-     * <li>By default, the list of DNS records is sorted from newest to oldest.</li>
-     * <li>You can specify a domain group ID (GroupId). The \<code>All Domains\\</code> group includes all domain names. The \<code>Default Group\\</code> includes domain names that are not assigned to a group.</li>
+     * <li>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</li>
+     * <li>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</li>
+     * <li>By default, the DNS record list is sorted in descending order of the time when the records were added.</li>
+     * <li>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds an authoritative record for recursive resolution.</p>
+     * <p>Creates a built-in authoritative resolution record for recursion parse.</p>
      * 
      * @param request AddRecursionRecordRequest
      * @return AddRecursionRecordResponse
@@ -1130,11 +1133,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API adds the serverHold property to a specified domain name.</li>
+     * <li>This operation adds the serverHold attribute for a specified domain name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds the serverHold status to a specified domain name.</p>
+     * <p>Adds the serverHold status information for a specific domain name.</p>
      * 
      * @param request AddRspDomainServerHoldStatusForGatewayRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1176,11 +1179,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API adds the serverHold property to a specified domain name.</li>
+     * <li>This operation adds the serverHold attribute for a specified domain name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds the serverHold status to a specified domain name.</p>
+     * <p>Adds the serverHold status information for a specific domain name.</p>
      * 
      * @param request AddRspDomainServerHoldStatusForGatewayRequest
      * @return AddRspDomainServerHoldStatusForGatewayResponse
@@ -1192,13 +1195,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Adds the serverHold status for a specified domain name.</li>
+     * <li>This operation adds the serverHold status information for a specified domain name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds the serverHold status for a specified domain name.</p>
+     * <p>Adds the serverHold status information for a specific domain name.</p>
      * 
      * @param request AddRspDomainServerHoldStatusForGatewayOteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1238,13 +1241,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Adds the serverHold status for a specified domain name.</li>
+     * <li>This operation adds the serverHold status information for a specified domain name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds the serverHold status for a specified domain name.</p>
+     * <p>Adds the serverHold status information for a specific domain name.</p>
      * 
      * @param request AddRspDomainServerHoldStatusForGatewayOteRequest
      * @return AddRspDomainServerHoldStatusForGatewayOteResponse
@@ -1375,12 +1378,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.</strong></li>
-     * <li><strong>This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.</strong></li>
+     * <li><strong>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</strong></li>
+     * <li><strong>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</strong></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the domain name that is attached to a Cloud DNS product.</p>
+     * <p>Replaces the domain name bound to an Alibaba Cloud DNS instance.</p>
      * 
      * @param request ChangeDomainOfDnsProductRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1429,12 +1432,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.</strong></li>
-     * <li><strong>This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.</strong></li>
+     * <li><strong>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</strong></li>
+     * <li><strong>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</strong></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the domain name that is attached to a Cloud DNS product.</p>
+     * <p>Replaces the domain name bound to an Alibaba Cloud DNS instance.</p>
      * 
      * @param request ChangeDomainOfDnsProductRequest
      * @return ChangeDomainOfDnsProductResponse
@@ -1584,7 +1587,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers an agent - Step 2: Generates a DNS record for domain ownership verification.</p>
+     * <p>Generates DNS records for domain ownership verification in step 2 of agent registration.</p>
      * 
      * @param request CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1620,7 +1623,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers an agent - Step 2: Generates a DNS record for domain ownership verification.</p>
+     * <p>Generates DNS records for domain ownership verification in step 2 of agent registration.</p>
      * 
      * @param request CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
      * @return CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse
@@ -1632,7 +1635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a real-name registrant.</p>
+     * <p>Submits a registrant for real-name verification.</p>
      * 
      * @param request CreateAtiRegistrantRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1704,7 +1707,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a real-name registrant.</p>
+     * <p>Submits a registrant for real-name verification.</p>
      * 
      * @param request CreateAtiRegistrantRequest
      * @return CreateAtiRegistrantResponse
@@ -2052,7 +2055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a public DNS AccessKey.</p>
+     * <p>Creates a Public DNS AccessKey.</p>
      * 
      * @param request CreatePdnsAppKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2088,7 +2091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a public DNS AccessKey.</p>
+     * <p>Creates a Public DNS AccessKey.</p>
      * 
      * @param request CreatePdnsAppKeyRequest
      * @return CreatePdnsAppKeyResponse
@@ -2100,7 +2103,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Public DNS UDP IP Address Segment</p>
+     * <p>Creates a UDP IP address range for Public DNS.</p>
      * 
      * @param request CreatePdnsUdpIpSegmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2144,7 +2147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Public DNS UDP IP Address Segment</p>
+     * <p>Creates a UDP IP address range for Public DNS.</p>
      * 
      * @param request CreatePdnsUdpIpSegmentRequest
      * @return CreatePdnsUdpIpSegmentResponse
@@ -2156,7 +2159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes Agent registration information.</p>
+     * <p>Deletes the agent registration information.</p>
      * 
      * @param request DeleteAtiAgentRegisterInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2192,7 +2195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes Agent registration information.</p>
+     * <p>Deletes the agent registration information.</p>
      * 
      * @param request DeleteAtiAgentRegisterInfoRequest
      * @return DeleteAtiAgentRegisterInfoResponse
@@ -2204,7 +2207,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes a verified registrant.</p>
+     * <p>Revokes the real-name registration of a registrant.</p>
      * 
      * @param request DeleteAtiRegistrantRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2240,7 +2243,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes a verified registrant.</p>
+     * <p>Revokes the real-name registration of a registrant.</p>
      * 
      * @param request DeleteAtiRegistrantRequest
      * @return DeleteAtiRegistrantResponse
@@ -2304,7 +2307,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an address pool.</p>
+     * <p>Deletes an IPAM pool based on the specified parameters.</p>
      * 
      * @param request DeleteCloudGtmAddressPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2344,7 +2347,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an address pool.</p>
+     * <p>Deletes an IPAM pool based on the specified parameters.</p>
      * 
      * @param request DeleteCloudGtmAddressPoolRequest
      * @return DeleteCloudGtmAddressPoolResponse
@@ -3126,7 +3129,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of Agent registration information.</p>
+     * <p>Queries the details of an agent registration record.</p>
      * 
      * @param request DescribeAtiAgentRegisterInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3162,7 +3165,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of Agent registration information.</p>
+     * <p>Queries the details of an agent registration record.</p>
      * 
      * @param request DescribeAtiAgentRegisterInfoRequest
      * @return DescribeAtiAgentRegisterInfoResponse
@@ -3174,7 +3177,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries agent information from the Agent marketplace for the SDK.</p>
+     * <p>Queries the agent information for the SDK.</p>
      * 
      * @param request DescribeAtiAgentRegisterInfoMarketRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3226,7 +3229,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries agent information from the Agent marketplace for the SDK.</p>
+     * <p>Queries the agent information for the SDK.</p>
      * 
      * @param request DescribeAtiAgentRegisterInfoMarketRequest
      * @return DescribeAtiAgentRegisterInfoMarketResponse
@@ -3708,7 +3711,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the global alert configuration for Global Traffic Manager (GTM).</p>
+     * <p>Retrieves the global alert configuration.</p>
      * 
      * @param request DescribeCloudGtmGlobalAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3744,7 +3747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the global alert configuration for Global Traffic Manager (GTM).</p>
+     * <p>Retrieves the global alert configuration.</p>
      * 
      * @param request DescribeCloudGtmGlobalAlertRequest
      * @return DescribeCloudGtmGlobalAlertResponse
@@ -3812,7 +3815,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.</p>
+     * <p>Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.</p>
      * 
      * @param request DescribeCloudGtmInstanceConfigFullInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3856,7 +3859,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.</p>
+     * <p>Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.</p>
      * 
      * @param request DescribeCloudGtmInstanceConfigFullInfoRequest
      * @return DescribeCloudGtmInstanceConfigFullInfoResponse
@@ -3915,6 +3918,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the overview information of a GTM instance.</p>
+     * 
      * @param request DescribeCloudGtmSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeCloudGtmSummaryResponse
@@ -3944,6 +3950,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the overview information of a GTM instance.</p>
+     * 
      * @param request DescribeCloudGtmSummaryRequest
      * @return DescribeCloudGtmSummaryResponse
      */
@@ -4155,7 +4164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries authoritative proxy domain names based on the specified parameters.</p>
+     * <p>Queries the list of authoritative proxy domain names of a user based on a parameter query.</p>
      * 
      * @param request DescribeDnsCacheDomainsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4199,7 +4208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries authoritative proxy domain names based on the specified parameters.</p>
+     * <p>Queries the list of authoritative proxy domain names of a user based on a parameter query.</p>
      * 
      * @param request DescribeDnsCacheDomainsRequest
      * @return DescribeDnsCacheDomainsResponse
@@ -4211,7 +4220,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the access strategies for a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the access policies of an instance by instance ID.</p>
      * 
      * @param request DescribeDnsGtmAccessStrategiesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4259,7 +4268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the access strategies for a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the access policies of an instance by instance ID.</p>
      * 
      * @param request DescribeDnsGtmAccessStrategiesRequest
      * @return DescribeDnsGtmAccessStrategiesResponse
@@ -4271,7 +4280,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specified access strategy.</p>
+     * <p>Retrieves the details of an access policy by using the access policy ID.</p>
      * 
      * @param request DescribeDnsGtmAccessStrategyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4307,7 +4316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specified access strategy.</p>
+     * <p>Retrieves the details of an access policy by using the access policy ID.</p>
      * 
      * @param request DescribeDnsGtmAccessStrategyRequest
      * @return DescribeDnsGtmAccessStrategyResponse
@@ -4515,7 +4524,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an instance based on the specified instance ID.</p>
+     * <p>Retrieves the details of an instance by instance ID.</p>
      * 
      * @param request DescribeDnsGtmInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4551,7 +4560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an instance based on the specified instance ID.</p>
+     * <p>Retrieves the details of an instance by instance ID.</p>
      * 
      * @param request DescribeDnsGtmInstanceRequest
      * @return DescribeDnsGtmInstanceResponse
@@ -4563,7 +4572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an address pool by its ID.</p>
+     * <p>Retrieves the details of an address pool by address pool ID.</p>
      * 
      * @param request DescribeDnsGtmInstanceAddressPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4599,7 +4608,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an address pool by its ID.</p>
+     * <p>Retrieves the details of an address pool by address pool ID.</p>
      * 
      * @param request DescribeDnsGtmInstanceAddressPoolRequest
      * @return DescribeDnsGtmInstanceAddressPoolResponse
@@ -4611,7 +4620,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves a list of address pools by GTM instance ID.</p>
      * 
      * @param request DescribeDnsGtmInstanceAddressPoolsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4655,7 +4664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves a list of address pools by GTM instance ID.</p>
      * 
      * @param request DescribeDnsGtmInstanceAddressPoolsRequest
      * @return DescribeDnsGtmInstanceAddressPoolsResponse
@@ -4823,7 +4832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs for an instance.</p>
+     * <p>Retrieves a list of operation logs by instance ID.</p>
      * 
      * @param request DescribeDnsGtmLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4879,7 +4888,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs for an instance.</p>
+     * <p>Retrieves a list of operation logs by instance ID.</p>
      * 
      * @param request DescribeDnsGtmLogsRequest
      * @return DescribeDnsGtmLogsResponse
@@ -4891,7 +4900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available configurations for DNS health checks.</p>
+     * <p>Retrieves the configurable settings for DNS health checks.</p>
      * 
      * @param request DescribeDnsGtmMonitorAvailableConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4923,7 +4932,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available configurations for DNS health checks.</p>
+     * <p>Retrieves the configurable settings for DNS health checks.</p>
      * 
      * @param request DescribeDnsGtmMonitorAvailableConfigRequest
      * @return DescribeDnsGtmMonitorAvailableConfigResponse
@@ -4935,7 +4944,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the health check configuration for an address pool.</p>
+     * <p>Retrieves the health check configuration of an address pool.</p>
      * 
      * @param request DescribeDnsGtmMonitorConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4971,7 +4980,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the health check configuration for an address pool.</p>
+     * <p>Retrieves the health check configuration of an address pool.</p>
      * 
      * @param request DescribeDnsGtmMonitorConfigRequest
      * @return DescribeDnsGtmMonitorConfigResponse
@@ -4983,7 +4992,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.</p>
+     * <p>Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.</p>
      * 
      * @param request DescribeDnsProductInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5023,7 +5032,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.</p>
+     * <p>Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.</p>
      * 
      * @param request DescribeDnsProductInstanceRequest
      * @return DescribeDnsProductInstanceResponse
@@ -5036,11 +5045,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p><strong>If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.</strong></p>
+     * <p><strong>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</strong></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of paid DNS product instances that match the specified parameters.</p>
+     * <p>Queries paid DNS product instances based on the specified parameters.</p>
      * 
      * @param request DescribeDnsProductInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5101,11 +5110,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p><strong>If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.</strong></p>
+     * <p><strong>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</strong></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of paid DNS product instances that match the specified parameters.</p>
+     * <p>Queries paid DNS product instances based on the specified parameters.</p>
      * 
      * @param request DescribeDnsProductInstancesRequest
      * @return DescribeDnsProductInstancesResponse
@@ -5569,10 +5578,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.</p>
+     * <p>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about a specified domain name.</p>
+     * <p>Queries the information about a specified domain name based on the parameter query.</p>
      * 
      * @param request DescribeDomainInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5612,10 +5621,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.</p>
+     * <p>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries information about a specified domain name.</p>
+     * <p>Queries the information about a specified domain name based on the parameter query.</p>
      * 
      * @param request DescribeDomainInfoRequest
      * @return DescribeDomainInfoResponse
@@ -5627,7 +5636,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs for a domain name based on the specified parameters.</p>
+     * <p>Queries the operation logs of a domain name based on the specified parameters.</p>
      * 
      * @param request DescribeDomainLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5687,7 +5696,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs for a domain name based on the specified parameters.</p>
+     * <p>Queries the operation logs of a domain name based on the specified parameters.</p>
      * 
      * @param request DescribeDomainLogsRequest
      * @return DescribeDomainLogsResponse
@@ -5925,7 +5934,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the request volumes for all paid domain names in your account.</p>
+     * <p>Queries the request volumes of all paid domain names under the account.</p>
      * 
      * @param request DescribeDomainResolveStatisticsSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5989,7 +5998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the request volumes for all paid domain names in your account.</p>
+     * <p>Queries the request volumes of all paid domain names under the account.</p>
      * 
      * @param request DescribeDomainResolveStatisticsSummaryRequest
      * @return DescribeDomainResolveStatisticsSummaryResponse
@@ -6001,10 +6010,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is collected hourly.</p>
+     * <p>The statistical dimension for real-time data is hourly.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of real-time requests for a specified primary domain name.</p>
+     * <p>Queries the real-time request volume data for a specified primary domain name.</p>
      * 
      * @param request DescribeDomainStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6052,10 +6061,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is collected hourly.</p>
+     * <p>The statistical dimension for real-time data is hourly.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of real-time requests for a specified primary domain name.</p>
+     * <p>Queries the real-time request volume data for a specified primary domain name.</p>
      * 
      * @param request DescribeDomainStatisticsRequest
      * @return DescribeDomainStatisticsResponse
@@ -6140,14 +6149,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.</li>
-     * <li>You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.</li>
-     * <li>By default, domain names are sorted in descending order of their creation time.</li>
-     * <li>You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.</li>
+     * <li>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</li>
+     * <li>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</li>
+     * <li>By default, the domain name list is sorted in descending order of the time when the domain names were added.</li>
+     * <li>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of domain names based on specified parameters.</p>
+     * <p>Queries the domain name list of the user based on a parameter query.</p>
      * 
      * @param request DescribeDomainsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6208,14 +6217,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.</li>
-     * <li>You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.</li>
-     * <li>By default, domain names are sorted in descending order of their creation time.</li>
-     * <li>You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.</li>
+     * <li>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</li>
+     * <li>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</li>
+     * <li>By default, the domain name list is sorted in descending order of the time when the domain names were added.</li>
+     * <li>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of domain names based on specified parameters.</p>
+     * <p>Queries the domain name list of the user based on a parameter query.</p>
      * 
      * @param request DescribeDomainsRequest
      * @return DescribeDomainsResponse
@@ -6227,7 +6236,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the access policies for an instance.</p>
+     * <p>Queries the access policies of the current instance.</p>
      * 
      * @param request DescribeGtmAccessStrategiesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6271,7 +6280,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the access policies for an instance.</p>
+     * <p>Queries the access policies of the current instance.</p>
      * 
      * @param request DescribeGtmAccessStrategiesRequest
      * @return DescribeGtmAccessStrategiesResponse
@@ -6283,7 +6292,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an access policy based on the policy ID.</p>
+     * <p>Retrieves the details of an access policy based on the policy ID.</p>
      * 
      * @param request DescribeGtmAccessStrategyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6319,7 +6328,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an access policy based on the policy ID.</p>
+     * <p>Retrieves the details of an access policy based on the policy ID.</p>
      * 
      * @param request DescribeGtmAccessStrategyRequest
      * @return DescribeGtmAccessStrategyResponse
@@ -6379,7 +6388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the list of available alert groups for a GTM instance.</p>
      * 
      * @param request DescribeGtmAvailableAlertGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6411,7 +6420,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the list of available alert groups for a GTM instance.</p>
      * 
      * @param request DescribeGtmAvailableAlertGroupRequest
      * @return DescribeGtmAvailableAlertGroupResponse
@@ -6423,7 +6432,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the details of a GTM instance.</p>
      * 
      * @param request DescribeGtmInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6463,7 +6472,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the details of a GTM instance.</p>
      * 
      * @param request DescribeGtmInstanceRequest
      * @return DescribeGtmInstanceResponse
@@ -6475,7 +6484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the details of an address pool.</p>
+     * <p>Retrieves the details of an address pool.</p>
      * 
      * @param request DescribeGtmInstanceAddressPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6511,7 +6520,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the details of an address pool.</p>
+     * <p>Retrieves the details of an address pool.</p>
      * 
      * @param request DescribeGtmInstanceAddressPoolRequest
      * @return DescribeGtmInstanceAddressPoolResponse
@@ -6523,7 +6532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the address pools of a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</p>
      * 
      * @param request DescribeGtmInstanceAddressPoolsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6567,7 +6576,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the address pools of a Global Traffic Manager (GTM) instance.</p>
+     * <p>Retrieves the address pools of a Global Traffic Manager (GTM) instance.</p>
      * 
      * @param request DescribeGtmInstanceAddressPoolsRequest
      * @return DescribeGtmInstanceAddressPoolsResponse
@@ -6579,7 +6588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the current status of an instance.</p>
+     * <p>Retrieves the current status of an instance.</p>
      * 
      * @param request DescribeGtmInstanceStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6615,7 +6624,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the current status of an instance.</p>
+     * <p>Retrieves the current status of an instance.</p>
      * 
      * @param request DescribeGtmInstanceStatusRequest
      * @return DescribeGtmInstanceStatusResponse
@@ -6675,7 +6684,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries Global Traffic Manager (GTM) instances.</p>
+     * <p>Queries the list of Global Traffic Manager (GTM) instances.</p>
      * 
      * @param request DescribeGtmInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6727,7 +6736,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries Global Traffic Manager (GTM) instances.</p>
+     * <p>Queries the list of Global Traffic Manager (GTM) instances.</p>
      * 
      * @param request DescribeGtmInstancesRequest
      * @return DescribeGtmInstancesResponse
@@ -6739,7 +6748,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of logs.</p>
+     * <p>Retrieves a list of logs.</p>
      * 
      * @param request DescribeGtmLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6795,7 +6804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of logs.</p>
+     * <p>Retrieves a list of logs.</p>
      * 
      * @param request DescribeGtmLogsRequest
      * @return DescribeGtmLogsResponse
@@ -6851,7 +6860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the health check configuration for an address pool.</p>
+     * <p>Retrieves the health check configuration of an address pool.</p>
      * 
      * @param request DescribeGtmMonitorConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6887,7 +6896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the health check configuration for an address pool.</p>
+     * <p>Retrieves the health check configuration of an address pool.</p>
      * 
      * @param request DescribeGtmMonitorConfigRequest
      * @return DescribeGtmMonitorConfigResponse
@@ -6899,7 +6908,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a disaster recovery plan.</p>
+     * <p>Queries the details of a disaster recovery plan.</p>
      * 
      * @param request DescribeGtmRecoveryPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6935,7 +6944,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a disaster recovery plan.</p>
+     * <p>Queries the details of a disaster recovery plan.</p>
      * 
      * @param request DescribeGtmRecoveryPlanRequest
      * @return DescribeGtmRecoveryPlanResponse
@@ -6947,7 +6956,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the available configurations for a disaster recovery plan.</p>
+     * <p>Retrieves the available configurations for a disaster recovery plan.</p>
      * 
      * @param request DescribeGtmRecoveryPlanAvailableConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6979,7 +6988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the available configurations for a disaster recovery plan.</p>
+     * <p>Retrieves the available configurations for a disaster recovery plan.</p>
      * 
      * @param request DescribeGtmRecoveryPlanAvailableConfigRequest
      * @return DescribeGtmRecoveryPlanAvailableConfigResponse
@@ -6991,7 +7000,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of disaster recovery plans.</p>
+     * <p>Retrieves a list of disaster recovery plans.</p>
      * 
      * @param request DescribeGtmRecoveryPlansRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7035,7 +7044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of disaster recovery plans.</p>
+     * <p>Retrieves a list of disaster recovery plans.</p>
      * 
      * @param request DescribeGtmRecoveryPlansRequest
      * @return DescribeGtmRecoveryPlansResponse
@@ -7047,7 +7056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of domain names that are attached to an instance.</p>
+     * <p>Retrieves the list of domain names bound to an instance.</p>
      * 
      * @param request DescribeInstanceDomainsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7095,7 +7104,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of domain names that are attached to an instance.</p>
+     * <p>Retrieves the list of domain names bound to an instance.</p>
      * 
      * @param request DescribeInstanceDomainsRequest
      * @return DescribeInstanceDomainsResponse
@@ -7107,10 +7116,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is aggregated hourly.</p>
+     * <p>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a global overview of statistics for public authoritative DNS.</p>
+     * <p>Queries the global overview of public authoritative resolution statistics.</p>
      * 
      * @param request DescribeInterAuthStatisticsGlobalOverviewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7154,10 +7163,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is aggregated hourly.</p>
+     * <p>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a global overview of statistics for public authoritative DNS.</p>
+     * <p>Queries the global overview of public authoritative resolution statistics.</p>
      * 
      * @param request DescribeInterAuthStatisticsGlobalOverviewRequest
      * @return DescribeInterAuthStatisticsGlobalOverviewResponse
@@ -7169,10 +7178,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data statistics are aggregated hourly.</p>
+     * <ul>
+     * <li>The statistical dimension for real-time data is hourly.</li>
+     * <li>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Historical statistics for public authoritative DNS resolution</p>
+     * <p>Queries the trends of public network authoritative parse statistics.</p>
      * 
      * @param request DescribeInterAuthStatisticsHistoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7228,10 +7240,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data statistics are aggregated hourly.</p>
+     * <ul>
+     * <li>The statistical dimension for real-time data is hourly.</li>
+     * <li>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Historical statistics for public authoritative DNS resolution</p>
+     * <p>Queries the trends of public network authoritative parse statistics.</p>
      * 
      * @param request DescribeInterAuthStatisticsHistoryRequest
      * @return DescribeInterAuthStatisticsHistoryResponse
@@ -7243,10 +7258,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is aggregated by hour.</p>
+     * <ul>
+     * <li>The statistical dimension for real-time data is by hour.</li>
+     * <li>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the summary list of public authoritative parse statistics.</p>
+     * <p>Queries the summary list of statistics information for public authoritative resolution.</p>
      * 
      * @param request DescribeInterAuthStatisticsSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7330,10 +7348,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is aggregated by hour.</p>
+     * <ul>
+     * <li>The statistical dimension for real-time data is by hour.</li>
+     * <li>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the summary list of public authoritative parse statistics.</p>
+     * <p>Queries the summary list of statistics information for public authoritative resolution.</p>
      * 
      * @param request DescribeInterAuthStatisticsSummaryRequest
      * @return DescribeInterAuthStatisticsSummaryResponse
@@ -7344,8 +7365,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a zone-level overview of statistics for public authoritative DNS.</p>
+     * <p>Retrieves the zone dimension overview of statistics information for public authoritative resolution.</p>
      * 
      * @param request DescribeInterAuthStatisticsZoneOverviewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7384,8 +7408,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a zone-level overview of statistics for public authoritative DNS.</p>
+     * <p>Retrieves the zone dimension overview of statistics information for public authoritative resolution.</p>
      * 
      * @param request DescribeInterAuthStatisticsZoneOverviewRequest
      * @return DescribeInterAuthStatisticsZoneOverviewResponse
@@ -7397,7 +7424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query parsing logs</p>
+     * <p>Queries DNS resolution logs.</p>
      * 
      * @param request DescribeInternetDnsLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7469,7 +7496,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query parsing logs</p>
+     * <p>Queries DNS resolution logs.</p>
      * 
      * @param request DescribeInternetDnsLogsRequest
      * @return DescribeInternetDnsLogsResponse
@@ -7481,7 +7508,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cache refresh instances.</p>
+     * <p>Queries a list of cache refresh plans.</p>
      * 
      * @param request DescribeIspFlushCacheInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7541,7 +7568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cache refresh instances.</p>
+     * <p>Queries a list of cache refresh plans.</p>
      * 
      * @param request DescribeIspFlushCacheInstancesRequest
      * @return DescribeIspFlushCacheInstancesResponse
@@ -7553,7 +7580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the remaining number of cache refresh operations available.</p>
+     * <p>Retrieves the remaining cache refresh quota.</p>
      * 
      * @param request DescribeIspFlushCacheRemainQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7585,7 +7612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the remaining number of cache refresh operations available.</p>
+     * <p>Retrieves the remaining cache refresh quota.</p>
      * 
      * @param request DescribeIspFlushCacheRemainQuotaRequest
      * @return DescribeIspFlushCacheRemainQuotaResponse
@@ -7597,7 +7624,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a cache flush task.</p>
+     * <p>Retrieves the details of a cache refresh task.</p>
      * 
      * @param request DescribeIspFlushCacheTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7633,7 +7660,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a cache flush task.</p>
+     * <p>Retrieves the details of a cache refresh task.</p>
      * 
      * @param request DescribeIspFlushCacheTaskRequest
      * @return DescribeIspFlushCacheTaskResponse
@@ -7645,7 +7672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cache refresh tasks.</p>
+     * <p>Retrieves a list of cache refresh tasks.</p>
      * 
      * @param request DescribeIspFlushCacheTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7705,7 +7732,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cache refresh tasks.</p>
+     * <p>Retrieves a list of cache refresh tasks.</p>
      * 
      * @param request DescribeIspFlushCacheTasksRequest
      * @return DescribeIspFlushCacheTasksResponse
@@ -7717,7 +7744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the overview of Public DNS user data.</p>
+     * <p>Retrieves an overview of Public DNS user data.</p>
      * 
      * @param request DescribePdnsAccountSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7757,7 +7784,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the overview of Public DNS user data.</p>
+     * <p>Retrieves an overview of Public DNS user data.</p>
      * 
      * @param request DescribePdnsAccountSummaryRequest
      * @return DescribePdnsAccountSummaryResponse
@@ -7769,7 +7796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the details of a public DNS AppKey</p>
+     * <p>Retrieves the details of a Public DNS AppKey.</p>
      * 
      * @param request DescribePdnsAppKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7809,7 +7836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the details of a public DNS AppKey</p>
+     * <p>Retrieves the details of a Public DNS AppKey.</p>
      * 
      * @param request DescribePdnsAppKeyRequest
      * @return DescribePdnsAppKeyResponse
@@ -7821,7 +7848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of AppKeys of Public DNS</p>
+     * <p>Retrieves the list of Public DNS AppKeys.</p>
      * 
      * @param request DescribePdnsAppKeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7853,7 +7880,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of AppKeys of Public DNS</p>
+     * <p>Retrieves the list of Public DNS AppKeys.</p>
      * 
      * @param request DescribePdnsAppKeysRequest
      * @return DescribePdnsAppKeysResponse
@@ -7865,7 +7892,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation log list of Public DNS.</p>
+     * <p>Queries the list of operation logs for Public DNS.</p>
      * 
      * @param request DescribePdnsOperateLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7925,7 +7952,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation log list of Public DNS.</p>
+     * <p>Queries the list of operation logs for Public DNS.</p>
      * 
      * @param request DescribePdnsOperateLogsRequest
      * @return DescribePdnsOperateLogsResponse
@@ -8001,7 +8028,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the request statistics for a specified subdomain.</p>
+     * <p>Queries the request volume statistics for a specified subdomain.</p>
      * 
      * @param request DescribePdnsRequestStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8061,7 +8088,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the request statistics for a specified subdomain.</p>
+     * <p>Queries the request volume statistics for a specified subdomain.</p>
      * 
      * @param request DescribePdnsRequestStatisticsRequest
      * @return DescribePdnsRequestStatisticsResponse
@@ -8073,7 +8100,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Public DNS threat logs.</p>
+     * <p>Retrieves the list of public DNS threat logs.</p>
      * 
      * @param request DescribePdnsThreatLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8137,7 +8164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Public DNS threat logs.</p>
+     * <p>Retrieves the list of public DNS threat logs.</p>
      * 
      * @param request DescribePdnsThreatLogsRequest
      * @return DescribePdnsThreatLogsResponse
@@ -8149,7 +8176,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves Public DNS threat statistics.</p>
+     * <p>Retrieves threat statistics for Public DNS.</p>
      * 
      * @param request DescribePdnsThreatStatisticRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8193,7 +8220,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves Public DNS threat statistics.</p>
+     * <p>Retrieves threat statistics for Public DNS.</p>
      * 
      * @param request DescribePdnsThreatStatisticRequest
      * @return DescribePdnsThreatStatisticResponse
@@ -8205,7 +8232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the public DNS threat statistics list.</p>
+     * <p>Retrieves the list of Public DNS threat statistics.</p>
      * 
      * @param request DescribePdnsThreatStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8285,7 +8312,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the public DNS threat statistics list.</p>
+     * <p>Retrieves the list of Public DNS threat statistics.</p>
      * 
      * @param request DescribePdnsThreatStatisticsRequest
      * @return DescribePdnsThreatStatisticsResponse
@@ -8296,8 +8323,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</li>
+     * <li>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</li>
+     * <li>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</li>
+     * <li>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of Public DNS UDP IP address ranges.</p>
+     * <p>Retrieves the list of IP address segments bound to an enterprise recursive gateway.</p>
      * 
      * @param request DescribePdnsUdpIpSegmentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8336,8 +8371,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</li>
+     * <li>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</li>
+     * <li>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</li>
+     * <li>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of Public DNS UDP IP address ranges.</p>
+     * <p>Retrieves the list of IP address segments bound to an enterprise recursive gateway.</p>
      * 
      * @param request DescribePdnsUdpIpSegmentsRequest
      * @return DescribePdnsUdpIpSegmentsResponse
@@ -8349,7 +8392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves user information for Public DNS.</p>
+     * <p>Retrieves the user information of Public DNS.</p>
      * 
      * @param request DescribePdnsUserInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8381,7 +8424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves user information for Public DNS.</p>
+     * <p>Retrieves the user information of Public DNS.</p>
      * 
      * @param request DescribePdnsUserInfoRequest
      * @return DescribePdnsUserInfoResponse
@@ -8393,7 +8436,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs for the DNS records of a domain name.</p>
+     * <p>Retrieves the DNS record operation logs for a domain name based on the specified parameters.</p>
      * 
      * @param request DescribeRecordLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8453,7 +8496,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs for the DNS records of a domain name.</p>
+     * <p>Retrieves the DNS record operation logs for a domain name based on the specified parameters.</p>
      * 
      * @param request DescribeRecordLogsRequest
      * @return DescribeRecordLogsResponse
@@ -8619,7 +8662,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries statistics on the request volume for all subdomains of a specified domain name.</p>
+     * <p>Queries the request volume statistics for all subdomains under a specified domain name.</p>
      * 
      * @param request DescribeRecordStatisticsSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8687,7 +8730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries statistics on the request volume for all subdomains of a specified domain name.</p>
+     * <p>Queries the request volume statistics for all subdomains under a specified domain name.</p>
      * 
      * @param request DescribeRecordStatisticsSummaryRequest
      * @return DescribeRecordStatisticsSummaryResponse
@@ -8699,7 +8742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes a built-in authoritative DNS record used for recursive resolution.</p>
+     * <p>Queries the details of built-in authoritative resolution parse records in HTTPDNS.</p>
      * 
      * @param request DescribeRecursionRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8731,7 +8774,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes a built-in authoritative DNS record used for recursive resolution.</p>
+     * <p>Queries the details of built-in authoritative resolution parse records in HTTPDNS.</p>
      * 
      * @param request DescribeRecursionRecordRequest
      * @return DescribeRecursionRecordResponse
@@ -8743,10 +8786,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is measured hourly.</p>
+     * <p>Real-time data is aggregated on an hourly basis.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an authoritative zone for recursive resolution.</p>
+     * <p>Queries the details of a built-in authoritative zone in HTTPDNS.</p>
      * 
      * @param request DescribeRecursionZoneRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8778,10 +8821,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is measured hourly.</p>
+     * <p>Real-time data is aggregated on an hourly basis.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an authoritative zone for recursive resolution.</p>
+     * <p>Queries the details of a built-in authoritative zone in HTTPDNS.</p>
      * 
      * @param request DescribeRecursionZoneRequest
      * @return DescribeRecursionZoneResponse
@@ -8793,7 +8836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all DNS records for a specific subdomain based on the specified parameters.</p>
+     * <p>Queries all DNS records for a specified subdomain based on the input parameters.</p>
      * 
      * @param request DescribeSubDomainRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8853,7 +8896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all DNS records for a specific subdomain based on the specified parameters.</p>
+     * <p>Queries all DNS records for a specified subdomain based on the input parameters.</p>
      * 
      * @param request DescribeSubDomainRecordsRequest
      * @return DescribeSubDomainRecordsResponse
@@ -8865,7 +8908,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all lines supported by Cloud DNS.</p>
+     * <p>Queries all resolution lines supported by Alibaba Cloud DNS.</p>
      * 
      * @param request DescribeSupportLinesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8905,7 +8948,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all lines supported by Cloud DNS.</p>
+     * <p>Queries all resolution lines supported by Alibaba Cloud DNS.</p>
      * 
      * @param request DescribeSupportLinesRequest
      * @return DescribeSupportLinesResponse
@@ -8973,7 +9016,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the domain names transferred between accounts based on the specified input parameters.</p>
+     * <p>Queries the list of cross-account DNS transfers based on the specified parameters.</p>
      * 
      * @param request DescribeTransferDomainsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9029,7 +9072,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the domain names transferred between accounts based on the specified input parameters.</p>
+     * <p>Queries the list of cross-account DNS transfers based on the specified parameters.</p>
      * 
      * @param request DescribeTransferDomainsRequest
      * @return DescribeTransferDomainsResponse
@@ -9199,7 +9242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Agent registration information.</p>
+     * <p>Queries a list of agent registration records.</p>
      * 
      * @param request ListAtiAgentRegisterInfosRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9267,7 +9310,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Agent registration information.</p>
+     * <p>Queries a list of agent registration records.</p>
      * 
      * @param request ListAtiAgentRegisterInfosRequest
      * @return ListAtiAgentRegisterInfosResponse
@@ -9650,6 +9693,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the list of alert groups available to the user.</p>
+     * 
      * @param request ListCloudGtmAvailableAlertGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListCloudGtmAvailableAlertGroupsResponse
@@ -9679,6 +9725,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the list of alert groups available to the user.</p>
+     * 
      * @param request ListCloudGtmAvailableAlertGroupsRequest
      * @return ListCloudGtmAvailableAlertGroupsResponse
      */
@@ -9689,7 +9738,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of instance configurations that contain access domain names and address pool information.</p>
+     * <p>Queries the list of instance configurations, including access domain names and address pool information.</p>
      * 
      * @param request ListCloudGtmInstanceConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9753,7 +9802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of instance configurations that contain access domain names and address pool information.</p>
+     * <p>Queries the list of instance configurations, including access domain names and address pool information.</p>
      * 
      * @param request ListCloudGtmInstanceConfigsRequest
      * @return ListCloudGtmInstanceConfigsResponse
@@ -9765,7 +9814,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of GTM 3.0 instances based on the specified parameters.</p>
+     * <p>Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.</p>
      * 
      * @param request ListCloudGtmInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9821,7 +9870,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of GTM 3.0 instances based on the specified parameters.</p>
+     * <p>Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.</p>
      * 
      * @param request ListCloudGtmInstancesRequest
      * @return ListCloudGtmInstancesResponse
@@ -9833,7 +9882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the health check monitoring nodes based on the specified input parameters.</p>
+     * <p>Queries the list of health check probe nodes based on the specified parameters.</p>
      * 
      * @param request ListCloudGtmMonitorNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9869,7 +9918,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the health check monitoring nodes based on the specified input parameters.</p>
+     * <p>Queries the list of health check probe nodes based on the specified parameters.</p>
      * 
      * @param request ListCloudGtmMonitorNodesRequest
      * @return ListCloudGtmMonitorNodesResponse
@@ -9881,7 +9930,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries health check templates based on the specified parameters.</p>
+     * <p>Queries a list of health probe templates based on the specified parameters.</p>
      * 
      * @param request ListCloudGtmMonitorTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9933,7 +9982,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries health check templates based on the specified parameters.</p>
+     * <p>Queries a list of health probe templates based on the specified parameters.</p>
      * 
      * @param request ListCloudGtmMonitorTemplatesRequest
      * @return ListCloudGtmMonitorTemplatesResponse
@@ -9945,7 +9994,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the built-in authoritative records for recursive resolution.</p>
+     * <p>Queries the built-in authoritative resolution parse records of HTTPDNS.</p>
      * 
      * @param request ListRecursionRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10021,7 +10070,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the built-in authoritative records for recursive resolution.</p>
+     * <p>Queries the built-in authoritative resolution parse records of HTTPDNS.</p>
      * 
      * @param request ListRecursionRecordsRequest
      * @return ListRecursionRecordsResponse
@@ -10034,14 +10083,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.</li>
-     * <li>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.</li>
-     * <li>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.</li>
-     * <li>If you specify multiple tag key-value pairs, the resources that match all of them are returned.</li>
+     * <li>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</li>
+     * <li>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the zones that are used for recursive resolution of built-in authoritative domain names.</p>
+     * <p>Queries the built-in authoritative zones of HTTPDNS.</p>
      * 
      * @param request ListRecursionZonesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10094,14 +10143,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.</li>
-     * <li>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.</li>
-     * <li>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.</li>
-     * <li>If you specify multiple tag key-value pairs, the resources that match all of them are returned.</li>
+     * <li>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</li>
+     * <li>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the zones that are used for recursive resolution of built-in authoritative domain names.</p>
+     * <p>Queries the built-in authoritative zones of HTTPDNS.</p>
      * 
      * @param request ListRecursionZonesRequest
      * @return ListRecursionZonesResponse
@@ -10357,10 +10406,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this operation for batch DNS tasks that do not require immediate execution.</p>
+     * <p>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds or deletes domain names and DNS records in batches.</p>
+     * <p>Performs batch operations to add or delete domain names and DNS records.</p>
      * 
      * @param request OperateBatchDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10400,10 +10449,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this operation for batch DNS tasks that do not require immediate execution.</p>
+     * <p>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds or deletes domain names and DNS records in batches.</p>
+     * <p>Performs batch operations to add or delete domain names and DNS records.</p>
      * 
      * @param request OperateBatchDomainRequest
      * @return OperateBatchDomainResponse
@@ -10415,7 +10464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Pause Public DNS Service</p>
+     * <p>Pauses the public DNS service.</p>
      * 
      * @param request PausePdnsServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10451,7 +10500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Pause Public DNS Service</p>
+     * <p>Pauses the public DNS service.</p>
      * 
      * @param request PausePdnsServiceRequest
      * @return PausePdnsServiceResponse
@@ -10519,7 +10568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Public DNS AppKey</p>
+     * <p>Deletes a Public DNS AppKey.</p>
      * 
      * @param request RemovePdnsAppKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10555,7 +10604,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Public DNS AppKey</p>
+     * <p>Deletes a Public DNS AppKey.</p>
      * 
      * @param request RemovePdnsAppKeyRequest
      * @return RemovePdnsAppKeyResponse
@@ -10567,7 +10616,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Remove Public DNS UDP IP Segment</p>
+     * <p>Deletes the UDP IP address CIDR block of public DNS.</p>
      * 
      * @param request RemovePdnsUdpIpSegmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10603,7 +10652,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Remove Public DNS UDP IP Segment</p>
+     * <p>Deletes the UDP IP address CIDR block of public DNS.</p>
      * 
      * @param request RemovePdnsUdpIpSegmentRequest
      * @return RemovePdnsUdpIpSegmentResponse
@@ -10805,7 +10854,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Replaces the address pools associated with an instance.</p>
+     * <p>Replaces the address pools associated with an instance based on the specified parameters.</p>
      * 
      * @param tmpReq ReplaceCloudGtmInstanceConfigAddressPoolRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10859,7 +10908,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Replaces the address pools associated with an instance.</p>
+     * <p>Replaces the address pools associated with an instance based on the specified parameters.</p>
      * 
      * @param request ReplaceCloudGtmInstanceConfigAddressPoolRequest
      * @return ReplaceCloudGtmInstanceConfigAddressPoolResponse
@@ -10871,7 +10920,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resume Public DNS Service</p>
+     * <p>Restores the public DNS service.</p>
      * 
      * @param request ResumePdnsServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10907,7 +10956,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resume Public DNS Service</p>
+     * <p>Restores the public DNS service.</p>
      * 
      * @param request ResumePdnsServiceRequest
      * @return ResumePdnsServiceResponse
@@ -10973,7 +11022,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes the registration information of an Agent.</p>
+     * <p>Revokes the registration information of an agent.</p>
      * 
      * @param request RevokeAtiAgentRegisterInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11017,7 +11066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes the registration information of an Agent.</p>
+     * <p>Revokes the registration information of an agent.</p>
      * 
      * @param request RevokeAtiAgentRegisterInfoRequest
      * @return RevokeAtiAgentRegisterInfoResponse
@@ -11029,7 +11078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes a real-name registrant.</p>
+     * <p>Revokes the real-name verification for a registrant.</p>
      * 
      * @param request RevokeAtiRegistrantRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11065,7 +11114,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes a real-name registrant.</p>
+     * <p>Revokes the real-name verification for a registrant.</p>
      * 
      * @param request RevokeAtiRegistrantRequest
      * @return RevokeAtiRegistrantResponse
@@ -11125,7 +11174,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for agents in the Agent Marketplace.</p>
+     * <p>Searches for agents in the Agent Square.</p>
      * 
      * @param request SearchAtiAgentRegisterInfoMarketRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11189,7 +11238,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for agents in the Agent Marketplace.</p>
+     * <p>Searches for agents in the Agent Square.</p>
      * 
      * @param request SearchAtiAgentRegisterInfoMarketRequest
      * @return SearchAtiAgentRegisterInfoMarketResponse
@@ -11377,7 +11426,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves instance configurations that match the specified parameters.</p>
+     * <p>Searches for instance configurations based on the specified parameters.</p>
      * 
      * @param request SearchCloudGtmInstanceConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11449,7 +11498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves instance configurations that match the specified parameters.</p>
+     * <p>Searches for instance configurations based on the specified parameters.</p>
      * 
      * @param request SearchCloudGtmInstanceConfigsRequest
      * @return SearchCloudGtmInstanceConfigsResponse
@@ -11461,7 +11510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation searches for instances based on specified parameters.</p>
+     * <p>Queries a list of instances based on the specified parameters.</p>
      * 
      * @param request SearchCloudGtmInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11517,7 +11566,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This operation searches for instances based on specified parameters.</p>
+     * <p>Queries a list of instances based on the specified parameters.</p>
      * 
      * @param request SearchCloudGtmInstancesRequest
      * @return SearchCloudGtmInstancesResponse
@@ -11529,7 +11578,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for health check templates.</p>
+     * <p>Queries the list of health check templates.</p>
      * 
      * @param request SearchCloudGtmMonitorTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11581,7 +11630,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for health check templates.</p>
+     * <p>Queries the list of health check templates.</p>
      * 
      * @param request SearchCloudGtmMonitorTemplatesRequest
      * @return SearchCloudGtmMonitorTemplatesResponse
@@ -11593,7 +11642,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for built-in authoritative DNS records used for recursive resolution.</p>
+     * <p>Searches for the built-in authoritative resolution parse records of HTTPDNS.</p>
      * 
      * @param request SearchRecursionRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11681,7 +11730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Searches for built-in authoritative DNS records used for recursive resolution.</p>
+     * <p>Searches for the built-in authoritative resolution parse records of HTTPDNS.</p>
      * 
      * @param request SearchRecursionRecordsRequest
      * @return SearchRecursionRecordsResponse
@@ -11694,14 +11743,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To retrieve resources, you must specify at least <code>ResourceId.N</code> or <code>Tag.N</code> (<code>Tag.N.Key</code> and <code>Tag.N.Value</code>) in the request.</li>
-     * <li><code>Tag.N</code> is a resource tag that consists of a key-value pair. If you specify only <code>Tag.N.Key</code>, all tag values associated with that key are returned. If you specify only <code>Tag.N.Value</code>, an error is returned.</li>
-     * <li>If you specify both <code>Tag.N</code> and <code>ResourceId.N</code>, the operation returns only the resources that are identified by <code>ResourceId.N</code> and match all the specified tag key-value pairs.</li>
-     * <li>If you specify multiple tag key-value pairs, only resources that match all of them are returned.</li>
+     * <li>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</li>
+     * <li>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Searches for zones of built-in authoritative domain names used for recursive resolution.</p>
+     * <p>Searches for built-in authoritative domain zones in HTTPDNS.</p>
      * 
      * @param tmpReq SearchRecursionZonesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11772,14 +11821,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To retrieve resources, you must specify at least <code>ResourceId.N</code> or <code>Tag.N</code> (<code>Tag.N.Key</code> and <code>Tag.N.Value</code>) in the request.</li>
-     * <li><code>Tag.N</code> is a resource tag that consists of a key-value pair. If you specify only <code>Tag.N.Key</code>, all tag values associated with that key are returned. If you specify only <code>Tag.N.Value</code>, an error is returned.</li>
-     * <li>If you specify both <code>Tag.N</code> and <code>ResourceId.N</code>, the operation returns only the resources that are identified by <code>ResourceId.N</code> and match all the specified tag key-value pairs.</li>
-     * <li>If you specify multiple tag key-value pairs, only resources that match all of them are returned.</li>
+     * <li>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</li>
+     * <li>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Searches for zones of built-in authoritative domain names used for recursive resolution.</p>
+     * <p>Searches for built-in authoritative domain zones in HTTPDNS.</p>
      * 
      * @param request SearchRecursionZonesRequest
      * @return SearchRecursionZonesResponse
@@ -11791,7 +11840,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&amp;M) efficiency of the GTM instance.</p>
+     * <p>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&amp;M efficiency of GTM parse.</p>
      * 
      * @param request SetCloudGtmInstanceConfigLogSwitchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11835,7 +11884,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&amp;M) efficiency of the GTM instance.</p>
+     * <p>Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&amp;M efficiency of GTM parse.</p>
      * 
      * @param request SetCloudGtmInstanceConfigLogSwitchRequest
      * @return SetCloudGtmInstanceConfigLogSwitchResponse
@@ -12237,7 +12286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits Agent registration information.</p>
+     * <p>Submits the agent registration information.</p>
      * 
      * @param request SubmitAtiAgentRegisterInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12281,7 +12330,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits Agent registration information.</p>
+     * <p>Submits the agent registration information.</p>
      * 
      * @param request SubmitAtiAgentRegisterInfoRequest
      * @return SubmitAtiAgentRegisterInfoResponse
@@ -12633,7 +12682,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify AppKey State</p>
+     * <p>Modifies the status of an AppKey.</p>
      * 
      * @param request UpdateAppKeyStateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12673,7 +12722,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify AppKey State</p>
+     * <p>Modifies the status of an AppKey.</p>
      * 
      * @param request UpdateAppKeyStateRequest
      * @return UpdateAppKeyStateResponse
@@ -12685,7 +12734,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the registration information of an Agent.</p>
+     * <p>Updates the registration information of an agent.</p>
      * 
      * @param tmpReq UpdateAtiAgentRegisterInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12759,7 +12808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the registration information of an Agent.</p>
+     * <p>Updates the registration information of an agent.</p>
      * 
      * @param request UpdateAtiAgentRegisterInfoRequest
      * @return UpdateAtiAgentRegisterInfoResponse
@@ -12771,7 +12820,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates alert settings.</p>
+     * <p>Updates the alert settings.</p>
      * 
      * @param request UpdateAtiAlertSettingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12811,7 +12860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates alert settings.</p>
+     * <p>Updates the alert settings.</p>
      * 
      * @param request UpdateAtiAlertSettingsRequest
      * @return UpdateAtiAlertSettingsResponse
@@ -12823,7 +12872,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a real-name registrant.</p>
+     * <p>Modifies the real-name registrant.</p>
      * 
      * @param request UpdateAtiRegistrantRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12899,7 +12948,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a real-name registrant.</p>
+     * <p>Modifies the real-name registrant.</p>
      * 
      * @param request UpdateAtiRegistrantRequest
      * @return UpdateAtiRegistrantResponse
@@ -13245,7 +13294,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the load balancing policy of an address pool.</p>
+     * <p>Modifies the load balancing policy of an address pool.</p>
      * 
      * @param request UpdateCloudGtmAddressPoolLbStrategyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13293,7 +13342,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the load balancing policy of an address pool.</p>
+     * <p>Modifies the load balancing policy of an address pool.</p>
      * 
      * @param request UpdateCloudGtmAddressPoolLbStrategyRequest
      * @return UpdateCloudGtmAddressPoolLbStrategyResponse
@@ -13417,7 +13466,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>更新全局流量管理告警设置</p>
+     * <p>Updates the global traffic management alert settings.</p>
      * 
      * @param tmpReq UpdateCloudGtmGlobalAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13471,7 +13520,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>更新全局流量管理告警设置</p>
+     * <p>Updates the global traffic management alert settings.</p>
      * 
      * @param request UpdateCloudGtmGlobalAlertRequest
      * @return UpdateCloudGtmGlobalAlertResponse
@@ -13482,6 +13531,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the alert configuration of an instance.</p>
+     * 
      * @param tmpReq UpdateCloudGtmInstanceConfigAlertRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateCloudGtmInstanceConfigAlertResponse
@@ -13545,6 +13597,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the alert configuration of an instance.</p>
+     * 
      * @param request UpdateCloudGtmInstanceConfigAlertRequest
      * @return UpdateCloudGtmInstanceConfigAlertResponse
      */
@@ -13624,12 +13679,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If a domain name is <strong>enabled</strong> and its health status is <strong>Normal</strong>, the service associated with the access domain name is <strong>active</strong>.</li>
-     * <li>If a domain name is <strong>disabled</strong> or its health status is <strong>abnormal</strong>, the service associated with the access domain name is <strong>unavailable</strong>.</li>
+     * <li>If the domain name is <strong>enabled</strong> and the health status is <strong>Normal</strong>, the service availability status of the accessed domain name is <strong>Available</strong>.</li>
+     * <li>If the domain name is <strong>disabled</strong> or the health status is <strong>Abnormal</strong>, the service availability status of the accessed domain name is <strong>Unavailable</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the enablement status of an instance configuration based on the input parameters.</p>
+     * <p>Updates the enable status of an instance based on the specified parameters.</p>
      * 
      * @param request UpdateCloudGtmInstanceConfigEnableStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13678,12 +13733,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If a domain name is <strong>enabled</strong> and its health status is <strong>Normal</strong>, the service associated with the access domain name is <strong>active</strong>.</li>
-     * <li>If a domain name is <strong>disabled</strong> or its health status is <strong>abnormal</strong>, the service associated with the access domain name is <strong>unavailable</strong>.</li>
+     * <li>If the domain name is <strong>enabled</strong> and the health status is <strong>Normal</strong>, the service availability status of the accessed domain name is <strong>Available</strong>.</li>
+     * <li>If the domain name is <strong>disabled</strong> or the health status is <strong>Abnormal</strong>, the service availability status of the accessed domain name is <strong>Unavailable</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the enablement status of an instance configuration based on the input parameters.</p>
+     * <p>Updates the enable status of an instance based on the specified parameters.</p>
      * 
      * @param request UpdateCloudGtmInstanceConfigEnableStatusRequest
      * @return UpdateCloudGtmInstanceConfigEnableStatusResponse
@@ -13818,6 +13873,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the name of an instance.</p>
+     * 
      * @param request UpdateCloudGtmInstanceNameRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateCloudGtmInstanceNameResponse
@@ -13859,6 +13917,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the name of an instance.</p>
+     * 
      * @param request UpdateCloudGtmInstanceNameRequest
      * @return UpdateCloudGtmInstanceNameResponse
      */
@@ -13954,6 +14015,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the remark of a health check template.</p>
+     * 
      * @param request UpdateCloudGtmMonitorTemplateRemarkRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateCloudGtmMonitorTemplateRemarkResponse
@@ -13995,6 +14059,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the remark of a health check template.</p>
+     * 
      * @param request UpdateCloudGtmMonitorTemplateRemarkRequest
      * @return UpdateCloudGtmMonitorTemplateRemarkResponse
      */
@@ -14069,7 +14136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the weight of a DNS record based on the specified parameters.</p>
+     * <p>Updates the weight of a DNS record based on the specified parameters.</p>
      * 
      * @param request UpdateDNSSLBWeightRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14113,7 +14180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the weight of a DNS record based on the specified parameters.</p>
+     * <p>Updates the weight of a DNS record based on the specified parameters.</p>
      * 
      * @param request UpdateDNSSLBWeightRequest
      * @return UpdateDNSSLBWeightResponse
@@ -14819,7 +14886,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an access policy.</p>
+     * <p>Updates an access policy based on the specified parameters.</p>
      * 
      * @param request UpdateGtmAccessStrategyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14871,7 +14938,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an access policy.</p>
+     * <p>Updates an access policy based on the specified parameters.</p>
      * 
      * @param request UpdateGtmAccessStrategyRequest
      * @return UpdateGtmAccessStrategyResponse
@@ -15341,7 +15408,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the remarks for a built-in authoritative record in HTTPDNS.</p>
+     * <p>Modifies the remark of a built-in authoritative resolution record in HTTPDNS.</p>
      * 
      * @param request UpdateRecursionRecordRemarkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15381,7 +15448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the remarks for a built-in authoritative record in HTTPDNS.</p>
+     * <p>Modifies the remark of a built-in authoritative resolution record in HTTPDNS.</p>
      * 
      * @param request UpdateRecursionRecordRemarkRequest
      * @return UpdateRecursionRecordRemarkResponse
@@ -15567,11 +15634,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The end IP address of each IP segment must be greater than or equal to the start IP address.
-     * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.</p>
+     * <p>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+     * The IP address ranges in all custom lines under a domain name must not overlap.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the recursive proxy mode for a zone.</p>
+     * <p>Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.</p>
      * 
      * @param request UpdateRecursionZoneProxyPatternRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15611,11 +15678,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The end IP address of each IP segment must be greater than or equal to the start IP address.
-     * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.</p>
+     * <p>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+     * The IP address ranges in all custom lines under a domain name must not overlap.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the recursive proxy mode for a zone.</p>
+     * <p>Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.</p>
      * 
      * @param request UpdateRecursionZoneProxyPatternRequest
      * @return UpdateRecursionZoneProxyPatternResponse
@@ -15755,10 +15822,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation updates the server-side status of a domain name.</p>
+     * <p>This operation updates the server status of a domain name.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the server-side status of a domain name.</p>
+     * <p>Updates the status information of a specific domain name.</p>
      * 
      * @param request UpdateRspDomainServerProhibitStatusForGatewayOteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15802,10 +15869,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation updates the server-side status of a domain name.</p>
+     * <p>This operation updates the server status of a domain name.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the server-side status of a domain name.</p>
+     * <p>Updates the status information of a specific domain name.</p>
      * 
      * @param request UpdateRspDomainServerProhibitStatusForGatewayOteRequest
      * @return UpdateRspDomainServerProhibitStatusForGatewayOteResponse
@@ -15881,7 +15948,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Validates a UDP IP address segment for Public DNS.</p>
+     * <p>Validates the UDP IP address ranges of Public DNS.</p>
      * 
      * @param request ValidatePdnsUdpIpSegmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15921,7 +15988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Validates a UDP IP address segment for Public DNS.</p>
+     * <p>Validates the UDP IP address ranges of Public DNS.</p>
      * 
      * @param request ValidatePdnsUdpIpSegmentRequest
      * @return ValidatePdnsUdpIpSegmentResponse
@@ -15985,7 +16052,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Triggers an ACME pre-check.</p>
+     * <p>Triggers an ACME precheck.</p>
      * 
      * @param request VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16021,7 +16088,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Triggers an ACME pre-check.</p>
+     * <p>Triggers an ACME precheck.</p>
      * 
      * @param request VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
      * @return VerifyAtiAgentRegisterInfoAcmeChallengeRecordResponse

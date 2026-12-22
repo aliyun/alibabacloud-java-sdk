@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeInterAuthStatisticsHistoryRequest extends TeaModel {
     /**
-     * <p>The domain name.&lt;props=&quot;china&quot;&gt;You can get this value by calling the <a href="https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0">DescribeDomains</a> operation.
-     * &lt;props=&quot;intl&quot;&gt;You can get this value by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation.</p>
+     * <p>The domain name. Subdomain resolution statistics are supported. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to obtain the domain name.
+     * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
      * 
      * <strong>example:</strong>
-     * <p>dns-example.top</p>
+     * <p><a href="http://www.example.com">www.example.com</a></p>
      */
     @NameInMap("DomainName")
     public String domainName;
 
     /**
-     * <p>The end of the time range to query. This value is a Unix timestamp in milliseconds.</p>
+     * <p>The end time of the query. The value is a timestamp in milliseconds.</p>
      * <blockquote>
-     * <p>Warning: A large time range for a domain with a high volume of resolution logs may cause query timeouts or inaccurate results.</p>
+     * <p>Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeInterAuthStatisticsHistoryRequest extends TeaModel {
     public String rcode;
 
     /**
-     * <p>The server region.</p>
+     * <p>The region of the DNS resolution cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>ap-southeast-3</p>
@@ -45,7 +45,7 @@ public class DescribeInterAuthStatisticsHistoryRequest extends TeaModel {
     public String serverRegion;
 
     /**
-     * <p>The start of the time range to query. This value is a Unix timestamp in milliseconds.</p>
+     * <p>The start time of the query. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1474335170000</p>
@@ -54,16 +54,16 @@ public class DescribeInterAuthStatisticsHistoryRequest extends TeaModel {
     public Long startTimestamp;
 
     /**
-     * <p>The statistical metric type.</p>
+     * <p>The type of the statistical metric.</p>
      * 
      * <strong>example:</strong>
      * <p>PROTOCOL
-     * 其它：
-     * PROTOCOL：DNS请求UDP协议、TCP协议维度统计（仅全局域名统计）
-     * QTYPE：DNS请求记录类型分布，如A、AAAA、CNAME、MX 等
-     * RCODE：DNS否定应答统计
-     * SUCCESS_RATIO：SUCCESS_RATIO：平均解析成功率（解析成功率 = 返回与请求记录类型（QTYPE）匹配的有效应答次数 / 总解析次数）
-     * REQUEST：DNS请求量统计，展示QPS查询趋势</p>
+     * Others:
+     * PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics)
+     * QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX
+     * RCODE: statistics on DNS negative responses
+     * SUCCESS_RATIO: average DNS resolution success rate (Resolution success rate = Number of valid responses matching the requested record type (QTYPE) / Total number of resolutions)
+     * REQUEST: statistics on DNS request volume, showing the QPS trend</p>
      */
     @NameInMap("StatisticalType")
     public String statisticalType;
@@ -72,7 +72,7 @@ public class DescribeInterAuthStatisticsHistoryRequest extends TeaModel {
      * <p>The zone name.</p>
      * 
      * <strong>example:</strong>
-     * <p>lisheng999.com</p>
+     * <p>example.com</p>
      */
     @NameInMap("ZoneName")
     public String zoneName;

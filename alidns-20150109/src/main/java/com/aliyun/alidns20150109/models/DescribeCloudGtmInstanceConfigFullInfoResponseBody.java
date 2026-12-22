@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel {
     /**
-     * <p>The load balancing policy for the address pools.</p>
+     * <p>The load balancing policy among address pools. Valid values:</p>
      * <ul>
-     * <li><p>round_robin: Returns all address pools for any DNS request. The address pools are rotated in order for each request.</p>
+     * <li><p>round_robin: round-robin. For DNS queries from any source, all address pools are returned, and the address pools are rotated and sorted each time.</p>
      * </li>
-     * <li><p>sequence: Returns the address pool with the smallest ordinal number for any DNS request. The ordinal number indicates the priority of the address pool. A smaller value indicates a higher priority. If the address pool with the smallest ordinal number is unavailable, the address pool with the next smallest ordinal number is returned.</p>
+     * <li><p>sequence: sequence. For DNS queries from any source, the address pool with the smaller sequence number is returned. The sequence number indicates the priority of the address pool. A smaller sequence number indicates a higher priority. If the address pool with the smaller sequence number is unavailable, the address pool with the next smaller sequence number is returned.</p>
      * </li>
-     * <li><p>weight: Returns address pools based on the specified weight for each address pool.</p>
+     * <li><p>weight: weight. You can set different weight values for each address pool to return address pools based on the weight ratio for DNS queries.</p>
      * </li>
-     * <li><p>source_nearest: Returns different address pools based on the source of the DNS requests. This implements proximity-based access for users.</p>
+     * <li><p>source_nearest: nearest access. This is the intelligent DNS resolution feature. GTM can return different address pools based on the source of the DNS query to achieve nearest access for users.</p>
      * </li>
      * </ul>
      * 
@@ -23,9 +23,6 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     @NameInMap("AddressPoolLbStrategy")
     public String addressPoolLbStrategy;
 
-    /**
-     * <p>The address pools.</p>
-     */
     @NameInMap("AddressPools")
     public DescribeCloudGtmInstanceConfigFullInfoResponseBodyAddressPools addressPools;
 
@@ -33,26 +30,26 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
      * <p>The alert notification configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;NoticeType\&quot;:\&quot;addr_alert\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true},{\&quot;NoticeType\&quot;:\&quot;addr_resume\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true},{\&quot;NoticeType\&quot;:\&quot;addr_pool_unavailable\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true},{\&quot;NoticeType\&quot;:\&quot;addr_pool_available\&quot;,\&quot;SmsNotice\&quot;:true,\&quot;EmailNotice\&quot;:true,\&quot;DingtalkNotice\&quot;:true}]&quot;</p>
+     * <p>[{&quot;NoticeType&quot;:&quot;addr_alert&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_resume&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_pool_unavailable&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_pool_available&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true}]&quot;</p>
      */
     @NameInMap("AlertConfig")
     public String alertConfig;
 
     /**
-     * <p>The alert group.</p>
+     * <p>The alert notification group.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;云账号报警联系人\&quot;]</p>
+     * <p>[&quot;Alibaba Cloud account alert contact&quot;]</p>
      */
     @NameInMap("AlertGroup")
     public String alertGroup;
 
     /**
-     * <p>The service availability status of the instance.</p>
+     * <p>The service availability status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p><code>available</code>: The instance is enabled and its health status is Normal. The service is available for the access domain name.</p>
+     * <li><p>available: available. The domain name is <strong>enabled</strong> and its health status is <strong>normal</strong>. The service availability status of the access domain name is <strong>available</strong>.</p>
      * </li>
-     * <li><p><code>unavailable</code>: The instance is disabled or its health status is abnormal. The service is unavailable for the access domain name.</p>
+     * <li><p>unavailable: unavailable. The domain name is <strong>disabled</strong> or its health status is <strong>abnormal</strong>. The service availability status of the access domain name is <strong>unavailable</strong>.</p>
      * </li>
      * </ul>
      * 
@@ -63,11 +60,11 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String availableStatus;
 
     /**
-     * <p>The commodity code.</p>
+     * <p>The commodity code. Valid values:</p>
      * <ul>
-     * <li><p>dns_gtm_public_cn: The commodity code for the China site (aliyun.com).</p>
+     * <li><p>dns_gtm_public_cn: the commodity code for the China site.</p>
      * </li>
-     * <li><p>dns_gtm_public_intl: The commodity code for the international site (alibabacloud.com).</p>
+     * <li><p>dns_gtm_public_intl: the commodity code for the international site.</p>
      * </li>
      * </ul>
      * 
@@ -78,7 +75,8 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String commodityCode;
 
     /**
-     * <p>The ID of the instance configuration. You can configure both A and AAAA records for the same access domain name and Global Traffic Manager (GTM) instance. In this case, the GTM instance has two configurations. The ConfigId uniquely identifies an instance configuration.</p>
+     * <p>The ID of the domain name instance configuration.
+     * If the same access domain name and the same GTM instance are configured with both A and AAAA records, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>Config-000****</p>
@@ -87,7 +85,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String configId;
 
     /**
-     * <p>The time when the instance was created.</p>
+     * <p>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-15T01:46Z</p>
@@ -96,7 +94,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String createTime;
 
     /**
-     * <p>The UNIX timestamp that indicates when the instance was created.</p>
+     * <p>The timestamp of when the instance was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -105,11 +103,11 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public Long createTimestamp;
 
     /**
-     * <p>The enabled status of the instance.</p>
+     * <p>The enablement status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p>enable: The GTM instance is enabled and its intelligent scheduling policy is active.</p>
+     * <li><p>enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.</p>
      * </li>
-     * <li><p>disable: The GTM instance is disabled and its intelligent scheduling policy is inactive.</p>
+     * <li><p>disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
      * </li>
      * </ul>
      * 
@@ -120,13 +118,13 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String enableStatus;
 
     /**
-     * <p>The health status of the instance.</p>
+     * <p>The health status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p>ok: Normal. All address pools referenced by the access domain name are available.</p>
+     * <li><p>ok: normal. All address pools referenced by the access domain name are available.</p>
      * </li>
-     * <li><p>ok_alert: Warning. Some of the address pools referenced by the access domain name are unavailable. In this state, DNS requests are resolved to the available address pools, but not to the unavailable ones.</p>
+     * <li><p>ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.</p>
      * </li>
-     * <li><p>exceptional: Abnormal. All address pools referenced by the access domain name are unavailable. In this case, DNS requests are resolved to the addresses in the non-empty address pool with the smallest ordinal number as a failover measure. This helps ensure that clients can receive DNS responses.</p>
+     * <li><p>exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.</p>
      * </li>
      * </ul>
      * 
@@ -137,7 +135,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String healthStatus;
 
     /**
-     * <p>The ID of the Global Traffic Manager 3.0 instance.</p>
+     * <p>The instance ID of the Global Traffic Manager (GTM) 3.0.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-wwo3a3h****</p>
@@ -146,7 +144,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String instanceId;
 
     /**
-     * <p>The name of the GTM instance.</p>
+     * <p>The name of the scheduling instance.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -155,7 +153,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String instanceName;
 
     /**
-     * <p>The remarks on the instance configuration.</p>
+     * <p>The remark of the domain name instance configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -164,7 +162,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String remark;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
@@ -173,7 +171,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String requestId;
 
     /**
-     * <p>The GTM access domain name. The format is ScheduleHostname + ScheduleZoneName.</p>
+     * <p>The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the primary domain or subdomain (the value of the ScheduleZoneName parameter).</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -191,13 +189,13 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String scheduleHostname;
 
     /**
-     * <p>The DNS record type of the GTM access domain name.</p>
+     * <p>The DNS record type of the scheduling domain name. Valid values:</p>
      * <ul>
      * <li><p>A: IPv4 address</p>
      * </li>
      * <li><p>AAAA: IPv6 address</p>
      * </li>
-     * <li><p>CNAME: canonical name</p>
+     * <li><p>CNAME: domain name</p>
      * </li>
      * </ul>
      * 
@@ -208,11 +206,11 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String scheduleRrType;
 
     /**
-     * <p>The assignment mode of the access domain name.</p>
+     * <p>The allocation mode for the access domain name. Valid values:</p>
      * <ul>
-     * <li><p>custom: You can customize the host record and associate it with a primary domain name or a subdomain name under the account to which the GTM instance belongs. This generates the access domain name.</p>
+     * <li><p>custom: custom access domain name. You can specify a custom host record and associate it with the primary domain or subdomain under the account to which the GTM instance belongs to generate the access domain name.</p>
      * </li>
-     * <li><p>sys_assign: The system assigns a default access domain name. This feature is no longer supported. Do not select this mode.</p>
+     * <li><p>sys_assign: system-allocated access domain name. This feature is no longer supported. Do not select this mode.</p>
      * </li>
      * </ul>
      * 
@@ -223,7 +221,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String scheduleZoneMode;
 
     /**
-     * <p>The primary domain name (example.com) or subdomain name (a.example.com) of the GTM access domain name. This is typically a domain name hosted in the authoritative zone of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.</p>
+     * <p>The primary domain (example.com) or subdomain (a.example.com) of the GTM access domain name. Generally, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -232,11 +230,11 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String scheduleZoneName;
 
     /**
-     * <p>When the load balancing policy for address pools is sequence, this parameter specifies the service recovery mode for a resource that becomes available again.</p>
+     * <p>The service mode when a preceding resource recovers from an exception and the load balancing policy among address pools is set to sequence. Valid values:</p>
      * <ul>
-     * <li><p>preemptive: The address pool with the smaller ordinal number is preferentially used.</p>
+     * <li><p>preemptive: preemptive mode. When the preceding resource recovers, the address pool with the smaller sequence number is preferentially used.</p>
      * </li>
-     * <li><p>non_preemptive: The current address pool is still used.</p>
+     * <li><p>non_preemptive: non-preemptive mode. When the preceding resource recovers, the current address pool is still used.</p>
      * </li>
      * </ul>
      * 
@@ -247,7 +245,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String sequenceLbStrategyMode;
 
     /**
-     * <p>The global time to live (TTL) in seconds. This is the TTL value for the DNS records that map the access domain name to the addresses in the address pool. It affects the cache duration of the DNS records on carrier Local DNS servers. You can customize the TTL value.</p>
+     * <p>The global time-to-live (TTL) in seconds. This is the TTL value for resolving the access domain name to the addresses in the address pool. It affects the cache duration of the DNS record in the local DNS of the ISP. Custom TTL values are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -256,7 +254,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public Integer ttl;
 
     /**
-     * <p>The time when the instance was last modified.</p>
+     * <p>The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-15T01:46Z</p>
@@ -265,7 +263,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public String updateTime;
 
     /**
-     * <p>The UNIX timestamp that indicates when the instance was last modified.</p>
+     * <p>The timestamp of when the instance was last updated.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -274,7 +272,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
     public Long updateTimestamp;
 
     /**
-     * <p>The edition of the Global Traffic Manager 3.0 instance.</p>
+     * <p>The edition of the GTM 3.0 instance. Valid values:</p>
      * <ul>
      * <li><p>standard: Standard Edition</p>
      * </li>

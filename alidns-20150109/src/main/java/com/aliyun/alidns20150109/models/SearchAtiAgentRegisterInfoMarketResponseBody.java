@@ -14,7 +14,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
     public SearchAtiAgentRegisterInfoMarketResponseBodyAgents agents;
 
     /**
-     * <p>The number of entries per batch query.</p>
+     * <p>The number of entries to return per query.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -23,7 +23,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -32,7 +32,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. Minimum value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for the paged query. Settings: maximum value: <strong>100</strong>. Default value: <strong>20</strong>. This parameter controls paging behavior.</p>
+     * <p>The paging Settings for the number of entries returned per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -50,7 +50,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -155,7 +155,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
 
     public static class SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>CreateUser</p>
@@ -164,7 +164,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -173,7 +173,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the authorized principal owner.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -191,7 +191,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encrypted diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
@@ -200,10 +200,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny.</li>
-         * <li>ImplicitDeny: implicit deny.</li>
+         * <li>ExplicitDeny: explicit denial</li>
+         * <li>ImplicitDeny: implicit denial</li>
          * </ul>
          * 
          * <strong>example:</strong>

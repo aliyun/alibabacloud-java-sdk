@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmLogsRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query. This value is a UNIX timestamp.</p>
+     * <p>The end time of the query. The value is a timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1363453340000</p>
@@ -14,7 +14,7 @@ public class DescribeGtmLogsRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-xxxxx</p>
@@ -23,7 +23,7 @@ public class DescribeGtmLogsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The keyword for a fuzzy search. The search uses the %Keyword% pattern and is case-insensitive.</p>
+     * <p>The keyword. The search is case-insensitive and follows the &quot;%Keyword%&quot; pattern.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -32,7 +32,7 @@ public class DescribeGtmLogsRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The language of the response.</p>
+     * <p>The user language.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -41,7 +41,7 @@ public class DescribeGtmLogsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of the page to return. The value starts from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class DescribeGtmLogsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -59,7 +59,7 @@ public class DescribeGtmLogsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The beginning of the time range to query. This value is a UNIX timestamp.</p>
+     * <p>The start time of the query. The value is a timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1363453340000</p>

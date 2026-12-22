@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePdnsUserInfoResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>FD552816-FCC8-4832-B4A2-2DA0C2BA1688</p>
@@ -42,7 +42,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
 
     public static class DescribePdnsUserInfoResponseBodyUserInfo extends TeaModel {
         /**
-         * <p>The enabled secure access type. INSECURE indicates non-encrypted access. SECURE indicates encrypted access.</p>
+         * <p>The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.</p>
          * 
          * <strong>example:</strong>
          * <p>SECURE</p>
@@ -51,7 +51,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public String availableAccessSecurityType;
 
         /**
-         * <p>The public recursive DNS services that are enabled.</p>
+         * <p>The enabled Public DNS services.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP,HTTPS</p>
@@ -60,7 +60,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public String availableService;
 
         /**
-         * <p>The ID of the dedicated configuration for public recursive DNS.</p>
+         * <p>The dedicated configuration ID for Public DNS.</p>
          * 
          * <strong>example:</strong>
          * <p>1***1</p>
@@ -69,7 +69,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public Long pdnsId;
 
         /**
-         * <p>The SecretKey for configuring the UDP access IP address segment.</p>
+         * <p>The SecretKey for configuring the IP address range for UDP access.</p>
          * 
          * <strong>example:</strong>
          * <p>1c09*******</p>
@@ -78,7 +78,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public String secretKey;
 
         /**
-         * <p>The type of the public recursive DNS service.</p>
+         * <p>The service type of Public DNS.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>
@@ -87,7 +87,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public String serviceType;
 
         /**
-         * <p>The status of the public recursive DNS service.</p>
+         * <p>The service status of Public DNS.</p>
          * 
          * <strong>example:</strong>
          * <p>AVAILABLE</p>
@@ -96,7 +96,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The status of the switch for public recursive DNS traffic analysis.</p>
+         * <p>The status of the network traffic analysis switch for public recursion.</p>
          * 
          * <strong>example:</strong>
          * <p>CLOSED</p>
@@ -105,7 +105,10 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         public String statisticSwitchStatus;
 
         /**
-         * <p>The public recursive DNS services that are shut down.</p>
+         * <p>The disabled Public DNS services.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ALL</p>
          */
         @NameInMap("StoppedService")
         public String stoppedService;

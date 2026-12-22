@@ -29,7 +29,7 @@ public class DescribeCloudGtmInstanceConfigAlertRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \<code>ConfigId\\</code> uniquely identifies an instance configuration.</p>
+     * <p>The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. `ConfigId` uniquely identifies an instance configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>Config-000**11</p>

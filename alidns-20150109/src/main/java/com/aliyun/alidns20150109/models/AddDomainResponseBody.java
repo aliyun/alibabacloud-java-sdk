@@ -44,7 +44,7 @@ public class AddDomainResponseBody extends TeaModel {
     public String groupName;
 
     /**
-     * <p>The Punycode for the Chinese domain name. This parameter is returned only for Chinese domain names.</p>
+     * <p>The Punycode of the domain name. This parameter is returned only for Chinese domain names.</p>
      * 
      * <strong>example:</strong>
      * <p>xn--fsq270a.com</p>

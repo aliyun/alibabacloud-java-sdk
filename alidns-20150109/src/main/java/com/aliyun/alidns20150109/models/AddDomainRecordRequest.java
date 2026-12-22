@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class AddDomainRecordRequest extends TeaModel {
     /**
-     * <p>The domain name. Call the <a href="https://www.alibabacloud.com/help/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query the domain name.</p>
+     * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+     * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,13 +16,11 @@ public class AddDomainRecordRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>Specifies the language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English
-     * The default value is <strong>zh</strong>.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.
+     * Default value: <strong>zh</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,11 +30,9 @@ public class AddDomainRecordRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The DNS resolution line. The default value is <strong>default</strong>. For more information, see <a href="https://www.alibabacloud.com/help/doc-detail/29807.htm">DNS resolution lines</a>.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;</p>
-     * <p><a href="https://help.aliyun.com/document_detail/29807.html">Resolution line enumeration</a></p>
-     * <p>&lt;props=&quot;intl&quot;&gt;</p>
-     * <p><a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">Resolution Line Enumeration</a></p>
+     * <p>The DNS line. Default value: <strong>default</strong>. For more information, see:</p>
+     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS lines</a></p>
+     * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS lines</a></p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -45,7 +42,7 @@ public class AddDomainRecordRequest extends TeaModel {
 
     /**
      * <p>The priority of the MX record. Valid values: <code>[1,50]</code>.</p>
-     * <p>This parameter is required if the record type is MX. A smaller value indicates a higher priority.</p>
+     * <p>This parameter is required when the record type is MX. A lower value indicates a higher priority.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -65,11 +62,9 @@ public class AddDomainRecordRequest extends TeaModel {
     public String RR;
 
     /**
-     * <p>The time to live (TTL) value of the Domain Name System (DNS) record. Default value: 600. Unit: seconds. For more information, see the following topic:</p>
-     * <p>&lt;props=&quot;china&quot;&gt;</p>
-     * <p><a href="https://help.aliyun.com/document_detail/29806.html">TTL overview</a></p>
-     * <p>&lt;props=&quot;intl&quot;&gt;</p>
-     * <p>The time to live (TTL) of the DNS record. The default value is 600 seconds. For more information, see <a href="https://www.alibabacloud.com/help/doc-detail/29806.htm">TTL</a>.</p>
+     * <p>The effective period of the parse. Default value: 600 seconds (10 minutes). For more information, see:</p>
+     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29806.html">TTL definition</a></p>
+     * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29806.htm">TTL definition</a></p>
      * 
      * <strong>example:</strong>
      * <p>600</p>
@@ -78,11 +73,9 @@ public class AddDomainRecordRequest extends TeaModel {
     public Long TTL;
 
     /**
-     * <p>The type of the DNS record. For more information, see</p>
-     * <p>&lt;props=&quot;china&quot;&gt;</p>
-     * <p><a href="https://help.aliyun.com/document_detail/29805.html">DNS record type format</a></p>
-     * <p>&lt;props=&quot;intl&quot;&gt;</p>
-     * <p>The type of the DNS record. For more information, see <a href="https://www.alibabacloud.com/help/doc-detail/29805.htm">DNS record types</a>.</p>
+     * <p>The DNS record type. For more information, see:</p>
+     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29805.html">DNS record types</a></p>
+     * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29805.htm">DNS record types</a></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -92,7 +85,7 @@ public class AddDomainRecordRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The IP address of the client.</p>
+     * <p>The client IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.2.1</p>

@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListRecursionRecordsRequest extends TeaModel {
     /**
-     * <p>The status of the DNS record. Valid values: enable and <strong>disable</strong>.</p>
+     * <p>The enabled status of the DNS record. Valid values:</p>
+     * <ul>
+     * <li><strong>enable</strong>: Enabled.</li>
+     * <li><strong>disable</strong>: Disabled.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>enable</p>
@@ -14,7 +18,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public String enable;
 
     /**
-     * <p>The maximum number of records to return for the current request.</p>
+     * <p>The maximum number of entries to return for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -23,7 +27,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to start the next query.</p>
+     * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -32,7 +36,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +46,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +56,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>remark</p>
@@ -61,11 +65,9 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The DNS line. The default value is <strong>default</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/29807.html">DNS lines</a>.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;</p>
-     * <p><a href="https://help.aliyun.com/document_detail/29807.html">DNS line enumeration</a></p>
-     * <p>&lt;props=&quot;intl&quot;&gt;</p>
-     * <p><a href="https://www.alibabacloud.com/help/en/doc-detail/29807.htm">DNS line enumeration</a></p>
+     * <p>The DNS resolution line. Default value: <strong>default</strong>. For more information, see:</p>
+     * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS resolution lines</a></p>
+     * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS resolution lines</a></p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -83,7 +85,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public String rr;
 
     /**
-     * <p>The time-to-live (TTL) in seconds. The default value is 60. Valid values are 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours).</p>
+     * <p>The local cache time in seconds. Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Default value: 60.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -92,7 +94,15 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public Integer ttl;
 
     /**
-     * <p>The type of the DNS record. The following types are supported: A: Maps a domain name to an IPv4 address. AAAA: Maps a domain name to an IPv6 address. CNAME: An alias record that maps a domain name to another domain name. MX: A mail exchanger record that points a domain name to a mail server address. TXT: A text record that contains arbitrary, human-readable text. SRV: A service record that identifies a server for a specific service. This record type is common in directory management for Microsoft systems.</p>
+     * <p>The type of the parse record. Valid values:</p>
+     * <ul>
+     * <li>A: IPv4 record. Maps a domain name to an IPv4 address.</li>
+     * <li>AAAA: IPv6 record. Maps a domain name to an IPv6 address.</li>
+     * <li>CNAME: Canonical name record. Points a domain name to another domain name.</li>
+     * <li>MX: Mail exchange record. Points a domain name to a mail server address.</li>
+     * <li>TXT: Text record. An arbitrary readable text DNS record.</li>
+     * <li>SRV: Server resource record. Used for the identity of a specific service used by a server, commonly used in folder management for Microsoft systems.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>A</p>
@@ -101,7 +111,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The weight of the DNS record. The value ranges from 0 to 100.</p>
+     * <p>The weight of the DNS record. Valid values: 0 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -110,7 +120,7 @@ public class ListRecursionRecordsRequest extends TeaModel {
     public Integer weight;
 
     /**
-     * <p>The ID of the zone to which the DNS record belongs.</p>
+     * <p>The zone ID of the DNS record.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmInstanceConfigEnableStatusResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
@@ -14,12 +14,10 @@ public class UpdateCloudGtmInstanceConfigEnableStatusResponseBody extends TeaMod
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The operation is successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The operation failed.</p>
-     * </li>
+     * <li><strong>true</strong>: The operation was successful.</li>
+     * <li><strong>false</strong>: The operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

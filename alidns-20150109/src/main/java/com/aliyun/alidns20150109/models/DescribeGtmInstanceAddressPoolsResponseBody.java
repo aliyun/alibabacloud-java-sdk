@@ -8,7 +8,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public DescribeGtmInstanceAddressPoolsResponseBodyAddrPools addrPools;
 
     /**
-     * <p>The page number of the returned page.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned per page.</p>
+     * <p>The paging Settings that specify the number of entries per page for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -26,7 +26,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -35,7 +35,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -44,7 +44,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public Integer totalItems;
 
     /**
-     * <p>The total number of pages returned.</p>
+     * <p>The total number of pages.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

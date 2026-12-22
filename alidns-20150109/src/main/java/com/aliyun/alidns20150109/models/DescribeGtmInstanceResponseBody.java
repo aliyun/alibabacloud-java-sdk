@@ -23,10 +23,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public Integer addressPoolNum;
 
     /**
-     * <p>The alert contact group.</p>
+     * <p>The alert group.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;日常测试-研发组\&quot;]</p>
+     * <p>[&quot;Daily Test-R&amp;D Team&quot;]</p>
      */
     @NameInMap("AlertGroup")
     public String alertGroup;
@@ -41,12 +41,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public String cname;
 
     /**
-     * <p>The CNAME access mode. Valid values:</p>
+     * <p>The access mode. Valid values:</p>
      * <ul>
-     * <li><p><strong>SYSTEM_ASSIGN</strong>: The system assigns a domain name.</p>
-     * </li>
-     * <li><p><strong>CUSTOM</strong>: You use a custom domain name.</p>
-     * </li>
+     * <li><strong>SYSTEM_ASSIGN</strong>: System-assigned.</li>
+     * <li><strong>CUSTOM</strong>: Custom.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +54,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public String cnameMode;
 
     /**
-     * <p>The time when the instance was created.</p>
+     * <p>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-06-06T11:34Z</p>
@@ -65,7 +63,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the instance was created. This is a UNIX timestamp.</p>
+     * <p>The creation time of the instance. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1528284856000</p>
@@ -74,7 +72,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The time when the instance expires.</p>
+     * <p>The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-06-06T11:34Z</p>
@@ -83,7 +81,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public String expireTime;
 
     /**
-     * <p>The expiration time of the instance. This is a UNIX timestamp.</p>
+     * <p>The time when the instance expires. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1528284856000</p>
@@ -92,7 +90,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public Long expireTimestamp;
 
     /**
-     * <p>The ID of the GTM instance.</p>
+     * <p>The GTM instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-wwo3a3hbz**</p>
@@ -110,12 +108,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The load balancing policy.</p>
+     * <p>The load balancing policy. Valid values:</p>
      * <ul>
-     * <li><p><strong>ALL_RR</strong>: round-robin</p>
-     * </li>
-     * <li><p><strong>RATIO</strong>: weighted round-robin</p>
-     * </li>
+     * <li><strong>ALL_RR</strong>: Round-robin.</li>
+     * <li><strong>RATIO</strong>: Weighted round-robin.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -143,7 +139,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The global TTL.</p>
+     * <p>The global time-to-live (TTL).</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -152,7 +148,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
     public Integer ttl;
 
     /**
-     * <p>The custom domain name.</p>
+     * <p>The user domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>dns-example.top</p>

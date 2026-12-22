@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     /**
-     * <p>Ensures the idempotency of the request. Generate a unique parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.</p>
-     * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.</p>
+     * <p>Ensures the idempotence of the request. You can generate a value for this parameter on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -15,7 +14,7 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The keyword for searching. Matches against agent name, domain name, and description.</p>
+     * <p>The keyword used for search. The keyword matches the agent name, domain name, and description.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -24,7 +23,7 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The number of entries per batch query.</p>
+     * <p>The number of entries to return per query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -33,7 +32,7 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -42,7 +41,7 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. Minimum value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +51,7 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for the paged query. Settings: maximum value: 100. Default value: 20. This parameter controls paging behavior.</p>
+     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,14 +61,7 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The communication protocol that the agent endpoint follows, which determines how callers interact with the agent.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>MCP: Model Context Protocol, an agent tool calling protocol developed by Anthropic.</li>
-     * <li>A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.</li>
-     * <li>OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).</li>
-     * </ul>
-     * <p>Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.</p>
+     * <p>The communication protocol standard followed by the agent endpoint, which determines how callers invoke and interact with the agent. Protocols and descriptions: MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic. A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google. OpenAPI: standard RESTful API specification (Swagger/OpenAPI). Purpose: this protocol identity tells other agents or clients how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.</p>
      * 
      * <strong>example:</strong>
      * <p>mcp</p>
@@ -78,19 +70,19 @@ public class SearchAtiAgentRegisterInfoMarketRequest extends TeaModel {
     public String protocol;
 
     /**
-     * <p>Queries agents based on the agent status.</p>
+     * <p>The agent status used to query agents.</p>
      * 
      * <strong>example:</strong>
-     * <p>活跃</p>
+     * <p>Active</p>
      */
     @NameInMap("Status")
     public String status;
 
     /**
-     * <p>Queries agents based on the trust level.</p>
+     * <p>The trust level used to query agents.</p>
      * 
      * <strong>example:</strong>
-     * <p>基础认证</p>
+     * <p>Basic authentication</p>
      */
     @NameInMap("TrustLevel")
     public String trustLevel;

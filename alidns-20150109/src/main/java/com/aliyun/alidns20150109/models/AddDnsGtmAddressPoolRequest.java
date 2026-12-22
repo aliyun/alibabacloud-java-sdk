@@ -12,7 +12,7 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     public java.util.List<AddDnsGtmAddressPoolRequestAddr> addr;
 
     /**
-     * <p>The number of consecutive failed health checks.</p>
+     * <p>The number of consecutive health check failures.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -21,8 +21,8 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     public Integer evaluationCount;
 
     /**
-     * <p>The instance ID.
-     * &lt;props=&quot;intl&quot;&gt;Call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a> to obtain the instance ID.</p>
+     * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can obtain the instance ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a> operation.
+     * &lt;props=&quot;intl&quot;&gt;You can obtain the instance ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstances</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,13 +41,13 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     public Integer interval;
 
     /**
-     * <p>The list of health check nodes. If MonitorStatus is set to OPEN, you must specify at least one valid health check node.</p>
+     * <p>The list of monitoring nodes in cities. When MonitorStatus is set to OPEN, at least one valid node must be configured in the node list.</p>
      */
     @NameInMap("IspCityNode")
     public java.util.List<AddDnsGtmAddressPoolRequestIspCityNode> ispCityNode;
 
     /**
-     * <p>The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.</p>
+     * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -58,10 +58,8 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     /**
      * <p>The load balancing policy. Valid values:</p>
      * <ul>
-     * <li><p>ALL_RR: returns all addresses.</p>
-     * </li>
-     * <li><p>RATIO: returns addresses by weight.</p>
-     * </li>
+     * <li>ALL_RR: returns all addresses.</li>
+     * <li>RATIO: returns addresses based on weights.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -72,68 +70,46 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     public String lbaStrategy;
 
     /**
-     * <p>The extended information. This parameter is a JSON string. The required parameters vary based on the health check protocol:</p>
+     * <p>The extension information, which includes the parameters required for health checks of different protocols:</p>
      * <ul>
-     * <li><p>HTTP and HTTPS:</p>
+     * <li><p>HTTP or HTTPS:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>host: The host settings.</p>
-     * </li>
-     * <li><p>path: The URL path.</p>
-     * </li>
-     * <li><p>code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>sni: Specifies whether to enable Server Name Indication (SNI). This parameter is available only for the HTTPS protocol.</p>
-     * <ul>
-     * <li><p>true: Enable SNI.</p>
-     * </li>
-     * <li><p>Other values: Disable SNI.</p>
-     * </li>
+     * <li>port: Health Check Port.</li>
+     * <li>host: Host Settings.</li>
+     * <li>path: the URL path.</li>
+     * <li>code: the return code. A value greater than this return code is considered abnormal. Valid values: 400 and 500.</li>
+     * <li>failureRate: the failed rate.</li>
+     * <li>sni: specifies whether to enable Server Name Indication (SNI). This parameter is only used for the HTTPS protocol. Valid values:<ul>
+     * <li>true: enables SNI.</li>
+     * <li>Other values: disables SNI.</li>
      * </ul>
      * </li>
-     * <li><p>nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
      * <li><p>PING:</p>
      * <ul>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>packetNum: The number of ping packets.</p>
-     * </li>
-     * <li><p>packetLossRate: The packet loss rate.</p>
-     * </li>
-     * <li><p>nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>failureRate: the failed rate.</li>
+     * <li>packetNum: the number of ping packets.</li>
+     * <li>packetLossRate: the packet loss rate threshold.</li>
+     * <li>nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
      * </li>
      * <li><p>TCP:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:</p>
-     * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
+     * <li>port: Health Check Port.</li>
+     * <li>failureRate: the failed rate.</li>
+     * <li>nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:<ul>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
      * </ul>
      * </li>
      * </ul>
@@ -147,12 +123,10 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     public String monitorExtendInfo;
 
     /**
-     * <p>The status of the health check feature. Default value: CLOSE. If you set this parameter to OPEN, the health check configuration is verified. Otherwise, the configuration is ignored.</p>
+     * <p>The enabling status of health checks. Default value: CLOSE. If this parameter is set to OPEN, the health check configuration is verified. Otherwise, the configuration is discarded. Valid values:</p>
      * <ul>
-     * <li><p>OPEN: enabled</p>
-     * </li>
-     * <li><p>CLOSE: disabled</p>
-     * </li>
+     * <li>OPEN: enabled.</li>
+     * <li>CLOSE: shutdown.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -172,16 +146,12 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The health check protocol. Valid values:</p>
+     * <p>The protocol used for health checks. Valid values:</p>
      * <ul>
-     * <li><p>HTTP</p>
-     * </li>
-     * <li><p>HTTPS</p>
-     * </li>
-     * <li><p>PING</p>
-     * </li>
-     * <li><p>TCP</p>
-     * </li>
+     * <li>HTTP</li>
+     * <li>HTTPS</li>
+     * <li>PING</li>
+     * <li>TCP</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -202,12 +172,9 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
     /**
      * <p>The type of the address pool. Valid values:</p>
      * <ul>
-     * <li><p>IPV4: IPv4 address</p>
-     * </li>
-     * <li><p>IPV6: IPv6 address</p>
-     * </li>
-     * <li><p>DOMAIN: domain name</p>
-     * </li>
+     * <li>IPV4: IPv4 address</li>
+     * <li>IPV6: IPv6 address</li>
+     * <li>DOMAIN: domain name</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -338,18 +305,13 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
         public String addr;
 
         /**
-         * <p>The source region of the address. This parameter is a JSON string.</p>
+         * <p>The attribution information of the address, in JSON string format.</p>
          * <ul>
-         * <li><p>lineCode: The line code of the source region.</p>
-         * </li>
-         * <li><p>lineCodeRectifyType: The rectification type for the line code. Default value: AUTO.</p>
-         * <ul>
-         * <li><p>NO_NEED: No rectification is performed.</p>
-         * </li>
-         * <li><p>RECTIFIED: The line code is rectified.</p>
-         * </li>
-         * <li><p>AUTO: The line code is automatically rectified.</p>
-         * </li>
+         * <li>lineCode: the code of the line to which the address belongs.</li>
+         * <li>lineCodeRectifyType: the rectification type of the line to which the address belongs. Default value: AUTO. Valid values:<ul>
+         * <li>NO_NEED: no rectification.</li>
+         * <li>RECTIFIED: rectified.</li>
+         * <li>AUTO: automatic rectification.</li>
          * </ul>
          * </li>
          * </ul>
@@ -362,7 +324,7 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
         public String attributeInfo;
 
         /**
-         * <p>The weight.</p>
+         * <p>The weight of the address.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -371,14 +333,11 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
         public Integer lbaWeight;
 
         /**
-         * <p>The mode. Valid values:</p>
+         * <p>The mode of the address. Valid values:</p>
          * <ul>
-         * <li><p>SMART: smart return</p>
-         * </li>
-         * <li><p>ONLINE: always online</p>
-         * </li>
-         * <li><p>OFFLINE: always offline</p>
-         * </li>
+         * <li>SMART: intelligent return.</li>
+         * <li>ONLINE: always online.</li>
+         * <li>OFFLINE: always offline.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -389,7 +348,7 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The remarks.</p>
+         * <p>The description of the address.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -446,8 +405,8 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
 
     public static class AddDnsGtmAddressPoolRequestIspCityNode extends TeaModel {
         /**
-         * <p>The city code. If MonitorStatus is set to OPEN, CityCode is required.</p>
-         * <p>For information about the valid values, see the response of the DescribeDnsGtmMonitorAvailableConfig operation.</p>
+         * <p>The code of the city. When MonitorStatus is set to OPEN, CityCode cannot be empty.</p>
+         * <p>For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.</p>
          * 
          * <strong>example:</strong>
          * <p>503</p>
@@ -456,8 +415,8 @@ public class AddDnsGtmAddressPoolRequest extends TeaModel {
         public String cityCode;
 
         /**
-         * <p>If MonitorStatus is set to OPEN, IspCode is required.
-         * For information about the valid values, see the response of the DescribeDnsGtmMonitorAvailableConfig operation.</p>
+         * <p>The code of the ISP. When MonitorStatus is set to OPEN, IspCode cannot be empty.
+         * For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.</p>
          * 
          * <strong>example:</strong>
          * <p>465</p>

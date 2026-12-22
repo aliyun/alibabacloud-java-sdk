@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateRecursionRecordRemarkRequest extends TeaModel {
     /**
-     * <p>A client token used to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The value can contain only ASCII characters and must be no more than 64 characters long.</p>
+     * <p>Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>e432232342423ew423</p>
@@ -14,7 +14,7 @@ public class UpdateRecursionRecordRemarkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the record.</p>
+     * <p>record id</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateRecursionRecordRemarkRequest extends TeaModel {
     public String recordId;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>

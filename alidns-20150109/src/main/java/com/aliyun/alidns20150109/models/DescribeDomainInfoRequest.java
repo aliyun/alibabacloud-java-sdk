@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainInfoRequest extends TeaModel {
     /**
-     * <p>The domain name. Call <a href="https://help.aliyun.com/document_detail/2357286.html">DescribeDomains</a> to obtain the domain name.</p>
+     * <p>The domain name. You can call <a href="https://help.aliyun.com/document_detail/2357286.html">DescribeDomains</a> to obtain the domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,10 +17,8 @@ public class DescribeDomainInfoRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * <p>Default value: en.</p>
      * 
@@ -33,13 +31,11 @@ public class DescribeDomainInfoRequest extends TeaModel {
     /**
      * <p>Specifies whether to return detailed attributes of the domain name. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: Returns detailed attributes.</li>
+     * <li>false: Does not return detailed attributes.</li>
      * </ul>
-     * <p>The default value is false.</p>
-     * <p>If you set this parameter to <strong>true</strong>, the response includes the following parameters: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.</p>
+     * <p>Default value: false. Detailed attributes are not returned.</p>
+     * <p>If the value is set to <strong>true</strong>, the following data is returned: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

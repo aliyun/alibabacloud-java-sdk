@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateAtiAlertSettingsResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial. This parameter is returned only when RAM authentication fails.</p>
+     * <p>The detailed information about the access denial. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -63,7 +63,7 @@ public class UpdateAtiAlertSettingsResponseBody extends TeaModel {
 
     public static class UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>RemoveRspDomainServerHoldStatusForGateway</p>
@@ -72,7 +72,7 @@ public class UpdateAtiAlertSettingsResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -81,7 +81,7 @@ public class UpdateAtiAlertSettingsResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The ID of the authorization principal owner.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -99,7 +99,7 @@ public class UpdateAtiAlertSettingsResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encoded diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -108,10 +108,10 @@ public class UpdateAtiAlertSettingsResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny.</li>
-         * <li>ImplicitDeny: implicit deny.</li>
+         * <li>ExplicitDeny: Explicit denial.</li>
+         * <li>ImplicitDeny: Implicit denial.</li>
          * </ul>
          * 
          * <strong>example:</strong>

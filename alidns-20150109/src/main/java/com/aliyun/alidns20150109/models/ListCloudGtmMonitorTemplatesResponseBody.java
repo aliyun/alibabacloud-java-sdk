@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCloudGtmMonitorTemplatesResponseBody extends TeaModel {
     /**
-     * <p>The number of the returned page. Pages start from 1. Default value: 1.</p>
+     * <p>The current page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListCloudGtmMonitorTemplatesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -35,7 +35,7 @@ public class ListCloudGtmMonitorTemplatesResponseBody extends TeaModel {
     public ListCloudGtmMonitorTemplatesResponseBodyTemplates templates;
 
     /**
-     * <p>The total number of health check templates.</p>
+     * <p>The total number of health probe templates returned.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

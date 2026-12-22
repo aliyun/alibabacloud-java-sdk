@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     /**
-     * <p>The display name of the Agent.</p>
+     * <p>The display name of the agent.</p>
      * 
      * <strong>example:</strong>
      * <p>TestAgent</p>
@@ -14,7 +14,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public String agentDisplayName;
 
     /**
-     * <p>The host address of the Agent.</p>
+     * <p>The host address of the agent.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -23,7 +23,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public String agentHost;
 
     /**
-     * <p>The Agent ID, which is uniformly assigned by CNNIC after real-name verification. The AgentID serves as the unique identifier that binds the Agent to the verified registrant.</p>
+     * <p>The agent ID. The ID is assigned by China Internet Network Information Center (CNNIC) after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.</p>
      * 
      * <strong>example:</strong>
      * <p>liuq@azt400</p>
@@ -32,7 +32,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The version of the Agent.</p>
+     * <p>The version of the agent.</p>
      * 
      * <strong>example:</strong>
      * <p>1.0.0</p>
@@ -41,7 +41,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -50,7 +50,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The maximum number of records to return in this request.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -59,7 +59,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query.</p>
+     * <p>The token that is used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -68,7 +68,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. The start value is 1. Default value: 1.</p>
+     * <p>The number of the page to return. Pages start from page 1. Default value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size for the paging query.</p>
+     * <p>The paging size of the paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class ListAtiAgentRegisterInfosRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The status of the Agent.</p>
+     * <p>The status of the agent.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>

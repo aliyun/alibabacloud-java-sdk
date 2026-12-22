@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceDomainsResponseBody extends TeaModel {
     /**
-     * <p>A list of domain names attached to the instance.</p>
+     * <p>The list of domain names bound to the instance.</p>
      */
     @NameInMap("InstanceDomains")
     public java.util.List<DescribeInstanceDomainsResponseBodyInstanceDomains> instanceDomains;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. Default: <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The Settings for the number of entries per page in a paging query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -29,7 +29,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>68386699-8B9E-4D5B-BC4C-75A28F6C2A00</p>
@@ -110,7 +110,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
 
     public static class DescribeInstanceDomainsResponseBodyInstanceDomains extends TeaModel {
         /**
-         * <p>The time when the instance was created.</p>
+         * <p>The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-03-09T02:15Z</p>
@@ -119,7 +119,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The UNIX timestamp that indicates when the instance was created.</p>
+         * <p>The time when the instance was created. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1583720154000</p>

@@ -8,7 +8,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
     public SearchCloudGtmInstancesResponseBodyInstances instances;
 
     /**
-     * <p>The number of the returned page. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned per page. The maximum value is 100. The default value is 20.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -26,7 +26,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -35,7 +35,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of instances found.</p>
+     * <p>The total number of instances returned.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -44,7 +44,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
     public Integer totalItems;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The total number of pages returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

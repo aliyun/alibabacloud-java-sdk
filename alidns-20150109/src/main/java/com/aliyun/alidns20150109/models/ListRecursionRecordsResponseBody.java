@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRecursionRecordsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of records returned for the current request.</p>
+     * <p>The maximum number of entries to return for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -14,7 +14,7 @@ public class ListRecursionRecordsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to start the next query.</p>
+     * <p>The token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -23,7 +23,7 @@ public class ListRecursionRecordsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class ListRecursionRecordsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -53,7 +53,7 @@ public class ListRecursionRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

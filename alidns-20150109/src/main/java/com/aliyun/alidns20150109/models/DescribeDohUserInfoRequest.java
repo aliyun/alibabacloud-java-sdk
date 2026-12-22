@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDohUserInfoRequest extends TeaModel {
     /**
-     * <p>The end date of the query. Use the \<code>YYYY-MM-DD\\</code> format.</p>
+     * <p>The end date of the query. Use the `YYYY-MM-DD` format.</p>
      * <p>If you do not specify this parameter, the current date is used.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeDohUserInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The start date of the query. Use the \<code>YYYY-MM-DD\\</code> format.</p>
+     * <p>The start date of the query. Use the `YYYY-MM-DD` format.</p>
      * <p>You can query data from the last 90 days. The date must be within the last 90 days.</p>
      * 
      * <strong>example:</strong>

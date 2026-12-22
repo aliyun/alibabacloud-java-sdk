@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRecursionRecordResponseBody extends TeaModel {
     /**
-     * <p>The time when the record was created.</p>
+     * <p>The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-23T13:09Z</p>
@@ -14,7 +14,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The timestamp that indicates when the record was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -23,7 +23,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The priority of the Mail Exchange (MX) record.</p>
+     * <p>The priority of the MX record.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The record ID.</p>
+     * <p>record ID</p>
      * 
      * <strong>example:</strong>
      * <p>1903634198947606528</p>
@@ -41,7 +41,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public String recordId;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -68,7 +68,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public String rr;
 
     /**
-     * <p>The Time to Live (TTL).</p>
+     * <p>ttl</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -77,7 +77,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public Integer ttl;
 
     /**
-     * <p>The type of the DNS record.</p>
+     * <p>The DNS record type.</p>
      * 
      * <strong>example:</strong>
      * <p>A</p>
@@ -86,7 +86,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>The time when the record was last updated.</p>
+     * <p>The update time in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-29T13:20Z</p>
@@ -95,7 +95,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The timestamp that indicates when the record was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -104,7 +104,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public Long updateTimestamp;
 
     /**
-     * <p>The value of the DNS record.</p>
+     * <p>The DNS record value.</p>
      * 
      * <strong>example:</strong>
      * <p>1.1.XX.XX</p>
@@ -122,7 +122,7 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
     public Integer weight;
 
     /**
-     * <p>The zone ID.</p>
+     * <p>zone ID</p>
      * 
      * <strong>example:</strong>
      * <p>172635074000011</p>

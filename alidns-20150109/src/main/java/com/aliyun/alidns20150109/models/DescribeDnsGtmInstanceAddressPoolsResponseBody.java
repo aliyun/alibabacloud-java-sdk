@@ -8,7 +8,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public DescribeDnsGtmInstanceAddressPoolsResponseBodyAddrPools addrPools;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned per page. The maximum value is 100. The default value is 20.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +26,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -35,7 +35,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total number of items.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

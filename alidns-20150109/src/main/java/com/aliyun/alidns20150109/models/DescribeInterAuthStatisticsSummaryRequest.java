@@ -7,7 +7,7 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     /**
      * <p>The sort direction. Valid values:</p>
      * <ul>
-     * <li><p>DESC (default): descending order</p>
+     * <li><p>DESC: descending order. This is the default value.</p>
      * </li>
      * <li><p>ASC: ascending order.</p>
      * </li>
@@ -29,9 +29,9 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time of the query (timestamp, in milliseconds).</p>
      * <blockquote>
-     * <p>Warning: If the query time range is large and the domain name has an excessive volume of resolution logs, the query may time out or return inaccurate results..</p>
+     * <p>Warning: If the query time span is too large and the volume of resolution logs for the queried domain name is too high, the query may time out or return inaccurate results.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>Used for the report of subdomain names with sudden increases or decreases in request volume.</p>
+     * <p>The growth type used in the report for subdomains with sudden spikes or drops in request volume.</p>
      * 
      * <strong>example:</strong>
      * <p>up
@@ -53,7 +53,7 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     /**
      * <p>The sort parameter. Valid values:</p>
      * <ul>
-     * <li>createDate: sorts by creation time (default if left empty)</li>
+     * <li>createDate: sorts by creation time. If this parameter is empty, the results are sorted by creation time by default.</li>
      * <li>expireDate: sorts by expiration time.</li>
      * </ul>
      * 
@@ -64,7 +64,7 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The page number. The value starts from 1. Default value: 1.</p>
+     * <p>The current page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -84,9 +84,9 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     /**
      * <p>The sampling period. Valid values:</p>
      * <ul>
-     * <li><p>DAY: day</p>
+     * <li><p>DAY: day.</p>
      * </li>
-     * <li><p>WEEK: week</p>
+     * <li><p>WEEK: week.</p>
      * </li>
      * <li><p>MONTH: month.</p>
      * </li>
@@ -117,7 +117,11 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     public String serverRegion;
 
     /**
-     * <p>The route type. Valid values: cloud: cloud route. local: on-premises route.</p>
+     * <p>The route type. Valid values:</p>
+     * <ul>
+     * <li>cloud: cloud routes.</li>
+     * <li>local: on-premises routes.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>File</p>
@@ -126,7 +130,7 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time of the query (timestamp, in milliseconds).</p>
      * 
      * <strong>example:</strong>
      * <p>1516779348000</p>
@@ -135,21 +139,23 @@ public class DescribeInterAuthStatisticsSummaryRequest extends TeaModel {
     public Long startTimestamp;
 
     /**
-     * <p>The type of statistical metric.</p>
+     * <p>The type of the statistical metric.</p>
      * 
      * <strong>example:</strong>
      * <p>QTYPE_RATIO
-     * 枚举值：
-     * QTYPE_RATIO：DNS请求记录类型占比
-     * RCODE_DOMAIN：否定应答域名TOP排行
-     * RCODE_SOURCE_IP：某否定应答域名的请求源地址TOP排行
-     * REQUEST_ZONE：域名请求量排行（zone级别）
-     * REQUEST_DOMAIN：子域名请求量排行（domain name级别）
-     * SOURCE_REGION：请求来源地域分布
-     * SOURCE_ISP：请求来源运营商（ISP）分布
-     * SOURCE_IP：请求源IP详情（含地域、运营商、占比）
-     * LINE_HIT：解析线路命中详情
-     * LINE_RATIO：解析线路流量占比</p>
+     * Valid values:</p>
+     * <ul>
+     * <li>QTYPE_RATIO: the proportion of DNS request record types</li>
+     * <li>RCODE_DOMAIN: the top domain names with negative responses</li>
+     * <li>RCODE_SOURCE_IP: the top source IP addresses for a specific domain name with negative responses</li>
+     * <li>REQUEST_ZONE: the ranking of domain name request volumes at the zone level</li>
+     * <li>REQUEST_DOMAIN: the ranking of subdomain request volumes at the domain name level</li>
+     * <li>SOURCE_REGION: the geographical distribution of request sources</li>
+     * <li>SOURCE_ISP: the Internet Service Provider (ISP) distribution of request sources</li>
+     * <li>SOURCE_IP: the details of source IP addresses, including region, ISP, and proportion</li>
+     * <li>LINE_HIT: the details of resolution line hits</li>
+     * <li>LINE_RATIO: the traffic proportion of resolution lines</li>
+     * </ul>
      */
     @NameInMap("StatisticalType")
     public String statisticalType;

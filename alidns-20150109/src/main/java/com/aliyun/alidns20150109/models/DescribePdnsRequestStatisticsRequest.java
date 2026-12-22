@@ -14,8 +14,8 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end date of the query. Use the YYYY-MM-DD format.</p>
-     * <p>The default value is the current date.</p>
+     * <p>The end time of the query. Format: YYYY-MM-DD.</p>
+     * <p>Default value: the current day.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-07-14</p>
@@ -24,12 +24,10 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The language of the request and response. The default value is <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +37,7 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -48,7 +46,7 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for a paged query. The maximum value is 100. The default value is 20.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -57,8 +55,8 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The start date of the query. Use the YYYY-MM-DD format.</p>
-     * <p>You can query data from the last 90 days only.</p>
+     * <p>The start time of the query. Format: YYYY-MM-DD.</p>
+     * <p>You can only query records from the last 90 days.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-06-14</p>
@@ -67,7 +65,7 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public String startDate;
 
     /**
-     * <p>The subdomain for which to view statistics.</p>
+     * <p>The subdomain name for which to query statistics.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -76,11 +74,11 @@ public class DescribePdnsRequestStatisticsRequest extends TeaModel {
     public String subDomain;
 
     /**
-     * <p>The type of request statistics to query. Valid values:</p>
+     * <p>The type of request volume statistics to query. Valid values:</p>
      * <ul>
-     * <li><p>DOMAIN: queries statistics by domain name.</p>
+     * <li><p>DOMAIN: query request volume statistics by domain name.</p>
      * </li>
-     * <li><p>SUB_DOMAIN: queries statistics by subdomain.</p>
+     * <li><p>SUB_DOMAIN: query request volume statistics by subdomain name.</p>
      * </li>
      * </ul>
      * 

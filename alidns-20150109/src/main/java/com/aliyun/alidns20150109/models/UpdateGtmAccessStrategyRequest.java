@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGtmAccessStrategyRequest extends TeaModel {
     /**
-     * <p>The source of the DNS requests.</p>
+     * <p>The source of the resolution request.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;default&quot;, &quot;mobile&quot;]</p>
@@ -14,7 +14,7 @@ public class UpdateGtmAccessStrategyRequest extends TeaModel {
     public String accessLines;
 
     /**
-     * <p>The ID of the primary address pool collection.</p>
+     * <p>The ID of the primary address pool set.</p>
      * 
      * <strong>example:</strong>
      * <p>hrsix</p>
@@ -23,7 +23,7 @@ public class UpdateGtmAccessStrategyRequest extends TeaModel {
     public String defaultAddrPoolId;
 
     /**
-     * <p>The ID of the failover address pool collection.</p>
+     * <p>The ID of the failover address pool set.</p>
      * 
      * <strong>example:</strong>
      * <p>hrsyw</p>
@@ -41,7 +41,7 @@ public class UpdateGtmAccessStrategyRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the access policy.</p>
+     * <p>The policy ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,10 +51,10 @@ public class UpdateGtmAccessStrategyRequest extends TeaModel {
     public String strategyId;
 
     /**
-     * <p>The name of the access policy.</p>
+     * <p>The policy name.</p>
      * 
      * <strong>example:</strong>
-     * <p>访问策略测试</p>
+     * <p>Access policy test</p>
      */
     @NameInMap("StrategyName")
     public String strategyName;

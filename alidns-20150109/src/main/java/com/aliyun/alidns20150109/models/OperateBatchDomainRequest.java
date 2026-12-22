@@ -5,21 +5,19 @@ import com.aliyun.tea.*;
 
 public class OperateBatchDomainRequest extends TeaModel {
     /**
-     * <p>The data for the batch operation.</p>
+     * <p>The data submitted by the user. A maximum of 200 data entries are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("DomainRecordInfo")
     public java.util.List<OperateBatchDomainRequestDomainRecordInfo> domainRecordInfo;
 
     /**
-     * <p>The response language. Valid values:</p>
+     * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
-     * <p>Default value: zh</p>
+     * <p>Default value: zh.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -28,16 +26,12 @@ public class OperateBatchDomainRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The batch operation type. Valid values:</p>
+     * <p>The type of the batch operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>DOMAIN_ADD</strong>: adds domain names in batches.</p>
-     * </li>
-     * <li><p><strong>DOMAIN_DEL</strong>: deletes domain names in batches.</p>
-     * </li>
-     * <li><p><strong>RR_ADD</strong>: adds DNS records in batches.</p>
-     * </li>
-     * <li><p><strong>RR_DEL</strong>: deletes DNS records in batches. This operation deletes DNS records that match the conditions specified by <code>Rr</code>, <code>Value</code>, or both. If you do not specify <code>Rr</code> and <code>Value</code>, all DNS records for the specified domain name are deleted.</p>
-     * </li>
+     * <li><strong>DOMAIN_ADD</strong>: adds domain names in batches.</li>
+     * <li><strong>DOMAIN_DEL</strong>: deletes domain names in batches.</li>
+     * <li><strong>RR_ADD</strong>: adds DNS records in batches.</li>
+     * <li><strong>RR_DEL</strong>: deletes DNS records in batches. This operation deletes DNS records that meet the N.RR, N.VALUE, or N.RR&amp;N.VALUE conditions. If neither N.RR nor N.VALUE is specified, all DNS records under the domain name specified by DomainRecordInfo.N.Domain are deleted.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -80,7 +74,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         /**
          * <p>The domain name.</p>
          * <blockquote>
-         * <p>A single request can contain up to 200 entries. Exceeding this limit may cause the request to fail due to the HTTP request header size limit.</p>
+         * <p>For the data submitted by the user, N starts from 1, and a maximum of 200 data entries are supported. Do not exceed 200 data entries due to HTTP request header limits.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -91,7 +85,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String domain;
 
         /**
-         * <p>The resolution line. Default value: default.</p>
+         * <p>The source of the DNS resolution request. Default value: default.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -100,7 +94,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String line;
 
         /**
-         * <p>The new host record. This parameter is used only for modification operations and is for internal use only.</p>
+         * <p>The new host record. This parameter is used only for modification operations and is not supported for external users.</p>
          * 
          * <strong>example:</strong>
          * <p>mail</p>
@@ -109,7 +103,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String newRr;
 
         /**
-         * <p>The new record type. This parameter is used only for modification operations and is for internal use only.</p>
+         * <p>The new record type code. This parameter is used only for modification operations and is not supported for external users.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAA</p>
@@ -118,7 +112,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String newType;
 
         /**
-         * <p>The new record value. This parameter is used only for modification operations and is for internal use only.</p>
+         * <p>The new record value. This parameter is used only for modification operations and is not supported for external users.</p>
          * 
          * <strong>example:</strong>
          * <p>114.92.XX.XX</p>
@@ -127,8 +121,8 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String newValue;
 
         /**
-         * <p>The MX priority.</p>
-         * <p>This parameter is required if the record type is MX. Default value: 10.</p>
+         * <p>The priority of the MX record.</p>
+         * <p>Required when the record type is MX. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -139,7 +133,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         /**
          * <p>The host record.</p>
          * <blockquote>
-         * <p>This parameter is required when <code>Type</code> is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
+         * <p>Required when the batch operation type is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -149,7 +143,7 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String rr;
 
         /**
-         * <p>The TTL, in seconds. Default value: <em><strong>600</strong></em>.</p>
+         * <p>The effective period. Unit: seconds. Default value: <em><strong>600</strong></em>.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -158,9 +152,9 @@ public class OperateBatchDomainRequest extends TeaModel {
         public Integer ttl;
 
         /**
-         * <p>The record type. Examples: A, AAAA, TXT, MX, and CNAME.</p>
+         * <p>The type of the DNS record. Examples: A, AAAA, TXT, MX, and CNAME.</p>
          * <blockquote>
-         * <p>This parameter is required when <code>Type</code> is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
+         * <p>Required when the batch operation type is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -170,9 +164,9 @@ public class OperateBatchDomainRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The record value.</p>
+         * <p>The value of the DNS record.</p>
          * <blockquote>
-         * <p>This parameter is required when <code>Type</code> is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
+         * <p>Required when the batch operation type is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

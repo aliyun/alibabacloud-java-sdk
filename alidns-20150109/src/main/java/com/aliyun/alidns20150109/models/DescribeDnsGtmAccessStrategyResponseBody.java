@@ -7,12 +7,9 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     /**
      * <p>The switchover policy for the address pool group. Valid values:</p>
      * <ul>
-     * <li><p>AUTO: automatic switchover.</p>
-     * </li>
-     * <li><p>DEFAULT: the primary address pool group.</p>
-     * </li>
-     * <li><p>FAILOVER: the secondary address pool group.</p>
-     * </li>
+     * <li>AUTO: automatic switchover</li>
+     * <li>DEFAULT: primary address pool group</li>
+     * <li>FAILOVER: failover address pool group</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,7 +19,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String accessMode;
 
     /**
-     * <p>The time when the access policy was created.</p>
+     * <p>The creation time in the YYYY-MM-DDTHH:mmZ format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-08-09T00:10Z</p>
@@ -31,7 +28,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the access policy was created. This value is a UNIX timestamp.</p>
+     * <p>The creation time in the UNIX timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1533773400000</p>
@@ -42,10 +39,8 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     /**
      * <p>The status of the primary address pool group. Valid values:</p>
      * <ul>
-     * <li><p>AVAILABLE</p>
-     * </li>
-     * <li><p>NOT_AVAILABLE</p>
-     * </li>
+     * <li>AVAILABLE: Available.</li>
+     * <li>NOT_AVAILABLE: Unavailable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,12 +52,9 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     /**
      * <p>The type of the primary address pool. Valid values:</p>
      * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
-     * <li><p>DOMAIN</p>
-     * </li>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
+     * <li>DOMAIN</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -75,7 +67,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public DescribeDnsGtmAccessStrategyResponseBodyDefaultAddrPools defaultAddrPools;
 
     /**
-     * <p>The number of available addresses in the primary address pool.</p>
+     * <p>The current number of available addresses in the primary address pool.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -84,12 +76,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public Integer defaultAvailableAddrNum;
 
     /**
-     * <p>Indicates whether latency-based scheduling is enabled for the primary address pool group. Valid values:</p>
+     * <p>Specifies whether latency-based resolution scheduling optimization is enabled for the primary address pool group. Valid values:</p>
      * <ul>
-     * <li><p>OPEN: enabled.</p>
-     * </li>
-     * <li><p>CLOSE: disabled.</p>
-     * </li>
+     * <li>OPEN: Enabled.</li>
+     * <li>CLOSE: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,12 +89,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String defaultLatencyOptimization;
 
     /**
-     * <p>The load balancing policy for the primary address pool group. Valid values:</p>
+     * <p>The load balancing policy of the primary address pool group. Valid values:</p>
      * <ul>
-     * <li><p>ALL_RR: returns all addresses.</p>
-     * </li>
-     * <li><p>RATIO: returns addresses by weight.</p>
-     * </li>
+     * <li>ALL_RR: Returns all addresses.</li>
+     * <li>RATIO: Returns addresses based on weights.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,7 +102,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String defaultLbaStrategy;
 
     /**
-     * <p>The maximum number of addresses that can be returned from the primary address pool group.</p>
+     * <p>The maximum number of addresses returned from the primary address pool group.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -132,12 +120,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public Integer defaultMinAvailableAddrNum;
 
     /**
-     * <p>The type of the address pool group that is currently in effect. Valid values:</p>
+     * <p>The type of the currently effective address pool group. Valid values:</p>
      * <ul>
-     * <li><p>DEFAULT: the primary address pool group.</p>
-     * </li>
-     * <li><p>FAILOVER: the secondary address pool group.</p>
-     * </li>
+     * <li>DEFAULT: primary address pool group</li>
+     * <li>FAILOVER: failover address pool group</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,12 +133,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String effectiveAddrPoolGroupType;
 
     /**
-     * <p>The status of the secondary address pool group. Valid values:</p>
+     * <p>The status of the failover address pool group. Valid values:</p>
      * <ul>
-     * <li><p>AVAILABLE</p>
-     * </li>
-     * <li><p>NOT_AVAILABLE</p>
-     * </li>
+     * <li>AVAILABLE: Available.</li>
+     * <li>NOT_AVAILABLE: Unavailable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -162,14 +146,11 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String failoverAddrPoolGroupStatus;
 
     /**
-     * <p>The type of the secondary address pool. Valid values:</p>
+     * <p>The type of the failover address pool. Valid values:</p>
      * <ul>
-     * <li><p>IPV4</p>
-     * </li>
-     * <li><p>IPV6</p>
-     * </li>
-     * <li><p>DOMAIN</p>
-     * </li>
+     * <li>IPV4</li>
+     * <li>IPV6</li>
+     * <li>DOMAIN</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -182,7 +163,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public DescribeDnsGtmAccessStrategyResponseBodyFailoverAddrPools failoverAddrPools;
 
     /**
-     * <p>The number of available addresses in the secondary address pool.</p>
+     * <p>The current number of available addresses in the failover address pool.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -191,12 +172,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public Integer failoverAvailableAddrNum;
 
     /**
-     * <p>Indicates whether latency-based scheduling is enabled for the secondary address pool group. Valid values:</p>
+     * <p>Specifies whether latency-based resolution scheduling optimization is enabled for the failover address pool group. Valid values:</p>
      * <ul>
-     * <li><p>OPEN: enabled.</p>
-     * </li>
-     * <li><p>CLOSE: disabled.</p>
-     * </li>
+     * <li>OPEN: Enabled.</li>
+     * <li>CLOSE: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -206,12 +185,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String failoverLatencyOptimization;
 
     /**
-     * <p>The load balancing policy for the secondary address pool group. Valid values:</p>
+     * <p>The load balancing policy of the failover address pool group. Valid values:</p>
      * <ul>
-     * <li><p>ALL_RR: returns all addresses.</p>
-     * </li>
-     * <li><p>RATIO: returns addresses by weight.</p>
-     * </li>
+     * <li>ALL_RR: Returns all addresses.</li>
+     * <li>RATIO: Returns addresses based on weights.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -221,7 +198,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String failoverLbaStrategy;
 
     /**
-     * <p>The maximum number of addresses that can be returned from the secondary address pool group.</p>
+     * <p>The maximum number of addresses returned from the failover address pool group.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -230,7 +207,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public Integer failoverMaxReturnAddrNum;
 
     /**
-     * <p>The minimum number of available addresses in the secondary address pool group.</p>
+     * <p>The minimum number of available addresses in the failover address pool group.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -251,7 +228,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public DescribeDnsGtmAccessStrategyResponseBodyLines lines;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>BA1608CA-834C-4E63-8682-8AF0B11ED72D</p>
@@ -271,10 +248,8 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     /**
      * <p>The type of the access policy. Valid values:</p>
      * <ul>
-     * <li><p>GEO: a geolocation-based access policy.</p>
-     * </li>
-     * <li><p>LATENCY: a latency-based access policy.</p>
-     * </li>
+     * <li>GEO: geo-based access policy</li>
+     * <li>LATENCY: latency-based access policy</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -284,7 +259,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
     public String strategyMode;
 
     /**
-     * <p>The name of the access policy.</p>
+     * <p>The access policy name.</p>
      * 
      * <strong>example:</strong>
      * <p>strategyName1</p>

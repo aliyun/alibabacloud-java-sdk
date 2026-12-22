@@ -14,7 +14,7 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public Integer addrCount;
 
     /**
-     * <p>The ID of the address pool.</p>
+     * <p>The address pool ID.</p>
      * 
      * <strong>example:</strong>
      * <p>test*****</p>
@@ -26,7 +26,7 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public DescribeDnsGtmInstanceAddressPoolResponseBodyAddrs addrs;
 
     /**
-     * <p>The time when the address pool was created.</p>
+     * <p>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -35,7 +35,7 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the address pool was created. This value is a UNIX timestamp.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -44,12 +44,10 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The load balancing policy.</p>
+     * <p>The load balancing policy. Valid values:</p>
      * <ul>
-     * <li><p>ALL_RR: Returns all addresses.</p>
-     * </li>
-     * <li><p>RATIO: Returns addresses by weight.</p>
-     * </li>
+     * <li>ALL_RR: Returns all addresses.</li>
+     * <li>RATIO: Returns addresses based on weights.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -59,7 +57,7 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String lbaStrategy;
 
     /**
-     * <p>The ID of the health check configuration.</p>
+     * <p>The monitoring configuration ID.</p>
      * 
      * <strong>example:</strong>
      * <p>test1</p>
@@ -68,14 +66,11 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String monitorConfigId;
 
     /**
-     * <p>The health check status of the address pool.</p>
+     * <p>The monitoring status. Valid values:</p>
      * <ul>
-     * <li><p>OPEN: Enabled</p>
-     * </li>
-     * <li><p>CLOSE: Disabled</p>
-     * </li>
-     * <li><p>UNCONFIGURED: Not configured</p>
-     * </li>
+     * <li>OPEN: Enabled.</li>
+     * <li>CLOSE: Disabled.</li>
+     * <li>UNCONFIGURED: Unconfigured.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -103,14 +98,11 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The type of the address pool.</p>
+     * <p>The type of the address pool. Valid values:</p>
      * <ul>
-     * <li><p>IPV4: IPv4 address</p>
-     * </li>
-     * <li><p>IPV6: IPv6 address</p>
-     * </li>
-     * <li><p>DOMAIN: Domain name</p>
-     * </li>
+     * <li>IPV4: IPv4 address.</li>
+     * <li>IPV6: IPv6 address.</li>
+     * <li>DOMAIN: Domain name.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -120,7 +112,7 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>The time when the address pool was last updated.</p>
+     * <p>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -129,7 +121,7 @@ public class DescribeDnsGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The time when the address pool was last updated. This value is a UNIX timestamp.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>

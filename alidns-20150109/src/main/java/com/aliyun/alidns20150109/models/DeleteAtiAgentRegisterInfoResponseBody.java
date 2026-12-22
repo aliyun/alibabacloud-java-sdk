@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial. This field is returned only when RAM authentication fails.</p>
+     * <p>The details of the access denied error. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -20,11 +20,11 @@ public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful:</p>
+     * <p>Indicates whether the address pool deletion operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: The operation fails.</p>
      * </li>
      * </ul>
      * 
@@ -65,7 +65,7 @@ public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
 
     public static class DeleteAtiAgentRegisterInfoResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>RemoveRspDomainServerHoldStatusForGateway</p>
@@ -74,7 +74,7 @@ public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authorization principal.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -83,7 +83,7 @@ public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authorization principal.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>10469733312XXX</p>
@@ -101,7 +101,7 @@ public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The encoded diagnostic message.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
@@ -110,10 +110,10 @@ public class DeleteAtiAgentRegisterInfoResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason for the authentication failure. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li>ExplicitDeny: explicit deny.</li>
-         * <li>ImplicitDeny: implicit deny.</li>
+         * <li>ExplicitDeny: Explicitly denied.</li>
+         * <li>ImplicitDeny: Implicitly denied.</li>
          * </ul>
          * 
          * <strong>example:</strong>

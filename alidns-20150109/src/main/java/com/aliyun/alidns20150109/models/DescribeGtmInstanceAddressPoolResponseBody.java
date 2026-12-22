@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     /**
-     * <p>The number of addresses in the address pool.</p>
+     * <p>The number of addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -26,7 +26,7 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     public DescribeGtmInstanceAddressPoolResponseBodyAddrs addrs;
 
     /**
-     * <p>The time when the address pool was created.</p>
+     * <p>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -35,7 +35,7 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The time when the address pool was created. This is a UNIX timestamp.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -64,12 +64,9 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     /**
      * <p>The monitoring status. Valid values:</p>
      * <ul>
-     * <li><p><strong>OPEN</strong>: Enabled</p>
-     * </li>
-     * <li><p><strong>CLOSE</strong>: Disabled</p>
-     * </li>
-     * <li><p><strong>UNCONFIGURED</strong>: Not configured</p>
-     * </li>
+     * <li><strong>OPEN</strong>: Enabled.</li>
+     * <li><strong>CLOSE</strong>: Disabled.</li>
+     * <li><strong>UNCONFIGURED</strong>: Unconfigured.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,13 +79,13 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
      * <p>The name of the address pool.</p>
      * 
      * <strong>example:</strong>
-     * <p>名称</p>
+     * <p>Name</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -99,10 +96,8 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     /**
      * <p>The availability status of the address pool. Valid values:</p>
      * <ul>
-     * <li><p><strong>AVAILABLE</strong>: The address pool is available.</p>
-     * </li>
-     * <li><p><strong>NOT_AVAILABLE</strong>: The address pool is unavailable.</p>
-     * </li>
+     * <li><strong>AVAILABLE</strong>: Available.</li>
+     * <li><strong>NOT_AVAILABLE</strong>: Unavailable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,10 +109,8 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     /**
      * <p>The type of the address pool. Valid values:</p>
      * <ul>
-     * <li><p><strong>IP</strong>: IP address</p>
-     * </li>
-     * <li><p><strong>DOMAIN</strong>: Domain name</p>
-     * </li>
+     * <li><strong>IP</strong>: IP address.</li>
+     * <li><strong>DOMAIN</strong>: Domain name.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -127,7 +120,7 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String type;
 
     /**
-     * <p>The time when the address pool was last updated.</p>
+     * <p>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -136,7 +129,7 @@ public class DescribeGtmInstanceAddressPoolResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The time when the address pool was last updated. This is a UNIX timestamp.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>

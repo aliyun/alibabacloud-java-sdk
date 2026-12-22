@@ -4,6 +4,12 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class RemovePdnsAppKeyResponseBody extends TeaModel {
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 

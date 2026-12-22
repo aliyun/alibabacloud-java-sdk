@@ -57,7 +57,7 @@ public class DescribeRecordStatisticsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The host record. For example, to resolve www\.example.com, set this parameter to www.</p>
+     * <p>The host record. For example, to resolve www.example.com, set this parameter to www.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -66,7 +66,7 @@ public class UpdateCloudGtmInstanceConfigBasicRequest extends TeaModel {
     public String scheduleZoneName;
 
     /**
-     * <p>The global Time to Live (TTL) in seconds. This is the TTL for the DNS record that resolves the access domain name to an address in an address pool. The TTL affects how long the DNS record is cached on a carrier\&quot;s Local DNS server.</p>
+     * <p>The global Time to Live (TTL) in seconds. This is the TTL for the DNS record that resolves the access domain name to an address in an address pool. The TTL affects how long the DNS record is cached on a carrier&quot;s Local DNS server.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>

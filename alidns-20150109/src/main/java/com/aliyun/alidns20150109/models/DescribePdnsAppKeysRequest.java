@@ -4,6 +4,12 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class DescribePdnsAppKeysRequest extends TeaModel {
+    /**
+     * <p>Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 

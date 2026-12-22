@@ -7,10 +7,8 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh-CN: Chinese</p>
-     * </li>
-     * <li><p>en-US: English</p>
-     * </li>
+     * <li>zh-CN: Chinese.</li>
+     * <li>en-US: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,23 +18,23 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>A list of alert configurations.</p>
+     * <p>The list of alert configurations.</p>
      */
     @NameInMap("AlertConfig")
     public java.util.List<UpdateCloudGtmInstanceConfigAlertRequestAlertConfig> alertConfig;
 
     /**
-     * <p>A list of alert notification groups.</p>
+     * <p>The list of alert notification groups.</p>
      */
     @NameInMap("AlertGroup")
     public java.util.List<String> alertGroup;
 
     /**
-     * <p>The alert configuration mode for the instance. Valid values:</p>
+     * <p>The alert configuration mode of the instance. Valid values:</p>
      * <ul>
-     * <li><p>global: The instance inherits the global alert configuration.</p>
+     * <li><p>global: Inherits the instance alert configuration. The instance uses the instance alert configuration.</p>
      * </li>
-     * <li><p>instance_config: The instance uses a custom alert configuration.</p>
+     * <li><p>instance_config: Uses a custom alert configuration.</p>
      * </li>
      * </ul>
      * 
@@ -47,7 +45,7 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
     public String alertMode;
 
     /**
-     * <p>A client-generated token that ensures the idempotence of the request. The client must generate a unique value for this parameter. The token can contain a maximum of 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>
@@ -56,7 +54,7 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the domain name instance configuration. A GTM instance can have two configurations for the same access domain name if you configure both A and AAAA records. The ConfigId uniquely identifies a configuration.</p>
+     * <p>The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>Config-000**11</p>
@@ -136,11 +134,11 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
 
     public static class UpdateCloudGtmInstanceConfigAlertRequestAlertConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable DingTalk notifications. Valid values:</p>
+         * <p>Specifies whether to configure DingTalk alert notifications. Valid values:</p>
          * <ul>
-         * <li><p>true: Enabled. When an alert is triggered, a DingTalk message is sent.</p>
+         * <li><p>true: Configured. A DingTalk notification is sent when an alert event occurs.</p>
          * </li>
-         * <li><p>false: Disabled.</p>
+         * <li><p>false: Not configured.</p>
          * </li>
          * </ul>
          * 
@@ -151,11 +149,11 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
         public Boolean dingtalkNotice;
 
         /**
-         * <p>Specifies whether to enable email notifications. Valid values:</p>
+         * <p>Specifies whether to configure email alert notifications. Valid values:</p>
          * <ul>
-         * <li><p>true: Enabled. When an alert is triggered, an email is sent.</p>
+         * <li><p>true: Configured. An email notification is sent when an alert event occurs.</p>
          * </li>
-         * <li><p>false: Disabled.</p>
+         * <li><p>false: Not configured.</p>
          * </li>
          * </ul>
          * 
@@ -166,15 +164,15 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
         public Boolean emailNotice;
 
         /**
-         * <p>The type of alert event. Valid values:</p>
+         * <p>The alert event type. Valid values:</p>
          * <ul>
          * <li><p>addr_alert: The address is unavailable.</p>
          * </li>
-         * <li><p>addr_resume: The address has recovered.</p>
+         * <li><p>addr_resume: The address recovers to active.</p>
          * </li>
-         * <li><p>addr_pool_unavailable: The address pool is unavailable.</p>
+         * <li><p>addr_pool_unavailable: The IPAM pool is unavailable.</p>
          * </li>
-         * <li><p>addr_pool_available: The address pool has recovered.</p>
+         * <li><p>addr_pool_available: The IPAM pool recovers to active.</p>
          * </li>
          * </ul>
          * 
@@ -185,14 +183,14 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends TeaModel {
         public String noticeType;
 
         /**
-         * <p>Specifies whether to enable text message notifications. Valid values:</p>
+         * <p>Specifies whether to configure SMS alert notifications. Valid values:</p>
          * <ul>
-         * <li><p>true: Enabled. When an alert is triggered, a text message is sent.</p>
+         * <li><p>true: Configured. An SMS notification is sent when an alert event occurs.</p>
          * </li>
-         * <li><p>false: Disabled.</p>
+         * <li><p>false: Not configured.</p>
          * </li>
          * </ul>
-         * <p>Note: Text message notifications are supported only on the China site (aliyun.com).</p>
+         * <p>SMS notifications are supported only on the China site and are not supported on the International site.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

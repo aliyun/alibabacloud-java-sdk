@@ -11,7 +11,7 @@ public class UpdateGtmInstanceGlobalConfigRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;研发组\&quot;]</p>
+     * <p>[&quot;研发组&quot;]</p>
      */
     @NameInMap("AlertGroup")
     public String alertGroup;

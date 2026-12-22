@@ -4,12 +4,30 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class ValidatePdnsUdpIpSegmentRequest extends TeaModel {
+    /**
+     * <p>The IP address of the Public DNS enterprise recursive gateway.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>39.165.97.159</p>
+     */
     @NameInMap("Ip")
     public String ip;
 
+    /**
+     * <p>The client IP validation token. The service uses this token to look up cached client IP addresses. If no match is found, the client IP address in the request is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test_token</p>
+     */
     @NameInMap("IpToken")
     public String ipToken;
 
+    /**
+     * <p>Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 

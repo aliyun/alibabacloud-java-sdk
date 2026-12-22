@@ -9,7 +9,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends TeaModel {
      * <ul>
      * <li><p>zh-CN: Chinese.</p>
      * </li>
-     * <li><p>en-US (default): English.</p>
+     * <li><p>en-US: English. This is the default value.</p>
      * </li>
      * </ul>
      * 
@@ -20,11 +20,11 @@ public class ListCloudGtmMonitorTemplatesRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The IP version of the detection points.</p>
+     * <p>The IP address type of the probe node. Valid values:</p>
      * <ul>
-     * <li><p>IPv4: The destination address is an IPv4 address.</p>
+     * <li><p>IPv4: Applicable when the target address type is IPv4.</p>
      * </li>
-     * <li><p>IPv6: The destination address is an IPv6 address.</p>
+     * <li><p>IPv6: Applicable when the target address type is IPv6.</p>
      * </li>
      * </ul>
      * 
@@ -35,7 +35,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends TeaModel {
     public String ipVersion;
 
     /**
-     * <p>The name of the health check template. Name the template in a way that helps you distinguish between different health check protocols.</p>
+     * <p>The name of the health probe template. To help administrators distinguish and remember templates, include the health check protocol in the name.</p>
      * 
      * <strong>example:</strong>
      * <p>IPv4-Ping</p>
@@ -44,7 +44,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The protocol used for the health check.</p>
+     * <p>The protocol type used to probe the target IP address. Valid values:</p>
      * <ul>
      * <li><p>ping</p>
      * </li>

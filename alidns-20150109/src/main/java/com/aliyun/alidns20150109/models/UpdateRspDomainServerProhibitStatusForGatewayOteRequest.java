@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends TeaModel {
     /**
-     * <p>List of domain name statuses to add.</p>
+     * <p>The list of domain statuses to add.</p>
      */
     @NameInMap("AddStatusList")
     public java.util.List<UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList> addStatusList;
 
     /**
-     * <p>Idempotency token.</p>
+     * <p>The idempotency parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,13 +21,13 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Tea
     public String clientToken;
 
     /**
-     * <p>List of domain name statuses to remove.</p>
+     * <p>The list of domain statuses to delete.</p>
      */
     @NameInMap("DeleteStatusList")
     public java.util.List<UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList> deleteStatusList;
 
     /**
-     * <p>Domain name.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -75,7 +75,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Tea
 
     public static class UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList extends TeaModel {
         /**
-         * <p>Domain name status.</p>
+         * <p>The domain status.</p>
          * 
          * <strong>example:</strong>
          * <p>serverDeleteProhibited</p>
@@ -84,10 +84,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Tea
         public String status;
 
         /**
-         * <p>Description of the status.</p>
+         * <p>The status description.</p>
          * 
          * <strong>example:</strong>
-         * <p>实名认证未通过，增加serverUpdateProhibited状态</p>
+         * <p>Real-name verification failed, add the serverUpdateProhibited status</p>
          */
         @NameInMap("StatusMsg")
         public String statusMsg;
@@ -117,7 +117,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Tea
 
     public static class UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList extends TeaModel {
         /**
-         * <p>Domain name status.</p>
+         * <p>The domain status.</p>
          * 
          * <strong>example:</strong>
          * <p>serverDeleteProhibited</p>
@@ -126,10 +126,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Tea
         public String status;
 
         /**
-         * <p>Description of the status.</p>
+         * <p>The status description.</p>
          * 
          * <strong>example:</strong>
-         * <p>实名认证通过，删除serverUpdateProhibited状态</p>
+         * <p>Real-name verification passed, delete the serverUpdateProhibited status</p>
          */
         @NameInMap("StatusMsg")
         public String statusMsg;

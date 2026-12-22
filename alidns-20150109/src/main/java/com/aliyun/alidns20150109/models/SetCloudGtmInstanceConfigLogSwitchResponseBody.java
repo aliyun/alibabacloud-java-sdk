@@ -14,12 +14,10 @@ public class SetCloudGtmInstanceConfigLogSwitchResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The operation was successful.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The operation failed.</p>
-     * </li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

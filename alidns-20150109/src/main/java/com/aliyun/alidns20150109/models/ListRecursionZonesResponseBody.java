@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRecursionZonesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries returned for this request.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -14,7 +14,7 @@ public class ListRecursionZonesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to start the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>4698691</p>
@@ -23,7 +23,7 @@ public class ListRecursionZonesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class ListRecursionZonesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of addresses in the address list.</p>
+     * <p>The total number of addresses in the retrieved address list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

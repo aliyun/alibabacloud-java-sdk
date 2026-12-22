@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainLogsRequest extends TeaModel {
     /**
-     * <p>The ID of the domain name group. If you do not specify this parameter, all groups are queried.</p>
+     * <p>The ID of the domain name group. If this parameter is left empty, all groups are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>2****</p>
@@ -14,7 +14,7 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The keyword for the query. A case-insensitive \<code>contains\\</code> search is performed.</p>
+     * <p>The keyword. The search is performed in the &quot;%KeyWord%&quot; format and is case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -23,14 +23,12 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public String keyWord;
 
     /**
-     * <p>The language of the request and response.</p>
+     * <p>The language of the request and response messages.</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
-     * <p>The default value is <strong>zh</strong>.</p>
+     * <p>Default value: <strong>zh</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -39,7 +37,7 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of the page to return. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -48,7 +46,7 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -57,7 +55,7 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The start date. The format is <strong>YYYY-MM-DD</strong>.</p>
+     * <p>The start time. Format: <strong>YYYY-MM-DD</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-07-04</p>
@@ -66,14 +64,12 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public String startDate;
 
     /**
-     * <p>The type of content to query.</p>
+     * <p>The content type to query.</p>
      * <ul>
-     * <li><p>domain: domain name</p>
-     * </li>
-     * <li><p>slavedns: secondary DNS</p>
-     * </li>
+     * <li>domain: Domain name</li>
+     * <li>slavedns: Secondary DNS</li>
      * </ul>
-     * <p>If you do not specify this parameter, all types are queried.</p>
+     * <p>If this parameter is left empty, all types are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>domain</p>
@@ -82,7 +78,7 @@ public class DescribeDomainLogsRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The end date. The format is <strong>YYYY-MM-DD</strong>.</p>
+     * <p>The end time. Format: <strong>YYYY-MM-DD</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-07-04</p>

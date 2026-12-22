@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInterAuthStatisticsZoneOverviewRequest extends TeaModel {
     /**
-     * <p>The statistical period. Valid values: DAY, WEEK, and MONTH.</p>
+     * <p>The statistical period.</p>
      * 
      * <strong>example:</strong>
      * <p>DAY、WEEK、MONTH</p>
@@ -14,7 +14,7 @@ public class DescribeInterAuthStatisticsZoneOverviewRequest extends TeaModel {
     public String overviewPeriod;
 
     /**
-     * <p>The region.</p>
+     * <p>The service region.</p>
      * 
      * <strong>example:</strong>
      * <p>DescribeInterAuthStatisticsZoneOverview</p>
@@ -23,7 +23,7 @@ public class DescribeInterAuthStatisticsZoneOverviewRequest extends TeaModel {
     public String serverRegion;
 
     /**
-     * <p>The name of the zone.</p>
+     * <p>The zone name.</p>
      * 
      * <strong>example:</strong>
      * <p>cheng.suow.cc</p>

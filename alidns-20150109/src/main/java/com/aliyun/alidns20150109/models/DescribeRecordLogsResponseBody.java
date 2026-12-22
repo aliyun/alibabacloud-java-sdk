@@ -14,7 +14,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of logs returned on the current page.</p>
+     * <p>The number of log entries returned in the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -35,7 +35,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of logs.</p>
+     * <p>The total number of log entries.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

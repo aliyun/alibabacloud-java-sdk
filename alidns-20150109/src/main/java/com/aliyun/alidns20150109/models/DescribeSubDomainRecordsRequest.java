@@ -14,12 +14,10 @@ public class DescribeSubDomainRecordsRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +36,7 @@ public class DescribeSubDomainRecordsRequest extends TeaModel {
     public String line;
 
     /**
-     * <p>The page number. The value starts from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +45,7 @@ public class DescribeSubDomainRecordsRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -56,10 +54,10 @@ public class DescribeSubDomainRecordsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>For example, if you set SubDomain to a.www\.example.com:</p>
-     * <p>If you do not specify DomainName, the system queries the DNS records for the hostname a.www of the domain name example.com.</p>
-     * <p>If you set DomainName to www\.example.com, the system queries the DNS records for the hostname a of the domain name www\.example.com.</p>
-     * <p>If you set DomainName to &quot;a.www\.example.com&quot;, the system queries the DNS records for the hostname @ of the domain name a.www\.example.com.</p>
+     * <p><code>For example, if the SubDomain parameter is set to &quot;a.www.example.com&quot;:</code></p>
+     * <p><code>If the DomainName parameter is left empty, the DNS records for the domain name example.com and the host record &quot;a.www&quot; are queried.</code>
+     * <code>If the DomainName parameter is set to &quot;www.example.com&quot;, the DNS records for the domain name &quot;www.example.com&quot; and the host record &quot;a&quot; are queried.</code>
+     * <code>If the DomainName parameter is set to &quot;a.www.example.com&quot;, the DNS records for the domain name &quot;a.www.example.com&quot; and the host record &quot;@&quot; are queried.</code></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,8 +67,8 @@ public class DescribeSubDomainRecordsRequest extends TeaModel {
     public String subDomain;
 
     /**
-     * <p>The type of the DNS record. If you do not specify this parameter, all types of DNS records for the subdomain are returned.</p>
-     * <p>The record types are case-insensitive and include the following: <strong>A, MX, CNAME, TXT, REDIRECT_URL, FORWARD_URL, NS, AAAA, and SRV</strong>.</p>
+     * <p>The type of the DNS record. If you do not specify this parameter, all DNS record types for the subdomain are returned.</p>
+     * <p>Valid DNS record types (case-insensitive): <strong>A, MX, CNAME, TXT, REDIRECT_URL, FORWORD_URL, NS, AAAA, and SRV</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>MX</p>
@@ -79,7 +77,7 @@ public class DescribeSubDomainRecordsRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The client IP address.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.2.0</p>

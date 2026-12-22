@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateDNSSLBWeightRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class UpdateDNSSLBWeightRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the DNS record. Call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomainrecords?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainRecords</a> operation to obtain the record ID.</p>
+     * <p>The ID of the DNS record. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomainrecords">DescribeDomainRecords</a> operation to retrieve the ID.&lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomainrecords?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainRecords</a> operation to retrieve the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +28,7 @@ public class UpdateDNSSLBWeightRequest extends TeaModel {
     public String recordId;
 
     /**
-     * <p>The client IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.2.1</p>
@@ -39,7 +37,7 @@ public class UpdateDNSSLBWeightRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The new weight. The value must be an integer in the range of <code>[1,100]</code>.</p>
+     * <p>The new weight. Valid values: 1 to 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

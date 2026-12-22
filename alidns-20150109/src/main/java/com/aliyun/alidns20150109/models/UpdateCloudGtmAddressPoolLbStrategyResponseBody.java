@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmAddressPoolLbStrategyResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the address pool.</p>
+     * <p>The ID of the address pool.</p>
      * 
      * <strong>example:</strong>
      * <p>pool-89528023225442****</p>
@@ -14,7 +14,7 @@ public class UpdateCloudGtmAddressPoolLbStrategyResponseBody extends TeaModel {
     public String addressPoolId;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>B57C121B-A45F-44D8-A9B2-13E5A5044195</p>
@@ -23,11 +23,11 @@ public class UpdateCloudGtmAddressPoolLbStrategyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the update operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
+     * <li><p>true: The operation was successful.</p>
      * </li>
-     * <li><p>false: The request failed.</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 

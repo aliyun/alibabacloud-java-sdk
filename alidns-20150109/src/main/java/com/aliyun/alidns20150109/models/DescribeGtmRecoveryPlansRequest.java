@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmRecoveryPlansRequest extends TeaModel {
     /**
-     * <p>The keyword for the query. This parameter supports a fuzzy search by disaster recovery plan name.</p>
+     * <p>The search keyword. Supports fuzzy matching for disaster recovery plan names.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,9 +14,13 @@ public class DescribeGtmRecoveryPlansRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The language of the response. Valid values are <code>en</code> for English and <code>zh</code> for Chinese. The default value is <code>zh</code>.</p>
-     * <p>en: English.</p>
-     * <p>en: English</p>
+     * <p>The language of the response. Valid values:</p>
+     * <ul>
+     * <li><p>zh: Chinese</p>
+     * </li>
+     * <li><p>en: English</p>
+     * </li>
+     * </ul>
      * <p>Default value: zh.</p>
      * 
      * <strong>example:</strong>
@@ -26,7 +30,7 @@ public class DescribeGtmRecoveryPlansRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of the page to return. Pages start from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The current page number. The starting value is <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,7 +39,7 @@ public class DescribeGtmRecoveryPlansRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

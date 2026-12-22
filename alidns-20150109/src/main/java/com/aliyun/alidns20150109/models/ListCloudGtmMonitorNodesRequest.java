@@ -7,9 +7,9 @@ public class ListCloudGtmMonitorNodesRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh-CN</strong>: Chinese</p>
+     * <li><p><strong>zh-CN</strong>: Chinese.</p>
      * </li>
-     * <li><p><strong>en-US</strong> (default): English</p>
+     * <li><p><strong>en-US</strong> (default): English.</p>
      * </li>
      * </ul>
      * 
@@ -19,6 +19,9 @@ public class ListCloudGtmMonitorNodesRequest extends TeaModel {
     @NameInMap("AcceptLanguage")
     public String acceptLanguage;
 
+    /**
+     * <p>Specifies whether the result list includes disabled nodes.</p>
+     */
     @NameInMap("ShowDisabledNodes")
     public Boolean showDisabledNodes;
 

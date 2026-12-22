@@ -4,30 +4,84 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class DescribePdnsThreatLogsRequest extends TeaModel {
+    /**
+     * <p>The end date of the query. Format: YYYY-MM-DD.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2024-07-01</p>
+     */
     @NameInMap("EndDate")
     public String endDate;
 
+    /**
+     * <p>The keyword used to query threat log content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>example.com</p>
+     */
     @NameInMap("Keyword")
     public String keyword;
 
+    /**
+     * <p>Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The page number. Pages start from 1.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Long pageNumber;
 
+    /**
+     * <p>The number of records to return per page in a paging query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("PageSize")
     public Long pageSize;
 
+    /**
+     * <p>The start date of the query. Format: YYYY-MM-DD.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2024-06-14</p>
+     */
     @NameInMap("StartDate")
     public String startDate;
 
+    /**
+     * <p>Filters results by threat level.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HIGH</p>
+     */
     @NameInMap("ThreatLevel")
     public String threatLevel;
 
+    /**
+     * <p>Filters results by the source IP address of the threat request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>192.168.1.1</p>
+     */
     @NameInMap("ThreatSourceIp")
     public String threatSourceIp;
 
+    /**
+     * <p>Filters results by threat type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>MALWARE</p>
+     */
     @NameInMap("ThreatType")
     public String threatType;
 

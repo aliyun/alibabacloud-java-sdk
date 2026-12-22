@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateDomainRecordRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>Specifies the language in which the system sends requests and receives responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,10 +18,10 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The resolution line. The default value is <strong>default</strong>.
-     * For more information, see
-     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">Enumeration of resolution lines</a>.
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/doc-detail/29807.htm">Enumeration of resolution lines</a>.</p>
+     * <p>The DNS line. Default value: <strong>default</strong>.
+     * For more information, see:
+     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS lines</a>.
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS lines</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -32,8 +30,8 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public String line;
 
     /**
-     * <p>The priority of the MX record. Valid values: <code>[1, 50]</code>.</p>
-     * <p>This parameter is required if the record type is MX.</p>
+     * <p>The priority of the MX record. Valid values: <code>[1,50]</code>.</p>
+     * <p>This parameter is required when the record type is MX.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -43,7 +41,7 @@ public class UpdateDomainRecordRequest extends TeaModel {
 
     /**
      * <p>The host record.
-     * To resolve the root domain, such as example.com, set the host record to the at sign (@).</p>
+     * When you configure DNS resolution for a root domain name such as example.com, set this parameter to @.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +51,7 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public String RR;
 
     /**
-     * <p>The ID of the DNS record. To obtain the ID, call the <a href="https://help.aliyun.com/document_detail/2357159.html">DescribeDomainRecords</a> operation.</p>
+     * <p>The ID of the DNS record. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/2357159.html">DescribeDomainRecords</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,10 +61,10 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public String recordId;
 
     /**
-     * <p>The time to live (TTL). The default value is 600 seconds (10 minutes).
-     * For more information, see
+     * <p>The effective period of the parse. Default value: 600 seconds (10 minutes).
+     * For more information, see:
      * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29806.html">TTL definition</a>.
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/doc-detail/29806.htm">TTL definition</a>.</p>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29806.htm">TTL definition</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>600</p>
@@ -75,9 +73,9 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public Long TTL;
 
     /**
-     * <p>The type of the DNS record. For more information, see
+     * <p>The type of the DNS record. For more information, see:
      * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29805.html">DNS record types</a>.
-     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/doc-detail/29805.htm">DNS record types</a>.</p>
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29805.htm">DNS record types</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +85,7 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The client IP address.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.2.1</p>
@@ -96,7 +94,7 @@ public class UpdateDomainRecordRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The record value.</p>
+     * <p>The value of the DNS record.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

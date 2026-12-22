@@ -4,6 +4,12 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class DescribeIspFlushCacheRemainQuotaRequest extends TeaModel {
+    /**
+     * <p>The language of the response. Valid values: zh for Chinese, en for English.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh</p>
+     */
     @NameInMap("Lang")
     public String lang;
 

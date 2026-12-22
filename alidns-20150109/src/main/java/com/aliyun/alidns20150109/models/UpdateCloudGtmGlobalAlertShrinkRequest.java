@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudGtmGlobalAlertShrinkRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language in which the response is returned. Valid values:</p>
      * <ul>
-     * <li><p><code>zh-CN</code>: Chinese</p>
+     * <li><p>zh-CN: Chinese.</p>
      * </li>
-     * <li><p><code>en-US</code>: English</p>
+     * <li><p>en-US: English.</p>
      * </li>
      * </ul>
      * 
@@ -20,19 +20,19 @@ public class UpdateCloudGtmGlobalAlertShrinkRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>A list of alert configurations.</p>
+     * <p>The list of alert configurations.</p>
      */
     @NameInMap("AlertConfig")
     public String alertConfigShrink;
 
     /**
-     * <p>A list of alert notification groups.</p>
+     * <p>The list of alert notification groups.</p>
      */
     @NameInMap("AlertGroup")
     public String alertGroupShrink;
 
     /**
-     * <p>A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>

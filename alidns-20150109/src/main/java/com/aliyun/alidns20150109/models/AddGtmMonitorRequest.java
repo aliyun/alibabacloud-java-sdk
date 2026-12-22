@@ -9,13 +9,13 @@ public class AddGtmMonitorRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>hr****</p>
      */
     @NameInMap("AddrPoolId")
     public String addrPoolId;
 
     /**
-     * <p>The number of consecutive failed health checks.</p>
+     * <p>The number of consecutive failures.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class AddGtmMonitorRequest extends TeaModel {
     public Integer evaluationCount;
 
     /**
-     * <p>The health check interval. Unit: seconds. The value must be 60.</p>
+     * <p>The health check interval. Unit: seconds. Valid value: 60.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class AddGtmMonitorRequest extends TeaModel {
     public Integer interval;
 
     /**
-     * <p>The list of monitoring nodes.</p>
+     * <p>The list of monitoring city nodes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("IspCityNode")
@@ -51,55 +51,41 @@ public class AddGtmMonitorRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The extended information. You must pass parameters based on the value of ProtocolType:</p>
-     * <p>For HTTP and HTTPS:</p>
+     * <p>The extension information. Pass parameters based on the protocol:</p>
+     * <p>HTTP and HTTPS:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.</p>
-     * </li>
-     * <li><p>host: The host settings.</p>
-     * </li>
-     * <li><p>path: The URL path.</p>
-     * </li>
+     * <li>port: the Health Check Port.</li>
+     * <li>failureRate: the failed rate.</li>
+     * <li>code: the return code. A value greater than this is considered abnormal. Valid values: 400 and 500.</li>
+     * <li>host: the host Settings.</li>
+     * <li>path: the URL path.</li>
      * </ul>
-     * <p>For PING:</p>
+     * <p>PING:</p>
      * <ul>
-     * <li><p>packetNum: The number of ping packets.</p>
-     * </li>
-     * <li><p>packetLossRate: The packet loss rate.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
+     * <li>packetNum: the number of ping packets.</li>
+     * <li>packetLossRate: the packet loss rate.</li>
+     * <li>failureRate: the failed rate.</li>
      * </ul>
-     * <p>For TCP:</p>
+     * <p>TCP:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
+     * <li>port: the Health Check Port.</li>
+     * <li>failureRate: the failed rate.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;code\&quot;:200,\&quot;path\&quot;:\&quot;/index.htm\&quot;,\&quot;host\&quot;:\&quot;aliyun.com\&quot;}</p>
+     * <p>{&quot;code&quot;:200,&quot;path&quot;:&quot;/index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</p>
      */
     @NameInMap("MonitorExtendInfo")
     public String monitorExtendInfo;
 
     /**
-     * <p>The health check protocol. Valid values:</p>
+     * <p>The protocol used for the health check. Valid values:</p>
      * <ul>
-     * <li><p>HTTP</p>
-     * </li>
-     * <li><p>HTTPS</p>
-     * </li>
-     * <li><p>PING</p>
-     * </li>
-     * <li><p>TCP</p>
-     * </li>
+     * <li>HTTP</li>
+     * <li>HTTPS</li>
+     * <li>PING</li>
+     * <li>TCP</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -191,7 +177,7 @@ public class AddGtmMonitorRequest extends TeaModel {
     public static class AddGtmMonitorRequestIspCityNode extends TeaModel {
         /**
          * <p>The city code.</p>
-         * <p>For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.</p>
+         * <p>For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.</p>
          * 
          * <strong>example:</strong>
          * <p>503</p>
@@ -200,12 +186,10 @@ public class AddGtmMonitorRequest extends TeaModel {
         public String cityCode;
 
         /**
-         * <p>For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.</p>
+         * <p>For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.</p>
          * <ul>
-         * <li><p>If GroupType is set to Border Gateway Protocol (BGP) or Overseas, you do not need to specify IspCityNode.N.IspCode. The default value is 465.</p>
-         * </li>
-         * <li><p>If GroupType is not set to BGP or Overseas, you must specify IspCityNode.N.IspCode. The value of IspCityNode.N.IspCode must be consistent with the value of IspCityNode.N.CityCode.</p>
-         * </li>
+         * <li>If GroupType is set to BGP or Overseas, IspCityNode.N.IspCode is optional and defaults to 465.</li>
+         * <li>If GroupType is not set to BGP or Overseas, IspCityNode.N.IspCode is required and must be used in combination with IspCityNode.N.CityCode.</li>
          * </ul>
          * 
          * <strong>example:</strong>

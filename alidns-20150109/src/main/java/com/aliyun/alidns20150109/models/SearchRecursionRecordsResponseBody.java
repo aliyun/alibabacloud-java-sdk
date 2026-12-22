@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchRecursionRecordsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of records returned for the current request.</p>
+     * <p>The maximum number of records to return for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>500</p>
@@ -23,7 +23,7 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The current page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned per page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

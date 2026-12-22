@@ -32,7 +32,7 @@ public class DeleteSubDomainRecordsRequest extends TeaModel {
 
     /**
      * <p>The host record.</p>
-     * <p>To resolve @.example.com, set the host record to \&quot;@\&quot; instead of leaving it empty.</p>
+     * <p>To resolve @.example.com, set the host record to &quot;@&quot; instead of leaving it empty.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

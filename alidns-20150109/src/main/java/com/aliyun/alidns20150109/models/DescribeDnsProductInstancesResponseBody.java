@@ -8,11 +8,11 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
     public DescribeDnsProductInstancesResponseBodyDnsProducts dnsProducts;
 
     /**
-     * <p>The type of the domain name. Valid values:</p>
+     * <p>The domain name type. Valid values:</p>
      * <ul>
-     * <li><p>PUBLIC: authoritative domain name (default)</p>
+     * <li><p>PUBLIC: authoritative hosted domain name. Default value.</p>
      * </li>
-     * <li><p>CACHE: authoritative proxy domain name</p>
+     * <li><p>CACHE: authoritative proxy domain name.</p>
      * </li>
      * </ul>
      * 
@@ -23,7 +23,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
     public String domainType;
 
     /**
-     * <p>The page number.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries on the current page.</p>
+     * <p>The number of domain names returned by this query.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -41,7 +41,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38xxxxx</p>
@@ -50,7 +50,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of instances that match the query.</p>
+     * <p>The number of paid DNS product instances returned by the query.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

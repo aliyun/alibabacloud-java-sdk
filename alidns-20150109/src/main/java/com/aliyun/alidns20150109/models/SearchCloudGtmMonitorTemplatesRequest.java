@@ -7,10 +7,8 @@ public class SearchCloudGtmMonitorTemplatesRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh-CN: Chinese</p>
-     * </li>
-     * <li><p>en-US (default): English</p>
-     * </li>
+     * <li>zh-CN: Chinese.</li>
+     * <li>en-US: English. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,12 +18,10 @@ public class SearchCloudGtmMonitorTemplatesRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The IP version of the detection points. An exact search is performed. Valid values:</p>
+     * <p>The IP address type of the probe node for exact search. Valid values:</p>
      * <ul>
-     * <li><p>IPv4: This version is applicable when the target address is an IPv4 address.</p>
-     * </li>
-     * <li><p>IPv6: This version is applicable when the target address is an IPv6 address.</p>
-     * </li>
+     * <li>IPv4: Applicable when the destination address type is IPv4.</li>
+     * <li>IPv6: Applicable when the destination address type is IPv6.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +31,7 @@ public class SearchCloudGtmMonitorTemplatesRequest extends TeaModel {
     public String ipVersion;
 
     /**
-     * <p>The name of the health check template. A fuzzy search is performed based on the keyword that you enter.</p>
+     * <p>The name of the health check template. Fuzzy search is performed based on the specified keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>IPv4-Ping</p>
@@ -44,7 +40,7 @@ public class SearchCloudGtmMonitorTemplatesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The current page number. The value starts from 1. The default value is 1.</p>
+     * <p>The number of the current page. Pages start from 1. Default value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +50,7 @@ public class SearchCloudGtmMonitorTemplatesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for a paged query. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
+     * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,16 +60,12 @@ public class SearchCloudGtmMonitorTemplatesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The protocol used for detection. An exact search is performed. Valid values:</p>
+     * <p>The probe protocol type for exact search. Valid values:</p>
      * <ul>
-     * <li><p>ping</p>
-     * </li>
-     * <li><p>tcp</p>
-     * </li>
-     * <li><p>http</p>
-     * </li>
-     * <li><p>https</p>
-     * </li>
+     * <li>ping</li>
+     * <li>tcp</li>
+     * <li>http</li>
+     * <li>https</li>
      * </ul>
      * 
      * <strong>example:</strong>

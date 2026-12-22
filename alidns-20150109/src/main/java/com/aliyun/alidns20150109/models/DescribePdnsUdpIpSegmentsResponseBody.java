@@ -4,21 +4,54 @@ package com.aliyun.alidns20150109.models;
 import com.aliyun.tea.*;
 
 public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
+    /**
+     * <p>The list of IP address segments.</p>
+     */
     @NameInMap("IpSegments")
     public java.util.List<DescribePdnsUdpIpSegmentsResponseBodyIpSegments> ipSegments;
 
+    /**
+     * <p>The current page number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Long pageNumber;
 
+    /**
+     * <p>The number of entries per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
     @NameInMap("PageSize")
     public Long pageSize;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The total number of records.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3</p>
+     */
     @NameInMap("TotalCount")
     public Long totalCount;
 
+    /**
+     * <p>The total number of pages.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("TotalPages")
     public String totalPages;
 
@@ -76,30 +109,88 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
     }
 
     public static class DescribePdnsUdpIpSegmentsResponseBodyIpSegments extends TeaModel {
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2025-04-30 19:08:23</p>
+         */
         @NameInMap("CreateDate")
         public String createDate;
 
+        /**
+         * <p>The creation UNIX timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718092411000</p>
+         */
         @NameInMap("CreateTimestamp")
         public Long createTimestamp;
 
+        /**
+         * <p>The record ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>210910498000011</p>
+         */
         @NameInMap("Id")
         public String id;
 
+        /**
+         * <p>The IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>39.165.97.159</p>
+         */
         @NameInMap("Ip")
         public String ip;
 
+        /**
+         * <p>The subnet mask.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MD5</p>
+         */
         @NameInMap("Mask")
         public Long mask;
 
+        /**
+         * <p>The name of the IP address segment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali</p>
+         */
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The SecretKey for the UDP access IP address segment configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5cpxVpnSA-whK0lZzdfVJg</p>
+         */
         @NameInMap("SecretKey")
         public String secretKey;
 
+        /**
+         * <p>The status of the IP address segment. Valid values:</p>
+         * <ul>
+         * <li><strong>active</strong>: active.</li>
+         * <li><strong>inuse</strong>: in use.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>finacialLocked</p>
+         */
         @NameInMap("State")
         public String state;
 
+        /**
+         * <p>The update time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2025-05-30 20:08:23</p>
+         */
         @NameInMap("UpdateDate")
         public String updateDate;
 

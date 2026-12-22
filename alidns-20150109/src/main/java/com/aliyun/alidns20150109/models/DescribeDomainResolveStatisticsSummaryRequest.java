@@ -7,10 +7,8 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     /**
      * <p>The sort direction. Valid values:</p>
      * <ul>
-     * <li><p>DESC: descending</p>
-     * </li>
-     * <li><p>ASC: ascending</p>
-     * </li>
+     * <li>DESC: descending order.</li>
+     * <li>ASC: ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>The end date. The format is yyyy-MM-dd. For example, 2023-03-13.</p>
+     * <p>The end time. Specify the time in the yyyy-MM-dd format, such as 2023-03-13.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-03-01</p>
@@ -29,7 +27,7 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The keyword. This parameter is used with SearchMode.</p>
+     * <p>The keyword, used in conjunction with SearchMode.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -47,7 +45,7 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -56,7 +54,7 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page for a paged query. The maximum value is 1000. The minimum value is 1.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 1000. Minimum value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -67,10 +65,8 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     /**
      * <p>The search mode of the keyword. Valid values:</p>
      * <ul>
-     * <li><p>LIKE: fuzzy search (default)</p>
-     * </li>
-     * <li><p>EXACT: exact match</p>
-     * </li>
+     * <li>LIKE: fuzzy search. This is the default value.</li>
+     * <li>EXACT: exact search.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +76,7 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     public String searchMode;
 
     /**
-     * <p>The start date. The format is yyyy-MM-dd. For example, 2023-03-01.</p>
+     * <p>The start time. Specify the time in the yyyy-MM-dd format, such as 2023-03-01.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,11 +86,13 @@ public class DescribeDomainResolveStatisticsSummaryRequest extends TeaModel {
     public String startDate;
 
     /**
-     * <p>The threshold for the number of DNS queries. This parameter filters domain names by query volume.</p>
-     * <p>If you do not specify this parameter, the operation returns domain names with more than zero queries.</p>
-     * <p>If you specify a value less than 0, the operation returns all domain names.</p>
-     * <p>If you specify 0, the operation returns domain names with zero queries.</p>
-     * <p>If you specify a value greater than 0, the operation returns domain names with a query volume up to this value.</p>
+     * <p>The query condition for the resolution volume. You can use this parameter to query domain name lists and resolution volume data for different resolution volume categories.</p>
+     * <ul>
+     * <li>If you do not specify this parameter: queries data with a non-zero resolution volume.</li>
+     * <li>If you specify a value less than 0: queries all data.</li>
+     * <li>If you specify 0: queries data with no resolution volume.</li>
+     * <li>If you specify a value greater than 0: queries domain names whose resolution volume does not exceed the specified value.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>-1</p>

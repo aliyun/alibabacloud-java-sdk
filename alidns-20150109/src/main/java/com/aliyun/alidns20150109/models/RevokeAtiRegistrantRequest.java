@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAtiRegistrantRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
-     * <p>If you do not specify this parameter, the system automatically uses the value of RequestId as the value of ClientToken. The value of RequestId may be different for each API request.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
@@ -15,7 +14,7 @@ public class RevokeAtiRegistrantRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the real-name registrant.</p>
+     * <p>The ID of the registrant.</p>
      * 
      * <strong>example:</strong>
      * <p>2072277378616354816</p>

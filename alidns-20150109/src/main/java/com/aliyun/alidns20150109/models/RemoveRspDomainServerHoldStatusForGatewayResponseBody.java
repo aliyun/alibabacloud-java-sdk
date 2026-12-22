@@ -232,7 +232,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
         public String domainName;
 
         /**
-         * <p>The domain\&quot;s serverHold status.</p>
+         * <p>The domain&quot;s serverHold status.</p>
          * 
          * <strong>example:</strong>
          * <p>enable</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAtiChangeLogsRequest extends TeaModel {
     /**
-     * <p>The agent ID assigned by CNNIC after real-name authentication. The AgentID serves as the unique identifier that binds the agent to the real-name authenticated registrant.</p>
+     * <p>The agent ID. This ID is allocated by CNNIC after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name registrant.</p>
      * 
      * <strong>example:</strong>
      * <p>Justin@underarmour</p>
@@ -14,9 +14,9 @@ public class ListAtiChangeLogsRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.</p>
+     * <p>Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.</p>
      * <ul>
-     * <li>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.</li>
+     * <li>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class ListAtiChangeLogsRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>The operation type of the Operation logs log record, such as modifying an agent.</p>
+     * <p>The operation type of the log record in Operation logs, such as modifying an agent.</p>
      * 
      * <strong>example:</strong>
      * <p>2074753647748672512</p>
@@ -53,7 +53,7 @@ public class ListAtiChangeLogsRequest extends TeaModel {
     public String operatorAccount;
 
     /**
-     * <p>The current page number.</p>
+     * <p>The page number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class ListAtiChangeLogsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class ListAtiChangeLogsRequest extends TeaModel {
     public Long startTimestamp;
 
     /**
-     * <p>Ignore.</p>
+     * <p>This parameter is ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>Ignore</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDnsGtmInstancesRequest extends TeaModel {
     /**
-     * <p>The keyword for the query. Fuzzy search by instance ID and instance name is supported.</p>
+     * <p>The search keyword. Fuzzy match is supported for instance IDs and instance names.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,7 +14,7 @@ public class DescribeDnsGtmInstancesRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The language of the response. Default value: en. Valid values: en, zh, and ja.</p>
+     * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -23,7 +23,7 @@ public class DescribeDnsGtmInstancesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of the page to return. The value starts from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeDnsGtmInstancesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries per page in a paging query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

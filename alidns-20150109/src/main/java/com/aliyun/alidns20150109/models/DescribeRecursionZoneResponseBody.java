@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRecursionZoneResponseBody extends TeaModel {
     /**
-     * <p>The time when the zone was created.</p>
+     * <p>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-06-06T11:34Z</p>
@@ -14,7 +14,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The UNIX timestamp that indicates when the zone was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1533773400000</p>
@@ -53,9 +53,9 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public DescribeRecursionZoneResponseBodyEffectiveScopes effectiveScopes;
 
     /**
-     * <p>Indicates whether recursive proxy for subdomains is enabled. Valid values:</p>
-     * <p>zone: Disabled. If a non-existent subdomain is requested, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
-     * record: Enabled. If a non-existent subdomain is requested, the system queries the forwarding and recursion modules in sequence. The final query result is used to respond to the DNS request.</p>
+     * <p>Specifies whether recursive proxy for subdomains is enabled. Valid values:</p>
+     * <p>zone: Disabled. When a query is made for a non-existent subdomain under this domain name, NXDOMAIN is returned directly to indicate that the subdomain does not exist.
+     * record: Enabled. When a query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursion modules, and responds to the DNS query with the final resolution result.</p>
      * 
      * <strong>example:</strong>
      * <p>record</p>
@@ -73,7 +73,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public Integer recordCount;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -82,7 +82,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public String remark;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -91,7 +91,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the zone was last updated.</p>
+     * <p>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-01-03T08:57Z</p>
@@ -100,7 +100,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The UNIX timestamp that indicates when the zone was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -118,7 +118,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public String userId;
 
     /**
-     * <p>The zone ID. This is the unique identifier of the zone.</p>
+     * <p>The zone ID, which uniquely identifies the zone.</p>
      * 
      * <strong>example:</strong>
      * <p>169438909000011</p>
@@ -127,7 +127,7 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
     public String zoneId;
 
     /**
-     * <p>The name of the zone.</p>
+     * <p>The zone name.</p>
      * 
      * <strong>example:</strong>
      * <p>cheng.suow.cc</p>

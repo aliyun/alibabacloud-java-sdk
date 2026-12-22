@@ -5,19 +5,23 @@ import com.aliyun.tea.*;
 
 public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial. This field is returned only when Resource Access Management (RAM) verification fails.</p>
+     * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The returned data list.</p>
+     * <p>The list of returned data.</p>
      */
     @NameInMap("Data")
     public AddRspDomainServerHoldStatusForGatewayResponseBodyData data;
 
     /**
-     * <p>Indicates whether you can retry the request if it fails. A value of <code>true</code> indicates that you can retry. A value of <code>false</code> indicates that you cannot.</p>
+     * <p>Indicates whether the request can be retried if it fails. Valid values:</p>
+     * <ul>
+     * <li>true: The request can be retried.</li>
+     * <li>false: The request cannot be retried.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -35,7 +39,11 @@ public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. A value of <code>true</code> indicates success. A value of <code>false</code> indicates failure.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -90,7 +98,7 @@ public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel
 
     public static class AddRspDomainServerHoldStatusForGatewayResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The unauthorized operation that was attempted.</p>
+         * <p>The unauthorized action that was attempted.</p>
          * 
          * <strong>example:</strong>
          * <p>AddRspDomainServerHoldStatusForGateway</p>
@@ -99,7 +107,7 @@ public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel
         public String authAction;
 
         /**
-         * <p>The display name of the authorized entity.</p>
+         * <p>The display name of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>2015555733387XXXX</p>
@@ -108,7 +116,7 @@ public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The ID of the owner of the authorized entity.</p>
+         * <p>The ID of the owner of the authorized principal.</p>
          * 
          * <strong>example:</strong>
          * <p>1046973331XXXX</p>
@@ -126,7 +134,7 @@ public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel
         public String authPrincipalType;
 
         /**
-         * <p>The complete diagnostic information after encryption.</p>
+         * <p>The encoded complete diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
@@ -135,12 +143,10 @@ public class AddRspDomainServerHoldStatusForGatewayResponseBody extends TeaModel
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The reason why the authorization failed. Valid values:</p>
+         * <p>The cause of the authentication failure. Valid values:</p>
          * <ul>
-         * <li><p>ExplicitDeny: The access is explicitly denied.</p>
-         * </li>
-         * <li><p>ImplicitDeny: The access is implicitly denied.</p>
-         * </li>
+         * <li>ExplicitDeny: Explicitly denied.</li>
+         * <li>ImplicitDeny: Implicitly denied.</li>
          * </ul>
          * 
          * <strong>example:</strong>

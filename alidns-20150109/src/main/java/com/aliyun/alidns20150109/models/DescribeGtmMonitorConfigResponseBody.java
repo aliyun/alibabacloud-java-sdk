@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     /**
-     * <p>The time when the health check configuration was created.</p>
+     * <p>The creation time in UTC. Format: YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -14,7 +14,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The UNIX timestamp that indicates when the health check configuration was created.</p>
+     * <p>The creation timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>
@@ -23,7 +23,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The number of consecutive health checks.</p>
+     * <p>The number of consecutive checks.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -32,7 +32,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public Integer evaluationCount;
 
     /**
-     * <p>The health check interval. Unit: seconds. The value is 60.</p>
+     * <p>The health check interval in seconds. Valid value: 60.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -53,45 +53,35 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public String monitorConfigId;
 
     /**
-     * <p>The extended information. The parameters vary based on the protocol.</p>
-     * <p>For HTTP and HTTPS:</p>
+     * <p>The extended information. Parameters vary based on the protocol:</p>
+     * <p>HTTP and HTTPS:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
-     * <li><p>code: The return code. A response is considered abnormal if its status code is greater than the specified value. Valid values: 400 and 500.</p>
-     * </li>
-     * <li><p>host: The Host header of the request.</p>
-     * </li>
-     * <li><p>path: The path of the URL.</p>
-     * </li>
+     * <li>port: The health check port.</li>
+     * <li>failureRate: The failure rate.</li>
+     * <li>code: The return code. A return code greater than this value is considered abnormal. Valid values: 400 and 500.</li>
+     * <li>host: The host setting.</li>
+     * <li>path: The URL path.</li>
      * </ul>
-     * <p>For PING:</p>
+     * <p>PING:</p>
      * <ul>
-     * <li><p>packetNum: The number of ping packets.</p>
-     * </li>
-     * <li><p>packetLossRate: The packet loss rate.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
+     * <li>packetNum: The number of ping packets.</li>
+     * <li>packetLossRate: The ping packet loss rate.</li>
+     * <li>failureRate: The failure rate.</li>
      * </ul>
-     * <p>For TCP:</p>
+     * <p>TCP:</p>
      * <ul>
-     * <li><p>port: The health check port.</p>
-     * </li>
-     * <li><p>failureRate: The failure rate.</p>
-     * </li>
+     * <li>port: The health check port.</li>
+     * <li>failureRate: The failure rate.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;code\&quot;:200,\&quot;path\&quot;:\&quot;\\index.htm\&quot;,\&quot;host\&quot;:\&quot;aliyun.com\&quot;}</p>
+     * <p>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</p>
      */
     @NameInMap("MonitorExtendInfo")
     public String monitorExtendInfo;
 
     /**
-     * <p>The protocol used for the health check.</p>
+     * <p>The health check protocol.</p>
      * 
      * <strong>example:</strong>
      * <p>HTTP</p>
@@ -109,7 +99,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.</p>
+     * <p>The timeout period in milliseconds. Valid values: 2000, 3000, 5000, and 10000.</p>
      * 
      * <strong>example:</strong>
      * <p>3000</p>
@@ -118,7 +108,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public Integer timeout;
 
     /**
-     * <p>The time when the health check configuration was last updated.</p>
+     * <p>The update time in UTC. Format: YYYY-MM-DDTHH:mmZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-28T13:08Z</p>
@@ -127,7 +117,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The UNIX timestamp that indicates when the health check configuration was last updated.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1527690629357</p>

@@ -8,7 +8,7 @@ public class SearchCloudGtmInstanceConfigsResponseBody extends TeaModel {
     public SearchCloudGtmInstanceConfigsResponseBodyInstanceConfigs instanceConfigs;
 
     /**
-     * <p>The page number. The start value is 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class SearchCloudGtmInstanceConfigsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries returned per page in the paging settings of a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -35,7 +35,7 @@ public class SearchCloudGtmInstanceConfigsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of instance configurations.</p>
+     * <p>The total number of entries in the instance configuration list.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>

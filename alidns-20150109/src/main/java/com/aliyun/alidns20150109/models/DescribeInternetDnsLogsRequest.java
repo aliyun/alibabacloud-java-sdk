@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInternetDnsLogsRequest extends TeaModel {
     /**
-     * <p>The ID of the Public DNS configuration.</p>
+     * <p>The ID of the dedicated configuration for Public DNS.</p>
      * 
      * <strong>example:</strong>
      * <p>51**4</p>
@@ -23,9 +23,9 @@ public class DescribeInternetDnsLogsRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end of the time range to query. This is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time of the query. The value is a timestamp in milliseconds.</p>
      * <blockquote>
-     * <p>Warning: If you specify a wide time range, many logs may be returned. This can cause a query timeout or inaccurate results.</p>
+     * <p>Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -35,12 +35,10 @@ public class DescribeInternetDnsLogsRequest extends TeaModel {
     public Long endTimestamp;
 
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned value. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese</li>
+     * <li>en: English</li>
      * </ul>
      * <p>Default value: en.</p>
      * 
@@ -51,12 +49,10 @@ public class DescribeInternetDnsLogsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The module type.</p>
+     * <p>The module type. Valid values:</p>
      * <ul>
-     * <li><p>AUTHORITY (default): public authoritative DNS</p>
-     * </li>
-     * <li><p>RECURSION: public recursive DNS</p>
-     * </li>
+     * <li>AUTHORITY: Internet authoritative DNS (default).</li>
+     * <li>RECURSION: Internet recursive DNS.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -75,7 +71,7 @@ public class DescribeInternetDnsLogsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The page size for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -83,24 +79,25 @@ public class DescribeInternetDnsLogsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>Specifies whether to enable precise sorting. The performance of imprecise sorting is higher than that of precise sorting. Default value: FALSE. Valid values:</p>
+     * <ul>
+     * <li>FALSE: Imprecise sorting.</li>
+     * <li>TRUE: Precise sorting.</li>
+     * </ul>
+     */
     @NameInMap("PreciseSort")
     public Boolean preciseSort;
 
     /**
-     * <p>The query parameters.</p>
+     * <p>The query parameters. Valid values:</p>
      * <ul>
-     * <li><p>sourceIp: the source IP address</p>
-     * </li>
-     * <li><p>queryNameFuzzy: the domain name (fuzzy match)</p>
-     * </li>
-     * <li><p>queryType: the record type</p>
-     * </li>
-     * <li><p>value: the resolution result</p>
-     * </li>
-     * <li><p>status: the status</p>
-     * </li>
-     * <li><p>serverIp: the IP address of the resolution server</p>
-     * </li>
+     * <li>sourceIp: The source IP address.</li>
+     * <li>queryNameFuzzy: The domain name (fuzzy match).</li>
+     * <li>queryType: The record type.</li>
+     * <li>value: The DNS resolution result.</li>
+     * <li>status: The status.</li>
+     * <li>serverIp: The IP address of the DNS server.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,11 +106,17 @@ public class DescribeInternetDnsLogsRequest extends TeaModel {
     @NameInMap("QueryCondition")
     public String queryCondition;
 
+    /**
+     * <p>The access protocol type for Internet recursive DNS resolution. Valid values: HTTPDNS and UDP.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HTTPDNS</p>
+     */
     @NameInMap("RecursionProtocolType")
     public String recursionProtocolType;
 
     /**
-     * <p>The start of the time range to query. This is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time of the query. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1738848000000</p>

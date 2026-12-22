@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel {
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page. The maximum value is 100. The default value is 20.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
     public Integer pageSize;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -110,7 +110,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
 
     public static class DescribeDomainResolveStatisticsSummaryResponseBodyStatistics extends TeaModel {
         /**
-         * <p>The number of requests.</p>
+         * <p>The request volume.</p>
          * 
          * <strong>example:</strong>
          * <p>35509014</p>
@@ -128,12 +128,10 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
         public String domainName;
 
         /**
-         * <p>The type of the domain name.</p>
+         * <p>The domain name type. Valid values:</p>
          * <ul>
-         * <li><p>PUBLIC: Authoritative domain name</p>
-         * </li>
-         * <li><p>CACHE: Authoritative proxy domain name</p>
-         * </li>
+         * <li>PUBLIC: authoritative hosted domain name.</li>
+         * <li>CACHE: authoritative proxy domain name.</li>
          * </ul>
          * 
          * <strong>example:</strong>

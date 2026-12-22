@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmAccessStrategiesRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-wwo3a3hbz**</p>
@@ -14,7 +14,7 @@ public class DescribeGtmAccessStrategiesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The language of the response.</p>
+     * <p>The language.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -23,7 +23,7 @@ public class DescribeGtmAccessStrategiesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The page number. The value starts from 1. The default value is 1.</p>
+     * <p>The current page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeGtmAccessStrategiesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

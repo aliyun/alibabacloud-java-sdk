@@ -7,10 +7,8 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     /**
      * <p>The sorting order. Valid values:</p>
      * <ul>
-     * <li><p>DESC: Descending order. This is the default value.</p>
-     * </li>
-     * <li><p>ASC: Ascending order.</p>
-     * </li>
+     * <li>DESC: descending order. If this parameter is left empty, the instances are sorted in descending order by default. </li>
+     * <li>ASC: ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,11 +18,11 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>The type of the domain name. This parameter is not case-sensitive. Valid values:</p>
+     * <p>The domain name type. This parameter is not case-sensitive. Valid values:</p>
      * <ul>
-     * <li><p>PUBLIC: authoritative domain name (default)</p>
+     * <li><p>PUBLIC: authoritative hosted domain name. Default value.</p>
      * </li>
-     * <li><p>CACHE: authoritative proxy domain name</p>
+     * <li><p>CACHE: authoritative proxy domain name.</p>
      * </li>
      * </ul>
      * 
@@ -37,12 +35,10 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
-     * <p>Default value: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -51,12 +47,10 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The field to sort the results by. Valid values:</p>
+     * <p>The sorting parameter. Valid values:</p>
      * <ul>
-     * <li><p>createDate: Sorts the results by creation time. This is the default value.</p>
-     * </li>
-     * <li><p>expireDate: Sorts the results by expiration time.</p>
-     * </li>
+     * <li>createDate: sorts by creation time. If this parameter is left empty, the instances are sorted by creation time by default.</li>
+     * <li>expireDate: sorts by expiration time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -75,7 +69,7 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -84,7 +78,7 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The client\&quot;s IP address.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>192.0.2.0</p>
@@ -93,7 +87,7 @@ public class DescribeDnsProductInstancesRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The edition code of the Alibaba Cloud DNS instance.</p>
+     * <p>The code of the Alibaba Cloud DNS product.</p>
      * 
      * <strong>example:</strong>
      * <p>version1</p>

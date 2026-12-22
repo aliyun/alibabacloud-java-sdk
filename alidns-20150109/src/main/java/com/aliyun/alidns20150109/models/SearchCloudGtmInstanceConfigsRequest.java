@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned results. Valid values:</p>
      * <ul>
-     * <li><p><code>zh-CN</code>: Chinese</p>
+     * <li><p>zh-CN: Chinese.</p>
      * </li>
-     * <li><p><code>en-US</code> (default): English</p>
+     * <li><p>en-US: English. This is the default value.</p>
      * </li>
      * </ul>
      * 
@@ -20,11 +20,11 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The service availability status of the instance configuration. Valid values:</p>
+     * <p>The service availability status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p><code>available</code>: The service for the GTM access domain is available when the instance configuration is <strong>enabled</strong> and its health status is <strong>Normal</strong> or Alert.</p>
+     * <li><p>available: Available. The domain name is <strong>enabled</strong> and its health status is <strong>normal</strong>. The service availability status of the access domain name is <strong>available</strong>.</p>
      * </li>
-     * <li><p><code>unavailable</code>: The service for the GTM access domain is unavailable when the instance configuration is <strong>disabled</strong> or its health status is <strong>Exceptional</strong>.</p>
+     * <li><p>unavailable: Unavailable. The domain name is <strong>disabled</strong> or its health status is <strong>exceptional</strong>. The service availability status of the access domain name is <strong>unavailable</strong>.</p>
      * </li>
      * </ul>
      * 
@@ -35,7 +35,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String availableStatus;
 
     /**
-     * <p>A client-generated token to ensure the idempotence of the request. The token must be unique across requests and can contain up to 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can customize the token value, but you must ensure that it is unique across different requests. The token can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>
@@ -44,11 +44,11 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The status of the instance configuration. Valid values:</p>
+     * <p>The enablement status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p><code>enable</code>: Enabled. The intelligent scheduling policy of the GTM instance is in effect.</p>
+     * <li><p>enable: The instance is enabled, and the intelligent scheduling policy of the GTM instance takes effect.</p>
      * </li>
-     * <li><p><code>disable</code>: Disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
+     * <li><p>disable: The instance is disabled, and the intelligent scheduling policy of the GTM instance is unavailable.</p>
      * </li>
      * </ul>
      * 
@@ -59,13 +59,13 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String enableStatus;
 
     /**
-     * <p>The health status of the instance configuration. Valid values:</p>
+     * <p>The health status of the domain name instance. Valid values:</p>
      * <ul>
-     * <li><p><code>ok</code>: Normal. All address pools referenced by the GTM access domain are available.</p>
+     * <li><p>ok: Normal. All address pools referenced by the access domain name are available.</p>
      * </li>
-     * <li><p><code>ok_alert</code>: Alert. Some address pools referenced by the GTM access domain are unavailable. In this state, DNS resolution continues for available address pools but stops for unavailable ones.</p>
+     * <li><p>ok_alert: Warning. Some address pools referenced by the access domain name are unavailable. In this state, available address pools are resolved normally, and unavailable address pools stop being resolved.</p>
      * </li>
-     * <li><p><code>exceptional</code>: Exceptional. All address pools referenced by the GTM access domain are unavailable. In this case, failover resolution uses the addresses from the non-empty address pool with the smallest sequence number to ensure clients receive a resolution result.</p>
+     * <li><p>exceptional: Exceptional. All address pools referenced by the access domain name are unavailable. In this case, addresses from the non-empty address pool with the smallest sequence number referenced by the instance are used for fallback resolution to help clients obtain resolution results as much as possible.</p>
      * </li>
      * </ul>
      * 
@@ -76,7 +76,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String healthStatus;
 
     /**
-     * <p>The ID of the Global Traffic Manager (GTM) 3.0 instance.</p>
+     * <p>The instance ID of the Global Traffic Manager (GTM) 3.0.</p>
      * 
      * <strong>example:</strong>
      * <p>gtm-cn-wwo3a3h****</p>
@@ -85,7 +85,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number. Pages start from 1. The default value is 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. The maximum value is <strong>100</strong> and the default value is <strong>20</strong>.</p>
+     * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -105,7 +105,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>A note for the instance configuration.</p>
+     * <p>The remark of the domain name instance.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -114,7 +114,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The GTM access domain. It is formed by combining the host record (<code>ScheduleHostname</code>) with the primary or subdomain name (<code>ScheduleZoneName</code>).</p>
+     * <p>The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the root domain or subdomain (the value of the ScheduleZoneName parameter).</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -123,7 +123,7 @@ public class SearchCloudGtmInstanceConfigsRequest extends TeaModel {
     public String scheduleDomainName;
 
     /**
-     * <p>The primary domain name (for example, <code>example.com</code>) or subdomain name (for example, <code>a.example.com</code>) of the GTM access domain. This is typically a domain name managed by Alibaba Cloud DNS under the same account that owns the GTM instance.</p>
+     * <p>The root domain (such as example.com) or subdomain (such as a.example.com) of the GTM access domain name. In most cases, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS parse console under the account to which the GTM instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>

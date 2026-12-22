@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeDomainOfDnsProductResponseBody extends TeaModel {
     /**
-     * <p>The domain name that was originally attached. If this parameter is empty, it indicates that this is the first time a domain name is attached to the product.</p>
+     * <p>The originally bound domain name. If this value is empty, it indicates the first binding.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -14,7 +14,7 @@ public class ChangeDomainOfDnsProductResponseBody extends TeaModel {
     public String originalDomain;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>

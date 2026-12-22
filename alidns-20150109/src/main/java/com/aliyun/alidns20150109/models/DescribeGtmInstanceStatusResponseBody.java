@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
     /**
-     * <p>The number of unavailable addresses.</p>
+     * <p>The number of faulty addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
     public Integer addrPoolNotAvailableNum;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA</p>
@@ -32,12 +32,10 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the instance. Valid values:</p>
+     * <p>The instance status. Valid values:</p>
      * <ul>
-     * <li><p>ALLOW: Operations are allowed.</p>
-     * </li>
-     * <li><p>DENY: Operations are denied.</p>
-     * </li>
+     * <li>ALLOW: Operations are allowed.</li>
+     * <li>DENY: Operations are denied.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,12 +45,10 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>A list of reasons for the instance status. Valid values:</p>
+     * <p>The list of reasons for the instance status. Valid values:</p>
      * <ul>
-     * <li><p>INSTANCE_OPERATE_BLACK_LIST: The instance is in a blacklist.</p>
-     * </li>
-     * <li><p>BETA_INSTANCE: The instance is in public preview.</p>
-     * </li>
+     * <li>INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.</li>
+     * <li>BETA_INSTANCE: The instance is in public preview.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,7 +58,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
     public String statusReason;
 
     /**
-     * <p>The number of access policies for which the active address pool is unavailable.</p>
+     * <p>The number of access policies whose currently effective address pools are unavailable.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -71,7 +67,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
     public Integer strategyNotAvailableNum;
 
     /**
-     * <p>The number of access policies that are switched to the failover address pool.</p>
+     * <p>The number of access policies that are switched to the secondary address pool.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

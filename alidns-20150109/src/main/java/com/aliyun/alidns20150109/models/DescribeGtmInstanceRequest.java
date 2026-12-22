@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeGtmInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the GTM instance.</p>
+     * <p>The GTM instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeGtmInstanceRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether to return additional information. The default value is <strong>false</strong>. If you set this parameter to <strong>true</strong>, the response includes AccessStrategyNum (the number of access policies) and AddressPoolNum (the number of address pools).</p>
+     * <p>Specifies whether to return additional information. Default value: <strong>false</strong>. If this parameter is set to <strong>true</strong>, the number of access policies (AccessStrategyNum) and the number of address pools (AddressPoolNum) are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

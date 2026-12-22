@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeDnsProductInstanceRequest extends TeaModel {
     /**
-     * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can call <a href="https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c4g.11186623.help-menu-search-29697.d_0">DescribeDomainInfo</a> to obtain the instance ID.&lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a> to obtain the instance ID.</p>
+     * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can retrieve the instance ID by calling <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomaininfo">DescribeDomainInfo</a>.
+     * &lt;props=&quot;intl&quot;&gt;You can retrieve the instance ID by calling <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,12 +18,10 @@ public class DescribeDnsProductInstanceRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese</li>
+     * <li>en: English</li>
      * </ul>
-     * <p>Default: en</p>
+     * <p>Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>

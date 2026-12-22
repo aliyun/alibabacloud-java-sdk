@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddDnsCacheDomainResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B57C121B-A45F-44D8-A9B2-XXXXXXX</p>
