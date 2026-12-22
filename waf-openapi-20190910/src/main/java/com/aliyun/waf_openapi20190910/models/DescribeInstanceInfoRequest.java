@@ -5,24 +5,35 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceInfoRequest extends TeaModel {
     /**
-     * <p>The ID of the WAF instance.</p>
-     * <br>
-     * <p>If you do not configure this parameter, all WAF instances in the Chinese mainland or all WAF instances outside the Chinese mainland are queried.</p>
+     * <p>The ID of the WAF instance to query.</p>
+     * <p>If you do not specify this parameter, the information about all WAF instances in the Chinese mainland or outside the Chinese mainland is queried.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>waf-cn-tl32ast****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
-     * <p>The region in which the WAF instance is deployed. Valid values:</p>
-     * <br>
-     * <p>*   **cn-hangzhou**: Chinese mainland.</p>
-     * <p>*   **ap-southeast-1**: outside the Chinese mainland.</p>
+     * <p>The region where the WAF instance resides. Valid values:</p>
+     * <ul>
+     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+     * </li>
+     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. If you do not configure this parameter, the WAF instance belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. If you do not specify this parameter, the default resource group is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-atstuj3rtop****</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;

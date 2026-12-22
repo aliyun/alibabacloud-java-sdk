@@ -4,24 +4,69 @@ package com.aliyun.waf_openapi20190910.models;
 import com.aliyun.tea.*;
 
 public class DescribeRulesResponseBody extends TeaModel {
+    /**
+     * <p>The automatic update status of the rule group. Valid values:</p>
+     * <ul>
+     * <li><p>1: automatic update</p>
+     * </li>
+     * <li><p>2: no automatic update</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("IsSubscribe")
     public Long isSubscribe;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>D7861F61-5B61-46CE-A47C-*</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The name of the regular expression rule group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test111</p>
+     */
     @NameInMap("RuleGroupName")
     public String ruleGroupName;
 
+    /**
+     * <p>The ID of the regular expression rule group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1012</p>
+     */
     @NameInMap("RuleGroupTemplateId")
     public String ruleGroupTemplateId;
 
+    /**
+     * <p>The name of the rule group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rule_group_test</p>
+     */
     @NameInMap("RuleGroupTemplateName")
     public String ruleGroupTemplateName;
 
+    /**
+     * <p>The list of rules.</p>
+     */
     @NameInMap("Rules")
     public java.util.List<DescribeRulesResponseBodyRules> rules;
 
+    /**
+     * <p>The total number of rules returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("TotalCount")
     public Integer totalCount;
 
@@ -87,33 +132,126 @@ public class DescribeRulesResponseBody extends TeaModel {
     }
 
     public static class DescribeRulesResponseBodyRules extends TeaModel {
+        /**
+         * <p>The application type. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: general</li>
+         * <li><strong>1</strong>: WordPress</li>
+         * <li><strong>2</strong>: DedeCMS</li>
+         * <li><strong>3</strong>: Discuz</li>
+         * <li><strong>4</strong>: phpCMS</li>
+         * <li><strong>5</strong>: ECShop</li>
+         * <li><strong>6</strong>: ShopEx</li>
+         * <li><strong>7</strong>: Drupal</li>
+         * <li><strong>8</strong>: Joomla</li>
+         * <li><strong>9</strong>: MetInfo</li>
+         * <li><strong>10</strong>: Struts2</li>
+         * <li><strong>11</strong>: SpringBoot</li>
+         * <li><strong>12</strong>: JBoss</li>
+         * <li><strong>13</strong>: WebLogic</li>
+         * <li><strong>14</strong>: WebSphere</li>
+         * <li><strong>15</strong>: Tomcat</li>
+         * <li><strong>16</strong>: ES</li>
+         * <li><strong>17</strong>: ThinkPHP</li>
+         * <li><strong>18</strong>: Fastjson</li>
+         * <li><strong>19</strong>: ImageMagick</li>
+         * <li><strong>20</strong>: PHPWind</li>
+         * <li><strong>21</strong>: PHPAdmin</li>
+         * <li><strong>99</strong>: other</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>15</p>
+         */
         @NameInMap("ApplicationType")
         public Integer applicationType;
 
         /**
-         * <p>CVE ID。</p>
+         * <p>The CVE ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CVE-2021-*</p>
          */
         @NameInMap("CveId")
         public String cveId;
 
+        /**
+         * <p>The CVE link.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://avd.aliyun.com/">https://avd.aliyun.com/</a></p>
+         */
         @NameInMap("CveUrl")
         public String cveUrl;
 
+        /**
+         * <p>The description of the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Default</p>
+         */
         @NameInMap("Description")
         public String description;
 
+        /**
+         * <p>The protection type. Valid values:</p>
+         * <ul>
+         * <li><strong>11</strong>: SQL injection      </li>
+         * <li><strong>12</strong>: cross-site scripting (XSS)              </li>
+         * <li><strong>13</strong>: code execute    </li>
+         * <li><strong>14</strong>: CRLF      </li>
+         * <li><strong>15</strong>: local file inclusion (LFI) </li>
+         * <li><strong>16</strong>: remote file inclusion (RFI)</li>
+         * <li><strong>17</strong>: webshell             </li>
+         * <li><strong>19</strong>: cross-site request forgery            </li>
+         * <li><strong>20</strong>: other               </li>
+         * <li><strong>21</strong>: SEMA</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
+         */
         @NameInMap("ProtectionType")
         public Integer protectionType;
 
+        /**
+         * <p>The risk level of the rule. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: high risk</li>
+         * <li><strong>1</strong>: medium risk</li>
+         * <li><strong>2</strong>: low risk</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("RiskLevel")
         public Integer riskLevel;
 
+        /**
+         * <p>The ID of the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42755</p>
+         */
         @NameInMap("RuleId")
         public Long ruleId;
 
+        /**
+         * <p>The name of the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rules_41</p>
+         */
         @NameInMap("RuleName")
         public String ruleName;
 
+        /**
+         * <p>The time when the rule was updated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1684120148.0</p>
+         */
         @NameInMap("UpdateTime")
         public Long updateTime;
 

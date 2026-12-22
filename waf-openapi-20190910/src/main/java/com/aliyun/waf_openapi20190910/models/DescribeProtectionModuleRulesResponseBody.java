@@ -4,12 +4,27 @@ package com.aliyun.waf_openapi20190910.models;
 import com.aliyun.tea.*;
 
 public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The rule configuration information, including the rule ID, creation time, and status.</p>
+     */
     @NameInMap("Rules")
     public java.util.List<DescribeProtectionModuleRulesResponseBodyRules> rules;
 
+    /**
+     * <p>The total number of queried rule configurations.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("TotalCount")
     public Integer totalCount;
 
@@ -43,18 +58,57 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
     }
 
     public static class DescribeProtectionModuleRulesResponseBodyRules extends TeaModel {
+        /**
+         * <p>The configuration content of the rule, which is converted into a JSON string constructed by a series of parameters.</p>
+         * <blockquote>
+         * <p>The specific parameters involved vary based on the specified protection feature module configuration (<strong>DefenseType</strong>). For more information, see the specific description of the <strong>Content</strong> parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;count&quot;:60,&quot;interval&quot;:60,&quot;ttl&quot;:300}</p>
+         */
         @NameInMap("Content")
         public java.util.Map<String, ?> content;
 
+        /**
+         * <p>The ID of the rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42755</p>
+         */
         @NameInMap("RuleId")
         public Long ruleId;
 
+        /**
+         * <p>The status of the rule. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong>: disabled.</p>
+         * </li>
+         * <li><p><strong>1</strong>: enabled.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Status")
         public Long status;
 
+        /**
+         * <p>The time when the rule was created. The value is a UNIX timestamp. Unit: seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1570700044</p>
+         */
         @NameInMap("Time")
         public Long time;
 
+        /**
+         * <p>The version number of the current rule configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("Version")
         public Long version;
 

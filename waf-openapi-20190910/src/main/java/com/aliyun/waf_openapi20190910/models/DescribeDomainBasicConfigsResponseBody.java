@@ -4,12 +4,27 @@ package com.aliyun.waf_openapi20190910.models;
 import com.aliyun.tea.*;
 
 public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
+    /**
+     * <p>The list of domain configuration details.</p>
+     */
     @NameInMap("DomainConfigs")
     public java.util.List<DescribeDomainBasicConfigsResponseBodyDomainConfigs> domainConfigs;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The total number of queried domain configurations.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("TotalCount")
     public Integer totalCount;
 
@@ -43,33 +58,124 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
     }
 
     public static class DescribeDomainBasicConfigsResponseBodyDomainConfigs extends TeaModel {
+        /**
+         * <p>The access mode of the domain name. Valid values:</p>
+         * <ul>
+         * <li><strong>waf-cloud-dns</strong>: CNAME access.</li>
+         * <li><strong>waf-cloud-native</strong>: transparent access.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cloud-dns</p>
+         */
         @NameInMap("AccessType")
         public String accessType;
 
+        /**
+         * <p>The status of the custom mitigation policy feature. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>1</strong>: enabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("AclStatus")
         public Integer aclStatus;
 
+        /**
+         * <p>The mode of the HTTP flood protection feature. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: <strong>Protection</strong> mode.</li>
+         * <li><strong>1</strong>: <strong>Protection-Emergency</strong> mode.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("CcMode")
         public Integer ccMode;
 
+        /**
+         * <p>The status of the HTTP flood protection feature. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>1</strong>: enabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("CcStatus")
         public Integer ccStatus;
 
+        /**
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
+         */
         @NameInMap("Domain")
         public String domain;
 
+        /**
+         * <p>The source of the domain configuration. The value is fixed as <strong>WAF</strong>, which indicates that the domain is added through the Web Application Firewall (WAF) service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WAF</p>
+         */
         @NameInMap("Owner")
         public String owner;
 
+        /**
+         * <p>The status of the domain configuration. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: invalid (deleted).</li>
+         * <li><strong>1</strong>: valid (created).</li>
+         * <li><strong>10</strong>: creating.</li>
+         * <li><strong>11</strong>: creation failed.</li>
+         * <li><strong>20</strong>: deleting.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Status")
         public Integer status;
 
+        /**
+         * <p>The version number of the current configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("Version")
         public Long version;
 
+        /**
+         * <p>The mode of the rule protection engine feature. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: <strong>Block</strong> mode.</li>
+         * <li><strong>1</strong>: <strong>Alert</strong> mode.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("WafMode")
         public Integer wafMode;
 
+        /**
+         * <p>The status of the rule protection engine feature. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>1</strong>: enabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("WafStatus")
         public Integer wafStatus;
 

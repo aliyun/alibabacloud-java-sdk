@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "waf-openapi";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-qingdao", "wafopenapi.cn-hangzhou.aliyuncs.com"),
@@ -53,6 +56,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the uploaded certificate and private key for a specified domain name.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Uploads the certificate and private key for an added domain name.</p>
+     * 
      * @param request CreateCertificateRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateCertificateResponse
@@ -106,6 +115,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the uploaded certificate and private key for a specified domain name.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Uploads the certificate and private key for an added domain name.</p>
+     * 
      * @param request CreateCertificateRequest
      * @return CreateCertificateResponse
      */
@@ -115,6 +130,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation adds an SSL certificate to a specified domain name by using the certificate ID. Before you call this operation, you can call <a href="https://help.aliyun.com/document_detail/160783.html">DescribeCertificates</a> to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Plan your API calls accordingly.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a certificate for a specified domain name based on the certificate ID.</p>
+     * 
      * @param request CreateCertificateByCertificateIdRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateCertificateByCertificateIdResponse
@@ -160,6 +181,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation adds an SSL certificate to a specified domain name by using the certificate ID. Before you call this operation, you can call <a href="https://help.aliyun.com/document_detail/160783.html">DescribeCertificates</a> to query the IDs of all SSL certificates associated with the domain name. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Plan your API calls accordingly.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a certificate for a specified domain name based on the certificate ID.</p>
+     * 
      * @param request CreateCertificateByCertificateIdRequest
      * @return CreateCertificateByCertificateIdResponse
      */
@@ -169,6 +196,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Adds a domain name to a WAF instance for protection.</p>
+     * 
      * @param request CreateDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateDomainResponse
@@ -306,6 +336,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Adds a domain name to a WAF instance for protection.</p>
+     * 
      * @param request CreateDomainRequest
      * @return CreateDomainResponse
      */
@@ -315,6 +348,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.
+     * Note: To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a configuration rule in a specified Web Application Firewall (WAF) protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.</p>
+     * 
      * @param request CreateProtectionModuleRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateProtectionModuleRuleResponse
@@ -364,6 +404,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation creates a rule configuration in a specified WAF protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting. You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.
+     * Note: To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a configuration rule in a specified Web Application Firewall (WAF) protection module, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.</p>
+     * 
      * @param request CreateProtectionModuleRuleRequest
      * @return CreateProtectionModuleRuleResponse
      */
@@ -373,6 +420,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes the configuration of a specified domain name.</p>
+     * 
      * @param request DeleteDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteDomainResponse
@@ -414,6 +464,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes the configuration of a specified domain name.</p>
+     * 
      * @param request DeleteDomainRequest
      * @return DeleteDomainResponse
      */
@@ -423,6 +476,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After an instance is released, all data related to the instance is permanently lost and unrecoverable. Proceed with caution.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Releases a pay-as-you-go Web Application Firewall (WAF) instance or an expired subscription instance.</p>
+     * 
      * @param request DeleteInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteInstanceResponse
@@ -460,6 +519,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After an instance is released, all data related to the instance is permanently lost and unrecoverable. Proceed with caution.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Releases a pay-as-you-go Web Application Firewall (WAF) instance or an expired subscription instance.</p>
+     * 
      * @param request DeleteInstanceRequest
      * @return DeleteInstanceResponse
      */
@@ -469,6 +534,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation deletes a rule configured in a specified protection module. To ensure system stability, the queries per second (QPS) limit per user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a rule configured in a specified protection module.</p>
+     * 
      * @param request DeleteProtectionModuleRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteProtectionModuleRuleResponse
@@ -518,6 +589,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation deletes a rule configured in a specified protection module. To ensure system stability, the queries per second (QPS) limit per user is 10. If you exceed this limit, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a rule configured in a specified protection module.</p>
+     * 
      * @param request DeleteProtectionModuleRuleRequest
      * @return DeleteProtectionModuleRuleResponse
      */
@@ -527,6 +604,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Checks whether the uploaded certificate and private key match for the configuration of a specified domain name.</p>
+     * 
      * @param request DescribeCertMatchStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeCertMatchStatusResponse
@@ -576,6 +656,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Checks whether the uploaded certificate and private key match for the configuration of a specified domain name.</p>
+     * 
      * @param request DescribeCertMatchStatusRequest
      * @return DescribeCertMatchStatusResponse
      */
@@ -585,6 +668,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation queries the SSL certificates associated with a domain name. These certificates are purchased through Alibaba Cloud SSL Certificates Service or uploaded to the service for hosting. The query returns information such as the certificate ID, name, associated domain names, and Subject Alternative Name (SAN) extension attributes. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the available existing certificates for a specified domain name, which are certificates already managed in SSL Certificates Service.</p>
+     * 
      * @param request DescribeCertificatesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeCertificatesResponse
@@ -626,6 +715,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation queries the SSL certificates associated with a domain name. These certificates are purchased through Alibaba Cloud SSL Certificates Service or uploaded to the service for hosting. The query returns information such as the certificate ID, name, associated domain names, and Subject Alternative Name (SAN) extension attributes. To ensure system stability, the queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the available existing certificates for a specified domain name, which are certificates already managed in SSL Certificates Service.</p>
+     * 
      * @param request DescribeCertificatesRequest
      * @return DescribeCertificatesResponse
      */
@@ -635,6 +730,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the configuration information of a domain name added to WAF.</p>
+     * 
      * @param request DescribeDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeDomainResponse
@@ -676,6 +774,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the configuration information of a domain name added to WAF.</p>
+     * 
      * @param request DescribeDomainRequest
      * @return DescribeDomainResponse
      */
@@ -685,6 +786,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation queries the detailed configurations of domain names added to WAF for protection, such as the CNAME address, origin server addresses, and HTTP and HTTPS port lists. To ensure system stability, the queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the detailed configurations of domain names added to WAF for protection.</p>
+     * 
      * @param request DescribeDomainAdvanceConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeDomainAdvanceConfigsResponse
@@ -726,6 +833,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation queries the detailed configurations of domain names added to WAF for protection, such as the CNAME address, origin server addresses, and HTTP and HTTPS port lists. To ensure system stability, the queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the detailed configurations of domain names added to WAF for protection.</p>
+     * 
      * @param request DescribeDomainAdvanceConfigsRequest
      * @return DescribeDomainAdvanceConfigsResponse
      */
@@ -735,6 +848,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation performs a paging query on the basic configurations (hereinafter referred to as domain configurations) of website domains that are added to WAF for protection. The configurations include the status of domain configurations and the status and mode of default protection modules, such as the rule protection engine, HTTP flood protection, and custom mitigation policy. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If you call the API beyond the limit, the requests will be throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the basic configurations of website domains that are added to WAF for protection.</p>
+     * 
      * @param request DescribeDomainBasicConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeDomainBasicConfigsResponse
@@ -792,6 +911,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation performs a paging query on the basic configurations (hereinafter referred to as domain configurations) of website domains that are added to WAF for protection. The configurations include the status of domain configurations and the status and mode of default protection modules, such as the rule protection engine, HTTP flood protection, and custom mitigation policy. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If you call the API beyond the limit, the requests will be throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the basic configurations of website domains that are added to WAF for protection.</p>
+     * 
      * @param request DescribeDomainBasicConfigsRequest
      * @return DescribeDomainBasicConfigsResponse
      */
@@ -801,6 +926,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation can also be used to query all domain names added to WAF protection, but it does not support paged query (that is, it can only return all domain names at once without paging). For scenarios with a large number of domain names, invoke this operation to perform a paged query (which displays results by paging and supports conditional query).</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Invokes DescribeDomainList to perform a paged query for the list of domain names added to WAF protection with paging support.</p>
+     * 
      * @param request DescribeDomainListRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeDomainListResponse
@@ -858,6 +989,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation can also be used to query all domain names added to WAF protection, but it does not support paged query (that is, it can only return all domain names at once without paging). For scenarios with a large number of domain names, invoke this operation to perform a paged query (which displays results by paging and supports conditional query).</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Invokes DescribeDomainList to perform a paged query for the list of domain names added to WAF protection with paging support.</p>
+     * 
      * @param request DescribeDomainListRequest
      * @return DescribeDomainListResponse
      */
@@ -867,6 +1004,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the list of domain names added to a specified WAF instance.</p>
+     * 
      * @param request DescribeDomainNamesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeDomainNamesResponse
@@ -904,6 +1044,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the list of domain names added to a specified WAF instance.</p>
+     * 
      * @param request DescribeDomainNamesRequest
      * @return DescribeDomainNamesResponse
      */
@@ -913,6 +1056,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the ID of the protection rule group bound to a specified domain name and the status of the intelligent rule hosting feature in the rule protection engine.
+     * Note that to ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the ID of the protection rule group bound to a domain name and the status of the intelligent rule hosting feature.</p>
+     * 
      * @param request DescribeDomainRuleGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeDomainRuleGroupResponse
@@ -954,6 +1104,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the ID of the protection rule group bound to a specified domain name and the status of the intelligent rule hosting feature in the rule protection engine.
+     * Note that to ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the ID of the protection rule group bound to a domain name and the status of the intelligent rule hosting feature.</p>
+     * 
      * @param request DescribeDomainRuleGroupRequest
      * @return DescribeDomainRuleGroupResponse
      */
@@ -963,9 +1120,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @description ## Usage notes
-     * You can call the DescribeInstanceInfo operation to query the information about the WAF instance within your Alibaba Cloud account. The information includes the ID, version, status, and expiration time of the instance.
-     *
+     * <b>description</b> :
+     * <p>This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of the WAF instance within the current Alibaba Cloud account.</p>
+     * 
      * @param request DescribeInstanceInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeInstanceInfoResponse
@@ -1003,9 +1163,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @description ## Usage notes
-     * You can call the DescribeInstanceInfo operation to query the information about the WAF instance within your Alibaba Cloud account. The information includes the ID, version, status, and expiration time of the instance.
-     *
+     * <b>description</b> :
+     * <p>This operation queries the details of the WAF instance within the current Alibaba Cloud account, such as the instance ID, edition, status, and expiration time. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of the WAF instance within the current Alibaba Cloud account.</p>
+     * 
      * @param request DescribeInstanceInfoRequest
      * @return DescribeInstanceInfoResponse
      */
@@ -1015,6 +1178,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the specification information of a WAF instance.</p>
+     * 
      * @param request DescribeInstanceSpecInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeInstanceSpecInfoResponse
@@ -1052,6 +1218,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the specification information of a WAF instance.</p>
+     * 
      * @param request DescribeInstanceSpecInfoRequest
      * @return DescribeInstanceSpecInfoResponse
      */
@@ -1061,6 +1230,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the log collection status of domain names that are added to WAF for protection.</p>
+     * 
      * @param request DescribeLogServiceStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeLogServiceStatusResponse
@@ -1114,6 +1286,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the log collection status of domain names that are added to WAF for protection.</p>
+     * 
      * @param request DescribeLogServiceStatusRequest
      * @return DescribeLogServiceStatusResponse
      */
@@ -1123,6 +1298,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the region codes supported by the region-level IP blacklist of Web Application Firewall (WAF). To ensure system stability, the queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the region codes supported by the region-level IP blacklist of WAF.</p>
+     * 
      * @param request DescribeProtectionModuleCodeConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeProtectionModuleCodeConfigResponse
@@ -1168,6 +1349,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the region codes supported by the region-level IP blacklist of Web Application Firewall (WAF). To ensure system stability, the queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the region codes supported by the region-level IP blacklist of WAF.</p>
+     * 
      * @param request DescribeProtectionModuleCodeConfigRequest
      * @return DescribeProtectionModuleCodeConfigResponse
      */
@@ -1177,6 +1364,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation queries the current protection pattern used by a specified protection module in the website protection settings. Protection modules include the rule protection engine, deep learning engine, HTTP flood protection, data risk control, and proactive defense.
+     * You can set the <strong>DefenseType</strong> parameter to specify the protection module to query. For more information about the valid values of this parameter, see the description of the <strong>DefenseType</strong> request parameter.
+     * Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/160780.html">CreateDomain</a> operation to create a website configuration and add the domain name of your website to WAF for protection.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, the system throttles your requests, which may affect your business. Call the API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the current protection pattern configured for a specified domain name, such as the regular expression protection engine, big data deep learning engine, HTTP flood protection, data risk control, and proactive defense.</p>
+     * 
      * @param request DescribeProtectionModuleModeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeProtectionModuleModeResponse
@@ -1222,6 +1418,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation queries the current protection pattern used by a specified protection module in the website protection settings. Protection modules include the rule protection engine, deep learning engine, HTTP flood protection, data risk control, and proactive defense.
+     * You can set the <strong>DefenseType</strong> parameter to specify the protection module to query. For more information about the valid values of this parameter, see the description of the <strong>DefenseType</strong> request parameter.
+     * Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/160780.html">CreateDomain</a> operation to create a website configuration and add the domain name of your website to WAF for protection.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded, the system throttles your requests, which may affect your business. Call the API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the current protection pattern configured for a specified domain name, such as the regular expression protection engine, big data deep learning engine, HTTP flood protection, data risk control, and proactive defense.</p>
+     * 
      * @param request DescribeProtectionModuleModeRequest
      * @return DescribeProtectionModuleModeResponse
      */
@@ -1231,6 +1436,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the configuration records of rules for a specified WAF protection feature module through a paged query. The modules include web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.
+     * You can specify the protection feature module settings by using the <strong>DefenseType</strong> parameter. For more information about the valid values of this parameter, see the description of the <strong>DefenseType</strong> request parameter.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation properly.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the configuration records of WAF protection features, such as web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.</p>
+     * 
      * @param request DescribeProtectionModuleRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeProtectionModuleRulesResponse
@@ -1292,6 +1505,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the configuration records of rules for a specified WAF protection feature module through a paged query. The modules include web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.
+     * You can specify the protection feature module settings by using the <strong>DefenseType</strong> parameter. For more information about the valid values of this parameter, see the description of the <strong>DefenseType</strong> request parameter.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation properly.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the configuration records of WAF protection features, such as web intrusion prevention, data security, bot management, access control or throttling, and website whitelists.</p>
+     * 
      * @param request DescribeProtectionModuleRulesRequest
      * @return DescribeProtectionModuleRulesResponse
      */
@@ -1301,6 +1522,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the enabling status of a specified WAF protection feature module. You can set the <strong>DefenseType</strong> parameter to specify the protection feature module to query. For the meaning of specific parameter values, refer to the description of the <strong>DefenseType</strong> request parameter. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status of WAF protection features, including web intrusion prevention, data security, advanced protection, bot management, and access control or throttling modules.</p>
+     * 
      * @param request DescribeProtectionModuleStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeProtectionModuleStatusResponse
@@ -1346,6 +1573,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the enabling status of a specified WAF protection feature module. You can set the <strong>DefenseType</strong> parameter to specify the protection feature module to query. For the meaning of specific parameter values, refer to the description of the <strong>DefenseType</strong> request parameter. To ensure system stability, the queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status of WAF protection features, including web intrusion prevention, data security, advanced protection, bot management, and access control or throttling modules.</p>
+     * 
      * @param request DescribeProtectionModuleStatusRequest
      * @return DescribeProtectionModuleStatusResponse
      */
@@ -1355,6 +1588,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on regular expression rule groups.</p>
+     * 
      * @param request DescribeRuleGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeRuleGroupsResponse
@@ -1424,6 +1660,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query on regular expression rule groups.</p>
+     * 
      * @param request DescribeRuleGroupsRequest
      * @return DescribeRuleGroupsResponse
      */
@@ -1433,6 +1672,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Performs paging for a paged query of rules in a regular expression rule group.</p>
+     * 
      * @param request DescribeRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeRulesResponse
@@ -1514,6 +1756,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Performs paging for a paged query of rules in a regular expression rule group.</p>
+     * 
      * @param request DescribeRulesRequest
      * @return DescribeRulesResponse
      */
@@ -1523,6 +1768,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the CIDR blocks of back-to-origin IP addresses used by WAF protection clusters.</p>
+     * 
      * @param request DescribeWafSourceIpSegmentRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeWafSourceIpSegmentResponse
@@ -1560,6 +1808,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the CIDR blocks of back-to-origin IP addresses used by WAF protection clusters.</p>
+     * 
      * @param request DescribeWafSourceIpSegmentRequest
      * @return DescribeWafSourceIpSegmentResponse
      */
@@ -1569,8 +1820,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary Modifies the configurations of a domain name.
-     *
+     * <b>summary</b> : 
+     * <p>Modifies the configuration of an existing domain name.</p>
+     * 
      * @param request ModifyDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyDomainResponse
@@ -1712,8 +1964,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary Modifies the configurations of a domain name.
-     *
+     * <b>summary</b> : 
+     * <p>Modifies the configuration of an existing domain name.</p>
+     * 
      * @param request ModifyDomainRequest
      * @return ModifyDomainResponse
      */
@@ -1723,6 +1976,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Enables or disables the IPv6 security protection feature for a specified domain name.</p>
+     * 
      * @param request ModifyDomainIpv6StatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyDomainIpv6StatusResponse
@@ -1768,6 +2024,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Enables or disables the IPv6 security protection feature for a specified domain name.</p>
+     * 
      * @param request ModifyDomainIpv6StatusRequest
      * @return ModifyDomainIpv6StatusResponse
      */
@@ -1777,6 +2036,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The log search feature has been upgraded to the Simple Log Service for WAF feature. For more information, see <a href="https://help.aliyun.com/document_detail/100503.html">Simple Log Service for WAF</a>. This operation is applicable only to existing users who have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call the <a href="https://help.aliyun.com/document_detail/162742.html">ModifyLogServiceStatus</a> operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables the log search feature for a specified domain name.</p>
+     * 
      * @param request ModifyLogRetrievalStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyLogRetrievalStatusResponse
@@ -1822,6 +2087,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The log search feature has been upgraded to the Simple Log Service for WAF feature. For more information, see <a href="https://help.aliyun.com/document_detail/100503.html">Simple Log Service for WAF</a>. This operation is applicable only to existing users who have the log search feature. To enable or disable Simple Log Service for WAF for a domain name, call the <a href="https://help.aliyun.com/document_detail/162742.html">ModifyLogServiceStatus</a> operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables the log search feature for a specified domain name.</p>
+     * 
      * @param request ModifyLogRetrievalStatusRequest
      * @return ModifyLogRetrievalStatusResponse
      */
@@ -1831,6 +2102,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you enable the log collection feature for a domain name, make sure that the real-time log query and analysis feature is enabled for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Logstore in Simple Log Service.
+     * For more information, see <a href="https://help.aliyun.com/document_detail/100503.html">Real-time log query and analysis</a>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables the log collection feature for a specified domain name.</p>
+     * 
      * @param request ModifyLogServiceStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyLogServiceStatusResponse
@@ -1876,6 +2154,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you enable the log collection feature for a domain name, make sure that the real-time log query and analysis feature is enabled for the WAF instance and that WAF is authorized to deliver recorded logs to your dedicated Logstore in Simple Log Service.
+     * For more information, see <a href="https://help.aliyun.com/document_detail/100503.html">Real-time log query and analysis</a>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables the log collection feature for a specified domain name.</p>
+     * 
      * @param request ModifyLogServiceStatusRequest
      * @return ModifyLogServiceStatusResponse
      */
@@ -1885,6 +2170,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the WAF protection mode for modules such as the RegEx protection engine, big data deep learning engine, CC attack protection, data risk control, and proactive defense.</p>
+     * 
      * @param request ModifyProtectionModuleModeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyProtectionModuleModeResponse
@@ -1934,6 +2225,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the WAF protection mode for modules such as the RegEx protection engine, big data deep learning engine, CC attack protection, data risk control, and proactive defense.</p>
+     * 
      * @param request ModifyProtectionModuleModeRequest
      * @return ModifyProtectionModuleModeResponse
      */
@@ -1943,6 +2240,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation modifies the rule configurations of a specified WAF protection module, including web intrusion prevention, data security, advanced protection, bot management, access control or throttling, and whitelist modules. You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.
+     * To ensure system stability, the queries per second (QPS) is limited to 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the configuration rules of WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, throttling, and whitelists.</p>
+     * 
      * @param request ModifyProtectionModuleRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyProtectionModuleRuleResponse
@@ -2000,6 +2304,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation modifies the rule configurations of a specified WAF protection module, including web intrusion prevention, data security, advanced protection, bot management, access control or throttling, and whitelist modules. You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.
+     * To ensure system stability, the queries per second (QPS) is limited to 10 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the configuration rules of WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, throttling, and whitelists.</p>
+     * 
      * @param request ModifyProtectionModuleRuleRequest
      * @return ModifyProtectionModuleRuleResponse
      */
@@ -2009,6 +2320,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation enables or disables a specified WAF protection feature module.
+     * You can specify the protection feature module to configure by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 20. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables specified WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.</p>
+     * 
      * @param request ModifyProtectionModuleStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyProtectionModuleStatusResponse
@@ -2058,6 +2377,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation enables or disables a specified WAF protection feature module.
+     * You can specify the protection feature module to configure by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.
+     * To ensure system stability, the queries per second (QPS) limit for a single user is 20. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables specified WAF protection features, such as web intrusion prevention, data security, advanced protection, bot management, access control, or rate limiting.</p>
+     * 
      * @param request ModifyProtectionModuleStatusRequest
      * @return ModifyProtectionModuleStatusResponse
      */
@@ -2067,6 +2394,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the cache of a page protected by a specified web tamper-proofing rule.</p>
+     * 
      * @param request ModifyProtectionRuleCacheStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyProtectionRuleCacheStatusResponse
@@ -2116,6 +2446,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the cache of a page protected by a specified web tamper-proofing rule.</p>
+     * 
      * @param request ModifyProtectionRuleCacheStatusRequest
      * @return ModifyProtectionRuleCacheStatusResponse
      */
@@ -2125,6 +2458,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables WAF protection feature modules for a domain name, such as web tamper-proofing, legitimate crawlers, crawler threat intelligence, custom protection policies, and website whitelists.</p>
+     * 
      * @param request ModifyProtectionRuleStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyProtectionRuleStatusResponse
@@ -2182,6 +2521,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can specify the protection module by setting the <strong>DefenseType</strong> parameter. For more information about the valid values, see the description of the <strong>DefenseType</strong> request parameter.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Enables or disables WAF protection feature modules for a domain name, such as web tamper-proofing, legitimate crawlers, crawler threat intelligence, custom protection policies, and website whitelists.</p>
+     * 
      * @param request ModifyProtectionRuleStatusRequest
      * @return ModifyProtectionRuleStatusResponse
      */
@@ -2191,6 +2536,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A WAF resource represents a domain name that is added to WAF for protection. A resource group is a mechanism for organizing and managing resources within an Alibaba Cloud account. Resource groups help you manage resources across multiple projects or applications and simplify user authorization management within a single account. Domain name resources added to WAF belong to the default resource group by default. You can move WAF domain name resources to a custom resource group for grouped resource management.
+     * You can create a resource group in the Alibaba Cloud Management Console. For related operations, see <a href="https://www.alibabacloud.com/help/en/resource-management/user-guide/create-a-resource-group">Create a resource group</a>. You can also create a resource group by invoking the Resource Management API. For more information, see <a href="https://www.alibabacloud.com/help/en/resource-management/api-createresourcegroup">CreateResourceGroup</a>.
+     * For more information about resource groups, see <a href="https://www.alibabacloud.com/help/en/resource-management/product-overview/what-is-resource-management">What is Resource Management?</a>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Moves a WAF resource to a different resource group.</p>
+     * 
      * @param request MoveResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return MoveResourceGroupResponse
@@ -2232,6 +2585,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A WAF resource represents a domain name that is added to WAF for protection. A resource group is a mechanism for organizing and managing resources within an Alibaba Cloud account. Resource groups help you manage resources across multiple projects or applications and simplify user authorization management within a single account. Domain name resources added to WAF belong to the default resource group by default. You can move WAF domain name resources to a custom resource group for grouped resource management.
+     * You can create a resource group in the Alibaba Cloud Management Console. For related operations, see <a href="https://www.alibabacloud.com/help/en/resource-management/user-guide/create-a-resource-group">Create a resource group</a>. You can also create a resource group by invoking the Resource Management API. For more information, see <a href="https://www.alibabacloud.com/help/en/resource-management/api-createresourcegroup">CreateResourceGroup</a>.
+     * For more information about resource groups, see <a href="https://www.alibabacloud.com/help/en/resource-management/product-overview/what-is-resource-management">What is Resource Management?</a>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Moves a WAF resource to a different resource group.</p>
+     * 
      * @param request MoveResourceGroupRequest
      * @return MoveResourceGroupResponse
      */
@@ -2241,6 +2602,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation configures the protection rule group Settings of the rule protection DPI engine and the enablement status of the intelligent rule hosting feature for specified domain names.
+     * When configuring the Settings for the protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups of WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded when you invoke the API, throttling is triggered, which may affect your services. Invoke this operation properly.</p>
+     * <blockquote>
+     * <p>Notice:  You cannot create custom rule groups by invoking API operations. You must first create a rule group and obtain the corresponding rule group ID on the <strong>Protection Rule Group</strong> page under <strong>system administration</strong> in the <a href="https://yundun.console.aliyun.com/?p=wafnext">Web Application Firewall console</a>. Then, you can invoke this operation to apply the custom rule group to the domain name.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Configures the protection rule group used by the regular expression protection engine for specified domain names. In addition to the three default system protection rule groups, you can also select a custom rule group.</p>
+     * 
      * @param request SetDomainRuleGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return SetDomainRuleGroupResponse
@@ -2294,6 +2665,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation configures the protection rule group Settings of the rule protection DPI engine and the enablement status of the intelligent rule hosting feature for specified domain names.
+     * When configuring the Settings for the protection rule group, you can use the built-in Normal, Strict, and Loose protection rule groups of WAF, or select a custom rule group. To ensure system stability, the queries per second (QPS) limit for a single user is 10. If the limit is exceeded when you invoke the API, throttling is triggered, which may affect your services. Invoke this operation properly.</p>
+     * <blockquote>
+     * <p>Notice:  You cannot create custom rule groups by invoking API operations. You must first create a rule group and obtain the corresponding rule group ID on the <strong>Protection Rule Group</strong> page under <strong>system administration</strong> in the <a href="https://yundun.console.aliyun.com/?p=wafnext">Web Application Firewall console</a>. Then, you can invoke this operation to apply the custom rule group to the domain name.</p>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Configures the protection rule group used by the regular expression protection engine for specified domain names. In addition to the three default system protection rule groups, you can also select a custom rule group.</p>
+     * 
      * @param request SetDomainRuleGroupRequest
      * @return SetDomainRuleGroupResponse
      */

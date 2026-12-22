@@ -5,43 +5,108 @@ import com.aliyun.tea.*;
 
 public class ModifyProtectionRuleStatusRequest extends TeaModel {
     /**
+     * <p>The protection feature module. Valid values:</p>
+     * <ul>
+     * <li><p><strong>tamperproof</strong>: web tamper-proofing</p>
+     * </li>
+     * <li><p><strong>bot_crawler</strong>: the legitimate search engine whitelist in the legitimate crawlers feature module</p>
+     * </li>
+     * <li><p><strong>bot_intelligence</strong>: crawler threat intelligence</p>
+     * </li>
+     * <li><p><strong>ac_custom</strong>: custom protection policy</p>
+     * </li>
+     * <li><p><strong>whitelist</strong>: website whitelist</p>
+     * </li>
+     * </ul>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>tamperproof</p>
      */
     @NameInMap("DefenseType")
     public String defenseType;
 
     /**
+     * <p>The domain name that has been added.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="http://www.example.com">www.example.com</a></p>
      */
     @NameInMap("Domain")
     public String domain;
 
     /**
+     * <p>Instance ID of the WAF instance.</p>
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query instance ID of the current WAF instance.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>waf_elasticity-cn-0xldbqt****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
+     * <p>The version number of the rule configuration record.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
      */
     @NameInMap("LockVersion")
     public Long lockVersion;
 
+    /**
+     * <p>The region where the WAF instance is deployed. Valid values:</p>
+     * <ul>
+     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+     * </li>
+     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.</p>
+     * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-atstuj3rtop****</p>
+     */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
     /**
+     * <p>The ID of the protection rule.</p>
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/100398.html">DescribeProtectionModuleRules</a> operation to query all rule IDs.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>42755</p>
      */
     @NameInMap("RuleId")
     public Long ruleId;
 
     /**
+     * <p>The status of the protection rule. Valid values:</p>
+     * <ul>
+     * <li><strong>0</strong>: disabled</li>
+     * <li><strong>1</strong>: enabled.</li>
+     * </ul>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("RuleStatus")
     public Integer ruleStatus;

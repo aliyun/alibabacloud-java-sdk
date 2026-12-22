@@ -4,9 +4,18 @@ package com.aliyun.waf_openapi20190910.models;
 import com.aliyun.tea.*;
 
 public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
+    /**
+     * <p>The detailed configuration information of the domain names.</p>
+     */
     @NameInMap("DomainConfigs")
     public java.util.List<DescribeDomainAdvanceConfigsResponseBodyDomainConfigs> domainConfigs;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
@@ -32,39 +41,148 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
     }
 
     public static class DescribeDomainAdvanceConfigsResponseBodyDomainConfigsProfile extends TeaModel {
+        /**
+         * <p>The certificate status, which indicates the HTTPS protocol status. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong>: abnormal, such as no certificate uploaded or the uploaded certificate is invalid</p>
+         * </li>
+         * <li><p><strong>1</strong>: normal, which indicates that a valid certificate is uploaded</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("CertStatus")
         public Integer certStatus;
 
+        /**
+         * <p>The cluster type of the WAF instance. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong> (default): physical cluster</p>
+         * </li>
+         * <li><p><strong>1</strong>: virtual cluster, which refers to a WAF exclusive cluster</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("ClusterType")
         public Integer clusterType;
 
+        /**
+         * <p>The CNAME address assigned by the WAF instance for the domain name configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><strong><strong>dsbpkt75zeiok5mta2j5l7hggcrm.</strong></strong>.com</p>
+         */
         @NameInMap("Cname")
         public String cname;
 
+        /**
+         * <p>Specifies whether an exclusive IP address is used. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong>: no</p>
+         * </li>
+         * <li><p><strong>1</strong>: yes</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("ExclusiveVipStatus")
         public Integer exclusiveVipStatus;
 
+        /**
+         * <p>Specifies whether intelligent load balancing is enabled. Valid values:</p>
+         * <ul>
+         * <li><p><strong>off</strong>: no</p>
+         * </li>
+         * <li><p><strong>on</strong>: yes</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
         @NameInMap("GSLBStatus")
         public String GSLBStatus;
 
+        /**
+         * <p>The list of HTTP 2.0 ports.</p>
+         */
         @NameInMap("Http2Port")
         public java.util.List<Integer> http2Port;
 
+        /**
+         * <p>The list of HTTP ports.</p>
+         */
         @NameInMap("HttpPort")
         public java.util.List<Integer> httpPort;
 
+        /**
+         * <p>The list of HTTPS ports.</p>
+         */
         @NameInMap("HttpsPort")
         public java.util.List<Integer> httpsPort;
 
+        /**
+         * <p>Specifies whether IPv6 security protection is started. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong>: shutdown</p>
+         * </li>
+         * <li><p><strong>1</strong>: started</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("Ipv6Status")
         public Integer ipv6Status;
 
+        /**
+         * <p>The type of the CNAME parse record. Valid values:</p>
+         * <ul>
+         * <li><p><strong>-1</strong>: points to the origin server</p>
+         * </li>
+         * <li><p><strong>0</strong>: points to the IP address of the WAF instance</p>
+         * </li>
+         * <li><p><strong>1</strong>: points to the virtual cluster IP address of WAF</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("ResolvedType")
         public Integer resolvedType;
 
+        /**
+         * <p>The list of origin server addresses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;39.XX.XX.197&quot;]</p>
+         */
         @NameInMap("Rs")
         public java.util.List<String> rs;
 
+        /**
+         * <p>The service status of the IP address of the WAF instance or the virtual cluster IP address of WAF that is currently in use. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong>: normal</p>
+         * </li>
+         * <li><p><strong>1</strong>: scrubs traffic</p>
+         * </li>
+         * <li><p><strong>2</strong>: blackhole filtering status</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("VipServiceStatus")
         public Integer vipServiceStatus;
 
@@ -172,9 +290,18 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
     }
 
     public static class DescribeDomainAdvanceConfigsResponseBodyDomainConfigs extends TeaModel {
+        /**
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
+         */
         @NameInMap("Domain")
         public String domain;
 
+        /**
+         * <p>The domain configuration.</p>
+         */
         @NameInMap("Profile")
         public DescribeDomainAdvanceConfigsResponseBodyDomainConfigsProfile profile;
 

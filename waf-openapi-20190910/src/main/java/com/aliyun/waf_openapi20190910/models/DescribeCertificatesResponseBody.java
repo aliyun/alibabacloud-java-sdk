@@ -4,9 +4,18 @@ package com.aliyun.waf_openapi20190910.models;
 import com.aliyun.tea.*;
 
 public class DescribeCertificatesResponseBody extends TeaModel {
+    /**
+     * <p>The information about the SSL certificates associated with the domain name.</p>
+     */
     @NameInMap("Certificates")
     public java.util.List<DescribeCertificatesResponseBodyCertificates> certificates;
 
+    /**
+     * <p>The ID of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ECF65091-3704-55D5-BC88-EC208B0E238C</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
@@ -32,21 +41,58 @@ public class DescribeCertificatesResponseBody extends TeaModel {
     }
 
     public static class DescribeCertificatesResponseBodyCertificates extends TeaModel {
+        /**
+         * <p>The ID of the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2329260</p>
+         */
         @NameInMap("CertificateId")
         public Long certificateId;
 
+        /**
+         * <p>The name of the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>*.aliyundoc.com</p>
+         */
         @NameInMap("CertificateName")
         public String certificateName;
 
+        /**
+         * <p>The domain name bound to the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>*.aliyundoc.com</p>
+         */
         @NameInMap("CommonName")
         public String commonName;
 
+        /**
+         * <p>The expiration time of the certificate. The value is a UNIX timestamp in milliseconds. The time is displayed in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1971273600000</p>
+         */
         @NameInMap("EndTime")
         public Long endTime;
 
+        /**
+         * <p>Specifies whether the certificate is currently used by the domain name. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("IsUsing")
         public Boolean isUsing;
 
+        /**
+         * <p>The list of SAN extension attributes of the certificate.</p>
+         */
         @NameInMap("Sans")
         public java.util.List<String> sans;
 
