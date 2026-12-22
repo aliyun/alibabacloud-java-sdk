@@ -14,7 +14,7 @@ public class DataAgentApplication extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The stable identifier of the application.</p>
+     * <p>The stable ID of the application.</p>
      * 
      * <strong>example:</strong>
      * <p>ac6izw6xxxxxxxxxxx3ulya0d</p>
@@ -32,7 +32,7 @@ public class DataAgentApplication extends TeaModel {
     public String appName;
 
     /**
-     * <p>The access URL of the application. This URL is generated and returned as-is by RM when the deployment snapshot ready=true, and is not filtered again based on Status or ObservationStale. If not provided, this parameter is empty or omitted.</p>
+     * <p>The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://abc123.app.pre.datapaw-app.cloud">https://abc123.app.pre.datapaw-app.cloud</a></p>
@@ -50,7 +50,7 @@ public class DataAgentApplication extends TeaModel {
     public String applicationExtraInfo;
 
     /**
-     * <p>The control revision number of the application. The initial value is 0. This number increments after a control request is accepted and can be passed as ExpectedRevision.</p>
+     * <p>The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -113,7 +113,7 @@ public class DataAgentApplication extends TeaModel {
     public String gmtCreated;
 
     /**
-     * <p>The time when the application was last modified.</p>
+     * <p>The time when the application was modified.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-12T10:40:12.000+00:00</p>
@@ -137,7 +137,16 @@ public class DataAgentApplication extends TeaModel {
     public String mainUid;
 
     /**
-     * <p>Specifies whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.</p>
+     * <p>The network interface mode of the currently running instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>single</p>
+     */
+    @NameInMap("NetworkMode")
+    public String networkMode;
+
+    /**
+     * <p>Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -146,7 +155,16 @@ public class DataAgentApplication extends TeaModel {
     public Boolean observationStale;
 
     /**
-     * <p>Specifies whether the current platform service is available. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.</p>
+     * <p>Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("PublicAccessEnabled")
+    public Boolean publicAccessEnabled;
+
+    /**
+     * <p>The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -164,6 +182,15 @@ public class DataAgentApplication extends TeaModel {
     public String region;
 
     /**
+     * <p>The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sg-example</p>
+     */
+    @NameInMap("SecurityGroupId")
+    public String securityGroupId;
+
+    /**
      * <p>The ID of the current or most recently associated session.</p>
      * 
      * <strong>example:</strong>
@@ -173,25 +200,7 @@ public class DataAgentApplication extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The status of the application. Valid values:</p>
-     * <ul>
-     * <li>REGISTERED</li>
-     * <li>PREPARING</li>
-     * <li>WAITING_AGREEMENT: Indicates that the system is waiting for the owner of the target workspace to sign a valid agreement. The original deployment or restart request is still being executed. After the agreement is signed, RM automatically resumes the original request.</li>
-     * <li>SEALING</li>
-     * <li>REVIEWING</li>
-     * <li>DEPLOYING</li>
-     * <li>DEPLOYED</li>
-     * <li>DEPLOY_FAILED</li>
-     * <li>STOPPING</li>
-     * <li>STOPPED</li>
-     * <li>STOP_FAILED</li>
-     * <li>RECOVERING</li>
-     * <li>UNAVAILABLE</li>
-     * <li>DELETING</li>
-     * <li>DELETE_FAILED</li>
-     * <li>DELETED: The logical deletion terminal state. The application no longer appears in List or Describe operations.</li>
-     * </ul>
+     * <p>The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.</p>
      * 
      * <strong>example:</strong>
      * <p>REGISTERED</p>
@@ -351,12 +360,28 @@ public class DataAgentApplication extends TeaModel {
         return this.mainUid;
     }
 
+    public DataAgentApplication setNetworkMode(String networkMode) {
+        this.networkMode = networkMode;
+        return this;
+    }
+    public String getNetworkMode() {
+        return this.networkMode;
+    }
+
     public DataAgentApplication setObservationStale(Boolean observationStale) {
         this.observationStale = observationStale;
         return this;
     }
     public Boolean getObservationStale() {
         return this.observationStale;
+    }
+
+    public DataAgentApplication setPublicAccessEnabled(Boolean publicAccessEnabled) {
+        this.publicAccessEnabled = publicAccessEnabled;
+        return this;
+    }
+    public Boolean getPublicAccessEnabled() {
+        return this.publicAccessEnabled;
     }
 
     public DataAgentApplication setReady(Boolean ready) {
@@ -373,6 +398,14 @@ public class DataAgentApplication extends TeaModel {
     }
     public String getRegion() {
         return this.region;
+    }
+
+    public DataAgentApplication setSecurityGroupId(String securityGroupId) {
+        this.securityGroupId = securityGroupId;
+        return this;
+    }
+    public String getSecurityGroupId() {
+        return this.securityGroupId;
     }
 
     public DataAgentApplication setSessionId(String sessionId) {
@@ -417,13 +450,7 @@ public class DataAgentApplication extends TeaModel {
 
     public static class DataAgentApplicationLastRequest extends TeaModel {
         /**
-         * <p>The control action. Valid values:</p>
-         * <ul>
-         * <li>DEPLOY</li>
-         * <li>STOP</li>
-         * <li>RESTART</li>
-         * <li>DELETE</li>
-         * </ul>
+         * <p>The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.</p>
          * 
          * <strong>example:</strong>
          * <p>RESTART</p>

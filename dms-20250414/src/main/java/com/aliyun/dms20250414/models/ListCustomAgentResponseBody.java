@@ -522,7 +522,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
          * <p>The query for the scheduled task.</p>
          * 
          * <strong>example:</strong>
-         * <p>分析一下这份数据，给出简报</p>
+         * <p>Analyze this data and provide a brief report</p>
          */
         @NameInMap("Query")
         public String query;
@@ -707,10 +707,12 @@ public class ListCustomAgentResponseBody extends TeaModel {
          * <p>The instruction.</p>
          * 
          * <strong>example:</strong>
-         * <p>分析框架：
-         * 1、需按日、周、月维度监控核心指标（GMV、订单量、UV、转化率），分析趋势变化及同比/环比波动；
-         * 2、划分新老客、渠道、地域进行拆解，识别增长来源与短板；
-         * 3、结合用户行为路径（浏览→加购→支付）开展漏斗分析，定位流失环节；</p>
+         * <p>Analysis framework:</p>
+         * <ol>
+         * <li>Monitor core metrics (GMV, order volume, UV, and conversion rate) by day, week, and month, and analyze trends and year-over-year/month-over-month fluctuations;</li>
+         * <li>Break down the data by new vs. existing customers, channel, and region to identify growth drivers and weak spots;</li>
+         * <li>Conduct funnel analysis on user behavior paths (view → add to cart → checkout) to locate drop-off points;</li>
+         * </ol>
          */
         @NameInMap("Instruction")
         public String instruction;
@@ -728,11 +730,13 @@ public class ListCustomAgentResponseBody extends TeaModel {
          * <p>The knowledge.</p>
          * 
          * <strong>example:</strong>
-         * <p>核心指标定义：
-         * 1、GMV（成交总额）指订单金额总和，含已支付及未支付成功订单；
-         * 2、订单量为每日有效下单笔数；
-         * 3、UV（独立访客）指访问网站或APP的去重用户数；
-         * 4、转化率=支付订单数 / UV，反映流量转化效率；</p>
+         * <p>Core metric definitions:</p>
+         * <ol>
+         * <li>GMV (gross merchandise volume) is the sum of order amounts, including both paid and unpaid successful orders;</li>
+         * <li>Order volume is the number of valid orders placed per day;</li>
+         * <li>UV (unique visitors) is the number of deduplicated users who visit the website or app;</li>
+         * <li>Conversion rate = number of paid orders / UV, which reflects traffic conversion efficiency;</li>
+         * </ol>
          */
         @NameInMap("Knowledge")
         public String knowledge;
@@ -771,7 +775,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
          * <p>The name of the custom agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>Agent测试名称</p>
+         * <p>Agent test name</p>
          */
         @NameInMap("Name")
         public String name;
@@ -855,7 +859,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
          * <p>The text report format.</p>
          * 
          * <strong>example:</strong>
-         * <p>文字报告要求所有数字不使用阿拉伯数字，全部转为中文数字</p>
+         * <p>In the text report, do not use Arabic numerals for any numbers; convert all of them to Chinese numerals</p>
          */
         @NameInMap("TextReportConfig")
         public String textReportConfig;
@@ -870,7 +874,7 @@ public class ListCustomAgentResponseBody extends TeaModel {
          * <p>The web report format.</p>
          * 
          * <strong>example:</strong>
-         * <p>网页报告要求所有数字不使用阿拉伯数字，全部转为中文数字</p>
+         * <p>In the web report, do not use Arabic numerals for any numbers; convert all of them to Chinese numerals</p>
          */
         @NameInMap("WebReportConfig")
         public String webReportConfig;

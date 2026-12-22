@@ -10,9 +10,6 @@ public class AgenticDatabaseObject extends TeaModel {
     @NameInMap("DatabaseUuid")
     public String databaseUuid;
 
-    @NameInMap("DdlSql")
-    public String ddlSql;
-
     @NameInMap("ObjectName")
     public String objectName;
 
@@ -41,14 +38,6 @@ public class AgenticDatabaseObject extends TeaModel {
     }
     public String getDatabaseUuid() {
         return this.databaseUuid;
-    }
-
-    public AgenticDatabaseObject setDdlSql(String ddlSql) {
-        this.ddlSql = ddlSql;
-        return this;
-    }
-    public String getDdlSql() {
-        return this.ddlSql;
     }
 
     public AgenticDatabaseObject setObjectName(String objectName) {

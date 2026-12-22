@@ -38,11 +38,7 @@ public class GetMyAgenticNotificationChannelAuthorizeUrlResponseBody extends Tea
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
-     * <ul>
-     * <li>true: The request is successful.</li>
-     * <li>false: The request fails.</li>
-     * </ul>
+     * <p>Indicates whether the request is successful. Valid values: true: The request is successful. false: The request fails.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -94,7 +90,7 @@ public class GetMyAgenticNotificationChannelAuthorizeUrlResponseBody extends Tea
 
     public static class GetMyAgenticNotificationChannelAuthorizeUrlResponseBodyData extends TeaModel {
         /**
-         * <p>The URL of the Lark OAuth authorization page. After the user opens the URL in a browser and completes the authorization, the system binds the Lark account as the notification identity for the current user, and the channel switch remains unchanged. The state parameter in the URL is valid for 180 seconds and can be used only once.</p>
+         * <p>The URL of the Lark OAuth authorization page. After the user opens the URL in a browser and completes the authorization, the system binds the Lark account as the notification identity of the current user. The channel switch remains unchanged. The state parameter in the URL is valid for 180 seconds and can be used only once.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://open.feishu.cn/open-apis/authen/v1/authorize?app_id=cli_a5f8e2d9c3b1****&redirect_uri=https%3A%2F%2Faig-dms-cn-hangzhou.aliyuncs.com%2Foauth%2Fmobile%2Ffeishu%2Fbind&state=eyJhbGciOiJIUzI1NiJ9">https://open.feishu.cn/open-apis/authen/v1/authorize?app_id=cli_a5f8e2d9c3b1****&amp;redirect_uri=https%3A%2F%2Faig-dms-cn-hangzhou.aliyuncs.com%2Foauth%2Fmobile%2Ffeishu%2Fbind&amp;state=eyJhbGciOiJIUzI1NiJ9</a>****</p>
@@ -103,7 +99,7 @@ public class GetMyAgenticNotificationChannelAuthorizeUrlResponseBody extends Tea
         public String authorizeUrl;
 
         /**
-         * <p>The callback URL after the authorization is completed. You must add this URL to the redirect URL whitelist of the tenant&quot;s Lark application. Otherwise, the authorization fails.</p>
+         * <p>The callback URL after the authorization is completed. Add this URL to the redirect URL whitelist of the Lark application for the tenant. Otherwise, the authorization fails.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://aig-dms-cn-hangzhou.aliyuncs.com/oauth/mobile/feishu/bind">https://aig-dms-cn-hangzhou.aliyuncs.com/oauth/mobile/feishu/bind</a></p>

@@ -48,7 +48,7 @@ public class ListCustomAgentRequest extends TeaModel {
      * <p>The search keyword. Supports fuzzy search by custom agent name and description.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试Agent</p>
+     * <p>Test agent</p>
      */
     @NameInMap("SearchKey")
     public String searchKey;
