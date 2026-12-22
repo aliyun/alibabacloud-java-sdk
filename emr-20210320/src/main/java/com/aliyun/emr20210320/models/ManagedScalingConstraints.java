@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ManagedScalingConstraints extends TeaModel {
     /**
-     * <p>The maximum number of nodes in a node group.</p>
+     * <p>The maximum value.</p>
      * 
      * <strong>example:</strong>
      * <p>2000</p>
@@ -23,7 +23,7 @@ public class ManagedScalingConstraints extends TeaModel {
     public Integer maxOnDemandCapacity;
 
     /**
-     * <p>The minimum number of nodes in a node group.</p>
+     * <p>The minimum value.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

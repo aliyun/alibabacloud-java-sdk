@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class Node extends TeaModel {
     /**
-     * <p>Whether auto-renewal is enabled for the node. Valid values:</p>
+     * <p>Specifies whether auto-renewal is enabled for the node. Valid values:</p>
      * <ul>
-     * <li><p>true: Auto-renewal is enabled.</p>
-     * </li>
-     * <li><p>false: Auto-renewal is disabled.</p>
-     * </li>
+     * <li>true: Auto-renewal is enabled.</li>
+     * <li>false: Auto-renewal is disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class Node extends TeaModel {
     public Integer autoRenewDuration;
 
     /**
-     * <p>The unit of the auto-renewal duration.</p>
+     * <p>The unit of the auto-renewal duration for the node.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -38,7 +36,7 @@ public class Node extends TeaModel {
     public String autoRenewDurationUnit;
 
     /**
-     * <p>The creation time of the node.</p>
+     * <p>The time when the node was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1603728394857</p>
@@ -47,7 +45,7 @@ public class Node extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The expiration time of the node.</p>
+     * <p>The time when the node expires.</p>
      * 
      * <strong>example:</strong>
      * <p>1603728394857</p>
@@ -56,7 +54,7 @@ public class Node extends TeaModel {
     public Long expireTime;
 
     /**
-     * <p>The instance type of the node. This corresponds to an ECS instance type. You can call the ECS <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the available instance types.</p>
+     * <p>The instance type, which corresponds to the ECS instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation of ECS to retrieve available instance types.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g7.xlarge</p>
@@ -65,14 +63,15 @@ public class Node extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The maintenance status of the node. Valid values:</p>
+     * <p>The O&amp;M mode status. Valid values:</p>
      * <ul>
-     * <li><p>ON: The node is in maintenance mode.</p>
-     * </li>
-     * <li><p>OFF: The node is not in maintenance mode.</p>
-     * </li>
+     * <li>ON: The node is in O&amp;M mode.</li>
+     * <li>OFF: The node is not in O&amp;M mode.</li>
      * </ul>
-     * <p>If this parameter is empty, the node is not in maintenance mode.</p>
+     * <p>An empty value indicates that the node is not in O&amp;M mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ON</p>
      */
     @NameInMap("MaintenanceStatus")
     public String maintenanceStatus;
@@ -89,12 +88,9 @@ public class Node extends TeaModel {
     /**
      * <p>The type of the node group. Valid values:</p>
      * <ul>
-     * <li><p>MASTER: A master node group.</p>
-     * </li>
-     * <li><p>CORE: A core node group.</p>
-     * </li>
-     * <li><p>TASK: A task node group.</p>
-     * </li>
+     * <li>MASTER: master node group</li>
+     * <li>CORE: core node group</li>
+     * <li>TASK: task node group</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -122,20 +118,14 @@ public class Node extends TeaModel {
     public String nodeName;
 
     /**
-     * <p>The state of the node. Valid values:</p>
+     * <p>The status of the node. Valid values:</p>
      * <ul>
-     * <li><p>Pending: The node is being created.</p>
-     * </li>
-     * <li><p>Starting: The node is starting up.</p>
-     * </li>
-     * <li><p>Running: The node is operational and running services.</p>
-     * </li>
-     * <li><p>Stopping: The node is shutting down.</p>
-     * </li>
-     * <li><p>Stopped: The node is powered off.</p>
-     * </li>
-     * <li><p>Terminated: The node has been permanently deleted.</p>
-     * </li>
+     * <li>Pending: The node is being created.</li>
+     * <li>Starting: The node is starting.</li>
+     * <li>Running: The node is running.</li>
+     * <li>Stopping: The node is stopping.</li>
+     * <li>Stopped: The node is stopped.</li>
+     * <li>Terminated: The node is terminated.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -145,7 +135,7 @@ public class Node extends TeaModel {
     public String nodeState;
 
     /**
-     * <p>The private IP address of the node.</p>
+     * <p>The private IP address.</p>
      * 
      * <strong>example:</strong>
      * <p><code>10.10.**.**</code></p>
@@ -154,7 +144,7 @@ public class Node extends TeaModel {
     public String privateIp;
 
     /**
-     * <p>The public IP address of the node.</p>
+     * <p>The public IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>42.1.1.**</p>
@@ -163,7 +153,7 @@ public class Node extends TeaModel {
     public String publicIp;
 
     /**
-     * <p>The ID of the zone.</p>
+     * <p>The zone ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing-h</p>

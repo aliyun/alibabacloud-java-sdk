@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListApplicationsRequest extends TeaModel {
     /**
-     * <p>The application names.</p>
+     * <p>The list of application names.</p>
      * 
      * <strong>example:</strong>
-     * <p>c-b933c5aac8fe****</p>
+     * <p>[&quot;HDFS&quot;]</p>
      */
     @NameInMap("ApplicationNames")
     public java.util.List<String> applicationNames;
@@ -24,7 +24,7 @@ public class ListApplicationsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -33,7 +33,7 @@ public class ListApplicationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The page number of the next page returned.</p>
+     * <p>The next token.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

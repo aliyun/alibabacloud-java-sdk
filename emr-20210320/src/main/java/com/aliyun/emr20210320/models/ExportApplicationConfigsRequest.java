@@ -20,16 +20,20 @@ public class ExportApplicationConfigsRequest extends TeaModel {
     @NameInMap("ClusterId")
     public String clusterId;
 
+    /**
+     * <p>The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CLUSTER</p>
+     */
     @NameInMap("ConfigScope")
     public String configScope;
 
     /**
-     * <p>The mode for exporting service configurations. Valid values:</p>
+     * <p>The export mode for service configurations. Valid values:</p>
      * <ul>
-     * <li><p>MODIFICATION</p>
-     * </li>
-     * <li><p>ALL</p>
-     * </li>
+     * <li>MODIFICATION</li>
+     * <li>ALL</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,12 +43,10 @@ public class ExportApplicationConfigsRequest extends TeaModel {
     public String exportMode;
 
     /**
-     * <p>The file format of the exported application configurations. Valid values:</p>
+     * <p>The file format for exporting application configurations. Valid values:</p>
      * <ul>
-     * <li><p>JSON</p>
-     * </li>
-     * <li><p>XML</p>
-     * </li>
+     * <li>JSON</li>
+     * <li>XML</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,9 +55,15 @@ public class ExportApplicationConfigsRequest extends TeaModel {
     @NameInMap("FileFormat")
     public String fileFormat;
 
+    /**
+     * <p>The list of node group IDs.</p>
+     */
     @NameInMap("NodeGroupIds")
     public java.util.List<String> nodeGroupIds;
 
+    /**
+     * <p>The list of node IDs.</p>
+     */
     @NameInMap("NodeIds")
     public java.util.List<String> nodeIds;
 

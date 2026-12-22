@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ApplicationConfig extends TeaModel {
     /**
-     * <p>The name of the application. You can view the application names of each EMR version on the cluster creation page in the EMR console.</p>
+     * <p>The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ApplicationConfig extends TeaModel {
     public String applicationName;
 
     /**
-     * <p>The name of the configuration file.</p>
+     * <p>The configuration file name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ApplicationConfig extends TeaModel {
     public String configFileName;
 
     /**
-     * <p>The key of the configuration item.</p>
+     * <p>The configuration item key.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class ApplicationConfig extends TeaModel {
     public String configItemKey;
 
     /**
-     * <p>The value of the configuration item.</p>
+     * <p>The configuration item value.</p>
      * 
      * <strong>example:</strong>
      * <p>3600s</p>
@@ -44,10 +44,10 @@ public class ApplicationConfig extends TeaModel {
     public String configItemValue;
 
     /**
-     * <p>The level at which you want to apply the configurations. Valid values:</p>
+     * <p>The configuration scope. Valid values:</p>
      * <ul>
-     * <li>CLUSTER</li>
-     * <li>NODE_GROUP</li>
+     * <li>CLUSTER: Cluster level.</li>
+     * <li>NODE_GROUP: Node group level.</li>
      * </ul>
      * <p>Default value: CLUSTER.</p>
      * 
@@ -58,7 +58,7 @@ public class ApplicationConfig extends TeaModel {
     public String configScope;
 
     /**
-     * <p>The node group ID. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP. The NodeGroupId parameter has a higher priority than the NodeGroupName parameter.</p>
+     * <p>The node group ID. This parameter takes effect when ConfigScope is set to NODE_GROUP. The NodeGroupId parameter takes precedence over NodeGroupName.</p>
      * 
      * <strong>example:</strong>
      * <p>ng-869471354ecd****</p>
@@ -67,7 +67,7 @@ public class ApplicationConfig extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The name of the node group. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP and the NodeGroupId parameter is not configured.</p>
+     * <p>The node group name. This parameter takes effect when ConfigScope is set to NODE_GROUP and NodeGroupId is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>core-1</p>

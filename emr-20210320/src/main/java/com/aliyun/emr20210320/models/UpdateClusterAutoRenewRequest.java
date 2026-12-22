@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateClusterAutoRenewRequest extends TeaModel {
     /**
-     * <p>The list of ECS instances for which to enable auto-renewal. This parameter takes effect only when RenewAllInstances is not set to true.</p>
+     * <p>The list of ECS instances for which auto-renewal is configured. This parameter takes effect only when RenewAllInstances is not set to true.</p>
      */
     @NameInMap("AutoRenewInstances")
     public java.util.List<AutoRenewInstance> autoRenewInstances;
@@ -27,8 +27,8 @@ public class UpdateClusterAutoRenewRequest extends TeaModel {
     public Boolean clusterAutoRenew;
 
     /**
-     * <p>The auto-renewal duration for the cluster. This parameter takes effect only when ClusterAutoRenew is set to true.
-     * If ClusterAutoRenewDurationUnit is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36. If ClusterAutoRenewDurationUnit is set to Year, the valid values are 1, 2, and 3.</p>
+     * <p>The auto-renewal duration of the cluster. This parameter takes effect only when ClusterAutoRenew is set to true.
+     * If ClusterAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36. If ClusterAutoRenewDurationUnit is set to Year, valid values are 1, 2, and 3.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -37,11 +37,11 @@ public class UpdateClusterAutoRenewRequest extends TeaModel {
     public Integer clusterAutoRenewDuration;
 
     /**
-     * <p>The unit of the auto-renewal duration. Valid values:</p>
+     * <p>The unit of the auto-renewal duration of the cluster. Valid values:</p>
      * <ul>
-     * <li><p>Month</p>
+     * <li><p>Month: month.</p>
      * </li>
-     * <li><p>Year</p>
+     * <li><p>Year: year.</p>
      * </li>
      * </ul>
      * <p>Default value: Month.</p>
@@ -73,11 +73,11 @@ public class UpdateClusterAutoRenewRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Specifies whether to enable auto-renewal for all ECS instances in the cluster. Valid values:</p>
+     * <p>Indicates whether auto-renewal is enabled for all ECS instances in the cluster. Valid values:</p>
      * <ul>
-     * <li><p>true: Enables auto-renewal for all ECS instances in the cluster. The default auto-renewal duration is one month.</p>
+     * <li><p>true: Enables auto-renewal for all ECS instances in the cluster. The default configurations apply auto-renewal for one month.</p>
      * </li>
-     * <li><p>false: Does not enable auto-renewal for all ECS instances in the cluster. You can specify the ECS instances for which to enable auto-renewal in the AutoRenewInstances parameter.</p>
+     * <li><p>false: Does not enable auto-renewal for all ECS instances in the cluster. You can specify the ECS instances for which you want to enable auto-renewal in AutoRenewInstances.</p>
      * </li>
      * </ul>
      * <p>Default value: false.</p>

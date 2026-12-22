@@ -15,7 +15,7 @@ public class ListUsersRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The maximum number of entries to return.</p>
+     * <p>The maximum number of records to return per request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -24,7 +24,7 @@ public class ListUsersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+     * <p>The token that indicates the starting position for reading.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -52,7 +52,7 @@ public class ListUsersRequest extends TeaModel {
     public String userName;
 
     /**
-     * <p>The usernames. Number of elements in the array: 0 to 20.</p>
+     * <p>The list of usernames. Valid values for N: 0 to 20.</p>
      */
     @NameInMap("UserNames")
     public java.util.List<String> userNames;

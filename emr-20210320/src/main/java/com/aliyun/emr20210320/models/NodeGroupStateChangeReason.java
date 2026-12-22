@@ -5,30 +5,19 @@ import com.aliyun.tea.*;
 
 public class NodeGroupStateChangeReason extends TeaModel {
     /**
-     * <p>The status code for the state change. Valid values include:</p>
+     * <p>The status code. Valid values:</p>
      * <ul>
-     * <li><p><code>UserRequest</code>: A user request triggered the change.</p>
-     * </li>
-     * <li><p><code>OutOfStock</code>: The requested ECS instance type is out of stock.</p>
-     * </li>
-     * <li><p><code>NotAuthorized</code>: The request lacks the required permissions.</p>
-     * </li>
-     * <li><p><code>QuotaExceeded</code>: The request exceeds the resource quota.</p>
-     * </li>
-     * <li><p><code>OperationDenied</code>: The system denied the operation.</p>
-     * </li>
-     * <li><p><code>AccountException</code>: An account exception occurred.</p>
-     * </li>
-     * <li><p><code>NodeFailure</code>: An ECS node failed.</p>
-     * </li>
-     * <li><p><code>BootstrapFailure</code>: The bootstrap process failed.</p>
-     * </li>
-     * <li><p><code>ValidationFail</code>: The request parameters failed validation.</p>
-     * </li>
-     * <li><p><code>ServiceFailure</code>: A dependent service failed.</p>
-     * </li>
-     * <li><p><code>InternalError</code>: An unexpected internal error occurred.</p>
-     * </li>
+     * <li>UserRequest: The change is triggered by a user request.</li>
+     * <li>OutOfStock: The requested ECS instance type is out of stock.</li>
+     * <li>NotAuthorized: You are not authorized.</li>
+     * <li>QuotaExceeded: The quota is exceeded.</li>
+     * <li>OperationDenied: The operation is denied.</li>
+     * <li>AccountException: An account exception occurred.</li>
+     * <li>NodeFailure: An ECS node failure occurred.</li>
+     * <li>BootstrapFailure: The bootstrap failed.</li>
+     * <li>ValidationFail: Business logic validation failed.</li>
+     * <li>ServiceFailure: A dependent service failed.</li>
+     * <li>InternalError: An internal error occurred.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +27,7 @@ public class NodeGroupStateChangeReason extends TeaModel {
     public String code;
 
     /**
-     * <p>A human-readable message that provides details about the state change.</p>
+     * <p>The detailed description of the status change.</p>
      * 
      * <strong>example:</strong>
      * <p>The instance type is required.</p>

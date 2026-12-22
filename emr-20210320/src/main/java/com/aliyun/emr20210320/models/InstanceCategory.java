@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InstanceCategory extends TeaModel {
     /**
-     * <p>默认值。</p>
+     * <p>The default value.</p>
      * 
      * <strong>example:</strong>
      * <p>CLUSTER</p>
@@ -14,15 +14,19 @@ public class InstanceCategory extends TeaModel {
     public String defaultValue;
 
     /**
+     * <p>The list of applicable instance families.</p>
+     * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;BIG_DATA&quot;]</p>
      */
     @NameInMap("Keys")
     public java.util.List<String> keys;
 
     /**
+     * <p>The list of deployment set strategies available for these instance families.</p>
+     * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;CLUSTER&quot;]</p>
      */
     @NameInMap("Values")
     public java.util.List<String> values;

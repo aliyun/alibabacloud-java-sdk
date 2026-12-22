@@ -4,87 +4,156 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class DRPlanConfiguration extends TeaModel {
+    /**
+     * <p>The application configuration items.</p>
+     */
     @NameInMap("ApplicationConfigs")
     public java.util.List<ApplicationConfig> applicationConfigs;
 
     /**
+     * <p>The list of cluster applications.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Applications")
     public java.util.List<Application> applications;
 
+    /**
+     * <p>The list of bootstrap scripts.</p>
+     */
     @NameInMap("BootstrapScripts")
     public java.util.List<Script> bootstrapScripts;
 
     /**
+     * <p>The name of the disaster recovery cluster.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dr-cluster-1</p>
      */
     @NameInMap("ClusterName")
     public String clusterName;
 
     /**
+     * <p>The cluster type.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DATALAKE</p>
      */
     @NameInMap("ClusterType")
     public String clusterType;
 
+    /**
+     * <p>Specifies whether to enable deletion protection for the cluster.</p>
+     */
     @NameInMap("DeletionProtection")
     public Boolean deletionProtection;
 
+    /**
+     * <p>The deployment mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NORMAL</p>
+     */
     @NameInMap("DeployMode")
     public String deployMode;
 
+    /**
+     * <p>The cluster description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Big data ETL cluster</p>
+     */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The log collection switch policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;open&quot;:[&quot;all&quot;],&quot;close&quot;:[]}</p>
+     */
     @NameInMap("LogCollectStrategy")
     public String logCollectStrategy;
 
+    /**
+     * <p>The managed elastic scaling policy configuration.</p>
+     */
     @NameInMap("ManagedScalingPolicy")
     public ManagedScalingPolicy managedScalingPolicy;
 
     /**
+     * <p>The node attributes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("NodeAttributes")
     public NodeAttributes nodeAttributes;
 
     /**
+     * <p>The node group configurations.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("NodeGroups")
     public java.util.List<NodeGroupConfig> nodeGroups;
 
     /**
+     * <p>The billing method.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PayAsYouGo</p>
      */
     @NameInMap("PaymentType")
     public String paymentType;
 
     /**
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
     /**
+     * <p>The EMR release version.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>EMR-5.19.0</p>
      */
     @NameInMap("ReleaseVersion")
     public String releaseVersion;
 
+    /**
+     * <p>The ID of the enterprise resource group to which the cluster belongs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-acfmzabjyop****</p>
+     */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
     /**
+     * <p>The Kerberos security pattern.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NORMAL</p>
      */
     @NameInMap("SecurityMode")
     public String securityMode;
 
+    /**
+     * <p>The subscription configuration, which takes effect when PaymentType is set to Subscription.</p>
+     */
     @NameInMap("SubscriptionConfig")
     public SubscriptionConfig subscriptionConfig;
 
+    /**
+     * <p>The list of tags.</p>
+     */
     @NameInMap("Tags")
     public java.util.List<Tags> tags;
 
@@ -246,6 +315,9 @@ public class DRPlanConfiguration extends TeaModel {
     }
 
     public static class ManagedScalingPolicy extends TeaModel {
+        /**
+         * <p>The minimum and maximum node count constraints for the managed scaling policy.</p>
+         */
         @NameInMap("Constraints")
         public ManagedScalingConstraints constraints;
 
@@ -266,7 +338,7 @@ public class DRPlanConfiguration extends TeaModel {
 
     public static class Tags extends TeaModel {
         /**
-         * <p>The tag key. This parameter is required. The key can be up to 128 characters in length and cannot be an empty string. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -276,7 +348,7 @@ public class DRPlanConfiguration extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. This parameter is optional. The value can be up to 128 characters in length and can be an empty string. It cannot start with <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value. This parameter is optional and can be an empty string. It can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>IT</p>

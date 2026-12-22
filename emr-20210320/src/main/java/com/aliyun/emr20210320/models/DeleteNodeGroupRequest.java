@@ -18,7 +18,7 @@ public class DeleteNodeGroupRequest extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>机器组不再需要</p>
+     * <p>The node group is no longer needed</p>
      */
     @NameInMap("Description")
     public String description;
@@ -34,7 +34,7 @@ public class DeleteNodeGroupRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The region ID. You can call <a href="url">ListRegions</a> to query available regions.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

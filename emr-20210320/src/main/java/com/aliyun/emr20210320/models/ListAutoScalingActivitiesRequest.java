@@ -15,7 +15,7 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The end timestamp for querying the creation time of scaling activities. The unit is milliseconds.</p>
+     * <p>The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1639718634819</p>
@@ -24,16 +24,16 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The billing method of the instance. Valid values:</p>
+     * <p>The billing types of the instances. Valid values:</p>
      * <ul>
-     * <li><p>ONDEMAND: Pay-as-you-go instance.</p>
-     * </li>
-     * <li><p>SPOT: Spot instance.The default value is null, which means all billing methods are selected.Example: [&quot;ONDEMAND&quot;, &quot;SPOT&quot;]</p>
-     * </li>
+     * <li>ONDEMAND: Pay-as-you-go instance.</li>
+     * <li>SPOT: Spot instance.
+     * Default value: null, which indicates all types.
+     * Example: [&quot;ONDEMAND&quot;, &quot;SPOT&quot;]</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>ONDEMAND</p>
+     * <p>[&quot;ONDEMAND&quot;]</p>
      */
     @NameInMap("InstanceChargeTypes")
     public java.util.List<String> instanceChargeTypes;
@@ -48,7 +48,7 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that marks the position from which the query starts.</p>
+     * <p>The token that specifies the starting position for the query.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -76,7 +76,7 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The status of the scaling activity. The number of elements in the array can range from 1 to 20.</p>
+     * <p>The states of the scaling activities. The number of array elements N ranges from 1 to 20.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;REJECTED&quot;,&quot;SUCCESSFUL&quot;]</p>
@@ -87,10 +87,8 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     /**
      * <p>The type of the scaling activity. Valid values:</p>
      * <ul>
-     * <li><p>SCALE_OUT: Scale-out.</p>
-     * </li>
-     * <li><p>SCALE_IN: Scale-in.</p>
-     * </li>
+     * <li>SCALE_OUT: Scale-out.</li>
+     * <li>SCALE_IN: Scale-in.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,6 +98,8 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     public String scalingActivityType;
 
     /**
+     * <p>The elastic policy type.</p>
+     * 
      * <strong>example:</strong>
      * <p>MANAGED</p>
      */
@@ -116,7 +116,7 @@ public class ListAutoScalingActivitiesRequest extends TeaModel {
     public String scalingRuleName;
 
     /**
-     * <p>The start timestamp for querying the creation time of scaling activities. The unit is milliseconds.</p>
+     * <p>The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1639714634819</p>

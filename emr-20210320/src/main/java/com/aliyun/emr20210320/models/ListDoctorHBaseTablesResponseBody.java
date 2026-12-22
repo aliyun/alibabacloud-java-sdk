@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDoctorHBaseTablesResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public java.util.List<Data> data;
 
     /**
-     * <p>The maximum number of entries returned.</p>
+     * <p>The maximum number of records returned for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The page number of the next page returned.</p>
+     * <p>The position of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -29,7 +29,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -38,7 +38,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of records that meet the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,43 +93,43 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
 
     public static class Analysis extends TeaModel {
         /**
-         * <p>The regions that have read hotspot issues.</p>
+         * <p>The list of read hotspot regions.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
          */
         @NameInMap("ReadRequestHotspotRegionList")
         public java.util.List<String> readRequestHotspotRegionList;
 
         /**
-         * <p>The description of read imbalance.</p>
+         * <p>The description of the read request imbalance.</p>
          * 
          * <strong>example:</strong>
-         * <p>ead request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</p>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</li></ul>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</p></p>
+         * <p>Read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
          */
         @NameInMap("ReadRequestUnbalanceSuggestion")
         public String readRequestUnbalanceSuggestion;
 
         /**
-         * <p>The regions that have read/write hotspot issues.</p>
+         * <p>The list of read and write hotspot regions.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
          */
         @NameInMap("RequestHotspotRegionList")
         public java.util.List<String> requestHotspotRegionList;
 
         /**
-         * <p>The description of read/write imbalance.</p>
+         * <p>The description of the read and write request imbalance.</p>
          * 
          * <strong>example:</strong>
-         * <p>ead request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</p>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</li></ul>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</p></p>
+         * <p>Read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
          */
         @NameInMap("RequestUnbalanceSuggestion")
         public String requestUnbalanceSuggestion;
 
         /**
-         * <p>The score of the table.</p>
+         * <p>The table score.</p>
          * 
          * <strong>example:</strong>
          * <p>67</p>
@@ -138,19 +138,19 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public Integer tableScore;
 
         /**
-         * <p>The regions that have write hotspot issues.</p>
+         * <p>The list of write hotspot regions.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
          */
         @NameInMap("WriteRequestHotspotRegionList")
         public java.util.List<String> writeRequestHotspotRegionList;
 
         /**
-         * <p>The description of write imbalance.</p>
+         * <p>The description of the write request imbalance.</p>
          * 
          * <strong>example:</strong>
-         * <p>write request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均写请求数量为786142，以下分区存在写请求热点访问：</p>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 写请求数量： 1588305</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 写请求数量： 1556984</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 写请求数量： 1548764</li></ul>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</p></p>
+         * <p>Write request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of write requests per partition is 786142. The following partitions have write request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of write requests: 1588305</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of write requests: 1556984</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of write requests: 1548764</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
          */
         @NameInMap("WriteRequestUnbalanceSuggestion")
         public String writeRequestUnbalanceSuggestion;
@@ -1761,7 +1761,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
          * <p>The unit of the metric.</p>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;&quot;</p>
+         * <p>&quot;&quot;</p>
          */
         @NameInMap("Unit")
         public String unit;
@@ -1968,7 +1968,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
 
     public static class WriteRequestBalance extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The balance of distributing write requests</p>
@@ -2044,13 +2044,13 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
 
     public static class Metrics extends TeaModel {
         /**
-         * <p>The number of days during which the table was not accessed.</p>
+         * <p>The number of days the table has not been accessed.</p>
          */
         @NameInMap("ColdAccessDay")
         public ColdAccessDay coldAccessDay;
 
         /**
-         * <p>The number of consecutive days without access to data before the data is considered as very cold data.</p>
+         * <p>The configured number of access days for cold data.</p>
          */
         @NameInMap("ColdConfigDay")
         public ColdConfigDay coldConfigDay;
@@ -2062,37 +2062,37 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public ColdDataSize coldDataSize;
 
         /**
-         * <p>The total number of read requests for the table in a day.</p>
+         * <p>The total number of daily read requests for the table.</p>
          */
         @NameInMap("DailyReadRequest")
         public DailyReadRequest dailyReadRequest;
 
         /**
-         * <p>The daily increment ratio of the number of read requests in a day.</p>
+         * <p>The daily growth ratio of the daily read request count.</p>
          */
         @NameInMap("DailyReadRequestDayGrowthRatio")
         public DailyReadRequestDayGrowthRatio dailyReadRequestDayGrowthRatio;
 
         /**
-         * <p>The total number of write requests for the table in a day.</p>
+         * <p>The total number of daily write requests for the table.</p>
          */
         @NameInMap("DailyWriteRequest")
         public DailyWriteRequest dailyWriteRequest;
 
         /**
-         * <p>The daily increment ratio of the number of write requests in a day.</p>
+         * <p>The daily growth ratio of the daily write request count.</p>
          */
         @NameInMap("DailyWriteRequestDayGrowthRatio")
         public DailyWriteRequestDayGrowthRatio dailyWriteRequestDayGrowthRatio;
 
         /**
-         * <p>The number of consecutive days without access to data before the data was considered as very cold data.</p>
+         * <p>The configured number of access days for frozen data.</p>
          */
         @NameInMap("FreezeConfigDay")
         public FreezeConfigDay freezeConfigDay;
 
         /**
-         * <p>The size of very cold data.</p>
+         * <p>The size of frozen data.</p>
          */
         @NameInMap("FreezeDataSize")
         public FreezeDataSize freezeDataSize;
@@ -2104,19 +2104,19 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public HotDataSize hotDataSize;
 
         /**
-         * <p>The localization rate.</p>
+         * <p>The locality rate.</p>
          */
         @NameInMap("Locality")
         public Locality locality;
 
         /**
-         * <p>The read balancing degree.</p>
+         * <p>The read request balance.</p>
          */
         @NameInMap("ReadRequestBalance")
         public ReadRequestBalance readRequestBalance;
 
         /**
-         * <p>The balancing degree.</p>
+         * <p>The region balance.</p>
          */
         @NameInMap("RegionBalance")
         public RegionBalance regionBalance;
@@ -2128,7 +2128,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public RegionCount regionCount;
 
         /**
-         * <p>The daily increment ratio of the number of regions.</p>
+         * <p>The daily growth ratio of the region count.</p>
          */
         @NameInMap("RegionCountDayGrowthRatio")
         public RegionCountDayGrowthRatio regionCountDayGrowthRatio;
@@ -2140,19 +2140,19 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public RegionServerCount regionServerCount;
 
         /**
-         * <p>The request balancing degree.</p>
+         * <p>The request balance.</p>
          */
         @NameInMap("RequestBalance")
         public RequestBalance requestBalance;
 
         /**
-         * <p>The number of StoreFiles.</p>
+         * <p>The number of store files.</p>
          */
         @NameInMap("StoreFileCount")
         public StoreFileCount storeFileCount;
 
         /**
-         * <p>The daily increment ratio of the number of StoreFiles.</p>
+         * <p>The daily growth ratio of the store file count.</p>
          */
         @NameInMap("StoreFileCountDayGrowthRatio")
         public StoreFileCountDayGrowthRatio storeFileCountDayGrowthRatio;
@@ -2164,13 +2164,13 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public TableSize tableSize;
 
         /**
-         * <p>The daily increment ratio of the table size.</p>
+         * <p>The daily growth ratio of the table size.</p>
          */
         @NameInMap("TableSizeDayGrowthRatio")
         public TableSizeDayGrowthRatio tableSizeDayGrowthRatio;
 
         /**
-         * <p>The number of consecutive days without access to data before the data is considered as cold data.</p>
+         * <p>The configured number of access days for warm data.</p>
          */
         @NameInMap("WarmConfigDay")
         public WarmConfigDay warmConfigDay;
@@ -2182,7 +2182,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
         public WarmDataSize warmDataSize;
 
         /**
-         * <p>The write balancing degree.</p>
+         * <p>The write request balance.</p>
          */
         @NameInMap("WriteRequestBalance")
         public WriteRequestBalance writeRequestBalance;
@@ -2388,7 +2388,7 @@ public class ListDoctorHBaseTablesResponseBody extends TeaModel {
 
     public static class Data extends TeaModel {
         /**
-         * <p>The diagnosis result.</p>
+         * <p>The diagnostic result.</p>
          */
         @NameInMap("Analysis")
         public Analysis analysis;

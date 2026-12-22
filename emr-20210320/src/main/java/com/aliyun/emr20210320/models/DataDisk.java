@@ -5,16 +5,12 @@ import com.aliyun.tea.*;
 
 public class DataDisk extends TeaModel {
     /**
-     * <p>The disk type. Valid values:</p>
+     * <p>The disk category. Valid values:</p>
      * <ul>
-     * <li><p><code>cloud_efficiency</code>: Ultra Disk.</p>
-     * </li>
-     * <li><p><code>cloud_ssd</code>: Standard SSD.</p>
-     * </li>
-     * <li><p><code>cloud_essd</code>: ESSD.</p>
-     * </li>
-     * <li><p><code>cloud</code>: Basic Disk.</p>
-     * </li>
+     * <li>cloud_efficiency: ultra disk.</li>
+     * <li>cloud_ssd: standard SSD.</li>
+     * <li>cloud_essd: ESSD.</li>
+     * <li>cloud: basic disk.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -25,7 +21,7 @@ public class DataDisk extends TeaModel {
     public String category;
 
     /**
-     * <p>The number of data disks.</p>
+     * <p>The number of disks.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -34,16 +30,12 @@ public class DataDisk extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The performance level of an ESSD. This parameter applies only when the <code>Category</code> parameter is set to <code>cloud_essd</code>. Valid values:</p>
+     * <p>The Settings for the performance level (PL) of the ESSD when it is used as a data cloud disk. Unlike a standard SSD, an ESSD allows you to specify different performance levels. Valid values:</p>
      * <ul>
-     * <li><p>PL0: A maximum of 10,000 random read/write IOPS per disk.</p>
-     * </li>
-     * <li><p>PL1: A maximum of 50,000 random read/write IOPS per disk.</p>
-     * </li>
-     * <li><p>PL2: A maximum of 100,000 random read/write IOPS per disk.</p>
-     * </li>
-     * <li><p>PL3: A maximum of 1,000,000 random read/write IOPS per disk.</p>
-     * </li>
+     * <li>PL0: Up to 10,000 random read/write IOPS per disk.</li>
+     * <li>PL1: Up to 50,000 random read/write IOPS per disk.</li>
+     * <li>PL2: Up to 100,000 random read/write IOPS per disk.</li>
+     * <li>PL3: Up to 1,000,000 random read/write IOPS per disk.</li>
      * </ul>
      * <p>Default value: PL1.</p>
      * 
@@ -54,7 +46,7 @@ public class DataDisk extends TeaModel {
     public String performanceLevel;
 
     /**
-     * <p>The size of each data disk, in GB.</p>
+     * <p>The disk size, in GB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

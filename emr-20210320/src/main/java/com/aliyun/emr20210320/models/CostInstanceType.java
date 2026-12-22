@@ -5,19 +5,22 @@ import com.aliyun.tea.*;
 
 public class CostInstanceType extends TeaModel {
     /**
-     * <p>CPU核数。</p>
+     * <p>The number of CPU cores.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>16</p>
      */
     @NameInMap("Cpu")
     public Integer cpu;
 
     /**
-     * <p>数据盘列表。</p>
+     * <p>The list of data cloud disks.</p>
      */
     @NameInMap("DataDisks")
     public java.util.List<DataDisk> dataDisks;
 
     /**
-     * <p>实例类型列表。</p>
+     * <p>The list of instance types.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;ecs.g6.4xlarge&quot;]</p>
@@ -26,13 +29,16 @@ public class CostInstanceType extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>内存大小。</p>
+     * <p>The memory size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>64</p>
      */
     @NameInMap("Memory")
     public Integer memory;
 
     /**
-     * <p>系统盘信息。</p>
+     * <p>The system cloud disk information.</p>
      */
     @NameInMap("SystemDisk")
     public SystemDisk systemDisk;

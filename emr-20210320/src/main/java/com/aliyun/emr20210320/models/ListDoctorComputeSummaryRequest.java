@@ -15,22 +15,22 @@ public class ListDoctorComputeSummaryRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The resource types, which are used to filter query results. Valid values:</p>
+     * <p>The type of resource to filter. Valid values:</p>
      * <ul>
-     * <li>engine: filters results by engine.</li>
-     * <li>queue: filters results by queue.</li>
-     * <li>cluster: displays the results at the cluster level.</li>
+     * <li>engine: Filters results by engine type.</li>
+     * <li>queue: Filters results by queue.</li>
+     * <li>cluster: Displays results for the entire cluster.</li>
      * </ul>
-     * <p>If you do not specify this parameter, the information at the cluster level is displayed by default. Currently, only one resource type is supported. If you specify multiple resource types, the first resource type is used by default.</p>
+     * <p>If you do not specify this parameter, the information about the entire cluster is displayed by default. Only a single resource type is supported. If you specify multiple resource types, only the first one takes effect.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;queue&quot;]</p>
      */
     @NameInMap("ComponentTypes")
     public java.util.List<String> componentTypes;
 
     /**
-     * <p>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</p>
+     * <p>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class ListDoctorComputeSummaryRequest extends TeaModel {
     public String dateTime;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -49,7 +49,7 @@ public class ListDoctorComputeSummaryRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+     * <p>The token that indicates the position from which to start reading.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -58,22 +58,22 @@ public class ListDoctorComputeSummaryRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The basis on which you want to sort the query results. Valid values:</p>
+     * <p>The sort field. Valid values:</p>
      * <ol>
-     * <li>vcoreSeconds: the total CPU consumption over time in seconds.</li>
-     * <li>memSeconds: the total memory consumption over time in seconds.</li>
-     * <li>vcoreUtilization: the average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.</li>
-     * <li>memUtilization: the average memory usage.</li>
-     * <li>vcoreSecondsDayGrowthRatio: the day-to-day growth rate of the total CPU consumption over time in seconds.</li>
-     * <li>memSecondsDayGrowthRatio: the day-to-day growth rate of the total memory consumption over time in seconds.</li>
-     * <li>readSize: the total amount of data read from the file system.</li>
-     * <li>writeSize: the total amount of data written to the file system.</li>
-     * <li>healthyJobCount: the total number of healthy jobs.</li>
-     * <li>subHealthyJobCount: the total number of sub-healthy jobs.</li>
-     * <li>unhealthyJobCount: the total number of unhealthy jobs.</li>
-     * <li>needAttentionJobCount: the total number of jobs that require attention.</li>
-     * <li>score: the score for jobs.</li>
-     * <li>scoreDayGrowthRatio: the day-to-day growth rate of the score for jobs.</li>
+     * <li>vcoreSeconds: The total CPU usage of the resource.</li>
+     * <li>memSeconds: The total memory usage of the resource.</li>
+     * <li>vcoreUtilization: The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.</li>
+     * <li>memUtilization: The average memory utilization of the resource.</li>
+     * <li>vcoreSecondsDayGrowthRatio: The day-over-day growth ratio of the total CPU usage of the resource.</li>
+     * <li>memSecondsDayGrowthRatio: The day-over-day growth ratio of the total memory usage of the resource.</li>
+     * <li>readSize: The total amount of data read from the file system by the resource.</li>
+     * <li>writeSize: The total amount of data written to the file system by the resource.</li>
+     * <li>healthyJobCount: The total number of healthy jobs.</li>
+     * <li>subHealthyJobCount: The total number of sub-healthy jobs.</li>
+     * <li>unhealthyJobCount: The total number of unhealthy jobs.</li>
+     * <li>needAttentionJobCount: The total number of jobs that require attention.</li>
+     * <li>score: The resource job score.</li>
+     * <li>scoreDayGrowthRatio: The day-over-day growth ratio of the resource job score.</li>
      * </ol>
      * 
      * <strong>example:</strong>
@@ -83,10 +83,12 @@ public class ListDoctorComputeSummaryRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The order in which you want to sort the query results. Valid values:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>ASC: in ascending order.</li>
-     * <li>DESC: in descending order.</li>
+     * <li><p>ASC: ascending order</p>
+     * </li>
+     * <li><p>DESC: descending order</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

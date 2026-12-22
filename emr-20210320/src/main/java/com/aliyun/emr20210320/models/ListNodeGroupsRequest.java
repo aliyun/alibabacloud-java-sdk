@@ -24,7 +24,7 @@ public class ListNodeGroupsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that marks the start of the query. Leave this parameter empty to start from the beginning.</p>
+     * <p>The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -33,25 +33,25 @@ public class ListNodeGroupsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>A list of node group IDs. The number of array elements N can range from 1 to 100.</p>
+     * <p>The IDs of the node groups. The number of array elements N ranges from 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>c-b933c5aac8fe****</p>
+     * <p>[&quot;ng-869471354ecd****&quot;]</p>
      */
     @NameInMap("NodeGroupIds")
     public java.util.List<String> nodeGroupIds;
 
     /**
-     * <p>A list of node group names. The number of array elements N can range from 1 to 100.</p>
+     * <p>The names of the node groups. The number of array elements N ranges from 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
+     * <p>[&quot;core-1&quot;]</p>
      */
     @NameInMap("NodeGroupNames")
     public java.util.List<String> nodeGroupNames;
 
     /**
-     * <p>The state of the node group. The number of array elements N can range from 1 to 100.</p>
+     * <p>The states of the node groups. The number of array elements N ranges from 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;CORE&quot;]</p>
@@ -60,10 +60,10 @@ public class ListNodeGroupsRequest extends TeaModel {
     public java.util.List<String> nodeGroupStates;
 
     /**
-     * <p>A list of node group types. The number of array elements N can range from 1 to 100.</p>
+     * <p>The types of the node groups. The number of array elements N ranges from 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>20</p>
+     * <p>[&quot;CORE&quot;]</p>
      */
     @NameInMap("NodeGroupTypes")
     public java.util.List<String> nodeGroupTypes;
@@ -78,6 +78,12 @@ public class ListNodeGroupsRequest extends TeaModel {
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The zone ID used to filter node groups.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-beijing-h</p>
+     */
     @NameInMap("ZoneId")
     public String zoneId;
 

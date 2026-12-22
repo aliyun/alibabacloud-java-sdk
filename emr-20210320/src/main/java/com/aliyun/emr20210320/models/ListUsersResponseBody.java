@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListUsersResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the user is an admin user. Valid values:</p>
+     * <p>Indicates whether the user is an administrator. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true</li>
+     * <li>false</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,7 +19,7 @@ public class ListUsersResponseBody extends TeaModel {
     public Boolean isAdmin;
 
     /**
-     * <p>The maximum number of entries returned.</p>
+     * <p>The maximum number of records returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -30,7 +28,7 @@ public class ListUsersResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token. It can be used in the next request to retrieve a new page of results.</p>
+     * <p>The token that indicates the position of the read data.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -48,7 +46,7 @@ public class ListUsersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of records that meet the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -57,7 +55,7 @@ public class ListUsersResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p>The users.</p>
+     * <p>The list of users.</p>
      */
     @NameInMap("Users")
     public java.util.List<Users> users;
@@ -118,7 +116,7 @@ public class ListUsersResponseBody extends TeaModel {
 
     public static class Users extends TeaModel {
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1509338726362</p>
@@ -127,7 +125,7 @@ public class ListUsersResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The remarks.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>Add test user</p>
@@ -136,7 +134,7 @@ public class ListUsersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The Base64-encoded content of the keytab file.</p>
+         * <p>The Base64-encoded keytab content.</p>
          * 
          * <strong>example:</strong>
          * <p>DBEDASDF==</p>
@@ -145,7 +143,7 @@ public class ListUsersResponseBody extends TeaModel {
         public String keytabHex;
 
         /**
-         * <p>The Lightweight Directory Access Protocol (LDAP) link.</p>
+         * <p>The LDAP URL.</p>
          * 
          * <strong>example:</strong>
          * <p>ldap://master-1-1.c-c6ce2d16d118****.cn-hangzhou.emr.aliyuncs.com:10389</p>

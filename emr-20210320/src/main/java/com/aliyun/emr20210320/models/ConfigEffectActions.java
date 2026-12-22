@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConfigEffectActions extends TeaModel {
     /**
-     * <p>配置生效动作。</p>
+     * <p>The configuration effective action.</p>
      * 
      * <strong>example:</strong>
      * <p>restart</p>
@@ -14,10 +14,10 @@ public class ConfigEffectActions extends TeaModel {
     public String configEffectAction;
 
     /**
-     * <p>配置生效配置文件。</p>
+     * <p>The effective configuration files.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;hdfs-site.xml&quot;]</p>
      */
     @NameInMap("ConfigFiles")
     public java.util.List<String> configFiles;

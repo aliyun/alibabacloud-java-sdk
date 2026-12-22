@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNodeGroupRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetNodeGroupRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The ID of the node group.</p>
+     * <p>The node group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetNodeGroupRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The ID of the region in which the cluster resides.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

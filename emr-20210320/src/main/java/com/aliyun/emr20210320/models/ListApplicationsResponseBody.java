@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListApplicationsResponseBody extends TeaModel {
     /**
-     * <p>The applications.</p>
+     * <p>The list of applications.</p>
      */
     @NameInMap("Applications")
     public java.util.List<Applications> applications;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -20,7 +20,7 @@ public class ListApplicationsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The page number of the next page returned.</p>
+     * <p>The next token.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -38,7 +38,7 @@ public class ListApplicationsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The maximum number of results to return.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -93,7 +93,7 @@ public class ListApplicationsResponseBody extends TeaModel {
 
     public static class Applications extends TeaModel {
         /**
-         * <p>The application name.</p>
+         * <p>The name of the application.</p>
          * 
          * <strong>example:</strong>
          * <p>HDFS</p>
@@ -102,12 +102,12 @@ public class ListApplicationsResponseBody extends TeaModel {
         public String applicationName;
 
         /**
-         * <p>The status of the applications. Valid values:</p>
+         * <p>The aggregation operation status of component instances. Valid values:</p>
          * <ul>
-         * <li>STOPPED: At least one application is in the Stopped state.</li>
-         * <li>RUNNING: All applications are in the Running state.</li>
+         * <li>STOPPED: At least one component instance is in the STOPPED state. </li>
+         * <li>RUNNING: All component instances are in the RUNNING state.</li>
          * </ul>
-         * <p>This parameter is returned only for DataLake, OLAP, Dataflow, DataServing, and custom clusters. For other types of clusters, no value is returned for this parameter.</p>
+         * <p>This parameter is valid only for DATALAKE, OLAP, DATAFLOW, DATASERVING, and CUSTOM clusters. For other cluster types, an empty value is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -126,7 +126,7 @@ public class ListApplicationsResponseBody extends TeaModel {
         public String applicationVersion;
 
         /**
-         * <p>The community edition.</p>
+         * <p>The community version.</p>
          * 
          * <strong>example:</strong>
          * <p>2.8.5</p>

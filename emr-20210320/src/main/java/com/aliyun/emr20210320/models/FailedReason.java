@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FailedReason extends TeaModel {
     /**
-     * <p>错误码。</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>MissingParameter.InstanceType</p>
@@ -14,7 +14,7 @@ public class FailedReason extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>错误信息。</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The instance type is required.</p>
@@ -23,7 +23,7 @@ public class FailedReason extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>请求ID。</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944abcd</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Promotion extends TeaModel {
     /**
-     * <p>产品码。</p>
+     * <p>The product code.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs</p>
@@ -14,25 +14,25 @@ public class Promotion extends TeaModel {
     public String productCode;
 
     /**
-     * <p>优惠券描述。</p>
+     * <p>The coupon description.</p>
      * 
      * <strong>example:</strong>
-     * <p>5元优惠券（有效期至23年8月11日）</p>
+     * <p>5 CNY coupon (valid until August 11, 2023)</p>
      */
     @NameInMap("PromotionDesc")
     public String promotionDesc;
 
     /**
-     * <p>优惠券名称。</p>
+     * <p>The coupon name.</p>
      * 
      * <strong>example:</strong>
-     * <p>5元优惠券</p>
+     * <p>5 CNY coupon</p>
      */
     @NameInMap("PromotionName")
     public String promotionName;
 
     /**
-     * <p>优惠券码。</p>
+     * <p>The coupon code.</p>
      * 
      * <strong>example:</strong>
      * <p>youhui_quan</p>
@@ -41,7 +41,7 @@ public class Promotion extends TeaModel {
     public String promotionOptionCode;
 
     /**
-     * <p>优惠券号。</p>
+     * <p>The coupon number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

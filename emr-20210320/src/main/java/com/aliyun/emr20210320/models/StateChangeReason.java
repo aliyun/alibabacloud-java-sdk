@@ -5,14 +5,11 @@ import com.aliyun.tea.*;
 
 public class StateChangeReason extends TeaModel {
     /**
-     * <p>The status code. Possible values:</p>
+     * <p>The status code. Valid values:</p>
      * <ul>
-     * <li><p>UserRequest: The state change was initiated by the user.</p>
-     * </li>
-     * <li><p>QuotaExceeded: A service or resource quota was exceeded.</p>
-     * </li>
-     * <li><p>InternalError: An internal error occurred.</p>
-     * </li>
+     * <li>UserRequest: user request</li>
+     * <li>QuotaExceeded: quota exceeded</li>
+     * <li>InternalError: internal error</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,7 +19,7 @@ public class StateChangeReason extends TeaModel {
     public String code;
 
     /**
-     * <p>A message providing additional details about the status code.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>The instance type is required.</p>

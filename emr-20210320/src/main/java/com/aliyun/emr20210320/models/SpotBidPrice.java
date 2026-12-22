@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SpotBidPrice extends TeaModel {
     /**
-     * <p>The maximum hourly bid price for the instance, with up to three decimal places. This parameter applies only when <code>SpotStrategy</code> is set to <code>SpotWithPriceLimit</code>.</p>
+     * <p>The maximum hourly bid price for the instance. The value supports up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.</p>
      * 
      * <strong>example:</strong>
      * <p>1000.0</p>

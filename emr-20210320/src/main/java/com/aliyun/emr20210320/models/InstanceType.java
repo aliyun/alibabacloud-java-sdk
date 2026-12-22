@@ -7,10 +7,8 @@ public class InstanceType extends TeaModel {
     /**
      * <p>The CPU architecture. Valid values:</p>
      * <ul>
-     * <li><p><code>X86</code>: X86 architecture.</p>
-     * </li>
-     * <li><p><code>ARM</code>: ARM architecture.</p>
-     * </li>
+     * <li>X86: x86 architecture.</li>
+     * <li>ARM: ARM architecture.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class InstanceType extends TeaModel {
     public String cpuArchitecture;
 
     /**
-     * <p>The number of vCPUs.</p>
+     * <p>The number of vCPU cores.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -29,38 +27,23 @@ public class InstanceType extends TeaModel {
     public Integer cpuCore;
 
     /**
-     * <p>The instance category. Valid values:</p>
+     * <p>The instance type category. Valid values:</p>
      * <ul>
-     * <li><p><code>General-purpose</code>: A general-purpose instance type.</p>
-     * </li>
-     * <li><p><code>Compute-optimized</code>: A compute-optimized instance type.</p>
-     * </li>
-     * <li><p><code>Memory-optimized</code>: A memory-optimized instance type.</p>
-     * </li>
-     * <li><p><code>Big data</code>: A big data instance type.</p>
-     * </li>
-     * <li><p><code>Local SSDs</code>: A local SSD instance type.</p>
-     * </li>
-     * <li><p><code>High Clock Speed</code>: A high clock speed instance type.</p>
-     * </li>
-     * <li><p><code>Enhanced</code>: An enhanced instance type.</p>
-     * </li>
-     * <li><p><code>Shared</code>: A shared instance type.</p>
-     * </li>
-     * <li><p><code>Compute-optimized with GPU</code>: A compute-optimized instance type with GPUs.</p>
-     * </li>
-     * <li><p><code>Visual Compute-optimized</code>: A visual compute-optimized instance type.</p>
-     * </li>
-     * <li><p><code>Heterogeneous Service</code>: A heterogeneous service instance type.</p>
-     * </li>
-     * <li><p><code>Compute-optimized with FPGA</code>: A compute-optimized instance type with FPGAs.</p>
-     * </li>
-     * <li><p><code>Compute-optimized with NPU</code>: A compute-optimized instance type with NPUs.</p>
-     * </li>
-     * <li><p><code>ECS Bare Metal</code>: An ECS Bare Metal instance.</p>
-     * </li>
-     * <li><p><code>Super Computing Cluster</code>: A supercomputing cluster instance type.</p>
-     * </li>
+     * <li>General-purpose: General-purpose.</li>
+     * <li>Compute-optimized: Compute-optimized.</li>
+     * <li>Memory-optimized: Memory-optimized.</li>
+     * <li>Big data: Big data.</li>
+     * <li>Local SSDs: Local SSD.</li>
+     * <li>High Clock Speed: High frequency.</li>
+     * <li>Enhanced: Enhanced.</li>
+     * <li>Shared: Shared.</li>
+     * <li>Compute-optimized with GPU: GPU computing.</li>
+     * <li>Visual Compute-optimized: Visual compute-optimized.</li>
+     * <li>Heterogeneous Service: Heterogeneous service.</li>
+     * <li>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</li>
+     * <li>Compute-optimized with NPU: NPU-accelerated compute-optimized.</li>
+     * <li>ECS Bare Metal: Elastic Compute Service Bare Metal Server.</li>
+     * <li>Super Computing Cluster: Super Computing Cluster.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,7 +53,7 @@ public class InstanceType extends TeaModel {
     public String instanceCategory;
 
     /**
-     * <p>The ECS instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance type families</a>.</p>
+     * <p>The ECS instance type. For more information, see ECS <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g6.large</p>
@@ -79,7 +62,7 @@ public class InstanceType extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The instance type family. For valid values, see the ECS documentation for <a href="https://help.aliyun.com/document_detail/25621.html">DescribeInstanceTypeFamilies</a>.</p>
+     * <p>The instance type family to which the instance type belongs. For valid values, see the ECS documentation <a href="https://help.aliyun.com/document_detail/25621.html">DescribeInstanceTypeFamilies</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g6</p>
@@ -97,7 +80,7 @@ public class InstanceType extends TeaModel {
     public Integer localStorageAmount;
 
     /**
-     * <p>The capacity of each local disk attached to the instance, in GiB.</p>
+     * <p>The capacity of a single local disk attached to the instance. Unit: GiB.</p>
      * 
      * <strong>example:</strong>
      * <p>40</p>
@@ -105,16 +88,20 @@ public class InstanceType extends TeaModel {
     @NameInMap("LocalStorageCapacity")
     public Long localStorageCapacity;
 
+    /**
+     * <p>The modification type of the instance type compared to the original instance type. A value of UPGRADE indicates an upgrade, and a value of DOWNGRADE indicates a downgrade.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>UPGRADE</p>
+     */
     @NameInMap("ModifyType")
     public String modifyType;
 
     /**
      * <p>Specifies whether the instance type is I/O optimized. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The instance type is I/O optimized.</p>
-     * </li>
-     * <li><p><code>false</code>: The instance type is not I/O optimized.</p>
-     * </li>
+     * <li>true: I/O optimized.</li>
+     * <li>false: Not I/O optimized.</li>
      * </ul>
      * 
      * <strong>example:</strong>

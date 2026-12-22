@@ -16,7 +16,7 @@ public class DeleteNodeGroupResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation to release the node group was successful. Valid values:</p>
      * <ul>
-     * <li>true: The operation was successful.</li>
+     * <li>true: The operation succeeded.</li>
      * <li>false: The operation failed.</li>
      * </ul>
      * 

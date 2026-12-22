@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetClusterCloneMetaResponseBody extends TeaModel {
     /**
-     * <p>The clone metadata of the cluster.</p>
+     * <p>The cluster clone metadata.</p>
      */
     @NameInMap("ClusterCloneMeta")
     public ClusterCloneMeta clusterCloneMeta;
@@ -51,7 +51,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public Integer maxCapacity;
 
         /**
-         * <p>The maximum number of pay-as-you-go instances.</p>
+         * <p>The maximum on-demand capacity.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -103,10 +103,8 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         /**
          * <p>The type of the scaling activity. This parameter is required. Valid values:</p>
          * <ul>
-         * <li><p>SCALE_OUT: scale-out.</p>
-         * </li>
-         * <li><p>SCALE_IN: scale-in.</p>
-         * </li>
+         * <li>SCALE_OUT: scale-out</li>
+         * <li>SCALE_IN: scale-in</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -116,7 +114,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String activityType;
 
         /**
-         * <p>The adjustment value. This parameter is required. It must be a positive integer. It specifies the number of instances to add or remove.</p>
+         * <p>The adjustment value. This parameter is required and must be a positive integer that represents the number of instances to be added or removed.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -125,13 +123,13 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public Integer adjustmentValue;
 
         /**
-         * <p>The description of the metric-based scaling rule.</p>
+         * <p>The description of metric-based scaling.</p>
          */
         @NameInMap("MetricsTrigger")
         public MetricsTrigger metricsTrigger;
 
         /**
-         * <p>The name of the scaling rule.</p>
+         * <p>The name of the elastic scaling rule.</p>
          * 
          * <strong>example:</strong>
          * <p>scaling-out-memory</p>
@@ -140,7 +138,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The description of the time-based scaling rule.</p>
+         * <p>The description of time-based scaling.</p>
          */
         @NameInMap("TimeTrigger")
         public TimeTrigger timeTrigger;
@@ -148,10 +146,8 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         /**
          * <p>The type of the scaling rule. This parameter is required. Valid values:</p>
          * <ul>
-         * <li><p>TIME_TRIGGER: time-based scaling.</p>
-         * </li>
-         * <li><p>METRICS_TRIGGER: metric-based scaling.</p>
-         * </li>
+         * <li>TIME_TRIGGER: time-based scaling</li>
+         * <li>METRICS_TRIGGER: metric-based scaling</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,13 +222,13 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The constraints on the maximum and minimum number of nodes in the node group.</p>
+         * <p>The maximum and minimum constraints on the number of nodes in the node group.</p>
          */
         @NameInMap("Constraints")
         public Constraints constraints;
 
         /**
-         * <p>The node group ID.</p>
+         * <p>The ID of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -241,7 +237,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String nodeGroupId;
 
         /**
-         * <p>The node group name.</p>
+         * <p>The name of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>emr-etltask</p>
@@ -250,7 +246,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String nodeGroupName;
 
         /**
-         * <p>The scaling policy ID.</p>
+         * <p>The ID of the scaling policy.</p>
          * 
          * <strong>example:</strong>
          * <p>asp-asduwe23znl***</p>
@@ -260,12 +256,15 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
 
         /**
          * <p>The type of the elastic policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO</p>
          */
         @NameInMap("ScalingPolicyType")
         public String scalingPolicyType;
 
         /**
-         * <p>The list of scaling rules.</p>
+         * <p>The list of elastic scaling rules.</p>
          */
         @NameInMap("ScalingRules")
         public java.util.List<ScalingRules> scalingRules;
@@ -347,7 +346,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public java.util.List<Application> applications;
 
         /**
-         * <p>An array of bootstrap scripts. The number of array elements N can be from 1 to 10.</p>
+         * <p>The array of bootstrap scripts. The number of array elements N ranges from 1 to 10.</p>
          */
         @NameInMap("BootstrapScripts")
         public java.util.List<Script> bootstrapScripts;
@@ -362,7 +361,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The cluster name.</p>
+         * <p>The name of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>emrtest</p>
@@ -373,22 +372,14 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         /**
          * <p>The state of the cluster. Valid values:</p>
          * <ul>
-         * <li><p>STARTING: The cluster is starting.</p>
-         * </li>
-         * <li><p>START_FAILED: The cluster failed to start.</p>
-         * </li>
-         * <li><p>BOOTSTRAPPING: The cluster is performing bootstrap actions.</p>
-         * </li>
-         * <li><p>RUNNING: The cluster is running.</p>
-         * </li>
-         * <li><p>TERMINATING: The cluster is being terminated.</p>
-         * </li>
-         * <li><p>TERMINATED: The cluster is terminated.</p>
-         * </li>
-         * <li><p>TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.</p>
-         * </li>
-         * <li><p>TERMINATE_FAILED: The cluster failed to be terminated.</p>
-         * </li>
+         * <li>STARTING: The cluster is starting.</li>
+         * <li>START_FAILED: The cluster failed to start.</li>
+         * <li>BOOTSTRAPPING: Bootstrap actions are being initialized.</li>
+         * <li>RUNNING: The cluster is running.</li>
+         * <li>TERMINATING: The cluster is terminating.</li>
+         * <li>TERMINATED: The cluster is terminated.</li>
+         * <li>TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.</li>
+         * <li>TERMINATE_FAILED: The cluster failed to terminate.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -400,18 +391,12 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         /**
          * <p>The type of the cluster. Valid values:</p>
          * <ul>
-         * <li><p>DATALAKE: data lake.</p>
-         * </li>
-         * <li><p>OLAP: data analytics.</p>
-         * </li>
-         * <li><p>DATAFLOW: real-time data stream.</p>
-         * </li>
-         * <li><p>DATASERVING: data service.</p>
-         * </li>
-         * <li><p>CUSTOM: custom cluster.</p>
-         * </li>
-         * <li><p>HADOOP: Hadoop.</p>
-         * </li>
+         * <li>DATALAKE: new data lake</li>
+         * <li>OLAP: data analytics</li>
+         * <li>DATAFLOW: real-time data stream</li>
+         * <li>DATASERVING: data service</li>
+         * <li>CUSTOM: custom mixed-deployment cluster</li>
+         * <li>HADOOP: legacy data lake</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -420,16 +405,17 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         @NameInMap("ClusterType")
         public String clusterType;
 
+        /**
+         * <p>The time zone for elastic scaling.</p>
+         */
         @NameInMap("CollationTimeZone")
         public CollationTimeZone collationTimeZone;
 
         /**
-         * <p>Indicates whether deletion protection is enabled for the cluster. Valid values:</p>
+         * <p>Specifies whether deletion protection is enabled for the cluster. Valid values:</p>
          * <ul>
-         * <li><p>true: Deletion protection is enabled.</p>
-         * </li>
-         * <li><p>false: Deletion protection is disabled.</p>
-         * </li>
+         * <li>true: Deletion protection is enabled.</li>
+         * <li>false: Deletion protection is disabled.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -442,10 +428,8 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         /**
          * <p>The deployment mode of applications in the cluster. Valid values:</p>
          * <ul>
-         * <li><p>NORMAL: standard deployment.</p>
-         * </li>
-         * <li><p>HA: high-availability deployment.</p>
-         * </li>
+         * <li>NORMAL: non-high-availability deployment</li>
+         * <li>HA: high-availability deployment</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -455,7 +439,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String deployMode;
 
         /**
-         * <p>The EMR server role.</p>
+         * <p>The EMR service role.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunEMRDefaultRole</p>
@@ -464,12 +448,10 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String emrDefaultRole;
 
         /**
-         * <p>Indicates whether the application configurations can be passed in when you clone a HADOOP cluster. Valid values:</p>
+         * <p>Specifies whether a HADOOP cluster supports passing application configurations when creating a cluster by cloning. Valid values:</p>
          * <ul>
-         * <li><p>False: Not supported.</p>
-         * </li>
-         * <li><p>True: Supported.</p>
-         * </li>
+         * <li>False: not supported</li>
+         * <li>True: supported</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -485,7 +467,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public NodeAttributes nodeAttributes;
 
         /**
-         * <p>An array of node group configurations. The number of array elements N can be from 1 to 100.</p>
+         * <p>The array of node group configurations. The number of array elements N ranges from 1 to 100.</p>
          */
         @NameInMap("NodeGroups")
         public java.util.List<NodeGroup> nodeGroups;
@@ -493,10 +475,8 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         /**
          * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><p>PayAsYouGo: pay-as-you-go.</p>
-         * </li>
-         * <li><p>Subscription: subscription.</p>
-         * </li>
+         * <li>PayAsYouGo: pay-as-you-go</li>
+         * <li>Subscription: subscription</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -515,7 +495,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The EMR release.</p>
+         * <p>The EMR release version.</p>
          * 
          * <strong>example:</strong>
          * <p>EMR-5.6.0</p>
@@ -524,7 +504,7 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String releaseVersion;
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfmzabjyop****</p>
@@ -533,18 +513,16 @@ public class GetClusterCloneMetaResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The Auto Scaling policies for each node group in the cluster.</p>
+         * <p>The elastic scaling policies for each node group in the cluster.</p>
          */
         @NameInMap("ScalingPolicies")
         public java.util.List<ScalingPolicies> scalingPolicies;
 
         /**
-         * <p>The Kerberos security mode of the cluster. Valid values:</p>
+         * <p>The Kerberos safe mode of the cluster. Valid values:</p>
          * <ul>
-         * <li><p>NORMAL: The Kerberos mode is disabled.</p>
-         * </li>
-         * <li><p>KERBEROS: The Kerberos mode is enabled.</p>
-         * </li>
+         * <li>NORMAL: normal pattern, Kerberos is not enabled.</li>
+         * <li>KERBEROS: Kerberos pattern is enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

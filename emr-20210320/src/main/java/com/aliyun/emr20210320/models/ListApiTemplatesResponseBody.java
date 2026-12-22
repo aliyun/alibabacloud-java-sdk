@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class ListApiTemplatesResponseBody extends TeaModel {
     /**
-     * <p>The array of API templates.</p>
+     * <p>The list of API templates.</p>
      */
     @NameInMap("ApiTemplates")
     @Deprecated
     public java.util.List<ApiTemplate> apiTemplates;
 
     /**
-     * <p>The maximum number of entries returned for the current request.</p>
+     * <p>The maximum number of records returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -21,7 +21,7 @@ public class ListApiTemplatesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to use to retrieve the next page of results. This value is empty when there are no more results to return.</p>
+     * <p>The token that indicates the position of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -30,7 +30,7 @@ public class ListApiTemplatesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -39,7 +39,7 @@ public class ListApiTemplatesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries that meet the filter criteria.</p>
+     * <p>The total number of records that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

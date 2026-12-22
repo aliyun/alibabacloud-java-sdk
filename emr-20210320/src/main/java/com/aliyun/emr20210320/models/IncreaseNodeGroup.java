@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class IncreaseNodeGroup extends TeaModel {
     /**
-     * <p>描述。</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>描述</p>
+     * <p>Description</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>节点数量。</p>
+     * <p>The number of nodes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class IncreaseNodeGroup extends TeaModel {
     public Integer nodeCount;
 
     /**
-     * <p>节点组ID。</p>
+     * <p>The node group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class IncreaseNodeGroup extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>付费时长。</p>
+     * <p>The billing duration.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -43,7 +43,7 @@ public class IncreaseNodeGroup extends TeaModel {
     public Integer paymentDuration;
 
     /**
-     * <p>付费时长单位。</p>
+     * <p>The billing duration unit.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -52,7 +52,7 @@ public class IncreaseNodeGroup extends TeaModel {
     public String paymentDurationUnit;
 
     /**
-     * <p>虚拟机交换机ID。</p>
+     * <p>The vSwitch ID.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-hp35g7ya5ymw68mmg****</p>

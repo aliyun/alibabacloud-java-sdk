@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class NodeGroupConfig extends TeaModel {
     /**
-     * <p>The IDs of the additional security groups. In addition to the security group of the cluster, you can specify additional security groups for the node group. You can specify up to two security group IDs.</p>
+     * <p>The additional security groups. These security groups are configured specifically for the node group in addition to the security groups configured for the cluster. Valid values of N: 0 to 2.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;sg-hp3abbae8lb6lmb1****&quot;]</p>
@@ -14,13 +14,13 @@ public class NodeGroupConfig extends TeaModel {
     public java.util.List<String> additionalSecurityGroupIds;
 
     /**
-     * <p>The auto scaling policy.</p>
+     * <p>The elastic scaling rules.</p>
      */
     @NameInMap("AutoScalingPolicy")
     public AutoScalingPolicy autoScalingPolicy;
 
     /**
-     * <p>Specifies whether to automatically create pay-as-you-go instances to meet the required capacity when the number of preemptible instances is insufficient. This parameter is effective only when <code>nodeResizeStrategy</code> is set to <code>COST_OPTIMIZED</code>.</p>
+     * <p>Specifies whether to allow automatic creation of pay-as-you-go instances to meet the demand when nodeResizeStrategy is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price, inventory, or other reasons.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -29,19 +29,19 @@ public class NodeGroupConfig extends TeaModel {
     public Boolean compensateWithOnDemand;
 
     /**
-     * <p>A list of custom component tags.</p>
+     * <p>The custom components.</p>
      */
     @NameInMap("ComponentTags")
     public java.util.List<String> componentTags;
 
     /**
-     * <p>The cost optimization settings.</p>
+     * <p>The cost optimization mode configuration.</p>
      */
     @NameInMap("CostOptimizedConfig")
     public CostOptimizedConfig costOptimizedConfig;
 
     /**
-     * <p>The data disks. Currently, the array can contain only one data disk.</p>
+     * <p>The data cloud disks. Currently, only one disk type is supported for data cloud disks. Valid values of N: 1.</p>
      */
     @NameInMap("DataDisks")
     public java.util.List<DataDisk> dataDisks;
@@ -49,14 +49,11 @@ public class NodeGroupConfig extends TeaModel {
     /**
      * <p>The deployment set strategy. Valid values:</p>
      * <ul>
-     * <li><p><code>NONE</code>: No deployment sets are used.</p>
-     * </li>
-     * <li><p><code>CLUSTER</code>: The cluster-level deployment set is used.</p>
-     * </li>
-     * <li><p><code>NODE_GROUP</code>: The node group-level deployment set is used.</p>
-     * </li>
+     * <li>NONE: does not use a deployment set.</li>
+     * <li>CLUSTER: uses a cluster-level deployment set.</li>
+     * <li>NODE_GROUP: uses a node group-level deployment set.</li>
      * </ul>
-     * <p>Default value: <code>NONE</code>.</p>
+     * <p>Default value: NONE.</p>
      * 
      * <strong>example:</strong>
      * <p>NONE</p>
@@ -65,14 +62,12 @@ public class NodeGroupConfig extends TeaModel {
     public String deploymentSetStrategy;
 
     /**
-     * <p>Specifies whether to enable graceful shutdown for the components in the node group. Valid values:</p>
+     * <p>Specifies whether to enable graceful shutdown for the components deployed on the node group. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: Enables graceful shutdown.</p>
-     * </li>
-     * <li><p><code>false</code>: Disables graceful shutdown.</p>
-     * </li>
+     * <li>true: enables graceful shutdown.</li>
+     * <li>false: disables graceful shutdown.</li>
      * </ul>
-     * <p>Default value: <code>false</code>.</p>
+     * <p>Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -81,7 +76,7 @@ public class NodeGroupConfig extends TeaModel {
     public Boolean gracefulShutdown;
 
     /**
-     * <p>The instance types. You can specify 1 to 100 instance types.</p>
+     * <p>The node instance types. Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;ecs.g6.xlarge&quot;]</p>
@@ -90,7 +85,7 @@ public class NodeGroupConfig extends TeaModel {
     public java.util.List<String> instanceTypes;
 
     /**
-     * <p>The number of nodes in the node group. Valid values: 1 to 1,000.</p>
+     * <p>The number of nodes. Valid values: 1 to 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -99,7 +94,7 @@ public class NodeGroupConfig extends TeaModel {
     public Integer nodeCount;
 
     /**
-     * <p>The name of the node group. The name can be up to 128 characters in length and must be unique within the cluster.</p>
+     * <p>The node group name. The name can be up to 128 characters in length and must be unique within the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>core-1</p>
@@ -108,14 +103,11 @@ public class NodeGroupConfig extends TeaModel {
     public String nodeGroupName;
 
     /**
-     * <p>The type of the node group. Valid values:</p>
+     * <p>The node group type. Valid values:</p>
      * <ul>
-     * <li><p><code>MASTER</code>: a master node group.</p>
-     * </li>
-     * <li><p><code>CORE</code>: a core node group.</p>
-     * </li>
-     * <li><p><code>TASK</code>: a task node group.</p>
-     * </li>
+     * <li>MASTER: management node group.</li>
+     * <li>CORE: storage node group.</li>
+     * <li>TASK: compute node group.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -128,12 +120,10 @@ public class NodeGroupConfig extends TeaModel {
     /**
      * <p>The node scale-out strategy. Valid values:</p>
      * <ul>
-     * <li><p><code>COST_OPTIMIZED</code>: The cost-optimized strategy.</p>
-     * </li>
-     * <li><p><code>PRIORITY</code>: The priority-based strategy.</p>
-     * </li>
+     * <li>COST_OPTIMIZED: cost optimization strategy.</li>
+     * <li>PRIORITY: priority strategy.</li>
      * </ul>
-     * <p>Default value: <code>PRIORITY</code>.</p>
+     * <p>Default value: PRIORITY.</p>
      * 
      * <strong>example:</strong>
      * <p>PRIORITY</p>
@@ -142,14 +132,12 @@ public class NodeGroupConfig extends TeaModel {
     public String nodeResizeStrategy;
 
     /**
-     * <p>The billing method of the node group. If you do not specify this parameter, the billing method of the cluster is used. Valid values:</p>
+     * <p>The billing method of the node group. If you do not specify this parameter, the default value is the same as the billing method of the cluster. Valid values:</p>
      * <ul>
-     * <li><p><code>PayAsYouGo</code>: pay-as-you-go.</p>
-     * </li>
-     * <li><p><code>Subscription</code>: subscription.</p>
-     * </li>
+     * <li>PayAsYouGo: pay-as-you-go.</li>
+     * <li>Subscription: subscription.</li>
      * </ul>
-     * <p>Default value: <code>PayAsYouGo</code>.</p>
+     * <p>Default value: PayAsYouGo.</p>
      * 
      * <strong>example:</strong>
      * <p>PayAsYouGo</p>
@@ -158,26 +146,24 @@ public class NodeGroupConfig extends TeaModel {
     public String paymentType;
 
     /**
-     * <p>The private pool options. This parameter is effective only when you create pay-as-you-go instances.</p>
+     * <p>The resource pool strategy used when creating instances. This parameter takes effect only when creating pay-as-you-go instances.</p>
      */
     @NameInMap("PrivatePoolOptions")
     public PrivatePoolOptions privatePoolOptions;
 
     /**
-     * <p>The bid prices for the preemptible instances. This parameter is effective only when <code>SpotStrategy</code> is set to <code>SpotWithPriceLimit</code>. You can specify up to 100 bid prices.</p>
+     * <p>The bid prices for spot instances. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit. Valid values of N: 0 to 100.</p>
      */
     @NameInMap("SpotBidPrices")
     public java.util.List<SpotBidPrice> spotBidPrices;
 
     /**
-     * <p>If enabled, the auto scaling group attempts to create a new instance to replace a spot instance that is about to be reclaimed. This process is triggered when the auto scaling group receives a system message about the impending reclamation. Valid values:</p>
+     * <p>Specifies whether to enable spot instance replenishment. After this feature is enabled, when a system message indicating that a spot instance will be reclaimed is received, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: The auto scaling group attempts to replace a spot instance that is about to be reclaimed.</p>
-     * </li>
-     * <li><p><code>false</code>: The auto scaling group does not attempt to replace a spot instance that is about to be reclaimed.</p>
-     * </li>
+     * <li>true: enables spot instance replenishment.</li>
+     * <li>false: disables spot instance replenishment.</li>
      * </ul>
-     * <p>Default value: <code>false</code>.</p>
+     * <p>Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -186,16 +172,13 @@ public class NodeGroupConfig extends TeaModel {
     public Boolean spotInstanceRemedy;
 
     /**
-     * <p>The preemption strategy for preemptible instances. Valid values:</p>
+     * <p>The spot instance strategy. Valid values:</p>
      * <ul>
-     * <li><p><code>NoSpot</code>: pay-as-you-go instances.</p>
-     * </li>
-     * <li><p><code>SpotWithPriceLimit</code>: preemptible instances with a user-defined maximum hourly price.</p>
-     * </li>
-     * <li><p><code>SpotAsPriceGo</code>: preemptible instances that are automatically bid at the pay-as-you-go price.</p>
-     * </li>
+     * <li>NoSpot: regular pay-as-you-go instance.</li>
+     * <li>SpotWithPriceLimit: spot instance with a maximum bid price.</li>
+     * <li>SpotAsPriceGo: spot instance with an automatic bid price up to the pay-as-you-go price.</li>
      * </ul>
-     * <p>Default value: <code>NoSpot</code>.</p>
+     * <p>Default value: NoSpot.</p>
      * 
      * <strong>example:</strong>
      * <p>NoSpot</p>
@@ -204,19 +187,19 @@ public class NodeGroupConfig extends TeaModel {
     public String spotStrategy;
 
     /**
-     * <p>The subscription settings of the node group. If you do not specify this parameter, the subscription settings of the cluster are used.</p>
+     * <p>The subscription configuration of the node group. If you do not specify this parameter, the default value is the same as the subscription configuration of the cluster.</p>
      */
     @NameInMap("SubscriptionConfig")
     public SubscriptionConfig subscriptionConfig;
 
     /**
-     * <p>The system disk.</p>
+     * <p>The system cloud disk.</p>
      */
     @NameInMap("SystemDisk")
     public SystemDisk systemDisk;
 
     /**
-     * <p>The vSwitch IDs. You can specify 1 to 20 vSwitch IDs.</p>
+     * <p>The vSwitch IDs. Valid values of N: 1 to 20.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;vsw-hp35g7ya5ymw68mmg****&quot;]</p>
@@ -225,14 +208,12 @@ public class NodeGroupConfig extends TeaModel {
     public java.util.List<String> vSwitchIds;
 
     /**
-     * <p>Specifies whether to assign a public IP address to the instances. Valid values:</p>
+     * <p>Specifies whether to assign public IP addresses. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: Assigns a public IP address.</p>
-     * </li>
-     * <li><p><code>false</code>: Does not assign a public IP address.</p>
-     * </li>
+     * <li>true: assigns public IP addresses.</li>
+     * <li>false: does not assign public IP addresses.</li>
      * </ul>
-     * <p>Default value: <code>false</code>.</p>
+     * <p>Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

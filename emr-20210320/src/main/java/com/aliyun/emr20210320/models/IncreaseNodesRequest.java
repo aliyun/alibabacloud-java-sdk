@@ -5,21 +5,19 @@ import com.aliyun.tea.*;
 
 public class IncreaseNodesRequest extends TeaModel {
     /**
-     * <p>The application configurations. The number of array elements can range from 1 to 1,000.</p>
+     * <p>The application configurations. The value of N (the number of array elements) ranges from 1 to 1000.</p>
      * 
      * <strong>example:</strong>
-     * <p>Month</p>
+     * <p>[{&quot;ApplicationName&quot;:&quot;HDFS&quot;,&quot;ConfigFileName&quot;:&quot;hdfs-site.xml&quot;,&quot;ConfigItemKey&quot;:&quot;dfs.namenode.checkpoint.period&quot;,&quot;ConfigItemValue&quot;:&quot;3600s&quot;}]</p>
      */
     @NameInMap("ApplicationConfigs")
     public java.util.List<ApplicationConfig> applicationConfigs;
 
     /**
-     * <p>Specifies whether to automatically pay for the order. This parameter is effective only when the PaymentType of the node group is Subscription. Valid values:</p>
+     * <p>Specifies whether to enable automatic payment for the order involved in this scale-out operation. This parameter takes effect only when the PaymentType parameter of the node group is set to Subscription. Valid values:</p>
      * <ul>
-     * <li><p>true: Automatically pays for the order.</p>
-     * </li>
-     * <li><p>false: Does not automatically pay for the order.</p>
-     * </li>
+     * <li>true: Enables automatic payment for the order involved in this operation.</li>
+     * <li>false: Disables automatic payment for the order involved in this operation.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -30,12 +28,10 @@ public class IncreaseNodesRequest extends TeaModel {
     public Boolean autoPayOrder;
 
     /**
-     * <p>Specifies whether to enable auto-renewal for the added nodes. The default value is false. Valid values:</p>
+     * <p>Specifies whether to enable auto-renewal for the nodes added in this scale-out operation. Default value: false. Valid values:</p>
      * <ul>
-     * <li><p>true: Enables auto-renewal.</p>
-     * </li>
-     * <li><p>false: Disables auto-renewal.</p>
-     * </li>
+     * <li>true: Enables auto-renewal.</li>
+     * <li>false: Disables auto-renewal.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +51,7 @@ public class IncreaseNodesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The number of nodes to add. Valid values: 1 to 500.</p>
+     * <p>The number of nodes. The number of incremental nodes for this scale-out operation. Valid values: 1 to 500.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,19 +61,20 @@ public class IncreaseNodesRequest extends TeaModel {
     public Integer increaseNodeCount;
 
     /**
-     * <p>The minimum number of nodes to add in this scale-out operation. The value must be between 1 and 500.</p>
+     * <p>The minimum number of nodes accepted for this scale-out operation. Valid values: 1 to 500.</p>
      * <ul>
-     * <li><p>If you set this parameter and the available ECS inventory is less than IncreaseNodeCount, the system attempts to create at least the number of nodes specified by MinIncreaseNodeCount. The scale-out flow is then marked as <code>PARTIAL_COMPLETED</code>.</p>
-     * </li>
-     * <li><p>If you do not set this parameter and the available ECS inventory is less than IncreaseNodeCount, the scale-out flow fails and is marked as <code>FAILED</code>.</p>
-     * </li>
+     * <li>If this parameter is specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process attempts to create the number of nodes specified by MinIncreaseNodeCount, and the process status is displayed as partially successful PARTIAL_COMPLETED.</li>
+     * <li>If this parameter is not specified and the ECS inventory is less than the value of IncreaseNodeCount, the scale-out process fails and the status is displayed as failed FAILED.</li>
      * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("MinIncreaseNodeCount")
     public Integer minIncreaseNodeCount;
 
     /**
-     * <p>The ID of the node group to scale out.</p>
+     * <p>The node group ID. The target node group to scale out.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +84,7 @@ public class IncreaseNodesRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The subscription duration. If PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
+     * <p>The payment duration. When the PaymentDurationUnit parameter is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -96,9 +93,9 @@ public class IncreaseNodesRequest extends TeaModel {
     public Integer paymentDuration;
 
     /**
-     * <p>The unit of the subscription duration. Valid values:</p>
+     * <p>The unit of the payment duration. Valid values:</p>
      * <ul>
-     * <li>Month: The unit is month.</li>
+     * <li>Month: Month.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,6 +104,9 @@ public class IncreaseNodesRequest extends TeaModel {
     @NameInMap("PaymentDurationUnit")
     public String paymentDurationUnit;
 
+    /**
+     * <p>The list of coupons.</p>
+     */
     @NameInMap("Promotions")
     public java.util.List<Promotion> promotions;
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConvertNodeGroup extends TeaModel {
     /**
-     * <p>节点组ID。</p>
+     * <p>The node group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ng-869471354ecd****</p>
@@ -14,7 +14,7 @@ public class ConvertNodeGroup extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>付费时长。</p>
+     * <p>The billing duration.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -23,7 +23,7 @@ public class ConvertNodeGroup extends TeaModel {
     public Integer paymentDuration;
 
     /**
-     * <p>付费时长单位。</p>
+     * <p>The billing duration unit.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -32,7 +32,7 @@ public class ConvertNodeGroup extends TeaModel {
     public String paymentDurationUnit;
 
     /**
-     * <p>付费类型。</p>
+     * <p>The billing method.</p>
      * 
      * <strong>example:</strong>
      * <p>PayAsYouGo</p>

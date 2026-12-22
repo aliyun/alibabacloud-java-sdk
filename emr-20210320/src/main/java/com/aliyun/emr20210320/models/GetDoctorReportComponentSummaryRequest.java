@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDoctorReportComponentSummaryRequest extends TeaModel {
     /**
-     * <p>Cluster ID.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,20 +15,14 @@ public class GetDoctorReportComponentSummaryRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Select component filter type. Values:</p>
+     * <p>The component filter type. Valid values:</p>
      * <ul>
-     * <li><p>compute</p>
-     * </li>
-     * <li><p>hive</p>
-     * </li>
-     * <li><p>hdfs</p>
-     * </li>
-     * <li><p>yarn</p>
-     * </li>
-     * <li><p>oss</p>
-     * </li>
-     * <li><p>hbase</p>
-     * </li>
+     * <li>compute </li>
+     * <li>hive</li>
+     * <li>hdfs</li>
+     * <li>yarn</li>
+     * <li>oss</li>
+     * <li>hbase</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -39,7 +33,7 @@ public class GetDoctorReportComponentSummaryRequest extends TeaModel {
     public String componentType;
 
     /**
-     * <p>Report date.</p>
+     * <p>The date in the YYYY-MM-DD format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +43,7 @@ public class GetDoctorReportComponentSummaryRequest extends TeaModel {
     public String dateTime;
 
     /**
-     * <p>Region ID.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

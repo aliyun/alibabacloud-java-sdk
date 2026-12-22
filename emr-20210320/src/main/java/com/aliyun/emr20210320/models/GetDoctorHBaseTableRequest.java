@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDoctorHBaseTableRequest extends TeaModel {
     /**
-     * <p>Cluster ID.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDoctorHBaseTableRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Date.</p>
+     * <p>The date in the YYYY-MM-DD format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetDoctorHBaseTableRequest extends TeaModel {
     public String dateTime;
 
     /**
-     * <p>Region ID.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class GetDoctorHBaseTableRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Table name.</p>
+     * <p>The table name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListApiTemplatesRequest extends TeaModel {
     /**
-     * <p>The API operation name.</p>
+     * <p>The name of the API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListApiTemplatesRequest extends TeaModel {
     public String apiName;
 
     /**
-     * <p>The maximum number of records to return in a single request.</p>
+     * <p>The maximum number of records to return per request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -24,7 +24,7 @@ public class ListApiTemplatesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The starting position for the read operation.</p>
+     * <p>The token that specifies the position from which to start reading.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -52,7 +52,7 @@ public class ListApiTemplatesRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The cluster template ID.</p>
+     * <p>The ID of the cluster template.</p>
      * 
      * <strong>example:</strong>
      * <p>at-41b4c6a0fc63****</p>
@@ -61,7 +61,7 @@ public class ListApiTemplatesRequest extends TeaModel {
     public String templateId;
 
     /**
-     * <p>A list of API template IDs.</p>
+     * <p>The list of API template IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;AT-****&quot;]</p>

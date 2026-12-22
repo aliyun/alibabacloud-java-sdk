@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDoctorHBaseClusterResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public Data data;
@@ -67,7 +67,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class AvgLoad extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The average load under normal working conditions</p>
@@ -76,7 +76,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>avgLoad</p>
@@ -85,7 +85,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -94,7 +94,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>36.0</p>
@@ -143,7 +143,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class DailyReadRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of read requests per day</p>
@@ -152,7 +152,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyReadRequest</p>
@@ -161,7 +161,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -170,7 +170,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>430</p>
@@ -219,7 +219,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class DailyWriteRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of write requests per day</p>
@@ -228,7 +228,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyWriteRequest</p>
@@ -237,7 +237,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -246,7 +246,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -295,7 +295,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class MemHeap extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Memory heap usage in megabytes (MB)</p>
@@ -304,7 +304,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>memHeap</p>
@@ -313,7 +313,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -322,7 +322,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>240</p>
@@ -371,7 +371,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class NormalAvgLoad extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The average load under normal working conditions</p>
@@ -380,7 +380,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>normalAvgLoad</p>
@@ -389,7 +389,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -398,7 +398,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>526.4</p>
@@ -447,7 +447,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class RegionBalance extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The ability to evenly distribute Regions on different RegionServer nodes</p>
@@ -456,7 +456,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionBalance</p>
@@ -465,7 +465,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -474,7 +474,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -523,7 +523,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class RegionCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of regions count</p>
@@ -532,7 +532,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionCount</p>
@@ -541,7 +541,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -550,7 +550,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>161</p>
@@ -599,7 +599,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class RegionServerCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of region servers count</p>
@@ -608,7 +608,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionServerCount</p>
@@ -617,7 +617,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -626,7 +626,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -675,7 +675,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class StoreFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of store files</p>
@@ -684,7 +684,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>storeFileCount</p>
@@ -693,7 +693,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -702,7 +702,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>298</p>
@@ -751,7 +751,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class TableCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of tables</p>
@@ -760,7 +760,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tableCount</p>
@@ -769,7 +769,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -778,7 +778,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -827,7 +827,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class TotalDataSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total data size in megabytes (MB)</p>
@@ -836,7 +836,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalDataSize</p>
@@ -845,7 +845,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -854,7 +854,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>256</p>
@@ -903,7 +903,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class TotalReadRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total number of read requests</p>
@@ -912,7 +912,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalReadRequest</p>
@@ -921,7 +921,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -930,7 +930,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>430</p>
@@ -979,7 +979,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class TotalRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total number of requests</p>
@@ -988,7 +988,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalRequest</p>
@@ -997,7 +997,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1006,7 +1006,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>576</p>
@@ -1055,7 +1055,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class TotalWriteRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total number of write requests</p>
@@ -1064,7 +1064,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalWriteRequest</p>
@@ -1073,7 +1073,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1082,7 +1082,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>520</p>
@@ -1137,19 +1137,19 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public AvgLoad avgLoad;
 
         /**
-         * <p>The number of read requests in a day.</p>
+         * <p>The number of daily read requests.</p>
          */
         @NameInMap("DailyReadRequest")
         public DailyReadRequest dailyReadRequest;
 
         /**
-         * <p>The number of write requests in a day.</p>
+         * <p>The number of daily write requests.</p>
          */
         @NameInMap("DailyWriteRequest")
         public DailyWriteRequest dailyWriteRequest;
 
         /**
-         * <p>The memory size.</p>
+         * <p>The heap memory size.</p>
          */
         @NameInMap("MemHeap")
         public MemHeap memHeap;
@@ -1161,7 +1161,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public NormalAvgLoad normalAvgLoad;
 
         /**
-         * <p>The region balance degree.</p>
+         * <p>The region balance.</p>
          */
         @NameInMap("RegionBalance")
         public RegionBalance regionBalance;
@@ -1173,13 +1173,13 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public RegionCount regionCount;
 
         /**
-         * <p>The number of region servers.</p>
+         * <p>The number of RegionServers.</p>
          */
         @NameInMap("RegionServerCount")
         public RegionServerCount regionServerCount;
 
         /**
-         * <p>The number of StoreFiles.</p>
+         * <p>The number of store files.</p>
          */
         @NameInMap("StoreFileCount")
         public StoreFileCount storeFileCount;
@@ -1191,7 +1191,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public TableCount tableCount;
 
         /**
-         * <p>The size of the cluster.</p>
+         * <p>The cluster size.</p>
          */
         @NameInMap("TotalDataSize")
         public TotalDataSize totalDataSize;
@@ -1203,7 +1203,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
         public TotalReadRequest totalReadRequest;
 
         /**
-         * <p>The total number of requests in the cluster.</p>
+         * <p>The total number of cluster requests.</p>
          */
         @NameInMap("TotalRequest")
         public TotalRequest totalRequest;
@@ -1335,7 +1335,7 @@ public class GetDoctorHBaseClusterResponseBody extends TeaModel {
 
     public static class Data extends TeaModel {
         /**
-         * <p>The analysis result.</p>
+         * <p>The analysis results.</p>
          */
         @NameInMap("Analysis")
         public Analysis analysis;

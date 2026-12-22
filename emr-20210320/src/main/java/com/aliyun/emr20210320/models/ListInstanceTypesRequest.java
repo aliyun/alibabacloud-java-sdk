@@ -24,7 +24,7 @@ public class ListInstanceTypesRequest extends TeaModel {
     public String clusterType;
 
     /**
-     * <p>Specifies the deployment mode.</p>
+     * <p>The deployment mode.</p>
      * 
      * <strong>example:</strong>
      * <p>HA</p>
@@ -42,7 +42,7 @@ public class ListInstanceTypesRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>Specifies whether the instance type is for an instance type change. A value of true indicates an instance type change.</p>
+     * <p>Specifies whether to change the specifications.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

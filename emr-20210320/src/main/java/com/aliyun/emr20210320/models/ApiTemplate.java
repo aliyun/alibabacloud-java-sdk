@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ApiTemplate extends TeaModel {
     /**
-     * <p>The name of the API operation.</p>
+     * <p>The API operation name.</p>
      * 
      * <strong>example:</strong>
      * <p>CreateCluster</p>
@@ -14,7 +14,7 @@ public class ApiTemplate extends TeaModel {
     public String apiName;
 
     /**
-     * <p>The parameters in the API operation template.</p>
+     * <p>The template API operation parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>content</p>
@@ -41,7 +41,7 @@ public class ApiTemplate extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The status of the template.</p>
+     * <p>The template status.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>
@@ -59,7 +59,7 @@ public class ApiTemplate extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The name of the template.</p>
+     * <p>The template name.</p>
      * 
      * <strong>example:</strong>
      * <p>datalakeTest1</p>

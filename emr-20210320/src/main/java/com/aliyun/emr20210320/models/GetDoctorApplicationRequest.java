@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDoctorApplicationRequest extends TeaModel {
     /**
-     * <p>The ID of the job that is submitted to YARN.</p>
+     * <p>The ID of the task submitted to YARN.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetDoctorApplicationRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</p>
+     * <p>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

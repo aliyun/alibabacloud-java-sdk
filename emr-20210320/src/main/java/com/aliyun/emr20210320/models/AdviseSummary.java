@@ -4,9 +4,15 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class AdviseSummary extends TeaModel {
+    /**
+     * <p>The memory utilization metric.</p>
+     */
     @NameInMap("MemoryUtilizationRate")
     public DoubleMetric memoryUtilizationRate;
 
+    /**
+     * <p>The vCore utilization metric.</p>
+     */
     @NameInMap("VcoreUtilizationRate")
     public DoubleMetric vcoreUtilizationRate;
 

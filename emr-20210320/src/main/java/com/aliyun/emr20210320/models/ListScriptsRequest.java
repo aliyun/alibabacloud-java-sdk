@@ -15,7 +15,7 @@ public class ListScriptsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -43,13 +43,19 @@ public class ListScriptsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the cluster script. This parameter is valid only for NORMAL scripts.</p>
+     * <p>The ID of the cluster script. This parameter is only applicable to NORMAL scripts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cs-bf25219d103043a0820613e32781****</p>
      */
     @NameInMap("ScriptId")
     public String scriptId;
 
     /**
-     * <p>The name of the cluster script. This parameter is valid only for NORMAL scripts and supports fuzzy search.</p>
+     * <p>The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>script-A</p>
      */
     @NameInMap("ScriptName")
     public String scriptName;
@@ -57,10 +63,8 @@ public class ListScriptsRequest extends TeaModel {
     /**
      * <p>The type of the cluster script. Valid values:</p>
      * <ul>
-     * <li><p>BOOTSTRAP: a bootstrap script.</p>
-     * </li>
-     * <li><p>NORMAL: a normal cluster script.</p>
-     * </li>
+     * <li>BOOTSTRAP: Bootstrap script.</li>
+     * <li>NORMAL: Script for common clusters.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

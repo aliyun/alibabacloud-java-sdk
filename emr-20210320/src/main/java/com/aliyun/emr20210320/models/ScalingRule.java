@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ScalingRule extends TeaModel {
     /**
-     * <p>The type of the scaling activity. This parameter is required. Valid values:</p>
+     * <p>The scaling activity type. This parameter is required. Valid values:</p>
      * <ul>
-     * <li><p>SCALE_OUT: scale-out.</p>
-     * </li>
-     * <li><p>SCALE_IN: scale-in.</p>
-     * </li>
+     * <li>SCALE_OUT: scale-out.</li>
+     * <li>SCALE_IN: scale-in.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +19,7 @@ public class ScalingRule extends TeaModel {
     public String activityType;
 
     /**
-     * <p>The adjustment value. This parameter is required and must be a positive integer. It specifies the number of instances to add for a scale-out activity or remove for a scale-in activity.</p>
+     * <p>The adjustment value. This parameter is required and must be a positive number that represents the number of instances to scale out or scale in.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,13 +29,14 @@ public class ScalingRule extends TeaModel {
     public Integer adjustmentValue;
 
     /**
-     * <p>The configurations for load-based scaling.</p>
+     * <p>The load-based scaling description.</p>
+     * <p>
      */
     @NameInMap("MetricsTrigger")
     public MetricsTrigger metricsTrigger;
 
     /**
-     * <p>The minimum number of instances to add during a scale-out activity.</p>
+     * <p>The minimum delivery quantity for scale-out.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -46,7 +45,7 @@ public class ScalingRule extends TeaModel {
     public Integer minAdjustmentValue;
 
     /**
-     * <p>The name of the rule. This parameter is required and cannot be an empty string.</p>
+     * <p>The rule name. This parameter is required and cannot be an empty string.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,18 +55,17 @@ public class ScalingRule extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The configurations for time-based scaling.</p>
+     * <p>The time-based scaling description.</p>
+     * <p>
      */
     @NameInMap("TimeTrigger")
     public TimeTrigger timeTrigger;
 
     /**
-     * <p>The type of the scaling rule. This parameter is required. Valid values:</p>
+     * <p>The scaling rule type. This parameter is required. Valid values:</p>
      * <ul>
-     * <li><p>TIME_TRIGGER: time-based scaling.</p>
-     * </li>
-     * <li><p>METRICS_TRIGGER: load-based scaling.</p>
-     * </li>
+     * <li>TIME_TRIGGER: time-based scaling.</li>
+     * <li>METRICS_TRIGGER: load-based scaling.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

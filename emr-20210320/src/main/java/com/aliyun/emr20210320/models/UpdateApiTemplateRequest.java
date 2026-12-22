@@ -58,7 +58,7 @@ public class UpdateApiTemplateRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>DATALAKE template</p>
+     * <p>DATALAKE模板</p>
      */
     @NameInMap("TemplateName")
     public String templateName;

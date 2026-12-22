@@ -5,12 +5,11 @@ import com.aliyun.tea.*;
 
 public class SubscriptionConfig extends TeaModel {
     /**
-     * <p>Specifies whether auto-renewal is enabled. Valid values:</p>
+     * <p>The auto-renewal setting. Valid values:</p>
      * <ul>
-     * <li><p>true: Auto-renewal is enabled.</p>
-     * </li>
-     * <li><p>false: Auto-renewal is disabled (default).</p>
-     * </li>
+     * <li>true: Enables auto-renewal.</li>
+     * <li>false: Disables auto-renewal.
+     * Default value: false.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +19,7 @@ public class SubscriptionConfig extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The auto-renewal duration. This parameter takes effect only when AutoRenew is set to true. When AutoRenewDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
+     * <p>The auto-renewal duration. This parameter takes effect when AutoRenew is set to true. When AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -29,9 +28,9 @@ public class SubscriptionConfig extends TeaModel {
     public Integer autoRenewDuration;
 
     /**
-     * <p>The auto-renewal duration unit. Valid value:</p>
+     * <p>The auto-renewal duration unit. Valid values:</p>
      * <ul>
-     * <li>Month</li>
+     * <li>Month: month</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,7 +40,7 @@ public class SubscriptionConfig extends TeaModel {
     public String autoRenewDurationUnit;
 
     /**
-     * <p>The payment duration. When PaymentDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
+     * <p>The payment duration. When PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,9 +50,9 @@ public class SubscriptionConfig extends TeaModel {
     public Integer paymentDuration;
 
     /**
-     * <p>The payment duration unit. Valid value:</p>
+     * <p>The payment duration unit. Valid values:</p>
      * <ul>
-     * <li>Month</li>
+     * <li>Month: month</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

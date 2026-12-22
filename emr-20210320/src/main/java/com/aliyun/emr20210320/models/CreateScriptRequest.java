@@ -27,10 +27,8 @@ public class CreateScriptRequest extends TeaModel {
     /**
      * <p>The script type. Valid values:</p>
      * <ul>
-     * <li><p>BOOTSTRAP: an ECS instance bootstrap script.</p>
-     * </li>
-     * <li><p>NORMAL: a normal script.</p>
-     * </li>
+     * <li>BOOTSTRAP: bootstrap script for ECS instances</li>
+     * <li>NORMAL: normal script</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -48,7 +46,10 @@ public class CreateScriptRequest extends TeaModel {
     public java.util.List<Script> scripts;
 
     /**
-     * <p>The timeout period for manually executing the script. This parameter is not supported for bootstrap scripts.</p>
+     * <p>The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>180</p>
      */
     @NameInMap("TimeoutSecs")
     public String timeoutSecs;

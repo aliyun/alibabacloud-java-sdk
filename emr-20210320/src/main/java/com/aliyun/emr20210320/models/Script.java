@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class Script extends TeaModel {
     /**
-     * <p>The execution failure strategy. Valid values:</p>
+     * <p>The execution failure policy. Valid values:</p>
      * <ul>
-     * <li><p><code>FAILED_CONTINUE</code>: If the script fails, cluster creation or scaling continues.</p>
-     * </li>
-     * <li><p><code>FAILED_BLOCK</code>: If the script fails, cluster creation or scaling is blocked.</p>
-     * </li>
+     * <li>FAILED_CONTINUE: Does not block cluster creation or cluster scaling upon failure.</li>
+     * <li>FAILED_BLOCK: Blocks cluster creation or cluster scaling upon failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,12 +18,11 @@ public class Script extends TeaModel {
     public String executionFailStrategy;
 
     /**
-     * <p>The execution timing for the script. Valid values:</p>
+     * <p>The execution timing of the script. Valid values:</p>
      * <ul>
-     * <li><p><code>BEFORE_INSTALL</code>: The script runs before applications are installed.</p>
-     * </li>
-     * <li><p><code>AFTER_STARTED</code>: The script runs after applications start.</p>
-     * </li>
+     * <li>BEFORE_INSTALL: Before the application is installed.</li>
+     * <li>BEFORE_START: Before the application is started.</li>
+     * <li>AFTER_STARTED: After the application is started.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +32,7 @@ public class Script extends TeaModel {
     public String executionMoment;
 
     /**
-     * <p>Specifies the nodes on which the script runs.</p>
+     * <p>The node selector.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("NodeSelector")
@@ -43,7 +40,7 @@ public class Script extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is deprecated. Scripts run in the order they are defined.</p>
+     * <p><strong>[Deprecated]</strong> Scripts are executed in the order in which they are defined.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,7 +51,7 @@ public class Script extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The optional script execution arguments.</p>
+     * <p>The execution parameters of the script. Optional.</p>
      * 
      * <strong>example:</strong>
      * <p>-host 10.0.10.5 -m 30</p>
@@ -63,17 +60,17 @@ public class Script extends TeaModel {
     public String scriptArgs;
 
     /**
-     * <p>The required script name. The name must be 1 to 64 characters long and start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain Chinese characters, letters, numbers, underscores (<code>_</code>), or hyphens (<code>-</code>).</p>
+     * <p>The name of the script. Required. The name must be 1 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, underscores (_), and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>脚本名-1</p>
+     * <p>ScriptName-1</p>
      */
     @NameInMap("ScriptName")
     public String scriptName;
 
     /**
-     * <p>The required path to the script in Object Storage Service (OSS). The path must start with <code>oss://</code>.</p>
+     * <p>The OSS path of the script. Required. Must start with oss://.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

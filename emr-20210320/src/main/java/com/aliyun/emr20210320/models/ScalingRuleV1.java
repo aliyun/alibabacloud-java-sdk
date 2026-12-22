@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ScalingRuleV1 extends TeaModel {
     /**
-     * <p>调整类型。</p>
+     * <p>The adjustment type.</p>
      * 
      * <strong>example:</strong>
      * <p>QUANTITY_CHANGE_IN_CAPACITY</p>
@@ -14,7 +14,7 @@ public class ScalingRuleV1 extends TeaModel {
     public String adjustmentType;
 
     /**
-     * <p>调整值,正数为扩容,负数为缩容。</p>
+     * <p>The adjustment value. A positive value indicates scale-out, and a negative value indicates scale-in.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ScalingRuleV1 extends TeaModel {
     public Integer adjustmentValue;
 
     /**
-     * <p>冷却时间,单位秒。</p>
+     * <p>The cooldown time in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -32,7 +32,7 @@ public class ScalingRuleV1 extends TeaModel {
     public Integer coolDownTime;
 
     /**
-     * <p>规则名称。</p>
+     * <p>The rule name.</p>
      * 
      * <strong>example:</strong>
      * <p>tule1</p>
@@ -41,13 +41,13 @@ public class ScalingRuleV1 extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>规则参数。</p>
+     * <p>The rule parameters.</p>
      */
     @NameInMap("RuleParam")
     public RuleParam ruleParam;
 
     /**
-     * <p>规则类型。</p>
+     * <p>The rule type.</p>
      * 
      * <strong>example:</strong>
      * <p>BY_LOAD</p>
@@ -56,7 +56,7 @@ public class ScalingRuleV1 extends TeaModel {
     public String ruleType;
 
     /**
-     * <p>弹性规则配置ID。</p>
+     * <p>The ID of the elastic scaling rule configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>SCB-DCD96BCCFED1****</p>
@@ -127,7 +127,7 @@ public class ScalingRuleV1 extends TeaModel {
 
     public static class RuleParam extends TeaModel {
         /**
-         * <p>[负载触发参数] 比较符。</p>
+         * <p>[Load trigger parameter] The comparison operator.</p>
          * 
          * <strong>example:</strong>
          * <blockquote>
@@ -137,7 +137,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String comparisonOperator;
 
         /**
-         * <p>[负载触发参数] 统计次数。</p>
+         * <p>[Load trigger parameter] The evaluation count.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -146,7 +146,7 @@ public class ScalingRuleV1 extends TeaModel {
         public Integer evaluationCount;
 
         /**
-         * <p>[时间调度参数] 周期类型周期过期时间。</p>
+         * <p>[Time scheduling parameter] The recurrence expiration time.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -155,7 +155,7 @@ public class ScalingRuleV1 extends TeaModel {
         public Integer launchExpirationTime;
 
         /**
-         * <p>[时间调度参数] 周期类型周期开始时间。</p>
+         * <p>[Time scheduling parameter] The start time of the period.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-09-15T04:02Z</p>
@@ -164,7 +164,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String launchTime;
 
         /**
-         * <p>[负载触发参数] 度量名称。</p>
+         * <p>[Load trigger parameter] The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>YarnRootAvailableVCores</p>
@@ -173,7 +173,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String metricName;
 
         /**
-         * <p>[负载触发参数] 统计时长,单位分钟。</p>
+         * <p>[Load trigger parameter] The statistical period in minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -182,7 +182,7 @@ public class ScalingRuleV1 extends TeaModel {
         public Integer period;
 
         /**
-         * <p>[时间调度参数] 周期类型周期结束时间。</p>
+         * <p>[Time scheduling parameter] The end time of the recurrence.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-09-16T05:02Z</p>
@@ -191,7 +191,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String recurrenceEndTime;
 
         /**
-         * <p>[时间调度参数] 周期类型。</p>
+         * <p>[Time scheduling parameter] The recurrence type.</p>
          * 
          * <strong>example:</strong>
          * <p>Daily</p>
@@ -200,7 +200,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String recurrenceType;
 
         /**
-         * <p>[时间调度参数] 周期类型周期值。</p>
+         * <p>[Time scheduling parameter] The recurrence value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -209,7 +209,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String recurrenceValue;
 
         /**
-         * <p>[负载触发参数] 统计方式。</p>
+         * <p>[Load trigger parameter] The statistical method.</p>
          * 
          * <strong>example:</strong>
          * <p>Average</p>
@@ -218,7 +218,7 @@ public class ScalingRuleV1 extends TeaModel {
         public String statistics;
 
         /**
-         * <p>[负载触发参数] 阈值。</p>
+         * <p>[Load trigger parameter] The threshold.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -5,9 +5,7 @@ import com.aliyun.tea.*;
 
 public class NodeSelector extends TeaModel {
     /**
-     * <blockquote>
-     * <p>This parameter is deprecated. Use <code>NodeGroupIds</code> instead.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and replaced by the NodeGroupIds parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>ng-869471354ecd****</p>
@@ -17,15 +15,13 @@ public class NodeSelector extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The IDs of the node groups to select.</p>
+     * <p>The array of node group IDs.</p>
      */
     @NameInMap("NodeGroupIds")
     public java.util.List<String> nodeGroupIds;
 
     /**
-     * <blockquote>
-     * <p>This parameter is deprecated. Use <code>NodeGroupNames</code> instead.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and replaced by NodeGroupNames.</p>
      * 
      * <strong>example:</strong>
      * <p>master-1</p>
@@ -35,13 +31,13 @@ public class NodeSelector extends TeaModel {
     public String nodeGroupName;
 
     /**
-     * <p>The names of the node groups to select.</p>
+     * <p>The array of node group names.</p>
      */
     @NameInMap("NodeGroupNames")
     public java.util.List<String> nodeGroupNames;
 
     /**
-     * <p>The types of node groups to select. This parameter applies only when <code>NodeSelectType</code> is set to <code>NODE_GROUP</code> and <code>NodeGroupIds</code> is not specified. The array can contain up to 10 elements.</p>
+     * <p>The node group types. This parameter takes effect when NodeSelectType is set to NODE_GROUP and the NodeGroupId parameter is empty. Valid values of N: 0 to 10.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;CORE&quot;,&quot;TASK&quot;]</p>
@@ -50,7 +46,7 @@ public class NodeSelector extends TeaModel {
     public java.util.List<String> nodeGroupTypes;
 
     /**
-     * <p>The names of the nodes to select. This parameter applies only when <code>NodeSelectType</code> is set to <code>NODE</code>.</p>
+     * <p>The list of node names. This parameter takes effect when NodeSelectType is set to NODE.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;core1-1&quot;]</p>
@@ -61,12 +57,9 @@ public class NodeSelector extends TeaModel {
     /**
      * <p>The node selection type. Valid values:</p>
      * <ul>
-     * <li><p><code>CLUSTER</code>: Selects all nodes in the cluster.</p>
-     * </li>
-     * <li><p><code>NODE_GROUP</code>: Selects nodes by their node group.</p>
-     * </li>
-     * <li><p><code>NODE</code>: Selects specific nodes by name.</p>
-     * </li>
+     * <li>CLUSTER: cluster</li>
+     * <li>NODE_GROUP: node group</li>
+     * <li>NODE: node</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

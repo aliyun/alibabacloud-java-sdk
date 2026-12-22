@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Application extends TeaModel {
     /**
-     * <p>The application name. You can find the list of application names for each EMR distribution on the cluster creation page in the EMR console.</p>
+     * <p>The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

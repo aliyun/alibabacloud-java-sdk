@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DiskSize extends TeaModel {
     /**
-     * <p>磁盘类型。</p>
+     * <p>The cloud disk type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DiskSize extends TeaModel {
     public String category;
 
     /**
-     * <p>单位GB。</p>
+     * <p>The cloud disk size in GB.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>

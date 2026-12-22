@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CostNodeGroupConfig extends TeaModel {
     /**
-     * <p>实例类型列表。</p>
+     * <p>The list of instance types.</p>
      */
     @NameInMap("InstanceTypes")
     public java.util.List<CostInstanceType> instanceTypes;
 
     /**
-     * <p>最大节点数限制。</p>
+     * <p>The maximum number of nodes allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -20,7 +20,7 @@ public class CostNodeGroupConfig extends TeaModel {
     public Integer maximalNodeCount;
 
     /**
-     * <p>最小节点数限制。</p>
+     * <p>The minimum number of nodes allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -29,7 +29,7 @@ public class CostNodeGroupConfig extends TeaModel {
     public Integer minimalNodeCount;
 
     /**
-     * <p>节点数。</p>
+     * <p>The number of nodes.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -37,15 +37,21 @@ public class CostNodeGroupConfig extends TeaModel {
     @NameInMap("NodeCount")
     public Integer nodeCount;
 
+    /**
+     * <p>The name of the node group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>master-1-1</p>
+     */
     @NameInMap("NodeGroupName")
     public String nodeGroupName;
 
     /**
-     * <p>节点组类型。取值范围：</p>
+     * <p>The node group type. Valid values:</p>
      * <ul>
-     * <li>MASTER：管理类型节点组。</li>
-     * <li>CORE：存储类型节点组。</li>
-     * <li>TASK：计算类型节点组。</li>
+     * <li>MASTER: management node group.</li>
+     * <li>CORE: storage node group.</li>
+     * <li>TASK: compute node group.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +61,10 @@ public class CostNodeGroupConfig extends TeaModel {
     public String nodeGroupType;
 
     /**
-     * <p>付费类型。</p>
+     * <p>The billing method.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PayAsYouGo</p>
      */
     @NameInMap("PaymentType")
     public String paymentType;

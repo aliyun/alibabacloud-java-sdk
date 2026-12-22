@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListComponentsResponseBody extends TeaModel {
     /**
-     * <p>The list of component information.</p>
+     * <p>The list of components.</p>
      */
     @NameInMap("Components")
     public java.util.List<Components> components;
 
     /**
-     * <p>The maximum number of entries returned.</p>
+     * <p>The maximum number of records returned for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListComponentsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token. It can be used in the next request to retrieve a new page of results.</p>
+     * <p>The pagination token that indicates the position of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -38,7 +38,7 @@ public class ListComponentsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -126,7 +126,7 @@ public class ListComponentsResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The total number of instances on which the component is installed.</p>
+         * <p>The total number of ECS instances on which the component is installed.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

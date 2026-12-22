@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RenewInstance extends TeaModel {
     /**
-     * <p>emr实例续费时长。</p>
+     * <p>The EMR instance renewal duration.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -14,7 +14,7 @@ public class RenewInstance extends TeaModel {
     public Integer emrRenewDuration;
 
     /**
-     * <p>emr实例续费时长单位。</p>
+     * <p>The EMR instance renewal duration unit.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -23,7 +23,7 @@ public class RenewInstance extends TeaModel {
     public String emrRenewDurationUnit;
 
     /**
-     * <p>节点ID。</p>
+     * <p>The node ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class RenewInstance extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>续费时长。</p>
+     * <p>The renewal duration.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -42,7 +42,7 @@ public class RenewInstance extends TeaModel {
     public Integer renewDuration;
 
     /**
-     * <p>付费时长单位。</p>
+     * <p>The billing duration unit.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>

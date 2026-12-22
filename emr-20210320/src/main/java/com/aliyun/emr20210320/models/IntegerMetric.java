@@ -4,9 +4,21 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class IntegerMetric extends TeaModel {
+    /**
+     * <p>The unit.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vcore</p>
+     */
     @NameInMap("Unit")
     public String unit;
 
+    /**
+     * <p>The value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>16</p>
+     */
     @NameInMap("Value")
     public Integer value;
 

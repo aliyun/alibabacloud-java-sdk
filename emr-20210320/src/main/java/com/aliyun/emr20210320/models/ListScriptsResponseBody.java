@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListScriptsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries returned in the request.</p>
+     * <p>The maximum number of records returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class ListScriptsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to start the next query.</p>
+     * <p>The token that marks the position of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>dd6b1b2a-5837-5237-abe4-ff0c89568982</p>
@@ -23,7 +23,7 @@ public class ListScriptsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -38,7 +38,7 @@ public class ListScriptsResponseBody extends TeaModel {
     public java.util.List<Scripts> scripts;
 
     /**
-     * <p>The total number of entries that meet the request conditions.</p>
+     * <p>The total number of records that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -102,7 +102,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String action;
 
         /**
-         * <p>The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL.</p>
+         * <p>The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639715635819</p>
@@ -111,12 +111,10 @@ public class ListScriptsResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The policy used to handle an execution failure. Valid values:</p>
+         * <p>The strategy to use when execution fails. Valid values:</p>
          * <ul>
-         * <li><p>FAILED_CONTINUE: Continue the execution.</p>
-         * </li>
-         * <li><p>FAILED_BLOCK: Block the execution.</p>
-         * </li>
+         * <li>FAILED_CONTINUE: Continue execution after a failure.</li>
+         * <li>FAILED_BLOCK: Block execution after a failure.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,12 +124,10 @@ public class ListScriptsResponseBody extends TeaModel {
         public String executionFailStrategy;
 
         /**
-         * <p>The time to execute the script. Valid values:</p>
+         * <p>The timing of execution. Valid values:</p>
          * <ul>
-         * <li><p>BEFORE_INSTALL: before application installation.</p>
-         * </li>
-         * <li><p>AFTER_STARTED: after application startup.</p>
-         * </li>
+         * <li>BEFORE_INSTALL: Before application installation.</li>
+         * <li>AFTER_STARTED: After application startup.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -141,14 +137,11 @@ public class ListScriptsResponseBody extends TeaModel {
         public String executionMoment;
 
         /**
-         * <p>The execution status of the script. This parameter is returned only when <code>ScriptType</code> is set to <code>NORMAL</code>. Valid values:</p>
+         * <p>The execution state of the script. This parameter is returned only when ScriptType is set to NORMAL. Valid values:</p>
          * <ul>
-         * <li><p>SCRIPT_COMPLETED: The script is successfully executed.</p>
-         * </li>
-         * <li><p>SCRIPT_SUBMISSION_FAILED: The script fails to be executed.</p>
-         * </li>
-         * <li><p>SCRIPT_RUNNING: The script is being executed.</p>
-         * </li>
+         * <li>SCRIPT_COMPLETED: The script is executed successfully.</li>
+         * <li>SCRIPT_SUBMISSION_FAILED: The script execution failed.</li>
+         * <li>SCRIPT_RUNNING: The script is being executed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -158,7 +151,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String executionState;
 
         /**
-         * <p>The time when the script was last updated.</p>
+         * <p>The time when the script was last modified. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639714634819</p>
@@ -182,7 +175,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The runtime parameters of the script.</p>
+         * <p>The execution parameters of the script.</p>
          * 
          * <strong>example:</strong>
          * <p>--mode=client -h -p</p>
@@ -191,7 +184,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String scriptArgs;
 
         /**
-         * <p>The script ID.</p>
+         * <p>The ID of the script.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-bf25219d103043a0820613e32781****</p>
@@ -200,7 +193,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String scriptId;
 
         /**
-         * <p>The script name.</p>
+         * <p>The name of the script.</p>
          * 
          * <strong>example:</strong>
          * <p>check_env</p>
@@ -209,7 +202,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String scriptName;
 
         /**
-         * <p>The script path.</p>
+         * <p>The path of the script.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket1/check_evn.sh</p>
@@ -218,7 +211,7 @@ public class ListScriptsResponseBody extends TeaModel {
         public String scriptPath;
 
         /**
-         * <p>The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL.</p>
+         * <p>The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639714634000</p>

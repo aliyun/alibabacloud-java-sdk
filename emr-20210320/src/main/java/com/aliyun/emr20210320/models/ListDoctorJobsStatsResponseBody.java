@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDoctorJobsStatsResponseBody extends TeaModel {
     /**
-     * <p>The summary of job information.</p>
+     * <p>The list of task summary information.</p>
      */
     @NameInMap("Data")
     public java.util.List<Data> data;
 
     /**
-     * <p>The maximum number of entries returned.</p>
+     * <p>The maximum number of records returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token.</p>
+     * <p>The pagination token that indicates the position from which to start the next read.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -38,7 +38,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of records that meet the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,7 +93,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
 
     public static class AppsCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total apps count</p>
@@ -102,7 +102,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>appsCount</p>
@@ -111,7 +111,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -120,7 +120,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -169,7 +169,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
 
     public static class MemSeconds extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total memory usage over time in seconds</p>
@@ -178,7 +178,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>memSeconds</p>
@@ -187,7 +187,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB * Sec</p>
@@ -196,7 +196,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>12312312</p>
@@ -245,7 +245,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
 
     public static class VcoreSeconds extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total vcore usage over time in seconds</p>
@@ -254,7 +254,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>vcoreSeconds</p>
@@ -263,7 +263,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>VCores * Sec</p>
@@ -272,7 +272,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>11123</p>
@@ -321,19 +321,19 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
 
     public static class Data extends TeaModel {
         /**
-         * <p>The total number of jobs.</p>
+         * <p>The total number of tasks.</p>
          */
         @NameInMap("AppsCount")
         public AppsCount appsCount;
 
         /**
-         * <p>The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.</p>
+         * <p>The total memory usage.</p>
          */
         @NameInMap("MemSeconds")
         public MemSeconds memSeconds;
 
         /**
-         * <p>The YARN queue to which the job was submitted.</p>
+         * <p>The YARN queue to which the task is submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>DW</p>
@@ -342,7 +342,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String queue;
 
         /**
-         * <p>The type of the compute engine.</p>
+         * <p>The computing engine type.</p>
          * 
          * <strong>example:</strong>
          * <p>SPARK</p>
@@ -351,7 +351,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The username that is used to submit the job.</p>
+         * <p>The username of the user who submitted the task.</p>
          * 
          * <strong>example:</strong>
          * <p>DW</p>
@@ -360,7 +360,7 @@ public class ListDoctorJobsStatsResponseBody extends TeaModel {
         public String user;
 
         /**
-         * <p>The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.</p>
+         * <p>The total CPU usage.</p>
          */
         @NameInMap("VcoreSeconds")
         public VcoreSeconds vcoreSeconds;

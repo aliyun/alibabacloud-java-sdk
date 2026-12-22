@@ -8,7 +8,7 @@ public class RunApiTemplateResponseBody extends TeaModel {
      * <p>The content returned for the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;clusterId\&quot;:\&quot;c-b7be171f1928****\&quot;,\&quot;operationId\&quot;:\&quot;op-61126efe629d****\&quot;}</p>
+     * <p>{&quot;clusterId&quot;:&quot;c-b7be171f1928****&quot;,&quot;operationId&quot;:&quot;op-61126efe629d****&quot;}</p>
      */
     @NameInMap("Data")
     public String data;

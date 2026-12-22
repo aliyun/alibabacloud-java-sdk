@@ -15,7 +15,7 @@ public class ListDoctorHiveTablesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</p>
+     * <p>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ListDoctorHiveTablesRequest extends TeaModel {
     public String dateTime;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -34,7 +34,7 @@ public class ListDoctorHiveTablesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+     * <p>The pagination token that specifies the starting position for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -43,51 +43,51 @@ public class ListDoctorHiveTablesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The basis on which you want to sort the query results. Valid values:</p>
+     * <p>The sort criterion. Valid values:</p>
      * <ul>
      * <li>partitionNum: the number of partitions.</li>
      * <li>totalFileCount: the total number of files.</li>
-     * <li>largeFileCount: the number of large files. Large files are those with a size greater than 1 GB.</li>
-     * <li>mediumFileCount: the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</li>
-     * <li>smallFileCount: the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</li>
-     * <li>tinyFileCount: the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</li>
-     * <li>emptyFileCount: the number of empty files. Empty files are those with a size of 0 MB.</li>
-     * <li>largeFileRatio: the proportion of large files. Large files are those with a size greater than 1 GB.</li>
-     * <li>mediumFileRatio: the proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</li>
-     * <li>smallFileRatio: the proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</li>
-     * <li>tinyFileRatio: the proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</li>
-     * <li>emptyFileRatio: the proportion of empty files. Empty files are those with a size of 0 MB.</li>
-     * <li>hotDataSize: the amount of hot data. Hot data refers to data that is accessed in previous seven days.</li>
-     * <li>WarmDataSize: the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</li>
-     * <li>coldDataSize: the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</li>
-     * <li>freezeDataSize: the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</li>
-     * <li>totalDataSize: the total amount of data.</li>
-     * <li>hotDataRatio: the proportion of hot data. Hot data refers to data that is accessed in previous seven days.</li>
-     * <li>WarmDataRatio: the proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</li>
-     * <li>coldDataRatio: the proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</li>
-     * <li>freezeDataRatio: the proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</li>
+     * <li>largeFileCount: the number of large files. A large file is larger than 1 GB in size.</li>
+     * <li>mediumFileCount: the number of medium files. A medium file is 128 MB to 1 GB in size.</li>
+     * <li>smallFileCount: the number of small files. A small file is 10 MB to 128 MB in size.</li>
+     * <li>tinyFileCount: the number of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.</li>
+     * <li>emptyFileCount: the number of empty files. An empty file is 0 MB in size.</li>
+     * <li>largeFileRatio: the proportion of large files. A large file is larger than 1 GB in size.</li>
+     * <li>mediumFileRatio: the proportion of medium files. A medium file is 128 MB to 1 GB in size.</li>
+     * <li>smallFileRatio: the proportion of small files. A small file is 10 MB to 128 MB in size.</li>
+     * <li>tinyFileRatio: the proportion of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.</li>
+     * <li>emptyFileRatio: the proportion of empty files. An empty file is 0 MB in size.</li>
+     * <li>hotDataSize: the size of hot data. Hot data refers to data accessed within the last 7 days.</li>
+     * <li>warmDataSize: the size of warm data. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.</li>
+     * <li>coldDataSize: the size of cold data. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.</li>
+     * <li>freezeDataSize: the size of frozen data. Frozen data refers to data not accessed within the last 90 days.</li>
+     * <li>totalDataSize: the total data size.</li>
+     * <li>hotDataRatio: the proportion of hot data. Hot data refers to data accessed within the last 7 days.</li>
+     * <li>warmDataRatio: the proportion of warm data. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.</li>
+     * <li>coldDataRatio: the proportion of cold data. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.</li>
+     * <li>freezeDataRatio: the proportion of frozen data. Frozen data refers to data not accessed within the last 90 days.</li>
      * <li>totalFileDayGrowthCount: the daily increment of the total number of files.</li>
-     * <li>largeFileDayGrowthCount: the daily increment of the number of large files. Large files are those with a size greater than 1 GB.</li>
-     * <li>mediumFileDayGrowthCount: the daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</li>
-     * <li>smallFileDayGrowthCount: the daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</li>
-     * <li>tinyFileDayGrowthCount: the daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</li>
-     * <li>emptyFileDayGrowthCount: the daily increment of the number of empty files. Empty files are those with a size of 0 MB.</li>
-     * <li>hotDataDayGrowthSize: the daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</li>
-     * <li>warmDataDayGrowthSize: the daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</li>
-     * <li>coldDataDayGrowthSize: the daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</li>
-     * <li>freezeDataDayGrowthSize: the daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</li>
-     * <li>totalDataDayGrowthSize: the daily increment of the amount of total data.</li>
-     * <li>totalFileCountDayGrowthRatio: the day-to-day growth rate of the total number of files.</li>
-     * <li>largeFileCountDayGrowthRatio: the day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.</li>
-     * <li>mediumFileCountDayGrowthRatio: the day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</li>
-     * <li>smallFileCountDayGrowthRatio: the day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</li>
-     * <li>tinyFileCountDayGrowthRatio: the day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</li>
-     * <li>emptyFileCountDayGrowthRatio: the day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.</li>
-     * <li>hotDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</li>
-     * <li>warmDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</li>
-     * <li>coldDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</li>
-     * <li>freezeDataSizeDayGrowthRatio: the day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</li>
-     * <li>totalDataSizeDayGrowthRatio: the day-to-day growth rate of the total amount of data.</li>
+     * <li>largeFileDayGrowthCount: the daily increment of the number of large files. A large file is larger than 1 GB in size.</li>
+     * <li>mediumFileDayGrowthCount: the daily increment of the number of medium files. A medium file is 128 MB to 1 GB in size.</li>
+     * <li>smallFileDayGrowthCount: the daily increment of the number of small files. A small file is 10 MB to 128 MB in size.</li>
+     * <li>tinyFileDayGrowthCount: the daily increment of the number of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.</li>
+     * <li>emptyFileDayGrowthCount: the daily increment of the number of empty files. An empty file is 0 MB in size.</li>
+     * <li>hotDataDayGrowthSize: the daily increment of the hot data size. Hot data refers to data accessed within the last 7 days.</li>
+     * <li>warmDataDayGrowthSize: the daily increment of the warm data size. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.</li>
+     * <li>coldDataDayGrowthSize: the daily increment of the cold data size. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.</li>
+     * <li>freezeDataDayGrowthSize: the daily increment of the frozen data size. Frozen data refers to data not accessed within the last 90 days.</li>
+     * <li>totalDataDayGrowthSize: the daily increment of the total data size.</li>
+     * <li>totalFileCountDayGrowthRatio: the day-over-day growth rate of the total number of files.</li>
+     * <li>largeFileCountDayGrowthRatio: the day-over-day growth rate of the number of large files. A large file is larger than 1 GB in size.</li>
+     * <li>mediumFileCountDayGrowthRatio: the day-over-day growth rate of the number of medium files. A medium file is 128 MB to 1 GB in size.</li>
+     * <li>smallFileCountDayGrowthRatio: the day-over-day growth rate of the number of small files. A small file is 10 MB to 128 MB in size.</li>
+     * <li>tinyFileCountDayGrowthRatio: the day-over-day growth rate of the number of tiny files. A tiny file is larger than 0 MB and smaller than 10 MB in size.</li>
+     * <li>emptyFileCountDayGrowthRatio: the day-over-day growth rate of the number of empty files. An empty file is 0 MB in size.</li>
+     * <li>hotDataSizeDayGrowthRatio: the day-over-day growth rate of the hot data size. Hot data refers to data accessed within the last 7 days.</li>
+     * <li>warmDataSizeDayGrowthRatio: the day-over-day growth rate of the warm data size. Warm data refers to data not accessed within the last 7 days but accessed within the last 30 days.</li>
+     * <li>coldDataSizeDayGrowthRatio: the day-over-day growth rate of the cold data size. Cold data refers to data not accessed within the last 30 days but accessed within the last 90 days.</li>
+     * <li>freezeDataSizeDayGrowthRatio: the day-over-day growth rate of the frozen data size. Frozen data refers to data not accessed within the last 90 days.</li>
+     * <li>totalDataSizeDayGrowthRatio: the day-over-day growth rate of the total data size.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,10 +97,12 @@ public class ListDoctorHiveTablesRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The order in which you want to sort the query results. Valid value:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>ASC: in ascending order</li>
-     * <li>DESC: in descending order</li>
+     * <li><p>ASC: ascending order.</p>
+     * </li>
+     * <li><p>DESC: descending order.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -120,10 +122,10 @@ public class ListDoctorHiveTablesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The table names, which are used to filter the query results.</p>
+     * <p>The list of table names used to filter the results.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;dw.dwd_creta_service_order_long_renew_long_da&quot;]</p>
      */
     @NameInMap("TableNames")
     public java.util.List<String> tableNames;

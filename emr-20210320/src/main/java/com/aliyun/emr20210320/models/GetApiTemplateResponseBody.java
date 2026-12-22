@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class GetApiTemplateResponseBody extends TeaModel {
     /**
-     * <p>The content of the API operation template.</p>
+     * <p>The API template content.</p>
      */
     @NameInMap("Data")
     @Deprecated
     public ApiTemplate data;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>

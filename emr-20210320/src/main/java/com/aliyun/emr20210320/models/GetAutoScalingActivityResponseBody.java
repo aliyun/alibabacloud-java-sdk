@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAutoScalingActivityResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -14,7 +14,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The details of the scaling activity.</p>
+     * <p>The scaling activity information.</p>
      */
     @NameInMap("ScalingActivity")
     public ScalingActivity scalingActivity;
@@ -42,7 +42,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
 
     public static class ScalingActivity extends TeaModel {
         /**
-         * <p>The ID of the scaling activity.</p>
+         * <p>The scaling activity ID.</p>
          * 
          * <strong>example:</strong>
          * <p>asa-36373b084d6b4b13aa50f4129a9e****</p>
@@ -59,14 +59,10 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         /**
          * <p>The state of the scaling activity. Valid values:</p>
          * <ul>
-         * <li><p>REJECTED: rejected.</p>
-         * </li>
-         * <li><p>SUCCESSFUL: successful.</p>
-         * </li>
-         * <li><p>FAILED: failed.</p>
-         * </li>
-         * <li><p>IN_PROGRESS: in progress.</p>
-         * </li>
+         * <li>REJECTED: Rejected.</li>
+         * <li>SUCCESSFUL: Successful.</li>
+         * <li>FAILED: Failed.</li>
+         * <li>IN_PROGRESS: In progress.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -78,10 +74,8 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         /**
          * <p>The type of the scaling activity. Valid values:</p>
          * <ul>
-         * <li><p>SCALE_OUT: scale-out.</p>
-         * </li>
-         * <li><p>SCALE_IN: scale-in.</p>
-         * </li>
+         * <li>SCALE_OUT: Scale-out.</li>
+         * <li>SCALE_IN: Scale-in.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -109,7 +103,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The end time of the scaling activity.</p>
+         * <p>The end time of the scaling activity. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639715634819</p>
@@ -118,7 +112,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The number of instances that are added or removed.</p>
+         * <p>The expected number of instances to scale.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -127,7 +121,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         public Integer expectNum;
 
         /**
-         * <p>The node group ID.</p>
+         * <p>The ID of the node group.</p>
          * 
          * <strong>example:</strong>
          * <p>ng-869471354ecd****</p>
@@ -145,7 +139,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         public String nodeGroupName;
 
         /**
-         * <p>The operation ID.</p>
+         * <p>The ID of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>op-13c37a77c505****</p>
@@ -154,7 +148,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         public String operationId;
 
         /**
-         * <p>The policy type.</p>
+         * <p>The type of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>AUTO</p>
@@ -178,7 +172,7 @@ public class GetAutoScalingActivityResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The start time of the scaling activity.</p>
+         * <p>The start time of the scaling activity. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1639714634819</p>

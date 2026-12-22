@@ -5,7 +5,14 @@ import com.aliyun.tea.*;
 
 public class AutoRenewInstance extends TeaModel {
     /**
-     * <p>自动续费。</p>
+     * <p>Specifies whether to enable auto-renewal. Valid values:</p>
+     * <ul>
+     * <li><p>true: Enabled.</p>
+     * </li>
+     * <li><p>false: Disabled.</p>
+     * </li>
+     * </ul>
+     * <p>Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +21,7 @@ public class AutoRenewInstance extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>自动续费时长。</p>
+     * <p>The auto-renewal duration. If AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -23,7 +30,13 @@ public class AutoRenewInstance extends TeaModel {
     public Integer autoRenewDuration;
 
     /**
-     * <p>自动付费时长单位。</p>
+     * <p>The unit of the auto-renewal duration. Valid values:</p>
+     * <ul>
+     * <li><p>Month: months.</p>
+     * </li>
+     * <li><p>Year: years.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -32,7 +45,7 @@ public class AutoRenewInstance extends TeaModel {
     public String autoRenewDurationUnit;
 
     /**
-     * <p>emr实例自动续费时长。</p>
+     * <p>The auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. If EmrAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -41,7 +54,13 @@ public class AutoRenewInstance extends TeaModel {
     public Integer emrAutoRenewDuration;
 
     /**
-     * <p>emr实例自动续费时长单位。</p>
+     * <p>The unit of the auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. Valid values:</p>
+     * <ul>
+     * <li><p>Month: months.</p>
+     * </li>
+     * <li><p>Year: years.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -50,7 +69,7 @@ public class AutoRenewInstance extends TeaModel {
     public String emrAutoRenewDurationUnit;
 
     /**
-     * <p>节点ID。</p>
+     * <p>The node ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

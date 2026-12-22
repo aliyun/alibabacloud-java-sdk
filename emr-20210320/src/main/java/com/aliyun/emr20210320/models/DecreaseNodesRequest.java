@@ -6,12 +6,18 @@ import com.aliyun.tea.*;
 public class DecreaseNodesRequest extends TeaModel {
     /**
      * <p>The cooldown time between batches.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("BatchInterval")
     public Integer batchInterval;
 
     /**
-     * <p>The number of nodes to concurrently take offline in a single batch.</p>
+     * <p>The number of nodes to take offline concurrently per batch.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("BatchSize")
     public Integer batchSize;
@@ -27,7 +33,7 @@ public class DecreaseNodesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The number of nodes to remove. The value must be less than the number of active nodes in the node group.</p>
+     * <p>The number of nodes to scale in. The value must be less than the number of active nodes in the current node group.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -46,7 +52,7 @@ public class DecreaseNodesRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>An array of node IDs. The array can contain from 1 to 500 elements.</p>
+     * <p>The array of node IDs. Valid values for N: 1 to 500.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;i-bp1cudc25w2bfwl5****&quot;]</p>

@@ -5,40 +5,55 @@ import com.aliyun.tea.*;
 
 public class ValueConstraints extends TeaModel {
     /**
-     * <p>默认值。</p>
+     * <p>The default value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("DefaultValue")
     public Integer defaultValue;
 
     /**
-     * <p>结束值。</p>
+     * <p>The end value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5000</p>
      */
     @NameInMap("End")
     public Integer end;
 
     /**
-     * <p>起始值。</p>
+     * <p>The start value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("Start")
     public Integer start;
 
     /**
-     * <p>步长。</p>
+     * <p>The step size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("Step")
     public Integer step;
 
     /**
-     * <p>值限制类型。</p>
+     * <p>The value constraint type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>STEP</p>
      */
     @NameInMap("Type")
     public String type;
 
     /**
-     * <p>枚举值。</p>
+     * <p>The enumeration values.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[1]</p>
      */
     @NameInMap("Values")
     public java.util.List<Integer> values;

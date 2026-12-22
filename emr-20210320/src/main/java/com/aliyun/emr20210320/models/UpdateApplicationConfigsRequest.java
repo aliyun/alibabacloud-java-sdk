@@ -7,9 +7,6 @@ public class UpdateApplicationConfigsRequest extends TeaModel {
     /**
      * <p>The list of application configurations.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CLUSTER</p>
      */
     @NameInMap("ApplicationConfigs")
     public java.util.List<UpdateApplicationConfig> applicationConfigs;
@@ -35,14 +32,11 @@ public class UpdateApplicationConfigsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The operation on the configuration items. Valid values:</p>
+     * <p>The configuration item action. Valid values:</p>
      * <ul>
-     * <li><p>ADD: Adds configuration items.</p>
-     * </li>
-     * <li><p>UPDATE: Updates configuration items.</p>
-     * </li>
-     * <li><p>DELETE: Deletes configuration items.</p>
-     * </li>
+     * <li>ADD: Add.</li>
+     * <li>UPDATE: Update.</li>
+     * <li>DELETE: Delete.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,12 +46,10 @@ public class UpdateApplicationConfigsRequest extends TeaModel {
     public String configAction;
 
     /**
-     * <p>The scope of the configuration operation. Valid values:</p>
+     * <p>The configuration scope. Valid values:</p>
      * <ul>
-     * <li><p>CLUSTER: The cluster level.</p>
-     * </li>
-     * <li><p>NODE_GROUP: The node group level.</p>
-     * </li>
+     * <li>CLUSTER: Cluster level.</li>
+     * <li>NODE_GROUP: Node group level.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -94,8 +86,7 @@ public class UpdateApplicationConfigsRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>Specifies whether to refresh the configurations.
-     * The default value is true.</p>
+     * <p>Specifies whether to refresh the configuration. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

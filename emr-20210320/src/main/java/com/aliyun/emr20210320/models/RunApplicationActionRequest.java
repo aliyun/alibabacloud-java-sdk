@@ -58,7 +58,7 @@ public class RunApplicationActionRequest extends TeaModel {
      * <p>The description of the execution.</p>
      * 
      * <strong>example:</strong>
-     * <p>Running description</p>
+     * <p>运行描述</p>
      */
     @NameInMap("Description")
     public String description;

@@ -15,23 +15,23 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The range of end time. You can filter jobs whose end time falls within the specified time range.</p>
+     * <p>The end time range. This parameter is used to filter tasks whose end time falls within a specified time range.</p>
      */
     @NameInMap("EndRange")
     public EndRange endRange;
 
     /**
-     * <p>The fields that are used for grouping data.</p>
-     * <p>Currently, only the first value is used for grouping data. Combinations of multiple values will be supported in the future.</p>
+     * <p>The list of grouping fields.</p>
+     * <p>Currently, only the first value is used. Multiple cross-grouping fields will be supported in the future.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;type&quot;]</p>
      */
     @NameInMap("GroupBy")
     public java.util.List<String> groupBy;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -40,7 +40,7 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+     * <p>The pagination token that specifies the position from which to start reading.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -49,10 +49,10 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The field that you use to sort the query results. Valid values:</p>
+     * <p>The sort field. Valid values:</p>
      * <ul>
-     * <li>vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running</li>
-     * <li>memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running</li>
+     * <li>vcoreSeconds: The CPU usage of the task.</li>
+     * <li>memSeconds: The memory usage of the task.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,10 +62,10 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The order in which you want to sort the query results. Valid values:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>ASC: in ascending order</li>
-     * <li>DESC: in descending order</li>
+     * <li>ASC: Ascending order.</li>
+     * <li>DESC: Descending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -85,7 +85,7 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The range of start time. You can filter jobs whose start time falls within the specified time range.</p>
+     * <p>The start time range. This parameter is used to filter tasks whose start time falls within a specified time range.</p>
      */
     @NameInMap("StartRange")
     public StartRange startRange;
@@ -169,7 +169,7 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
 
     public static class EndRange extends TeaModel {
         /**
-         * <p>The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end of the task end time range. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1680019200000</p>
@@ -178,7 +178,7 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start of the task end time range. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1675180800000</p>
@@ -211,7 +211,7 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
 
     public static class StartRange extends TeaModel {
         /**
-         * <p>The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+         * <p>The end of the task submission time range. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1666406820000</p>
@@ -220,7 +220,7 @@ public class ListDoctorJobsStatsRequest extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.</p>
+         * <p>The start of the task submission time range. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1679036826987</p>

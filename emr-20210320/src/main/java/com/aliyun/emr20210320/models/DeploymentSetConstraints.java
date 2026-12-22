@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeploymentSetConstraints extends TeaModel {
     /**
-     * <p>默认值。</p>
+     * <p>The default value.</p>
      * 
      * <strong>example:</strong>
      * <p>CLUSTER</p>
@@ -14,20 +14,22 @@ public class DeploymentSetConstraints extends TeaModel {
     public String defaultValue;
 
     /**
+     * <p>Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.</p>
+     * 
      * <strong>example:</strong>
-     * <p>是否启用部署集限制策略</p>
+     * <p>ENABLED</p>
      */
     @NameInMap("EnableState")
     public String enableState;
 
     /**
-     * <p>替换策略。</p>
+     * <p>The replacement strategy.</p>
      */
     @NameInMap("ReplacementStrategy")
     public ReplacementStrategy replacementStrategy;
 
     /**
-     * <p>枚举值。</p>
+     * <p>The enumeration values.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;CLUSTER&quot;,&quot;NODE_GROUP&quot;,&quot;NONE&quot;]</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateApplicationConfig extends TeaModel {
     /**
-     * <p>A description of the modification.</p>
+     * <p>The update description.</p>
      * 
      * <strong>example:</strong>
      * <p>dfs.namenode.checkpoint.period</p>
@@ -14,7 +14,7 @@ public class UpdateApplicationConfig extends TeaModel {
     public String configDescription;
 
     /**
-     * <p>The name of the application configuration file.</p>
+     * <p>The application configuration file name.</p>
      * 
      * <strong>example:</strong>
      * <p>hdfs-site.xml</p>

@@ -15,7 +15,7 @@ public class PutManagedScalingPolicyRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The maximum and minimum value constraints for the cluster.</p>
+     * <p>The maximum and minimum value constraints of the cluster.</p>
      */
     @NameInMap("Constraints")
     public ManagedScalingConstraints constraints;

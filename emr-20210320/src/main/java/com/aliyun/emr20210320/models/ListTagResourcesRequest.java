@@ -42,7 +42,7 @@ public class ListTagResourcesRequest extends TeaModel {
     public java.util.List<String> resourceIds;
 
     /**
-     * <p>The resource type. Set the value to \<code>cluster\\</code>.</p>
+     * <p>The resource type. Set the value to `cluster`.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

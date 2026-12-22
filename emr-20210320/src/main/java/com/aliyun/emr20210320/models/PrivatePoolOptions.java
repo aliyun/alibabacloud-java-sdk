@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class PrivatePoolOptions extends TeaModel {
     /**
-     * <p>The type of private pool that you want to use to start ECS instances. A private pool is generated when an elasticity assurance or a capacity reservation takes effect. You can select a private pool for starting ECS instances. Valid values: Open, Target, and None. If you set the parameter to Open, the system selects an open private pool to start instances. If no matching open private pools exist, the resources in the public pool are used. In this case, you do not need to specify the ID of the private pool. If you set the parameter to Target, the resources in the specified private pool are used to start ECS instances. If the specified private pool does not exist, ECS instances cannot be started. You must specify the ID of the private pool when you set the parameter to Target. If you set the parameter to None, the resources in private pools are not used to start instances. Default value: None.</p>
+     * <p>The private pool capacity options for instance startup. After an elasticity assurance or capacity reservation takes effect, private pool capacity is generated for you to select when starting instances. Valid values:</p>
+     * <ul>
+     * <li>Open: open mode. The system automatically matches open private pool capacity. If no eligible private pool capacity is available, public pool resources are used. In this mode, you do not need to specify the PrivatePoolIds parameter.</li>
+     * <li>Target: targeted mode. The instance is started by using the specified private pool capacity. If the specified private pool capacity is unavailable, the instance fails to start. In this mode, you must specify a private pool ID, which means the PrivatePoolIds parameter is required.</li>
+     * <li>None: no private pool mode. The instance is started without using private pool capacity.
+     * Default value: None.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Open</p>
@@ -14,10 +20,10 @@ public class PrivatePoolOptions extends TeaModel {
     public String matchCriteria;
 
     /**
-     * <p>The IDs of the private pools.</p>
+     * <p>The list of private pool IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>eap-bp67acfmxazb4****</p>
+     * <p>[&quot;eap-bp67acfmxazb4****&quot;]</p>
      */
     @NameInMap("PrivatePoolIds")
     public java.util.List<String> privatePoolIds;

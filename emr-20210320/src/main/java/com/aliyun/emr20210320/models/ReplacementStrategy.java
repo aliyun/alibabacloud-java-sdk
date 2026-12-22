@@ -4,6 +4,9 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class ReplacementStrategy extends TeaModel {
+    /**
+     * <p>The list of instance categories available for the replacement policy.</p>
+     */
     @NameInMap("InstanceCategories")
     public java.util.List<InstanceCategory> instanceCategories;
 

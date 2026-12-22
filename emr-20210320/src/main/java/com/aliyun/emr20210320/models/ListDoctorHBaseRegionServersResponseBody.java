@@ -11,7 +11,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
     public java.util.List<Data> data;
 
     /**
-     * <p>The maximum number of entries that are returned.</p>
+     * <p>The maximum number of records returned in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token.</p>
+     * <p>The token that indicates the position of the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -38,7 +38,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of records that meet the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,7 +93,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class AvgGc extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The efficiency of garbage collection in the system</p>
@@ -102,7 +102,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>avgGc</p>
@@ -111,7 +111,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -120,7 +120,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>37.9</p>
@@ -169,7 +169,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class CacheRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of the BlockCache memory size</p>
@@ -178,7 +178,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>cacheRatio</p>
@@ -187,7 +187,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -196,7 +196,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>96.7</p>
@@ -245,7 +245,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class DailyReadRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of read requests per day</p>
@@ -254,7 +254,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyReadRequest</p>
@@ -263,7 +263,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -272,7 +272,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>42571</p>
@@ -321,7 +321,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class DailyReadRequestDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The growth rate of daily read request quantity.</p>
@@ -330,7 +330,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyReadRequestDayGrowthRatio</p>
@@ -339,7 +339,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -348,7 +348,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -397,7 +397,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class DailyWriteRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of write requests per day</p>
@@ -406,7 +406,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyWriteRequest</p>
@@ -415,7 +415,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -424,7 +424,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>23124</p>
@@ -473,7 +473,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class DailyWriteRequestDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The growth rate of daily write request quantity.</p>
@@ -482,7 +482,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyWriteRequestDayGrowthRatio</p>
@@ -491,7 +491,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -500,7 +500,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -549,7 +549,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class RegionCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of regions count</p>
@@ -558,7 +558,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionCount</p>
@@ -567,7 +567,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -576,7 +576,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>81</p>
@@ -625,7 +625,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class TotalReadRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total number of read requests</p>
@@ -634,7 +634,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalReadRequest</p>
@@ -643,7 +643,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -652,7 +652,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>170500567</p>
@@ -701,7 +701,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class TotalRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total number of requests</p>
@@ -710,7 +710,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalRequest</p>
@@ -719,7 +719,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -728,7 +728,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>89499511</p>
@@ -777,7 +777,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class TotalWriteRequest extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total number of write requests</p>
@@ -786,7 +786,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalWriteRequest</p>
@@ -795,7 +795,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -804,7 +804,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>30109837</p>
@@ -853,37 +853,37 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
 
     public static class Metrics extends TeaModel {
         /**
-         * <p>The average garbage collection (GC) duration.</p>
+         * <p>The average garbage collection (GC) time.</p>
          */
         @NameInMap("AvgGc")
         public AvgGc avgGc;
 
         /**
-         * <p>The cache hit ratio.</p>
+         * <p>The cache ratio.</p>
          */
         @NameInMap("CacheRatio")
         public CacheRatio cacheRatio;
 
         /**
-         * <p>The number of daily read requests.</p>
+         * <p>The daily number of read requests.</p>
          */
         @NameInMap("DailyReadRequest")
         public DailyReadRequest dailyReadRequest;
 
         /**
-         * <p>The growth rate of the number of daily read requests.</p>
+         * <p>The daily growth rate of read requests.</p>
          */
         @NameInMap("DailyReadRequestDayGrowthRatio")
         public DailyReadRequestDayGrowthRatio dailyReadRequestDayGrowthRatio;
 
         /**
-         * <p>The number of daily write requests.</p>
+         * <p>The daily number of write requests.</p>
          */
         @NameInMap("DailyWriteRequest")
         public DailyWriteRequest dailyWriteRequest;
 
         /**
-         * <p>The growth rate of the number of daily write requests.</p>
+         * <p>The daily growth rate of write requests.</p>
          */
         @NameInMap("DailyWriteRequestDayGrowthRatio")
         public DailyWriteRequestDayGrowthRatio dailyWriteRequestDayGrowthRatio;
@@ -901,7 +901,7 @@ public class ListDoctorHBaseRegionServersResponseBody extends TeaModel {
         public TotalReadRequest totalReadRequest;
 
         /**
-         * <p>The cumulative number of all requests.</p>
+         * <p>The cumulative total number of requests.</p>
          */
         @NameInMap("TotalRequest")
         public TotalRequest totalRequest;

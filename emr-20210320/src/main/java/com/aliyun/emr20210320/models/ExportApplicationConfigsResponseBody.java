@@ -60,7 +60,7 @@ public class ExportApplicationConfigsResponseBody extends TeaModel {
         public String configFileName;
 
         /**
-         * <p>The file content. The content is Base64-encoded.</p>
+         * <p>The file content, encoded in Base64.</p>
          * 
          * <strong>example:</strong>
          * <p>export key=value</p>

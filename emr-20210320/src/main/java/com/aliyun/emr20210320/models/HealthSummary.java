@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class HealthSummary extends TeaModel {
     /**
+     * <p>The bad count.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -12,6 +14,8 @@ public class HealthSummary extends TeaModel {
     public Long badCount;
 
     /**
+     * <p>The good count.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -19,6 +23,8 @@ public class HealthSummary extends TeaModel {
     public Long goodCount;
 
     /**
+     * <p>The none count.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -26,6 +32,8 @@ public class HealthSummary extends TeaModel {
     public Long noneCount;
 
     /**
+     * <p>The stopped count.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -33,6 +41,8 @@ public class HealthSummary extends TeaModel {
     public Long stoppedCount;
 
     /**
+     * <p>The total count of component instances.</p>
+     * 
      * <strong>example:</strong>
      * <p>8</p>
      */
@@ -40,6 +50,8 @@ public class HealthSummary extends TeaModel {
     public Long totalCount;
 
     /**
+     * <p>The unknown count.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -47,6 +59,8 @@ public class HealthSummary extends TeaModel {
     public Long unknownCount;
 
     /**
+     * <p>The warning count.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */

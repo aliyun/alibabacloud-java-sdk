@@ -4,15 +4,27 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class ResourceSummary extends TeaModel {
+    /**
+     * <p>The inefficient task proportion metric.</p>
+     */
     @NameInMap("InefficientTaskRate")
     public DoubleMetric inefficientTaskRate;
 
+    /**
+     * <p>The memory utilization metric.</p>
+     */
     @NameInMap("MemoryUtilizationRate")
     public DoubleMetric memoryUtilizationRate;
 
+    /**
+     * <p>The original total vCore metric.</p>
+     */
     @NameInMap("OriginalTotalVcore")
     public IntegerMetric originalTotalVcore;
 
+    /**
+     * <p>The vCore utilization metric.</p>
+     */
     @NameInMap("VcoreUtilizationRate")
     public DoubleMetric vcoreUtilizationRate;
 

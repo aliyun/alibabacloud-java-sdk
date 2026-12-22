@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Emr";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-beijing", "emr.aliyuncs.com"),
@@ -51,22 +54,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-zhangjiakou-na62-a01", "emr.aliyuncs.com"),
             new TeaPair("cn-zhengzhou-nebula-1", "emr.aliyuncs.com"),
             new TeaPair("eu-west-1-oxs", "emr.aliyuncs.com"),
-            new TeaPair("rus-west-1-pop", "emr.aliyuncs.com"),
-            new TeaPair("us-east-1", "emr.us-east-1.aliyuncs.com"),
-            new TeaPair("me-east-1", "emr.me-east-1.aliyuncs.com"),
-            new TeaPair("me-central-1", "emr.me-central-1.aliyuncs.com"),
-            new TeaPair("eu-west-1", "emr.eu-west-1.aliyuncs.com"),
-            new TeaPair("eu-central-1", "emr.eu-central-1.aliyuncs.com"),
-            new TeaPair("cn-zhangjiakou", "emr.cn-zhangjiakou.aliyuncs.com"),
-            new TeaPair("cn-wulanchabu", "emr.cn-wulanchabu.aliyuncs.com"),
-            new TeaPair("cn-qingdao", "emr.cn-qingdao.aliyuncs.com"),
-            new TeaPair("cn-huhehaote", "emr.cn-huhehaote.aliyuncs.com"),
-            new TeaPair("cn-hongkong", "emr.cn-hongkong.aliyuncs.com"),
-            new TeaPair("cn-heyuan-acdr-1", "emr.cn-heyuan-acdr-1.aliyuncs.com"),
-            new TeaPair("cn-chengdu", "emr.cn-chengdu.aliyuncs.com"),
-            new TeaPair("ap-southeast-5", "emr.ap-southeast-5.aliyuncs.com"),
-            new TeaPair("ap-southeast-3", "emr.ap-southeast-3.aliyuncs.com"),
-            new TeaPair("ap-northeast-1", "emr.ap-northeast-1.aliyuncs.com")
+            new TeaPair("rus-west-1-pop", "emr.aliyuncs.com")
         );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("emr", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -317,7 +305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a bootstrap script or a regular cluster script.</p>
+     * <p>Creates a bootstrap script or a script for common clusters.</p>
      * 
      * @param request CreateScriptRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -365,7 +353,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a bootstrap script or a regular cluster script.</p>
+     * <p>Creates a bootstrap script or a script for common clusters.</p>
      * 
      * @param request CreateScriptRequest
      * @return CreateScriptResponse
@@ -435,7 +423,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Scales in a target node group.</p>
+     * <p>Scales in the specified node group.</p>
      * 
      * @param request DecreaseNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -491,7 +479,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Scales in a target node group.</p>
+     * <p>Scales in the specified node group.</p>
      * 
      * @param request DecreaseNodesRequest
      * @return DecreaseNodesResponse
@@ -607,7 +595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a created cluster node group.</p>
+     * <p>Deletes a cluster node group.</p>
      * 
      * @param request DeleteNodeGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -651,7 +639,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a created cluster node group.</p>
+     * <p>Deletes a cluster node group.</p>
      * 
      * @param request DeleteNodeGroupRequest
      * @return DeleteNodeGroupResponse
@@ -785,7 +773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Exports the configurations of a specified service in a cluster.</p>
+     * <p>Exports the specified service configurations of a cluster.</p>
      * 
      * @param request ExportApplicationConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -845,7 +833,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Exports the configurations of a specified service in a cluster.</p>
+     * <p>Exports the specified service configurations of a cluster.</p>
      * 
      * @param request ExportApplicationConfigsRequest
      * @return ExportApplicationConfigsResponse
@@ -857,7 +845,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the detailed configuration information about an API operation template.</p>
+     * <p>Retrieves the detailed configuration information of a specific API template.</p>
      * 
      * @param request GetApiTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -893,7 +881,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the detailed configuration information about an API operation template.</p>
+     * <p>Retrieves the detailed configuration information of a specific API template.</p>
      * 
      * @param request GetApiTemplateRequest
      * @return GetApiTemplateResponse
@@ -963,7 +951,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an Auto Scaling activity.</p>
+     * <p>Retrieves the details of an elastic scaling activity.</p>
      * 
      * @param request GetAutoScalingActivityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1003,7 +991,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an Auto Scaling activity.</p>
+     * <p>Retrieves the details of an elastic scaling activity.</p>
      * 
      * @param request GetAutoScalingActivityRequest
      * @return GetAutoScalingActivityResponse
@@ -1015,7 +1003,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a custom Auto Scaling policy.</p>
+     * <p>Queries the custom elastic scaling policy.</p>
      * 
      * @param request GetAutoScalingPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1055,7 +1043,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a custom Auto Scaling policy.</p>
+     * <p>Queries the custom elastic scaling policy.</p>
      * 
      * @param request GetAutoScalingPolicyRequest
      * @return GetAutoScalingPolicyResponse
@@ -1067,7 +1055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the details of a cluster.</p>
+     * <p>Retrieves the details of a cluster.</p>
      * 
      * @param request GetClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1103,7 +1091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the details of a cluster.</p>
+     * <p>Retrieves the details of a cluster.</p>
      * 
      * @param request GetClusterRequest
      * @return GetClusterResponse
@@ -1115,7 +1103,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.</p>
+     * <p>Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.</p>
      * 
      * @param request GetClusterCloneMetaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1151,7 +1139,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.</p>
+     * <p>Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.</p>
      * 
      * @param request GetClusterCloneMetaRequest
      * @return GetClusterCloneMetaResponse
@@ -1166,7 +1154,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get one doctor analysis app</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains job analysis information on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves task analysis information through EMR Doctor.</p>
      * 
      * @param request GetDoctorApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1213,7 +1201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get one doctor analysis app</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains job analysis information on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves task analysis information through EMR Doctor.</p>
      * 
      * @param request GetDoctorApplicationRequest
      * @return GetDoctorApplicationResponse
@@ -1290,7 +1278,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor HBaseCluster</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the metrics of an HBase cluster.</p>
+     * <p>Retrieves the cluster-level metrics for an HBase cluster.</p>
      * 
      * @param request GetDoctorHBaseClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1333,7 +1321,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor HBaseCluster</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the metrics of an HBase cluster.</p>
+     * <p>Retrieves the cluster-level metrics for an HBase cluster.</p>
      * 
      * @param request GetDoctorHBaseClusterRequest
      * @return GetDoctorHBaseClusterResponse
@@ -1345,10 +1333,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>List Doctor HBase Regions</p>
+     * <p>list Doctor HBaseRegions</p>
      * 
      * <b>summary</b> : 
-     * <p>Get HBase Region information.</p>
+     * <p>Retrieves HBase region information.</p>
      * 
      * @param request GetDoctorHBaseRegionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1392,10 +1380,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>List Doctor HBase Regions</p>
+     * <p>list Doctor HBaseRegions</p>
      * 
      * <b>summary</b> : 
-     * <p>Get HBase Region information.</p>
+     * <p>Retrieves HBase region information.</p>
      * 
      * @param request GetDoctorHBaseRegionRequest
      * @return GetDoctorHBaseRegionResponse
@@ -1410,7 +1398,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor HBaseRegionServer</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about an HBase region server.</p>
+     * <p>Retrieves HBase RegionServer information.</p>
      * 
      * @param request GetDoctorHBaseRegionServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1457,7 +1445,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor HBaseRegionServer</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about an HBase region server.</p>
+     * <p>Retrieves HBase RegionServer information.</p>
      * 
      * @param request GetDoctorHBaseRegionServerRequest
      * @return GetDoctorHBaseRegionServerResponse
@@ -1472,7 +1460,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor HBaseTable</p>
      * 
      * <b>summary</b> : 
-     * <p>Get HBase Table information.</p>
+     * <p>Retrieves HBase table information.</p>
      * 
      * @param request GetDoctorHBaseTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1519,7 +1507,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor HBaseTable</p>
      * 
      * <b>summary</b> : 
-     * <p>Get HBase Table information.</p>
+     * <p>Retrieves HBase table information.</p>
      * 
      * @param request GetDoctorHBaseTableRequest
      * @return GetDoctorHBaseTableResponse
@@ -1712,7 +1700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor Hive Database</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of a Hive database.</p>
+     * <p>Retrieves the dimension analysis results of a Hive database.</p>
      * 
      * @param request GetDoctorHiveDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1759,7 +1747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>get Doctor Hive Database</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of a Hive database.</p>
+     * <p>Retrieves the dimension analysis results of a Hive database.</p>
      * 
      * @param request GetDoctorHiveDatabaseRequest
      * @return GetDoctorHiveDatabaseResponse
@@ -1891,10 +1879,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>get specify component\&quot;s report analysis by EMR Doctor</p>
+     * <p>get specify component\&quot;s report analysis by emr doctor</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the analysis result report of a specified component from EMR Doctor.</p>
+     * <p>Retrieves the analysis report for a specified component in EMR Doctor.</p>
      * 
      * @param request GetDoctorReportComponentSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1938,10 +1926,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>get specify component\&quot;s report analysis by EMR Doctor</p>
+     * <p>get specify component\&quot;s report analysis by emr doctor</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the analysis result report of a specified component from EMR Doctor.</p>
+     * <p>Retrieves the analysis report for a specified component in EMR Doctor.</p>
      * 
      * @param request GetDoctorReportComponentSummaryRequest
      * @return GetDoctorReportComponentSummaryResponse
@@ -2001,10 +1989,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a node group.</p>
+     * <p>Retrieves the details of a node group.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a node group.</p>
+     * <p>Retrieves the details of a node group.</p>
      * 
      * @param request GetNodeGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2044,10 +2032,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a node group.</p>
+     * <p>Retrieves the details of a node group.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a node group.</p>
+     * <p>Retrieves the details of a node group.</p>
      * 
      * @param request GetNodeGroupRequest
      * @return GetNodeGroupResponse
@@ -2059,7 +2047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the details of an asynchronous operation.</p>
+     * <p>Retrieves the details of an asynchronous operation.</p>
      * 
      * @param request GetOperationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2099,7 +2087,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the details of an asynchronous operation.</p>
+     * <p>Retrieves the details of an asynchronous operation.</p>
      * 
      * @param request GetOperationRequest
      * @return GetOperationResponse
@@ -2111,7 +2099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Scales out a target node group.</p>
+     * <p>Scales out the target node group.</p>
      * 
      * @param request IncreaseNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2183,7 +2171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Scales out a target node group.</p>
+     * <p>Scales out the target node group.</p>
      * 
      * @param request IncreaseNodesRequest
      * @return IncreaseNodesResponse
@@ -2251,7 +2239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists API templates.</p>
+     * <p>Queries API templates.</p>
      * 
      * @param request ListApiTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2311,7 +2299,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists API templates.</p>
+     * <p>Queries API templates.</p>
      * 
      * @param request ListApiTemplatesRequest
      * @return ListApiTemplatesResponse
@@ -2326,7 +2314,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries application configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the configurations of the application.</p>
+     * <p>Queries the application configuration items of a specified cluster.</p>
      * 
      * @param request ListApplicationConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2397,7 +2385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries application configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the configurations of the application.</p>
+     * <p>Queries the application configuration items of a specified cluster.</p>
      * 
      * @param request ListApplicationConfigsRequest
      * @return ListApplicationConfigsResponse
@@ -2409,7 +2397,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of applications.</p>
+     * <p>Queries the list of applications.</p>
      * 
      * @param request ListApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2457,7 +2445,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of applications.</p>
+     * <p>Queries the list of applications.</p>
      * 
      * @param request ListApplicationsRequest
      * @return ListApplicationsResponse
@@ -2469,7 +2457,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Auto Scaling activities.</p>
+     * <p>Queries auto scaling activities.</p>
      * 
      * @param request ListAutoScalingActivitiesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2545,7 +2533,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Auto Scaling activities.</p>
+     * <p>Queries auto scaling activities.</p>
      * 
      * @param request ListAutoScalingActivitiesRequest
      * @return ListAutoScalingActivitiesResponse
@@ -2557,7 +2545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists EMR clusters.</p>
+     * <p>Queries EMR clusters.</p>
      * 
      * @param request ListClustersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2625,7 +2613,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists EMR clusters.</p>
+     * <p>Queries EMR clusters.</p>
      * 
      * @param request ListClustersRequest
      * @return ListClustersResponse
@@ -2717,7 +2705,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of components.</p>
+     * <p>Queries the list of components.</p>
      * 
      * @param request ListComponentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2773,7 +2761,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of components.</p>
+     * <p>Queries the list of components.</p>
      * 
      * @param request ListComponentsRequest
      * @return ListComponentsResponse
@@ -2788,7 +2776,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list all doctor analysis apps</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the analysis results of batch tasks from EMR Doctor.</p>
      * 
      * @param request ListDoctorApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2863,7 +2851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list all doctor analysis apps</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the analysis results of batch tasks from EMR Doctor.</p>
      * 
      * @param request ListDoctorApplicationsRequest
      * @return ListDoctorApplicationsResponse
@@ -2878,7 +2866,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor analysis result of cluster engine queue view</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.</p>
      * 
      * @param request ListDoctorComputeSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2941,7 +2929,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor analysis result of cluster engine queue view</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.</p>
      * 
      * @param request ListDoctorComputeSummaryRequest
      * @return ListDoctorComputeSummaryResponse
@@ -2956,7 +2944,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor HBaseRegionServers</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about multiple HBase RegionServers at a time.</p>
+     * <p>Retrieves HBase RegionServer information in batches.</p>
      * 
      * @param request ListDoctorHBaseRegionServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3019,7 +3007,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor HBaseRegionServers</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about multiple HBase RegionServers at a time.</p>
+     * <p>Retrieves HBase RegionServer information in batches.</p>
      * 
      * @param request ListDoctorHBaseRegionServersRequest
      * @return ListDoctorHBaseRegionServersResponse
@@ -3034,7 +3022,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor HBaseTables</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about multiple HBase tables at a time.</p>
+     * <p>Retrieves information about multiple HBase tables.</p>
      * 
      * @param request ListDoctorHBaseTablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3097,7 +3085,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor HBaseTables</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the information about multiple HBase tables at a time.</p>
+     * <p>Retrieves information about multiple HBase tables.</p>
      * 
      * @param request ListDoctorHBaseTablesRequest
      * @return ListDoctorHBaseTablesResponse
@@ -3268,7 +3256,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor Hive Databases</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of multiple Hive databases at a time.</p>
+     * <p>Retrieves the dimension analysis results of Hive databases in batches.</p>
      * 
      * @param request ListDoctorHiveDatabasesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3331,7 +3319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor Hive Databases</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of multiple Hive databases at a time.</p>
+     * <p>Retrieves the dimension analysis results of Hive databases in batches.</p>
      * 
      * @param request ListDoctorHiveDatabasesRequest
      * @return ListDoctorHiveDatabasesResponse
@@ -3346,7 +3334,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor Hive Tables</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves Hive table analysis results in batches by using EMR Doctor.</p>
      * 
      * @param request ListDoctorHiveTablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3409,7 +3397,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list Doctor Hive Tables</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves Hive table analysis results in batches by using EMR Doctor.</p>
      * 
      * @param request ListDoctorHiveTablesRequest
      * @return ListDoctorHiveTablesResponse
@@ -3424,7 +3412,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list realtime jobs by yarn</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the basic execution information of multiple tasks by using EMR Doctor.</p>
      * 
      * @param request ListDoctorJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3503,7 +3491,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list realtime jobs by yarn</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the basic execution information of multiple tasks by using EMR Doctor.</p>
      * 
      * @param request ListDoctorJobsRequest
      * @return ListDoctorJobsResponse
@@ -3518,7 +3506,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list stats groupBy jobs by yarn</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the basic execution summary of tasks in batches by using EMR Doctor.</p>
      * 
      * @param request ListDoctorJobsStatsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3585,7 +3573,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list stats groupBy jobs by yarn</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.</p>
+     * <p>Retrieves the basic execution summary of tasks in batches by using EMR Doctor.</p>
      * 
      * @param request ListDoctorJobsStatsRequest
      * @return ListDoctorJobsStatsResponse
@@ -3600,7 +3588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list all reports analysis by emr doctor</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.</p>
+     * <p>Retrieves the overall analysis reports of EMR Doctor in batches.</p>
      * 
      * @param request ListDoctorReportsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3647,7 +3635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>list all reports analysis by emr doctor</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.</p>
+     * <p>Retrieves the overall analysis reports of EMR Doctor in batches.</p>
      * 
      * @param request ListDoctorReportsRequest
      * @return ListDoctorReportsResponse
@@ -3819,7 +3807,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the node list of an EMR cluster.</p>
+     * <p>Queries the nodes in an EMR cluster.</p>
      * 
      * @param request ListNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3891,7 +3879,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the node list of an EMR cluster.</p>
+     * <p>Queries the nodes in an EMR cluster.</p>
      * 
      * @param request ListNodesRequest
      * @return ListNodesResponse
@@ -3899,6 +3887,106 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListNodesResponse listNodes(ListNodesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listNodesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the operations of a specified cluster.</p>
+     * 
+     * @param request ListOperationsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListOperationsResponse
+     */
+    public ListOperationsResponse listOperationsWithOptions(ListOperationsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clusterId)) {
+            query.put("ClusterId", request.clusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operateUserId)) {
+            query.put("OperateUserId", request.operateUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operationIds)) {
+            query.put("OperationIds", request.operationIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operationState)) {
+            query.put("OperationState", request.operationState);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operationStates)) {
+            query.put("OperationStates", request.operationStates);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operationType)) {
+            query.put("OperationType", request.operationType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentActivityId)) {
+            query.put("ParentActivityId", request.parentActivityId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.statusSummary)) {
+            query.put("StatusSummary", request.statusSummary);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tags)) {
+            query.put("Tags", request.tags);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetResourceType)) {
+            query.put("TargetResourceType", request.targetResourceType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListOperations"),
+            new TeaPair("version", "2021-03-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListOperationsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the operations of a specified cluster.</p>
+     * 
+     * @param request ListOperationsRequest
+     * @return ListOperationsResponse
+     */
+    public ListOperationsResponse listOperations(ListOperationsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listOperationsWithOptions(request, runtime);
     }
 
     /**
@@ -3961,7 +4049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the bootstrap or normal scripts of an EMR cluster.</p>
+     * <p>Queries the bootstrap or common scripts of an EMR cluster.</p>
      * 
      * @param request ListScriptsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4021,7 +4109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the bootstrap or normal scripts of an EMR cluster.</p>
+     * <p>Queries the bootstrap or common scripts of an EMR cluster.</p>
      * 
      * @param request ListScriptsRequest
      * @return ListScriptsResponse
@@ -4097,10 +4185,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a user.</p>
+     * <p>Queries users.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a user.</p>
+     * <p>Queries users.</p>
      * 
      * @param request ListUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4152,10 +4240,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a user.</p>
+     * <p>Queries users.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a user.</p>
+     * <p>Queries users.</p>
      * 
      * @param request ListUsersRequest
      * @return ListUsersResponse
@@ -4232,6 +4320,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Configures a managed elastic scaling policy.</p>
+     * 
      * @param request PutManagedScalingPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return PutManagedScalingPolicyResponse
@@ -4269,6 +4360,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Configures a managed elastic scaling policy.</p>
+     * 
      * @param request PutManagedScalingPolicyRequest
      * @return PutManagedScalingPolicyResponse
      */
@@ -4463,7 +4557,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.</p>
+     * <p>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a pay-as-you-go or subscription cluster.</p>
@@ -4606,7 +4700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.</p>
+     * <p>RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a pay-as-you-go or subscription cluster.</p>
@@ -4807,7 +4901,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configurations of an application.</p>
+     * <p>Updates the application configuration.</p>
      * 
      * @param request UpdateApplicationConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4882,7 +4976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configurations of an application.</p>
+     * <p>Updates the application configuration.</p>
      * 
      * @param request UpdateApplicationConfigsRequest
      * @return UpdateApplicationConfigsResponse
@@ -4954,10 +5048,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre">pricing</a> of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.</p>
+     * <p>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.</p>
+     * <p>Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.</p>
      * 
      * @param request UpdateClusterAutoRenewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5013,10 +5107,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre">pricing</a> of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.</p>
+     * <p>Make sure that you are familiar with the billing methods and <a href="https://help.aliyun.com/document_detail/447478.html">pricing</a> of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.</p>
+     * <p>Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.</p>
      * 
      * @param request UpdateClusterAutoRenewRequest
      * @return UpdateClusterAutoRenewResponse

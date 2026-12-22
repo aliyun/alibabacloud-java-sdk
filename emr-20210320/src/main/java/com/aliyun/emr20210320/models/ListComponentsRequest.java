@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListComponentsRequest extends TeaModel {
     /**
-     * <p>The application name.</p>
+     * <p>The list of application names.</p>
      * 
      * <strong>example:</strong>
-     * <p>20</p>
+     * <p>[&quot;KNOX&quot;]</p>
      */
     @NameInMap("ApplicationNames")
     public java.util.List<String> applicationNames;
@@ -33,16 +33,16 @@ public class ListComponentsRequest extends TeaModel {
     public java.util.List<String> componentNames;
 
     /**
-     * <p>The list of component status.</p>
+     * <p>The list of component states.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;INSTALLED&quot;]</p>
      */
     @NameInMap("ComponentStates")
     public java.util.List<String> componentStates;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The maximum number of data records to return.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -51,7 +51,7 @@ public class ListComponentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.</p>
+     * <p>The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -60,7 +60,7 @@ public class ListComponentsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region ID. You can call the <a href="url">ListRegions</a> view.</p>
+     * <p>The region ID. You can call ListRegions to query available regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

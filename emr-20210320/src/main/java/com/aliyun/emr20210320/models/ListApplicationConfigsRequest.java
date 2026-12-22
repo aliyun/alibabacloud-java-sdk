@@ -51,7 +51,7 @@ public class ListApplicationConfigsRequest extends TeaModel {
     public String configItemValue;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -60,7 +60,7 @@ public class ListApplicationConfigsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The page number of the next page returned.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -78,7 +78,7 @@ public class ListApplicationConfigsRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The node ID.</p>
+     * <p>The ID of the node.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp10h9rezawz1i4o****</p>

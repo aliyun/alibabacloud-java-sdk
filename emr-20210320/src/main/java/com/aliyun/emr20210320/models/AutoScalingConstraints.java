@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class AutoScalingConstraints extends TeaModel {
     /**
-     * <p>按负载伸缩指标单位描述。</p>
+     * <p>The load-based scaling metric unit descriptions.</p>
      */
     @NameInMap("AutoScalingMetricUnits")
     public java.util.List<MetricUnitValue> autoScalingMetricUnits;
 
     /**
-     * <p>默认按负载弹性伸缩规则列表</p>
+     * <p>The list of default load-based elastic scaling rules.</p>
      */
     @NameInMap("DefaultMetricTriggeredRules")
     public java.util.List<ScalingRule> defaultMetricTriggeredRules;
 
     /**
-     * <p>单次伸缩活动最大扩缩容节点数量。</p>
+     * <p>The maximum number of nodes adjusted per scaling activity.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -26,7 +26,7 @@ public class AutoScalingConstraints extends TeaModel {
     public Integer maxAdjustmentValue;
 
     /**
-     * <p>按负载规则数量最大值。</p>
+     * <p>The maximum number of load-based rules.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class AutoScalingConstraints extends TeaModel {
     public Integer maxByLoadRuleCount;
 
     /**
-     * <p>按时间规则数量最大值。</p>
+     * <p>The maximum number of time-based rules.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -44,13 +44,13 @@ public class AutoScalingConstraints extends TeaModel {
     public Integer maxByTimeRuleCount;
 
     /**
-     * <p>支持的按负载弹性伸缩指标Tag列表。</p>
+     * <p>The list of supported load-based elastic scaling metric tags.</p>
      */
     @NameInMap("SupportMetricTags")
     public java.util.List<SupportMetricTags> supportMetricTags;
 
     /**
-     * <p>支持的按负载弹性伸缩指标列表。</p>
+     * <p>The list of supported load-based elastic scaling metrics.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;YarnRootAvailableMemoryUsage&quot;,&quot;YarnRootAvailableVcores&quot;]</p>
@@ -59,7 +59,7 @@ public class AutoScalingConstraints extends TeaModel {
     public java.util.List<String> supportMetrics;
 
     /**
-     * <p>支持的弹性伸缩规则类型。</p>
+     * <p>The supported elastic scaling rule types.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;TIME_TRIGGER&quot;,&quot;METRICS_TRIGGER&quot;]</p>
@@ -138,13 +138,16 @@ public class AutoScalingConstraints extends TeaModel {
 
     public static class SupportMetricTags extends TeaModel {
         /**
-         * <p>指标名称。</p>
+         * <p>The metric name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>YarnRootAvailableMemoryUsage</p>
          */
         @NameInMap("MetricName")
         public String metricName;
 
         /**
-         * <p>指标Tag。</p>
+         * <p>The metric tag.</p>
          */
         @NameInMap("Tags")
         public java.util.List<Tag> tags;

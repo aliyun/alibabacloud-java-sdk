@@ -5,86 +5,194 @@ import com.aliyun.tea.*;
 
 public class AckConfig extends TeaModel {
     /**
-     * <p>ack集群id</p>
+     * <p>The ACK cluster ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>c82e6987e2961451182edacd74faf****</p>
      */
     @NameInMap("AckInstanceId")
     public String ackInstanceId;
 
+    /**
+     * <p>annotations</p>
+     */
     @NameInMap("CustomAnnotations")
     public java.util.List<Tag> customAnnotations;
 
+    /**
+     * <p>label</p>
+     */
     @NameInMap("CustomLabels")
     public java.util.List<Tag> customLabels;
 
+    /**
+     * <p>The cloud disk size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("DataDiskSize")
     public Integer dataDiskSize;
 
+    /**
+     * <p>The storage class.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alicloud-disk-essd</p>
+     */
     @NameInMap("DataDiskStorageClass")
     public String dataDiskStorageClass;
 
     /**
-     * <p>Pod的CPU限制值。</p>
+     * <p>The CPU limit for the pod.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("LimitCpu")
     public Float limitCpu;
 
     /**
-     * <p>Pod的内存限制值。</p>
+     * <p>The memory limit for the pod.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
      */
     @NameInMap("LimitMemory")
     public Float limitMemory;
 
+    /**
+     * <p>Specifies whether to mount the host cgroup.</p>
+     */
     @NameInMap("MountHostCgroup")
     public Boolean mountHostCgroup;
 
     /**
-     * <p>ack 命名空间</p>
+     * <p>The ACK namespace.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>default</p>
      */
     @NameInMap("Namespace")
     public String namespace;
 
+    /**
+     * <p>The node affinity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>requiredDuringSchedulingIgnoredDuringExecution:
+     *   nodeSelectorTerms:</p>
+     * <ul>
+     * <li>matchExpressions:<ul>
+     * <li>key: disktype
+     * operator: In
+     * values:<ul>
+     * <li>ssd</li>
+     * <li>nvme</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * </li>
+     * </ul>
+     */
     @NameInMap("NodeAffinity")
     public String nodeAffinity;
 
     /**
-     * <p>ack的节点标签限制</p>
+     * <p>The node selectors for ACK.</p>
      */
     @NameInMap("NodeSelectors")
     public java.util.List<Tag> nodeSelectors;
 
+    /**
+     * <p>The pod affinity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>requiredDuringSchedulingIgnoredDuringExecution:</p>
+     * <ul>
+     * <li>labelSelector:
+     *   matchExpressions:<ul>
+     * <li>key: app
+     * operator: In
+     * values:<ul>
+     * <li>nginx
+     * topologyKey: kubernetes.io/hostname</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * </li>
+     * </ul>
+     */
     @NameInMap("PodAffinity")
     public String podAffinity;
 
+    /**
+     * <p>The pod anti-affinity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>requiredDuringSchedulingIgnoredDuringExecution:</p>
+     * <ul>
+     * <li>labelSelector:
+     *   matchExpressions:<ul>
+     * <li>key: app
+     * operator: In
+     * values:<ul>
+     * <li>nginx
+     * topologyKey: kubernetes.io/hostname</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * </li>
+     * </ul>
+     */
     @NameInMap("PodAntiAffinity")
     public String podAntiAffinity;
 
+    /**
+     * <p>The pre-start command.</p>
+     */
     @NameInMap("PreStartCommand")
     public java.util.List<String> preStartCommand;
 
+    /**
+     * <p>The cloud storage claims.</p>
+     */
     @NameInMap("Pvcs")
     public java.util.List<Pvcs> pvcs;
 
     /**
-     * <p>Pod的CPU请求值</p>
+     * <p>The CPU request for the pod.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("RequestCpu")
     public Float requestCpu;
 
     /**
-     * <p>Pod的内存请求值。</p>
+     * <p>The memory request for the pod.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4</p>
      */
     @NameInMap("RequestMemory")
     public Float requestMemory;
 
     /**
-     * <p>ack的节点污点容忍</p>
+     * <p>The taint tolerations for ACK nodes.</p>
      */
     @NameInMap("Tolerations")
     public java.util.List<Toleration> tolerations;
 
+    /**
+     * <p>The volume mounts.</p>
+     */
     @NameInMap("VolumeMounts")
     public java.util.List<VolumeMounts> volumeMounts;
 
+    /**
+     * <p>The volume definitions.</p>
+     */
     @NameInMap("Volumes")
     public java.util.List<Volumes> volumes;
 
@@ -254,15 +362,39 @@ public class AckConfig extends TeaModel {
     }
 
     public static class Pvcs extends TeaModel {
+        /**
+         * <p>The cloud disk size.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
         @NameInMap("DataDiskSize")
         public Long dataDiskSize;
 
+        /**
+         * <p>The storage class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alicloud-disk-essd</p>
+         */
         @NameInMap("DataDiskStorageClass")
         public String dataDiskStorageClass;
 
+        /**
+         * <p>The PVC name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>disk-essd</p>
+         */
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The mount path.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/data</p>
+         */
         @NameInMap("Path")
         public String path;
 
@@ -306,9 +438,21 @@ public class AckConfig extends TeaModel {
     }
 
     public static class VolumeMounts extends TeaModel {
+        /**
+         * <p>The volume name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>host-cgroup-root</p>
+         */
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The mount path in the container.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/sys/fs/cgroup/cpu,cpuacct</p>
+         */
         @NameInMap("Path")
         public String path;
 
@@ -336,12 +480,30 @@ public class AckConfig extends TeaModel {
     }
 
     public static class Volumes extends TeaModel {
+        /**
+         * <p>The volume name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>host-cgroup-root</p>
+         */
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The source path.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/sys/fs/cgroup/cpu,cpuacct/offline.slice</p>
+         */
         @NameInMap("Path")
         public String path;
 
+        /**
+         * <p>type</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Directory</p>
+         */
         @NameInMap("Type")
         public String type;
 

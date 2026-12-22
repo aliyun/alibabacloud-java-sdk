@@ -5,26 +5,26 @@ import com.aliyun.tea.*;
 
 public class CreateClusterRequest extends TeaModel {
     /**
-     * <p>The application configurations. The number of array elements N must be in the range of 1 to 1000.</p>
+     * <p>The application configurations. Valid values for the number of array elements N: 1 to 1000.</p>
      */
     @NameInMap("ApplicationConfigs")
     public java.util.List<ApplicationConfig> applicationConfigs;
 
     /**
-     * <p>The list of applications. The number of array elements N must be in the range of 1 to 100.</p>
+     * <p>The application list. Valid values for the number of array elements N: 1 to 100.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Applications")
     public java.util.List<Application> applications;
 
     /**
-     * <p>The array of bootstrap scripts. The number of array elements N must be in the range of 1 to 10.</p>
+     * <p>The bootstrap script array. Valid values for the number of array elements N: 1 to 10.</p>
      */
     @NameInMap("BootstrapScripts")
     public java.util.List<Script> bootstrapScripts;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. The results of multiple calls that use the same client token are the same. A maximum of one cluster can be created with the same client token.</p>
+     * <p>The client token for idempotence. Calls with the same client token return the same result. A maximum of one cluster can be created for each client token.</p>
      * 
      * <strong>example:</strong>
      * <p>A7D960FA-6DBA-5E07-8746-A63E3E4D****</p>
@@ -33,7 +33,7 @@ public class CreateClusterRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\:// or https\://. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,20 +45,14 @@ public class CreateClusterRequest extends TeaModel {
     /**
      * <p>The cluster type. Valid values:</p>
      * <ul>
-     * <li><p>DATALAKE: new data lake.</p>
-     * </li>
-     * <li><p>OLAP: data analytics.</p>
-     * </li>
-     * <li><p>DATAFLOW: real-time data stream.</p>
-     * </li>
-     * <li><p>DATASERVING: data serving.</p>
-     * </li>
-     * <li><p>CUSTOM: custom cluster.</p>
-     * </li>
-     * <li><p>HADOOP: earlier-version data lake. We recommend that you use the new data lake.</p>
-     * </li>
+     * <li>DATALAKE: new data lake.</li>
+     * <li>OLAP: data analytics.</li>
+     * <li>DATAFLOW: real-time data streaming.</li>
+     * <li>DATASERVING: data service.</li>
+     * <li>CUSTOM: custom colocation cluster.</li>
+     * <li>HADOOP: legacy data lake. We recommend that you use the new data lake instead.</li>
      * </ul>
-     * <p>If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.</p>
+     * <p>If you create an E-MapReduce (EMR) cluster for the first time after 17:00:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,10 +64,8 @@ public class CreateClusterRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable deletion protection for the cluster. Valid values:</p>
      * <ul>
-     * <li><p>true: enables deletion protection.</p>
-     * </li>
-     * <li><p>false: disables deletion protection.</p>
-     * </li>
+     * <li>true: enables deletion protection.</li>
+     * <li>false: disables deletion protection.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -84,13 +76,12 @@ public class CreateClusterRequest extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The deployment mode of applications in the cluster. Valid values:</p>
+     * <p>The application deployment mode in the cluster. Valid values:</p>
      * <ul>
-     * <li><p>NORMAL (default): non-high availability (HA) deployment. The cluster has one master node.</p>
-     * </li>
-     * <li><p>HA: HA deployment. An HA deployment requires at least three master nodes.</p>
-     * </li>
+     * <li>NORMAL: non-high-availability deployment. The cluster has one master node.</li>
+     * <li>HA: high-availability deployment. High-availability deployment requires at least three master nodes.</li>
      * </ul>
+     * <p>Default value: NORMAL.</p>
      * 
      * <strong>example:</strong>
      * <p>HA</p>
@@ -99,7 +90,7 @@ public class CreateClusterRequest extends TeaModel {
     public String deployMode;
 
     /**
-     * <p>The description of the cluster.</p>
+     * <p>The cluster description.</p>
      * 
      * <strong>example:</strong>
      * <p>Emr cluster for ETL</p>
@@ -108,18 +99,18 @@ public class CreateClusterRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The node attributes. This parameter specifies the basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.</p>
+     * <p>The node attributes. The basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("NodeAttributes")
     public NodeAttributes nodeAttributes;
 
     /**
-     * <p>The array of node group configurations. The number of array elements N must be in the range of 1 to 100.</p>
+     * <p>The node group configuration array. Valid values for the number of array elements N: 1 to 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>NORMAL</p>
+     * <p>[{&quot;NodeGroupType&quot;:&quot;CORE&quot;,&quot;NodeGroupName&quot;:&quot;core-1&quot;,&quot;NodeCount&quot;:3,&quot;InstanceTypes&quot;:[&quot;ecs.g7.2xlarge&quot;]}]</p>
      */
     @NameInMap("NodeGroups")
     public java.util.List<NodeGroupConfig> nodeGroups;
@@ -127,10 +118,8 @@ public class CreateClusterRequest extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><p>PayAsYouGo: pay-as-you-go.</p>
-     * </li>
-     * <li><p>Subscription: subscription.</p>
-     * </li>
+     * <li>PayAsYouGo: pay-as-you-go.</li>
+     * <li>Subscription: subscription.</li>
      * </ul>
      * <p>Default value: PayAsYouGo.</p>
      * 
@@ -151,7 +140,7 @@ public class CreateClusterRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The EMR release version. You can find the EMR release versions on the EMR cluster purchase page.</p>
+     * <p>The EMR release version. You can view the EMR release versions on the EMR cluster buy page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -170,13 +159,12 @@ public class CreateClusterRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The Kerberos security mode of the cluster. Valid values:</p>
+     * <p>The Kerberos safe mode of the cluster. Valid values:</p>
      * <ul>
-     * <li><p>NORMAL (default): normal mode. Kerberos is disabled.</p>
-     * </li>
-     * <li><p>KERBEROS: Kerberos mode. Kerberos is enabled.</p>
-     * </li>
+     * <li>NORMAL: normal pattern. Kerberos is disabled.</li>
+     * <li>KERBEROS: Kerberos pattern. Kerberos is enabled.</li>
      * </ul>
+     * <p>Default value: NORMAL.</p>
      * 
      * <strong>example:</strong>
      * <p>NORMAL</p>
@@ -185,16 +173,16 @@ public class CreateClusterRequest extends TeaModel {
     public String securityMode;
 
     /**
-     * <p>The subscription configurations. This parameter is required if you set PaymentType to Subscription.</p>
+     * <p>The subscription configuration. This parameter is required when PaymentType is set to Subscription.</p>
      */
     @NameInMap("SubscriptionConfig")
     public SubscriptionConfig subscriptionConfig;
 
     /**
-     * <p>The tags. The number of array elements N must be in the range of 0 to 20.</p>
+     * <p>The tags. Valid values of N: 0 to 20.</p>
      * 
      * <strong>example:</strong>
-     * <p>A7D960FA-6DBA-5E07-8746-A63E3E4D****</p>
+     * <p>[{&quot;Key&quot;:&quot;department&quot;,&quot;Value&quot;:&quot;IT&quot;}]</p>
      */
     @NameInMap("Tags")
     public java.util.List<Tag> tags;

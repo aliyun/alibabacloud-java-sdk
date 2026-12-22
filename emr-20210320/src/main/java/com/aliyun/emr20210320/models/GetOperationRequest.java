@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOperationRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster that you want to query.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +16,7 @@ public class GetOperationRequest extends TeaModel {
 
     /**
      * <p>The operation ID.</p>
-     * <p>References:</p>
+     * <p>Reference values:</p>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/454393.html">CreateCluster</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/454397.html">IncreaseNodes</a></li>
@@ -30,7 +30,7 @@ public class GetOperationRequest extends TeaModel {
     public String operationId;
 
     /**
-     * <p>The district ID.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

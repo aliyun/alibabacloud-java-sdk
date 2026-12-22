@@ -23,24 +23,16 @@ public class Cluster extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The cluster state. Valid values:</p>
+     * <p>The cluster status. Valid values:</p>
      * <ul>
-     * <li><p><code>STARTING</code>: The cluster is starting.</p>
-     * </li>
-     * <li><p><code>START_FAILED</code>: The cluster failed to start.</p>
-     * </li>
-     * <li><p><code>BOOTSTRAPPING</code>: The cluster is running bootstrap actions.</p>
-     * </li>
-     * <li><p><code>RUNNING</code>: The cluster is running.</p>
-     * </li>
-     * <li><p><code>TERMINATING</code>: The cluster is terminating.</p>
-     * </li>
-     * <li><p><code>TERMINATED</code>: The cluster is terminated.</p>
-     * </li>
-     * <li><p><code>TERMINATED_WITH_ERRORS</code>: The cluster terminated due to errors.</p>
-     * </li>
-     * <li><p><code>TERMINATE_FAILED</code>: The cluster failed to terminate.</p>
-     * </li>
+     * <li>STARTING: Starting.</li>
+     * <li>START_FAILED: Start failed.</li>
+     * <li>BOOTSTRAPPING: Bootstrap action initialization.</li>
+     * <li>RUNNING: Running.</li>
+     * <li>TERMINATING: Terminating.</li>
+     * <li>TERMINATED: Terminated.</li>
+     * <li>TERMINATED_WITH_ERRORS: Terminated due to exceptions.</li>
+     * <li>TERMINATE_FAILED: Termination failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,18 +44,12 @@ public class Cluster extends TeaModel {
     /**
      * <p>The cluster type. Valid values:</p>
      * <ul>
-     * <li><p><code>DATALAKE</code>: New data lake.</p>
-     * </li>
-     * <li><p><code>OLAP</code>: Data analysis.</p>
-     * </li>
-     * <li><p><code>DATAFLOW</code>: Real-time data flow.</p>
-     * </li>
-     * <li><p><code>DATASERVING</code>: Data serving.</p>
-     * </li>
-     * <li><p><code>CUSTOM</code>: Custom cluster.</p>
-     * </li>
-     * <li><p><code>HADOOP</code>: Legacy data lake.</p>
-     * </li>
+     * <li>DATALAKE: New-version data lake.</li>
+     * <li>OLAP: Data analytics.</li>
+     * <li>DATAFLOW: Real-time data stream.</li>
+     * <li>DATASERVING: Data serving.</li>
+     * <li>CUSTOM: Custom hybrid cluster.</li>
+     * <li>HADOOP: Legacy data lake.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,7 +59,7 @@ public class Cluster extends TeaModel {
     public String clusterType;
 
     /**
-     * <p>The time when the cluster was created. The time is a Unix timestamp in milliseconds.</p>
+     * <p>The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837465784</p>
@@ -82,7 +68,7 @@ public class Cluster extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>Indicates whether deletion protection is enabled for the cluster.</p>
+     * <p>The deletion protection.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -91,12 +77,10 @@ public class Cluster extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The application deployment mode. Valid values:</p>
+     * <p>The application deployment mode of the cluster. Valid values:</p>
      * <ul>
-     * <li><p><code>NORMAL</code>: Standard deployment.</p>
-     * </li>
-     * <li><p><code>HA</code>: High-availability deployment.</p>
-     * </li>
+     * <li>NORMAL: Non-high-availability deployment.</li>
+     * <li>HA: High-availability deployment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -115,7 +99,7 @@ public class Cluster extends TeaModel {
     public String description;
 
     /**
-     * <p>The default role for E-MapReduce.</p>
+     * <p>The EMR default role.</p>
      * 
      * <strong>example:</strong>
      * <p>AliyunEMRDefaultRole</p>
@@ -124,7 +108,7 @@ public class Cluster extends TeaModel {
     public String emrDefaultRole;
 
     /**
-     * <p>The time when the cluster was deleted. The time is a Unix timestamp in milliseconds.</p>
+     * <p>The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837465784</p>
@@ -133,7 +117,7 @@ public class Cluster extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The time when the cluster is scheduled to expire. The time is a Unix timestamp in milliseconds.</p>
+     * <p>The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837465784</p>
@@ -148,12 +132,10 @@ public class Cluster extends TeaModel {
     public NodeAttributes nodeAttributes;
 
     /**
-     * <p>The billing method. Valid values:</p>
+     * <p>The payment type. Valid values:</p>
      * <ul>
-     * <li><p><code>PayAsYouGo</code>: Pay-as-you-go.</p>
-     * </li>
-     * <li><p><code>Subscription</code>: Subscription.</p>
-     * </li>
+     * <li>PayAsYouGo: Pay-as-you-go.</li>
+     * <li>Subscription: Subscription.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -163,7 +145,7 @@ public class Cluster extends TeaModel {
     public String paymentType;
 
     /**
-     * <p>The time when the cluster became ready. The time is a Unix timestamp in milliseconds.</p>
+     * <p>The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837465784</p>
@@ -172,7 +154,7 @@ public class Cluster extends TeaModel {
     public Long readyTime;
 
     /**
-     * <p>The ID of the region.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -181,7 +163,7 @@ public class Cluster extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The release version of E-MapReduce.</p>
+     * <p>The EMR release version.</p>
      * 
      * <strong>example:</strong>
      * <p>EMR-5.8.0</p>
@@ -190,7 +172,7 @@ public class Cluster extends TeaModel {
     public String releaseVersion;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzabjyop****</p>
@@ -199,12 +181,10 @@ public class Cluster extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The security mode of the cluster. Valid values:</p>
+     * <p>The Kerberos safe mode pattern of the cluster. Valid values:</p>
      * <ul>
-     * <li><p><code>NORMAL</code>: Kerberos is disabled.</p>
-     * </li>
-     * <li><p><code>KERBEROS</code>: Kerberos is enabled.</p>
-     * </li>
+     * <li>NORMAL: Normal pattern. Kerberos is not enabled.</li>
+     * <li>KERBEROS: Kerberos pattern is enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -214,7 +194,7 @@ public class Cluster extends TeaModel {
     public String securityMode;
 
     /**
-     * <p>The reason for the cluster state change.</p>
+     * <p>The reason for the cluster status change.</p>
      */
     @NameInMap("StateChangeReason")
     public ClusterStateChangeReason stateChangeReason;

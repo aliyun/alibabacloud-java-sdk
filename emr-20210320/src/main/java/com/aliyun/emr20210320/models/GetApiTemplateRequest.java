@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetApiTemplateRequest extends TeaModel {
     /**
-     * <p>Region ID.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetApiTemplateRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Cluster template ID.</p>
+     * <p>The cluster template ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

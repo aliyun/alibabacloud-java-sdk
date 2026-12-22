@@ -15,7 +15,7 @@ public class GetDoctorHBaseClusterRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The date.</p>
+     * <p>The date in the YYYY-MM-DD format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

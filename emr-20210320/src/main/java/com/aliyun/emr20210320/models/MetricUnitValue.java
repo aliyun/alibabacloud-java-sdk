@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class MetricUnitValue extends TeaModel {
     /**
-     * <p>指标名称。</p>
+     * <p>The metric name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>YarnRootAvailableMemoryUsage</p>
      */
     @NameInMap("MetricName")
     public String metricName;
 
     /**
-     * <p>指标单位。</p>
+     * <p>The metric unit.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>%</p>
      */
     @NameInMap("MetricUnit")
     public String metricUnit;

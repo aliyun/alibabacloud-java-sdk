@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDoctorHiveTablesResponseBody extends TeaModel {
     /**
-     * <p>The analysis results of Hive tables.</p>
+     * <p>The Hive batch table analysis data.</p>
      */
     @NameInMap("Data")
     public java.util.List<Data> data;
 
     /**
-     * <p>The maximum number of entries that are returned.</p>
+     * <p>The maximum number of records returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token.</p>
+     * <p>The position of the data read.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -38,7 +38,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of records that meet the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,7 +93,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
 
     public static class Analysis extends TeaModel {
         /**
-         * <p>The score for the file sizes of the Hive table.</p>
+         * <p>The score for the file size distribution of Hive tables.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -102,7 +102,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Integer hiveDistributionScore;
 
         /**
-         * <p>The score for the data formats of the Hive table.</p>
+         * <p>The score for the format of Hive tables.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -111,7 +111,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Integer hiveFormatScore;
 
         /**
-         * <p>The score for the access frequency of the Hive table.</p>
+         * <p>The score for the access frequency of Hive tables.</p>
          * 
          * <strong>example:</strong>
          * <p>70</p>
@@ -120,7 +120,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Integer hiveFrequencyScore;
 
         /**
-         * <p>The overall score of the Hive table.</p>
+         * <p>The overall score for Hive tables.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -169,7 +169,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
 
     public static class Formats extends TeaModel {
         /**
-         * <p>The daily increment of data in the format.</p>
+         * <p>The daily increase in the data volume of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>1232124</p>
@@ -187,7 +187,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public String formatName;
 
         /**
-         * <p>The proportion of the data in the format.</p>
+         * <p>The proportion of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>0.23</p>
@@ -196,7 +196,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Float formatRatio;
 
         /**
-         * <p>The amount of data in the format.</p>
+         * <p>The data volume of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>506930200</p>
@@ -205,7 +205,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Long formatSize;
 
         /**
-         * <p>The day-to-day growth rate of data in the format.</p>
+         * <p>The day-over-day growth rate of the data volume of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>0.04</p>
@@ -214,7 +214,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Float formatSizeDayGrowthRatio;
 
         /**
-         * <p>The unit of the amount of data in the format.</p>
+         * <p>The unit of the data volume of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -3547,145 +3547,145 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
 
     public static class Metrics extends TeaModel {
         /**
-         * <p>The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+         * <p>The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
          */
         @NameInMap("ColdDataDayGrowthSize")
         public ColdDataDayGrowthSize coldDataDayGrowthSize;
 
         /**
-         * <p>The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+         * <p>The size proportion of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.</p>
          */
         @NameInMap("ColdDataRatio")
         public ColdDataRatio coldDataRatio;
 
         /**
-         * <p>The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+         * <p>The size of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.</p>
          */
         @NameInMap("ColdDataSize")
         public ColdDataSize coldDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.</p>
+         * <p>The day-over-day growth ratio of the cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
          */
         @NameInMap("ColdDataSizeDayGrowthRatio")
         public ColdDataSizeDayGrowthRatio coldDataSizeDayGrowthRatio;
 
         /**
-         * <p>The number of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The number of empty files. An empty file is 0 MB in size.</p>
          */
         @NameInMap("EmptyFileCount")
         public EmptyFileCount emptyFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The day-over-day growth ratio of the number of empty files. Empty files refer to files with a size of 0 MB.</p>
          */
         @NameInMap("EmptyFileCountDayGrowthRatio")
         public EmptyFileCountDayGrowthRatio emptyFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The daily increase in the number of empty files. Empty files are files with a size of 0 MB.</p>
          */
         @NameInMap("EmptyFileDayGrowthCount")
         public EmptyFileDayGrowthCount emptyFileDayGrowthCount;
 
         /**
-         * <p>The proportion of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The proportion of empty files. An empty file is 0 MB in size.</p>
          */
         @NameInMap("EmptyFileRatio")
         public EmptyFileRatio emptyFileRatio;
 
         /**
-         * <p>The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
          */
         @NameInMap("FreezeDataDayGrowthSize")
         public FreezeDataDayGrowthSize freezeDataDayGrowthSize;
 
         /**
-         * <p>The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The size proportion of frozen data. Frozen data is data that has not been accessed in the past 90 days.</p>
          */
         @NameInMap("FreezeDataRatio")
         public FreezeDataRatio freezeDataRatio;
 
         /**
-         * <p>The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The size of frozen data. Frozen data is data that has not been accessed in the past 90 days.</p>
          */
         @NameInMap("FreezeDataSize")
         public FreezeDataSize freezeDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The day-over-day growth ratio of the frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.</p>
          */
         @NameInMap("FreezeDataSizeDayGrowthRatio")
         public FreezeDataSizeDayGrowthRatio freezeDataSizeDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+         * <p>The daily increase in the size of hot data. Hot data is data that has been accessed within the past 7 days.</p>
          */
         @NameInMap("HotDataDayGrowthSize")
         public HotDataDayGrowthSize hotDataDayGrowthSize;
 
         /**
-         * <p>The proportion of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+         * <p>The size proportion of hot data. Hot data is data that has been accessed within the past 7 days.</p>
          */
         @NameInMap("HotDataRatio")
         public HotDataRatio hotDataRatio;
 
         /**
-         * <p>The amount of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+         * <p>The volume of hot data. Hot data is data that has been accessed within the last 7 days.</p>
          */
         @NameInMap("HotDataSize")
         public HotDataSize hotDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.</p>
+         * <p>The day-over-day growth ratio of the hot data size. Hot data refers to data that has been accessed within the last 7 days.</p>
          */
         @NameInMap("HotDataSizeDayGrowthRatio")
         public HotDataSizeDayGrowthRatio hotDataSizeDayGrowthRatio;
 
         /**
-         * <p>The number of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The number of large files. A large file is larger than 1 GB in size.</p>
          */
         @NameInMap("LargeFileCount")
         public LargeFileCount largeFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.</p>
          */
         @NameInMap("LargeFileCountDayGrowthRatio")
         public LargeFileCountDayGrowthRatio largeFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The daily increase in the number of large files. Large files are files larger than 1 GB.</p>
          */
         @NameInMap("LargeFileDayGrowthCount")
         public LargeFileDayGrowthCount largeFileDayGrowthCount;
 
         /**
-         * <p>The proportion of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The proportion of large files. A large file is larger than 1 GB in size.</p>
          */
         @NameInMap("LargeFileRatio")
         public LargeFileRatio largeFileRatio;
 
         /**
-         * <p>The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The number of medium files. A medium file is between 128 MB and 1 GB in size.</p>
          */
         @NameInMap("MediumFileCount")
         public MediumFileCount mediumFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.</p>
          */
         @NameInMap("MediumFileCountDayGrowthRatio")
         public MediumFileCountDayGrowthRatio mediumFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The daily increase in the number of medium files. Medium files are files larger than 128 MB and smaller than 1 GB.</p>
          */
         @NameInMap("MediumFileDayGrowthCount")
         public MediumFileDayGrowthCount mediumFileDayGrowthCount;
 
         /**
-         * <p>The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The proportion of medium files. A medium file is between 128 MB and 1 GB in size.</p>
          */
         @NameInMap("MediumFileRatio")
         public MediumFileRatio mediumFileRatio;
@@ -3697,67 +3697,67 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public PartitionNum partitionNum;
 
         /**
-         * <p>The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The number of small files. A small file is between 10 MB and 128 MB in size.</p>
          */
         @NameInMap("SmallFileCount")
         public SmallFileCount smallFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.</p>
          */
         @NameInMap("SmallFileCountDayGrowthRatio")
         public SmallFileCountDayGrowthRatio smallFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The daily increase in the number of small files. Small files are files larger than 10 MB and smaller than 128 MB.</p>
          */
         @NameInMap("SmallFileDayGrowthCount")
         public SmallFileDayGrowthCount smallFileDayGrowthCount;
 
         /**
-         * <p>The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The proportion of small files. A small file is between 10 MB and 128 MB in size.</p>
          */
         @NameInMap("SmallFileRatio")
         public SmallFileRatio smallFileRatio;
 
         /**
-         * <p>The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The number of tiny files. A tiny file is between 0 MB and 10 MB in size.</p>
          */
         @NameInMap("TinyFileCount")
         public TinyFileCount tinyFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.</p>
          */
         @NameInMap("TinyFileCountDayGrowthRatio")
         public TinyFileCountDayGrowthRatio tinyFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The daily increase in the number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.</p>
          */
         @NameInMap("TinyFileDayGrowthCount")
         public TinyFileDayGrowthCount tinyFileDayGrowthCount;
 
         /**
-         * <p>The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The proportion of tiny files. A tiny file is between 0 MB and 10 MB in size.</p>
          */
         @NameInMap("TinyFileRatio")
         public TinyFileRatio tinyFileRatio;
 
         /**
-         * <p>The daily increment of the total amount of data.</p>
+         * <p>The daily increment in the total data size.</p>
          */
         @NameInMap("TotalDataDayGrowthSize")
         public TotalDataDayGrowthSize totalDataDayGrowthSize;
 
         /**
-         * <p>The total amount of data.</p>
+         * <p>The total data size.</p>
          */
         @NameInMap("TotalDataSize")
         public TotalDataSize totalDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the total amount of data.</p>
+         * <p>The day-over-day growth ratio of the total data size.</p>
          */
         @NameInMap("TotalDataSizeDayGrowthRatio")
         public TotalDataSizeDayGrowthRatio totalDataSizeDayGrowthRatio;
@@ -3769,37 +3769,37 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public TotalFileCount totalFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the total number of files.</p>
+         * <p>The day-over-day growth ratio of the total file count.</p>
          */
         @NameInMap("TotalFileCountDayGrowthRatio")
         public TotalFileCountDayGrowthRatio totalFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the total number of files.</p>
+         * <p>The daily increase in the total number of files.</p>
          */
         @NameInMap("TotalFileDayGrowthCount")
         public TotalFileDayGrowthCount totalFileDayGrowthCount;
 
         /**
-         * <p>The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+         * <p>The daily increase in the size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.</p>
          */
         @NameInMap("WarmDataDayGrowthSize")
         public WarmDataDayGrowthSize warmDataDayGrowthSize;
 
         /**
-         * <p>The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+         * <p>The size proportion of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.</p>
          */
         @NameInMap("WarmDataRatio")
         public WarmDataRatio warmDataRatio;
 
         /**
-         * <p>The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+         * <p>The size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.</p>
          */
         @NameInMap("WarmDataSize")
         public WarmDataSize warmDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.</p>
+         * <p>The day-over-day growth ratio of the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
          */
         @NameInMap("WarmDataSizeDayGrowthRatio")
         public WarmDataSizeDayGrowthRatio warmDataSizeDayGrowthRatio;
@@ -4163,7 +4163,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public Analysis analysis;
 
         /**
-         * <p>The table format information.</p>
+         * <p>The table format data.</p>
          */
         @NameInMap("Formats")
         public java.util.List<Formats> formats;
@@ -4184,7 +4184,7 @@ public class ListDoctorHiveTablesResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The table name. The table name must follow the naming rule in Hive. A name in the {Database name.Table name} format uniquely identifies a table.</p>
+         * <p>The table name. The table name follows the standard Hive syntax and is uniquely identified in the {database_name.table_name} format.</p>
          * 
          * <strong>example:</strong>
          * <p>dw.dwd_creta_service_order_long_renew_long_da</p>

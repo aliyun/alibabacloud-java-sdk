@@ -14,7 +14,7 @@ public class Operation extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The time when the operation was created. This value is a UNIX timestamp, measured in milliseconds.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>1628589439114</p>
@@ -23,7 +23,7 @@ public class Operation extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The description of the operation.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>start</p>
@@ -32,7 +32,7 @@ public class Operation extends TeaModel {
     public String description;
 
     /**
-     * <p>The time when the operation ended. This value is a UNIX timestamp, measured in milliseconds.</p>
+     * <p>The end time.</p>
      * 
      * <strong>example:</strong>
      * <p>1628589439114</p>
@@ -52,14 +52,10 @@ public class Operation extends TeaModel {
     /**
      * <p>The operation state. Valid values:</p>
      * <ul>
-     * <li><p><code>IN_PROGRESS</code>: The operation is in progress.</p>
-     * </li>
-     * <li><p><code>COMPLETED</code>: The operation completed.</p>
-     * </li>
-     * <li><p><code>HUMAN_PROCESSING</code>: The operation requires manual intervention.</p>
-     * </li>
-     * <li><p><code>FAILED</code>: The operation failed.</p>
-     * </li>
+     * <li>IN_PROGRESS: in progress</li>
+     * <li>COMPLETED: completed</li>
+     * <li>HUMAN_PROCESSING: manual intervention</li>
+     * <li>FAILED: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +74,7 @@ public class Operation extends TeaModel {
     public String operationType;
 
     /**
-     * <p>The time when the operation started. This value is a UNIX timestamp, measured in milliseconds.</p>
+     * <p>The start time.</p>
      * 
      * <strong>example:</strong>
      * <p>1628589439114</p>
@@ -87,7 +83,7 @@ public class Operation extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The reason for the state change.</p>
+     * <p>The reason for the operation state change.</p>
      */
     @NameInMap("StateChangeReason")
     public OperationStateChangeReason stateChangeReason;

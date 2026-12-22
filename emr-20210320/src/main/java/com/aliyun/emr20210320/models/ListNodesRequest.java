@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNodesRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListNodesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The number of maximum number of records to obtain at a time. Valid values: 1 to 100.</p>
+     * <p>The maximum number of entries to return per request. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -24,7 +24,7 @@ public class ListNodesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Marks the current position where reading starts. If you set this value to null, you can start from the beginning.</p>
+     * <p>The token that specifies the starting position for the query. Leave this parameter empty to start the query from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -33,19 +33,19 @@ public class ListNodesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The IDs of node groups.</p>
+     * <p>The IDs of the node groups.</p>
      * 
      * <strong>example:</strong>
-     * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
+     * <p>[&quot;ng-869471354ecd****&quot;]</p>
      */
     @NameInMap("NodeGroupIds")
     public java.util.List<String> nodeGroupIds;
 
     /**
-     * <p>An array that consists of information about the ID of the node.</p>
+     * <p>The IDs of the nodes.</p>
      * 
      * <strong>example:</strong>
-     * <p>c-b933c5aac8fe****</p>
+     * <p>[&quot;i-bp1cudc25w2bfwl5****&quot;]</p>
      */
     @NameInMap("NodeIds")
     public java.util.List<String> nodeIds;
@@ -54,13 +54,13 @@ public class ListNodesRequest extends TeaModel {
      * <p>The names of the nodes.</p>
      * 
      * <strong>example:</strong>
-     * <p>20</p>
+     * <p>[&quot;core1-1&quot;]</p>
      */
     @NameInMap("NodeNames")
     public java.util.List<String> nodeNames;
 
     /**
-     * <p>The status of the node.</p>
+     * <p>The states of the nodes.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;CREATED&quot;]</p>
@@ -69,7 +69,7 @@ public class ListNodesRequest extends TeaModel {
     public java.util.List<String> nodeStates;
 
     /**
-     * <p>The private IP address.</p>
+     * <p>The private IP addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;172.12.0.91&quot;]</p>
@@ -78,7 +78,7 @@ public class ListNodesRequest extends TeaModel {
     public java.util.List<String> privateIps;
 
     /**
-     * <p>The public IP address.</p>
+     * <p>The public IP addresses.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;120.13.14.38&quot;]</p>
@@ -87,7 +87,7 @@ public class ListNodesRequest extends TeaModel {
     public java.util.List<String> publicIps;
 
     /**
-     * <p>The ID of the region in which you want to create the instance.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class ListNodesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The tags.</p>
+     * <p>The tags bound to the nodes.</p>
      */
     @NameInMap("Tags")
     public java.util.List<Tag> tags;

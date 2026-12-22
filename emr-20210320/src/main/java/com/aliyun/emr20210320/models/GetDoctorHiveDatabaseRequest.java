@@ -15,7 +15,7 @@ public class GetDoctorHiveDatabaseRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetDoctorHiveDatabaseRequest extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The query date.</p>
+     * <p>The date in the YYYY-MM-DD format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

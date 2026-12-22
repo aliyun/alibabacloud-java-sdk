@@ -4,31 +4,66 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class ScalingPolicy extends TeaModel {
+    /**
+     * <p>The cluster ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>c-b933c5aac8fe****</p>
+     */
     @NameInMap("ClusterId")
     public String clusterId;
 
+    /**
+     * <p>The constraints on the minimum and maximum number of nodes in the node group.</p>
+     */
     @NameInMap("Constraints")
     public ManagedScalingConstraints constraints;
 
+    /**
+     * <p>Specifies whether it is enabled.</p>
+     */
     @NameInMap("Disabled")
     public Boolean disabled;
 
+    /**
+     * <p>The node group ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ng-869471354ecd****</p>
+     */
     @NameInMap("NodeGroupId")
     public String nodeGroupId;
 
+    /**
+     * <p>The node group name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>core-1</p>
+     */
     @NameInMap("NodeGroupName")
     public String nodeGroupName;
 
+    /**
+     * <p>The elastic scaling policy ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>asp-asduwe23znl***</p>
+     */
     @NameInMap("ScalingPolicyId")
     public String scalingPolicyId;
 
     /**
+     * <p>The elastic scaling type.</p>
+     * 
      * <strong>example:</strong>
      * <p>AUTO / MANAGED</p>
      */
     @NameInMap("ScalingPolicyType")
     public String scalingPolicyType;
 
+    /**
+     * <p>The elastic scaling rules.</p>
+     */
     @NameInMap("ScalingRules")
     public java.util.List<ScalingRule> scalingRules;
 

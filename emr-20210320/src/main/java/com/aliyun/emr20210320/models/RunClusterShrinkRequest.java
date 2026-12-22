@@ -5,26 +5,26 @@ import com.aliyun.tea.*;
 
 public class RunClusterShrinkRequest extends TeaModel {
     /**
-     * <p>The application configurations. The number of array elements N can range from 1 to 1000.</p>
+     * <p>The application configurations. The array element count N ranges from 1 to 1000.</p>
      */
     @NameInMap("ApplicationConfigs")
     public String applicationConfigsShrink;
 
     /**
-     * <p>The list of applications. The number of array elements N can range from 1 to 100.</p>
+     * <p>The list of applications. The array element count N ranges from 1 to 100.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Applications")
     public String applicationsShrink;
 
     /**
-     * <p>The array of bootstrap scripts. The number of array elements N can range from 1 to 10.</p>
+     * <p>The bootstrap script array. The array element count N ranges from 1 to 10.</p>
      */
     @NameInMap("BootstrapScripts")
     public String bootstrapScriptsShrink;
 
     /**
-     * <p>A client token to ensure the idempotence of the request. Multiple calls with the same client token return the same result and create only one cluster.</p>
+     * <p>The client token for idempotence. Calls with the same client token return the same result, and a maximum of one cluster is created for the same client token.</p>
      * 
      * <strong>example:</strong>
      * <p>A7D960FA-6DBA-5E07-8746-A63E3E4D****</p>
@@ -33,7 +33,7 @@ public class RunClusterShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\:// or https\://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), or hyphens (-).</p>
+     * <p>The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,20 +45,14 @@ public class RunClusterShrinkRequest extends TeaModel {
     /**
      * <p>The cluster type. Valid values:</p>
      * <ul>
-     * <li><p>DATALAKE: new data lake.</p>
-     * </li>
-     * <li><p>OLAP: data analytics.</p>
-     * </li>
-     * <li><p>DATAFLOW: real-time data stream.</p>
-     * </li>
-     * <li><p>DATASERVING: DataService Studio.</p>
-     * </li>
-     * <li><p>CUSTOM: custom cluster.</p>
-     * </li>
-     * <li><p>HADOOP: legacy data lake. This value is not recommended. Use the new data lake cluster type instead.</p>
-     * </li>
+     * <li>DATALAKE: new data lake</li>
+     * <li>OLAP: data analytics</li>
+     * <li>DATAFLOW: real-time data streaming</li>
+     * <li>DATASERVING: data serving</li>
+     * <li>CUSTOM: custom colocation cluster</li>
+     * <li>HADOOP: legacy data lake (deprecated, use the new data lake)</li>
      * </ul>
-     * <p>If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.</p>
+     * <p>If you create an EMR cluster for the first time after 17:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,10 +64,8 @@ public class RunClusterShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable deletion protection for the cluster. Valid values:</p>
      * <ul>
-     * <li><p>true: Enables deletion protection.</p>
-     * </li>
-     * <li><p>false: Disables deletion protection.</p>
-     * </li>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -84,12 +76,10 @@ public class RunClusterShrinkRequest extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The deployment mode of applications in the cluster. Valid values:</p>
+     * <p>The application deployment mode in the cluster. Valid values:</p>
      * <ul>
-     * <li><p>NORMAL (default): non-high availability deployment. The cluster has one master node.</p>
-     * </li>
-     * <li><p>HA: high availability (HA) deployment. This deployment mode requires at least three master nodes.</p>
-     * </li>
+     * <li>NORMAL (default): Non-high-availability deployment. The cluster has one master node.</li>
+     * <li>HA: High-availability deployment. High-availability deployment requires at least three master nodes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +89,7 @@ public class RunClusterShrinkRequest extends TeaModel {
     public String deployMode;
 
     /**
-     * <p>The description of the cluster.</p>
+     * <p>The cluster description.</p>
      * 
      * <strong>example:</strong>
      * <p>Emr cluster for ETL</p>
@@ -108,13 +98,13 @@ public class RunClusterShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The node attributes. These are the basic attributes of all ECS nodes in the cluster.</p>
+     * <p>The node attributes. This parameter specifies the basic attributes of all ECS nodes in the cluster.</p>
      */
     @NameInMap("NodeAttributes")
     public String nodeAttributesShrink;
 
     /**
-     * <p>The array of node group configurations. The number of array elements N can range from 1 to 100.</p>
+     * <p>The node group configuration array. The array element count N ranges from 1 to 100.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("NodeGroups")
@@ -123,10 +113,8 @@ public class RunClusterShrinkRequest extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><p>PayAsYouGo: pay-as-you-go.</p>
-     * </li>
-     * <li><p>Subscription: subscription.</p>
-     * </li>
+     * <li>PayAsYouGo: pay-as-you-go</li>
+     * <li>Subscription: subscription</li>
      * </ul>
      * <p>Default value: PayAsYouGo.</p>
      * 
@@ -136,6 +124,9 @@ public class RunClusterShrinkRequest extends TeaModel {
     @NameInMap("PaymentType")
     public String paymentType;
 
+    /**
+     * <p>The list of coupons. The array element count N ranges from 1 to 100.</p>
+     */
     @NameInMap("Promotions")
     public String promotionsShrink;
 
@@ -150,7 +141,7 @@ public class RunClusterShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The EMR release version. You can find the EMR release version on the EMR cluster purchase page.</p>
+     * <p>The EMR release version. You can view the EMR release versions on the EMR cluster buy page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -171,10 +162,8 @@ public class RunClusterShrinkRequest extends TeaModel {
     /**
      * <p>The Kerberos security mode of the cluster. Valid values:</p>
      * <ul>
-     * <li><p>NORMAL (default): normal mode. Kerberos is disabled.</p>
-     * </li>
-     * <li><p>KERBEROS: Kerberos mode. Kerberos is enabled.</p>
-     * </li>
+     * <li>NORMAL (default): Normal mode. Safe mode is not enabled.</li>
+     * <li>KERBEROS: Safe mode. Safe mode is enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -184,13 +173,13 @@ public class RunClusterShrinkRequest extends TeaModel {
     public String securityMode;
 
     /**
-     * <p>The subscription configurations. This parameter is required if you set PaymentType to Subscription.</p>
+     * <p>The subscription configuration. This parameter is required when PaymentType is set to Subscription.</p>
      */
     @NameInMap("SubscriptionConfig")
     public String subscriptionConfigShrink;
 
     /**
-     * <p>The tags. The number of array elements N can range from 0 to 20.</p>
+     * <p>The tags. Valid values of N: 0 to 20.</p>
      */
     @NameInMap("Tags")
     public String tagsShrink;

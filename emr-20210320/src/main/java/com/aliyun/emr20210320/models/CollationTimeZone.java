@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CollationTimeZone extends TeaModel {
     /**
+     * <p>The current UTC offset.</p>
+     * 
      * <strong>example:</strong>
      * <p>UTC+08:00</p>
      */
@@ -12,6 +14,8 @@ public class CollationTimeZone extends TeaModel {
     public String currentTimeOffset;
 
     /**
+     * <p>The IANA time zone identifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>Asia/Shanghai</p>
      */

@@ -15,7 +15,7 @@ public class ListDoctorHBaseRegionServersRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The query date.</p>
+     * <p>The date in YYYY-MM-DD format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ListDoctorHBaseRegionServersRequest extends TeaModel {
     public String dateTime;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of records to return per request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -34,7 +34,7 @@ public class ListDoctorHBaseRegionServersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+     * <p>The token that indicates the starting position for reading.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -43,9 +43,9 @@ public class ListDoctorHBaseRegionServersRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The field that you use to sort the query results. Valid value:</p>
+     * <p>The field by which to sort. Valid values:</p>
      * <ul>
-     * <li>regionCount: the number of regions.</li>
+     * <li>regionCount: The number of regions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,10 +55,12 @@ public class ListDoctorHBaseRegionServersRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The order in which you want to sort the query results. Valid value:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>ASC: in ascending order</li>
-     * <li>DESC: in descending order</li>
+     * <li><p>ASC: Ascending order.</p>
+     * </li>
+     * <li><p>DESC: Descending order.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,10 +80,10 @@ public class ListDoctorHBaseRegionServersRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The RegionServer hosts.</p>
+     * <p>The list of RegionServer hosts.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;emr-worker-4.cluster-20****&quot;]</p>
      */
     @NameInMap("RegionServerHosts")
     public java.util.List<String> regionServerHosts;

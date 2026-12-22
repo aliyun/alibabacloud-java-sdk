@@ -5,30 +5,19 @@ import com.aliyun.tea.*;
 
 public class ClusterStateChangeReason extends TeaModel {
     /**
-     * <p>The status code for the state change. Valid values:</p>
+     * <p>The status code. Valid values:</p>
      * <ul>
-     * <li><p>UserRequest: A user request triggered the state change.</p>
-     * </li>
-     * <li><p>OutOfStock: The requested ECS instance type is out of stock.</p>
-     * </li>
-     * <li><p>NotAuthorized: The operation was denied due to insufficient permission.</p>
-     * </li>
-     * <li><p>QuotaExceeded: The request exceeded a service quota.</p>
-     * </li>
-     * <li><p>OperationDenied: The operation was denied.</p>
-     * </li>
-     * <li><p>AccountException: An account-related exception occurred.</p>
-     * </li>
-     * <li><p>NodeFailure: An ECS node failed.</p>
-     * </li>
-     * <li><p>BootstrapFailure: A bootstrap action failed.</p>
-     * </li>
-     * <li><p>ValidationFail: The request failed business logic validation.</p>
-     * </li>
-     * <li><p>ServiceFailure: A dependent service failed.</p>
-     * </li>
-     * <li><p>InternalError: An internal error occurred.</p>
-     * </li>
+     * <li>UserRequest: User request.</li>
+     * <li>OutOfStock: The requested ECS instance type is out of stock.</li>
+     * <li>NotAuthorized: Unauthorized.</li>
+     * <li>QuotaExceeded: Quota exceeded.</li>
+     * <li>OperationDenied: Operation denied.</li>
+     * <li>AccountException: Account exception.</li>
+     * <li>NodeFailure: ECS node failure.</li>
+     * <li>BootstrapFailure: Bootstrap failure.</li>
+     * <li>ValidationFail: Business logic validation failure.</li>
+     * <li>ServiceFailure: Dependent service failure.</li>
+     * <li>InternalError: Internal error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +27,7 @@ public class ClusterStateChangeReason extends TeaModel {
     public String code;
 
     /**
-     * <p>A human-readable message detailing the cluster state change.</p>
+     * <p>The status change message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource is sold out in the specified zone, try other types of resources or other regions and zones.</p>

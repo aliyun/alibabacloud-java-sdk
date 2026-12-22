@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListDoctorApplicationsRequest extends TeaModel {
     /**
-     * <p>The IDs of jobs that are submitted to YARN.</p>
+     * <p>The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;application_1643475036865_******&quot;]</p>
      */
     @NameInMap("AppIds")
     public java.util.List<String> appIds;
@@ -24,7 +24,7 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.</p>
+     * <p>The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public String dateTime;
 
     /**
-     * <p>The maximum number of entries to return on each page.</p>
+     * <p>The maximum number of records to return per request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -43,7 +43,7 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the request to retrieve a new page of results.</p>
+     * <p>The token that marks the starting position for reading.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -52,22 +52,15 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The field that you use to sort the query results. Valid values:</p>
+     * <p>The sort field. Valid values:</p>
      * <ol>
-     * <li><p>startTime: the time when the job starts</p>
-     * </li>
-     * <li><p>endTime: the time when the job ends</p>
-     * </li>
-     * <li><p>vcoreUtilization: the vCPU utilization of the job</p>
-     * </li>
-     * <li><p>memUtilization: the memory usage of the job</p>
-     * </li>
-     * <li><p>vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running</p>
-     * </li>
-     * <li><p>memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running</p>
-     * </li>
-     * <li><p>score: the score of the job</p>
-     * </li>
+     * <li>startTime: the task start time</li>
+     * <li>endTime: the task end time</li>
+     * <li>vcoreUtilization: the task CPU utilization</li>
+     * <li>memUtilization: the task memory utilization</li>
+     * <li>vcoreSeconds: the task CPU usage</li>
+     * <li>memSeconds: the task memory usage</li>
+     * <li>score: the task score</li>
      * </ol>
      * 
      * <strong>example:</strong>
@@ -77,11 +70,11 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The order in which you want to sort the query results. Valid values:</p>
+     * <p>The sort direction. Valid values:</p>
      * <ul>
-     * <li><p>ASC: the ascending order</p>
+     * <li><p>ASC: ascending order</p>
      * </li>
-     * <li><p>DESC: the descending order</p>
+     * <li><p>DESC: descending order</p>
      * </li>
      * </ul>
      * 
@@ -92,10 +85,10 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public String orderType;
 
     /**
-     * <p>The YARN queues to which the jobs are submitted.</p>
+     * <p>The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;DW&quot;]</p>
      */
     @NameInMap("Queues")
     public java.util.List<String> queues;
@@ -111,19 +104,19 @@ public class ListDoctorApplicationsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The YARN engines to which the jobs are submitted.</p>
+     * <p>The list of engines used for the tasks submitted to YARN. This parameter is used to filter the task list.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;SPARK&quot;]</p>
      */
     @NameInMap("Types")
     public java.util.List<String> types;
 
     /**
-     * <p>The users who submit the jobs.</p>
+     * <p>The list of users who submitted the tasks. This parameter is used to filter the task list.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>[&quot;DW&quot;]</p>
      */
     @NameInMap("Users")
     public java.util.List<String> users;

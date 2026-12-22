@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
     /**
-     * <p>The analysis results of Hive databases.</p>
+     * <p>The Hive batch database analysis data.</p>
      */
     @NameInMap("Data")
     public java.util.List<Data> data;
 
     /**
-     * <p>The maximum number of entries that are returned.</p>
+     * <p>The maximum number of records returned for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token.</p>
+     * <p>The position of the read data.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C89568980</p>
@@ -38,7 +38,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of records that match the request conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,7 +93,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class Analysis extends TeaModel {
         /**
-         * <p>The score for the distribution of files of different sizes stored in the Hive database.</p>
+         * <p>The file size score of the Hive database.</p>
          * 
          * <strong>example:</strong>
          * <p>85</p>
@@ -102,7 +102,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public Integer hiveDistributionScore;
 
         /**
-         * <p>The score for the distribution of files stored in different formats in the Hive database.</p>
+         * <p>The format score of the Hive database.</p>
          * 
          * <strong>example:</strong>
          * <p>85</p>
@@ -111,7 +111,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public Integer hiveFormatScore;
 
         /**
-         * <p>The score for the access frequency of the Hive database.</p>
+         * <p>The access frequency score of the Hive database.</p>
          * 
          * <strong>example:</strong>
          * <p>85</p>
@@ -169,7 +169,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class Formats extends TeaModel {
         /**
-         * <p>The daily increment of storage format-specific data.</p>
+         * <p>The daily increment of the data volume for the format.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -178,7 +178,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public Long formatDayGrowthSize;
 
         /**
-         * <p>The name of the storage format.</p>
+         * <p>The storage format name.</p>
          * 
          * <strong>example:</strong>
          * <p>TextInputFormat</p>
@@ -187,7 +187,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String formatName;
 
         /**
-         * <p>The proportion of data in a specific storage format.</p>
+         * <p>The proportion of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -196,7 +196,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public Float formatRatio;
 
         /**
-         * <p>The amount of storage format-specific data.</p>
+         * <p>The data volume of the format.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -205,7 +205,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public Long formatSize;
 
         /**
-         * <p>The day-to-day growth rate of storage format-specific data.</p>
+         * <p>The day-over-day growth rate of the data volume for the format.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -214,7 +214,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public Float formatSizeDayGrowthRatio;
 
         /**
-         * <p>The unit of the amount of storage format-specific data.</p>
+         * <p>The unit of the data volume for the format.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -279,7 +279,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class ColdDataDayGrowthSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth size of cold data</p>
@@ -288,7 +288,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldDataDayGrowthSize</p>
@@ -297,7 +297,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -306,7 +306,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -355,7 +355,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class ColdDataRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Cold data ratio</p>
@@ -364,7 +364,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldDataRatio</p>
@@ -373,7 +373,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -382,7 +382,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -431,7 +431,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class ColdDataSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of cold files</p>
@@ -440,7 +440,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldDataSize</p>
@@ -449,7 +449,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -458,7 +458,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -507,7 +507,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class ColdDataSizeDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of cold data size</p>
@@ -516,7 +516,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldDataSizeDayGrowthRatio</p>
@@ -525,7 +525,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -534,7 +534,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -583,7 +583,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class EmptyFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of empty files</p>
@@ -592,7 +592,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>emptyFileCount</p>
@@ -601,7 +601,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -610,7 +610,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -659,7 +659,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class EmptyFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of empty files</p>
@@ -668,7 +668,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>emptyFileCountDayGrowthRatio</p>
@@ -677,7 +677,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -686,7 +686,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -735,7 +735,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class EmptyFileDayGrowthCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth count of empty files</p>
@@ -744,7 +744,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>emptyFileDayGrowthCount</p>
@@ -753,7 +753,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -762,7 +762,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -811,7 +811,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class EmptyFileRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of empty files</p>
@@ -820,7 +820,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>emptyFileRatio</p>
@@ -829,7 +829,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -838,7 +838,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -887,7 +887,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class FreezeDataDayGrowthSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth size of freeze data</p>
@@ -896,7 +896,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>freezeDataDayGrowthSize</p>
@@ -905,7 +905,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -914,7 +914,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -963,7 +963,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class FreezeDataRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of freeze data</p>
@@ -972,7 +972,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>freezeDataRatio</p>
@@ -981,7 +981,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -990,7 +990,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1039,7 +1039,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class FreezeDataSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of freeze files</p>
@@ -1048,7 +1048,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>freezeDataSize</p>
@@ -1057,7 +1057,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -1066,7 +1066,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1115,7 +1115,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class FreezeDataSizeDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of freeze data size</p>
@@ -1124,7 +1124,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>freezeDataSizeDayGrowthRatio</p>
@@ -1133,7 +1133,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1142,7 +1142,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1191,7 +1191,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class HotDataDayGrowthSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth size of hot data</p>
@@ -1200,7 +1200,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>hotDataDayGrowthSize</p>
@@ -1209,7 +1209,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -1218,7 +1218,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1267,7 +1267,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class HotDataRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Hot data ratio</p>
@@ -1276,7 +1276,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>hotDataRatio</p>
@@ -1285,7 +1285,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1294,7 +1294,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1343,7 +1343,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class HotDataSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of hot files</p>
@@ -1352,7 +1352,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>hotDataSize</p>
@@ -1361,7 +1361,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -1370,7 +1370,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1419,7 +1419,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class HotDataSizeDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of hot data size</p>
@@ -1428,7 +1428,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>hotDataSizeDayGrowthRatio</p>
@@ -1437,7 +1437,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1446,7 +1446,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1495,7 +1495,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class LargeFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of large files</p>
@@ -1504,7 +1504,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>largeFileCount</p>
@@ -1513,7 +1513,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -1522,7 +1522,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1571,7 +1571,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class LargeFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of large files</p>
@@ -1580,7 +1580,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>largeFileCountDayGrowthRatio</p>
@@ -1589,7 +1589,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1598,7 +1598,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1647,7 +1647,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class LargeFileDayGrowthCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth count of large files</p>
@@ -1656,7 +1656,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>largeFileDayGrowthCount</p>
@@ -1665,7 +1665,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1674,7 +1674,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1723,7 +1723,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class LargeFileRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of large files</p>
@@ -1732,7 +1732,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>largeFileRatio</p>
@@ -1741,7 +1741,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1750,7 +1750,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1799,7 +1799,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class MediumFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of medium files</p>
@@ -1808,7 +1808,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>mediumFileCount</p>
@@ -1817,7 +1817,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1826,7 +1826,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1875,7 +1875,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class MediumFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of medium files</p>
@@ -1884,7 +1884,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>mediumFileCountDayGrowthRatio</p>
@@ -1893,7 +1893,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1902,7 +1902,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1951,7 +1951,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class MediumFileDayGrowthCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth count of medium files</p>
@@ -1960,7 +1960,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>mediumFileDayGrowthCount</p>
@@ -1969,7 +1969,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1978,7 +1978,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2027,7 +2027,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class MediumFileRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of medium files</p>
@@ -2036,7 +2036,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>mediumFileRatio</p>
@@ -2045,7 +2045,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2054,7 +2054,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -2103,7 +2103,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class PartitionNum extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of partitions</p>
@@ -2112,7 +2112,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>ppartitionNum</p>
@@ -2121,7 +2121,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2130,7 +2130,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2179,7 +2179,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class SmallFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of small files</p>
@@ -2188,7 +2188,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>smallFileCount</p>
@@ -2197,7 +2197,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2206,7 +2206,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2255,7 +2255,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class SmallFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of small files</p>
@@ -2264,7 +2264,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>smallFileCountDayGrowthRatio</p>
@@ -2273,7 +2273,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2282,7 +2282,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -2331,7 +2331,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class SmallFileDayGrowthCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth count of small files</p>
@@ -2340,7 +2340,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>smallFileDayGrowthCount</p>
@@ -2349,7 +2349,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2358,7 +2358,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2407,7 +2407,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class SmallFileRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of small files</p>
@@ -2416,7 +2416,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>smallFileRatio</p>
@@ -2425,7 +2425,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2434,7 +2434,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -2483,7 +2483,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TableCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of tables</p>
@@ -2492,7 +2492,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>TableCount</p>
@@ -2501,7 +2501,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2510,7 +2510,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2559,7 +2559,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TinyFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of tiny files</p>
@@ -2568,7 +2568,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tinyFileCount</p>
@@ -2577,7 +2577,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2586,7 +2586,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2635,7 +2635,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TinyFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of tiny files</p>
@@ -2644,7 +2644,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tinyFileCountDayGrowthRatio</p>
@@ -2653,7 +2653,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2662,7 +2662,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -2711,7 +2711,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TinyFileDayGrowthCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth count of tiny files</p>
@@ -2720,7 +2720,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tinyFileDayGrowthCount</p>
@@ -2729,7 +2729,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2738,7 +2738,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2787,7 +2787,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TinyFileRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of tiny files</p>
@@ -2796,7 +2796,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tinyFileRatio</p>
@@ -2805,7 +2805,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -2814,7 +2814,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -2863,7 +2863,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TotalDataDayGrowthSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth size of total data</p>
@@ -2872,7 +2872,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalDataDayGrowthSize</p>
@@ -2881,7 +2881,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -2890,7 +2890,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -2939,7 +2939,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TotalDataSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Total data size in megabytes (MB)</p>
@@ -2948,7 +2948,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalDataSize</p>
@@ -2957,7 +2957,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -2966,7 +2966,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -3015,7 +3015,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TotalDataSizeDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of total data size</p>
@@ -3024,7 +3024,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalDataSizeDayGrowthRatio</p>
@@ -3033,7 +3033,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -3042,7 +3042,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -3091,7 +3091,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TotalFileCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of total files</p>
@@ -3100,7 +3100,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalFileCount</p>
@@ -3109,7 +3109,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -3118,7 +3118,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -3167,7 +3167,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TotalFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of total files</p>
@@ -3176,7 +3176,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalFileCountDayGrowthRatio</p>
@@ -3185,7 +3185,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -3194,7 +3194,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -3243,7 +3243,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class TotalFileDayGrowthCount extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth count of total files</p>
@@ -3252,7 +3252,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>totalFileDayGrowthCount</p>
@@ -3261,7 +3261,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -3270,7 +3270,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -3319,7 +3319,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class WarmDataDayGrowthSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth size of warm data</p>
@@ -3328,7 +3328,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>warmDataDayGrowthSize</p>
@@ -3337,7 +3337,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -3346,7 +3346,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -3395,7 +3395,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class WarmDataRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of warm data</p>
@@ -3404,7 +3404,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>warmDataRatio</p>
@@ -3413,7 +3413,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -3422,7 +3422,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -3471,7 +3471,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class WarmDataSize extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Ratio of warm files</p>
@@ -3480,7 +3480,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>warmDataSize</p>
@@ -3489,7 +3489,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -3498,7 +3498,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -3547,7 +3547,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class WarmDataSizeDayGrowthRatio extends TeaModel {
         /**
-         * <p>The description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of warm data size</p>
@@ -3556,7 +3556,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>WarmDataSizeDayGrowthRatio</p>
@@ -3565,7 +3565,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -3574,7 +3574,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -3623,145 +3623,145 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
 
     public static class Metrics extends TeaModel {
         /**
-         * <p>The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.</p>
+         * <p>The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
          */
         @NameInMap("ColdDataDayGrowthSize")
         public ColdDataDayGrowthSize coldDataDayGrowthSize;
 
         /**
-         * <p>The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.</p>
+         * <p>The proportion of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
          */
         @NameInMap("ColdDataRatio")
         public ColdDataRatio coldDataRatio;
 
         /**
-         * <p>The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.</p>
+         * <p>The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
          */
         @NameInMap("ColdDataSize")
         public ColdDataSize coldDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.</p>
+         * <p>The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.</p>
          */
         @NameInMap("ColdDataSizeDayGrowthRatio")
         public ColdDataSizeDayGrowthRatio coldDataSizeDayGrowthRatio;
 
         /**
-         * <p>The number of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The number of empty files. Empty files are files with a size of 0 MB.</p>
          */
         @NameInMap("EmptyFileCount")
         public EmptyFileCount emptyFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The day-over-day growth ratio of the number of empty files. Empty files refer to files that are 0 MB in size.</p>
          */
         @NameInMap("EmptyFileCountDayGrowthRatio")
         public EmptyFileCountDayGrowthRatio emptyFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The daily increase in the number of empty files. Empty files refer to files that are 0 MB in size.</p>
          */
         @NameInMap("EmptyFileDayGrowthCount")
         public EmptyFileDayGrowthCount emptyFileDayGrowthCount;
 
         /**
-         * <p>The proportion of empty files. Empty files are those with a size of 0 MB.</p>
+         * <p>The proportion of empty files. Empty files are files with a size of 0 MB.</p>
          */
         @NameInMap("EmptyFileRatio")
         public EmptyFileRatio emptyFileRatio;
 
         /**
-         * <p>The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
          */
         @NameInMap("FreezeDataDayGrowthSize")
         public FreezeDataDayGrowthSize freezeDataDayGrowthSize;
 
         /**
-         * <p>The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The proportion of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
          */
         @NameInMap("FreezeDataRatio")
         public FreezeDataRatio freezeDataRatio;
 
         /**
-         * <p>The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
          */
         @NameInMap("FreezeDataSize")
         public FreezeDataSize freezeDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.</p>
+         * <p>The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.</p>
          */
         @NameInMap("FreezeDataSizeDayGrowthRatio")
         public FreezeDataSizeDayGrowthRatio freezeDataSizeDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the amount of hot data. Hot data refers to data that is accessed in recent seven days.</p>
+         * <p>The daily increase in the hot data size. Hot data refers to data that has been accessed within the last 7 days.</p>
          */
         @NameInMap("HotDataDayGrowthSize")
         public HotDataDayGrowthSize hotDataDayGrowthSize;
 
         /**
-         * <p>The proportion of hot data. Hot data refers to data that is accessed in recent seven days.</p>
+         * <p>The proportion of hot data. Hot data refers to data that has been accessed within the last 7 days.</p>
          */
         @NameInMap("HotDataRatio")
         public HotDataRatio hotDataRatio;
 
         /**
-         * <p>The amount of hot data. Hot data refers to data that is accessed in recent seven days.</p>
+         * <p>The size of hot data. Hot data is data that has been accessed within the last 7 days.</p>
          */
         @NameInMap("HotDataSize")
         public HotDataSize hotDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in recent seven days.</p>
+         * <p>The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.</p>
          */
         @NameInMap("HotDataSizeDayGrowthRatio")
         public HotDataSizeDayGrowthRatio hotDataSizeDayGrowthRatio;
 
         /**
-         * <p>The number of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The number of large files. Large files are files larger than 1 GB.</p>
          */
         @NameInMap("LargeFileCount")
         public LargeFileCount largeFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.</p>
          */
         @NameInMap("LargeFileCountDayGrowthRatio")
         public LargeFileCountDayGrowthRatio largeFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The daily increase in the number of large files. Large files refer to files larger than 1 GB.</p>
          */
         @NameInMap("LargeFileDayGrowthCount")
         public LargeFileDayGrowthCount largeFileDayGrowthCount;
 
         /**
-         * <p>The proportion of large files. Large files are those with a size greater than 1 GB.</p>
+         * <p>The proportion of large files. Large files are files larger than 1 GB.</p>
          */
         @NameInMap("LargeFileRatio")
         public LargeFileRatio largeFileRatio;
 
         /**
-         * <p>The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The number of medium files. Medium files are files between 128 MB and 1 GB in size.</p>
          */
         @NameInMap("MediumFileCount")
         public MediumFileCount mediumFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.</p>
          */
         @NameInMap("MediumFileCountDayGrowthRatio")
         public MediumFileCountDayGrowthRatio mediumFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The daily increase in the number of medium files. Medium files refer to files larger than 128 MB and smaller than 1 GB.</p>
          */
         @NameInMap("MediumFileDayGrowthCount")
         public MediumFileDayGrowthCount mediumFileDayGrowthCount;
 
         /**
-         * <p>The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.</p>
+         * <p>The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.</p>
          */
         @NameInMap("MediumFileRatio")
         public MediumFileRatio mediumFileRatio;
@@ -3773,25 +3773,25 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public PartitionNum partitionNum;
 
         /**
-         * <p>The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The number of small files. Small files are files between 10 MB and 128 MB in size.</p>
          */
         @NameInMap("SmallFileCount")
         public SmallFileCount smallFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.</p>
          */
         @NameInMap("SmallFileCountDayGrowthRatio")
         public SmallFileCountDayGrowthRatio smallFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The daily increase in the number of small files. Small files refer to files larger than 10 MB and smaller than 128 MB.</p>
          */
         @NameInMap("SmallFileDayGrowthCount")
         public SmallFileDayGrowthCount smallFileDayGrowthCount;
 
         /**
-         * <p>The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.</p>
+         * <p>The proportion of small files. Small files are files between 10 MB and 128 MB in size.</p>
          */
         @NameInMap("SmallFileRatio")
         public SmallFileRatio smallFileRatio;
@@ -3803,43 +3803,43 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public TableCount tableCount;
 
         /**
-         * <p>The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.</p>
          */
         @NameInMap("TinyFileCount")
         public TinyFileCount tinyFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.</p>
          */
         @NameInMap("TinyFileCountDayGrowthRatio")
         public TinyFileCountDayGrowthRatio tinyFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB and smaller than 10 MB.</p>
          */
         @NameInMap("TinyFileDayGrowthCount")
         public TinyFileDayGrowthCount tinyFileDayGrowthCount;
 
         /**
-         * <p>The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.</p>
+         * <p>The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.</p>
          */
         @NameInMap("TinyFileRatio")
         public TinyFileRatio tinyFileRatio;
 
         /**
-         * <p>The daily increment of the total data volume.</p>
+         * <p>The daily increment in the size of total data.</p>
          */
         @NameInMap("TotalDataDayGrowthSize")
         public TotalDataDayGrowthSize totalDataDayGrowthSize;
 
         /**
-         * <p>The total amount of data.</p>
+         * <p>The total data size.</p>
          */
         @NameInMap("TotalDataSize")
         public TotalDataSize totalDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the total data volume.</p>
+         * <p>The day-over-day growth ratio of the total data size.</p>
          */
         @NameInMap("TotalDataSizeDayGrowthRatio")
         public TotalDataSizeDayGrowthRatio totalDataSizeDayGrowthRatio;
@@ -3851,37 +3851,37 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public TotalFileCount totalFileCount;
 
         /**
-         * <p>The day-to-day growth rate of the total number of files.</p>
+         * <p>The day-over-day growth ratio of the total number of files.</p>
          */
         @NameInMap("TotalFileCountDayGrowthRatio")
         public TotalFileCountDayGrowthRatio totalFileCountDayGrowthRatio;
 
         /**
-         * <p>The daily increment of the total number of files.</p>
+         * <p>The daily increase in the total number of files.</p>
          */
         @NameInMap("TotalFileDayGrowthCount")
         public TotalFileDayGrowthCount totalFileDayGrowthCount;
 
         /**
-         * <p>The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.</p>
+         * <p>The daily increase in the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
          */
         @NameInMap("WarmDataDayGrowthSize")
         public WarmDataDayGrowthSize warmDataDayGrowthSize;
 
         /**
-         * <p>The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.</p>
+         * <p>The proportion of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
          */
         @NameInMap("WarmDataRatio")
         public WarmDataRatio warmDataRatio;
 
         /**
-         * <p>The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.</p>
+         * <p>The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
          */
         @NameInMap("WarmDataSize")
         public WarmDataSize warmDataSize;
 
         /**
-         * <p>The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.</p>
+         * <p>The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.</p>
          */
         @NameInMap("WarmDataSizeDayGrowthRatio")
         public WarmDataSizeDayGrowthRatio warmDataSizeDayGrowthRatio;
@@ -4262,7 +4262,7 @@ public class ListDoctorHiveDatabasesResponseBody extends TeaModel {
         public String databaseName;
 
         /**
-         * <p>The information from the perspective of storage formats.</p>
+         * <p>The storage format information.</p>
          */
         @NameInMap("Formats")
         public java.util.List<Formats> formats;

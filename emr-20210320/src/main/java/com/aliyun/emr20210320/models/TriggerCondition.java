@@ -7,12 +7,12 @@ public class TriggerCondition extends TeaModel {
     /**
      * <p>The comparison operator. This parameter is required. Valid values:</p>
      * <ul>
-     * <li>EQ: equal to</li>
-     * <li>NE: not equal to</li>
-     * <li>GT: greater than</li>
-     * <li>LT: less than</li>
-     * <li>GE: greater than or equal to</li>
-     * <li>LE: less than or equal to</li>
+     * <li>EQ: equal to.</li>
+     * <li>NE: not equal to.</li>
+     * <li>GT: greater than.</li>
+     * <li>LT: less than.</li>
+     * <li>GE: greater than or equal to.</li>
+     * <li>LE: less than or equal to.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +23,7 @@ public class TriggerCondition extends TeaModel {
     public String comparisonOperator;
 
     /**
-     * <p>The name of the metric. This parameter is required and cannot be an empty string. You can view the metric name in <a href="https://help.aliyun.com/document_detail/445658.html">Add Auto Scaling Rules</a>.</p>
+     * <p>The metric name. This parameter is required and cannot be an empty character string. You can view metric names in <a href="https://help.aliyun.com/document_detail/445658.html">Add elastic scaling rules</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,11 +33,11 @@ public class TriggerCondition extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The name of the statistic. This parameter is required. Valid values:</p>
+     * <p>The statistic name. This parameter is required. Valid values:</p>
      * <ul>
-     * <li>MAX</li>
-     * <li>MIN</li>
-     * <li>AVG</li>
+     * <li>MAX: maximum value.</li>
+     * <li>MIN: minimum value.</li>
+     * <li>AVG: average value.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -48,7 +48,24 @@ public class TriggerCondition extends TeaModel {
     public String statistics;
 
     /**
-     * <p>The tags for the metrics of a partition. This parameter is available for only metrics that contain ByPartition. For other metrics, leave this parameter empty.</p>
+     * <p>The list of metric partition tags.</p>
+     * <h3>For metrics with queue</h3>
+     * <p>Default value:</p>
+     * <p>Tag key: queue_name. Value: root.</p>
+     * <p>When you use metrics with a queue, you can set the queue_name tag to specify the queue. Ensure that you enter the full queue hierarchy name.</p>
+     * <p>Example</p>
+     * <p>Metric name: yarn_resourcemanager_queue_AvailableVCoresPercentage</p>
+     * <p>Tag:
+     * <code>queue_name: root.default.a</code></p>
+     * <h3>For metrics with partition</h3>
+     * <p>Default value:
+     * Tag key: none. Value: none.</p>
+     * <blockquote>
+     * <p>For metrics with a partition, you must set the partition_name tag and explicitly specify the partition name.</p>
+     * </blockquote>
+     * <p>Example</p>
+     * <p>Metric name: yarn_cluster_availMemoryMBByPartition</p>
+     * <p>Tag: <code>partition_name: DEFAULT_PARTITION</code></p>
      */
     @NameInMap("Tags")
     public java.util.List<Tag> tags;

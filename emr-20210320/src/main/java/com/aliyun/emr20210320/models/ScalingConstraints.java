@@ -14,7 +14,8 @@ public class ScalingConstraints extends TeaModel {
     public Integer maxCapacity;
 
     /**
-     * <p>The minimum number of nodes in the node group. Default value: 0</p>
+     * <p>The minimum number of nodes in the node group.
+     * Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

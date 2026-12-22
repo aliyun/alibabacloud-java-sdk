@@ -7,28 +7,17 @@ public class OperationStateChangeReason extends TeaModel {
     /**
      * <p>The operation status code. Valid values:</p>
      * <ul>
-     * <li><p><code>UserRequest</code>: The operation was initiated by a user.</p>
-     * </li>
-     * <li><p><code>OutOfStock</code>: The requested ECS instance type is out of stock.</p>
-     * </li>
-     * <li><p><code>NotAuthorized</code>: You are not authorized to perform the operation.</p>
-     * </li>
-     * <li><p><code>QuotaExceeded</code>: A resource quota was exceeded.</p>
-     * </li>
-     * <li><p><code>OperationDenied</code>: The operation was denied.</p>
-     * </li>
-     * <li><p><code>AccountException</code>: An account exception occurred.</p>
-     * </li>
-     * <li><p><code>NodeFailure</code>: An ECS node failed.</p>
-     * </li>
-     * <li><p><code>BootstrapFailure</code>: A bootstrap action failed.</p>
-     * </li>
-     * <li><p><code>ValidationFail</code>: The business logic validation failed.</p>
-     * </li>
-     * <li><p><code>ServiceFailure</code>: A dependent service failed.</p>
-     * </li>
-     * <li><p><code>InternalError</code>: An internal error occurred.</p>
-     * </li>
+     * <li>UserRequest: user request</li>
+     * <li>OutOfStock: out of stock for the requested ECS instance type</li>
+     * <li>NotAuthorized: not authorized</li>
+     * <li>QuotaExceeded: quota exceeded</li>
+     * <li>OperationDenied: operation denied</li>
+     * <li>AccountException: account exception</li>
+     * <li>NodeFailure: ECS node failure</li>
+     * <li>BootstrapFailure: bootstrap failure</li>
+     * <li>ValidationFail: business logic validation failure</li>
+     * <li>ServiceFailure: dependent service failure</li>
+     * <li>InternalError: internal error</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +27,7 @@ public class OperationStateChangeReason extends TeaModel {
     public String code;
 
     /**
-     * <p>A human-readable message that provides details about the state change.</p>
+     * <p>The operation status change message.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource is sold out in the specified zone, try other types of resources or other regions and zones.</p>

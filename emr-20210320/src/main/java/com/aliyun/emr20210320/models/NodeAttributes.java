@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class NodeAttributes extends TeaModel {
     /**
-     * <p>Specifies whether to enable encryption for the data disk. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/ecs/user-guide/encrypt-a-data-disk">Encrypt a data disk</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview">Encrypt a data disk</a>. Valid values:</p>
+     * <p>Specifies whether to enable encryption for the data cloud disk. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk">Encrypt encrypted data cloud disk</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview">Encrypt encrypted data cloud disk</a>. Valid values:</p>
      * <ul>
-     * <li><p>true: Enables encryption.</p>
-     * </li>
-     * <li><p>false (default): Disables encryption.</p>
-     * </li>
+     * <li>true: Enables encryption.</li>
+     * <li>false: Disables encryption. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class NodeAttributes extends TeaModel {
     public Boolean dataDiskEncrypted;
 
     /**
-     * <p>The ID of the KMS key for the data disk.</p>
+     * <p>The KMS key ID for the data cloud disk.</p>
      * 
      * <strong>example:</strong>
      * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -29,7 +27,7 @@ public class NodeAttributes extends TeaModel {
     public String dataDiskKMSKeyId;
 
     /**
-     * <p>The SSH key pair for logging on to the ECS instances.</p>
+     * <p>The ECS SSH logon key.</p>
      * 
      * <strong>example:</strong>
      * <p>emr_login</p>
@@ -38,7 +36,7 @@ public class NodeAttributes extends TeaModel {
     public String keyPairName;
 
     /**
-     * <p>The password of the root user for the master node. This parameter is left empty in the response of an API call.</p>
+     * <p>The root password of the master node. This parameter is returned as empty in API responses.</p>
      * 
      * <strong>example:</strong>
      * <p>EAQ#86****</p>
@@ -47,8 +45,7 @@ public class NodeAttributes extends TeaModel {
     public String masterRootPassword;
 
     /**
-     * <p>The RAM role that is attached to the ECS instances to access other cloud resources.
-     * Default value: AliyunECSInstanceForEMRRole.</p>
+     * <p>The RAM role bound for ECS resource access. Default value: AliyunECSInstanceForEMRRole.</p>
      * 
      * <strong>example:</strong>
      * <p>AliyunECSInstanceForEMRRole</p>
@@ -57,7 +54,7 @@ public class NodeAttributes extends TeaModel {
     public String ramRole;
 
     /**
-     * <p>The ID of the security group. EMR supports only basic security groups and does not support enterprise security groups.</p>
+     * <p>The security group ID. EMR supports only common security groups and does not support advanced security groups.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,12 +64,10 @@ public class NodeAttributes extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>Specifies whether to enable disk encryption for the system disk. Valid values:</p>
+     * <p>Specifies whether to enable encryption for the system cloud disk. Valid values:</p>
      * <ul>
-     * <li><p>true: Enables encryption.</p>
-     * </li>
-     * <li><p>false (default): Disables encryption.</p>
-     * </li>
+     * <li>true: Enables encryption.</li>
+     * <li>false: Disables encryption. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,7 +77,7 @@ public class NodeAttributes extends TeaModel {
     public Boolean systemDiskEncrypted;
 
     /**
-     * <p>The ID of the KMS key.</p>
+     * <p>The KMS key ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -91,7 +86,7 @@ public class NodeAttributes extends TeaModel {
     public String systemDiskKMSKeyId;
 
     /**
-     * <p>The ID of the VPC.</p>
+     * <p>The VPC ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -101,7 +96,7 @@ public class NodeAttributes extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The ID of the zone.</p>
+     * <p>The zone ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

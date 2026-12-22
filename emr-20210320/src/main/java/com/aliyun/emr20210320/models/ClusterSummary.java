@@ -23,24 +23,16 @@ public class ClusterSummary extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The state of the cluster. Valid values:</p>
+     * <p>The cluster state. Valid values:</p>
      * <ul>
-     * <li><p><code>STARTING</code>: The cluster is starting.</p>
-     * </li>
-     * <li><p><code>START_FAILED</code>: The cluster fails to be started.</p>
-     * </li>
-     * <li><p><code>BOOTSTRAPPING</code>: The cluster is being initialized.</p>
-     * </li>
-     * <li><p><code>RUNNING</code>: The cluster is running.</p>
-     * </li>
-     * <li><p><code>TERMINATING</code>: The cluster is being terminated.</p>
-     * </li>
-     * <li><p><code>TERMINATED</code>: The cluster is terminated.</p>
-     * </li>
-     * <li><p><code>TERMINATED_WITH_ERRORS</code>: The cluster is terminated with errors.</p>
-     * </li>
-     * <li><p><code>TERMINATE_FAILED</code>: The cluster fails to be terminated.</p>
-     * </li>
+     * <li>STARTING: Starting.</li>
+     * <li>START_FAILED: Start failed.</li>
+     * <li>BOOTSTRAPPING: Initializing bootstrap actions.</li>
+     * <li>RUNNING: Running.</li>
+     * <li>TERMINATING: Terminating.</li>
+     * <li>TERMINATED: Terminated.</li>
+     * <li>TERMINATED_WITH_ERRORS: Terminated due to an exception.</li>
+     * <li>TERMINATE_FAILED: Termination failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,14 +44,10 @@ public class ClusterSummary extends TeaModel {
     /**
      * <p>The cluster type. Valid values:</p>
      * <ul>
-     * <li><p><code>DATALAKE</code>: data lake.</p>
-     * </li>
-     * <li><p><code>OLAP</code>: data analytics.</p>
-     * </li>
-     * <li><p><code>DATAFLOW</code>: real-time dataflow.</p>
-     * </li>
-     * <li><p><code>DATASERVING</code>: data serving.</p>
-     * </li>
+     * <li>DATALAKE: New data lake.</li>
+     * <li>OLAP: Data analytics.</li>
+     * <li>DATAFLOW: Real-time data streaming.</li>
+     * <li>DATASERVING: Data serving.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,7 +57,7 @@ public class ClusterSummary extends TeaModel {
     public String clusterType;
 
     /**
-     * <p>The time when the cluster was created.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837465788</p>
@@ -78,7 +66,7 @@ public class ClusterSummary extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The release protection feature.</p>
+     * <p>The deletion protection.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -87,7 +75,7 @@ public class ClusterSummary extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The description of the cluster.</p>
+     * <p>The cluster description.</p>
      * 
      * <strong>example:</strong>
      * <p>EMR cluster</p>
@@ -105,7 +93,7 @@ public class ClusterSummary extends TeaModel {
     public String emrDefaultRole;
 
     /**
-     * <p>The time when the cluster was deleted.</p>
+     * <p>The deletion time.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837485788</p>
@@ -125,10 +113,8 @@ public class ClusterSummary extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><p><code>PayAsYouGo</code>: pay-as-you-go.</p>
-     * </li>
-     * <li><p><code>Subscription</code>: subscription.</p>
-     * </li>
+     * <li>PayAsYouGo: Pay-as-you-go.</li>
+     * <li>Subscription: Subscription.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -138,7 +124,7 @@ public class ClusterSummary extends TeaModel {
     public String paymentType;
 
     /**
-     * <p>The time when the cluster is available.</p>
+     * <p>The active time.</p>
      * 
      * <strong>example:</strong>
      * <p>1592837465788</p>
@@ -147,7 +133,7 @@ public class ClusterSummary extends TeaModel {
     public Long readyTime;
 
     /**
-     * <p>The E-MapReduce (EMR) release version.</p>
+     * <p>The EMR release.</p>
      * 
      * <strong>example:</strong>
      * <p>EMR-5.8.0</p>
@@ -165,7 +151,7 @@ public class ClusterSummary extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The reason for the failure.</p>
+     * <p>The failure cause.</p>
      */
     @NameInMap("StateChangeReason")
     public ClusterStateChangeReason stateChangeReason;

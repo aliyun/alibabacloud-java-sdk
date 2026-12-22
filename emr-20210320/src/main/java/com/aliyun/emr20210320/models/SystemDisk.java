@@ -5,16 +5,12 @@ import com.aliyun.tea.*;
 
 public class SystemDisk extends TeaModel {
     /**
-     * <p>The type of the system disk. Valid values:</p>
+     * <p>The disk category. Valid values:</p>
      * <ul>
-     * <li><p><code>cloud_efficiency</code>: Ultra Disk.</p>
-     * </li>
-     * <li><p><code>cloud_ssd</code>: SSD Cloud Disk.</p>
-     * </li>
-     * <li><p><code>cloud_essd</code>: ESSD.</p>
-     * </li>
-     * <li><p><code>cloud</code>: Basic Disk.</p>
-     * </li>
+     * <li>cloud_efficiency: Ultra disk.</li>
+     * <li>cloud_ssd: Standard SSD.</li>
+     * <li>cloud_essd: ESSD.</li>
+     * <li>cloud: Basic disk.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -25,7 +21,7 @@ public class SystemDisk extends TeaModel {
     public String category;
 
     /**
-     * <p>Specifies the number of system disks on each node. Default value: 1.</p>
+     * <p>The number of system cloud disks per node. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -34,17 +30,14 @@ public class SystemDisk extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The performance level of the ESSD. This parameter is valid only when <code>Category</code> is set to <code>cloud_essd</code>. Valid values:</p>
+     * <p>The settings for the performance level (PL) when an ESSD is used as the system cloud disk. Valid values:</p>
      * <ul>
-     * <li><p><code>PL0</code>: Up to 10,000 random read/write IOPS per disk.</p>
-     * </li>
-     * <li><p><code>PL1</code> (default): Up to 50,000 random read/write IOPS per disk.</p>
-     * </li>
-     * <li><p><code>PL2</code>: Up to 100,000 random read/write IOPS per disk.</p>
-     * </li>
-     * <li><p><code>PL3</code>: Up to 1,000,000 random read/write IOPS per disk.</p>
-     * </li>
+     * <li>PL0: A single disk delivers up to 10,000 random read/write IOPS.</li>
+     * <li>PL1 (default): A single disk delivers up to 50,000 random read/write IOPS.</li>
+     * <li>PL2: A single disk delivers up to 100,000 random read/write IOPS.</li>
+     * <li>PL3: A single disk delivers up to 1,000,000 random read/write IOPS.</li>
      * </ul>
+     * <p>Default value: PL1.</p>
      * 
      * <strong>example:</strong>
      * <p>PL1</p>
@@ -53,7 +46,7 @@ public class SystemDisk extends TeaModel {
     public String performanceLevel;
 
     /**
-     * <p>The size of the system disk, in GB.</p>
+     * <p>The size of the disk. Unit: GB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

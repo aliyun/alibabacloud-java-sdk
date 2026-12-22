@@ -4,11 +4,17 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class UpdateSpecNodeGroup extends TeaModel {
+    /**
+     * <p>The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>UPGRADE</p>
+     */
     @NameInMap("ModifyType")
     public String modifyType;
 
     /**
-     * <p>新实例类型。</p>
+     * <p>The new instance type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +24,7 @@ public class UpdateSpecNodeGroup extends TeaModel {
     public String newInstanceType;
 
     /**
-     * <p>节点组ID。</p>
+     * <p>The node group ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

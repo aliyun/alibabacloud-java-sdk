@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AckNode extends TeaModel {
     /**
-     * <p>节点ID。</p>
+     * <p>The node ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1cudc25w2bfwl5****</p>
@@ -14,7 +14,7 @@ public class AckNode extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>ACK节点选择器。</p>
+     * <p>The ACK node selector.</p>
      */
     @NameInMap("NodeSelector")
     public AckNodeSelector nodeSelector;

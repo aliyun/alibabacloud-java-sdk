@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetDoctorHBaseTableResponseBody extends TeaModel {
     /**
-     * <p>Returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public Data data;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -42,43 +42,43 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class Analysis extends TeaModel {
         /**
-         * <p>List of read hotspot regions.</p>
+         * <p>The list of regions with read hotspots.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
          */
         @NameInMap("ReadRequestHotspotRegionList")
         public java.util.List<String> readRequestHotspotRegionList;
 
         /**
-         * <p>Description of read imbalance.</p>
+         * <p>The description of read request imbalance.</p>
          * 
          * <strong>example:</strong>
-         * <p>read request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为14，分区平均读请求数量为5032486，以下分区存在读请求热点访问：</p>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-4 Region Id： 4ac818a3ab3fd727490a5b4d4dac7667 读请求数量： 15485664</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 021b387ae92959def65041e25eade3aa 读请求数量： 7731980</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d58f33abfe857e5fd0045eaa31c93df8 读请求数量： 7705237</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 4ca84757a7d0948b8552cfeebefa25a9 读请求数量： 7703492</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-4 Region Id： 1018192dae42995fc75c6d5b5981a9b7 读请求数量： 7695284</li></ul>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</p></p>
+         * <p>read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 14, and the average number of read requests per partition is 5,032,486. The following partitions have read request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-4 Region ID: 4ac818a3ab3fd727490a5b4d4dac7667 Number of read requests: 15,485,664</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: 021b387ae92959def65041e25eade3aa Number of read requests: 7,731,980</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: d58f33abfe857e5fd0045eaa31c93df8 Number of read requests: 7,705,237</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: 4ca84757a7d0948b8552cfeebefa25a9 Number of read requests: 7,703,492</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-4 Region ID: 1018192dae42995fc75c6d5b5981a9b7 Number of read requests: 7,695,284</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
          */
         @NameInMap("ReadRequestUnbalanceSuggestion")
         public String readRequestUnbalanceSuggestion;
 
         /**
-         * <p>List of read/write hotspot regions.</p>
+         * <p>The list of regions with read and write hotspots.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
          */
         @NameInMap("RequestHotspotRegionList")
         public java.util.List<String> requestHotspotRegionList;
 
         /**
-         * <p>Description of read/write imbalance.</p>
+         * <p>The description of read and write request imbalance.</p>
          * 
          * <strong>example:</strong>
-         * <p>read request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为14，分区平均读请求数量为5032486，以下分区存在读请求热点访问：</p>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-4 Region Id： 4ac818a3ab3fd727490a5b4d4dac7667 读请求数量： 15485664</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 021b387ae92959def65041e25eade3aa 读请求数量： 7731980</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： d58f33abfe857e5fd0045eaa31c93df8 读请求数量： 7705237</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 4ca84757a7d0948b8552cfeebefa25a9 读请求数量： 7703492</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-4 Region Id： 1018192dae42995fc75c6d5b5981a9b7 读请求数量： 7695284</li></ul>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</p></p>
+         * <p>read request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 14, and the average number of read requests per partition is 5,032,486. The following partitions have read request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-4 Region ID: 4ac818a3ab3fd727490a5b4d4dac7667 Number of read requests: 15,485,664</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: 021b387ae92959def65041e25eade3aa Number of read requests: 7,731,980</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: d58f33abfe857e5fd0045eaa31c93df8 Number of read requests: 7,705,237</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: 4ca84757a7d0948b8552cfeebefa25a9 Number of read requests: 7,703,492</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-4 Region ID: 1018192dae42995fc75c6d5b5981a9b7 Number of read requests: 7,695,284</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
          */
         @NameInMap("RequestUnbalanceSuggestion")
         public String requestUnbalanceSuggestion;
 
         /**
-         * <p>Table score.</p>
+         * <p>The table score.</p>
          * 
          * <strong>example:</strong>
          * <p>85</p>
@@ -87,19 +87,19 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public Integer tableScore;
 
         /**
-         * <p>List of write hotspot regions.</p>
+         * <p>The list of regions with write hotspots.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>[&quot;5f019e8cf7c16be9768634cb99ccbe05&quot;]</p>
          */
         @NameInMap("WriteRequestHotspotRegionList")
         public java.util.List<String> writeRequestHotspotRegionList;
 
         /**
-         * <p>Description of write imbalance.</p>
+         * <p>The description of write request imbalance.</p>
          * 
          * <strong>example:</strong>
-         * <p>write request unbalance is &lt;p class=\&quot;report-detail-topic\&quot;&gt;表分区总数量为15，分区平均写请求数量为769954，以下分区存在写请求热点访问：</p>&lt;ul class=\&quot;report-detail-ul\&quot;&gt;&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 4a938c08750869c47b7a92edeeec2ccc 写请求数量： 2115051</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： b4d21974df92bdf3589e63e4da1fc923 写请求数量： 1592509</li>&lt;li class=\&quot;.report-detail-li\&quot;&gt;RegionServer： emr-worker-2 Region Id： 25eb6717470f4ddbabe9187ff0fc0cb3 写请求数量： 1585420</li></ul>&lt;p style=\&quot;line-height： 16px; font-size： 16px; margin： 0 auto\&quot;&gt;&nbsp;</p></p>
+         * <p>write request unbalance is &lt;p class=&quot;report-detail-topic&quot;&gt;The total number of table partitions is 15, and the average number of write requests per partition is 769,954. The following partitions have write request hotspots:</p>&lt;ul class=&quot;report-detail-ul&quot;&gt;&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: 4a938c08750869c47b7a92edeeec2ccc Number of write requests: 2,115,051</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: b4d21974df92bdf3589e63e4da1fc923 Number of write requests: 1,592,509</li>&lt;li class=&quot;.report-detail-li&quot;&gt;RegionServer: emr-worker-2 Region ID: 25eb6717470f4ddbabe9187ff0fc0cb3 Number of write requests: 1,585,420</li></ul>&lt;p style=&quot;line-height: 16px; font-size: 16px; margin: 0 auto&quot;&gt;&nbsp;</p></p>
          */
         @NameInMap("WriteRequestUnbalanceSuggestion")
         public String writeRequestUnbalanceSuggestion;
@@ -169,7 +169,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class ColdAccessDay extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Cold access day</p>
@@ -178,7 +178,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldAccessDay</p>
@@ -187,7 +187,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -196,7 +196,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -245,7 +245,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class ColdConfigDay extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Cold config day</p>
@@ -254,7 +254,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldConfigDay</p>
@@ -263,7 +263,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -272,7 +272,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -321,7 +321,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class ColdDataSize extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Size of the cold data size</p>
@@ -330,7 +330,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>coldDataSize</p>
@@ -339,7 +339,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -348,7 +348,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -397,7 +397,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class DailyReadRequest extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>test-update</p>
@@ -406,7 +406,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the item.</p>
+         * <p>The project name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyReadRequest</p>
@@ -415,7 +415,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -424,7 +424,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -473,7 +473,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class DailyReadRequestDayGrowthRatio extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of table size</p>
@@ -482,7 +482,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyReadRequestDayGrowthRatio</p>
@@ -491,7 +491,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -500,7 +500,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.5</p>
@@ -549,7 +549,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class DailyWriteRequest extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of write requests per day</p>
@@ -558,7 +558,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyWriteRequest</p>
@@ -567,7 +567,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -576,7 +576,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -625,7 +625,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class DailyWriteRequestDayGrowthRatio extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The balance of distributing requests</p>
@@ -634,7 +634,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>dailyWriteRequestDayGrowthRatio</p>
@@ -643,7 +643,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -652,7 +652,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -701,7 +701,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class FreezeConfigDay extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Freeze config day</p>
@@ -710,7 +710,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>freezeConfigDay</p>
@@ -719,7 +719,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -728,7 +728,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -777,7 +777,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class FreezeDataSize extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Size of the freeze data size</p>
@@ -786,7 +786,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>freezeDataSize</p>
@@ -795,7 +795,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -804,7 +804,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -853,7 +853,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class HotDataSize extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Size of the hot data size</p>
@@ -862,7 +862,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>hotDataSize</p>
@@ -871,7 +871,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -929,7 +929,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class Locality extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The locality of data</p>
@@ -938,7 +938,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>locality</p>
@@ -947,7 +947,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -956,7 +956,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1005,7 +1005,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class ReadRequestBalance extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The balance of distributing read requests</p>
@@ -1014,7 +1014,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>readRequestBalance</p>
@@ -1023,7 +1023,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1032,7 +1032,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1081,7 +1081,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class RegionBalance extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The ability to evenly distribute Regions on different RegionServer nodes</p>
@@ -1090,7 +1090,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionBalance</p>
@@ -1099,7 +1099,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1157,7 +1157,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class RegionCount extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of regions count</p>
@@ -1166,7 +1166,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionCount</p>
@@ -1175,7 +1175,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1184,7 +1184,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1233,7 +1233,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class RegionCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of region count</p>
@@ -1242,7 +1242,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionCountDayGrowthRatio</p>
@@ -1251,7 +1251,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1260,7 +1260,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.8</p>
@@ -1309,7 +1309,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class RegionServerCount extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of region servers count</p>
@@ -1318,7 +1318,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>regionServerCount</p>
@@ -1327,7 +1327,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -1336,7 +1336,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Usage.</p>
+         * <p>The usage.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1385,7 +1385,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class RequestBalance extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The balance of distributing requests</p>
@@ -1394,7 +1394,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>requestBalance</p>
@@ -1403,7 +1403,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1461,7 +1461,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class StoreFileCount extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Number of store files</p>
@@ -1470,7 +1470,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>storeFileCount</p>
@@ -1479,7 +1479,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1488,7 +1488,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1537,7 +1537,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class StoreFileCountDayGrowthRatio extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of store file count</p>
@@ -1546,7 +1546,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>storeFileCountDayGrowthRatio</p>
@@ -1555,7 +1555,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1564,7 +1564,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.5</p>
@@ -1613,7 +1613,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class TableSize extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Size of the table</p>
@@ -1622,7 +1622,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tableSize</p>
@@ -1631,7 +1631,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1640,10 +1640,10 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
-         * <p>tb_item</p>
+         * <p>678</p>
          */
         @NameInMap("Value")
         public Long value;
@@ -1689,7 +1689,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class TableSizeDayGrowthRatio extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Day growth ratio of table size</p>
@@ -1698,7 +1698,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>tableSizeDayGrowthRatio</p>
@@ -1707,7 +1707,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1716,7 +1716,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.5</p>
@@ -1765,7 +1765,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class WarmConfigDay extends TeaModel {
         /**
-         * <p>Metric description.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Size of the warm data size</p>
@@ -1774,7 +1774,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Metric name.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>warmConfigDay</p>
@@ -1783,7 +1783,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Metric unit.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -1792,7 +1792,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Metric value.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1841,7 +1841,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class WarmDataSize extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>Size of the warm data size</p>
@@ -1850,7 +1850,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>warmDataSize</p>
@@ -1859,7 +1859,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>MB</p>
@@ -1868,7 +1868,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>Usage rate.</p>
+         * <p>The utilization rate.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1917,7 +1917,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class WriteRequestBalance extends TeaModel {
         /**
-         * <p>Description of the metric.</p>
+         * <p>The metric description.</p>
          * 
          * <strong>example:</strong>
          * <p>The balance of distributing write requests</p>
@@ -1926,7 +1926,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Name of the metric.</p>
+         * <p>The metric name.</p>
          * 
          * <strong>example:</strong>
          * <p>writeRequestBalance</p>
@@ -1935,7 +1935,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Unit of the metric.</p>
+         * <p>The metric unit.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -1944,7 +1944,7 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
         public String unit;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The metric value.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -1993,145 +1993,145 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class Metrics extends TeaModel {
         /**
-         * <p>Number of days the table has not been accessed.</p>
+         * <p>The number of days the table has not been accessed.</p>
          */
         @NameInMap("ColdAccessDay")
         public ColdAccessDay coldAccessDay;
 
         /**
-         * <p>Cold data access days configuration.</p>
+         * <p>The configured access days for cold data.</p>
          */
         @NameInMap("ColdConfigDay")
         public ColdConfigDay coldConfigDay;
 
         /**
-         * <p>Cold data size.</p>
+         * <p>The cold data size.</p>
          */
         @NameInMap("ColdDataSize")
         public ColdDataSize coldDataSize;
 
         /**
-         * <p>Number of read requests per day.</p>
+         * <p>The number of daily read requests.</p>
          */
         @NameInMap("DailyReadRequest")
         public DailyReadRequest dailyReadRequest;
 
         /**
-         * <p>Daily growth ratio of daily read requests.</p>
+         * <p>The daily growth ratio of the daily read request count.</p>
          */
         @NameInMap("DailyReadRequestDayGrowthRatio")
         public DailyReadRequestDayGrowthRatio dailyReadRequestDayGrowthRatio;
 
         /**
-         * <p>Number of write requests per day.</p>
+         * <p>The number of daily write requests.</p>
          */
         @NameInMap("DailyWriteRequest")
         public DailyWriteRequest dailyWriteRequest;
 
         /**
-         * <p>Daily write request growth ratio.</p>
+         * <p>The daily growth ratio of the daily write request count.</p>
          */
         @NameInMap("DailyWriteRequestDayGrowthRatio")
         public DailyWriteRequestDayGrowthRatio dailyWriteRequestDayGrowthRatio;
 
         /**
-         * <p>Configuration for the number of days cold data is accessed.</p>
+         * <p>The configured access days for cold data.</p>
          */
         @NameInMap("FreezeConfigDay")
         public FreezeConfigDay freezeConfigDay;
 
         /**
-         * <p>Frozen data size.</p>
+         * <p>The frozen data size.</p>
          */
         @NameInMap("FreezeDataSize")
         public FreezeDataSize freezeDataSize;
 
         /**
-         * <p>Hot data size.</p>
+         * <p>The hot data size.</p>
          */
         @NameInMap("HotDataSize")
         public HotDataSize hotDataSize;
 
         /**
-         * <p>Locality rate.</p>
+         * <p>The localization rate.</p>
          */
         @NameInMap("Locality")
         public Locality locality;
 
         /**
-         * <p>Read request balance.</p>
+         * <p>The read request balance.</p>
          */
         @NameInMap("ReadRequestBalance")
         public ReadRequestBalance readRequestBalance;
 
         /**
-         * <p>Region balance.</p>
+         * <p>The region balance.</p>
          */
         @NameInMap("RegionBalance")
         public RegionBalance regionBalance;
 
         /**
-         * <p>Number of regions.</p>
+         * <p>The number of regions.</p>
          */
         @NameInMap("RegionCount")
         public RegionCount regionCount;
 
         /**
-         * <p>Daily incremental ratio of regions</p>
+         * <p>The daily growth ratio of the number of regions.</p>
          */
         @NameInMap("RegionCountDayGrowthRatio")
         public RegionCountDayGrowthRatio regionCountDayGrowthRatio;
 
         /**
-         * <p>Number of RegionServers.</p>
+         * <p>The number of RegionServers.</p>
          */
         @NameInMap("RegionServerCount")
         public RegionServerCount regionServerCount;
 
         /**
-         * <p>Request balance.</p>
+         * <p>The request balance.</p>
          */
         @NameInMap("RequestBalance")
         public RequestBalance requestBalance;
 
         /**
-         * <p>Number of store files.</p>
+         * <p>The number of store files.</p>
          */
         @NameInMap("StoreFileCount")
         public StoreFileCount storeFileCount;
 
         /**
-         * <p>Daily growth ratio of store file count.</p>
+         * <p>The daily growth ratio of the number of store files.</p>
          */
         @NameInMap("StoreFileCountDayGrowthRatio")
         public StoreFileCountDayGrowthRatio storeFileCountDayGrowthRatio;
 
         /**
-         * <p>Table size.</p>
+         * <p>The table size.</p>
          */
         @NameInMap("TableSize")
         public TableSize tableSize;
 
         /**
-         * <p>Daily growth ratio of table size.</p>
+         * <p>The daily growth ratio of the table size.</p>
          */
         @NameInMap("TableSizeDayGrowthRatio")
         public TableSizeDayGrowthRatio tableSizeDayGrowthRatio;
 
         /**
-         * <p>Warm data access days configuration.</p>
+         * <p>The configured access days for hot data.</p>
          */
         @NameInMap("WarmConfigDay")
         public WarmConfigDay warmConfigDay;
 
         /**
-         * <p>Warm data size.</p>
+         * <p>The warm data size.</p>
          */
         @NameInMap("WarmDataSize")
         public WarmDataSize warmDataSize;
 
         /**
-         * <p>Write request balance.</p>
+         * <p>The write request balance.</p>
          */
         @NameInMap("WriteRequestBalance")
         public WriteRequestBalance writeRequestBalance;
@@ -2337,13 +2337,13 @@ public class GetDoctorHBaseTableResponseBody extends TeaModel {
 
     public static class Data extends TeaModel {
         /**
-         * <p>Diagnostic results.</p>
+         * <p>The diagnostic result.</p>
          */
         @NameInMap("Analysis")
         public Analysis analysis;
 
         /**
-         * <p>Metrics information.</p>
+         * <p>The metric information.</p>
          */
         @NameInMap("Metrics")
         public Metrics metrics;

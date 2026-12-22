@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class KeyValue extends TeaModel {
     /**
-     * <p>键。</p>
+     * <p>The key.</p>
      * 
      * <strong>example:</strong>
      * <p>key</p>
@@ -14,7 +14,7 @@ public class KeyValue extends TeaModel {
     public String key;
 
     /**
-     * <p>值。</p>
+     * <p>The value.</p>
      * 
      * <strong>example:</strong>
      * <p>value</p>

@@ -14,7 +14,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The Auto Scaling policy.</p>
+     * <p>The elastic scaling policy.</p>
      */
     @NameInMap("ScalingPolicy")
     public ScalingPolicy scalingPolicy;
@@ -42,8 +42,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
 
     public static class Constraints extends TeaModel {
         /**
-         * <p>The maximum number of nodes in the node group.
-         * Default value: 2000.</p>
+         * <p>The maximum number of nodes in the node group. Default value: 2000.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -52,8 +51,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         public Integer maxCapacity;
 
         /**
-         * <p>The minimum number of nodes in the node group.
-         * Default value: 0.</p>
+         * <p>The minimum number of nodes in the node group. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -88,10 +86,8 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         /**
          * <p>The type of the scaling activity. Valid values:</p>
          * <ul>
-         * <li><p>SCALE_OUT: scale-out.</p>
-         * </li>
-         * <li><p>SCALE_IN: scale-in.</p>
-         * </li>
+         * <li>SCALE_OUT: scale-out</li>
+         * <li>SCALE_IN: scale-in</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -110,7 +106,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         public String adjustmentType;
 
         /**
-         * <p>The adjustment value. The value must be a positive integer. It specifies the number of instances to add or remove.</p>
+         * <p>The adjustment value. The value must be a positive number and represents the number of instances to be added or removed.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -118,17 +114,20 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         @NameInMap("AdjustmentValue")
         public Integer adjustmentValue;
 
+        /**
+         * <p>The time zone information.</p>
+         */
         @NameInMap("CollationTimeZone")
         public CollationTimeZone collationTimeZone;
 
         /**
-         * <p>The description of the metric-based scaling rule.</p>
+         * <p>The description of load-based scaling.</p>
          */
         @NameInMap("MetricsTrigger")
         public MetricsTrigger metricsTrigger;
 
         /**
-         * <p>The name of the scaling rule.</p>
+         * <p>The name of the elastic scaling rule.</p>
          * 
          * <strong>example:</strong>
          * <p>scaling-out-memory</p>
@@ -137,7 +136,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The description of the time-based scaling rule.</p>
+         * <p>The description of time-based scaling.</p>
          */
         @NameInMap("TimeTrigger")
         public TimeTrigger timeTrigger;
@@ -145,10 +144,8 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         /**
          * <p>The type of the scaling rule. Valid values:</p>
          * <ul>
-         * <li><p>TIME_TRIGGER: a time-based scaling rule.</p>
-         * </li>
-         * <li><p>METRICS_TRIGGER: a metric-based scaling rule.</p>
-         * </li>
+         * <li>TIME_TRIGGER: time-based scaling</li>
+         * <li>METRICS_TRIGGER: load-based scaling</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,7 +236,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The constraints on the minimum and maximum number of nodes in the node group.</p>
+         * <p>The maximum and minimum limits on the number of nodes in the node group.</p>
          */
         @NameInMap("Constraints")
         public Constraints constraints;
@@ -254,7 +251,7 @@ public class GetAutoScalingPolicyResponseBody extends TeaModel {
         public String nodeGroupId;
 
         /**
-         * <p>The scaling policy ID.</p>
+         * <p>The ID of the scaling policy.</p>
          * 
          * <strong>example:</strong>
          * <p>asp-asduwe23znl***</p>

@@ -4,15 +4,39 @@ package com.aliyun.emr20210320.models;
 import com.aliyun.tea.*;
 
 public class Toleration extends TeaModel {
+    /**
+     * <p>The node taint effect to tolerate. For example, NoSchedule indicates that new pods that do not tolerate this taint are not scheduled to the node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NoSchedule</p>
+     */
     @NameInMap("Effect")
     public String effect;
 
+    /**
+     * <p>The key that matches the node taint.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dedicated</p>
+     */
     @NameInMap("Key")
     public String key;
 
+    /**
+     * <p>The matching method for the key and value. For example, Equal indicates matching by key and value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Equal</p>
+     */
     @NameInMap("Operator")
     public String operator;
 
+    /**
+     * <p>The value that matches the node taint.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>stateful</p>
+     */
     @NameInMap("Value")
     public String value;
 

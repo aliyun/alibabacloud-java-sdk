@@ -5,19 +5,25 @@ import com.aliyun.tea.*;
 
 public class OperationData extends TeaModel {
     /**
-     * <p>The number of units actually delivered.</p>
+     * <p>actualDeliveredAmounts</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
      */
     @NameInMap("actualDeliveredAmounts")
     public Integer actualDeliveredAmounts;
 
     /**
-     * <p>The IDs of instances that could not be refunded.</p>
+     * <p>The list of instance IDs for which refunds failed.</p>
      */
     @NameInMap("failedRefundInstanceIds")
     public java.util.List<String> failedRefundInstanceIds;
 
     /**
-     * <p>The number of units requested.</p>
+     * <p>toBeDeliveredAmounts</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
      */
     @NameInMap("toBeDeliveredAmounts")
     public Integer toBeDeliveredAmounts;
