@@ -3507,6 +3507,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status and deployment details of a trigger operation for a specified stack.</p>
+     * 
+     * @param request GetStackTriggerResultRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetStackTriggerResultResponse
+     */
+    public GetStackTriggerResultResponse getStackTriggerResultWithOptions(String stackId, String triggerId, GetStackTriggerResultRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetStackTriggerResult"),
+            new TeaPair("version", "2021-08-06"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/stacks/" + com.aliyun.openapiutil.Client.getEncodeParam(stackId) + "/trigger/" + com.aliyun.openapiutil.Client.getEncodeParam(triggerId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetStackTriggerResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status and deployment details of a trigger operation for a specified stack.</p>
+     * 
+     * @param request GetStackTriggerResultRequest
+     * @return GetStackTriggerResultResponse
+     */
+    public GetStackTriggerResultResponse getStackTriggerResult(String stackId, String triggerId, GetStackTriggerResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getStackTriggerResultWithOptions(stackId, triggerId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Per-user call frequency: 100 calls per second.</p>
      * 
      * <b>summary</b> : 
@@ -5682,6 +5731,73 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.setEncryptionConfigWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Generates a plan, confirms changes, or detects resource status for a specified stack.</p>
+     * 
+     * @param request TriggerStackRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TriggerStackResponse
+     */
+    public TriggerStackResponse triggerStackWithOptions(String stackId, TriggerStackRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("clientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.codeVersionId)) {
+            body.put("codeVersionId", request.codeVersionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.command)) {
+            body.put("command", request.command);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceTriggerId)) {
+            body.put("sourceTriggerId", request.sourceTriggerId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "TriggerStack"),
+            new TeaPair("version", "2021-08-06"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/stacks/" + com.aliyun.openapiutil.Client.getEncodeParam(stackId) + "/trigger"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TriggerStackResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Generates a plan, confirms changes, or detects resource status for a specified stack.</p>
+     * 
+     * @param request TriggerStackRequest
+     * @return TriggerStackResponse
+     */
+    public TriggerStackResponse triggerStack(String stackId, TriggerStackRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.triggerStackWithOptions(stackId, request, headers, runtime);
     }
 
     /**
