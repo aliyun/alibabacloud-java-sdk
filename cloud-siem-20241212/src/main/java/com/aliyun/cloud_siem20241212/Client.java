@@ -6392,6 +6392,112 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+     * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the match status and condition details of automatic response rules within a specified time range.</p>
+     * 
+     * @param request ListResponseRuleExecutionLogsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListResponseRuleExecutionLogsResponse
+     */
+    public ListResponseRuleExecutionLogsResponse listResponseRuleExecutionLogsWithOptions(ListResponseRuleExecutionLogsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            body.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionMode)) {
+            body.put("ExecutionMode", request.executionMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.matchResult)) {
+            body.put("MatchResult", request.matchResult);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseRuleId)) {
+            body.put("ResponseRuleId", request.responseRuleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleType)) {
+            body.put("RoleType", request.roleType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceId)) {
+            body.put("SourceId", request.sourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            body.put("StartTime", request.startTime);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListResponseRuleExecutionLogs"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListResponseRuleExecutionLogsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+     * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the match status and condition details of automatic response rules within a specified time range.</p>
+     * 
+     * @param request ListResponseRuleExecutionLogsRequest
+     * @return ListResponseRuleExecutionLogsResponse
+     */
+    public ListResponseRuleExecutionLogsResponse listResponseRuleExecutionLogs(ListResponseRuleExecutionLogsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listResponseRuleExecutionLogsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Notifications are subject to frequency and time restrictions.
      * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
      * 
@@ -9072,5 +9178,113 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ValidateNormalizationRuleResponse validateNormalizationRule(ValidateNormalizationRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.validateNormalizationRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+     * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Simulates an automatic response rule using samples to check whether each sample matches.</p>
+     * 
+     * @param request ValidateResponseRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ValidateResponseRuleResponse
+     */
+    public ValidateResponseRuleResponse validateResponseRuleWithOptions(ValidateResponseRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.inputMode)) {
+            body.put("InputMode", request.inputMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseActionConfig)) {
+            body.put("ResponseActionConfig", request.responseActionConfig);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseActionType)) {
+            body.put("ResponseActionType", request.responseActionType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionCondition)) {
+            body.put("ResponseExecutionCondition", request.responseExecutionCondition);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseExecutionMode)) {
+            body.put("ResponseExecutionMode", request.responseExecutionMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseRuleId)) {
+            body.put("ResponseRuleId", request.responseRuleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.responseTriggerType)) {
+            body.put("ResponseTriggerType", request.responseTriggerType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.returnSamples)) {
+            body.put("ReturnSamples", request.returnSamples);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleType)) {
+            body.put("RoleType", request.roleType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.samplesJson)) {
+            body.put("SamplesJson", request.samplesJson);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceIdsJson)) {
+            body.put("SourceIdsJson", request.sourceIdsJson);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceType)) {
+            body.put("SourceType", request.sourceType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ValidateResponseRule"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ValidateResponseRuleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+     * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Simulates an automatic response rule using samples to check whether each sample matches.</p>
+     * 
+     * @param request ValidateResponseRuleRequest
+     * @return ValidateResponseRuleResponse
+     */
+    public ValidateResponseRuleResponse validateResponseRule(ValidateResponseRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.validateResponseRuleWithOptions(request, runtime);
     }
 }
