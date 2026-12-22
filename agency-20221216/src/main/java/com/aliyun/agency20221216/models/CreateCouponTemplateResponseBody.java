@@ -106,7 +106,7 @@ public class CreateCouponTemplateResponseBody extends TeaModel {
         public String applicableProducts;
 
         /**
-         * <p>The party that bears the coupon cost.</p>
+         * <p>The cost bearer of the coupon.</p>
          * <ul>
          * <li>Partner: Borne by the partner.</li>
          * <li>Alibaba Cloud: Borne by Alibaba Cloud.</li>
@@ -153,16 +153,14 @@ public class CreateCouponTemplateResponseBody extends TeaModel {
         public java.util.List<String> productType;
 
         /**
-         * <p>The status of the coupon template. Valid values:</p>
-         * <ul>
-         * <li>CREATED: Created.</li>
-         * <li>APPROVING: Under review.</li>
-         * <li>APPROVED: Approved.</li>
-         * <li>UNAPPROVED: Unapproved.</li>
-         * <li>ABANDONED: Abandoned.</li>
-         * <li>EXPIRED: Expired.</li>
-         * <li>EXHAUSTED: Exhausted.</li>
-         * </ul>
+         * <p>The status.
+         * CREATED: Created.
+         * APPROVING: Under review.
+         * APPROVED: Approved.
+         * UNAPPROVED: Unapproved.
+         * ABANDONED: Abandoned.
+         * EXPIRED: Expired.
+         * EXHAUSTED: Exhausted.</p>
          * 
          * <strong>example:</strong>
          * <p>APPROVED</p>

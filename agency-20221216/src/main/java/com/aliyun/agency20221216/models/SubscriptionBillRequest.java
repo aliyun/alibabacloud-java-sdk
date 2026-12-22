@@ -5,8 +5,9 @@ import com.aliyun.tea.*;
 
 public class SubscriptionBillRequest extends TeaModel {
     /**
-     * <p>The billing month from which to start pushing bills. Format: yyyy-MM.</p>
-     * <p>After a successful subscription, the system automatically pushes data from the start billing cycle to the current time. Data for up to the last six months (including the current month) can be pushed. If the specified month exceeds this range, the subscription is invalid.</p>
+     * <p>The starting month for pushing bills.
+     * Format: yyyy-MM.</p>
+     * <p>After the subscription succeeds, the system automatically pushes the data from the starting billing cycle to the current time. A maximum of six months of recent data (including the current month) can be pushed. If the period exceeds six months, the subscription is invalid.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,12 +17,12 @@ public class SubscriptionBillRequest extends TeaModel {
     public String beginBillingCycle;
 
     /**
-     * <p>The bill file format. Valid values:</p>
+     * <p>The format of the bill file. Valid values:</p>
      * <ul>
      * <li>csv</li>
      * <li>parquet</li>
      * </ul>
-     * <p>If you subscribe to multiple file types, use separate buckets to avoid file overwriting.</p>
+     * <p>If you subscribe to multiple file types, use different buckets for the subscriptions to prevent files from being overwritten.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,9 +32,9 @@ public class SubscriptionBillRequest extends TeaModel {
     public String billFormat;
 
     /**
-     * <p>The UID of the account that owns the OSS bucket for storing files.</p>
-     * <p>If a partner subscribes and needs to push files to the OSS bucket of a subordinate partner account, this account must be a subordinate partner account of the partner account. Grant the <a href="https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D">AliyunConsumeDump2OSSRole</a> permission to the subordinate partner account. </p>
-     * <p>If a partner subscribes and pushes files to the partner account\&quot;s own OSS bucket, grant the <a href="https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D">AliyunConsumeDump2OSSRole</a> permission to the partner account.</p>
+     * <p>The UID of the account to which the OSS bucket for storing the files belongs.</p>
+     * <p>If the subscription is made by a partner and the files need to be pushed to the OSS bucket of a subordinate partner account, this account must be the subordinate partner account of the partner account, and the <a href="https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D">AliyunConsumeDump2OSSRole</a> permission must be granted to the subordinate partner account. </p>
+     * <p>If the subscription is made by a partner and the files are pushed to the OSS bucket of the partner account, the <a href="https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D">AliyunConsumeDump2OSSRole</a> permission must be granted to the partner account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +44,7 @@ public class SubscriptionBillRequest extends TeaModel {
     public Long bucketOwnerId;
 
     /**
-     * <p>The name of the OSS bucket for storing bill files.</p>
+     * <p>The name of the OSS bucket that stores the bills.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,8 +54,8 @@ public class SubscriptionBillRequest extends TeaModel {
     public String subscribeBucket;
 
     /**
-     * <p>The row count threshold for a single bill file. If the number of rows exceeds this threshold, the file is automatically split into multiple files. The naming convention for split files is <code>uid_billType_billCycle_SquenceNo_fileNo</code>.</p>
-     * <p>All information in the file names is identical except for fileNo. These files belong to the same billing cycle and the same file type but are split into multiple files.</p>
+     * <p>The threshold for the number of bill data rows in a single file. If the number of rows exceeds this threshold, the data is automatically split into multiple files. The naming convention for the split files is <code>uid_billType_billCycle_SquenceNo_fileNo</code>.</p>
+     * <p>If the file names are identical except for the fileNo parameter, the files are considered to be of the same billing cycle and the same type, and are multiple files generated due to splitting.</p>
      * 
      * <strong>example:</strong>
      * <p>100000</p>
@@ -65,15 +66,15 @@ public class SubscriptionBillRequest extends TeaModel {
     /**
      * <p>The subscription type. Valid values: </p>
      * <ul>
-     * <li>PartnerBillingItemDetailForBillingPeriod: billing item detail.</li>
-     * <li>PartnerBillingItemDetailMonthly: billing item monthly bill.</li>
-     * <li>PartnerInstanceDetailForBillingPeriod: instance bill detail.</li>
-     * <li>PartnerInstanceDetailMonthly: instance monthly bill.</li>
+     * <li>EndUserInstanceDaily: customer instance daily bill.</li>
+     * <li>EndUserlnstanceMonthly: customer instance monthly bill.</li>
+     * <li>PartnerInstanceDaily: partner instance daily bill.</li>
+     * <li>PartnerInstanceMonthly: partner instance monthly bill.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>PartnerBillingItemDetailForBillingPeriod</p>
+     * <p>PartnerInstanceMonthly</p>
      */
     @NameInMap("SubscribeType")
     public String subscribeType;

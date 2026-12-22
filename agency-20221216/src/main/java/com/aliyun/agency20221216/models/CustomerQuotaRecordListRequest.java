@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class CustomerQuotaRecordListRequest extends TeaModel {
     /**
-     * <p>The end date.
-     * Format: yyyy-MM-dd.</p>
+     * <p>The end date. Format: yyyy-MM-dd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +15,7 @@ public class CustomerQuotaRecordListRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The UID of the customer.</p>
+     * <p>The ID of the end user.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,8 +42,8 @@ public class CustomerQuotaRecordListRequest extends TeaModel {
      * <p>The operation type. Valid values:</p>
      * <ul>
      * <li>all: All.</li>
-     * <li>quota_create: Create.</li>
-     * <li>quota_amount_adjust: Quota adjustment.</li>
+     * <li>quota_create: Quota creation.</li>
+     * <li>quota_amount_adjust: Quota amount adjustment.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -75,8 +74,7 @@ public class CustomerQuotaRecordListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start date.
-     * Format: yyyy-MM-dd.</p>
+     * <p>The start date. Format: yyyy-MM-dd.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -33,7 +33,7 @@ public class ProcessApprovalRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>同意</p>
+     * <p>Approved</p>
      */
     @NameInMap("ApprovalComments")
     public String approvalComments;

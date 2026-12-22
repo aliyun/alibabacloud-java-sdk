@@ -32,7 +32,7 @@ public class InviteSubResellerRequest extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>XXX技术有限公司</p>
+         * <p>XXX Technology Co., Ltd.</p>
          */
         @NameInMap("AccountNickname")
         public String accountNickname;
@@ -59,7 +59,7 @@ public class InviteSubResellerRequest extends TeaModel {
          * <p>The customer account manager. The value can be up to 50 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>张三</p>
+         * <p>Zhang San</p>
          */
         @NameInMap("CustomerBd")
         public String customerBd;
@@ -104,7 +104,7 @@ public class InviteSubResellerRequest extends TeaModel {
          * <p>The description of the distribution customer.</p>
          * 
          * <strong>example:</strong>
-         * <p>发展xx为客户的邀请</p>
+         * <p>Invitation to develop xx as a customer</p>
          */
         @NameInMap("Remark")
         public String remark;

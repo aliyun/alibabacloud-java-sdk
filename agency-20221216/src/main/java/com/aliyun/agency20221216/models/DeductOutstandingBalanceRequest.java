@@ -15,7 +15,7 @@ public class DeductOutstandingBalanceRequest extends TeaModel {
     public String deductAmount;
 
     /**
-     * <p>The UID of the reseller\&quot;s customer account.</p>
+     * <p>The UID of the reseller&quot;s customer account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

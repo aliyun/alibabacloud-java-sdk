@@ -164,7 +164,7 @@ public class InviteSubResellerResponseBody extends TeaModel {
          * <p>The prompt message that describes the code.</p>
          * 
          * <strong>example:</strong>
-         * <p>成功</p>
+         * <p>Success</p>
          */
         @NameInMap("Message")
         public String message;

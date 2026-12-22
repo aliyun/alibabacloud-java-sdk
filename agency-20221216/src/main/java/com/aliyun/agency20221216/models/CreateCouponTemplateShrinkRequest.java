@@ -5,14 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateCouponTemplateShrinkRequest extends TeaModel {
     /**
-     * <p>The accepted language.
-     * Default value: None.
-     * Valid values:</p>
-     * <ul>
-     * <li>zh-CN: Chinese.</li>
-     * <li>en-US: English.</li>
-     * <li>ja: Japanese.</li>
-     * </ul>
+     * <p>The default value is None.
+     *     Chinese: zh-CN.
+     *     English: en-US.
+     *     Japanese: ja.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,7 +32,7 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
     public String applicableProducts;
 
     /**
-     * <p>The party that bears the coupon cost.</p>
+     * <p>The cost bearer of the coupon.</p>
      * <ul>
      * <li>Partner: Borne by the partner.</li>
      * <li>Alibaba Cloud: Borne by Alibaba Cloud.</li>
@@ -50,7 +46,7 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
     public String costBearer;
 
     /**
-     * <p>The remark for the coupon.
+     * <p>The remark of the coupon.
      * The field length is limited to 100 characters.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +58,7 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
     /**
      * <p>The end time of the effective period.
      * Format: yyyy-MM-dd.
-     * Example: 2024-08-26.<br>This parameter is required when the validity period is set to Custom Timeframe.</p>
+     * Example: 2024-08-26.<br>Required when the validity period is set to Custom Timeframe.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-08-26</p>
@@ -73,8 +69,8 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
     /**
      * <p>The maximum number of coupons that each person can claim.</p>
      * <ul>
-     * <li>Limited to 1: Limited to one coupon.</li>
-     * <li>Unlimited: Unlimited.</li>
+     * <li>Limited to 1: Limited to one coupon per person.</li>
+     * <li>Unlimited: No limit.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -100,12 +96,12 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
     public String purchaseType;
 
     /**
-     * <p>The reason for the template application.
+     * <p>The reason for application.
      * The field length is limited to 100 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Reason for template application</p>
+     * <p>Reason for application</p>
      */
     @NameInMap("ReasonForApplication")
     public String reasonForApplication;
@@ -124,7 +120,7 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
     /**
      * <p>The start time of the effective period.
      * Format: yyyy-MM-dd.
-     * Example: 2024-08-26.<br>This parameter is required when the validity period is set to Custom Timeframe.</p>
+     * Example: 2024-08-26.<br>Required when the validity period is set to Custom Timeframe.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-08-26</p>
@@ -134,8 +130,8 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
 
     /**
      * <p>The duration of the relative time in days.
-     * The value must be a positive integer.
-     * This parameter is required when the validity period is set to Validity Duration.</p>
+     * Must be a positive integer.
+     * Required when the validity period is set to Validity Duration.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -159,7 +155,7 @@ public class CreateCouponTemplateShrinkRequest extends TeaModel {
 
     /**
      * <p>The denomination of the coupon.
-     * The value must be an integer.</p>
+     * Must be an integer.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.</p>
+     * <p>The response code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data object.</p>
      */
     @NameInMap("Data")
     public GetTier2CouponApprovalDetailResponseBodyData data;
 
     /**
-     * <p>The message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0b9a079e17691387754512757e6a1b</p>
@@ -89,7 +89,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
         public String applicableProducts;
 
         /**
-         * <p>The timestamp when the application was submitted.</p>
+         * <p>The application time, represented as a timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-21 11:24</p>
@@ -130,7 +130,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
         public Long t2PartnerUid;
 
         /**
-         * <p>The validity period, which can be a number of valid days or a valid time range.</p>
+         * <p>The validity period, specified as a number of days or a time range.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-21 ~ 2199-12-31</p>
@@ -195,7 +195,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
 
     public static class GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList extends TeaModel {
         /**
-         * <p>The denomination.</p>
+         * <p>The face value.</p>
          * 
          * <strong>example:</strong>
          * <p>100.00</p>
@@ -237,7 +237,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
 
     public static class GetTier2CouponApprovalDetailResponseBodyData extends TeaModel {
         /**
-         * <p>The basic information of the application.</p>
+         * <p>The basic application information.</p>
          */
         @NameInMap("ApplicantInfo")
         public GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo applicantInfo;
@@ -246,13 +246,13 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
          * <p>The reason for the application.</p>
          * 
          * <strong>example:</strong>
-         * <p>Reason for application</p>
+         * <p>Application reason</p>
          */
         @NameInMap("ApplicationReason")
         public String applicationReason;
 
         /**
-         * <p>The ID of the application form.</p>
+         * <p>The ID of the application sheet.</p>
          * 
          * <strong>example:</strong>
          * <p>0b9a079e17691387754512757e6a1b</p>
@@ -264,7 +264,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
          * <p>The approval status. Valid values:</p>
          * <ul>
          * <li>1: Revoked.</li>
-         * <li>2: Under review.</li>
+         * <li>2: Pending approval.</li>
          * <li>3: Rejected.</li>
          * <li>4: Approved.</li>
          * <li>5: Approved but issuance failed.</li>
@@ -284,7 +284,7 @@ public class GetTier2CouponApprovalDetailResponseBody extends TeaModel {
         public java.util.List<GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList> couponReceiptUidList;
 
         /**
-         * <p>The estimated remaining quota of PoC coupon benefits for new partner customers after the coupons are issued.</p>
+         * <p>The estimated remaining quota of partner new customer PoC coupon benefits after the coupons are issued.</p>
          * 
          * <strong>example:</strong>
          * <p>20.00</p>

@@ -8,7 +8,7 @@ public class SetAccountInfoRequest extends TeaModel {
      * <p>The nickname of the sub-account. For enterprise customers, this is the company name. For T2 partners, this is the partner name.</p>
      * 
      * <strong>example:</strong>
-     * <p>我的账号</p>
+     * <p>My account</p>
      */
     @NameInMap("AccountNickname")
     public String accountNickname;
@@ -17,7 +17,7 @@ public class SetAccountInfoRequest extends TeaModel {
      * <p>The customer business manager. Maximum length: 50 characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>张三</p>
+     * <p>Zhang San</p>
      */
     @NameInMap("CustomerBd")
     public String customerBd;
@@ -26,7 +26,7 @@ public class SetAccountInfoRequest extends TeaModel {
      * <p>The description of the sub-account.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试的账号</p>
+     * <p>Test account</p>
      */
     @NameInMap("Remark")
     public String remark;

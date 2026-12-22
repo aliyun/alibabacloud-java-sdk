@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCommissionableProductsRequest extends TeaModel {
     /**
-     * <p>The commodity codes. Separate multiple codes with commas.</p>
+     * <p>The commodity codes. Separate multiple codes with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;oceanbase_obpre_public_intl,savingplan_common_public_intl&quot;</p>
@@ -14,7 +14,7 @@ public class GetCommissionableProductsRequest extends TeaModel {
     public String commodityCodeList;
 
     /**
-     * <p>The fiscal year. If this parameter is left empty, the current fiscal year is used by default.</p>
+     * <p>The fiscal year. If you do not specify this parameter, the current fiscal year is used.</p>
      * 
      * <strong>example:</strong>
      * <p>“FY26”</p>
@@ -23,13 +23,13 @@ public class GetCommissionableProductsRequest extends TeaModel {
     public String fiscalYear;
 
     /**
-     * <p>The list of display statuses for commission-eligible commodities.</p>
+     * <p>The display statuses of commission-eligible commodities.</p>
      */
     @NameInMap("ListShowStatusList")
     public java.util.List<String> listShowStatusList;
 
     /**
-     * <p>The current page number. Pages start from 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class GetCommissionableProductsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The product codes. Separate multiple codes with commas.</p>
+     * <p>The product codes. Separate multiple codes with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;oceanbase&quot;</p>
