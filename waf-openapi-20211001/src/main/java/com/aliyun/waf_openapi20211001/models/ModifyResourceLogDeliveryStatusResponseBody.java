@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyResourceLogDeliveryStatusResponseBody extends TeaModel {
     /**
-     * <p>The name of the log delivery configuration.</p>
+     * <p>The name of the external log delivery configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>test1</p>
@@ -14,11 +14,11 @@ public class ModifyResourceLogDeliveryStatusResponseBody extends TeaModel {
     public String deliveryName;
 
     /**
-     * <p>The type of log delivery destination for the protected object. Valid values:</p>
+     * <p>The external log delivery type for the protected object. Valid values:</p>
      * <ul>
-     * <li><p><strong>syslog</strong>: logs are delivered to a syslog server.</p>
+     * <li><p><strong>syslog</strong>: delivers logs to a syslog service.</p>
      * </li>
-     * <li><p><strong>kafka</strong>: logs are delivered to a Kafka cluster.</p>
+     * <li><p><strong>kafka</strong>: delivers logs to a Kafka service.</p>
      * </li>
      * </ul>
      * 
@@ -38,11 +38,11 @@ public class ModifyResourceLogDeliveryStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether log delivery is enabled for the protected object. Valid values:</p>
+     * <p>The external log delivery status of the protected object. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Log delivery is enabled.</p>
+     * <li><p><strong>true</strong>: enabled</p>
      * </li>
-     * <li><p><strong>false</strong>: Log delivery is disabled.</p>
+     * <li><p><strong>false</strong>: shutdown</p>
      * </li>
      * </ul>
      * 

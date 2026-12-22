@@ -14,6 +14,8 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
     public String logStoreName;
 
     /**
+     * <p>The name of the Simple Log Service project.</p>
+     * 
      * <strong>example:</strong>
      * <p>wafng-project-xxxxxxx-cn-hangzhou</p>
      */
@@ -31,7 +33,7 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
     public Boolean projectName;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>D7861F61-5B61-<strong><strong>-A47C-6B19160</strong></strong>*</p>

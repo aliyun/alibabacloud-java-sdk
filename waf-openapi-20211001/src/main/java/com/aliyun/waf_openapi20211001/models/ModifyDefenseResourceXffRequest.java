@@ -65,6 +65,15 @@ public class ModifyDefenseResourceXffRequest extends TeaModel {
     public java.util.List<String> customHeaders;
 
     /**
+     * <p>The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test: Web_01.-</p>
+     */
+    @NameInMap("Description")
+    public String description;
+
+    /**
      * <p>Instance ID of the WAF instance.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the WAF instance.</p>
@@ -179,6 +188,14 @@ public class ModifyDefenseResourceXffRequest extends TeaModel {
     }
     public java.util.List<String> getCustomHeaders() {
         return this.customHeaders;
+    }
+
+    public ModifyDefenseResourceXffRequest setDescription(String description) {
+        this.description = description;
+        return this;
+    }
+    public String getDescription() {
+        return this.description;
     }
 
     public ModifyDefenseResourceXffRequest setInstanceId(String instanceId) {

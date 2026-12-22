@@ -15,7 +15,18 @@ public class CreateDefenseTemplateRequest extends TeaModel {
     public String defenseScene;
 
     /**
-     * <p>The sub-scenario of the protection template. This parameter is supported only for the advanced bot management scenario.</p>
+     * <p>The sub-scenario of security protection template. This parameter is required only when security protection scenario (<strong>DefenseScene</strong>) is set to <strong>bot_manager</strong> or <strong>apisec_shield</strong>. For other protection scenarios, you do not need to specify this parameter.</p>
+     * <p>Valid values when <strong>DefenseScene</strong> is set to <strong>bot_manager</strong> (Bot Management):</p>
+     * <ul>
+     * <li><strong>web</strong>: the Web scenario template</li>
+     * <li><strong>app</strong>: the App scenario template</li>
+     * <li><strong>bot_custom_acl</strong>: the advanced custom rule template</li>
+     * </ul>
+     * <p>Valid values when <strong>DefenseScene</strong> is set to <strong>apisec_shield</strong> (API Security):</p>
+     * <ul>
+     * <li><strong>sensimask</strong>: the sensitive data masking template</li>
+     * <li><strong>swagger</strong>: the API contract validation template</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>web</p>

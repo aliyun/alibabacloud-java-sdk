@@ -14,7 +14,7 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     public String customHeadersShrink;
 
     /**
-     * <p>The description of the protected object.</p>
+     * <p>The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>ResourceTest</p>
@@ -37,6 +37,19 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
      */
     @NameInMap("Detail")
     public String detail;
+
+    /**
+     * <p>Specifies whether to enable dry run mode. If this parameter is not specified, a normal request is sent. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Performs a dry run. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</li>
+     * <li><strong>false</strong>: Sends a normal request. The specified operation is performed after the check succeeds.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     /**
      * <p>The ID of the WAF instance.</p>
@@ -211,6 +224,14 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     }
     public String getDetail() {
         return this.detail;
+    }
+
+    public CreateDefenseResourceShrinkRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public CreateDefenseResourceShrinkRequest setInstanceId(String instanceId) {

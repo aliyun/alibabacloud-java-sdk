@@ -14,7 +14,7 @@ public class CreateSM2CertRequest extends TeaModel {
     public String certName;
 
     /**
-     * <p>The content of the SM encryption certificate.</p>
+     * <p>The content of the SM certificate. The content must be in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----</p>
@@ -25,7 +25,7 @@ public class CreateSM2CertRequest extends TeaModel {
     public String encryptCertificate;
 
     /**
-     * <p>The private key content of the SM encryption certificate.</p>
+     * <p>The private key content of the SM certificate. The content must be in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN PRIVATE KEY-----</p>
@@ -73,7 +73,7 @@ public class CreateSM2CertRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The content of the SM signing certificate.</p>
+     * <p>The content of the signing certificate for the SM certificate. The content must be in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----</p>
@@ -84,7 +84,7 @@ public class CreateSM2CertRequest extends TeaModel {
     public String signCertificate;
 
     /**
-     * <p>The private key content of the SM signing certificate.</p>
+     * <p>The private key content of the signing certificate for the SM certificate. The content must be in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN PRIVATE KEY-----</p>

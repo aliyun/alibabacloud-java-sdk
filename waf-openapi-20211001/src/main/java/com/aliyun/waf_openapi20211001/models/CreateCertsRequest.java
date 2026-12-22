@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCertsRequest extends TeaModel {
     /**
-     * <p>The content of the certificate file.</p>
+     * <p>The content of the certificate file. The content must be in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE----- 62EcYPWd2<strong><strong>s6MTXcJSfN9Z7rZ9fmxWr2BFN2XbahgnsSXM48ixZJ4krc+1M+j2kcubVpsE2cgHdj4v8H6jUz9Ji4mr7vMNS6dXv8PUkl/qoDeNGCNdyTS5NIL5ir+g92cL8IGOkjgvhlqt9vc65Cgb4mL+n5+DV9uOyTZTW/MojmlgfUekC2xiXa54nxJf17Y1TADGSbyJbsC0Q9nIrHsPl8YKkvRWvIAqYxXZ7wRwWWmv4TMxFhWRiNY7yZIo2ZUhl02S</strong></strong>gIEeg== -----END CERTIFICATE-----</p>
@@ -14,7 +14,7 @@ public class CreateCertsRequest extends TeaModel {
     public String certContent;
 
     /**
-     * <p>The content of the private key file for the certificate.</p>
+     * <p>The content of the private key file corresponding to the certificate. The content must be in PEM format.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN RSA PRIVATE KEY----- DADTPZoOHd9WtZ3U<strong><strong>RgNQmioPQn2bqdKHop+B/dn/4VZL7Jt8zSDGM9sTMThLyvsmLQKBgQCr+ujntC1kN6pGBj2Fw2l/EA/W3rYEce2tyhjgmG7rZ+A/jVE9fld5sQra6ZdwBcQJaiygoIYoaMF2EjRwc0qwHaluq0C15f6ujSoHh2e+D5zdmkTg/3NKNjqNv6xA2gYpinVDzFdZ9Zujxvuh9o4Vqf0YF8</strong></strong>K5G04RtKadOw== -----END RSA PRIVATE KEY-----</p>

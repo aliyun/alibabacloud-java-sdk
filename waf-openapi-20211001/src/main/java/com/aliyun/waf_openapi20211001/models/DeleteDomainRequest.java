@@ -42,6 +42,19 @@ public class DeleteDomainRequest extends TeaModel {
     public String domainId;
 
     /**
+     * <p>Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</li>
+     * <li><strong>false</strong>: Initiates a normal request. The specified operation is performed after the check succeeds.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
      * <p>You can call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the current WAF instance.</p>
@@ -97,6 +110,14 @@ public class DeleteDomainRequest extends TeaModel {
     }
     public String getDomainId() {
         return this.domainId;
+    }
+
+    public DeleteDomainRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public DeleteDomainRequest setInstanceId(String instanceId) {

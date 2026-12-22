@@ -17,6 +17,19 @@ public class ModifyCloudResourceRequest extends TeaModel {
     public String cloudResourceId;
 
     /**
+     * <p>Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</li>
+     * <li><strong>false</strong>: Initiates a normal request. The specified operation is performed after the check succeeds.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
@@ -78,6 +91,14 @@ public class ModifyCloudResourceRequest extends TeaModel {
     }
     public String getCloudResourceId() {
         return this.cloudResourceId;
+    }
+
+    public ModifyCloudResourceRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifyCloudResourceRequest setInstanceId(String instanceId) {
@@ -499,13 +520,15 @@ public class ModifyCloudResourceRequest extends TeaModel {
         public Integer writeTimeout;
 
         /**
-         * <p>The method that WAF uses to obtain the actual IP address of the client. Valid values:</p>
+         * <p>Specifies how WAF obtains the real IP address of the client. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.</p>
+         * <li><p><strong>0</strong>: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.</p>
          * </li>
-         * <li><p><strong>1</strong>: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.</p>
+         * <li><p><strong>1</strong>: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.</p>
          * </li>
-         * <li><p><strong>2</strong>: WAF reads the value of a custom header field that you specify in the request as the client IP address.</p>
+         * <li><p><strong>2</strong>: WAF reads the value of a custom field that you configured in the request header as the client IP address.</p>
+         * </li>
+         * <li><p><strong>3</strong>: WAF reads the client IP address from the Proxy Protocol header.</p>
          * </li>
          * </ul>
          * 

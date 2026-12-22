@@ -18,13 +18,13 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in the region where the WAF instance resides.</p>
+     * <p>The ID of storage region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in storage region where the WAF instance resides.</p>
      * <ul>
-     * <li><strong>cn-hangzhou</strong>: the default log storage region for WAF instances in the Chinese mainland.</li>
-     * <li><strong>ap-southeast-1</strong>: the default log storage region for WAF instances outside the Chinese mainland.</li>
+     * <li><strong>cn-hangzhou</strong>: log storage region where Simple Log Service for WAF is enabled for WAF instances in the Chinese mainland.</li>
+     * <li><strong>ap-southeast-1</strong>: log storage region where Simple Log Service for WAF is enabled for WAF instances outside the Chinese mainland.</li>
      * </ul>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query the regions available for log storage.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query storage regions available for log storage.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -36,8 +36,8 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     /**
      * <p>The enabling status of Simple Log Service for WAF. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: shutdown.</li>
-     * <li><strong>1</strong>: enabled.</li>
+     * <li><strong>0</strong>: Indicates the shutdown of Simple Log Service for WAF.</li>
+     * <li><strong>1</strong>: Enables Simple Log Service for WAF.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -50,8 +50,10 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     /**
      * <p>The region where the WAF instance resides. Valid values:</p>
      * <ul>
-     * <li><strong>cn-hangzhou</strong>: the Chinese mainland.</li>
-     * <li><strong>ap-southeast-1</strong>: outside the Chinese mainland.</li>
+     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+     * </li>
+     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
