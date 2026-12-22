@@ -42,7 +42,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleNotificationReceivers extends TeaModel {
         /**
-         * <p>The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {&quot;atAll&quot;:true} to mention all members.</p>
+         * <p>The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {&quot;atAll&quot;:true} to notify all members.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;atAll&quot;:true}</p>
@@ -55,8 +55,8 @@ public class GetAlertRuleResponseBody extends TeaModel {
          * <ul>
          * <li>AliUid: Alibaba Cloud UID</li>
          * <li>ShiftSchedule: shift schedule</li>
-         * <li>TaskOwner: node owner, applicable to custom alerting and event alerting</li>
-         * <li>Owner: owner, applicable to baseline alerting</li>
+         * <li>TaskOwner: task owner, applicable to custom alerts and event alerts</li>
+         * <li>Owner: owner, applicable to baseline alerts</li>
          * <li>WebhookUrl: custom webhook URL</li>
          * <li>DingdingUrl: DingTalk webhook URL</li>
          * <li>FeishuUrl: Lark webhook URL</li>
@@ -123,7 +123,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public Integer intervalInMinutes;
 
         /**
-         * <p>The maximum number of alerts per calendar day. Valid values: 1 to 10000.</p>
+         * <p>The maximum number of alerts that can be triggered within a calendar day. Valid values: 1 to 10000.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -138,7 +138,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public java.util.List<GetAlertRuleResponseBodyAlertRuleNotificationReceivers> receivers;
 
         /**
-         * <p>The end time of the alert silence period, in the 24-hour format <code>HH:mm</code>.</p>
+         * <p>The end time of the alert silence period, in 24-hour <code>HH:mm</code> format.</p>
          * 
          * <strong>example:</strong>
          * <p>23:00</p>
@@ -147,7 +147,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public String silenceEndTime;
 
         /**
-         * <p>The start time of the alert silence period, in the 24-hour format <code>HH:mm</code>.</p>
+         * <p>The start time of the alert silence period, in 24-hour <code>HH:mm</code> format.</p>
          * 
          * <strong>example:</strong>
          * <p>22:00</p>
@@ -221,7 +221,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public Integer cycleId;
 
         /**
-         * <p>The deadline for completion, in <code>hh:mm</code> format. Valid values for <code>hh</code>: 0 to 47. Valid values for <code>mm</code>: 0 to 59.</p>
+         * <p>The timeout period. The time is specified in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.</p>
          * 
          * <strong>example:</strong>
          * <p>12:00</p>
@@ -276,7 +276,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError extends TeaModel {
         /**
-         * <p>Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.</p>
+         * <p>Specifies whether to trigger an alert when an offline task is automatically rerun due to a failure.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -315,7 +315,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorCount extends TeaModel {
         /**
-         * <p>The number of error instances. Valid values: 1 to 10000.</p>
+         * <p>The number of failed instances. Valid values: 1 to 10000.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -340,7 +340,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPercentage extends TeaModel {
         /**
-         * <p>The percentage of error instances. Valid values: 1 to 100.</p>
+         * <p>The percentage of failed instances. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -365,7 +365,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransferFluctuate extends TeaModel {
         /**
-         * <p>The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.</p>
+         * <p>The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -374,7 +374,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public Integer percentage;
 
         /**
-         * <p>The fluctuation type of the task-to-instance transfer. Valid values:</p>
+         * <p>The type of the task-to-instance transfer count fluctuation. Valid values:</p>
          * <ul>
          * <li>abs: absolute value</li>
          * <li>increase: increase</li>
@@ -437,7 +437,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished extends TeaModel {
         /**
-         * <p>The deadline for completion, in <code>hh:mm</code> format. Valid values for <code>hh</code>: 0 to 47. Valid values for <code>mm</code>: 0 to 59.</p>
+         * <p>The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.</p>
          * 
          * <strong>example:</strong>
          * <p>12:00</p>
@@ -462,7 +462,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension extends TeaModel {
         /**
-         * <p>The settings for alerts when a cycle has not finished.</p>
+         * <p>The alert configuration for unfinished cycles.</p>
          */
         @NameInMap("CycleUnfinished")
         public GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfinished cycleUnfinished;
@@ -486,7 +486,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPercentage instanceErrorPercentage;
 
         /**
-         * <p>The task-to-instance transfer fluctuation alert configuration.</p>
+         * <p>The task-to-instance transfer count fluctuation alert configuration.</p>
          */
         @NameInMap("InstanceTransferFluctuate")
         public GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransferFluctuate instanceTransferFluctuate;
@@ -498,7 +498,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout timeout;
 
         /**
-         * <p>The settings for alerts when an instance has not finished.</p>
+         * <p>The alert configuration for unfinished instances.</p>
          */
         @NameInMap("UnFinished")
         public GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished unFinished;
@@ -627,7 +627,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
 
     public static class GetAlertRuleResponseBodyAlertRuleTriggerCondition extends TeaModel {
         /**
-         * <p>The extension information. This parameter is required for some trigger conditions.</p>
+         * <p>The extension information. This parameter is required for specific trigger conditions.</p>
          */
         @NameInMap("Extension")
         public GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension extension;
@@ -641,19 +641,19 @@ public class GetAlertRuleResponseBody extends TeaModel {
         /**
          * <p>The type of the trigger condition. Valid values:</p>
          * <ul>
-         * <li>Finished: the instance is completed</li>
-         * <li>UnFinished: the instance is not completed</li>
-         * <li>Error: an error occurs on the instance</li>
-         * <li>CycleUnfinished: the instance cycle is not completed</li>
-         * <li>Timeout: the instance times out</li>
-         * <li>InstanceTransferComplete: the task-to-instance transfer is completed</li>
-         * <li>InstanceTransferFluctuate: the number of instances fluctuates</li>
-         * <li>ExhaustedError: an error still occurs after automatic reruns</li>
-         * <li>InstanceKeyword: the error instance contains a keyword</li>
-         * <li>InstanceErrorCount: the number of error instances</li>
-         * <li>InstanceErrorPercentage: the proportion of error instances </li>
-         * <li>ResourceGroupPercentage: the resource group utilization rate</li>
-         * <li>ResourceGroupWaitCount: the number of instances waiting for resources in the resource group</li>
+         * <li>Finished: instance completed</li>
+         * <li>UnFinished: instance not completed</li>
+         * <li>Error: instance failed</li>
+         * <li>CycleUnfinished: instance cycle not completed</li>
+         * <li>Timeout: instance timeout</li>
+         * <li>InstanceTransferComplete: task-to-instance transfer completed</li>
+         * <li>InstanceTransferFluctuate: instance count fluctuation</li>
+         * <li>ExhaustedError: error persists after automatic reruns</li>
+         * <li>InstanceKeyword: failed instance contains a keyword</li>
+         * <li>InstanceErrorCount: number of failed instances</li>
+         * <li>InstanceErrorPercentage: percentage of failed instances</li>
+         * <li>ResourceGroupPercentage: resource group utilization rate</li>
+         * <li>ResourceGroupWaitCount: number of instances waiting for resources in the resource group</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -737,7 +737,7 @@ public class GetAlertRuleResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The conditions that trigger the alert.</p>
+         * <p>The condition that triggers the alert.</p>
          */
         @NameInMap("TriggerCondition")
         public GetAlertRuleResponseBodyAlertRuleTriggerCondition triggerCondition;

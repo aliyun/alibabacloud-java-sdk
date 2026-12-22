@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchGetDataSourceTablesRequest extends TeaModel {
     /**
+     * <p>The ID of the data source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class BatchGetDataSourceTablesRequest extends TeaModel {
     public Long dataSourceId;
 
     /**
+     * <p>The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +25,7 @@ public class BatchGetDataSourceTablesRequest extends TeaModel {
     public Long projectId;
 
     /**
+     * <p>The unique identifier of the resource group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,6 +34,9 @@ public class BatchGetDataSourceTablesRequest extends TeaModel {
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
 
+    /**
+     * <p>The table query conditions. Some data source types such as MySQL, Hologres, and MaxCompute support batch queries, with a maximum of 100 tables per batch. Some data source types support only single-table queries.</p>
+     */
     @NameInMap("Tables")
     public java.util.List<BatchGetDataSourceTablesRequestTables> tables;
 
@@ -73,6 +79,8 @@ public class BatchGetDataSourceTablesRequest extends TeaModel {
 
     public static class BatchGetDataSourceTablesRequestTables extends TeaModel {
         /**
+         * <p>The name of the database. Exact match.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_db_1</p>
          */
@@ -80,6 +88,8 @@ public class BatchGetDataSourceTablesRequest extends TeaModel {
         public String database;
 
         /**
+         * <p>The name of the schema. Exact match.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_schema_1</p>
          */
@@ -87,6 +97,8 @@ public class BatchGetDataSourceTablesRequest extends TeaModel {
         public String schema;
 
         /**
+         * <p>The name of the table. Exact match.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_table_1</p>
          */

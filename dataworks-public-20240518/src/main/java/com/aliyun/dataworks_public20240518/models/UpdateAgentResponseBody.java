@@ -45,7 +45,7 @@ public class UpdateAgentResponseBody extends TeaModel {
          * <p>The suite description of the bound version.</p>
          * 
          * <strong>example:</strong>
-         * <p>Data analytics expert capability set</p>
+         * <p>Data analytics expert capability collection</p>
          */
         @NameInMap("Description")
         public String description;

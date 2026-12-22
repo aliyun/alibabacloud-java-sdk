@@ -150,7 +150,7 @@ public class GetFileVersionResponseBody extends TeaModel {
         public String commitUser;
 
         /**
-         * <p>The file code in this version.</p>
+         * <p>The file code that generated this file version.</p>
          * 
          * <strong>example:</strong>
          * <p>SHOW TABLES;</p>
@@ -159,7 +159,7 @@ public class GetFileVersionResponseBody extends TeaModel {
         public String fileContent;
 
         /**
-         * <p>The file name in this version.</p>
+         * <p>The name of the file that generated this file version.</p>
          * 
          * <strong>example:</strong>
          * <p>ods_user_info_d</p>
@@ -168,7 +168,7 @@ public class GetFileVersionResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The basic properties of the file in this version.</p>
+         * <p>The basic information of the file that generated this file version.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</p>

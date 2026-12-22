@@ -114,7 +114,12 @@ public class GetFileResponseBody extends TeaModel {
 
     public static class GetFileResponseBodyDataFile extends TeaModel {
         /**
-         * <p>The advanced settings for an EMR data development node. These correspond to Advanced Settings in the right-side pane of the node editor in the DataWorks console. EMR Shell nodes do not support advanced settings. For details about the available settings for other EMR nodes, see Develop EMR nodes.</p>
+         * <p>The advanced settings of the node.</p>
+         * <p>This parameter corresponds to the Advanced Settings section in the right-side navigation bar of the editing page for an EMR data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+         * <blockquote>
+         * <p>Advanced parameters are not supported for EMR Shell nodes.</p>
+         * </blockquote>
+         * <p>For more information about the advanced metric description for different EMR nodes, see <a href="https://help.aliyun.com/document_detail/473077.html">Develop EMR nodes</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;priority&quot;:&quot;1&quot;,&quot;ENABLE_SPARKSQL_JDBC&quot;:false,&quot;FLOW_SKIP_SQL_ANALYZE&quot;:false,&quot;queue&quot;:&quot;default&quot;}</p>
@@ -801,7 +806,8 @@ public class GetFileResponseBody extends TeaModel {
         public String cycleType;
 
         /**
-         * <p>The IDs of the nodes on which the current file depends when <code>DependentType</code> is <code>USER_DEFINE</code>. Separate multiple IDs with commas (,). This corresponds to selecting Other Nodes as the dependency for the previous cycle in the scheduling dependencies of a data development node.</p>
+         * <p>When the parameter settings for DependentType are USER_DEFINE, this parameter is used to specify the Settings for the node IDs on which the current file depends. Separate multiple node IDs with commas (,).</p>
+         * <p>This parameter corresponds to the configuration when you select the previous epoch for Scheduling Dependencies and then select Other Nodes for the dependent item of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>5,10,15,20</p>

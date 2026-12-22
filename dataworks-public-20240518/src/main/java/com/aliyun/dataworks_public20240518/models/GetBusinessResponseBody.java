@@ -159,7 +159,7 @@ public class GetBusinessResponseBody extends TeaModel {
         public String projectId;
 
         /**
-         * <p>The functional module to which the workflow belongs. Valid values: <code>NORMAL</code> (Data Studio) and <code>MANUAL_BIZ</code> (manual workflow).</p>
+         * <p>The functional module to which the workflow belongs. Valid values: NORMAL (data development) and MANUAL_BIZ (manual workflow).</p>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>

@@ -14,7 +14,12 @@ public class CreateBusinessResponseBody extends TeaModel {
     public Long businessId;
 
     /**
-     * <p>The error code. The <code>ErrorCode</code> field is returned only when the request fails. For details, see the error code list for this operation.</p>
+     * <p>The error code. Valid values:</p>
+     * <ul>
+     * <li>If the request is successful, the ErrorCode parameter is not returned.</li>
+     * <li>If the request fails, the ErrorCode parameter is returned.</li>
+     * </ul>
+     * <p>For more information, see the error code list in this topic.</p>
      * 
      * <strong>example:</strong>
      * <p>Invalid.Tenant.ConnectionNotExists</p>

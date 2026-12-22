@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCrossCloudImportPipelineRunAdvanceRequest extends TeaModel {
     /**
-     * <p>The release note.</p>
+     * <p>The release notes.</p>
      * 
      * <strong>example:</strong>
      * <p>Publish premium statistics</p>

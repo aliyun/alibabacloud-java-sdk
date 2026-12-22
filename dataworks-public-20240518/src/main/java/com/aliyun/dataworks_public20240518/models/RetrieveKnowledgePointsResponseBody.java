@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetrieveKnowledgePointsResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field may be omitted on success. Failures follow the standard error response format.</p>
+     * <p>The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -14,13 +14,13 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for this search.</p>
+     * <p>The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.</p>
      */
     @NameInMap("Data")
     public RetrieveKnowledgePointsResponseBodyData data;
 
     /**
-     * <p>The human-readable description of the business error. This field may be omitted on success. Include <code>RequestId</code> when troubleshooting a failure.</p>
+     * <p>The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -39,6 +39,9 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     /**
      * <p>Indicates whether the request is successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -90,7 +93,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     public static class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates extends TeaModel {
         /**
-         * <p>The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated <code>KnowledgeBaseId</code> and <code>Type</code>. Do not parse or convert it.</p>
+         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -99,7 +102,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The ID of the knowledge base that contains the knowledge point. Use it with <code>Type</code> and <code>Id</code> to locate the knowledge point.</p>
+         * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -117,7 +120,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The category used to read the knowledge point. Use <code>GRAPH</code> for current focus objects and graph nodes.</p>
+         * <p>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -166,13 +169,13 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     public static class RetrieveKnowledgePointsResponseBodyDataAmbiguities extends TeaModel {
         /**
-         * <p>Candidate graph nodes for an ambiguous match. For each candidate, use its <code>KnowledgeBaseId</code>, <code>Type</code>, and <code>Id</code> to read its details. The presence of a candidate does not indicate that the user selected it.</p>
+         * <p>The candidate graph nodes when ambiguity exists. Each candidate carries a KnowledgeBaseId, Type, and Id for retrieving details, which does not indicate that the user has confirmed the selection.</p>
          */
         @NameInMap("Candidates")
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates> candidates;
 
         /**
-         * <p>The name or description in the query whose referenced object has yet to be identified.</p>
+         * <p>The name or description of the unresolved referent in the query.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales revenue</p>
@@ -205,7 +208,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     public static class RetrieveKnowledgePointsResponseBodyDataPathsEdges extends TeaModel {
         /**
-         * <p>The <code>Id</code> of the start node in <code>Nodes</code> for this path.</p>
+         * <p>The Id of the source node in the Nodes array of the same path.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -223,7 +226,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String relationType;
 
         /**
-         * <p>The <code>Id</code> of the end node in <code>Nodes</code> for this path.</p>
+         * <p>The Id of the destination node in the Nodes array of the same path.</p>
          * 
          * <strong>example:</strong>
          * <p>node-orders</p>
@@ -264,7 +267,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     public static class RetrieveKnowledgePointsResponseBodyDataPathsNodes extends TeaModel {
         /**
-         * <p>The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated <code>KnowledgeBaseId</code> and <code>Type</code>. Do not parse or convert it.</p>
+         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -273,7 +276,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The ID of the knowledge base that contains the knowledge point. Use it with <code>Type</code> and <code>Id</code> to locate the knowledge point.</p>
+         * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
@@ -291,7 +294,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The category used to read the knowledge point. Use <code>GRAPH</code> for current focus objects and graph nodes.</p>
+         * <p>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -394,7 +397,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public Long expirationTime;
 
         /**
-         * <p>The full file name of the original document used to build the knowledge base. This field does not give the name of the current knowledge point snippet.</p>
+         * <p>The full file name of the original document used for building, not the name of the current knowledge point snippet.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales_policy.pdf</p>
@@ -438,7 +441,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
          * <p>The published business definition of the metric. This parameter is omitted if no reliable definition is available.</p>
          * 
          * <strong>example:</strong>
-         * <p>Distinct count by refund order number.</p>
+         * <p>The sum of the actual payment amounts of paid orders</p>
          */
         @NameInMap("Definition")
         public String definition;
@@ -447,7 +450,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
          * <p>The published and verifiable complete calculation expression of the metric. This parameter is omitted if no reliable formula is available.</p>
          * 
          * <strong>example:</strong>
-         * <p>COUNT(DISTINCT refund_id)</p>
+         * <p>SUM(paid_amount)</p>
          */
         @NameInMap("Expression")
         public String expression;
@@ -462,7 +465,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String expressionDialect;
 
         /**
-         * <p>The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated <code>KnowledgeBaseId</code> and <code>Type</code>. Do not parse or convert it.</p>
+         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -471,13 +474,22 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The ID of the knowledge base that contains the knowledge point. Use it with <code>Type</code> and <code>Id</code> to locate the knowledge point.</p>
+         * <p>The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>
          */
         @NameInMap("KnowledgeBaseId")
         public String knowledgeBaseId;
+
+        /**
+         * <p>The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Definition&quot;: &quot;The sum of the actual payment amounts of paid orders.&quot;, &quot;Expression&quot;: &quot;SUM(paid_amount)&quot;, &quot;ExpressionDialect&quot;: &quot;sql&quot;, &quot;CalculationInstructions&quot;: &quot;Only successfully paid orders are counted, and each order is counted once.&quot;}</p>
+         */
+        @NameInMap("SemanticContext")
+        public java.util.Map<String, ?> semanticContext;
 
         /**
          * <p>The download information of the uploaded original documents explicitly associated with the current content. This parameter is omitted if no reliable source is available or if the caller lacks read permissions for the original files. The ability to retrieve a knowledge point does not imply the permission to download the complete original file.</p>
@@ -557,6 +569,14 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
             return this.knowledgeBaseId;
         }
 
+        public RetrieveKnowledgePointsResponseBodyDataResults setSemanticContext(java.util.Map<String, ?> semanticContext) {
+            this.semanticContext = semanticContext;
+            return this;
+        }
+        public java.util.Map<String, ?> getSemanticContext() {
+            return this.semanticContext;
+        }
+
         public RetrieveKnowledgePointsResponseBodyDataResults setSources(java.util.List<RetrieveKnowledgePointsResponseBodyDataResultsSources> sources) {
             this.sources = sources;
             return this;
@@ -602,7 +622,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>A sanitized, human-readable explanation of the warning. Use <code>Code</code> for programmatic checks.</p>
+         * <p>The sanitized human-readable explanation of the current warning. Use Code for programmatic judgment instead of relying on the text.</p>
          * 
          * <strong>example:</strong>
          * <p>Some content exceeded the length limit and was truncated</p>
@@ -641,19 +661,19 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataAmbiguities> ambiguities;
 
         /**
-         * <p>The relationship paths between objects matched by this search. Path indexes do not correspond to indexes in <code>Results</code>. The search may return only some of the relationships.</p>
+         * <p>The object relationship paths matched in the current search. These paths do not correspond to the Results array by index, and the system does not guarantee that all relationships are exhaustively listed.</p>
          */
         @NameInMap("Paths")
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataPaths> paths;
 
         /**
-         * <p>Knowledge point summaries ranked by relevance across all knowledge bases. The total number of results does not exceed <code>MaxResults</code>. Results can include <code>GRAPH</code>, <code>WIKI</code>, and <code>KNOWLEDGE_CONTENT</code>.</p>
+         * <p>The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.</p>
          */
         @NameInMap("Results")
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataResults> results;
 
         /**
-         * <p>Warnings about truncation, scope restrictions, or degraded operation for this request. Use <code>Code</code> for programmatic checks. <code>Message</code> provides a human-readable explanation.</p>
+         * <p>The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.</p>
          */
         @NameInMap("Warnings")
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataWarnings> warnings;

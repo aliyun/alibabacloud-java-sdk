@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCrossCloudImportPipelineRunResponseBody extends TeaModel {
     /**
-     * <p>The business response.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public CreateCrossCloudImportPipelineRunResponseBodyData data;

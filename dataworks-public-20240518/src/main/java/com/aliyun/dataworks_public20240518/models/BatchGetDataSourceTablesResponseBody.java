@@ -4,10 +4,15 @@ package com.aliyun.dataworks_public20240518.models;
 import com.aliyun.tea.*;
 
 public class BatchGetDataSourceTablesResponseBody extends TeaModel {
+    /**
+     * <p>The list of tables in the data source.</p>
+     */
     @NameInMap("DataSourceTables")
     public java.util.List<BatchGetDataSourceTablesResponseBodyDataSourceTables> dataSourceTables;
 
     /**
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
+     * 
      * <strong>example:</strong>
      * <p>E6F0DBDD-5AD****</p>
      */
@@ -37,6 +42,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
 
     public static class BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns extends TeaModel {
         /**
+         * <p>The comment of the column.</p>
+         * 
          * <strong>example:</strong>
          * <p>unique id</p>
          */
@@ -44,6 +51,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String comment;
 
         /**
+         * <p>The data type of the column.</p>
+         * 
          * <strong>example:</strong>
          * <p>bigint</p>
          */
@@ -51,6 +60,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String dataType;
 
         /**
+         * <p>The name of the column.</p>
+         * 
          * <strong>example:</strong>
          * <p>id</p>
          */
@@ -58,6 +69,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String name;
 
         /**
+         * <p>Indicates whether the column is nullable.</p>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
@@ -65,6 +78,12 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public Boolean nullable;
 
         /**
+         * <p>Indicates whether the column is a partition key column. Valid values:</p>
+         * <ul>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
@@ -72,6 +91,12 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public Boolean partitionKey;
 
         /**
+         * <p>Indicates whether the column is a primary key column. Valid values:</p>
+         * <ul>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -135,6 +160,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
 
     public static class BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties extends TeaModel {
         /**
+         * <p>The name of the property.</p>
+         * 
          * <strong>example:</strong>
          * <p>key1</p>
          */
@@ -142,6 +169,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String key;
 
         /**
+         * <p>The value of the property.</p>
+         * 
          * <strong>example:</strong>
          * <p>value1</p>
          */
@@ -172,10 +201,15 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
     }
 
     public static class BatchGetDataSourceTablesResponseBodyDataSourceTables extends TeaModel {
+        /**
+         * <p>The column information.</p>
+         */
         @NameInMap("Columns")
         public java.util.List<BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns> columns;
 
         /**
+         * <p>The comment of the table.</p>
+         * 
          * <strong>example:</strong>
          * <p>table for testing</p>
          */
@@ -183,6 +217,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String comment;
 
         /**
+         * <p>The name of the database.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_db_1</p>
          */
@@ -190,16 +226,27 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String database;
 
         /**
+         * <p>Indicates whether the table exists. Valid values:</p>
+         * <ul>
+         * <li>true: The table exists.</li>
+         * <li>false: The table does not exist.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
         @NameInMap("Exist")
         public String exist;
 
+        /**
+         * <p>The properties of the table.</p>
+         */
         @NameInMap("Properties")
         public java.util.List<BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties> properties;
 
         /**
+         * <p>The name of the schema.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_schema_1</p>
          */
@@ -207,6 +254,8 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         public String schema;
 
         /**
+         * <p>The name of the table.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_table_1</p>
          */

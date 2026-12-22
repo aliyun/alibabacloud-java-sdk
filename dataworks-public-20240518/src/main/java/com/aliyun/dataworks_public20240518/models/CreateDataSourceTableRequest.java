@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataSourceTableRequest extends TeaModel {
     /**
+     * <p>The ID of the data source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class CreateDataSourceTableRequest extends TeaModel {
     public Long dataSourceId;
 
     /**
+     * <p>The DDL statement for creating the table.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +25,7 @@ public class CreateDataSourceTableRequest extends TeaModel {
     public String ddl;
 
     /**
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace configuration page to obtain the workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,6 +35,7 @@ public class CreateDataSourceTableRequest extends TeaModel {
     public Long projectId;
 
     /**
+     * <p>The unique identifier of the resource group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

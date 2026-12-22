@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgePointResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.</p>
+     * <p>The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -20,7 +20,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
     public GetKnowledgePointResponseBodyData data;
 
     /**
-     * <p>The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.</p>
+     * <p>The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -141,7 +141,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String cardinality;
 
         /**
-         * <p>The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.</p>
+         * <p>The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.</p>
          */
         @NameInMap("JoinKeys")
         public java.util.List<GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys> joinKeys;
@@ -295,7 +295,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataGraphNodes extends TeaModel {
         /**
-         * <p>The list of reliable aliases for the node. This field may be omitted when no aliases are available.</p>
+         * <p>The list of reliable aliases for the node. This field is omitted when no aliases are available.</p>
          */
         @NameInMap("Aliases")
         public java.util.List<String> aliases;
@@ -328,16 +328,16 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String entityId;
 
         /**
-         * <p>The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.</p>
+         * <p>The calculation expression of the metric node, such as COUNT(DISTINCT refund_id). Omitted when no expression is available.</p>
          * 
          * <strong>example:</strong>
-         * <p>COUNT(DISTINCT refund_id)</p>
+         * <p>SUM(paid_amount)</p>
          */
         @NameInMap("Expression")
         public String expression;
 
         /**
-         * <p>The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.</p>
+         * <p>The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.</p>
          * 
          * <strong>example:</strong>
          * <p>sql</p>
@@ -373,10 +373,19 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String nodeId;
 
         /**
+         * <p>The semantic context of the metric node in the graph. The object can include the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specification, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;Definition&quot;: &quot;The sum of the actual payment amounts of successfully paid orders.&quot;, &quot;Expression&quot;: &quot;SUM(paid_amount)&quot;, &quot;ExpressionDialect&quot;: &quot;sql&quot;, &quot;CalculationInstructions&quot;: &quot;Only counts successfully paid orders, with each order counted once.&quot;}</p>
+         */
+        @NameInMap("SemanticContext")
+        public java.util.Map<String, ?> semanticContext;
+
+        /**
          * <p>The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.</p>
          * 
          * <strong>example:</strong>
-         * <p>TABLE</p>
+         * <p>METRIC</p>
          */
         @NameInMap("Type")
         public String type;
@@ -456,6 +465,14 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         }
         public String getNodeId() {
             return this.nodeId;
+        }
+
+        public GetKnowledgePointResponseBodyDataGraphNodes setSemanticContext(java.util.Map<String, ?> semanticContext) {
+            this.semanticContext = semanticContext;
+            return this;
+        }
+        public java.util.Map<String, ?> getSemanticContext() {
+            return this.semanticContext;
         }
 
         public GetKnowledgePointResponseBodyDataGraphNodes setType(String type) {
@@ -616,7 +633,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataKnowledgeContent extends TeaModel {
         /**
-         * <p>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
+         * <p>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales are aggregated by the actual paid amount of paid orders</p>
@@ -773,7 +790,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataWiki extends TeaModel {
         /**
-         * <p>The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
+         * <p>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
          * 
          * <strong>example:</strong>
          * <p>Sales are aggregated by the actual paid amount of paid orders</p>
@@ -859,7 +876,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public GetKnowledgePointResponseBodyDataKnowledgeContent knowledgeContent;
 
         /**
-         * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</p>
+         * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>

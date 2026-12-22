@@ -25,7 +25,7 @@ public class GetFileVersionRequest extends TeaModel {
     public Integer fileVersion;
 
     /**
-     * <p>The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.</p>
+     * <p>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the storage management page and view the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1000011</p>

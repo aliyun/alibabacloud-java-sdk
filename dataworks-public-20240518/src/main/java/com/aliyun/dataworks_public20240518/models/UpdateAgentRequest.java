@@ -32,6 +32,15 @@ public class UpdateAgentRequest extends TeaModel {
     public String displayName;
 
     /**
+     * <p>The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
+     */
+    @NameInMap("EnvVars")
+    public java.util.Map<String, String> envVars;
+
+    /**
      * <p>The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.</p>
      * 
      * <strong>example:</strong>
@@ -168,6 +177,14 @@ public class UpdateAgentRequest extends TeaModel {
     }
     public String getDisplayName() {
         return this.displayName;
+    }
+
+    public UpdateAgentRequest setEnvVars(java.util.Map<String, String> envVars) {
+        this.envVars = envVars;
+        return this;
+    }
+    public java.util.Map<String, String> getEnvVars() {
+        return this.envVars;
     }
 
     public UpdateAgentRequest setExpectedVersion(Integer expectedVersion) {

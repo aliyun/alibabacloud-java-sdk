@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentRequest extends TeaModel {
     /**
-     * <p>The list of sub-agents that this agent can call.</p>
+     * <p>The list of child agents that can be called by this agent.</p>
      */
     @NameInMap("CallableAgents")
     public java.util.List<CreateAgentRequestCallableAgents> callableAgents;
@@ -27,6 +27,15 @@ public class CreateAgentRequest extends TeaModel {
      */
     @NameInMap("DisplayName")
     public String displayName;
+
+    /**
+     * <p>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
+     */
+    @NameInMap("EnvVars")
+    public java.util.Map<String, String> envVars;
 
     /**
      * <p>The list of expert suite references.</p>
@@ -159,6 +168,14 @@ public class CreateAgentRequest extends TeaModel {
     }
     public String getDisplayName() {
         return this.displayName;
+    }
+
+    public CreateAgentRequest setEnvVars(java.util.Map<String, String> envVars) {
+        this.envVars = envVars;
+        return this;
+    }
+    public java.util.Map<String, String> getEnvVars() {
+        return this.envVars;
     }
 
     public CreateAgentRequest setExpertSuites(java.util.List<CreateAgentRequestExpertSuites> expertSuites) {
@@ -531,7 +548,7 @@ public class CreateAgentRequest extends TeaModel {
         public java.util.List<String> mcpItems;
 
         /**
-         * <p>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.</p>
+         * <p>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-a</p>

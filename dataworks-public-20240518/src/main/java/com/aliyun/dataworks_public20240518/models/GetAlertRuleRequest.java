@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAlertRuleRequest extends TeaModel {
     /**
-     * <p>The ID of the alert rule to query, specified as a string. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter in the response of the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules">ListAlertRules</a> operation.</p>
+     * <p>The ID of the alert rule to query. Pass the ID as a string. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules">ListAlertRules</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>28547072</p>

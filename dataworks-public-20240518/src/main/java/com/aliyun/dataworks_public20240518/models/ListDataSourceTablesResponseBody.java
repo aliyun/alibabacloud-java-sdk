@@ -4,10 +4,15 @@ package com.aliyun.dataworks_public20240518.models;
 import com.aliyun.tea.*;
 
 public class ListDataSourceTablesResponseBody extends TeaModel {
+    /**
+     * <p>The pagination information.</p>
+     */
     @NameInMap("PagingInfo")
     public ListDataSourceTablesResponseBodyPagingInfo pagingInfo;
 
     /**
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+     * 
      * <strong>example:</strong>
      * <p>0000-ABCD-EFG****</p>
      */
@@ -37,6 +42,8 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
 
     public static class ListDataSourceTablesResponseBodyPagingInfoDataSourceTables extends TeaModel {
         /**
+         * <p>The database name.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_database_1</p>
          */
@@ -44,6 +51,8 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
         public String database;
 
         /**
+         * <p>The schema name.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_schema_1</p>
          */
@@ -51,6 +60,8 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
         public String schema;
 
         /**
+         * <p>The table name.</p>
+         * 
          * <strong>example:</strong>
          * <p>test_table_1</p>
          */
@@ -89,10 +100,15 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
     }
 
     public static class ListDataSourceTablesResponseBodyPagingInfo extends TeaModel {
+        /**
+         * <p>The list of tables in the data source.</p>
+         */
         @NameInMap("DataSourceTables")
         public java.util.List<ListDataSourceTablesResponseBodyPagingInfoDataSourceTables> dataSourceTables;
 
         /**
+         * <p>The page number.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -100,6 +116,8 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
+         * <p>The number of entries returned per page.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */
@@ -107,6 +125,8 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
+         * <p>The total number of entries. Some data source types do not return the total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentShrinkRequest extends TeaModel {
     /**
-     * <p>The list of sub-agents that this agent can call.</p>
+     * <p>The list of child agents that can be called by this agent.</p>
      */
     @NameInMap("CallableAgents")
     public String callableAgentsShrink;
@@ -27,6 +27,15 @@ public class CreateAgentShrinkRequest extends TeaModel {
      */
     @NameInMap("DisplayName")
     public String displayName;
+
+    /**
+     * <p>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
+     */
+    @NameInMap("EnvVars")
+    public String envVarsShrink;
 
     /**
      * <p>The list of expert suite references.</p>
@@ -159,6 +168,14 @@ public class CreateAgentShrinkRequest extends TeaModel {
     }
     public String getDisplayName() {
         return this.displayName;
+    }
+
+    public CreateAgentShrinkRequest setEnvVarsShrink(String envVarsShrink) {
+        this.envVarsShrink = envVarsShrink;
+        return this;
+    }
+    public String getEnvVarsShrink() {
+        return this.envVarsShrink;
     }
 
     public CreateAgentShrinkRequest setExpertSuitesShrink(String expertSuitesShrink) {

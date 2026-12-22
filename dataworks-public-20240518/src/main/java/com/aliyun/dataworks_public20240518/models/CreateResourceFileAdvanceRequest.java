@@ -43,7 +43,9 @@ public class CreateResourceFileAdvanceRequest extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The code type of the file. The code format depends on the file type. For more information, see DataWorks node types. To query the code type, call <code>ListFileType</code>.</p>
+     * <p>The code type of the file.</p>
+     * <p>The code varies based on the file type. For more information, see <a href="https://help.aliyun.com/document_detail/600169.html">DataWorks node collection</a>.
+     * You can also call the <a href="https://help.aliyun.com/document_detail/212428.html">ListFileType</a> operation to query the code type of the file.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

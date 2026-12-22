@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataSourceTablesRequest extends TeaModel {
     /**
+     * <p>The ID of the data source.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public Long dataSourceId;
 
     /**
+     * <p>The database name. Fuzzy match is supported for some data source types.</p>
+     * 
      * <strong>example:</strong>
      * <p>test_db_1</p>
      */
@@ -21,6 +24,8 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public String database;
 
     /**
+     * <p>The page number. Minimum value: 1. Default value: 1.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -28,6 +33,8 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public Long pageNumber;
 
     /**
+     * <p>The number of entries to return per page. Default value: 10. Maximum value: 100.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -35,6 +42,7 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public Long pageSize;
 
     /**
+     * <p>The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,6 +52,7 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public Long projectId;
 
     /**
+     * <p>The unique identifier of the resource group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,6 +62,8 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
+     * <p>The schema name. Fuzzy match is supported for some data source types.</p>
+     * 
      * <strong>example:</strong>
      * <p>test_schema_1</p>
      */
@@ -60,6 +71,8 @@ public class ListDataSourceTablesRequest extends TeaModel {
     public String schema;
 
     /**
+     * <p>The table name. Fuzzy match is supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>test_table_1</p>
      */

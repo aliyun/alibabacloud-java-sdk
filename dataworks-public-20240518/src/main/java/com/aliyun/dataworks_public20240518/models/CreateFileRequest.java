@@ -81,10 +81,10 @@ public class CreateFileRequest extends TeaModel {
     public String content;
 
     /**
-     * <p>Specifies whether to create the directory specified by <code>FileFolderPath</code> if it does not exist. Valid values:</p>
+     * <p>Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: Create the directory if it does not exist.</li>
-     * <li><code>false</code>: The request fails if the directory does not exist.</li>
+     * <li>true: Enables automatic creation of the directory if it does not exist.</li>
+     * <li>false: The invoke failed if the directory does not exist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -137,7 +137,8 @@ public class CreateFileRequest extends TeaModel {
     public String cycleType;
 
     /**
-     * <p>The IDs of the nodes on which the current file depends when <code>DependentType</code> is set to <code>USER_DEFINE</code>. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).</p>
+     * <p>The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).</p>
+     * <p>This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>abc</p>
