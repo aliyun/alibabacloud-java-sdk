@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     /**
-     * <p>The number of packages.</p>
+     * <p>The number of resource plans.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,10 +17,10 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Automatic payment is enabled. Make sure that your account balance is sufficient.</li>
-     * <li><strong>false</strong> (default): Only an order is generated and no payment is deducted.</li>
+     * <li><strong>false</strong> (default): An order is generated but no payment is deducted.</li>
      * </ul>
      * <blockquote>
-     * <p>If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.</p>
+     * <p>If the balance of your payment method is insufficient, you can set this parameter to false. In this case, an unpaid order is generated. You can log on to the WUYING Cloud Phone console to complete the payment.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,6 +61,8 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public String bizRegionId;
 
     /**
+     * <p>The channel cookie, which is passed through to the sales system when an order is placed.</p>
+     * 
      * <strong>example:</strong>
      * <p>JYL02g1WNiOzMFtNd0wapOUP6zbrMSJxjY1qmGvwNI4Z****5M6ApO6PeZBRMsj1JY1QMgv4ni4zmFTndmW6pO%3E%3R</p>
      */
@@ -77,7 +79,7 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public String cloudPhoneType;
 
     /**
-     * <p>The credit quota.</p>
+     * <p>The credit amount.</p>
      * 
      * <strong>example:</strong>
      * <p>10000.0</p>
@@ -95,7 +97,7 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public String creditConfig;
 
     /**
-     * <p>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned. For the VM form, the display density is derived from the resolution.</p>
+     * <p>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned because the display density for this form is derived from the resolution.</p>
      */
     @NameInMap("DisplayConfig")
     public String displayConfigShrink;
@@ -119,7 +121,7 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The specification of the package.</p>
+     * <p>The specification of the resource plan.</p>
      * 
      * <strong>example:</strong>
      * <p>advanced</p>
@@ -127,6 +129,12 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     @NameInMap("MobileAgentPackageSpec")
     public String mobileAgentPackageSpec;
 
+    /**
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You do not need to specify this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
     @NameInMap("PackageSpecId")
     public Long packageSpecId;
 
@@ -140,7 +148,7 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public String paidCallbackUrl;
 
     /**
-     * <p>The subscription duration of the resource. The unit is specified by PeriodUnit.</p>
+     * <p>The subscription period of the resource. The unit is specified by PeriodUnit.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -149,7 +157,7 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The unit of the subscription duration of the resource. Valid values:</p>
+     * <p>The unit of the subscription period of the resource. Valid values:</p>
      * <ul>
      * <li><strong>Month</strong>: Month.</li>
      * <li><strong>Year</strong>: Year.</li>
@@ -171,7 +179,7 @@ public class CreateMobileAgentPackageShrinkRequest extends TeaModel {
     public String promotionId;
 
     /**
-     * <p>The tag.</p>
+     * <p>The tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateMobileAgentPackageShrinkRequestTag> tag;

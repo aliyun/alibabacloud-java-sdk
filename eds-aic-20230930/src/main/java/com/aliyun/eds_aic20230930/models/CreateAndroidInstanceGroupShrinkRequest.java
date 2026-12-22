@@ -92,7 +92,7 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>false</p>
      */
     @NameInMap("EnableIpv6")
     public Boolean enableIpv6;
@@ -119,17 +119,17 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     /**
      * <p>The name of the instance group.</p>
      * <blockquote>
-     * <p>The name can be up to 30 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The name can be up to 30 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>Cloud Phone A</p>
+     * <p>CloudPhoneA</p>
      */
     @NameInMap("InstanceGroupName")
     public String instanceGroupName;
 
     /**
-     * <p>The specifications of the instance group. You can call the <a href="~~DescribeSpec~~">DescribeSpec</a> operation to query the available specifications for cloud phones.</p>
+     * <p>The instance group specifications. You can call the <a href="~~DescribeSpec~~">DescribeSpec</a> operation to query the specifications available for cloud phones.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     public String instanceGroupSpec;
 
     /**
-     * <p>The instance version. A value of basic indicates a Wuying cloud phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.</p>
+     * <p>The instance version. A value of basic indicates a Wuying Cloud Phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.</p>
      * 
      * <strong>example:</strong>
      * <p>EnterpriseAi</p>
@@ -153,13 +153,13 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>20</p>
      */
     @NameInMap("Ipv6Bandwidth")
     public Integer ipv6Bandwidth;
 
     /**
-     * <p>The key pair ID. When creating an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances, and you do not need to call the binding API operation again.</p>
+     * <p>The key pair ID. When you create an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances. You do not need to call the binding operation again.</p>
      * <blockquote>
      * <p>Binding key pairs during scale-out is not supported.</p>
      * </blockquote>
@@ -197,9 +197,9 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     /**
      * <p>The network ID.</p>
      * <ul>
-     * <li><p>To create a shared network instance: The network ID is optional. Enter the network ID of the <strong>Shared Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is triggered when the instance group is created.</p>
+     * <li><p>To create a shared network instance: The network ID is optional. Enter the network ID of the <strong>Shared Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is performed when the instance group is created.</p>
      * </li>
-     * <li><p>To create a VPC network instance: The network ID is required. Enter the network ID of the <strong>VPC Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no VPC network is available in the console, you must create a network first.</p>
+     * <li><p>To create a VPC network instance: The network ID is required. Enter the network ID of the <strong>VPC Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no VPC network is available in the console, you must create one first.</p>
      * </li>
      * </ul>
      * 
@@ -219,7 +219,7 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     public String paidCallBackUrl;
 
     /**
-     * <p>The subscription duration of the resource. The unit is specified by PeriodUnit.</p>
+     * <p>The subscription period of the resource. The unit is specified by PeriodUnit.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -228,7 +228,7 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The unit of the subscription duration.</p>
+     * <p>The unit of the subscription period.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -246,7 +246,7 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     public String policyGroupId;
 
     /**
-     * <p>The promotion activity ID.</p>
+     * <p>The promotion ID.</p>
      * 
      * <strong>example:</strong>
      * <p>50003308011****</p>
@@ -264,7 +264,7 @@ public class CreateAndroidInstanceGroupShrinkRequest extends TeaModel {
     public String saleMode;
 
     /**
-     * <p>The streaming mode of the instances in the instance group. If this parameter is not specified, the default mode is preemptive mode.</p>
+     * <p>The streaming mode of the instances in the instance group. If this parameter is not specified, the preemptive mode is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

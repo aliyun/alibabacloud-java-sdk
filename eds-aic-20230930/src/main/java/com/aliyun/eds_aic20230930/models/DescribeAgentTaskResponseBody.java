@@ -102,7 +102,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The presigned OSS download URL.</p>
+         * <p>The OSS presigned download URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/">https://bucket.oss-cn-hangzhou.aliyuncs.com/</a>...</p>
@@ -129,6 +129,15 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         public Long size;
 
         /**
+         * <p>The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CLOUD_PHONE_LOCAL</p>
+         */
+        @NameInMap("StorageType")
+        public String storageType;
+
+        /**
          * <p>The time when the artifact was uploaded, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
@@ -136,6 +145,15 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
          */
         @NameInMap("UpdatedTime")
         public String updatedTime;
+
+        /**
+         * <p>The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://demo-bucket/tasks/task-1/output.pptx</p>
+         */
+        @NameInMap("Uri")
+        public String uri;
 
         public static DescribeAgentTaskResponseBodyTasksArtifacts build(java.util.Map<String, ?> map) throws Exception {
             DescribeAgentTaskResponseBodyTasksArtifacts self = new DescribeAgentTaskResponseBodyTasksArtifacts();
@@ -174,12 +192,155 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             return this.size;
         }
 
+        public DescribeAgentTaskResponseBodyTasksArtifacts setStorageType(String storageType) {
+            this.storageType = storageType;
+            return this;
+        }
+        public String getStorageType() {
+            return this.storageType;
+        }
+
         public DescribeAgentTaskResponseBodyTasksArtifacts setUpdatedTime(String updatedTime) {
             this.updatedTime = updatedTime;
             return this;
         }
         public String getUpdatedTime() {
             return this.updatedTime;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksArtifacts setUri(String uri) {
+            this.uri = uri;
+            return this;
+        }
+        public String getUri() {
+            return this.uri;
+        }
+
+    }
+
+    public static class DescribeAgentTaskResponseBodyTasksInputFiles extends TeaModel {
+        /**
+         * <p>The name of the OSS bucket. This field is not returned for device attachments.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aic-task-input-hangzhou</p>
+         */
+        @NameInMap("Bucket")
+        public String bucket;
+
+        /**
+         * <p>The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=">https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=</a>...</p>
+         */
+        @NameInMap("DownloadUrl")
+        public String downloadUrl;
+
+        /**
+         * <p>The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-photo.png</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456/task-input/req-abc/photo.png</p>
+         */
+        @NameInMap("ObjectKey")
+        public String objectKey;
+
+        /**
+         * <p>The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OSS</p>
+         */
+        @NameInMap("SourceType")
+        public String sourceType;
+
+        /**
+         * <p>The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>platform</p>
+         */
+        @NameInMap("Type")
+        public String type;
+
+        /**
+         * <p>The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss://aic-task-input-hangzhou/1234567890123456/task-input/req-abc/photo.png</p>
+         */
+        @NameInMap("Uri")
+        public String uri;
+
+        public static DescribeAgentTaskResponseBodyTasksInputFiles build(java.util.Map<String, ?> map) throws Exception {
+            DescribeAgentTaskResponseBodyTasksInputFiles self = new DescribeAgentTaskResponseBodyTasksInputFiles();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setBucket(String bucket) {
+            this.bucket = bucket;
+            return this;
+        }
+        public String getBucket() {
+            return this.bucket;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setDownloadUrl(String downloadUrl) {
+            this.downloadUrl = downloadUrl;
+            return this;
+        }
+        public String getDownloadUrl() {
+            return this.downloadUrl;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setObjectKey(String objectKey) {
+            this.objectKey = objectKey;
+            return this;
+        }
+        public String getObjectKey() {
+            return this.objectKey;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setSourceType(String sourceType) {
+            this.sourceType = sourceType;
+            return this;
+        }
+        public String getSourceType() {
+            return this.sourceType;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+        public DescribeAgentTaskResponseBodyTasksInputFiles setUri(String uri) {
+            this.uri = uri;
+            return this;
+        }
+        public String getUri() {
+            return this.uri;
         }
 
     }
@@ -246,6 +407,21 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
          */
         @NameInMap("DigestSource")
         public String digestSource;
+
+        /**
+         * <p>The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Command execution failed</p>
+         */
+        @NameInMap("FailedReason")
+        public String failedReason;
+
+        /**
+         * <p>The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.</p>
+         */
+        @NameInMap("InputFiles")
+        public java.util.List<DescribeAgentTaskResponseBodyTasksInputFiles> inputFiles;
 
         /**
          * <p>The ID of the mobile node.</p>
@@ -371,6 +547,22 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         }
         public String getDigestSource() {
             return this.digestSource;
+        }
+
+        public DescribeAgentTaskResponseBodyTasks setFailedReason(String failedReason) {
+            this.failedReason = failedReason;
+            return this;
+        }
+        public String getFailedReason() {
+            return this.failedReason;
+        }
+
+        public DescribeAgentTaskResponseBodyTasks setInputFiles(java.util.List<DescribeAgentTaskResponseBodyTasksInputFiles> inputFiles) {
+            this.inputFiles = inputFiles;
+            return this;
+        }
+        public java.util.List<DescribeAgentTaskResponseBodyTasksInputFiles> getInputFiles() {
+            return this.inputFiles;
         }
 
         public DescribeAgentTaskResponseBodyTasks setInstanceId(String instanceId) {
