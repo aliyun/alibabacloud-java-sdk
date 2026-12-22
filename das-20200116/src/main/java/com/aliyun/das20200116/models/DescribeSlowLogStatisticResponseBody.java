@@ -20,9 +20,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
     public DescribeSlowLogStatisticResponseBodyData data;
 
     /**
-     * <p>The response message.</p>
+     * <p>The message returned for the request.</p>
      * <blockquote>
-     * <p>If the request is successful, the value <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
+     * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,8 +43,8 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
     public static class DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram extends TeaModel {
         /**
-         * <p>The average lock wait time. Unit: seconds.</p>
+         * <p>The average lock wait time in seconds.</p>
          */
         @NameInMap("AvgLockTime")
         public java.util.List<Double> avgLockTime;
@@ -175,13 +175,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public java.util.List<DescribeSlowLogStatisticResponseBodyDataDataLogsHistogramItem> item;
 
         /**
-         * <p>The lock wait time. Unit: milliseconds.</p>
+         * <p>The lock wait time in milliseconds.</p>
          */
         @NameInMap("LockTime")
         public java.util.List<Double> lockTime;
 
         /**
-         * <p>The maximum lock wait time. Unit: seconds.</p>
+         * <p>The maximum lock wait time in seconds.</p>
          */
         @NameInMap("MaxLockTime")
         public java.util.List<Double> maxLockTime;
@@ -199,7 +199,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public java.util.List<Long> maxRowsSent;
 
         /**
-         * <p>The maximum response time. Unit: milliseconds.</p>
+         * <p>The maximum response time in milliseconds.</p>
          */
         @NameInMap("MaxRt")
         public java.util.List<Double> maxRt;
@@ -207,7 +207,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         /**
          * <p>The total number of scanned rows.</p>
          * <blockquote>
-         * <p>Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
+         * <p>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
          * </blockquote>
          */
         @NameInMap("RowsExamined")
@@ -220,7 +220,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public java.util.List<Long> rowsSent;
 
         /**
-         * <p>The execution duration. Unit: seconds.</p>
+         * <p>The execution duration in seconds.</p>
          */
         @NameInMap("Rt")
         public java.util.List<Double> rt;
@@ -391,8 +391,8 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
     public static class DescribeSlowLogStatisticResponseBodyDataDataLogsSqlTag extends TeaModel {
         /**
-         * <p>The remarks.</p>
-         * <p>The value must be 1 to 300 characters in length.</p>
+         * <p>The comment.</p>
+         * <p>The comment must be 1 to 300 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>DBA archiving</p>
@@ -451,7 +451,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
     public static class DescribeSlowLogStatisticResponseBodyDataDataLogsTrend extends TeaModel {
         /**
-         * <p>The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The execution time. The time is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1723775362</p>
@@ -535,7 +535,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Double avgDocExamined;
 
         /**
-         * <p>The average number of pulled rows.</p>
+         * <p>The average number of fetched rows.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -582,7 +582,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         /**
          * <p>The average lock wait time, in milliseconds.</p>
          * <blockquote>
-         * <p>Supported only by MySQL and PostgreSQL editions.</p>
+         * <p>Supported only by MySQL and PostgreSQL instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -592,7 +592,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Double avgLockTime;
 
         /**
-         * <p>The average lock wait time. Unit: seconds.</p>
+         * <p>The average lock wait time in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0</p>
@@ -625,7 +625,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Double avgPhysicalIOReads;
 
         /**
-         * <p>The average query time. Unit: milliseconds.</p>
+         * <p>The average query time in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -859,9 +859,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Long docsExamined;
 
         /**
-         * <p>The number of rows pulled by the compute node (CN) of the PolarDB-X 2.0 database.</p>
+         * <p>The number of rows fetched by the compute node (CN) of a PolarDB-X 2.0 instance.</p>
          * <blockquote>
-         * <p>Supported only by ApsaraDB for PolarDB-X 2.0 instances.</p>
+         * <p>Supported only by ApsaraDB for PolarDB-X 2.0 database instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -871,7 +871,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Long frows;
 
         /**
-         * <p>The trend chart data. This parameter is assigned a value only when <code>doFillTrend=true</code> is explicitly passed in the filters. This parameter is not recommended.</p>
+         * <p>The trend chart data. This parameter is assigned a value only when <code>doFillTrend=true</code> is explicitly passed in the filters. We recommend that you do not use this parameter.</p>
          */
         @NameInMap("Histogram")
         public DescribeSlowLogStatisticResponseBodyDataDataLogsHistogram histogram;
@@ -919,7 +919,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String insName;
 
         /**
-         * <p>The instance role.</p>
+         * <p>The role of the instance.</p>
          * <blockquote>
          * <p>Supported only by ApsaraDB for MongoDB instances.</p>
          * </blockquote>
@@ -954,7 +954,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         /**
          * <p>The lock wait time, in milliseconds.</p>
          * <blockquote>
-         * <p>Supported only by MySQL and PostgreSQL editions.</p>
+         * <p>Supported only by MySQL and PostgreSQL instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1018,7 +1018,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Long maxDocExamined;
 
         /**
-         * <p>The maximum number of pulled rows.</p>
+         * <p>The maximum number of fetched rows.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1063,7 +1063,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Long maxLastRowsCountAffected;
 
         /**
-         * <p>The maximum lock wait time. Unit: milliseconds.</p>
+         * <p>The maximum lock wait time in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1072,7 +1072,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Double maxLockTime;
 
         /**
-         * <p>The maximum lock wait time. Unit: seconds.</p>
+         * <p>The maximum lock wait time in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0</p>
@@ -1105,7 +1105,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Long maxPhysicalIOReads;
 
         /**
-         * <p>The maximum query time. Unit: milliseconds.</p>
+         * <p>The maximum query time in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1224,7 +1224,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         /**
          * <p>The node type.</p>
          * <blockquote>
-         * <p>Databases that support this field: ApsaraDB for MongoDB and Tair (Redis OSS-compatible).</p>
+         * <p>This field is currently supported by ApsaraDB for MongoDB and Tair (Redis OSS-compatible) instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1345,9 +1345,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Long returnNum;
 
         /**
-         * <p>The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.</p>
+         * <p>The total number of rows updated or returned by the compute node of a PolarDB-X 2.0 database instance.</p>
          * <blockquote>
-         * <p>Supported only by ApsaraDB for PolarDB-X 2.0 instances.</p>
+         * <p>Supported only by ApsaraDB for PolarDB-X 2.0 database instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1371,7 +1371,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         /**
          * <p>The total number of scanned rows.</p>
          * <blockquote>
-         * <p>Databases that support this field: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
+         * <p>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1408,7 +1408,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String SQLText;
 
         /**
-         * <p>The scheme, such as HTTP or HTTPS.</p>
+         * <p>The protocol, such as HTTP or HTTPS.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -1417,9 +1417,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String scheme;
 
         /**
-         * <p>The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.</p>
+         * <p>The number of requests sent from the compute node (CN) to the data node (DN) in a PolarDB-X 2.0 instance.</p>
          * <blockquote>
-         * <p>Supported only by ApsaraDB for PolarDB-X 2.0 instances.</p>
+         * <p>Supported only by ApsaraDB for PolarDB-X 2.0 database instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1471,7 +1471,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String tableName;
 
         /**
-         * <p>The thread ID. This field is available only for PolarDB for MySQL.</p>
+         * <p>The thread ID. This parameter is available only for PolarDB for MySQL.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1480,7 +1480,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String threadId;
 
         /**
-         * <p>The execution time. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The execution time. The time is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1708568930</p>
@@ -2347,9 +2347,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String dbInstanceName;
 
         /**
-         * <p>The end time of the query task. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The end time of the query task. The time is a UNIX timestamp in milliseconds.</p>
          * <blockquote>
-         * <p>The end time of the query task must be later than the start time of the query task.</p>
+         * <p>The end time of the query task must be later than the start time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2374,7 +2374,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public java.util.List<DescribeSlowLogStatisticResponseBodyDataDataLogs> logs;
 
         /**
-         * <p>The maximum number of records per page for the paged query. Valid values: 5 to 100.</p>
+         * <p>The maximum number of records per page for the paging query. Valid values: 5 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -2384,7 +2384,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
         /**
          * <p>The node ID.</p>
-         * <p>For ApsaraDB for MongoDB instances, you can specify a node for storage analysis by using this parameter. You can call the <a href="https://help.aliyun.com/document_detail/123802.html">DescribeRoleZoneInfo</a> operation to query the details of each node in an ApsaraDB for MongoDB instance.</p>
+         * <p>For an ApsaraDB for MongoDB instance, you can specify a node for storage analysis by using this parameter. You can call the <a href="https://help.aliyun.com/document_detail/123802.html">DescribeRoleZoneInfo</a> operation to query the details of each node in the ApsaraDB for MongoDB instance.</p>
          * <ul>
          * <li>If you specify the <strong>InsName</strong> (node ID) of the destination node, such as <code>d-bp1872fa24d5****</code>, the operation analyzes the corresponding hidden node.</li>
          * <li>If you specify the <code>InsName#RoleId</code> of the destination node, such as <code>d-bp1872fa24d5****#299****5</code>, the operation analyzes the specified node.</li>
@@ -2400,7 +2400,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String nodeId;
 
         /**
-         * <p>The page number for the paged query. Pages start from 1. Default value: 1.</p>
+         * <p>The page number for the paging query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2409,7 +2409,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public Integer pageNumbers;
 
         /**
-         * <p>The start time. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
+         * <p>The start time. The time is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-10-08T02:01:00Z</p>
@@ -2570,9 +2570,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
          * <ul>
          * <li><p><strong>RUNNING</strong>: The task is running.</p>
          * </li>
-         * <li><p><strong>SUCCESS</strong>: The task was successful.</p>
+         * <li><p><strong>SUCCESS</strong>: The task is successful.</p>
          * </li>
-         * <li><p><strong>FAIL</strong>: The task failed.</p>
+         * <li><p><strong>FAIL</strong>: The task fails.</p>
          * </li>
          * </ul>
          * 

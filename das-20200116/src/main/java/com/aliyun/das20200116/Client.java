@@ -2888,12 +2888,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-     * Before you invoke this operation, ensure that the following prerequisites are met:</p>
+     * This operation has the following prerequisites:</p>
      * <ul>
-     * <li>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</li>
-     * <li>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</li>
+     * <li>The intelligent Alibaba Cloud Managed Services is enabled for the instance.</li>
+     * <li>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</li>
      * <li>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-     * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</li>
+     * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2970,12 +2970,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of Database Autonomy Service (DAS).</em>*
-     * Before you invoke this operation, ensure that the following prerequisites are met:</p>
+     * This operation has the following prerequisites:</p>
      * <ul>
-     * <li>Intelligent Alibaba Cloud Managed Services are enabled for the instance.</li>
-     * <li>If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</li>
+     * <li>The intelligent Alibaba Cloud Managed Services is enabled for the instance.</li>
+     * <li>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</li>
      * <li>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
-     * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.</li>
+     * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8411,7 +8411,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</p>
+     * <p>Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&amp;A and performance diagnostics.</p>
      * 
      * @param request GetYaoChiAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8428,8 +8428,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ImageKeys", request.imageKeys);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.lastEventId)) {
+            query.put("LastEventId", request.lastEventId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.messages)) {
+            query.put("Messages", request.messages);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.protocol)) {
+            query.put("Protocol", request.protocol);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.query)) {
             query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resume)) {
+            query.put("Resume", request.resume);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
@@ -8459,7 +8475,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</p>
+     * <p>Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&amp;A and performance diagnostics.</p>
      * 
      * @param request GetYaoChiAgentRequest
      * @return GetYaoChiAgentResponse

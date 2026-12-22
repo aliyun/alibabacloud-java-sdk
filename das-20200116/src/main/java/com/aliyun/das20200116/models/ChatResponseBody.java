@@ -50,6 +50,13 @@ public class ChatResponseBody extends TeaModel {
     public String delta;
 
     /**
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
+    @NameInMap("Id")
+    public Long id;
+
+    /**
      * <p>The step type for STEP_STARTED, such as task.</p>
      * 
      * <strong>example:</strong>
@@ -272,6 +279,14 @@ public class ChatResponseBody extends TeaModel {
     }
     public String getDelta() {
         return this.delta;
+    }
+
+    public ChatResponseBody setId(Long id) {
+        this.id = id;
+        return this;
+    }
+    public Long getId() {
+        return this.id;
     }
 
     public ChatResponseBody setKind(String kind) {
