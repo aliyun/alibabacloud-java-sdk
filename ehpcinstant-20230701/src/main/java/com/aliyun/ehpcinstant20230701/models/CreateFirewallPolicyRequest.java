@@ -14,13 +14,13 @@ public class CreateFirewallPolicyRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The array of firewall rules.</p>
+     * <p>The firewall rules.</p>
      */
     @NameInMap("FirewallRules")
     public java.util.List<CreateFirewallPolicyRequestFirewallRules> firewallRules;
 
     /**
-     * <p>The firewall Policy Name.</p>
+     * <p>The firewall policy name.</p>
      * 
      * <strong>example:</strong>
      * <p>firewall1</p>
@@ -68,7 +68,7 @@ public class CreateFirewallPolicyRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The network layer or transport layer protocol.</p>
+         * <p>The network or transport layer protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>TCP</p>

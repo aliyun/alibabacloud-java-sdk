@@ -23,7 +23,7 @@ public class DescribeSchedulingPolicyResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The scheduling policy name.</p>
+     * <p>The name of the scheduling policy.</p>
      * 
      * <strong>example:</strong>
      * <p>policy1</p>

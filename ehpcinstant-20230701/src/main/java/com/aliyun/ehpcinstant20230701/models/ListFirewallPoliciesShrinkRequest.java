@@ -20,7 +20,7 @@ public class ListFirewallPoliciesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The number of entries to return on each page for a paging query. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>

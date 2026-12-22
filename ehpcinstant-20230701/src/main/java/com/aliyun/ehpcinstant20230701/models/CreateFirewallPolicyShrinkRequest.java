@@ -14,13 +14,13 @@ public class CreateFirewallPolicyShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The array of firewall rules.</p>
+     * <p>The firewall rules.</p>
      */
     @NameInMap("FirewallRules")
     public String firewallRulesShrink;
 
     /**
-     * <p>The firewall Policy Name.</p>
+     * <p>The firewall policy name.</p>
      * 
      * <strong>example:</strong>
      * <p>firewall1</p>

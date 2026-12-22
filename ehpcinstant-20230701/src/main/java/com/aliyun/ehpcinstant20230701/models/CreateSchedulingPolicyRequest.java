@@ -23,7 +23,7 @@ public class CreateSchedulingPolicyRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The timeout period for job queuing, in minutes.</p>
+     * <p>The job queue timeout period, in minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

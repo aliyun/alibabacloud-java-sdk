@@ -2178,7 +2178,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries scheduling policies.</p>
+     * <p>Queries a list of scheduling policies.</p>
      * 
      * @param request ListSchedulingPoliciesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2214,7 +2214,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries scheduling policies.</p>
+     * <p>Queries a list of scheduling policies.</p>
      * 
      * @param request ListSchedulingPoliciesRequest
      * @return ListSchedulingPoliciesResponse
@@ -2286,7 +2286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of network connections.</p>
+     * <p>Queries a list of network connections.</p>
      * 
      * @param tmpReq ListVpcConnectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2332,7 +2332,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of network connections.</p>
+     * <p>Queries a list of network connections.</p>
      * 
      * @param request ListVpcConnectionsRequest
      * @return ListVpcConnectionsResponse

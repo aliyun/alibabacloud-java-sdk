@@ -1035,6 +1035,12 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyJobInfoTasksTaskSpec extends TeaModel {
         /**
+         * <p>The list of dataset IDs.</p>
+         */
+        @NameInMap("DatasetIds")
+        public java.util.List<String> datasetIds;
+
+        /**
          * <p>The resource information.</p>
          */
         @NameInMap("Resource")
@@ -1061,6 +1067,14 @@ public class GetJobResponseBody extends TeaModel {
         public static GetJobResponseBodyJobInfoTasksTaskSpec build(java.util.Map<String, ?> map) throws Exception {
             GetJobResponseBodyJobInfoTasksTaskSpec self = new GetJobResponseBodyJobInfoTasksTaskSpec();
             return TeaModel.build(map, self);
+        }
+
+        public GetJobResponseBodyJobInfoTasksTaskSpec setDatasetIds(java.util.List<String> datasetIds) {
+            this.datasetIds = datasetIds;
+            return this;
+        }
+        public java.util.List<String> getDatasetIds() {
+            return this.datasetIds;
         }
 
         public GetJobResponseBodyJobInfoTasksTaskSpec setResource(GetJobResponseBodyJobInfoTasksTaskSpecResource resource) {

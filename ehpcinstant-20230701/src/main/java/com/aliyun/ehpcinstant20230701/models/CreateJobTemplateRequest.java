@@ -1082,6 +1082,12 @@ public class CreateJobTemplateRequest extends TeaModel {
 
     public static class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec extends TeaModel {
         /**
+         * <p>The list of dataset IDs.</p>
+         */
+        @NameInMap("DatasetIds")
+        public java.util.List<String> datasetIds;
+
+        /**
          * <p>The resource information of the runtime environment.</p>
          */
         @NameInMap("Resource")
@@ -1108,6 +1114,14 @@ public class CreateJobTemplateRequest extends TeaModel {
         public static CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec build(java.util.Map<String, ?> map) throws Exception {
             CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec self = new CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec();
             return TeaModel.build(map, self);
+        }
+
+        public CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec setDatasetIds(java.util.List<String> datasetIds) {
+            this.datasetIds = datasetIds;
+            return this;
+        }
+        public java.util.List<String> getDatasetIds() {
+            return this.datasetIds;
         }
 
         public CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec setResource(CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource resource) {
