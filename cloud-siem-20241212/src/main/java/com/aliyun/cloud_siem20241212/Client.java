@@ -3556,6 +3556,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the global configuration values of the current account by configuration item name.</p>
+     * 
+     * @param request GetGlobalConfigRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetGlobalConfigResponse
+     */
+    public GetGlobalConfigResponse getGlobalConfigWithOptions(GetGlobalConfigRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.globalConfigName)) {
+            body.put("GlobalConfigName", request.globalConfigName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetGlobalConfig"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetGlobalConfigResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the global configuration values of the current account by configuration item name.</p>
+     * 
+     * @param request GetGlobalConfigRequest
+     * @return GetGlobalConfigResponse
+     */
+    public GetGlobalConfigResponse getGlobalConfig(GetGlobalConfigRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getGlobalConfigWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
@@ -3960,6 +4022,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetNormalizationSchemaResponse getNormalizationSchema(GetNormalizationSchemaRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getNormalizationSchemaWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.</p>
+     * 
+     * @param request GetRemoteConfigRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetRemoteConfigResponse
+     */
+    public GetRemoteConfigResponse getRemoteConfigWithOptions(GetRemoteConfigRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remoteConfigParameter)) {
+            body.put("RemoteConfigParameter", request.remoteConfigParameter);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remoteConfigType)) {
+            body.put("RemoteConfigType", request.remoteConfigType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetRemoteConfig"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetRemoteConfigResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.</p>
+     * 
+     * @param request GetRemoteConfigRequest
+     * @return GetRemoteConfigResponse
+     */
+    public GetRemoteConfigResponse getRemoteConfig(GetRemoteConfigRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getRemoteConfigWithOptions(request, runtime);
     }
 
     /**
@@ -5290,6 +5418,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListDetectionRulesResponse listDetectionRules(ListDetectionRulesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listDetectionRulesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.</p>
+     * 
+     * @param request ListIncidentInvestigationsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListIncidentInvestigationsResponse
+     */
+    public ListIncidentInvestigationsResponse listIncidentInvestigationsWithOptions(ListIncidentInvestigationsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.incidentUuid)) {
+            body.put("IncidentUuid", request.incidentUuid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            body.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            body.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListIncidentInvestigations"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListIncidentInvestigationsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.</p>
+     * 
+     * @param request ListIncidentInvestigationsRequest
+     * @return ListIncidentInvestigationsResponse
+     */
+    public ListIncidentInvestigationsResponse listIncidentInvestigations(ListIncidentInvestigationsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listIncidentInvestigationsWithOptions(request, runtime);
     }
 
     /**
@@ -8570,6 +8776,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the global configuration of the current account by configuration item name.</p>
+     * 
+     * @param request UpdateGlobalConfigRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateGlobalConfigResponse
+     */
+    public UpdateGlobalConfigResponse updateGlobalConfigWithOptions(UpdateGlobalConfigRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.globalConfigName)) {
+            body.put("GlobalConfigName", request.globalConfigName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.globalConfigValue)) {
+            body.put("GlobalConfigValue", request.globalConfigValue);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateGlobalConfig"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateGlobalConfigResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the global configuration of the current account by configuration item name.</p>
+     * 
+     * @param request UpdateGlobalConfigRequest
+     * @return UpdateGlobalConfigResponse
+     */
+    public UpdateGlobalConfigResponse updateGlobalConfig(UpdateGlobalConfigRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateGlobalConfigWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>The JsonConfig request parameter contains complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
@@ -8944,6 +9216,94 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateResponseRuleResponse updateResponseRule(UpdateResponseRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateResponseRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the custom tags and remarks for a specified alert, incident, or entity.</p>
+     * 
+     * @param tmpReq UpdateTagsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateTagsResponse
+     */
+    public UpdateTagsResponse updateTagsWithOptions(UpdateTagsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateTagsShrinkRequest request = new UpdateTagsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tags)) {
+            request.tagsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tags, "Tags", "simple");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
+            body.put("Remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleType)) {
+            body.put("RoleType", request.roleType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagsShrink)) {
+            body.put("Tags", request.tagsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetRelation)) {
+            body.put("TargetRelation", request.targetRelation);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetType)) {
+            body.put("TargetType", request.targetType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetUuid)) {
+            body.put("TargetUuid", request.targetUuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateTags"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateTagsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the custom tags and remarks for a specified alert, incident, or entity.</p>
+     * 
+     * @param request UpdateTagsRequest
+     * @return UpdateTagsResponse
+     */
+    public UpdateTagsResponse updateTags(UpdateTagsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateTagsWithOptions(request, runtime);
     }
 
     /**
