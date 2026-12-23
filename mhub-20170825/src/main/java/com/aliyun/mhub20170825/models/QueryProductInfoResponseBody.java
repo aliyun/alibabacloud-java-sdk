@@ -4,10 +4,15 @@ package com.aliyun.mhub20170825.models;
 import com.aliyun.tea.*;
 
 public class QueryProductInfoResponseBody extends TeaModel {
+    /**
+     * <p>The details of the project.</p>
+     */
     @NameInMap("ProductInfo")
     public QueryProductInfoResponseBodyProductInfo productInfo;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */
@@ -37,6 +42,8 @@ public class QueryProductInfoResponseBody extends TeaModel {
 
     public static class QueryProductInfoResponseBodyProductInfo extends TeaModel {
         /**
+         * <p>The time when the application was created, in UTC format.</p>
+         * 
          * <strong>example:</strong>
          * <p>2022-12-02T09:50:01Z</p>
          */
@@ -44,6 +51,8 @@ public class QueryProductInfoResponseBody extends TeaModel {
         public String createTime;
 
         /**
+         * <p>The brief description of the project.</p>
+         * 
          * <strong>example:</strong>
          * <p>endpoint for ecs: kangaroo-xuanji-cn-hangzhou-ecs-console-mirror-0(i-bp1fs84ua5zw4aljdlh1)</p>
          */
@@ -51,20 +60,50 @@ public class QueryProductInfoResponseBody extends TeaModel {
         public String description;
 
         /**
+         * <p>The Base64 string of the icon image.</p>
+         * 
          * <strong>example:</strong>
-         * <p>icon图片base64字符串</p>
+         * <p>Base64 string of the icon image</p>
          */
         @NameInMap("EncodedIcon")
         public String encodedIcon;
 
         /**
+         * <p>The name of the icon image.</p>
+         * 
          * <strong>example:</strong>
-         * <p>icon图片名称</p>
+         * <p>Icon name</p>
          */
         @NameInMap("IconName")
         public String iconName;
 
         /**
+         * <p>The industry ID. Valid values:
+         *      * 0: Social Networking
+         *      * 1: Photo and Video
+         *      * 2: Productivity
+         *      * 3: Lifestyle
+         *      * 4: Food and Drink
+         *      * 5: Utilities
+         *      * 6: Entertainment
+         *      * 7: Games
+         *      * 8: Kids
+         *      * 9: Education
+         *      * 10: Newsstand
+         *      * 11: Health and Fitness
+         *      * 12: Travel
+         *      * 13: Music
+         *      * 14: Sports
+         *      * 15: Business
+         *      * 16: News
+         *      * 17: Finance
+         *      * 18: Reference
+         *      * 19: Navigation
+         *      * 20: Medical
+         *      * 21: Books
+         *      * 22: Weather
+         *      * 23: AIoT</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -72,13 +111,17 @@ public class QueryProductInfoResponseBody extends TeaModel {
         public Integer industryId;
 
         /**
+         * <p>The name of the project.</p>
+         * 
          * <strong>example:</strong>
-         * <p>我的项目</p>
+         * <p>My Project</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
+         * <p>The platforms of the applications in the project, including Android and iOS.</p>
+         * 
          * <strong>example:</strong>
          * <p>linux/amd64</p>
          */
@@ -86,6 +129,8 @@ public class QueryProductInfoResponseBody extends TeaModel {
         public String platforms;
 
         /**
+         * <p>The ID of the project.</p>
+         * 
          * <strong>example:</strong>
          * <p>3910360</p>
          */
@@ -93,6 +138,11 @@ public class QueryProductInfoResponseBody extends TeaModel {
         public Integer productId;
 
         /**
+         * <p>Indicates whether the project is read-only.</p>
+         * <blockquote>
+         * <p>This field is used in specific scenarios and can be ignored if not needed.</p>
+         * </blockquote>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */

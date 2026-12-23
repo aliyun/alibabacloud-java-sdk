@@ -5,25 +5,57 @@ import com.aliyun.tea.*;
 
 public class ListProductsRequest extends TeaModel {
     /**
+     * <p>The current page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("Offset")
     public Integer offset;
 
+    /**
+     * <p>The page number to query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNum")
     public Integer pageNum;
 
+    /**
+     * <p>The number of items to return on each page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The keyword used to perform a fuzzy search by project name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>My Project</p>
+     */
     @NameInMap("ProductName")
     public String productName;
 
+    /**
+     * <p>The search keyword for project names, used to perform a fuzzy search on the project list.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>demo_project</p>
+     */
     @NameInMap("SearchKeyWord")
     public String searchKeyWord;
 
     /**
+     * <p>Specifies whether to enable simplified query.</p>
+     * <ul>
+     * <li>true: Simplified query is enabled. The encodedIcon and Platforms fields are not returned.</li>
+     * <li>false: Simplified query is disabled. All fields are returned.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -31,6 +63,11 @@ public class ListProductsRequest extends TeaModel {
     public Boolean simple;
 
     /**
+     * <ul>
+     * <li>The number of items to display on each page.</li>
+     * <li>Valid values: 1 to 100.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */

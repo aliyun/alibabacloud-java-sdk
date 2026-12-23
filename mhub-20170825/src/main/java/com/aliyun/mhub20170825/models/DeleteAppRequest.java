@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAppRequest extends TeaModel {
     /**
+     * <p>The AppKey of the application. This parameter uniquely identifies an application in API requests.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

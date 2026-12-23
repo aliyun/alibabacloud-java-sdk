@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeDashboardRequest extends TeaModel {
     /**
+     * <p>The AppKey of the application, which uniquely identifies the application.</p>
+     * 
      * <strong>example:</strong>
      * <p>29201799</p>
      */
@@ -12,6 +14,14 @@ public class DescribeDashboardRequest extends TeaModel {
     public String appKey;
 
     /**
+     * <p>The application type. Valid values:</p>
+     * <ul>
+     * <li>1: iOS.</li>
+     * <li>2: Android.</li>
+     * <li>8: Mobi web client.</li>
+     * <li>9: Mobi mobile client.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -19,6 +29,8 @@ public class DescribeDashboardRequest extends TeaModel {
     public Integer appType;
 
     /**
+     * <p>The application version. Default value: the latest version.</p>
+     * 
      * <strong>example:</strong>
      * <p>4.8</p>
      */
@@ -26,6 +38,8 @@ public class DescribeDashboardRequest extends TeaModel {
     public String appVersion;
 
     /**
+     * <p>The end time of the query. The value is a UNIX timestamp accurate to milliseconds.</p>
+     * 
      * <strong>example:</strong>
      * <p>1681985390256</p>
      */
@@ -33,13 +47,17 @@ public class DescribeDashboardRequest extends TeaModel {
     public Long endTime;
 
     /**
+     * <p>An unused field.</p>
+     * 
      * <strong>example:</strong>
-     * <p>4.8</p>
+     * <p>deprecated</p>
      */
     @NameInMap("Keyword")
     public String keyword;
 
     /**
+     * <p>The sub-query action. This parameter takes effect only when ServiceName is set to apm. Valid sub-queries: query application versions, query performance monitoring overview, and query crash overview.</p>
+     * 
      * <strong>example:</strong>
      * <p>queryAppVersions</p>
      */
@@ -47,6 +65,8 @@ public class DescribeDashboardRequest extends TeaModel {
     public String proxyAction;
 
     /**
+     * <p>The product name.</p>
+     * 
      * <strong>example:</strong>
      * <p>mqc</p>
      */
@@ -54,6 +74,8 @@ public class DescribeDashboardRequest extends TeaModel {
     public String serviceName;
 
     /**
+     * <p>The start time of the query. The value is a UNIX timestamp accurate to milliseconds.</p>
+     * 
      * <strong>example:</strong>
      * <p>1681369984564</p>
      */

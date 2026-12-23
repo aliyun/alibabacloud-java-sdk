@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteProductResponseBody extends TeaModel {
     /**
+     * <p>The error code returned when the deletion fails.</p>
+     * 
      * <strong>example:</strong>
      * <p>PRODUCT_NOT_ALONE</p>
      */
@@ -12,6 +14,8 @@ public class DeleteProductResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */

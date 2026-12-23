@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ModifyAppResponseBody extends TeaModel {
     /**
+     * <p>The unique ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */

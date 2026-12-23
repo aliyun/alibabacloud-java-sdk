@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Mhub";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("mhub", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -27,6 +30,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a new application in a specified workspace.</p>
+     * 
      * @param request CreateAppRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateAppResponse
@@ -36,6 +42,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.bundleId)) {
             query.put("BundleId", request.bundleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.complianceConfirmed)) {
+            query.put("ComplianceConfirmed", request.complianceConfirmed);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataRegion)) {
+            query.put("DataRegion", request.dataRegion);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.encodedIcon)) {
@@ -80,6 +94,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a new application in a specified workspace.</p>
+     * 
      * @param request CreateAppRequest
      * @return CreateAppResponse
      */
@@ -89,6 +106,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a workspace. A workspace is a group of applications used to manage a set of related applications.</p>
+     * 
      * @param request CreateProductRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateProductResponse
@@ -122,6 +142,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a workspace. A workspace is a group of applications used to manage a set of related applications.</p>
+     * 
      * @param request CreateProductRequest
      * @return CreateProductResponse
      */
@@ -131,6 +154,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.</p>
+     * 
      * @param request DeleteAppRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteAppResponse
@@ -160,6 +186,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.</p>
+     * 
      * @param request DeleteAppRequest
      * @return DeleteAppResponse
      */
@@ -169,6 +198,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h1>Before you begin</h1>
+     * <p>Delete all applications in the workspace to ensure that the workspace is empty.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a workspace.</p>
+     * 
      * @param request DeleteProductRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteProductResponse
@@ -198,6 +234,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h1>Before you begin</h1>
+     * <p>Delete all applications in the workspace to ensure that the workspace is empty.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a workspace.</p>
+     * 
      * @param request DeleteProductRequest
      * @return DeleteProductResponse
      */
@@ -208,7 +251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取emas dashboard</p>
+     * <p>Retrieves the dashboard information of an application across various services.</p>
      * 
      * @param request DescribeDashboardRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -268,7 +311,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取emas dashboard</p>
+     * <p>Retrieves the dashboard information of an application across various services.</p>
      * 
      * @param request DescribeDashboardRequest
      * @return DescribeDashboardResponse
@@ -280,7 +323,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>展示用户应用列表</p>
+     * <p>Queries the applications in a specified workspace.</p>
      * 
      * @param request ListAppsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -324,7 +367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>展示用户应用列表</p>
+     * <p>Queries the applications in a specified workspace.</p>
      * 
      * @param request ListAppsRequest
      * @return ListAppsResponse
@@ -336,7 +379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页获取产品(在基座中表达为项目)列表</p>
+     * <p>Queries a list of workspaces.</p>
      * 
      * @param request ListProductsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -392,7 +435,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页获取产品(在基座中表达为项目)列表</p>
+     * <p>Queries a list of workspaces.</p>
      * 
      * @param request ListProductsRequest
      * @return ListProductsResponse
@@ -403,6 +446,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the application information.</p>
+     * 
      * @param request ModifyAppRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyAppResponse
@@ -452,6 +498,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the application information.</p>
+     * 
      * @param request ModifyAppRequest
      * @return ModifyAppResponse
      */
@@ -461,6 +510,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the basic information of a workspace.</p>
+     * 
      * @param request ModifyProductRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyProductResponse
@@ -498,6 +550,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the basic information of a workspace.</p>
+     * 
      * @param request ModifyProductRequest
      * @return ModifyProductResponse
      */
@@ -507,6 +562,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Activates EMAS. You can use the product only after the service is activated.</p>
+     * 
      * @param request OpenEmasServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return OpenEmasServiceResponse
@@ -536,6 +597,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Activates EMAS. You can use the product only after the service is activated.</p>
+     * 
      * @param request OpenEmasServiceRequest
      * @return OpenEmasServiceResponse
      */
@@ -545,6 +612,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the details of an application.</p>
+     * 
      * @param request QueryAppInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryAppInfoResponse
@@ -574,6 +644,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the details of an application.</p>
+     * 
      * @param request QueryAppInfoRequest
      * @return QueryAppInfoResponse
      */
@@ -584,7 +657,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询应用对应的安全字段</p>
+     * <p>Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.</p>
      * 
      * @param request QueryAppSecurityInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -616,7 +689,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询应用对应的安全字段</p>
+     * <p>Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.</p>
      * 
      * @param request QueryAppSecurityInfoRequest
      * @return QueryAppSecurityInfoResponse
@@ -628,7 +701,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询基座的Product信息</p>
+     * <p>Queries the details of a workspace.</p>
      * 
      * @param request QueryProductInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -660,7 +733,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询基座的Product信息</p>
+     * <p>Queries the details of a workspace.</p>
      * 
      * @param request QueryProductInfoRequest
      * @return QueryProductInfoResponse

@@ -8,6 +8,8 @@ public class ListAppsResponseBody extends TeaModel {
     public ListAppsResponseBodyAppInfos appInfos;
 
     /**
+     * <p>The unique identifier of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */
@@ -15,6 +17,8 @@ public class ListAppsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The total number of applications.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -22,6 +26,14 @@ public class ListAppsResponseBody extends TeaModel {
     public Integer total;
 
     /**
+     * <p>The current account status. Valid values:</p>
+     * <ul>
+     * <li>enabled: Activated.</li>
+     * <li>disabled: Disabled.</li>
+     * <li>inDebt: Suspended for 24 hours or less.</li>
+     * <li>inDebt24h: Suspended for more than 24 hours.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>enabled</p>
      */
@@ -86,6 +98,13 @@ public class ListAppsResponseBody extends TeaModel {
          */
         @NameInMap("BundleId")
         public String bundleId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>cn</p>
+         */
+        @NameInMap("DataRegion")
+        public String dataRegion;
 
         /**
          * <strong>example:</strong>
@@ -156,6 +175,14 @@ public class ListAppsResponseBody extends TeaModel {
         }
         public String getBundleId() {
             return this.bundleId;
+        }
+
+        public ListAppsResponseBodyAppInfosAppInfo setDataRegion(String dataRegion) {
+            this.dataRegion = dataRegion;
+            return this;
+        }
+        public String getDataRegion() {
+            return this.dataRegion;
         }
 
         public ListAppsResponseBodyAppInfosAppInfo setEncodedIcon(String encodedIcon) {

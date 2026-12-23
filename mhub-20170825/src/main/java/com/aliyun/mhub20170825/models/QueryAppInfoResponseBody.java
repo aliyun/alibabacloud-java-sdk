@@ -4,10 +4,15 @@ package com.aliyun.mhub20170825.models;
 import com.aliyun.tea.*;
 
 public class QueryAppInfoResponseBody extends TeaModel {
+    /**
+     * <p>The basic information about the application.</p>
+     */
     @NameInMap("AppInfo")
     public QueryAppInfoResponseBodyAppInfo appInfo;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */
@@ -37,16 +42,26 @@ public class QueryAppInfoResponseBody extends TeaModel {
 
     public static class QueryAppInfoResponseBodyAppInfo extends TeaModel {
         /**
+         * <p>The AppKey that uniquely identifies the application.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */
         @NameInMap("AppKey")
         public String appKey;
 
+        /**
+         * <p>The name of the application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>My application</p>
+         */
         @NameInMap("AppName")
         public String appName;
 
         /**
+         * <p>The bundle ID of the iOS application.</p>
+         * 
          * <strong>example:</strong>
          * <p>com.test.ios</p>
          */
@@ -54,6 +69,8 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public String bundleId;
 
         /**
+         * <p>Indicates whether the developer push certificate in the push configuration is available.</p>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
@@ -61,6 +78,8 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public Boolean certDevelopAvail;
 
         /**
+         * <p>The expiration time of the push developer certificate, in UTC format.</p>
+         * 
          * <strong>example:</strong>
          * <p>2020-12-16T06:25:52Z</p>
          */
@@ -68,6 +87,8 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public String certDevelopExpiration;
 
         /**
+         * <p>Indicates whether the production push certificate in the push configuration is available.</p>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
@@ -75,6 +96,8 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public Boolean certProductAvail;
 
         /**
+         * <p>The expiration time of the push production certificate, in UTC format.</p>
+         * 
          * <strong>example:</strong>
          * <p>2020-12-16T06:25:52Z</p>
          */
@@ -82,16 +105,59 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public String certProductExpiration;
 
         /**
+         * <p>The time when the application was created, in UTC format.</p>
+         * 
          * <strong>example:</strong>
          * <p>2020-12-16T06:25:52Z</p>
          */
         @NameInMap("CreateTime")
         public String createTime;
 
+        /**
+         * <strong>example:</strong>
+         * <p>cn</p>
+         */
+        @NameInMap("DataRegion")
+        public String dataRegion;
+
+        /**
+         * <p>The Base64-encoded string of the icon image.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Base64-encoded string of the icon image</p>
+         */
         @NameInMap("EncodedIcon")
         public String encodedIcon;
 
         /**
+         * <p>The industry ID. Valid values:</p>
+         * <ul>
+         * <li>0: Social.</li>
+         * <li>1: Photo and Video.</li>
+         * <li>2: Productivity.</li>
+         * <li>3: Lifestyle.</li>
+         * <li>4: Food and Drink.</li>
+         * <li>5: Utilities.</li>
+         * <li>6: Entertainment.</li>
+         * <li>7: Games.</li>
+         * <li>8: Kids.</li>
+         * <li>9: Education.</li>
+         * <li>10: Newspapers and Magazines.</li>
+         * <li>11: Health and Fitness.</li>
+         * <li>12: Travel.</li>
+         * <li>13: Music.</li>
+         * <li>14: Sports.</li>
+         * <li>15: Business.</li>
+         * <li>16: News.</li>
+         * <li>17: Finance.</li>
+         * <li>18: Reference.</li>
+         * <li>19: Navigation.</li>
+         * <li>20: Medical.</li>
+         * <li>21: Books.</li>
+         * <li>22: Weather.</li>
+         * <li>23: Smart IoT.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -99,6 +165,8 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public Integer industryId;
 
         /**
+         * <p>The package name of the Android application.</p>
+         * 
          * <strong>example:</strong>
          * <p>com.test.android</p>
          */
@@ -106,6 +174,8 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public String packageName;
 
         /**
+         * <p>The ID of the workspace to which the application belongs.</p>
+         * 
          * <strong>example:</strong>
          * <p>1234</p>
          */
@@ -113,6 +183,11 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public Long productId;
 
         /**
+         * <p>Indicates whether the application is in a read-only state.</p>
+         * <blockquote>
+         * <p>This field is used in specific scenarios and can be ignored if not needed.</p>
+         * </blockquote>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
@@ -120,6 +195,13 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public Boolean readonly;
 
         /**
+         * <p>The status of the application. Valid values:</p>
+         * <ul>
+         * <li>0: Normal.</li>
+         * <li>-1: Soft deleted.</li>
+         * <li>-2: Permanently deleted.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>0</p>
          */
@@ -127,6 +209,14 @@ public class QueryAppInfoResponseBody extends TeaModel {
         public Integer status;
 
         /**
+         * <p>The type of the application. Valid values:</p>
+         * <ul>
+         * <li>1: iOS.</li>
+         * <li>2: Android.</li>
+         * <li>8: Mobi web.</li>
+         * <li>9: Mobi mobile.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -200,6 +290,14 @@ public class QueryAppInfoResponseBody extends TeaModel {
         }
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        public QueryAppInfoResponseBodyAppInfo setDataRegion(String dataRegion) {
+            this.dataRegion = dataRegion;
+            return this;
+        }
+        public String getDataRegion() {
+            return this.dataRegion;
         }
 
         public QueryAppInfoResponseBodyAppInfo setEncodedIcon(String encodedIcon) {

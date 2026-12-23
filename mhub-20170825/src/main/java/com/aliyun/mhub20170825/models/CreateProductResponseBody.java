@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateProductResponseBody extends TeaModel {
     /**
+     * <p>The ID of the project, which uniquely identifies the project.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456</p>
      */
@@ -12,6 +14,8 @@ public class CreateProductResponseBody extends TeaModel {
     public Long productId;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */

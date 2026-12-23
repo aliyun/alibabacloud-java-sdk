@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class OpenEmasServiceResponseBody extends TeaModel {
     /**
+     * <p>The order ID for the service activation.</p>
+     * 
      * <strong>example:</strong>
      * <p>20671870151****</p>
      */
@@ -12,6 +14,8 @@ public class OpenEmasServiceResponseBody extends TeaModel {
     public String orderId;
 
     /**
+     * <p>The ID of the activation request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */

@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListAppsRequest extends TeaModel {
     /**
+     * <p>The application type. Valid values:</p>
+     * <pre><code>1: iOS.
+     * 2: Android.
+     * 8: Mobi web.
+     * 9: Mobi mobile.
+     * </code></pre>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -12,6 +19,8 @@ public class ListAppsRequest extends TeaModel {
     public Integer osType;
 
     /**
+     * <p>The page number. Default value: 1.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -19,6 +28,11 @@ public class ListAppsRequest extends TeaModel {
     public String page;
 
     /**
+     * <ul>
+     * <li>The number of applications per page. Default value: 20.</li>
+     * <li>Valid values: 1 to 100.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -26,6 +40,7 @@ public class ListAppsRequest extends TeaModel {
     public String pageSize;
 
     /**
+     * <p>The workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

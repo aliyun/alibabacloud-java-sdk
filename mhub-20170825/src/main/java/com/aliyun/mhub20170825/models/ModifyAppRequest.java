@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyAppRequest extends TeaModel {
     /**
+     * <p>The AppKey of the application, which uniquely identifies the application in API requests.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,26 +15,69 @@ public class ModifyAppRequest extends TeaModel {
     public String appKey;
 
     /**
+     * <p>The bundle ID of the iOS application.</p>
+     * 
      * <strong>example:</strong>
      * <p>com.test.ios</p>
      */
     @NameInMap("BundleId")
     public String bundleId;
 
+    /**
+     * <p>The Base64-encoded string of the image.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Base64-encoded string of the image</p>
+     */
     @NameInMap("EncodedIcon")
     public String encodedIcon;
 
     /**
+     * <p>The ID of the industry. Valid values:  </p>
+     * <pre><code> * 0: social
+     *  * 1: photography and videography
+     *  * 2: productivity
+     *  * 3: lifestyle
+     *  * 4: food and drink
+     *  * 5: utilities
+     *  * 6: entertainment
+     *  * 7: games
+     *  * 8: kids
+     *  * 9: education
+     *  * 10: newspapers and magazines
+     *  * 11: health and fitness
+     *  * 12: travel
+     *  * 13: music
+     *  * 14: sports
+     *  * 15: business
+     *  * 16: news
+     *  * 17: finance
+     *  * 18: reference
+     *  * 19: navigation
+     *  * 20: medical
+     *  * 21: books
+     *  * 22: weather
+     *  * 23: smart IoT
+     * </code></pre>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("IndustryId")
     public Integer industryId;
 
+    /**
+     * <p>The name of the application.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>My application</p>
+     */
     @NameInMap("Name")
     public String name;
 
     /**
+     * <p>The package name of the Android application.</p>
+     * 
      * <strong>example:</strong>
      * <p>com.test.android</p>
      */

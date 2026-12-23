@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryAppInfoRequest extends TeaModel {
     /**
+     * <p>The AppKey that uniquely identifies the application.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

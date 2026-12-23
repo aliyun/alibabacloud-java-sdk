@@ -8,6 +8,8 @@ public class ListProductsResponseBody extends TeaModel {
     public ListProductsResponseBodyProductInfos productInfos;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
      */
@@ -15,6 +17,8 @@ public class ListProductsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The total number of query results.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -22,6 +26,14 @@ public class ListProductsResponseBody extends TeaModel {
     public Integer total;
 
     /**
+     * <p>The current account status. Valid values:</p>
+     * <ul>
+     * <li>enabled: The account is activated.</li>
+     * <li>disabled: The account is disabled.</li>
+     * <li>inDebt: The account is suspended due to overdue payments for 24 hours or less.</li>
+     * <li>inDebt24h: The account is suspended due to overdue payments for more than 24 hours.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>enabled</p>
      */

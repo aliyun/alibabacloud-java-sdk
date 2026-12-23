@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteProductRequest extends TeaModel {
     /**
+     * <p>The ID of the project to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

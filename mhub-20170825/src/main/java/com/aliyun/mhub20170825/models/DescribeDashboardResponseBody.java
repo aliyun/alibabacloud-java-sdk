@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeDashboardResponseBody extends TeaModel {
     /**
+     * <p>The returned results.</p>
+     * 
      * <strong>example:</strong>
      * <p>{
      *     &quot;success&quot;:true,
@@ -22,6 +24,8 @@ public class DescribeDashboardResponseBody extends TeaModel {
     public String model;
 
     /**
+     * <p>The unique identifier of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>4CC30A8F-787C-55CA-87A6-7D1BED56067E</p>
      */
