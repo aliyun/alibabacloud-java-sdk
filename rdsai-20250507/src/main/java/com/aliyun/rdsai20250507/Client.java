@@ -4797,7 +4797,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</p>
+     * <p>Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.</p>
      * 
      * @param request ListAgentUsageConversationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4826,6 +4826,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Month", request.month);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sources)) {
             query.put("Sources", request.sources);
         }
@@ -4849,7 +4853,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</p>
+     * <p>Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.</p>
      * 
      * @param request ListAgentUsageConversationsRequest
      * @return ListAgentUsageConversationsResponse
@@ -6590,7 +6594,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
+     * <h3>Supported engines</h3>
      * <p>RDS PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -6652,7 +6656,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engine</h3>
+     * <h3>Supported engines</h3>
      * <p>RDS PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -6755,12 +6759,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <p>RDS PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.</p>
+     * <p>Modifies the SSL configurations of multiple RDS AI application instances.</p>
      * 
      * @param tmpReq ModifyInstancesSSLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6819,12 +6823,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Supported engines</h3>
-     * <p>ApsaraDB RDS for PostgreSQL</p>
+     * <p>RDS PostgreSQL</p>
      * <h3>Related documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.</p>
+     * <p>Modifies the SSL configurations of multiple RDS AI application instances.</p>
      * 
      * @param request ModifyInstancesSSLRequest
      * @return ModifyInstancesSSLResponse

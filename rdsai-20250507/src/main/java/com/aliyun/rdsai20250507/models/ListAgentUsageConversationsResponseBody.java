@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentUsageConversationsResponseBody extends TeaModel {
     /**
-     * <p>The settled usage. Intelligent O&amp;M records are aggregated by TaskId, while records from other sources are aggregated by session. The usage type can be free, postpay, included, or mixed.</p>
+     * <p>The settled usage. Intelligent O&amp;M usage is aggregated by TaskId, and usage from other sources is aggregated by session. Valid values for the usage type: free, postpay, included, and mixed.</p>
      */
     @NameInMap("Data")
     public ListAgentUsageConversationsResponseBodyData data;
@@ -42,7 +42,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
 
     public static class ListAgentUsageConversationsResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The time when the alert occurred, in UTC ISO 8601 format. You can use this time to set the filter range for alert records.</p>
+         * <p>The time when the alert occurred. The time is in UTC and ISO 8601 format. You can use this time to set the filter range for alert records.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:10:00Z</p>
@@ -51,7 +51,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String alertTime;
 
         /**
-         * <p>The UUID of the associated IM channel. This field can be empty if there is no associated IM channel or if the channel is invisible to the caller.</p>
+         * <p>The UUID of the associated IM channel. This field can be empty if there is no association with an IM channel or if the channel is invisible to the caller.</p>
          * 
          * <strong>example:</strong>
          * <p>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</p>
@@ -60,7 +60,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String channelId;
 
         /**
-         * <p>The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty when the type is unknown.</p>
+         * <p>The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>dingtalk</p>
@@ -78,7 +78,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String conversationId;
 
         /**
-         * <p>The ID of the associated connection flow. This field can be empty when there is no visible association.</p>
+         * <p>The ID of the associated connection flow. This field can be empty if there is no visible association.</p>
          * 
          * <strong>example:</strong>
          * <p>flow-0bf1640de8714271a2d5</p>
@@ -93,7 +93,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public Boolean isDeleted;
 
         /**
-         * <p>The execution completion time corresponding to the most recent usage settlement for this record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</p>
+         * <p>The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC. The date and time are separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:15:42</p>
@@ -144,7 +144,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String scheduleName;
 
         /**
-         * <p>The ID of the scheduled inspection plan. You can use this ID to access the inspection report list of the plan. This field is empty for manual inspections.</p>
+         * <p>The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.</p>
          * 
          * <strong>example:</strong>
          * <p>97317830-5092-48a1-a1e2-15a7dc9fd204</p>
@@ -153,7 +153,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String scheduledId;
 
         /**
-         * <p>The usage source. A value of chat indicates a normal conversation, im indicates an IM channel, scheduled_task indicates a scheduled task, and ai_post indicates inspection or alert analysis.</p>
+         * <p>The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).</p>
          * 
          * <strong>example:</strong>
          * <p>im</p>
@@ -162,7 +162,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The time when the inspection record was generated, in UTC ISO 8601 format. You can use this time to locate the inspection report.</p>
+         * <p>The time when the inspection record was generated. The time is in UTC and ISO 8601 format. You can use this time to locate the inspection report.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:00:00Z</p>
@@ -180,7 +180,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The settled usage for this record, in credits, rounded to one decimal place.</p>
+         * <p>The settled usage of the record, in credits. The value is rounded to one decimal place.</p>
          * 
          * <strong>example:</strong>
          * <p>48.5</p>
@@ -189,7 +189,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String totalCredits;
 
         /**
-         * <p>The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.</p>
+         * <p>The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).</p>
          * 
          * <strong>example:</strong>
          * <p>free</p>
@@ -356,7 +356,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public java.util.List<ListAgentUsageConversationsResponseBodyDataItems> items;
 
         /**
-         * <p>The cursor for the next page. This field is empty when the end of the list is reached.</p>
+         * <p>The cursor for the next page. This field is empty when the list ends.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f</p>
@@ -365,7 +365,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String nextCursor;
 
         /**
-         * <p>The total number of sessions and tasks that meet the filter conditions. Intelligent O&amp;M records are aggregated by executed tasks, while records from other sources are aggregated by session. The total count is not affected by the page size or cursor.</p>
+         * <p>The total number of sessions and tasks that meet the filter conditions. Intelligent O&amp;M usage is aggregated by executed tasks, and usage from other sources is aggregated by sessions. The total count is not affected by the page size or cursor.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

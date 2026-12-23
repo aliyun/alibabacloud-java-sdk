@@ -14,7 +14,7 @@ public class ModifyInstanceSSLRequest extends TeaModel {
     public String branchName;
 
     /**
-     * <p>The certificate type. Only <strong>custom</strong> is supported, which indicates that a custom certificate is used.</p>
+     * <p>The certificate type. Currently, only <strong>custom</strong> is supported, which indicates that a custom certificate is used.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>SSLEnabled</strong> is set to <strong>1</strong>.</p>
      * </blockquote>
@@ -45,10 +45,15 @@ public class ModifyInstanceSSLRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Specifies whether to enable SSL. Valid values:</p>
+     * <p>Specifies whether to start or shutdown SSL. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Enabled.</li>
-     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Start.</li>
+     * <li><strong>0</strong>: Shutdown.<blockquote>
+     * <ul>
+     * <li>If the instance has a system domain name, SSL cannot be shutdown to ensure HTTPS services for the system domain name. If a custom certificate is currently in use, setting SSLEnabled to 0 triggers an automatic switchover to the system certificate (CAType changes to system, and the certificate content is no longer returned). If the system certificate is already in use, it remains unchanged. SSL is shutdown only when SSLEnabled is set to 0 for instances without a system domain name.</li>
+     * </ul>
+     * </blockquote>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

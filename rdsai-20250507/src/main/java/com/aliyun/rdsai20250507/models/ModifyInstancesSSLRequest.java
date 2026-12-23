@@ -17,7 +17,7 @@ public class ModifyInstancesSSLRequest extends TeaModel {
     public String CAType;
 
     /**
-     * <p>The IDs of the ApsaraDB RDS AI application instances. You can specify up to 10 instance IDs.</p>
+     * <p>The IDs of the AI application instances. You can specify up to 10 instance IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,10 +39,15 @@ public class ModifyInstancesSSLRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Specifies whether to enable SSL. Valid values:</p>
+     * <p>Specifies whether to enable or shutdown SSL. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Enabled.</li>
-     * <li><strong>0</strong>: Disabled.</li>
+     * <li><strong>1</strong>: Enable.</li>
+     * <li><strong>0</strong>: Shutdown.<blockquote>
+     * <ul>
+     * <li>If the instance has a system domain name, SSL cannot be shutdown to ensure HTTPS services for the system domain name. If a custom certificate is currently in use, setting SSLEnabled to 0 triggers an automatic switchover to the system certificate (CAType changes to system, and the certificate content is no longer returned). If the system certificate is already in use, it remains unchanged. SSL is shutdown only when SSLEnabled is set to 0 for instances without a system domain name.</li>
+     * </ul>
+     * </blockquote>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
