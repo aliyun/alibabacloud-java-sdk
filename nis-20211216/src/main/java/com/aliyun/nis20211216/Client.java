@@ -35,6 +35,104 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>调用本接口，将已有数据源关联到指定流量分析器。
+     * 调用前请确保：</p>
+     * <ul>
+     * <li>流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。</li>
+     * <li>数据源存在，类型、地域、版本和状态满足接入要求。</li>
+     * <li>数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。</li>
+     * <li>数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+     * 类型相关限制：</li>
+     * <li><code>TrFlowlog</code>：流日志版本需要不低于 3，分析器不能仅配置一元组分析。</li>
+     * <li><code>CbwpMetric</code>：分析器需要包含一元组分析配置。
+     * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 <code>ListNisTrafficAnalyzerDataMappings</code> 核对映射。
+     * 如需预检查，将 <code>DryRun</code> 设置为 <code>true</code>。收到 <code>DryRunOperation</code> 表示预检查通过，本次未创建映射；实际创建时再提交 <code>DryRun=false</code> 的请求。若返回 <code>DuplicatedParam.DataSourceId</code>，请先查询已有映射，避免重复添加。</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。</p>
+     * 
+     * @param request AddNisTrafficAnalyzerDataMappingRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddNisTrafficAnalyzerDataMappingResponse
+     */
+    public AddNisTrafficAnalyzerDataMappingResponse addNisTrafficAnalyzerDataMappingWithOptions(AddNisTrafficAnalyzerDataMappingRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceId)) {
+            query.put("DataSourceId", request.dataSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceOwnerId)) {
+            query.put("DataSourceOwnerId", request.dataSourceOwnerId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceRegionId)) {
+            query.put("DataSourceRegionId", request.dataSourceRegionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceType)) {
+            query.put("DataSourceType", request.dataSourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mappingName)) {
+            query.put("MappingName", request.mappingName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.trafficAnalyzerId)) {
+            query.put("TrafficAnalyzerId", request.trafficAnalyzerId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddNisTrafficAnalyzerDataMapping"),
+            new TeaPair("version", "2021-12-16"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddNisTrafficAnalyzerDataMappingResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>调用本接口，将已有数据源关联到指定流量分析器。
+     * 调用前请确保：</p>
+     * <ul>
+     * <li>流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。</li>
+     * <li>数据源存在，类型、地域、版本和状态满足接入要求。</li>
+     * <li>数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。</li>
+     * <li>数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+     * 类型相关限制：</li>
+     * <li><code>TrFlowlog</code>：流日志版本需要不低于 3，分析器不能仅配置一元组分析。</li>
+     * <li><code>CbwpMetric</code>：分析器需要包含一元组分析配置。
+     * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 <code>ListNisTrafficAnalyzerDataMappings</code> 核对映射。
+     * 如需预检查，将 <code>DryRun</code> 设置为 <code>true</code>。收到 <code>DryRunOperation</code> 表示预检查通过，本次未创建映射；实际创建时再提交 <code>DryRun=false</code> 的请求。若返回 <code>DuplicatedParam.DataSourceId</code>，请先查询已有映射，避免重复添加。</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。</p>
+     * 
+     * @param request AddNisTrafficAnalyzerDataMappingRequest
+     * @return AddNisTrafficAnalyzerDataMappingResponse
+     */
+    public AddNisTrafficAnalyzerDataMappingResponse addNisTrafficAnalyzerDataMapping(AddNisTrafficAnalyzerDataMappingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This operation initiates a reachability analysis task directly based on the specified source and destination information without creating a network analysis path. The analysis results are not recorded in the system. To retain the network path or reachability analysis task results in Network Intelligence Service (NIS), use the <strong>CreateNetworkReachableAnalysis</strong> operation.</p>
      * 
      * <b>summary</b> : 
@@ -7662,6 +7760,214 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListNisInspectionTasksResponse listNisInspectionTasks(ListNisInspectionTasksRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listNisInspectionTasksWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+     * <code>TrafficAnalyzerId</code> 和 <code>DataSourceId</code> 至少填写一个。即使指定了 <code>MappingId</code> 或 <code>MappingName</code>，也需要满足这一条件。
+     * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+     * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 <code>ResourceNotFound.DataSourceId</code>。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 <code>MappingId</code> 进一步筛选。
+     * 首次查询不传 <code>NextToken</code>。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询数据源信息</p>
+     * 
+     * @param request ListNisTrafficAnalyzerDataMappingsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListNisTrafficAnalyzerDataMappingsResponse
+     */
+    public ListNisTrafficAnalyzerDataMappingsResponse listNisTrafficAnalyzerDataMappingsWithOptions(ListNisTrafficAnalyzerDataMappingsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceId)) {
+            query.put("DataSourceId", request.dataSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceRegionId)) {
+            query.put("DataSourceRegionId", request.dataSourceRegionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSourceType)) {
+            query.put("DataSourceType", request.dataSourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mappingId)) {
+            query.put("MappingId", request.mappingId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mappingName)) {
+            query.put("MappingName", request.mappingName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.trafficAnalyzerId)) {
+            query.put("TrafficAnalyzerId", request.trafficAnalyzerId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListNisTrafficAnalyzerDataMappings"),
+            new TeaPair("version", "2021-12-16"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListNisTrafficAnalyzerDataMappingsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+     * <code>TrafficAnalyzerId</code> 和 <code>DataSourceId</code> 至少填写一个。即使指定了 <code>MappingId</code> 或 <code>MappingName</code>，也需要满足这一条件。
+     * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+     * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 <code>ResourceNotFound.DataSourceId</code>。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 <code>MappingId</code> 进一步筛选。
+     * 首次查询不传 <code>NextToken</code>。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询数据源信息</p>
+     * 
+     * @param request ListNisTrafficAnalyzerDataMappingsRequest
+     * @return ListNisTrafficAnalyzerDataMappingsResponse
+     */
+    public ListNisTrafficAnalyzerDataMappingsResponse listNisTrafficAnalyzerDataMappings(ListNisTrafficAnalyzerDataMappingsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listNisTrafficAnalyzerDataMappingsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name of an existing data source mapping.
+     * This operation does not change the analyzer, data source, or region associated with the mapping. If <code>MappingName</code> is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+     * After the modification, you can call <code>ListNisTrafficAnalyzerDataMappings</code> and specify the analyzer ID and mapping ID to verify the new name.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the name of an existing data source mapping.</p>
+     * 
+     * @param request ModifyNisTrafficAnalyzerDataMappingRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyNisTrafficAnalyzerDataMappingResponse
+     */
+    public ModifyNisTrafficAnalyzerDataMappingResponse modifyNisTrafficAnalyzerDataMappingWithOptions(ModifyNisTrafficAnalyzerDataMappingRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.mappingId)) {
+            query.put("MappingId", request.mappingId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mappingName)) {
+            query.put("MappingName", request.mappingName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyNisTrafficAnalyzerDataMapping"),
+            new TeaPair("version", "2021-12-16"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyNisTrafficAnalyzerDataMappingResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name of an existing data source mapping.
+     * This operation does not change the analyzer, data source, or region associated with the mapping. If <code>MappingName</code> is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+     * After the modification, you can call <code>ListNisTrafficAnalyzerDataMappings</code> and specify the analyzer ID and mapping ID to verify the new name.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the name of an existing data source mapping.</p>
+     * 
+     * @param request ModifyNisTrafficAnalyzerDataMappingRequest
+     * @return ModifyNisTrafficAnalyzerDataMappingResponse
+     */
+    public ModifyNisTrafficAnalyzerDataMappingResponse modifyNisTrafficAnalyzerDataMapping(ModifyNisTrafficAnalyzerDataMappingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>调用本接口，移除数据源与流量分析器之间的映射。
+     * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+     * 映射不存在或已被移除时，再次调用可能返回 <code>ResourceNotFound.MappingId</code>。如需确认映射是否已移除，可调用 <code>ListNisTrafficAnalyzerDataMappings</code>，传入原分析器 ID 和映射 ID，检查返回列表。
+     * 执行前可设置 <code>DryRun=true</code> 预检查。收到 <code>DryRunOperation</code> 表示预检查通过，本次未移除映射；实际移除时设置 <code>DryRun=false</code>。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>解绑数据源信息</p>
+     * 
+     * @param request RemoveNisTrafficAnalyzerDataMappingRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveNisTrafficAnalyzerDataMappingResponse
+     */
+    public RemoveNisTrafficAnalyzerDataMappingResponse removeNisTrafficAnalyzerDataMappingWithOptions(RemoveNisTrafficAnalyzerDataMappingRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mappingId)) {
+            query.put("MappingId", request.mappingId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveNisTrafficAnalyzerDataMapping"),
+            new TeaPair("version", "2021-12-16"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveNisTrafficAnalyzerDataMappingResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>调用本接口，移除数据源与流量分析器之间的映射。
+     * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+     * 映射不存在或已被移除时，再次调用可能返回 <code>ResourceNotFound.MappingId</code>。如需确认映射是否已移除，可调用 <code>ListNisTrafficAnalyzerDataMappings</code>，传入原分析器 ID 和映射 ID，检查返回列表。
+     * 执行前可设置 <code>DryRun=true</code> 预检查。收到 <code>DryRunOperation</code> 表示预检查通过，本次未移除映射；实际移除时设置 <code>DryRun=false</code>。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>解绑数据源信息</p>
+     * 
+     * @param request RemoveNisTrafficAnalyzerDataMappingRequest
+     * @return RemoveNisTrafficAnalyzerDataMappingResponse
+     */
+    public RemoveNisTrafficAnalyzerDataMappingResponse removeNisTrafficAnalyzerDataMapping(RemoveNisTrafficAnalyzerDataMappingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
     }
 
     /**
