@@ -50,6 +50,8 @@ public class ChatResponseBody extends TeaModel {
     public String delta;
 
     /**
+     * <p>The SSE sequence.</p>
+     * 
      * <strong>example:</strong>
      * <p>100</p>
      */

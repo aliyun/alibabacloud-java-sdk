@@ -502,6 +502,15 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         public String accountName;
 
         /**
+         * <p>The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hdm-app</p>
+         */
+        @NameInMap("App")
+        public String app;
+
+        /**
          * <p>The average CPU time, in milliseconds.</p>
          * <blockquote>
          * <p>Supported only by ApsaraDB RDS for SQL Server instances.</p>
@@ -1523,6 +1532,14 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         }
         public String getAccountName() {
             return this.accountName;
+        }
+
+        public DescribeSlowLogStatisticResponseBodyDataDataLogs setApp(String app) {
+            this.app = app;
+            return this;
+        }
+        public String getApp() {
+            return this.app;
         }
 
         public DescribeSlowLogStatisticResponseBodyDataDataLogs setAvgCPUTime(Double avgCPUTime) {
