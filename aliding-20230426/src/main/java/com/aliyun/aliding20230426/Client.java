@@ -19350,6 +19350,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>查询指定用户对某篇听记的权限</p>
+     * 
+     * @param tmpReq QueryUserMinutesPermissionRequest
+     * @param tmpHeader QueryUserMinutesPermissionHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryUserMinutesPermissionResponse
+     */
+    public QueryUserMinutesPermissionResponse queryUserMinutesPermissionWithOptions(QueryUserMinutesPermissionRequest tmpReq, QueryUserMinutesPermissionHeaders tmpHeader, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        QueryUserMinutesPermissionShrinkRequest request = new QueryUserMinutesPermissionShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        QueryUserMinutesPermissionShrinkHeaders headers = new QueryUserMinutesPermissionShrinkHeaders();
+        com.aliyun.openapiutil.Client.convert(tmpHeader, headers);
+        if (!com.aliyun.teautil.Common.isUnset(tmpHeader.accountContext)) {
+            headers.accountContextShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpHeader.accountContext, "AccountContext", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tenantContext)) {
+            request.tenantContextShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tenantContext, "TenantContext", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantContextShrink)) {
+            body.put("TenantContext", request.tenantContextShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.staffId)) {
+            body.put("staffId", request.staffId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskUuid)) {
+            body.put("taskUuid", request.taskUuid);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.accountContextShrink)) {
+            realHeaders.put("AccountContext", com.aliyun.teautil.Common.toJSONString(headers.accountContextShrink));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryUserMinutesPermission"),
+            new TeaPair("version", "2023-04-26"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dingtalk/v1/minutes/queryUserMinutesPermission"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryUserMinutesPermissionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询指定用户对某篇听记的权限</p>
+     * 
+     * @param request QueryUserMinutesPermissionRequest
+     * @return QueryUserMinutesPermissionResponse
+     */
+    public QueryUserMinutesPermissionResponse queryUserMinutesPermission(QueryUserMinutesPermissionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        QueryUserMinutesPermissionHeaders headers = new QueryUserMinutesPermissionHeaders();
+        return this.queryUserMinutesPermissionWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>收回勋章</p>
      * 
      * @param tmpReq RecallHonorRequest
