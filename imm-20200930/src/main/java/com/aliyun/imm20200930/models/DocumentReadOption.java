@@ -4,27 +4,15 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class DocumentReadOption extends TeaModel {
-    /**
-     * <p>The document intensive reading keyword extraction options.</p>
-     */
     @NameInMap("Keyword")
     public DocumentReadKeywordOption keyword;
 
-    /**
-     * <p>The document intensive reading guide options.</p>
-     */
     @NameInMap("Narrator")
     public DocumentReadNarratorOption narrator;
 
-    /**
-     * <p>The document intensive reading question guide options.</p>
-     */
     @NameInMap("Question")
     public DocumentReadQuestionOption question;
 
-    /**
-     * <p>The document intensive reading summary options.</p>
-     */
     @NameInMap("Summary")
     public DocumentReadSummaryOption summary;
 

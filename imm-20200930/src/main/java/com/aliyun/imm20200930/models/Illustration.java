@@ -4,54 +4,21 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class Illustration extends TeaModel {
-    /**
-     * <p>The index of the image.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
-     */
     @NameInMap("ImageIndex")
     public Integer imageIndex;
 
-    /**
-     * <p>The relative path of the image.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;imgs/page_0_img_image_box_770_540_1367_860.png&quot;</p>
-     */
     @NameInMap("ImagePath")
     public String imagePath;
 
-    /**
-     * <p>The normalized coordinate of the image on the page.</p>
-     */
     @NameInMap("NormalizedBox")
     public java.util.List<Float> normalizedBox;
 
-    /**
-     * <p>The page number where the image is located.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
-    /**
-     * <p>The text result recognized by optical character recognition (OCR) from the image.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;图片&quot;</p>
-     */
     @NameInMap("Text")
     public String text;
 
-    /**
-     * <p>The type of the image.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>image、table、code</p>
-     */
     @NameInMap("Type")
     public String type;
 

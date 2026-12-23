@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VideoStream extends TeaModel {
     /**
-     * <p>The average frame rate of the video stream.</p>
+     * <p>AverageFrameRate</p>
      * 
      * <strong>example:</strong>
      * <p>25/1</p>
@@ -14,7 +14,7 @@ public class VideoStream extends TeaModel {
     public String averageFrameRate;
 
     /**
-     * <p>The bit depth.</p>
+     * <p>BitDepth</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -23,7 +23,7 @@ public class VideoStream extends TeaModel {
     public Long bitDepth;
 
     /**
-     * <p>The bitrate. Unit: bit/s.</p>
+     * <p>Bitrate</p>
      * 
      * <strong>example:</strong>
      * <p>5407765</p>
@@ -32,7 +32,7 @@ public class VideoStream extends TeaModel {
     public Long bitrate;
 
     /**
-     * <p>The full name of the codec.</p>
+     * <p>CodecLongName</p>
      * 
      * <strong>example:</strong>
      * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
@@ -41,7 +41,7 @@ public class VideoStream extends TeaModel {
     public String codecLongName;
 
     /**
-     * <p>The abbreviated name of the codec.</p>
+     * <p>CodecName</p>
      * 
      * <strong>example:</strong>
      * <p>h264</p>
@@ -50,7 +50,7 @@ public class VideoStream extends TeaModel {
     public String codecName;
 
     /**
-     * <p>The tag of the codec.</p>
+     * <p>CodecTag</p>
      * 
      * <strong>example:</strong>
      * <p>0x31637661</p>
@@ -59,7 +59,7 @@ public class VideoStream extends TeaModel {
     public String codecTag;
 
     /**
-     * <p>The description of the codec tag.</p>
+     * <p>CodecTagString</p>
      * 
      * <strong>example:</strong>
      * <p>avc1</p>
@@ -68,7 +68,7 @@ public class VideoStream extends TeaModel {
     public String codecTagString;
 
     /**
-     * <p>The time base of the codec.</p>
+     * <p>CodecTimeBase</p>
      * 
      * <strong>example:</strong>
      * <p>1373627/83160000</p>
@@ -77,7 +77,7 @@ public class VideoStream extends TeaModel {
     public String codecTimeBase;
 
     /**
-     * <p>The primary colors.</p>
+     * <p>ColorPrimaries</p>
      * 
      * <strong>example:</strong>
      * <p>bt709</p>
@@ -86,7 +86,7 @@ public class VideoStream extends TeaModel {
     public String colorPrimaries;
 
     /**
-     * <p>The color range.</p>
+     * <p>ColorRange</p>
      * 
      * <strong>example:</strong>
      * <p>tv</p>
@@ -95,7 +95,7 @@ public class VideoStream extends TeaModel {
     public String colorRange;
 
     /**
-     * <p>The color space.</p>
+     * <p>ColorSpace</p>
      * 
      * <strong>example:</strong>
      * <p>bt709</p>
@@ -104,7 +104,7 @@ public class VideoStream extends TeaModel {
     public String colorSpace;
 
     /**
-     * <p>The color transfer function.</p>
+     * <p>ColorTransfer</p>
      * 
      * <strong>example:</strong>
      * <p>bt709</p>
@@ -113,7 +113,7 @@ public class VideoStream extends TeaModel {
     public String colorTransfer;
 
     /**
-     * <p>The display aspect ratio of the video stream.</p>
+     * <p>DisplayAspectRatio</p>
      * 
      * <strong>example:</strong>
      * <p>16:9</p>
@@ -122,7 +122,7 @@ public class VideoStream extends TeaModel {
     public String displayAspectRatio;
 
     /**
-     * <p>The duration of the video stream. Unit: seconds.</p>
+     * <p>Duration</p>
      * 
      * <strong>example:</strong>
      * <p>22.88</p>
@@ -131,7 +131,7 @@ public class VideoStream extends TeaModel {
     public Double duration;
 
     /**
-     * <p>The number of frames.</p>
+     * <p>FrameCount</p>
      * 
      * <strong>example:</strong>
      * <p>572</p>
@@ -140,7 +140,7 @@ public class VideoStream extends TeaModel {
     public Long frameCount;
 
     /**
-     * <p>The frame rate of the video stream.</p>
+     * <p>FrameRate</p>
      * 
      * <strong>example:</strong>
      * <p>25/1</p>
@@ -149,7 +149,7 @@ public class VideoStream extends TeaModel {
     public String frameRate;
 
     /**
-     * <p>Specifies whether the video stream contains B frames.</p>
+     * <p>HasBFrames</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -158,7 +158,7 @@ public class VideoStream extends TeaModel {
     public Long hasBFrames;
 
     /**
-     * <p>The image height of the video stream. Unit: pixels.</p>
+     * <p>Height</p>
      * 
      * <strong>example:</strong>
      * <p>720</p>
@@ -167,7 +167,7 @@ public class VideoStream extends TeaModel {
     public Long height;
 
     /**
-     * <p>The index number of the video stream.</p>
+     * <p>Index</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -176,7 +176,7 @@ public class VideoStream extends TeaModel {
     public Long index;
 
     /**
-     * <p>The language used in the video stream. The language is indicated by using a BCP 47 language tag.</p>
+     * <p>Language</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -185,7 +185,7 @@ public class VideoStream extends TeaModel {
     public String language;
 
     /**
-     * <p>The level.</p>
+     * <p>Level</p>
      * 
      * <strong>example:</strong>
      * <p>40</p>
@@ -194,7 +194,7 @@ public class VideoStream extends TeaModel {
     public Long level;
 
     /**
-     * <p>The pixel format of the video stream.</p>
+     * <p>PixelFormat</p>
      * 
      * <strong>example:</strong>
      * <p>yuv420p</p>
@@ -203,7 +203,7 @@ public class VideoStream extends TeaModel {
     public String pixelFormat;
 
     /**
-     * <p>The profile.</p>
+     * <p>Profile</p>
      * 
      * <strong>example:</strong>
      * <p>High</p>
@@ -212,7 +212,7 @@ public class VideoStream extends TeaModel {
     public String profile;
 
     /**
-     * <p>The image rotation angle of the video stream.</p>
+     * <p>Rotate</p>
      * 
      * <strong>example:</strong>
      * <p>90</p>
@@ -221,7 +221,7 @@ public class VideoStream extends TeaModel {
     public String rotate;
 
     /**
-     * <p>The sampling aspect ratio of the video stream.</p>
+     * <p>SampleAspectRatio</p>
      * 
      * <strong>example:</strong>
      * <p>1:1</p>
@@ -230,7 +230,7 @@ public class VideoStream extends TeaModel {
     public String sampleAspectRatio;
 
     /**
-     * <p>The start time of the video stream. Unit: seconds.</p>
+     * <p>StartTime</p>
      * 
      * <strong>example:</strong>
      * <p>0.000000</p>
@@ -239,7 +239,7 @@ public class VideoStream extends TeaModel {
     public Double startTime;
 
     /**
-     * <p>The time base.</p>
+     * <p>TimeBase</p>
      * 
      * <strong>example:</strong>
      * <p>1/12800</p>
@@ -248,7 +248,7 @@ public class VideoStream extends TeaModel {
     public String timeBase;
 
     /**
-     * <p>The image width of the video stream. Unit: pixels.</p>
+     * <p>Width</p>
      * 
      * <strong>example:</strong>
      * <p>1280</p>

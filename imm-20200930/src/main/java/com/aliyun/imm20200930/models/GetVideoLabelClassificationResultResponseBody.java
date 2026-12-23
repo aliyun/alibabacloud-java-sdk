@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     /**
-     * <p>The task error code.</p>
+     * <p>The error code of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>ResourceNotFound</p>
@@ -14,7 +14,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.</p>
+     * <p>The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-12-24T03:00:42.134971294Z</p>
@@ -23,7 +23,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The event ID.</p>
+     * <p>The ID of the event.</p>
      * 
      * <strong>example:</strong>
      * <p>2F6-1Bz99Xi93EnRpNEyLudILJm****</p>
@@ -38,7 +38,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public java.util.List<Label> labels;
 
     /**
-     * <p>The task error message.</p>
+     * <p>The error message of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>The specified resource project is not found.</p>
@@ -47,7 +47,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The project name.</p>
+     * <p>The name of the project.</p>
      * 
      * <strong>example:</strong>
      * <p>immtest</p>
@@ -56,7 +56,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>7F84C6D9-5AC0-49F9-914D-F02678E3****</p>
@@ -65,7 +65,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond-level precision.</p>
+     * <p>The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-12-24T03:00:38.892462383Z</p>
@@ -74,7 +74,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The task status.</p>
+     * <p>The status of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>Succeeded</p>
@@ -83,7 +83,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>VideoLabelClassification-2f157087-91df-4fda-8c3e-232407ec****</p>
@@ -92,7 +92,7 @@ public class GetVideoLabelClassificationResultResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The task type.</p>
+     * <p>The type of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>VideoLabelClassification</p>

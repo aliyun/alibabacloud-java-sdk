@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateImageModerationTaskResponseBody extends TeaModel {
     /**
-     * <p>The event ID.</p>
+     * <p>The ID of the event.</p>
      * 
      * <strong>example:</strong>
      * <p>2E6-1I0FGn0zFnl5AflRfhzClma*****</p>
@@ -23,7 +23,7 @@ public class CreateImageModerationTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>ImageModeration-179ef4f8-d583-4f0c-a293-7c0889c*****</p>

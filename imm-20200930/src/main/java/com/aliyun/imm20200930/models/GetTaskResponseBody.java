@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTaskResponseBody extends TeaModel {
     /**
-     * <p>The error code of the task.</p>
+     * <p>The task error code.</p>
      * 
      * <strong>example:</strong>
      * <p>ResourceNotFound</p>
@@ -14,7 +14,7 @@ public class GetTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</p>
+     * <p>The end time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-12-24T03:01:49.480109219Z</p>
@@ -32,7 +32,7 @@ public class GetTaskResponseBody extends TeaModel {
     public String eventId;
 
     /**
-     * <p>The error message of the task.</p>
+     * <p>The task error message.</p>
      * 
      * <strong>example:</strong>
      * <p>The specified resource project is not found.</p>
@@ -41,11 +41,11 @@ public class GetTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The task progress. Valid values: 0 to 100. Unit: percent (%).</p>
+     * <p>The task progress. Valid values: 0 to 100. Unit: percentage (%).</p>
      * <blockquote>
      * <ul>
-     * <li>The GetTask operation does not support this parameter.</li>
-     * <li>This parameter is meaningful only when the task status <code>State</code> is <code>Running</code>.</li>
+     * <li>The GetTask API operation does not currently support this parameter.</li>
+     * <li>This parameter is meaningful only when the task status State is Running.</li>
      * </ul>
      * </blockquote>
      * 
@@ -74,7 +74,7 @@ public class GetTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</p>
+     * <p>The start time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-12-24T03:01:41.662060377Z</p>
@@ -83,13 +83,13 @@ public class GetTaskResponseBody extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The running status of the task. Valid values:</p>
+     * <p>The task status. Valid values:</p>
      * <ul>
      * <li><p>Running: The task is running.</p>
      * </li>
-     * <li><p>Succeeded: The task is completed.</p>
+     * <li><p>Succeeded: The task is completed and succeeded.</p>
      * </li>
-     * <li><p>Failed: The task failed.</p>
+     * <li><p>Failed: The task is completed and failed.</p>
      * </li>
      * </ul>
      * 
@@ -100,7 +100,7 @@ public class GetTaskResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The task tags. These are the tags that the user passed in when creating the task.</p>
+     * <p>The task tags, which are the tags specified by the user when the task is created.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;test&quot;: &quot;val1&quot;}</p>
@@ -132,7 +132,7 @@ public class GetTaskResponseBody extends TeaModel {
     public String taskRequestDefinition;
 
     /**
-     * <p>The type of the task. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task type list</a>.</p>
+     * <p>The task type. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task types</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>FileCompression</p>
@@ -141,7 +141,7 @@ public class GetTaskResponseBody extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The custom information specified by the user.</p>
+     * <p>The user-defined information.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></p>

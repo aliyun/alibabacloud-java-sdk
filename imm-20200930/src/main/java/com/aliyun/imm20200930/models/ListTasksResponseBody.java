@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTasksResponseBody extends TeaModel {
     /**
-     * <p>The length of the returned result list.</p>
+     * <p>The number of tasks returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,8 +14,8 @@ public class ListTasksResponseBody extends TeaModel {
     public String maxResults;
 
     /**
-     * <p>The pagination token. The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. This parameter has a value only when not all results are returned.</p>
-     * <p>You can specify the value of the NextToken parameter in the next request to list remaining results.</p>
+     * <p>The pagination token. If the total number of tasks exceeds the value of MaxResults, you can use this token to retrieve the remaining tasks. This parameter is returned only when not all tasks that meet the conditions are returned.</p>
+     * <p>Pass this value as the NextToken parameter in the next request to retrieve the remaining tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==</p>
@@ -42,7 +42,7 @@ public class ListTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The tasks.</p>
+     * <p>The list of tasks.</p>
      */
     @NameInMap("Tasks")
     public java.util.List<TaskInfo> tasks;

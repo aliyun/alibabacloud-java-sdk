@@ -5,23 +5,32 @@ import com.aliyun.tea.*;
 
 public class Car extends TeaModel {
     /**
-     * <p>The boundary information.</p>
+     * <p>The bounding box of the vehicle.</p>
      */
     @NameInMap("Boundary")
     public Boundary boundary;
 
     /**
-     * <p>The vehicle color. Valid values</p>
+     * <p>The vehicle color. Valid values:</p>
      * <ul>
-     * <li>white</li>
-     * <li>grey</li>
-     * <li>yellow</li>
-     * <li>red</li>
-     * <li>green</li>
-     * <li>blue</li>
-     * <li>black</li>
-     * <li>purple</li>
-     * <li>brown</li>
+     * <li><p>white: White.</p>
+     * </li>
+     * <li><p>grey: Grey.</p>
+     * </li>
+     * <li><p>yellow: Yellow.</p>
+     * </li>
+     * <li><p>red: Red.</p>
+     * </li>
+     * <li><p>green: Green.</p>
+     * </li>
+     * <li><p>blue: Blue.</p>
+     * </li>
+     * <li><p>black: Black.</p>
+     * </li>
+     * <li><p>purple: Purple.</p>
+     * </li>
+     * <li><p>brown: Brown.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +40,7 @@ public class Car extends TeaModel {
     public String carColor;
 
     /**
-     * <p>The confidence level of the vehicle color. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</p>
+     * <p>The confidence level of the vehicle color. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).</p>
      * 
      * <strong>example:</strong>
      * <p>0.604</p>
@@ -42,10 +51,14 @@ public class Car extends TeaModel {
     /**
      * <p>The vehicle type. Valid values:</p>
      * <ul>
-     * <li>car</li>
-     * <li>bus</li>
-     * <li>truck</li>
-     * <li>van</li>
+     * <li><p>car: Car.</p>
+     * </li>
+     * <li><p>bus: Bus.</p>
+     * </li>
+     * <li><p>truck: Truck.</p>
+     * </li>
+     * <li><p>van: Van.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +68,7 @@ public class Car extends TeaModel {
     public String carType;
 
     /**
-     * <p>The confidence level of the vehicle type. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</p>
+     * <p>The confidence level of the vehicle type. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).</p>
      * 
      * <strong>example:</strong>
      * <p>0.516</p>
@@ -64,7 +77,7 @@ public class Car extends TeaModel {
     public Double carTypeConfidence;
 
     /**
-     * <p>The confidence level of the vehicle detection result. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</p>
+     * <p>The confidence level of the vehicle. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).</p>
      * 
      * <strong>example:</strong>
      * <p>0.999</p>
@@ -73,7 +86,7 @@ public class Car extends TeaModel {
     public Double confidence;
 
     /**
-     * <p>The license plates.</p>
+     * <p>The list of license plates.</p>
      */
     @NameInMap("LicensePlates")
     public java.util.List<LicensePlate> licensePlates;

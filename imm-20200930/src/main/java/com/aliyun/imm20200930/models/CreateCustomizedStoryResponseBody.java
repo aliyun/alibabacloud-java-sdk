@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCustomizedStoryResponseBody extends TeaModel {
     /**
-     * <p>The ID of the story.</p>
+     * <p>The object ID.</p>
      * 
      * <strong>example:</strong>
      * <p>563062c0b085733f34ab****</p>

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class RegionType extends TeaModel {
     /**
-     * <p>The name of the region.</p>
+     * <p>The region name.</p>
      * 
      * <strong>example:</strong>
-     * <p>华北2（北京）</p>
+     * <p>China North 2 (Beijing)</p>
      */
     @NameInMap("LocalName")
     public String localName;
 
     /**
-     * <p>The ID of the region.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>

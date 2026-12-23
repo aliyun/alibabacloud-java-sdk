@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListBindingsResponseBody extends TeaModel {
     /**
-     * <p>The list of binding information between datasets and OSS buckets.</p>
+     * <p>The list of bindings between datasets and OSS buckets.</p>
      */
     @NameInMap("Bindings")
     public java.util.List<Binding> bindings;
 
     /**
      * <ul>
-     * <li>The pagination token that is used when the total number of bindings exceeds the MaxResults value.</li>
-     * <li>Use this value as the NextToken in the next request to return the remaining results.</li>
-     * <li>This parameter has a value only when not all bindings are returned.</li>
+     * <li>The token used to return the next page when the total number of bindings exceeds the value of MaxResults.</li>
+     * <li>Use this value as NextToken to obtain the remaining bindings in the next request.</li>
+     * <li>This parameter is returned only when not all bindings are returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>

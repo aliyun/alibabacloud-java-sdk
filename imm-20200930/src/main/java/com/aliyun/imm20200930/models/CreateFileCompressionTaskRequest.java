@@ -43,9 +43,9 @@ public class CreateFileCompressionTaskRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The address where the file manifest is stored. The file manifest stores the \<code>Sources\\</code> structure in JSON format on OSS. This is suitable for scenarios with many files to package.</p>
+     * <p>The address where the file manifest is stored. The file manifest stores the `Sources` structure in JSON format on OSS. This is suitable for scenarios with many files to package.</p>
      * <blockquote>
-     * <p>Specify either this parameter or <code>Sources</code>. In the manifest file, the <code>URI</code> parameter is required and the <code>Alias</code> parameter is optional. \<code>SourceManifestURI\\</code> supports up to 80,000 packaging rules.</p>
+     * <p>Specify either this parameter or <code>Sources</code>. In the manifest file, the <code>URI</code> parameter is required and the <code>Alias</code> parameter is optional. `SourceManifestURI` supports up to 80,000 packaging rules.</p>
      * <blockquote>
      * <p>Warning: When you save the content to OSS, specify the OSS address of the file for this parameter.</p>
      * </blockquote>
@@ -63,9 +63,9 @@ public class CreateFileCompressionTaskRequest extends TeaModel {
     /**
      * <p>A list of files to package and their packaging rules.</p>
      * <blockquote>
-     * <p>Specify either this parameter or \<code>SourceManifestURI\\</code>. \<code>Sources\\</code> supports a maximum of 100 packaging rules.</p>
+     * <p>Specify either this parameter or `SourceManifestURI`. `Sources` supports a maximum of 100 packaging rules.</p>
      * <blockquote>
-     * <p>Warning: If you have more than 100 packaging rules, use the \<code>SourceManifestURI\\</code> parameter.</p>
+     * <p>Warning: If you have more than 100 packaging rules, use the `SourceManifestURI` parameter.</p>
      * </blockquote>
      * </blockquote>
      */
@@ -74,7 +74,7 @@ public class CreateFileCompressionTaskRequest extends TeaModel {
 
     /**
      * <p>The OSS address of the output file. The compressed file is named after the file name in this path, such as <code>name.zip</code>.</p>
-     * <p>The OSS address must be in the \<code>oss\\://${Bucket}/${Object}\\</code> format. \<code>${Bucket}\\</code> is the name of the OSS bucket that is in the same region as the current project. \<code>${Object}\\</code> is the full path of the file, including the file name extension.</p>
+     * <p>The OSS address must be in the `oss://${Bucket}/${Object}` format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -180,7 +180,7 @@ public class CreateFileCompressionTaskRequest extends TeaModel {
          * <ul>
          * <li><p>Avoid creating files with duplicate names during the renaming process. If duplicate names exist, you may not be able to decompress the file in the compressed package. This depends on the decompression program you use.</p>
          * </li>
-         * <li><p>Format requirement: The value must start with a forward slash (\<code>/\\</code>), such as <code>/new-dir/alias.doc</code>.</p>
+         * <li><p>Format requirement: The value must start with a forward slash (`/`), such as <code>/new-dir/alias.doc</code>.</p>
          * </li>
          * </ul>
          * </blockquote>
@@ -208,11 +208,11 @@ public class CreateFileCompressionTaskRequest extends TeaModel {
 
         /**
          * <p>The OSS address of the directory or file to package.</p>
-         * <p>The OSS address must be in the \<code>oss\\://${Bucket}/${Object}\\</code> format. \<code>${Bucket}\\</code> is the name of the OSS bucket that is in the same region as the current project. \<code>${Object}\\</code> is described as follows:</p>
+         * <p>The OSS address must be in the `oss://${Bucket}/${Object}` format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Object}` is described as follows:</p>
          * <ul>
-         * <li><p>To package a directory, \<code>${Object}\\</code> is the directory name.</p>
+         * <li><p>To package a directory, `${Object}` is the directory name.</p>
          * </li>
-         * <li><p>To package a file, \<code>${Object}\\</code> is the full path of the file, including the file name extension.</p>
+         * <li><p>To package a file, `${Object}` is the full path of the file, including the file name extension.</p>
          * </li>
          * </ul>
          * 

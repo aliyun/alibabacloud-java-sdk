@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddStoryFilesShrinkRequest extends TeaModel {
     /**
-     * <p>The name of the dataset.</p>
+     * <p>The dataset name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,14 +15,14 @@ public class AddStoryFilesShrinkRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The objects that you want to add.</p>
+     * <p>The list of files to add.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Files")
     public String filesShrink;
 
     /**
-     * <p>The ID of the story.</p>
+     * <p>The story ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class AddStoryFilesShrinkRequest extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The name of the project.</p>
+     * <p>The project name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -11,7 +11,7 @@ public class CreateImageModerationTaskShrinkRequest extends TeaModel {
     public String credentialConfigShrink;
 
     /**
-     * <p>The frame capture frequency. This parameter is used for GIF and long image detection. The default value is 1.</p>
+     * <p>The frame capture frequency. This parameter is dedicated to GIF and long image detection. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -20,7 +20,7 @@ public class CreateImageModerationTaskShrinkRequest extends TeaModel {
     public Long interval;
 
     /**
-     * <p>The maximum number of frames to capture. This parameter is used for GIF and long image detection. The default value is 1.</p>
+     * <p>The maximum number of captured frames. This parameter is dedicated to GIF and long image detection. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -29,13 +29,13 @@ public class CreateImageModerationTaskShrinkRequest extends TeaModel {
     public Long maxFrames;
 
     /**
-     * <p>The notification configuration. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
+     * <p>The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public String notificationShrink;
 
     /**
-     * <p>The project name. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,8 +51,8 @@ public class CreateImageModerationTaskShrinkRequest extends TeaModel {
     public String scenesShrink;
 
     /**
-     * <p>The OSS URI of the image.</p>
-     * <p>The URI must follow the <code>oss://&lt;Bucket&gt;/&lt;Object&gt;</code> format. <code>&lt;Bucket&gt;</code> is the name of the OSS bucket that is in the same region as the project. <code>&lt;Object&gt;</code> is the full path of the file, including the file name extension.</p>
+     * <p>The OSS URL of the image.</p>
+     * <p>The OSS URL format is <code>oss://&lt;Bucket&gt;/&lt;Object&gt;</code>, where <code>&lt;Bucket&gt;</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>&lt;Object&gt;</code> is the full path of the file including the file name extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class CreateImageModerationTaskShrinkRequest extends TeaModel {
     public String sourceURI;
 
     /**
-     * <p>The custom tags. You can use tags to search for and filter asynchronous tasks.</p>
+     * <p>The custom tags used to search and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -73,7 +73,7 @@ public class CreateImageModerationTaskShrinkRequest extends TeaModel {
     public String tagsShrink;
 
     /**
-     * <p>The custom information. This information is returned in the asynchronous notification message to help you associate the message with your system. The value can be up to 2,048 bytes long.</p>
+     * <p>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>test-data</p>

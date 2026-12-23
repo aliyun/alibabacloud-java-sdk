@@ -15,14 +15,14 @@ public class ContextualRetrievalShrinkRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The conversation history and tool calling history. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total count of 2*n+1, and the length of the latest question cannot exceed 1,000 characters. The conversation history is limited to 100 messages.</p>
+     * <p>The conversation history and tool calling (invoke) history. The latest message is at the end (index n-1), and the legacy message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total of 2*n+1 messages, and the length of the latest question cannot exceed 1,000 characters. The maximum length of the conversation history is 100.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Messages")
     public String messagesShrink;
 
     /**
-     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1">Create a project</a>.</p>
+     * <p>The name of the project. For information about how to obtain the project name, see <a href="https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class ContextualRetrievalShrinkRequest extends TeaModel {
     public Boolean recallOnly;
 
     /**
-     * <p>The list of smart cluster IDs, which are used to retrieve files within specific smart clusters.</p>
+     * <p>The list of smart cluster IDs used to retrieve files within specific smart clusters.</p>
      */
     @NameInMap("SmartClusterIds")
     public String smartClusterIdsShrink;

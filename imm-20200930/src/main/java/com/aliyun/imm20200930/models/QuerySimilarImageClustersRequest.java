@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QuerySimilarImageClustersRequest extends TeaModel {
     /**
-     * <p>The custom tags, which are used to filter tasks.</p>
+     * <p>The custom labels used to filter tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;: &quot;val&quot;}</p>
@@ -14,7 +14,7 @@ public class QuerySimilarImageClustersRequest extends TeaModel {
     public String customLabels;
 
     /**
-     * <p>The name of the dataset. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
+     * <p>The name of the dataset. For more information about how to obtain the dataset name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class QuerySimilarImageClustersRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The number of entries per page. Value range: 0 to 100. Default value: 100.</p>
+     * <p>The maximum number of clusters to return. Valid values: (0, 100]. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -34,9 +34,9 @@ public class QuerySimilarImageClustersRequest extends TeaModel {
 
     /**
      * <p>The pagination token.</p>
-     * <p>If the total number of clusters is greater than the value of MaxResults, you must specify this parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.</p>
+     * <p>If the total number of files exceeds the value of MaxResults, this token is used for pagination. The system returns the list of file information in lexicographical order starting from NextToken.</p>
      * <blockquote>
-     * <p> The first time you call this operation in a query, set this parameter to null.</p>
+     * <p>Set this parameter to empty when you call this operation for the first time in a query.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class QuerySimilarImageClustersRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The sorting order. Valid values:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
      * <li>asc: ascending order.</li>
      * <li>desc: descending order. This is the default value.</li>
@@ -59,7 +59,7 @@ public class QuerySimilarImageClustersRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,10 +69,12 @@ public class QuerySimilarImageClustersRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The sorting field.</p>
+     * <p>The field by which to sort the results. Valid values:</p>
      * <ul>
-     * <li>CreateTime: the time when the clusters were created.</li>
-     * <li>UpdateTime: the time when the clusters were updated. This is the default value.</li>
+     * <li><p>CreateTime: the creation time of the cluster.</p>
+     * </li>
+     * <li><p>UpdateTime: the update time of the cluster. This is the default value.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

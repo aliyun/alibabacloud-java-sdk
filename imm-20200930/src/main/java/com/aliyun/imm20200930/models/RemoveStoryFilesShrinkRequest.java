@@ -15,7 +15,7 @@ public class RemoveStoryFilesShrinkRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The files that you want to delete.</p>
+     * <p>The list of files to delete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Files")

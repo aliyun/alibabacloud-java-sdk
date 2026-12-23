@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResumeBatchRequest extends TeaModel {
     /**
-     * <p>The ID of the batch processing task. You can obtain the ID of the batch processing task from the response of the <a href="https://help.aliyun.com/document_detail/606694.html">CreateBatch</a> operation.</p>
+     * <p>The ID of the batch task. For more information about how to obtain the batch task ID, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch task</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ResumeBatchRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The name of the project. You can obtain the name of the project from the response of the <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a> operation.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

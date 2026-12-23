@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateBindingResponseBody extends TeaModel {
     /**
-     * <p>The information about the binding.</p>
+     * <p>The binding information.</p>
      */
     @NameInMap("Binding")
     public Binding binding;

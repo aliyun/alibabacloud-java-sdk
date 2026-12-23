@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class ListBatchesRequest extends TeaModel {
     /**
-     * <p>The maximum number of results to return. Valid values: 0 to 100.</p>
-     * <p>If you do not specify this parameter or set the parameter to 0, the default value of 100 is used.</p>
+     * <p>The maximum number of files to return. Valid values: 0 to 100.
+     * If you do not specify this parameter or set it to 0, the default value is 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -15,9 +15,9 @@ public class ListBatchesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token.</p>
-     * <p>The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.</p>
-     * <p>You do not need to specify this parameter in your initial request.</p>
+     * <p>The pagination token.
+     * If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken value.
+     * Leave this parameter empty when you call this operation for the first time.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==</p>
@@ -26,10 +26,10 @@ public class ListBatchesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The sort order. Valid values:</p>
+     * <p>The sorting order. Valid values:</p>
      * <ul>
-     * <li>ASC: sorts the results in ascending order. This is the default sort order.</li>
-     * <li>DES: sorts the results in descending order.</li>
+     * <li>ASC: Ascending order. Default value.</li>
+     * <li>DES: Descending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class ListBatchesRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The name of the project.<a href="~~478153~~"></a></p>
+     * <p>The name of the project. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,10 @@ public class ListBatchesRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The sort field. Valid values:</p>
+     * <p>The field used for sorting. Valid values:</p>
      * <ul>
-     * <li>CreateTime</li>
-     * <li>UpdateTime</li>
+     * <li>CreateTime: Sorts by task creation time.</li>
+     * <li>UpdateTime: Sorts by task update time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,13 +62,13 @@ public class ListBatchesRequest extends TeaModel {
     public String sort;
 
     /**
-     * <p>The task status.</p>
+     * <p>The status of the batch task. Valid values:</p>
      * <ul>
-     * <li>Ready: The task is newly created and ready.</li>
-     * <li>Running: The task is running.</li>
-     * <li>Failed: The task failed and cannot be automatically recovered.</li>
+     * <li>Ready: The task is ready. A newly created task is in the Ready state.</li>
+     * <li>Running: The task is running. This is the normal state of an executing task.</li>
+     * <li>Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.</li>
      * <li>Suspended: The task is suspended.</li>
-     * <li>Succeeded: The task is successful.</li>
+     * <li>Succeeded: The task is completed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class ListBatchesRequest extends TeaModel {
     public String state;
 
     /**
-     * <p>The custom tag. You can use this parameter to query tasks that have the specified tag.</p>
+     * <p>The custom task tags. If the Tags parameter is specified when a task is created, you can use this parameter to search for tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>test=val1</p>

@@ -5,16 +5,25 @@ import com.aliyun.tea.*;
 
 public class AssumeRoleChain extends TeaModel {
     /**
-     * <p>The authorization chains.</p>
+     * <p>The list of authorization links.</p>
      */
     @NameInMap("Chain")
     public java.util.List<AssumeRoleChainNode> chain;
 
     /**
-     * <p>The policy.</p>
+     * <p>The authorization policy.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>{
+     *   &quot;Statement&quot;: [
+     *     {
+     *       &quot;Action&quot;: &quot;oss:<em>&quot;,
+     *       &quot;Effect&quot;: &quot;Allow&quot;,
+     *       &quot;Resource&quot;: &quot;</em>&quot;
+     *     }
+     *   ],
+     *   &quot;Version&quot;: &quot;1&quot;
+     * }</p>
      */
     @NameInMap("Policy")
     public String policy;

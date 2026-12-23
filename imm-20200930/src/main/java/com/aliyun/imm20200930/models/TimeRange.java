@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TimeRange extends TeaModel {
     /**
-     * <p>The end time.</p>
+     * <p>end time</p>
      * 
      * <strong>example:</strong>
      * <p>2016-12-31T00:00:00+08:00</p>
@@ -14,7 +14,7 @@ public class TimeRange extends TeaModel {
     public String end;
 
     /**
-     * <p>The start time.</p>
+     * <p>start time</p>
      * 
      * <strong>example:</strong>
      * <p>2016-12-31T00:00:00+08:00</p>

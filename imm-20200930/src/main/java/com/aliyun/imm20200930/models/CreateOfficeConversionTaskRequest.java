@@ -15,7 +15,7 @@ public class CreateOfficeConversionTaskRequest extends TeaModel {
      * <p>The end page for the document conversion. The default value is -1, which indicates that all pages from the start page to the last page are converted.</p>
      * <blockquote>
      * <ul>
-     * <li><p>If the source file is a spreadsheet, you must specify the worksheet number (\<code>SheetIndex\\</code>).</p>
+     * <li><p>If the source file is a spreadsheet, you must specify the worksheet number (`SheetIndex`).</p>
      * </li>
      * <li><p>If the document has many pages, we recommend that you convert them in batches. Otherwise, the conversion may time out.</p>
      * </li>
@@ -166,7 +166,7 @@ public class CreateOfficeConversionTaskRequest extends TeaModel {
     public Notification notification;
 
     /**
-     * <p>The page numbers to convert. This parameter has a higher priority than the \<code>StartPage\\</code> and \<code>EndPage\\</code> parameters. The format is as follows:</p>
+     * <p>The page numbers to convert. This parameter has a higher priority than the `StartPage` and `EndPage` parameters. The format is as follows:</p>
      * <ul>
      * <li><p>Separate multiple page numbers with commas (,), for example, 1,2.</p>
      * </li>
@@ -309,7 +309,7 @@ public class CreateOfficeConversionTaskRequest extends TeaModel {
 
     /**
      * <p>The storage address of the source data.</p>
-     * <p>The OSS address must be in the oss\://${Bucket}/${Object} format. \<code>${Bucket}\\</code> is the name of the OSS bucket that is in the same region as the current project. \<code>${Object}\\</code> is the full path of the file, including the file name extension.</p>
+     * <p>The OSS address must be in the oss://${Bucket}/${Object} format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Object}` is the full path of the file, including the file name extension.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket/test-object</p>
@@ -378,7 +378,7 @@ public class CreateOfficeConversionTaskRequest extends TeaModel {
      * <p>The template for the output address of the converted document.</p>
      * <p>The address must be in the <code>oss://{bucket}/{tags.custom}/{dirname}/{barename}.{autoext}</code> format. For more information, see <a href="https://help.aliyun.com/document_detail/465762.html">TargetURI templates</a>.</p>
      * <blockquote>
-     * <p>Specify either this parameter or \<code>TargetURIPrefix\\</code>.</p>
+     * <p>Specify either this parameter or `TargetURIPrefix`.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -389,9 +389,9 @@ public class CreateOfficeConversionTaskRequest extends TeaModel {
 
     /**
      * <p>The prefix of the storage address for the output file after document conversion.</p>
-     * <p>The prefix must be in the <code>oss://${Bucket}/${Prefix}/</code> format. \<code>${Bucket}\\</code> is the name of the OSS bucket that is in the same region as the current project. \<code>${Prefix}\\</code> is the prefix of the storage address for the output file.</p>
+     * <p>The prefix must be in the <code>oss://${Bucket}/${Prefix}/</code> format. `${Bucket}` is the name of the OSS bucket that is in the same region as the current project. `${Prefix}` is the prefix of the storage address for the output file.</p>
      * <blockquote>
-     * <p>Specify either this parameter or \<code>TargetURI\\</code>.</p>
+     * <p>Specify either this parameter or `TargetURI`.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -701,7 +701,7 @@ public class CreateOfficeConversionTaskRequest extends TeaModel {
 
         /**
          * <p>The OSS address of the source image.</p>
-         * <p>The OSS address must be in the oss\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.</p>
+         * <p>The OSS address must be in the oss://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.</p>
          * <p>Supported image formats: jpg, jp2, png, tiff, webp, bmp, and svg.</p>
          * 
          * <strong>example:</strong>

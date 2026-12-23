@@ -25,9 +25,10 @@ public class CreateHighlightTaskShrinkRequest extends TeaModel {
     /**
      * <p>The highlight recognition mode. Valid values:</p>
      * <ul>
-     * <li>Scene: scene and frame recognition</li>
-     * <li>Average: average clip recognition
-     * Default value: Average.</li>
+     * <li><p>Scene: scene and frame recognition</p>
+     * </li>
+     * <li><p>Average: average clip recognition. This is the default value.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,7 +38,7 @@ public class CreateHighlightTaskShrinkRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples">Asynchronous notification message format</a>.</p>
+     * <p>The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public String notificationShrink;
@@ -60,7 +61,7 @@ public class CreateHighlightTaskShrinkRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The list of media resources to be processed. You can specify up to 10 videos.</p>
+     * <p>The list of media resources to be processed. A maximum of 10 videos are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Sources")
@@ -78,9 +79,12 @@ public class CreateHighlightTaskShrinkRequest extends TeaModel {
     /**
      * <p>The processing type. Valid values:</p>
      * <ul>
-     * <li>Retrieval: highlight extraction</li>
-     * <li>Concat: video composition</li>
-     * <li>Compose: one-click video creation</li>
+     * <li><p>Retrieval: highlight extraction</p>
+     * </li>
+     * <li><p>Concat: video composition</p>
+     * </li>
+     * <li><p>Compose: one-click video creation</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -15,7 +15,7 @@ public class RemoveStoryFilesRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The files that you want to delete.</p>
+     * <p>The list of files to delete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Files")
@@ -80,8 +80,7 @@ public class RemoveStoryFilesRequest extends TeaModel {
 
     public static class RemoveStoryFilesRequestFiles extends TeaModel {
         /**
-         * <p>The URI of the Object Storage Service (OSS) bucket where you store the files that you want to delete.</p>
-         * <p>Specify the value in the oss://${Bucket}/${Object} format. <code>${Bucket}</code> specifies the name of the OSS bucket that resides in the same region as the current project. <code>${Object}</code> specifies the complete path to the files that have an extension.</p>
+         * <p>The storage location of the file. The OSS address format is oss://${Bucket}/${Object}, where <code>${Bucket}</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>${Object}</code> is the full path of the file including the file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object</p>

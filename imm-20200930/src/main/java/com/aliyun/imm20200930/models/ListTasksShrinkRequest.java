@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListTasksShrinkRequest extends TeaModel {
     /**
-     * <p>The task end time range. You can specify this parameter to filter tasks that end within the specified range.</p>
+     * <p>The time range for the task end time. You can use this parameter to filter tasks that ended within a specific time period.</p>
      */
     @NameInMap("EndTimeRange")
     public String endTimeRangeShrink;
 
     /**
-     * <p>The maximum number of results to return. Valid value range: (0, 100]. Default value: 100.</p>
+     * <p>The maximum number of tasks to return. Valid values: 1 to 100. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -21,9 +21,9 @@ public class ListTasksShrinkRequest extends TeaModel {
 
     /**
      * <p>The pagination token.</p>
-     * <p>The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.</p>
+     * <p>If the total number of files exceeds the specified MaxResults value, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken.</p>
      * <blockquote>
-     * <p> Leave this parameter empty in your first call to the operation.</p>
+     * <p>Leave this parameter empty when you call this operation for the first time in a query.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -35,8 +35,10 @@ public class ListTasksShrinkRequest extends TeaModel {
     /**
      * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li>asc: in ascending order. This is the default value.</li>
-     * <li>desc: in descending order.</li>
+     * <li><p>asc (default): ascending order</p>
+     * </li>
+     * <li><p>desc: descending order</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,7 +48,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The name of the project.<a href="~~478153~~"></a></p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,7 +58,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>Specifies whether to return request parameters in the initial request to create the task. Default value: False.</p>
+     * <p>Specifies whether to return the initial request parameters used to create the task. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -65,11 +67,14 @@ public class ListTasksShrinkRequest extends TeaModel {
     public Boolean requestDefinition;
 
     /**
-     * <p>The field used to sort the results by. Valid values:</p>
+     * <p>The sorting rules for the returned node information list. Valid values:</p>
      * <ul>
-     * <li>TaskId: sorts the results by task ID. This is the default sort field.</li>
-     * <li>StartTime: sorts the results by task start time.</li>
-     * <li>StartTime: sorts the results by task end time.</li>
+     * <li><p>TaskId (default): the node ID.</p>
+     * </li>
+     * <li><p>StartTime: the node start time.</p>
+     * </li>
+     * <li><p>EndTime: the node end time.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,17 +84,20 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String sort;
 
     /**
-     * <p>The task start time range. You can specify this parameter to filter tasks that start within the specified range.</p>
+     * <p>The time range for the task start time. You can use this parameter to filter tasks that started within a specific time period.</p>
      */
     @NameInMap("StartTimeRange")
     public String startTimeRangeShrink;
 
     /**
-     * <p>The task status. Valid values:</p>
+     * <p>The running status of the task. Valid values:</p>
      * <ul>
-     * <li>Running: The task is running.</li>
-     * <li>Succeeded: The task is successful.</li>
-     * <li>Failed: The task failed.</li>
+     * <li><p>Running: The task is running.</p>
+     * </li>
+     * <li><p>Succeeded: The task execution succeeded.</p>
+     * </li>
+     * <li><p>Failed: The task execution failed.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +107,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The custom tags of tasks.</p>
+     * <p>The custom task tag. If you specified the Tag parameter when creating a task, you can use this parameter to search for the task.</p>
      * 
      * <strong>example:</strong>
      * <p>test=val1</p>
@@ -108,7 +116,7 @@ public class ListTasksShrinkRequest extends TeaModel {
     public String tagSelector;
 
     /**
-     * <p>The task types.</p>
+     * <p>The list of task types to query.</p>
      */
     @NameInMap("TaskTypes")
     public String taskTypesShrink;

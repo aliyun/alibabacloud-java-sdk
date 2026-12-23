@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateLocationDateClusteringTaskRequest extends TeaModel {
     /**
-     * <p>The dataset name. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
+     * <p>The name of the dataset. For more information about how to obtain the dataset name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
     /**
      * <p>The date clustering settings.</p>
      * <blockquote>
-     * <p>Notice: Modifying this setting also affects existing spatio-temporal clusters in your <code>Dataset</code>.</p>
+     * <p>Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -27,7 +27,7 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
     /**
      * <p>The location clustering settings.</p>
      * <blockquote>
-     * <p>Notice: Modifying this setting also affects existing spatio-temporal clusters in your <code>Dataset</code>.</p>
+     * <p>Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -35,13 +35,13 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
     public CreateLocationDateClusteringTaskRequestLocationOptions locationOptions;
 
     /**
-     * <p>The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
+     * <p>The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public Notification notification;
 
     /**
-     * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>Custom tags used to search for and filter asynchronous tasks.</p>
+     * <p>The custom tags used to search for and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -62,7 +62,7 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
     public java.util.Map<String, ?> tags;
 
     /**
-     * <p>Custom information that is returned in the asynchronous notification message. This helps you associate the notification message with your system. The maximum length is 2,048 bytes.</p>
+     * <p>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>test-data</p>
@@ -133,9 +133,9 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
 
     public static class CreateLocationDateClusteringTaskRequestDateOptions extends TeaModel {
         /**
-         * <p>The maximum number of gap days allowed in a single spatio-temporal group. The value must be in the range of 0 to 99,999.</p>
-         * <p>For example, a user has photos from March 4–5 and March 7, but not from March 6. If you assume that the photos from March 4–7 belong to the same trip, set this parameter to <code>1 day</code>. This allows the gap of <code>1 day</code> on March 6 to be included in the same spatio-temporal cluster.</p>
-         * <p>Set this parameter to a value from 0 to 3.</p>
+         * <p>The maximum allowed interval in days within a single spatiotemporal cluster. Valid values: 0 to 99999.</p>
+         * <p>For example, a user has photos taken on March 4 to 5 and March 7, but no photos on March 6. If you assume that March 4 to 7 should belong to the same trip, set this field to 1. This allows a 1-day gap such as March 6 to be classified into the same spatiotemporal cluster.</p>
+         * <p>Recommended values: 0 to 3.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -145,8 +145,8 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
         public Long gapDays;
 
         /**
-         * <p>The maximum number of days in a single spatio-temporal group. The value must be in the range of 1 to 99,999. Clusters with more days than this value are not detected or stored.</p>
-         * <p>For example, if a user takes photos in the same location for more than 15 consecutive days, this location might be their residence rather than a travel destination. If you want to exclude this time period and location from the spatio-temporal clusters, set this parameter to 15.</p>
+         * <p>The maximum number of days contained in a single spatiotemporal cluster. Valid values: 1 to 99999. Clusters with more days than this value are not detected or stored.</p>
+         * <p>For example, if a user takes photos in a place for more than 15 consecutive days, the place is likely a residence rather than a travel destination. If you do not want this period and location to be included in the spatiotemporal clusters, set this parameter to 15.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -156,8 +156,8 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
         public Long maxDays;
 
         /**
-         * <p>The minimum number of days in a single spatio-temporal group. The value must be in the range of 1 to 99,999. Clusters with fewer days than this value are not detected or stored.</p>
-         * <p>For example, if you do not want to include one-day trips in the generated groups, set this parameter to 2.</p>
+         * <p>The minimum number of days contained in a single spatiotemporal cluster. Valid values: 1 to 99999. Clusters with fewer days than this value are not detected or stored.</p>
+         * <p>For example, if you do not want the generated clusters to include one-day trips, set this parameter to 2.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,15 +199,12 @@ public class CreateLocationDateClusteringTaskRequest extends TeaModel {
 
     public static class CreateLocationDateClusteringTaskRequestLocationOptions extends TeaModel {
         /**
-         * <p>A list of administrative levels for grouping. You can select multiple levels.</p>
-         * <p>For example, a user uploads photos taken in Hangzhou from March 3 to March 5 and photos taken in Jiaxing from March 6 to March 8. If you set this parameter to <code>[&quot;city&quot;, &quot;province&quot;]</code>, the following spatio-temporal clusters are generated:</p>
+         * <p>The list of administrative levels for clustering. Multiple values are supported.</p>
+         * <p>For example, a user uploads photos taken in Hangzhou from March 3 to March 5 and photos taken in Jiaxing from March 6 to March 8. If this parameter is set to <code>[&quot;city&quot;, &quot;province&quot;]</code>, the generated spatiotemporal clusters include:</p>
          * <ul>
-         * <li><p>March 3 to March 5, Hangzhou</p>
-         * </li>
-         * <li><p>March 6 to March 8, Jiaxing</p>
-         * </li>
-         * <li><p>March 3 to March 8, Zhejiang</p>
-         * </li>
+         * <li>March 3 to March 5, Hangzhou</li>
+         * <li>March 6 to March 8, Jiaxing</li>
+         * <li>March 3 to March 8, Zhejiang</li>
          * </ul>
          * <p>This parameter is required.</p>
          */

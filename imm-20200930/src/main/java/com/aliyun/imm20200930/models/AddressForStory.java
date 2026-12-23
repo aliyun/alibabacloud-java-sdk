@@ -8,7 +8,7 @@ public class AddressForStory extends TeaModel {
      * <p>The city.</p>
      * 
      * <strong>example:</strong>
-     * <p>杭州市</p>
+     * <p>Hangzhou</p>
      */
     @NameInMap("City")
     public String city;
@@ -17,7 +17,7 @@ public class AddressForStory extends TeaModel {
      * <p>The country.</p>
      * 
      * <strong>example:</strong>
-     * <p>中国</p>
+     * <p>China</p>
      */
     @NameInMap("Country")
     public String country;
@@ -26,7 +26,7 @@ public class AddressForStory extends TeaModel {
      * <p>The district.</p>
      * 
      * <strong>example:</strong>
-     * <p>滨江区</p>
+     * <p>Binjiang District</p>
      */
     @NameInMap("District")
     public String district;
@@ -35,7 +35,7 @@ public class AddressForStory extends TeaModel {
      * <p>The province.</p>
      * 
      * <strong>example:</strong>
-     * <p>浙江省</p>
+     * <p>Zhejiang Province</p>
      */
     @NameInMap("Province")
     public String province;
@@ -44,7 +44,7 @@ public class AddressForStory extends TeaModel {
      * <p>The township.</p>
      * 
      * <strong>example:</strong>
-     * <p>长河街道</p>
+     * <p>Changhe Subdistrict</p>
      */
     @NameInMap("Township")
     public String township;

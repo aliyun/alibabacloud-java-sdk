@@ -16,7 +16,7 @@ public class DetectImageFacesRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test-project</p>
+     * <p>immtest</p>
      */
     @NameInMap("ProjectName")
     public String projectName;

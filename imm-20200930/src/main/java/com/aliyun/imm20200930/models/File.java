@@ -6,18 +6,12 @@ import com.aliyun.tea.*;
 public class File extends TeaModel {
     /**
      * <p>The allowed origins for cross-origin requests.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://aliyundoc.com">https://aliyundoc.com</a></p>
      */
     @NameInMap("AccessControlAllowOrigin")
     public String accessControlAllowOrigin;
 
     /**
      * <p>The allowed methods for the cross-origin request.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>PUT</p>
      */
     @NameInMap("AccessControlRequestMethod")
     public String accessControlRequestMethod;
@@ -30,27 +24,18 @@ public class File extends TeaModel {
 
     /**
      * <p>The album.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>FirstAlbum</p>
      */
     @NameInMap("Album")
     public String album;
 
     /**
      * <p>The album artist.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Jane</p>
      */
     @NameInMap("AlbumArtist")
     public String albumArtist;
 
     /**
      * <p>The artist.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Jane</p>
      */
     @NameInMap("Artist")
     public String artist;
@@ -69,9 +54,6 @@ public class File extends TeaModel {
 
     /**
      * <p>The bitrate, in bit/s.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>13091201</p>
      */
     @NameInMap("Bitrate")
     public Long bitrate;
@@ -79,18 +61,12 @@ public class File extends TeaModel {
     /**
      * <p>The web cache behavior that the browser should use when the object is downloaded.</p>
      * <p>This parameter is returned only if the Cache-Control HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>no-cache</p>
      */
     @NameInMap("CacheControl")
     public String cacheControl;
 
     /**
      * <p>The composer.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Jane</p>
      */
     @NameInMap("Composer")
     public String composer;
@@ -98,9 +74,6 @@ public class File extends TeaModel {
     /**
      * <p>The name of the object when it is downloaded.</p>
      * <p>This parameter is returned only if the Content-Disposition HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>attachment; filename =test.jpg</p>
      */
     @NameInMap("ContentDisposition")
     public String contentDisposition;
@@ -108,9 +81,6 @@ public class File extends TeaModel {
     /**
      * <p>The content encoding format of the object when it is downloaded.</p>
      * <p>This parameter is returned only if the Content-Encoding HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>UTF-8</p>
      */
     @NameInMap("ContentEncoding")
     public String contentEncoding;
@@ -118,36 +88,24 @@ public class File extends TeaModel {
     /**
      * <p>The language of the object content.</p>
      * <p>This parameter is returned only if the Content-Language HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>zh-CN</p>
      */
     @NameInMap("ContentLanguage")
     public String contentLanguage;
 
     /**
      * <p>The MD5 hash of the object content.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>HZwoCnxPZ/fvhz4oRJ2+Fw==</p>
      */
     @NameInMap("ContentMd5")
     public String contentMd5;
 
     /**
      * <p>The content type of the file (MIME type).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>image/jpeg</p>
      */
     @NameInMap("ContentType")
     public String contentType;
 
     /**
      * <p>The time when the metadata was created. The time is in the RFC3339Nano format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2021-06-29T14:50:13.011643661+08:00</p>
      */
     @NameInMap("CreateTime")
     public String createTime;
@@ -163,58 +121,36 @@ public class File extends TeaModel {
 
     /**
      * <p>The custom ID of the file, which you can use to associate the file with an ID in your business system. When the file is indexed into a dataset, this ID is stored as a metadata attribute. We recommend using a globally unique value.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>member-image-id-0001</p>
      */
     @NameInMap("CustomId")
     public String customId;
 
     /**
      * <p>Custom key-value labels for the file. This parameter is optional and can be used to store business-specific data and to filter queries.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{
-     *       &quot;MemberName&quot;: &quot;Tim&quot;,
-     *       &quot;Enabled&quot;: &quot;True&quot;,
-     *       &quot;ItemCount&quot;: &quot;10&quot;
-     * }</p>
      */
     @NameInMap("CustomLabels")
     public java.util.Map<String, ?> customLabels;
 
     /**
      * <p>The dataset name. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>test-dataset</p>
      */
     @NameInMap("DatasetName")
     public String datasetName;
 
     /**
      * <p>The total duration of the video, in seconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>15.263000</p>
      */
     @NameInMap("Duration")
     public Double duration;
 
     /**
      * <p>An ETag is generated when an object is created. The ETag identifies the content of an object.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;1D9C280A7C4F67F7EF873E28449****&quot;</p>
      */
     @NameInMap("ETag")
     public String ETag;
 
     /**
      * <p>The original EXIF information of the image, stored as a serialized JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/44975.html">Obtain image information</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;Compression&quot;:{&quot;value&quot;:&quot;6&quot;},&quot;DateTime&quot;:{&quot;value&quot;:&quot;2020:08:19 17:11:11&quot;}}</p>
      */
     @NameInMap("EXIF")
     public String EXIF;
@@ -227,9 +163,6 @@ public class File extends TeaModel {
 
     /**
      * <p>The number of figures.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10</p>
      */
     @NameInMap("FigureCount")
     public Long figureCount;
@@ -242,72 +175,48 @@ public class File extends TeaModel {
 
     /**
      * <p>The time when the file was last accessed. The time is in the RFC3339Nano format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2021-06-29T14:50:13.011643661+08:00</p>
      */
     @NameInMap("FileAccessTime")
     public String fileAccessTime;
 
     /**
      * <p>The time when the file was created. The time is in the RFC3339Nano format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2021-06-29T14:50:13.011643661+08:00</p>
      */
     @NameInMap("FileCreateTime")
     public String fileCreateTime;
 
     /**
      * <p>The hash of the file.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1d9c280a7c4f67f7ef873e28449dbe17</p>
      */
     @NameInMap("FileHash")
     public String fileHash;
 
     /**
      * <p>The time when the file was last modified. The time is in the RFC3339Nano format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2021-06-29T14:50:13.011643661+08:00</p>
      */
     @NameInMap("FileModifiedTime")
     public String fileModifiedTime;
 
     /**
      * <p>The name of the file. For an OSS object, this parameter is the ObjectKey.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>sampleobject.jpg</p>
      */
     @NameInMap("Filename")
     public String filename;
 
     /**
      * <p>The full name of the media format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>QuickTime / MOV</p>
      */
     @NameInMap("FormatLongName")
     public String formatLongName;
 
     /**
      * <p>The name of the media format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>mov</p>
      */
     @NameInMap("FormatName")
     public String formatName;
 
     /**
      * <p>The height of the image, in pixels (px).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>500</p>
      */
     @NameInMap("ImageHeight")
     public Long imageHeight;
@@ -320,9 +229,6 @@ public class File extends TeaModel {
 
     /**
      * <p>The width of the image, in pixels (px).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>270</p>
      */
     @NameInMap("ImageWidth")
     public Long imageWidth;
@@ -347,27 +253,18 @@ public class File extends TeaModel {
 
     /**
      * <p>The language in BCP 47 format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>eng</p>
      */
     @NameInMap("Language")
     public String language;
 
     /**
      * <p>The GPS latitude and longitude.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>30.134390,120.074997</p>
      */
     @NameInMap("LatLong")
     public String latLong;
 
     /**
      * <p>The media type of the file.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>image</p>
      */
     @NameInMap("MediaType")
     public String mediaType;
@@ -383,27 +280,18 @@ public class File extends TeaModel {
 
     /**
      * <p>The text detected in the image.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>阿里云IMM</p>
      */
     @NameInMap("OCRTexts")
     public String OCRTexts;
 
     /**
      * <p>The CRC-64 value of the object.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>559890638950338001</p>
      */
     @NameInMap("OSSCRC64")
     public String OSSCRC64;
 
     /**
      * <p>The OSS delete marker.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CAEQMhiBgIDXiaaB0BYiIGQzYmRkZGUxMTM1ZDRjOTZhNjk4YjRjMTAyZjhl****</p>
      */
     @NameInMap("OSSDeleteMarker")
     public String OSSDeleteMarker;
@@ -411,27 +299,18 @@ public class File extends TeaModel {
     /**
      * <p>The expiration time of the OSS object.</p>
      * <p>This parameter is returned only if the Expires HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2120-01-01T12:00:00.000Z</p>
      */
     @NameInMap("OSSExpiration")
     public String OSSExpiration;
 
     /**
      * <p>The type of the OSS object. A common value is <code>Normal</code>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Normal</p>
      */
     @NameInMap("OSSObjectType")
     public String OSSObjectType;
 
     /**
      * <p>The storage class of the OSS object.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Standard</p>
      */
     @NameInMap("OSSStorageClass")
     public String OSSStorageClass;
@@ -439,9 +318,6 @@ public class File extends TeaModel {
     /**
      * <p>The tags of the OSS object.</p>
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/106678.html">Object tagging</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;key&quot;: &quot;val&quot;}</p>
      */
     @NameInMap("OSSTagging")
     public java.util.Map<String, ?> OSSTagging;
@@ -449,18 +325,12 @@ public class File extends TeaModel {
     /**
      * <p>The number of tags on the OSS object.</p>
      * <p>This parameter is returned only if tags are set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/106678.html">Object tagging</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2</p>
      */
     @NameInMap("OSSTaggingCount")
     public Long OSSTaggingCount;
 
     /**
      * <p>The URI of the OSS file. This parameter is returned only if the URI is a PDS address.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>oss://examplebucket/sampleobject.jpg</p>
      */
     @NameInMap("OSSURI")
     public String OSSURI;
@@ -468,9 +338,6 @@ public class File extends TeaModel {
     /**
      * <p>The user-defined metadata of the OSS object.</p>
      * <p>This parameter is returned only if user-defined metadata is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;key&quot;: &quot;val&quot;}</p>
      */
     @NameInMap("OSSUserMeta")
     public java.util.Map<String, ?> OSSUserMeta;
@@ -478,45 +345,30 @@ public class File extends TeaModel {
     /**
      * <p>The version ID of the OSS object.</p>
      * <p>This parameter is returned only if versioning is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/109695.html">Overview of versioning</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CAEQNhiBgMDJgZCA0BYiIDc4MGZjZGI2OTBjOTRmNTE5NmU5NmFhZjhjYmY0****</p>
      */
     @NameInMap("OSSVersionId")
     public String OSSVersionId;
 
     /**
      * <p>The access control list (ACL) of the OSS object.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>default</p>
      */
     @NameInMap("ObjectACL")
     public String objectACL;
 
     /**
      * <p>The unique ID of the object.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>75d5de2c50754e3dadd5c35dbca5f9949369e37eb342a73821f690c94c36c7f7</p>
      */
     @NameInMap("ObjectId")
     public String objectId;
 
     /**
      * <p>File index status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Indexed</p>
      */
     @NameInMap("ObjectStatus")
     public String objectStatus;
 
     /**
      * <p>The type of the object. The value is always <strong>file</strong>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>file</p>
      */
     @NameInMap("ObjectType")
     public String objectType;
@@ -524,18 +376,12 @@ public class File extends TeaModel {
     /**
      * <p>The rotation value of the image, read from its EXIF data.</p>
      * <p>This parameter is returned only if this value is available in the EXIF data.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
      */
     @NameInMap("Orientation")
     public Long orientation;
 
     /**
      * <p>The ID of the Alibaba Cloud account.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>102321002467****</p>
      */
     @NameInMap("OwnerId")
     public String ownerId;
@@ -545,54 +391,36 @@ public class File extends TeaModel {
      * <blockquote>
      * <p>This feature is not supported.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>5</p>
      */
     @NameInMap("PageCount")
     public Long pageCount;
 
     /**
      * <p>The performer.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Jane</p>
      */
     @NameInMap("Performer")
     public String performer;
 
     /**
      * <p>The time when the photo was taken.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2021-06-29T14:50:13.011643661+08:00</p>
      */
     @NameInMap("ProduceTime")
     public String produceTime;
 
     /**
      * <p>The number of programs in the media container.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("ProgramCount")
     public Long programCount;
 
     /**
      * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>test-project</p>
      */
     @NameInMap("ProjectName")
     public String projectName;
 
     /**
      * <p>The reason the file failed to be indexed.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[InternalError] The request has been failed due to some unknown error. status: 500, requestId: CC5ACFBD-BB7A-496D-A9D6-****</p>
      */
     @NameInMap("Reason")
     public String reason;
@@ -612,9 +440,6 @@ public class File extends TeaModel {
     /**
      * <p>The encryption algorithm of the object.</p>
      * <p>This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/31871.html">Server-side encryption</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SM4</p>
      */
     @NameInMap("ServerSideDataEncryption")
     public String serverSideDataEncryption;
@@ -622,18 +447,12 @@ public class File extends TeaModel {
     /**
      * <p>The server-side encryption method.</p>
      * <p>This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/31871.html">Server-side encryption</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>AES256</p>
      */
     @NameInMap("ServerSideEncryption")
     public String serverSideEncryption;
 
     /**
      * <p>The encryption algorithm used for server-side encryption with customer-provided keys.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SM4</p>
      */
     @NameInMap("ServerSideEncryptionCustomerAlgorithm")
     public String serverSideEncryptionCustomerAlgorithm;
@@ -641,36 +460,24 @@ public class File extends TeaModel {
     /**
      * <p>The ID of the customer master key (CMK) that is managed by KMS.</p>
      * <p>This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/31871.html">Server-side encryption</a>.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>9468da86-3509-4f8d-a61e-6eab1eac****</p>
      */
     @NameInMap("ServerSideEncryptionKeyId")
     public String serverSideEncryptionKeyId;
 
     /**
      * <p>The size of the file, in bytes.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1000</p>
      */
     @NameInMap("Size")
     public Long size;
 
     /**
      * <p>The start time of the first frame, in seconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0.000000</p>
      */
     @NameInMap("StartTime")
     public Double startTime;
 
     /**
      * <p>The number of media streams in the media container.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("StreamCount")
     public Long streamCount;
@@ -686,18 +493,12 @@ public class File extends TeaModel {
      * <blockquote>
      * <p>This feature is not supported.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;&quot;</p>
      */
     @NameInMap("Timezone")
     public String timezone;
 
     /**
      * <p>The title of the file.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>test</p>
      */
     @NameInMap("Title")
     public String title;
@@ -707,11 +508,6 @@ public class File extends TeaModel {
      * <blockquote>
      * <p>This feature is not supported.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
      */
     @NameInMap("TravelClusterId")
     public String travelClusterId;
@@ -720,27 +516,18 @@ public class File extends TeaModel {
      * <p>The address of the file.</p>
      * <p>An OSS URI must be in the <code>oss://${Bucket}/${Object}</code> format, where <code>${Bucket}</code> is the name of the bucket in the same region as the current project and <code>${Object}</code> is the full path to the object, including the file extension.</p>
      * <p>A PDS URI must be in the <code>pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}</code> format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>oss://test-bucket/test-object.jpg</p>
      */
     @NameInMap("URI")
     public String URI;
 
     /**
      * <p>The time when the metadata was last updated. The time is in the RFC3339Nano format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2021-06-29T14:50:13.011643661+08:00</p>
      */
     @NameInMap("UpdateTime")
     public String updateTime;
 
     /**
      * <p>The height of the video, in pixels (px).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1920</p>
      */
     @NameInMap("VideoHeight")
     public Long videoHeight;
@@ -753,9 +540,6 @@ public class File extends TeaModel {
 
     /**
      * <p>The width of the video, in pixels (px).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1080</p>
      */
     @NameInMap("VideoWidth")
     public Long videoWidth;

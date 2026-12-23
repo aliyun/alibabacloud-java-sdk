@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class TargetImage extends TeaModel {
     /**
-     * <p>Animations</p>
+     * <p>The list of animated image processing configurations.</p>
      */
     @NameInMap("Animations")
     public java.util.List<TargetImageAnimations> animations;
 
     /**
-     * <p>Snapshots</p>
+     * <p>The list of snapshot processing configurations.</p>
      */
     @NameInMap("Snapshots")
     public java.util.List<TargetImageSnapshots> snapshots;
 
     /**
-     * <p>Sprites</p>
+     * <p>The sprite processing list.</p>
      */
     @NameInMap("Sprites")
     public java.util.List<TargetImageSprites> sprites;
@@ -53,7 +53,11 @@ public class TargetImage extends TeaModel {
 
     public static class TargetImageAnimations extends TeaModel {
         /**
-         * <p>Format</p>
+         * <p>The format of the output animated image. Valid values:</p>
+         * <ul>
+         * <li>gif</li>
+         * <li>webp</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -63,7 +67,7 @@ public class TargetImage extends TeaModel {
         public String format;
 
         /**
-         * <p>FrameRate</p>
+         * <p>The frame rate of the animated image. You can use this parameter together with the Interval parameter to speed up or slow down the animated image.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -72,7 +76,11 @@ public class TargetImage extends TeaModel {
         public Double frameRate;
 
         /**
-         * <p>Height</p>
+         * <p>The height of the animated image. By default, the original height is retained. The meaning varies based on whether the value is an integer or a decimal:</p>
+         * <ul>
+         * <li>Integer: the pixel value, in pixels (px). Valid values: [1,4096].</li>
+         * <li>Decimal: the ratio relative to the height of the output image resolution. Valid values: (0,1).</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>960</p>
@@ -81,7 +89,7 @@ public class TargetImage extends TeaModel {
         public Double height;
 
         /**
-         * <p>Interval</p>
+         * <p>The frame extraction interval, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -90,7 +98,7 @@ public class TargetImage extends TeaModel {
         public Double interval;
 
         /**
-         * <p>Number</p>
+         * <p>The number of frames to extract. A value of 0 indicates that frames are extracted until the end of the video. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -99,7 +107,17 @@ public class TargetImage extends TeaModel {
         public Integer number;
 
         /**
-         * <p>ScaleType</p>
+         * <p>The scaling mode. Valid values:</p>
+         * <ul>
+         * <li><p>stretch (default): stretches the image to fill the area.</p>
+         * </li>
+         * <li><p>crop: scales and crops the image.</p>
+         * </li>
+         * <li><p>fill: scales the image and retains black borders.</p>
+         * </li>
+         * <li><p>fit: scales the image without retaining black borders.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>crop</p>
@@ -108,7 +126,7 @@ public class TargetImage extends TeaModel {
         public String scaleType;
 
         /**
-         * <p>StartTime</p>
+         * <p>The start time for extracting frames for the animated image, in seconds. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -117,7 +135,8 @@ public class TargetImage extends TeaModel {
         public Double startTime;
 
         /**
-         * <p>URI</p>
+         * <p>The OSS URL where the animated image is saved.</p>
+         * <p>The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -127,7 +146,11 @@ public class TargetImage extends TeaModel {
         public String URI;
 
         /**
-         * <p>Width</p>
+         * <p>The width of the animated image. By default, the original width is retained. The meaning varies based on whether the value is an integer or a decimal:</p>
+         * <ul>
+         * <li>Integer: the pixel value, in pixels (px). Valid values: [1,4096].</li>
+         * <li>Decimal: the ratio relative to the width of the output image resolution. Valid values: (0,1).</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1280</p>
@@ -216,7 +239,13 @@ public class TargetImage extends TeaModel {
 
     public static class TargetImageSnapshots extends TeaModel {
         /**
-         * <p>Format</p>
+         * <p>The format of the snapshots. Valid values:</p>
+         * <ul>
+         * <li><p>jpg</p>
+         * </li>
+         * <li><p>png</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -226,7 +255,13 @@ public class TargetImage extends TeaModel {
         public String format;
 
         /**
-         * <p>Height</p>
+         * <p>The height of the image. By default, the height of the source video is retained. The meaning varies based on whether the value is an integer or a decimal:</p>
+         * <ul>
+         * <li><p>Integer: the pixel value, in pixels (px). Valid values: [1,4096].</p>
+         * </li>
+         * <li><p>Decimal: the ratio relative to the height of the output image resolution. Valid values: (0,1).</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>960</p>
@@ -235,7 +270,7 @@ public class TargetImage extends TeaModel {
         public Double height;
 
         /**
-         * <p>Interval</p>
+         * <p>The time interval for extracting video snapshots, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -244,6 +279,17 @@ public class TargetImage extends TeaModel {
         public Double interval;
 
         /**
+         * <p>The snapshot extraction mode for sprite sub-images. Valid values:</p>
+         * <ul>
+         * <li>interval (default): the fixed time interval mode. The snapshot interval is determined by the Interval parameter.</li>
+         * <li>keyframe: the keyframe mode. Only IDR frames in the source video are extracted. In this mode, the Interval parameter is invalid.</li>
+         * <li>average: the average mode. Snapshots are extracted at uniform time intervals based on the Number parameter. In this mode, the Interval parameter is invalid.</li>
+         * <li>dhash: the dhash mode. Based on the Number parameter, this mode extracts the top N frames whose content changes exceed the Threshold parameter on the basis of fixed time interval snapshot extraction.<blockquote>
+         * <p>If the Number parameter is set to 0, all frames whose content changes exceed the Threshold parameter are extracted.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>interval</p>
          */
@@ -251,7 +297,7 @@ public class TargetImage extends TeaModel {
         public String mode;
 
         /**
-         * <p>Number</p>
+         * <p>The number of snapshots to extract. Default value: 0, which indicates that snapshots are extracted until the end of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -260,7 +306,17 @@ public class TargetImage extends TeaModel {
         public Integer number;
 
         /**
-         * <p>ScaleType</p>
+         * <p>The scaling mode. Valid values:</p>
+         * <ul>
+         * <li><p>stretch (default): stretches the image to fill the area.</p>
+         * </li>
+         * <li><p>crop: scales and crops the image.</p>
+         * </li>
+         * <li><p>fill: scales the image and retains black borders.</p>
+         * </li>
+         * <li><p>fit: scales the image without retaining black borders.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>crop</p>
@@ -269,7 +325,7 @@ public class TargetImage extends TeaModel {
         public String scaleType;
 
         /**
-         * <p>StartTime</p>
+         * <p>The start time for extracting video snapshots, in seconds. Default value: 0, which indicates that the extraction starts from the beginning of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -278,6 +334,14 @@ public class TargetImage extends TeaModel {
         public Double startTime;
 
         /**
+         * <p>The snapshot extraction threshold. A larger value results in fewer extracted snapshots. Valid values: 0 to 100. Default value: 0.</p>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is valid only when the dhash snapshot extraction mode is used.</li>
+         * <li>The dhash mode is sensitive to the threshold. Set this parameter to 25 or less and adjust it based on the specific scenario.</li>
+         * </ul>
+         * </blockquote>
+         * 
          * <strong>example:</strong>
          * <p>0</p>
          */
@@ -285,7 +349,8 @@ public class TargetImage extends TeaModel {
         public Integer threshold;
 
         /**
-         * <p>URI</p>
+         * <p>The OSS URL where the snapshots are saved.</p>
+         * <p>The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -295,7 +360,13 @@ public class TargetImage extends TeaModel {
         public String URI;
 
         /**
-         * <p>Width</p>
+         * <p>The width of the image. By default, the width of the source video is retained. The meaning varies based on whether the value is an integer or a decimal:</p>
+         * <ul>
+         * <li><p>Integer: the pixel value, in pixels (px). Valid values: [1,4096].</p>
+         * </li>
+         * <li><p>Decimal: the ratio relative to the width of the output image resolution. Valid values: (0,1).</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1280</p>
@@ -392,7 +463,13 @@ public class TargetImage extends TeaModel {
 
     public static class TargetImageSprites extends TeaModel {
         /**
-         * <p>Format</p>
+         * <p>The format of the sprite. Valid values:</p>
+         * <ul>
+         * <li><p>jpg</p>
+         * </li>
+         * <li><p>png</p>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -402,7 +479,7 @@ public class TargetImage extends TeaModel {
         public String format;
 
         /**
-         * <p>Interval</p>
+         * <p>The time interval for extracting video snapshots, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -411,7 +488,7 @@ public class TargetImage extends TeaModel {
         public Double interval;
 
         /**
-         * <p>Margin</p>
+         * <p>The margin between the sub-images and the edge of the sprite. Default value: 2.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -420,6 +497,17 @@ public class TargetImage extends TeaModel {
         public Integer margin;
 
         /**
+         * <p>The snapshot extraction mode for sprite sub-images. Valid values:</p>
+         * <ul>
+         * <li>interval (default): the fixed time interval mode. The snapshot interval is determined by the Interval parameter.</li>
+         * <li>keyframe: the keyframe mode. Only IDR frames in the source video are extracted. In this mode, the Interval parameter is invalid.</li>
+         * <li>average: the average mode. Snapshots are extracted at uniform time intervals based on the Number parameter. In this mode, the Interval parameter is invalid.</li>
+         * <li>dhash: the dhash mode. Based on the Number parameter, this mode extracts the top N frames whose content changes exceed the Threshold parameter on the basis of fixed time interval snapshot extraction.<blockquote>
+         * <p>If the Number parameter is set to 0, all frames whose content changes exceed the Threshold parameter are extracted.</p>
+         * </blockquote>
+         * </li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>interval</p>
          */
@@ -427,7 +515,7 @@ public class TargetImage extends TeaModel {
         public String mode;
 
         /**
-         * <p>Number</p>
+         * <p>The number of sub-images. Default value: 0, which indicates that snapshots are extracted until the end of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -436,7 +524,7 @@ public class TargetImage extends TeaModel {
         public Integer number;
 
         /**
-         * <p>Pad</p>
+         * <p>The spacing between sub-images. Default value: 2.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -445,7 +533,13 @@ public class TargetImage extends TeaModel {
         public Integer pad;
 
         /**
-         * <p>ScaleHeight</p>
+         * <p>The height of a single image. Default value: 1. The meaning varies based on whether the value is an integer or a decimal:</p>
+         * <ul>
+         * <li><p>Integer: the pixel value, in pixels (px). Valid values: (1,4096).</p>
+         * </li>
+         * <li><p>Decimal: the ratio relative to the height of the output video resolution. Valid values: (0,1].</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>960</p>
@@ -454,7 +548,17 @@ public class TargetImage extends TeaModel {
         public Float scaleHeight;
 
         /**
-         * <p>ScaleType</p>
+         * <p>The scaling mode. Valid values:</p>
+         * <ul>
+         * <li><p>stretch (default): stretches the image to fill the area.</p>
+         * </li>
+         * <li><p>crop: scales and crops the image.</p>
+         * </li>
+         * <li><p>fill: scales the image and retains black borders.</p>
+         * </li>
+         * <li><p>fit: scales the image without retaining black borders.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>crop</p>
@@ -463,7 +567,13 @@ public class TargetImage extends TeaModel {
         public String scaleType;
 
         /**
-         * <p>ScaleWidth</p>
+         * <p>The width of a single image. Default value: 1. The meaning varies based on whether the value is an integer or a decimal:</p>
+         * <ul>
+         * <li><p>Integer: the pixel value, in pixels (px). Valid values: (1,4096).</p>
+         * </li>
+         * <li><p>Decimal: the ratio relative to the width of the output video resolution. Valid values: (0,1].</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>1280</p>
@@ -472,7 +582,7 @@ public class TargetImage extends TeaModel {
         public Float scaleWidth;
 
         /**
-         * <p>StartTime</p>
+         * <p>The start time for extracting video snapshots, in seconds. Default value: 0, which indicates that the extraction starts from the beginning of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -481,6 +591,14 @@ public class TargetImage extends TeaModel {
         public Double startTime;
 
         /**
+         * <p>The snapshot extraction threshold. A larger value results in fewer extracted snapshots. Valid values: 0 to 100. Default value: 0.</p>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is valid only when the dhash snapshot extraction mode is used.</li>
+         * <li>The dhash mode is sensitive to the threshold. Set this parameter to 25 or less and adjust it based on the specific scenario.</li>
+         * </ul>
+         * </blockquote>
+         * 
          * <strong>example:</strong>
          * <p>0</p>
          */
@@ -488,7 +606,7 @@ public class TargetImage extends TeaModel {
         public Integer threshold;
 
         /**
-         * <p>TileHeight</p>
+         * <p>The number of images contained in each column. Default value: 6.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -497,7 +615,7 @@ public class TargetImage extends TeaModel {
         public Integer tileHeight;
 
         /**
-         * <p>TileWidth</p>
+         * <p>The number of images contained in each row. Default value: 6.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -506,7 +624,8 @@ public class TargetImage extends TeaModel {
         public Integer tileWidth;
 
         /**
-         * <p>URI</p>
+         * <p>The OSS URL where the sprite is saved.</p>
+         * <p>The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -4,123 +4,52 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class SmartCluster extends TeaModel {
-    /**
-     * <p>The category of the grouping.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>figure</p>
-     */
     @NameInMap("ClusterType")
     public String clusterType;
 
-    /**
-     * <p>The time when the grouping was created.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2022-01-14T10:17:18.102700407+08:00</p>
-     */
     @NameInMap("CreateTime")
     public String createTime;
 
-    /**
-     * <p>The dataset name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>MyDataset</p>
-     */
     @NameInMap("DatasetName")
     public String datasetName;
 
-    /**
-     * <p>The description of the grouping.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>这是一个智能分组的描述示例，它用于展示记录的格式。</p>
-     */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The grouping name.</p>
-     * 
      * <strong>example:</strong>
-     * <p>MySmartCluster1</p>
+     * <p>42</p>
      */
+    @NameInMap("MetaLockVersion")
+    public Long metaLockVersion;
+
     @NameInMap("Name")
     public String name;
 
-    /**
-     * <p>The intelligent grouping ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SmartCluster-12cd1645-deae-4b5e-9434-613747b75f6d</p>
-     */
     @NameInMap("ObjectId")
     public String objectId;
 
-    /**
-     * <p>The status of the grouping.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Succeeded</p>
-     */
     @NameInMap("ObjectStatus")
     public String objectStatus;
 
-    /**
-     * <p>The grouping type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>smart-cluster</p>
-     */
     @NameInMap("ObjectType")
     public String objectType;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1023210024677934</p>
-     */
     @NameInMap("OwnerId")
     public String ownerId;
 
-    /**
-     * <p>The project name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>MyProject</p>
-     */
     @NameInMap("ProjectName")
     public String projectName;
 
-    /**
-     * <p>The reason why the grouping failed.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[InvalidArgument.BaseURIs] Each BaseURI must contain exactly one figure</p>
-     */
     @NameInMap("Reason")
     public String reason;
 
-    /**
-     * <p>The grouping rule. This parameter is deprecated. Use the Rules parameter instead.</p>
-     */
     @NameInMap("Rule")
     public SmartClusterRule rule;
 
-    /**
-     * <p>The list of grouping rules.</p>
-     */
     @NameInMap("Rules")
     public java.util.List<SmartClusterRule> rules;
 
-    /**
-     * <p>The time when the grouping was last updated.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2022-01-14T10:17:18.102700407+08:00</p>
-     */
     @NameInMap("UpdateTime")
     public String updateTime;
 
@@ -159,6 +88,14 @@ public class SmartCluster extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public SmartCluster setMetaLockVersion(Long metaLockVersion) {
+        this.metaLockVersion = metaLockVersion;
+        return this;
+    }
+    public Long getMetaLockVersion() {
+        return this.metaLockVersion;
     }
 
     public SmartCluster setName(String name) {

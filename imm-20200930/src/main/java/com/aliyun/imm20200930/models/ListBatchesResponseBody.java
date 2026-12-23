@@ -5,14 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListBatchesResponseBody extends TeaModel {
     /**
-     * <p>The batch processing tasks.</p>
+     * <p>The list of batch tasks.</p>
      */
     @NameInMap("Batches")
     public java.util.List<DataIngestion> batches;
 
     /**
-     * <p>The pagination token.</p>
-     * <p>The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. The next call to the operation returns results lexicographically after the NextToken parameter value.</p>
+     * <p>The pagination token.
+     * If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from the NextToken value.
+     * Leave this parameter empty when you call this operation for the first time.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpw****</p>

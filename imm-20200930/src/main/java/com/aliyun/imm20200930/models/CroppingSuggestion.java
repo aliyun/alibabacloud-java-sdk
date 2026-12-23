@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CroppingSuggestion extends TeaModel {
     /**
-     * <p>The aspect ratio.</p>
+     * <p>AspectRatio</p>
      * 
      * <strong>example:</strong>
      * <p>2:3</p>
@@ -14,16 +14,16 @@ public class CroppingSuggestion extends TeaModel {
     public String aspectRatio;
 
     /**
-     * <p>The boundary of the cropping.</p>
+     * <p>Boundary</p>
      */
     @NameInMap("Boundary")
     public Boundary boundary;
 
     /**
-     * <p>The confidence score. Valid values: 0 to 1. A higher score indicates greater confidence in the result.</p>
+     * <p>Confidence</p>
      * 
      * <strong>example:</strong>
-     * <p>0.7079545259475708</p>
+     * <p>0.742</p>
      */
     @NameInMap("Confidence")
     public Float confidence;

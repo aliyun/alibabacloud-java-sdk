@@ -14,7 +14,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The end time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</p>
+     * <p>The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-03T09:44:32Z</p>
@@ -23,7 +23,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The event ID.</p>
+     * <p>The ID of the event.</p>
      * 
      * <strong>example:</strong>
      * <p>1B6-1XBMX3BixLMILvXVGtlkr******</p>
@@ -41,13 +41,13 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The content moderation result.</p>
+     * <p>The moderation result.</p>
      */
     @NameInMap("ModerationResult")
     public GetImageModerationResultResponseBodyModerationResult moderationResult;
 
     /**
-     * <p>The project name.</p>
+     * <p>The name of the project.</p>
      * 
      * <strong>example:</strong>
      * <p>test-project</p>
@@ -56,7 +56,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>E6A120B1-BEB3-0F63-A7C2-0783B6******</p>
@@ -65,7 +65,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The start time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</p>
+     * <p>The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-03T09:44:31.029Z</p>
@@ -77,8 +77,8 @@ public class GetImageModerationResultResponseBody extends TeaModel {
      * <p>The running status of the task. Valid values:</p>
      * <ul>
      * <li>Running: The task is running.</li>
-     * <li>Succeeded: The task is completed successfully.</li>
-     * <li>Failed: The task failed.</li>
+     * <li>Succeeded: The task is completed and successful.</li>
+     * <li>Failed: The task is completed and failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The task ID.</p>
+     * <p>The ID of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>ImageModeration-ff207203-3f93-4645-a041-7b8f0f******</p>
@@ -97,7 +97,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The task type.</p>
+     * <p>The type of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>ImageModeration</p>
@@ -280,13 +280,13 @@ public class GetImageModerationResultResponseBody extends TeaModel {
 
     public static class GetImageModerationResultResponseBodyModerationResultFrames extends TeaModel {
         /**
-         * <p>The frames that violate content policies.</p>
+         * <p>The frames that contain violations.</p>
          */
         @NameInMap("BlockFrames")
         public java.util.List<GetImageModerationResultResponseBodyModerationResultFramesBlockFrames> blockFrames;
 
         /**
-         * <p>The total number of frames that were moderated.</p>
+         * <p>The total number of detected frames.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -325,7 +325,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
         public java.util.List<String> categories;
 
         /**
-         * <p>The frame information for video or animated image moderation.</p>
+         * <p>The information about the frames detected in videos and animated images.</p>
          */
         @NameInMap("Frames")
         public GetImageModerationResultResponseBodyModerationResultFrames frames;
@@ -333,11 +333,11 @@ public class GetImageModerationResultResponseBody extends TeaModel {
         /**
          * <p>The recommended action. Valid values:</p>
          * <ul>
-         * <li><p>pass: The image is normal. No further action is required.</p>
+         * <li><p>pass: The image is normal and no further action is required.</p>
          * </li>
-         * <li><p>review: The moderation result is uncertain. Manual review is required.</p>
+         * <li><p>review: The moderation result is uncertain and manual review is required.</p>
          * </li>
-         * <li><p>block: The image violates content policies. Further action is recommended, such as deleting or restricting the image.</p>
+         * <li><p>block: The image contains violations and further actions such as deletion or restriction are recommended.</p>
          * </li>
          * </ul>
          * 
@@ -348,7 +348,7 @@ public class GetImageModerationResultResponseBody extends TeaModel {
         public String suggestion;
 
         /**
-         * <p>The storage location of the OSS file. The address follows the format oss://${bucketname}/${objectname}, where bucketname is the name of an OSS bucket in the same region as the current project, and objectname is the file path.</p>
+         * <p>The storage location of the OSS file. The address format of the storage location is oss://${bucketname}/${objectname}, where bucketname is the name of the OSS bucket that resides in the same region as the current project, and objectname is the file path.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object</p>

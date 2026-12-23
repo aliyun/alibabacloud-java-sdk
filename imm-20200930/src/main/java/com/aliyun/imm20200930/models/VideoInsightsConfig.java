@@ -4,21 +4,12 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class VideoInsightsConfig extends TeaModel {
-    /**
-     * <p>The video synopsis configuration.</p>
-     */
     @NameInMap("Caption")
     public VideoInsightsCaptionConfig caption;
 
-    /**
-     * <p>The label configuration.</p>
-     */
     @NameInMap("Label")
     public VideoInsightsLabelConfig label;
 
-    /**
-     * <p>The video multi-stream configuration.</p>
-     */
     @NameInMap("MultiStream")
     public VideoInsightsMultiStreamConfig multiStream;
 

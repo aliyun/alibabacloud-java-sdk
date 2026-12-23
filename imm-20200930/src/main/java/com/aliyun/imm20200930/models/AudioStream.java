@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AudioStream extends TeaModel {
     /**
-     * <p>The bitrate. Unit: bit/s.</p>
+     * <p>Bitrate</p>
      * 
      * <strong>example:</strong>
      * <p>320087</p>
@@ -14,7 +14,7 @@ public class AudioStream extends TeaModel {
     public Long bitrate;
 
     /**
-     * <p>The sound channel layout.</p>
+     * <p>ChannelLayout</p>
      * 
      * <strong>example:</strong>
      * <p>stereo</p>
@@ -23,7 +23,7 @@ public class AudioStream extends TeaModel {
     public String channelLayout;
 
     /**
-     * <p>The number of sound channels.</p>
+     * <p>Channels</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -32,7 +32,7 @@ public class AudioStream extends TeaModel {
     public Long channels;
 
     /**
-     * <p>The full name of the codec.</p>
+     * <p>CodecLongName</p>
      * 
      * <strong>example:</strong>
      * <p>AAC (Advanced Audio Coding)</p>
@@ -41,7 +41,7 @@ public class AudioStream extends TeaModel {
     public String codecLongName;
 
     /**
-     * <p>The abbreviated name of the codec.</p>
+     * <p>CodecName</p>
      * 
      * <strong>example:</strong>
      * <p>aac</p>
@@ -50,7 +50,7 @@ public class AudioStream extends TeaModel {
     public String codecName;
 
     /**
-     * <p>The tag of the codec.</p>
+     * <p>CodecTag</p>
      * 
      * <strong>example:</strong>
      * <p>0x6134706d</p>
@@ -59,7 +59,7 @@ public class AudioStream extends TeaModel {
     public String codecTag;
 
     /**
-     * <p>The description of the codec tag.</p>
+     * <p>CodecTagString</p>
      * 
      * <strong>example:</strong>
      * <p>mp4a</p>
@@ -68,7 +68,7 @@ public class AudioStream extends TeaModel {
     public String codecTagString;
 
     /**
-     * <p>The time base of the codec.</p>
+     * <p>CodecTimeBase</p>
      * 
      * <strong>example:</strong>
      * <p>1/44100</p>
@@ -77,7 +77,7 @@ public class AudioStream extends TeaModel {
     public String codecTimeBase;
 
     /**
-     * <p>The duration of the audio stream in seconds.</p>
+     * <p>Duration</p>
      * 
      * <strong>example:</strong>
      * <p>3.690667</p>
@@ -86,7 +86,7 @@ public class AudioStream extends TeaModel {
     public Double duration;
 
     /**
-     * <p>The number of frames.</p>
+     * <p>FrameCount</p>
      * 
      * <strong>example:</strong>
      * <p>173</p>
@@ -95,7 +95,7 @@ public class AudioStream extends TeaModel {
     public Long frameCount;
 
     /**
-     * <p>The index number of the audio stream.</p>
+     * <p>Index</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -104,7 +104,7 @@ public class AudioStream extends TeaModel {
     public Long index;
 
     /**
-     * <p>The audio language in the BCP 47 standard.</p>
+     * <p>Language</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -113,7 +113,7 @@ public class AudioStream extends TeaModel {
     public String language;
 
     /**
-     * <p>The lyric.</p>
+     * <p>Lyric</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -122,7 +122,7 @@ public class AudioStream extends TeaModel {
     public String lyric;
 
     /**
-     * <p>The sample format.</p>
+     * <p>SampleFormat</p>
      * 
      * <strong>example:</strong>
      * <p>fltp</p>
@@ -131,7 +131,7 @@ public class AudioStream extends TeaModel {
     public String sampleFormat;
 
     /**
-     * <p>The sampling rate. Unit: Hz.</p>
+     * <p>SampleRate</p>
      * 
      * <strong>example:</strong>
      * <p>48000</p>
@@ -140,7 +140,7 @@ public class AudioStream extends TeaModel {
     public Long sampleRate;
 
     /**
-     * <p>The start time of the audio stream in seconds.</p>
+     * <p>StartTime</p>
      * 
      * <strong>example:</strong>
      * <p>0.0235</p>
@@ -149,7 +149,7 @@ public class AudioStream extends TeaModel {
     public Double startTime;
 
     /**
-     * <p>The time base.</p>
+     * <p>TimeBase</p>
      * 
      * <strong>example:</strong>
      * <p>1/48000</p>

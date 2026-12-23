@@ -182,7 +182,7 @@ public class GenerateWebofficeTokenShrinkRequest extends TeaModel {
 
     /**
      * <p>The user information. You can pass in user information from the business side, and the WebOffice page displays this information.</p>
-     * <p>The system distinguishes different users by User.Id. User.Name is used only for frontend display. If User.Id is not specified, the backend automatically generates a random ID. Users with different IDs are treated as different principals and cannot modify or delete each other\&quot;s comments.</p>
+     * <p>The system distinguishes different users by User.Id. User.Name is used only for frontend display. If User.Id is not specified, the backend automatically generates a random ID. Users with different IDs are treated as different principals and cannot modify or delete each other&quot;s comments.</p>
      * <p>The default format is: Unknown_RandomString. If User.Id is not specified, the user information is displayed as &quot;Unknown&quot; by default.</p>
      */
     @NameInMap("User")

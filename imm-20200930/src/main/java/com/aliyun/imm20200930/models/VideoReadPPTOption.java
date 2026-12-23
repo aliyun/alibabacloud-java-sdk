@@ -4,12 +4,6 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class VideoReadPPTOption extends TeaModel {
-    /**
-     * <p>Specifies whether to fetch.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
-     */
     @NameInMap("Extract")
     public Boolean extract;
 

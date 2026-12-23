@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateFileUncompressionTaskRequest extends TeaModel {
     /**
-     * <p><strong>Leave this parameter empty unless you have specific requirements.</strong></p>
-     * <p>The chained authorization configuration. This parameter is optional. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access other entity resources</a>.</p>
+     * <p><strong>Leave this parameter empty unless otherwise required.</strong></p>
+     * <p>The chain authorization configuration. This parameter is optional. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chain authorization to access resources of other entities</a>.</p>
      */
     @NameInMap("CredentialConfig")
     public CredentialConfig credentialConfig;
@@ -14,14 +14,14 @@ public class CreateFileUncompressionTaskRequest extends TeaModel {
     /**
      * <p>The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
      * <blockquote>
-     * <p>Intelligent Media Management API callbacks do not support custom webhook addresses. Use MNS instead.</p>
+     * <p>Intelligent Media Management does not support specifying a callback URL for API callbacks. Use MNS.</p>
      * </blockquote>
      */
     @NameInMap("Notification")
     public Notification notification;
 
     /**
-     * <p>The password for the encrypted compressed package.</p>
+     * <p>The password of the encrypted archive.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -30,7 +30,7 @@ public class CreateFileUncompressionTaskRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,14 +40,14 @@ public class CreateFileUncompressionTaskRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The list of files to decompress. If this parameter is empty, the entire compressed package is decompressed. The default value is empty.</p>
+     * <p>The list of files to extract. If this parameter is empty, the entire archive is extracted. Default value: empty.</p>
      */
     @NameInMap("SelectedFiles")
     public java.util.List<String> selectedFiles;
 
     /**
-     * <p>The Object Storage Service (OSS) address where the compressed file is stored.</p>
-     * <p>The OSS address must be in the \<code>oss\\://${Bucket}/${Object}\\</code> format. \<code>${Bucket}\\</code> is the name of the OSS bucket in the same region as the current project. \<code>${Object}\\</code> is the full path of the file, including the file name extension.</p>
+     * <p>The OSS URL of the archive.</p>
+     * <p>The OSS URL format is oss://${Bucket}/${Object}. <code>${Bucket}</code> is the name of the OSS bucket that resides in the same region as the current project. <code>${Object}</code> is the full path of compressed file, including compressed file name extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,8 +57,8 @@ public class CreateFileUncompressionTaskRequest extends TeaModel {
     public String sourceURI;
 
     /**
-     * <p>The destination OSS address for the decompressed files. The selected files or the entire compressed package are decompressed to this address.</p>
-     * <p>The OSS address must be in the \<code>oss\\://${Bucket}/${Object}\\</code> format. \<code>${Bucket}\\</code> is the name of the OSS bucket in the same region as the current project. \<code>${Object}\\</code> is the full path of the file, including the file name extension.</p>
+     * <p>The destination OSS URL for the extracted files. The selected files or the entire archive are extracted to this URL.</p>
+     * <p>The OSS URL format is oss://${Bucket}/${Object}. <code>${Bucket}</code> is the name of the OSS bucket that resides in the same region as the current project. <code>${Object}</code> is the full path of the file, including the file name extension.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket/test-dir/</p>
@@ -67,7 +67,7 @@ public class CreateFileUncompressionTaskRequest extends TeaModel {
     public String targetURI;
 
     /**
-     * <p>Custom user information. It is returned in the asynchronous notification message to help you associate the notification with your system. The maximum length is 2,048 bytes.</p>
+     * <p>The custom user data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>test-data</p>

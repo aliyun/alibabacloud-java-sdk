@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ContextualFile extends TeaModel {
     /**
-     * <p>The Multipurpose Internet Mail Extensions (MIME) type of the file.</p>
+     * <p>ContentType</p>
      * 
      * <strong>example:</strong>
      * <p>text/x-imm-faq</p>
@@ -14,7 +14,7 @@ public class ContextualFile extends TeaModel {
     public String contentType;
 
     /**
-     * <p>The dataset name.</p>
+     * <p>DatasetName</p>
      * 
      * <strong>example:</strong>
      * <p>test-dataset</p>
@@ -23,13 +23,13 @@ public class ContextualFile extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>Elements.</p>
+     * <p>Elements</p>
      */
     @NameInMap("Elements")
     public java.util.List<Element> elements;
 
     /**
-     * <p>The media type of the file.</p>
+     * <p>MediaType</p>
      * 
      * <strong>example:</strong>
      * <p>document</p>
@@ -38,7 +38,7 @@ public class ContextualFile extends TeaModel {
     public String mediaType;
 
     /**
-     * <p>The URI path of the OSS file. This parameter is used only when the URI is a PDS address.</p>
+     * <p>OSSURI</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket/test-object.jpg</p>
@@ -47,7 +47,7 @@ public class ContextualFile extends TeaModel {
     public String OSSURI;
 
     /**
-     * <p>The identifier of the file in the dataset.</p>
+     * <p>ObjectId</p>
      * 
      * <strong>example:</strong>
      * <p>0939d7ed-73fa-4009-bbe6-fbbe07b92b2e</p>
@@ -56,7 +56,7 @@ public class ContextualFile extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The user ID.</p>
+     * <p>OwnerId</p>
      * 
      * <strong>example:</strong>
      * <p>1482910009923706</p>
@@ -65,7 +65,7 @@ public class ContextualFile extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The project name.</p>
+     * <p>ProjectName</p>
      * 
      * <strong>example:</strong>
      * <p>test-project</p>
@@ -74,9 +74,7 @@ public class ContextualFile extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The URI of the file.
-     * The format of an OSS URI is oss\://${bucketname}/${objectname}. ${bucketname} is the name of an OSS bucket in the same region as the current project. ${objectname} is the file path.
-     * The format of a PDS URI is pds\://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.</p>
+     * <p>URI</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket</p>

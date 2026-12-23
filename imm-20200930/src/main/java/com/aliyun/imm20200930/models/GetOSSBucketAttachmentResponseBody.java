@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOSSBucketAttachmentResponseBody extends TeaModel {
     /**
-     * <p>The time when the dataset was created. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</p>
+     * <p>The creation time of the dataset. The format is an ISO 8601 UTC timestamp with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;2023-12-19T17:29:34.790931971+08:00&quot;</p>
@@ -14,10 +14,10 @@ public class GetOSSBucketAttachmentResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The dataset description.</p>
+     * <p>The description of the dataset.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;数据集&quot;</p>
+     * <p>&quot;Dataset&quot;</p>
      */
     @NameInMap("Description")
     public String description;
@@ -41,7 +41,7 @@ public class GetOSSBucketAttachmentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the dataset was last updated. The value is a UTC timestamp in ISO 8601 format with millisecond precision.</p>
+     * <p>The update time of the dataset. The format is an ISO 8601 UTC timestamp with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;2023-12-19T17:29:34.790931971+08:00&quot;</p>

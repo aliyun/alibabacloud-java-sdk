@@ -7,8 +7,8 @@ public class OctreeOption extends TeaModel {
     /**
      * <p>Specifies whether to downsample the point cloud file. Valid values:</p>
      * <ul>
-     * <li>true: The point cloud file is downsampled, and the coordinates of the points in a voxel are replaced with the coordinates of the center point of the voxel. The average color of all points in the voxel is used as the color of the voxel. In this case, the PointResolution parameter does not take effect.</li>
-     * <li>false: Specific coordinates and colors in a voxel are encoded by calculating the offsets from each point to the lower-left corner of the voxel. The offsets are divided by the PointResolution value to obtain the integer coordinates. The residual of the color for each point relative to the average color of all points in the voxel is encoded.</li>
+     * <li>true: Downsamples the point cloud file. The coordinates of the center point of a voxel replace the coordinates of all points within the voxel, and the color is represented by the average color of all points within the voxel. In this case, PointResolution does not take effect.</li>
+     * <li>false: Performs detail encoding to encode the specific coordinates and colors within a voxel. This is implemented by calculating the offset of each point in the voxel from the lower-left corner of the voxel and using integer division by PointResolution to obtain integer coordinates. For colors, the color residual of each point relative to the average color within the voxel is encoded.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class OctreeOption extends TeaModel {
     public Boolean doVoxelGridDownDownSampling;
 
     /**
-     * <p>The library name. Set the value to pcl. Default value: pcl.</p>
+     * <p>Currently, the octree only supports pcl. Default value: pcl.</p>
      * 
      * <strong>example:</strong>
      * <p>pcl</p>
@@ -27,7 +27,7 @@ public class OctreeOption extends TeaModel {
     public String libraryName;
 
     /**
-     * <p>The minimum block size when an octree is partitioned. The minimum block size indicates the edge length of a voxel. Default value: 0.01.</p>
+     * <p>The minimum block size for octree partitioning, which is the edge length of a voxel. Default value: 0.01.</p>
      * 
      * <strong>example:</strong>
      * <p>0.01</p>
@@ -36,7 +36,7 @@ public class OctreeOption extends TeaModel {
     public Double octreeResolution;
 
     /**
-     * <p>The point cloud resolution. This parameter determines the precision of the point coordinates during encoding. Default value: 0.01.</p>
+     * <p>The point cloud resolution. This variable determines the precision of point coordinates during encoding. Default value: 0.01.</p>
      * 
      * <strong>example:</strong>
      * <p>0.01</p>

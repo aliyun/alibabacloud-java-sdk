@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class OCRContents extends TeaModel {
     /**
-     * <p>The boundary information.</p>
+     * <p>The boundary.</p>
      */
     @NameInMap("Boundary")
     public Boundary boundary;
 
     /**
-     * <p>The confidence level of the content. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.</p>
+     * <p>The confidence level of the text. Valid values range from 0 (lowest confidence) to 1 (highest confidence).</p>
      * 
      * <strong>example:</strong>
      * <p>0.8254936695098877</p>
@@ -20,16 +20,16 @@ public class OCRContents extends TeaModel {
     public Float confidence;
 
     /**
-     * <p>The content.</p>
+     * <p>The text content.</p>
      * 
      * <strong>example:</strong>
-     * <p>欢迎使用智能媒体管理</p>
+     * <p>Welcome to Intelligent Media Management</p>
      */
     @NameInMap("Contents")
     public String contents;
 
     /**
-     * <p>The BCP 47 language code. This parameter is not supported in the current version.</p>
+     * <p>The language in BCP 47 format. This parameter is not supported in the current version.</p>
      * 
      * <strong>example:</strong>
      * <p>zh-hans</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateStoryShrinkRequest extends TeaModel {
     /**
-     * <p>The cover image of the story.</p>
+     * <p>The cover image.</p>
      */
     @NameInMap("Cover")
     public String coverShrink;
@@ -20,7 +20,7 @@ public class UpdateStoryShrinkRequest extends TeaModel {
     public String customId;
 
     /**
-     * <p>The custom tags. You can specify up to 100 custom tags.</p>
+     * <p>The custom labels. A maximum of 100 custom labels are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;: &quot;value&quot;}</p>

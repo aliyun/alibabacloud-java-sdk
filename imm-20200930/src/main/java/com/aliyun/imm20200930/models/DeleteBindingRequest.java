@@ -25,7 +25,7 @@ public class DeleteBindingRequest extends TeaModel {
 
     /**
      * <p>The URI of the OSS bucket to which the dataset is bound.</p>
-     * <p>Specify the value in the oss\://${Bucket} format. <code>${Bucket}</code> specifies the name of the OSS bucket that resides in the same region as the current project.</p>
+     * <p>Specify the value in the oss://${Bucket} format. <code>${Bucket}</code> specifies the name of the OSS bucket that resides in the same region as the current project.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://test-bucket</p>

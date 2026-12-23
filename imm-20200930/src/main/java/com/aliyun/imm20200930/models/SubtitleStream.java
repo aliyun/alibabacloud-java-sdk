@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubtitleStream extends TeaModel {
     /**
-     * <p>The bitrate. Unit: bit/s.</p>
+     * <p>The bitrate, in bits per second (bit/s).</p>
      * 
      * <strong>example:</strong>
      * <p>74</p>
@@ -23,7 +23,7 @@ public class SubtitleStream extends TeaModel {
     public String codecLongName;
 
     /**
-     * <p>The abbreviated name of the codec.</p>
+     * <p>The codec name.</p>
      * 
      * <strong>example:</strong>
      * <p>mov_text</p>
@@ -32,7 +32,7 @@ public class SubtitleStream extends TeaModel {
     public String codecName;
 
     /**
-     * <p>The tag of the codec.</p>
+     * <p>The codec tag.</p>
      * 
      * <strong>example:</strong>
      * <p>0x67337874</p>
@@ -53,13 +53,13 @@ public class SubtitleStream extends TeaModel {
      * <p>The subtitle content.</p>
      * 
      * <strong>example:</strong>
-     * <p>欢迎</p>
+     * <p>Welcome</p>
      */
     @NameInMap("Content")
     public String content;
 
     /**
-     * <p>The duration of the subtitle stream in seconds.</p>
+     * <p>The duration of the subtitle stream, in seconds (s).</p>
      * 
      * <strong>example:</strong>
      * <p>71.378</p>
@@ -68,7 +68,7 @@ public class SubtitleStream extends TeaModel {
     public Double duration;
 
     /**
-     * <p>The height of the subtitles. Unit: pixels.</p>
+     * <p>The height of the subtitle, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -77,7 +77,7 @@ public class SubtitleStream extends TeaModel {
     public Long height;
 
     /**
-     * <p>The index number of the subtitle stream.</p>
+     * <p>The index of the subtitle stream.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -86,7 +86,7 @@ public class SubtitleStream extends TeaModel {
     public Long index;
 
     /**
-     * <p>The subtitle language in the BCP 47 standard.</p>
+     * <p>The subtitle language, in BCP 47 format.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -95,7 +95,7 @@ public class SubtitleStream extends TeaModel {
     public String language;
 
     /**
-     * <p>The start time of the subtitle stream in seconds.</p>
+     * <p>The start time of the subtitle stream, in seconds (s).</p>
      * 
      * <strong>example:</strong>
      * <p>0.000000</p>
@@ -104,7 +104,7 @@ public class SubtitleStream extends TeaModel {
     public Double startTime;
 
     /**
-     * <p>The width of the subtitles. Unit: pixels.</p>
+     * <p>The width of the subtitle, in pixels (px).</p>
      * 
      * <strong>example:</strong>
      * <p>600</p>

@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class VideoInsight extends TeaModel {
     /**
+     * <p>The video synopsis.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>The video shows two different scenes: one features a stationary white plate, a black bottle, and a transparent glass, and the other shows a hand holding a shampoo bottle labeled &quot;YEZOLU&quot; moving slowly upward in a bathroom</p>
+     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */
@@ -12,6 +17,11 @@ public class VideoInsight extends TeaModel {
     public String caption;
 
     /**
+     * <p>The detailed description of the video content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>The scene shows a slightly chubby orange cat lying on a light gray fabric sofa with its body slightly curled up</p>
+     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */

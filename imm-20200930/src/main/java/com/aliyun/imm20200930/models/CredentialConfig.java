@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CredentialConfig extends TeaModel {
     /**
-     * <p>The authorization chains. All roles in the array must have the <code>sts:AssumeRole</code> permission. You need to only grant other permissions, such as read and write permissions on OSS, to the last role in the array. You can grant permissions in the RAM console.</p>
+     * <p>The list of authorization chains. All roles in the array must be granted the <code>sts:AssumeRole</code> permission. Only the last role in the array requires additional permissions for actual access, such as read and write permissions on OSS. You can grant permissions in the Resource Access Management (RAM) console.</p>
      */
     @NameInMap("Chain")
     public java.util.List<CredentialConfigChain> chain;
 
     /**
-     * <p>The policy that is attached to the role specified by the ServiceRole parameter. For example, the policy allows access to OSS. This parameter is optional.</p>
+     * <p>The access policy required for the role specified by the ServiceRole parameter, such as a policy that allows access to OSS. This parameter is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Statement&quot;: [{&quot;Action&quot;: &quot;oss:<em>&quot;,&quot;Effect&quot;: &quot;Allow&quot;,&quot;Resource&quot;: &quot;</em>&quot;}],&quot;Version&quot;: &quot;1&quot;}</p>
@@ -20,7 +20,7 @@ public class CredentialConfig extends TeaModel {
     public String policy;
 
     /**
-     * <p>The service role in the account that is used to call an IMM API operation. The role must have the <code>sts:AssumeRole</code> permission. You can configure permissions for the role in the Resource Access Management (RAM) console.</p>
+     * <p>The service role. The account that calls the IMM API operation must create a role that has the <code>sts:AssumeRole</code> permission. You can configure the role in the Resource Access Management (RAM) console.</p>
      * 
      * <strong>example:</strong>
      * <p>AliyunSTSAssumeForIMMServiceRole</p>
@@ -59,7 +59,7 @@ public class CredentialConfig extends TeaModel {
 
     public static class CredentialConfigChain extends TeaModel {
         /**
-         * <p>The ID of the account that you use to grant permissions.</p>
+         * <p>The ID of the account that provides authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>10232100246xxxxx</p>
@@ -68,7 +68,7 @@ public class CredentialConfig extends TeaModel {
         public String assumeRoleFor;
 
         /**
-         * <p>The RAM role that can be assumed.</p>
+         * <p>The RAM role that is allowed to be assumed.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunOSSRole</p>

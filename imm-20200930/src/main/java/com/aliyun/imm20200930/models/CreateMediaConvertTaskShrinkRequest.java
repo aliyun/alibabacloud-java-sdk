@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMediaConvertTaskShrinkRequest extends TeaModel {
     /**
-     * <p>When concatenating media files, this specifies the index of the primary file in the Sources list. The default transcoding parameters (such as resolution and frame rate from the <code>Video</code> and <code>Audio</code> objects) are taken from this primary file. The default index is 0.</p>
+     * <p>The index of the primary media file in the concatenation list during media concatenation. The primary media file provides the default transcoding parameters such as resolution and frame rate in Video and Audio. Default value: 0, which aligns with the first media file in the concatenation list.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,14 +14,14 @@ public class CreateMediaConvertTaskShrinkRequest extends TeaModel {
     public Integer alignmentIndex;
 
     /**
-     * <p><strong>You can leave this parameter empty if you do not have special requirements.</strong></p>
-     * <p>The chained authorization configuration. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access resources of other entities</a>.</p>
+     * <p><strong>Leave this parameter empty unless otherwise required.</strong></p>
+     * <p>The chained authorization configurations. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access resources of other entities</a>.</p>
      */
     @NameInMap("CredentialConfig")
     public String credentialConfigShrink;
 
     /**
-     * <p>The message notification settings. For more information, click Notification. For information about the format of asynchronous notifications, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification format</a>.</p>
+     * <p>The message notification configurations. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public String notificationShrink;
@@ -37,14 +37,14 @@ public class CreateMediaConvertTaskShrinkRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>A list of media files. If you provide more than one file, they are concatenated in the order of their URIs.</p>
+     * <p>The list of media files. If the list contains more than one element, the concatenation feature is enabled. The concatenation order is the same as the order of the input video file URIs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Sources")
     public String sourcesShrink;
 
     /**
-     * <p>Custom tags for searching and filtering asynchronous tasks.</p>
+     * <p>The custom tags used to search and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;test&quot;:&quot;val1&quot;}</p>
@@ -53,19 +53,19 @@ public class CreateMediaConvertTaskShrinkRequest extends TeaModel {
     public String tagsShrink;
 
     /**
-     * <p>A list of media packaging tasks to convert and package the input media into HLS outputs. Each TargetGroup corresponds to one HLS master playlist.</p>
+     * <p>The list of media packaging tasks. Input media files are converted and packaged into HLS outputs. Each TargetGroup corresponds to an HLS Master Playlist. Multiple tasks can be configured.</p>
      */
     @NameInMap("TargetGroups")
     public String targetGroupsShrink;
 
     /**
-     * <p>A list of media processing tasks.</p>
+     * <p>The list of media processing tasks. Multiple tasks can be configured.</p>
      */
     @NameInMap("Targets")
     public String targetsShrink;
 
     /**
-     * <p>The custom user data. This data is returned in the asynchronous notification, allowing you to associate the notification with your internal system. The maximum length is 2,048 bytes.</p>
+     * <p>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. Maximum length: 2048 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ID&quot;: &quot;testuid&quot;,&quot;Name&quot;: &quot;test-user&quot;,&quot;Avatar&quot;: &quot;<a href="http://test.com/testuid%22%7D">http://test.com/testuid&quot;}</a></p>

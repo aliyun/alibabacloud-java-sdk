@@ -5,58 +5,49 @@ import com.aliyun.tea.*;
 
 public class Label extends TeaModel {
     /**
-     * <p>The centric score of the tag. This indicates whether the tag is the main subject in the image. The value ranges from 0 to 1. A higher value indicates higher confidence that the tag is the main subject of the image.</p>
+     * <p>The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.</p>
      * 
      * <strong>example:</strong>
-     * <p>0.7319999933242798</p>
+     * <p>0.877</p>
      */
     @NameInMap("CentricScore")
     public Float centricScore;
 
-    /**
-     * <p>Event clips.</p>
-     */
     @NameInMap("Clips")
     public java.util.List<Clip> clips;
 
-    /**
-     * <p>The tag alias.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>座椅</p>
-     */
     @NameInMap("LabelAlias")
     public String labelAlias;
 
     /**
-     * <p>The tag confidence level. The value ranges from 0 (lowest confidence) to 1 (highest confidence).</p>
+     * <p>The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).</p>
      * 
      * <strong>example:</strong>
-     * <p>0.9891784601980591</p>
+     * <p>0.95</p>
      */
     @NameInMap("LabelConfidence")
     public Float labelConfidence;
 
     /**
-     * <p>The tag level. Valid values are 1, 2, and 3, representing first-level, second-level, and third-level tags, respectively.</p>
+     * <p>The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>2</p>
      */
     @NameInMap("LabelLevel")
     public Long labelLevel;
 
     /**
-     * <p>The tag name.</p>
+     * <p>The name of the label.</p>
      * 
      * <strong>example:</strong>
-     * <p>椅子</p>
+     * <p>Chair</p>
      */
     @NameInMap("LabelName")
     public String labelName;
 
     /**
-     * <p>The tag language, in BCP 47 format.</p>
+     * <p>The language of the label, in BCP 47 format.</p>
      * 
      * <strong>example:</strong>
      * <p>zh-Hans</p>
@@ -65,10 +56,10 @@ public class Label extends TeaModel {
     public String language;
 
     /**
-     * <p>The parent tag name.</p>
+     * <p>The name of the parent label.</p>
      * 
      * <strong>example:</strong>
-     * <p>家具</p>
+     * <p>Furniture</p>
      */
     @NameInMap("ParentLabelName")
     public String parentLabelName;

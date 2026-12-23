@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateTriggerRequest extends TeaModel {
     /**
-     * <p>The processing templates.</p>
+     * <p>The list of processing templates.</p>
      */
     @NameInMap("Actions")
     public java.util.List<UpdateTriggerRequestActions> actions;
 
     /**
-     * <p>The ID of the trigger. You can obtain the ID of the trigger from the response of the <a href="https://help.aliyun.com/document_detail/479912.html">CreateTrigger</a> operation.</p>
+     * <p>The data ingestion ID. For more information about how to obtain the ID, see <a href="https://help.aliyun.com/document_detail/479912.html">Create a trigger</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,13 +21,13 @@ public class UpdateTriggerRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The data source configurations.</p>
+     * <p>The input datasource config.</p>
      */
     @NameInMap("Input")
     public Input input;
 
     /**
-     * <p>The name of the project. You can obtain the name of the project from the response of the <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a> operation.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class UpdateTriggerRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The custom tags. You can search for or filter asynchronous tasks by custom tag.</p>
+     * <p>The custom labels used to search and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;test&quot;: &quot;val1&quot;}</p>
@@ -92,7 +92,7 @@ public class UpdateTriggerRequest extends TeaModel {
 
     public static class UpdateTriggerRequestActions extends TeaModel {
         /**
-         * <p>The template name.</p>
+         * <p>The name of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>doc/convert</p>
@@ -101,7 +101,7 @@ public class UpdateTriggerRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The template parameters.</p>
+         * <p>The list of template parameters.</p>
          */
         @NameInMap("Parameters")
         public java.util.List<String> parameters;

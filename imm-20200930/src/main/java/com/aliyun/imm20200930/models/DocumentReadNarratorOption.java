@@ -4,12 +4,6 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class DocumentReadNarratorOption extends TeaModel {
-    /**
-     * <p>Specifies whether to fetch.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
-     */
     @NameInMap("Narrate")
     public Boolean narrate;
 

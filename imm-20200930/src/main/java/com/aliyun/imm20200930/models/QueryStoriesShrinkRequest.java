@@ -11,7 +11,7 @@ public class QueryStoriesShrinkRequest extends TeaModel {
     public String createTimeRangeShrink;
 
     /**
-     * <p>The custom label key-value pairs. Only stories that match the specified label pairs are returned.</p>
+     * <p>The custom label key-value pairs. Only stories that match the specified label pairs are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>key=value</p>
@@ -45,7 +45,7 @@ public class QueryStoriesShrinkRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token. If this parameter is left empty, the query starts from the beginning. To query the next page, set this parameter to the NextToken value returned in the previous call.</p>
+     * <p>The pagination token. If the query results are paginated, this parameter specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning. If you query the next page, you must set this parameter to the value of NextToken returned from the previous call.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpw****</p>
@@ -148,11 +148,12 @@ public class QueryStoriesShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to return empty stories. Valid values:</p>
      * <ul>
-     * <li><p>true: Returns empty stories. This is the default value.</p>
+     * <li><p>true: Returns empty stories.</p>
      * </li>
      * <li><p>false: Does not return empty stories.</p>
      * </li>
      * </ul>
+     * <p>Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

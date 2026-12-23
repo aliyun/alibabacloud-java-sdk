@@ -4,21 +4,12 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class DatasetConfig extends TeaModel {
-    /**
-     * <p>The content awareness configuration.</p>
-     */
     @NameInMap("Insights")
     public InsightsConfig insights;
 
-    /**
-     * <p>The reverse image search configuration.</p>
-     */
     @NameInMap("ReverseImage")
     public ReverseImageConfig reverseImage;
 
-    /**
-     * <p>The intelligent clustering configuration.</p>
-     */
     @NameInMap("SmartCluster")
     public SmartClusterConfig smartCluster;
 

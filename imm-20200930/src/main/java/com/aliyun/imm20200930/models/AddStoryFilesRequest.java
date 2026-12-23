@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddStoryFilesRequest extends TeaModel {
     /**
-     * <p>The name of the dataset.</p>
+     * <p>The dataset name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,14 +15,14 @@ public class AddStoryFilesRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The objects that you want to add.</p>
+     * <p>The list of files to add.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Files")
     public java.util.List<AddStoryFilesRequestFiles> files;
 
     /**
-     * <p>The ID of the story.</p>
+     * <p>The story ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class AddStoryFilesRequest extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The name of the project.</p>
+     * <p>The project name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,8 +80,8 @@ public class AddStoryFilesRequest extends TeaModel {
 
     public static class AddStoryFilesRequestFiles extends TeaModel {
         /**
-         * <p>The URI of the object.</p>
-         * <p>Specify the OSS URI in the oss://${Bucket}/${Object} format, where <code>${Bucket}</code> is the name of the bucket in the same region as the current project and <code>${Object}</code> is the path of the object with the extension included.</p>
+         * <p>The storage location of the file.</p>
+         * <p>The OSS address format is oss://${Bucket}/${Object}, where <code>${Bucket}</code> is the name of the OSS bucket that resides in the same area as the current project, and <code>${Object}</code> is the full path of the file including the file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object</p>

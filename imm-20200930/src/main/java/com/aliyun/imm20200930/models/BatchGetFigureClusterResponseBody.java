@@ -11,7 +11,7 @@ public class BatchGetFigureClusterResponseBody extends TeaModel {
     public java.util.List<FigureCluster> figureClusters;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CA995EFD-083D-4F40-BE8A-BDF75FFF****</p>

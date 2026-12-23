@@ -1,3 +1,7 @@
+2026-12-23 Version: 5.0.3
+- Update API ListBindings: add request parameters URI.
+
+
 2026-10-08 Version: 5.0.2
 - Update API CreateHighlightTask: add request parameters Output.TargetDuration.
 

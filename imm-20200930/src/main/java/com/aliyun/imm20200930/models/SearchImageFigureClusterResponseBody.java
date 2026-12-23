@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchImageFigureClusterResponseBody extends TeaModel {
     /**
-     * <p>The face clusters.</p>
+     * <p>The array of face clusters.</p>
      */
     @NameInMap("Clusters")
     public java.util.List<SearchImageFigureClusterResponseBodyClusters> clusters;
@@ -42,13 +42,13 @@ public class SearchImageFigureClusterResponseBody extends TeaModel {
 
     public static class SearchImageFigureClusterResponseBodyClusters extends TeaModel {
         /**
-         * <p>The bounding box of the face.</p>
+         * <p>The face bounding box information.</p>
          */
         @NameInMap("Boundary")
         public Boundary boundary;
 
         /**
-         * <p>The ID of the face cluster that contains faces similar to the face within the bounding box.</p>
+         * <p>The ID of the face cluster that contains faces similar to the face in the bounding box.</p>
          * 
          * <strong>example:</strong>
          * <p>Cluster-ca730577-06b1-42c7-a25b-8f2c7******</p>
@@ -57,7 +57,7 @@ public class SearchImageFigureClusterResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The similarity between the face within the bounding box and the face cluster. Valid value: 0 to 1.</p>
+         * <p>The similarity between the face and the selected face cluster. A larger value indicates a higher similarity. Valid values: 0 to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.87413794</p>

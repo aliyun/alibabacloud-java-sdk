@@ -15,7 +15,7 @@ public class CreateFigureClustersMergingTaskShrinkRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The ID of the source clustering group. You must specify a value for either \<code>From\\</code> or \<code>Froms\\</code>. You cannot specify values for both parameters.</p>
+     * <p>The ID of the source clustering group. You must specify a value for either `From` or `Froms`. You cannot specify values for both parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>Cluster-2ab85905-23ba-4632-b2d8-1c21cfe****</p>
@@ -24,7 +24,7 @@ public class CreateFigureClustersMergingTaskShrinkRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>A list of the IDs of the source clustering groups. You must specify a value for either \<code>From\\</code> or \<code>Froms\\</code>. You cannot specify values for both parameters. The list can contain up to 100 IDs.</p>
+     * <p>A list of the IDs of the source clustering groups. You must specify a value for either `From` or `Froms`. You cannot specify values for both parameters. The list can contain up to 100 IDs.</p>
      */
     @NameInMap("Froms")
     public String fromsShrink;

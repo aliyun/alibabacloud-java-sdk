@@ -4,9 +4,6 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class DocumentParseNarratorOption extends TeaModel {
-    /**
-     * <p>The article reading guide.</p>
-     */
     @NameInMap("Narrate")
     public Boolean narrate;
 

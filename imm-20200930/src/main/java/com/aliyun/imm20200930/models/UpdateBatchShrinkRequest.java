@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateBatchShrinkRequest extends TeaModel {
     /**
-     * <p>A list of data processing templates.</p>
+     * <p>The list of processing templates.</p>
      */
     @NameInMap("Actions")
     public String actionsShrink;
 
     /**
-     * <p>The ID of the batch processing task. For more information, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch processing task</a>.</p>
+     * <p>The ID of the batch task. For more information about how to obtain the batch task ID, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch task</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,13 +21,13 @@ public class UpdateBatchShrinkRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The data source configuration.</p>
+     * <p>The input datasource config.</p>
      */
     @NameInMap("Input")
     public String inputShrink;
 
     /**
-     * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class UpdateBatchShrinkRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>Custom tags used to search for and filter asynchronous tasks.</p>
+     * <p>The custom tags used to search and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;val&quot;}</p>

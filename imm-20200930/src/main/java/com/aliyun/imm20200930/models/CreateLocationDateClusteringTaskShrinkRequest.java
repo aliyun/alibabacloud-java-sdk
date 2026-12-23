@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateLocationDateClusteringTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The dataset name. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
+     * <p>The name of the dataset. For more information about how to obtain the dataset name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class CreateLocationDateClusteringTaskShrinkRequest extends TeaModel {
     /**
      * <p>The date clustering settings.</p>
      * <blockquote>
-     * <p>Notice: Modifying this setting also affects existing spatio-temporal clusters in your <code>Dataset</code>.</p>
+     * <p>Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -27,7 +27,7 @@ public class CreateLocationDateClusteringTaskShrinkRequest extends TeaModel {
     /**
      * <p>The location clustering settings.</p>
      * <blockquote>
-     * <p>Notice: Modifying this setting also affects existing spatio-temporal clusters in your <code>Dataset</code>.</p>
+     * <p>Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -35,13 +35,13 @@ public class CreateLocationDateClusteringTaskShrinkRequest extends TeaModel {
     public String locationOptionsShrink;
 
     /**
-     * <p>The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
+     * <p>The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public String notificationShrink;
 
     /**
-     * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class CreateLocationDateClusteringTaskShrinkRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>Custom tags used to search for and filter asynchronous tasks.</p>
+     * <p>The custom tags used to search for and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -62,7 +62,7 @@ public class CreateLocationDateClusteringTaskShrinkRequest extends TeaModel {
     public String tagsShrink;
 
     /**
-     * <p>Custom information that is returned in the asynchronous notification message. This helps you associate the notification message with your system. The maximum length is 2,048 bytes.</p>
+     * <p>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>test-data</p>

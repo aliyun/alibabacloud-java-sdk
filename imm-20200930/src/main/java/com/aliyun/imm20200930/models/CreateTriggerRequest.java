@@ -5,28 +5,28 @@ import com.aliyun.tea.*;
 
 public class CreateTriggerRequest extends TeaModel {
     /**
-     * <p>A list of data processing templates.</p>
+     * <p>The list of processing templates.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Actions")
     public java.util.List<CreateTriggerRequestActions> actions;
 
     /**
-     * <p>The data source configuration.</p>
+     * <p>The input datasource config.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Input")
     public Input input;
 
     /**
-     * <p>The notification recipient. Various message intermediaries are supported. For details about the message format, see Asynchronous notification message. Choose one of the following methods to receive messages:</p>
-     * <p>Activate and connect to EventBridge in the same region as Intelligent Media Management (IMM) to receive task notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and configure a subscription.</p>
+     * <p>The Notification Recipient. Multiple message middleware services are supported. For details about the message format, see Asynchronous notification message format. Select one of the following methods to accept messages:</p>
+     * <p>Activate and integrate the EventBridge event bus service in the same region as Intelligent Media Management (IMM) to promptly obtain node information notifications. For more information, see IMM events. Activate Message Service (MNS) in the same region as IMM and subscribe.</p>
      */
     @NameInMap("Notification")
     public CreateTriggerRequestNotification notification;
 
     /**
-     * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+     * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,8 +36,8 @@ public class CreateTriggerRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The service role that grants Intelligent Media Management (IMM) permissions to access other cloud resources, such as Object Storage Service (OSS). The default value is AliyunIMMBatchTriggerRole.</p>
-     * <p>To use a custom service role, create a service role and grant permissions to the role in the Resource Access Management (RAM) console. For more information, see <a href="https://help.aliyun.com/document_detail/116800.html">Create a service role</a> and <a href="https://help.aliyun.com/document_detail/116147.html">Grant permissions to a RAM role</a>.</p>
+     * <p>The service role that grants IMM the permissions to access other cloud resources such as OSS. Default value: AliyunIMMBatchTriggerRole.</p>
+     * <p>To use a custom service role, you can create a standard service role in the Resource Access Management (RAM) console and grant permissions to the role. For more information, see <a href="https://help.aliyun.com/document_detail/116800.html">Create a standard service role</a> and <a href="https://help.aliyun.com/document_detail/116147.html">Grant permissions to a RAM role</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class CreateTriggerRequest extends TeaModel {
     public String serviceRole;
 
     /**
-     * <p>Custom tags used to search and filter asynchronous tasks.</p>
+     * <p>The custom tags used to search and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;val&quot;}</p>
@@ -110,7 +110,7 @@ public class CreateTriggerRequest extends TeaModel {
 
     public static class CreateTriggerRequestActions extends TeaModel {
         /**
-         * <p>The fast-fail policy configuration.</p>
+         * <p>The configuration of the fast-fail execution policy.</p>
          */
         @NameInMap("FastFailPolicy")
         public FastFailPolicy fastFailPolicy;
@@ -126,7 +126,7 @@ public class CreateTriggerRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>A list of template parameters.</p>
+         * <p>The list of template parameters.</p>
          */
         @NameInMap("Parameters")
         public java.util.List<String> parameters;
@@ -164,7 +164,7 @@ public class CreateTriggerRequest extends TeaModel {
 
     public static class CreateTriggerRequestNotification extends TeaModel {
         /**
-         * <p>The parameter object for MNS notifications.</p>
+         * <p>The MNS notification parameter object.</p>
          */
         @NameInMap("MNS")
         public MNS MNS;

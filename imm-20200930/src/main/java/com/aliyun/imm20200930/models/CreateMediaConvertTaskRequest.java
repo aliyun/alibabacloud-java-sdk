@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateMediaConvertTaskRequest extends TeaModel {
     /**
-     * <p>When concatenating media files, this specifies the index of the primary file in the Sources list. The default transcoding parameters (such as resolution and frame rate from the <code>Video</code> and <code>Audio</code> objects) are taken from this primary file. The default index is 0.</p>
+     * <p>The index of the primary media file in the concatenation list during media concatenation. The primary media file provides the default transcoding parameters such as resolution and frame rate in Video and Audio. Default value: 0, which aligns with the first media file in the concatenation list.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,14 +14,14 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
     public Integer alignmentIndex;
 
     /**
-     * <p><strong>You can leave this parameter empty if you do not have special requirements.</strong></p>
-     * <p>The chained authorization configuration. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access resources of other entities</a>.</p>
+     * <p><strong>Leave this parameter empty unless otherwise required.</strong></p>
+     * <p>The chained authorization configurations. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access resources of other entities</a>.</p>
      */
     @NameInMap("CredentialConfig")
     public CredentialConfig credentialConfig;
 
     /**
-     * <p>The message notification settings. For more information, click Notification. For information about the format of asynchronous notifications, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification format</a>.</p>
+     * <p>The message notification configurations. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public Notification notification;
@@ -37,14 +37,14 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>A list of media files. If you provide more than one file, they are concatenated in the order of their URIs.</p>
+     * <p>The list of media files. If the list contains more than one element, the concatenation feature is enabled. The concatenation order is the same as the order of the input video file URIs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Sources")
     public java.util.List<CreateMediaConvertTaskRequestSources> sources;
 
     /**
-     * <p>Custom tags for searching and filtering asynchronous tasks.</p>
+     * <p>The custom tags used to search and filter asynchronous tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;test&quot;:&quot;val1&quot;}</p>
@@ -53,19 +53,19 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
     public java.util.Map<String, ?> tags;
 
     /**
-     * <p>A list of media packaging tasks to convert and package the input media into HLS outputs. Each TargetGroup corresponds to one HLS master playlist.</p>
+     * <p>The list of media packaging tasks. Input media files are converted and packaged into HLS outputs. Each TargetGroup corresponds to an HLS Master Playlist. Multiple tasks can be configured.</p>
      */
     @NameInMap("TargetGroups")
     public java.util.List<CreateMediaConvertTaskRequestTargetGroups> targetGroups;
 
     /**
-     * <p>A list of media processing tasks.</p>
+     * <p>The list of media processing tasks. Multiple tasks can be configured.</p>
      */
     @NameInMap("Targets")
     public java.util.List<CreateMediaConvertTaskRequestTargets> targets;
 
     /**
-     * <p>The custom user data. This data is returned in the asynchronous notification, allowing you to associate the notification with your internal system. The maximum length is 2,048 bytes.</p>
+     * <p>The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. Maximum length: 2048 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ID&quot;: &quot;testuid&quot;,&quot;Name&quot;: &quot;test-user&quot;,&quot;Avatar&quot;: &quot;<a href="http://test.com/testuid%22%7D">http://test.com/testuid&quot;}</a></p>
@@ -152,7 +152,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestSourcesSubtitles extends TeaModel {
         /**
-         * <p>The language of the subtitle. The value must comply with the ISO 639-2 standard.</p>
+         * <p>The subtitle language. The reference standard is ISO 639-2. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>eng</p>
@@ -161,7 +161,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String language;
 
         /**
-         * <p>The subtitle delay, in seconds. The default value is 0.</p>
+         * <p>The subtitle delay time, in seconds. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>10.5</p>
@@ -170,8 +170,8 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Double timeOffset;
 
         /**
-         * <p>The OSS URI of the object. The URI must use the <code>oss://${Bucket}/${Object}</code> format, where <code>${Bucket}</code> is the name of an OSS bucket in the same region as the project, and <code>${Object}</code> is the full path to the object, including its file extension.
-         * Supported subtitle formats include: srt, vtt, mov_text, ass, dvd_sub, and pgs.</p>
+         * <p>The OSS URL format is <code>oss://${Bucket}/${Object}</code>, where <code>${Bucket}</code> is the name of the OSS bucket in the same area as the current project, and <code>${Object}</code> is the full path of the file including the file name extension.
+         * Supported subtitle formats: srt, vtt, mov_text, ass, dvd_sub, and pgs.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object</p>
@@ -212,20 +212,17 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestSources extends TeaModel {
         /**
-         * <p>The alignment mode for the added audio and video streams. Valid values include:</p>
+         * <p>The alignment policy for adding audio and video streams. Valid values:</p>
          * <ul>
-         * <li><p>false (default): No alignment is performed.</p>
-         * </li>
-         * <li><p>loop: Aligns content by looping the audio or video.</p>
-         * </li>
-         * <li><p>pad: Aligns content by padding with silent frames or black frames.</p>
-         * </li>
-         * </ul>
-         * <blockquote>
+         * <li>false (default): No alignment.</li>
+         * <li>loop: Loops audio and video content for alignment.</li>
+         * <li>pad: Aligns video by padding silent frames and black frames.<blockquote>
          * <ul>
-         * <li>This parameter only takes effect if Attached is set to true.</li>
+         * <li>This parameter is valid only when the Attached parameter is set to true.</li>
          * </ul>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -234,10 +231,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String alignMode;
 
         /**
-         * <p>If true, adds the current source media file to the output as a synchronized audio stream or video stream. The default is false.</p>
+         * <p>Specifies whether to add the current source media file as a synchronously played audio or video stream to the output media file. Default value: false.</p>
          * <blockquote>
          * <ul>
-         * <li>You cannot set Attached to true for the source media file referenced by AlignmentIndex.</li>
+         * <li>The Attached parameter of the source pointed to by the AlignmentIndex parameter cannot be set to true.</li>
          * </ul>
          * </blockquote>
          * 
@@ -248,12 +245,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Boolean attached;
 
         /**
-         * <p>Specifies whether to disable the audio from the source media file. Valid values include:</p>
+         * <p>Specifies whether to disable the audio in the source media file. Valid values:</p>
          * <ul>
-         * <li><p>true: Disables the audio.</p>
-         * </li>
-         * <li><p>false (default): Includes the audio.</p>
-         * </li>
+         * <li>true: Disabled.</li>
+         * <li>false (default): Not disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -263,12 +258,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Boolean disableAudio;
 
         /**
-         * <p>Specifies whether to disable the video from the source media file. Valid values include:</p>
+         * <p>Specifies whether to disable the video in the source media file. Valid values:</p>
          * <ul>
-         * <li><p>true: Disables the video.</p>
-         * </li>
-         * <li><p>false (default): Includes the video.</p>
-         * </li>
+         * <li>true: Disabled.</li>
+         * <li>false (default): Not disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -278,7 +271,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Boolean disableVideo;
 
         /**
-         * <p>The duration of media transcoding in seconds. The default value, 0, transcodes the media until its end.</p>
+         * <p>The duration of media transcoding, in seconds. Default value: 0, which indicates transcoding until the end of the video.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -287,12 +280,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Double duration;
 
         /**
-         * <p>The start time of media transcoding, in seconds. Valid values include:</p>
+         * <p>The start time of media transcoding, in seconds. Valid values:</p>
          * <ul>
-         * <li><p>0 (default): Transcoding starts from the beginning of the media file.</p>
-         * </li>
-         * <li><p>n (a value greater than 0): Transcoding starts n seconds into the media file.</p>
-         * </li>
+         * <li>0 (default): Transcoding starts from the beginning of the media.</li>
+         * <li>n (greater than 0): Transcoding starts n seconds after the beginning of the media.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -302,13 +293,13 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Double startTime;
 
         /**
-         * <p>A list of subtitles to add.</p>
+         * <p>The list of subtitles to add. Default value: empty.</p>
          */
         @NameInMap("Subtitles")
         public java.util.List<CreateMediaConvertTaskRequestSourcesSubtitles> subtitles;
 
         /**
-         * <p>The OSS URI of the object. The URI must use the <code>oss://${Bucket}/${Object}</code> format, where <code>${Bucket}</code> is the name of an OSS bucket in the same region as the project, and <code>${Object}</code> is the full path to the object, including its file extension.</p>
+         * <p>The OSS URL format is <code>oss://${Bucket}/${Object}</code>, where <code>${Bucket}</code> is the name of the OSS bucket in the same area as the current project, and <code>${Object}</code> is the full path of the file including the file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object</p>
@@ -389,7 +380,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargetGroupsTargetsSegment extends TeaModel {
         /**
-         * <p>The duration of each segment, in seconds.</p>
+         * <p>The segment duration, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -398,7 +389,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Double duration;
 
         /**
-         * <p>The media packaging format. Only <code>hls</code> is supported.</p>
+         * <p>The media packaging format. Only hls is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>hls</p>
@@ -407,7 +398,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String format;
 
         /**
-         * <p>The starting sequence number for segments. The default is 0.</p>
+         * <p>The start number of segments. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -448,16 +439,17 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargetGroupsTargets extends TeaModel {
         /**
-         * <p>The audio processing parameters.</p>
+         * <p>The audio processing parameter settings.</p>
          * <blockquote>
-         * <p>Notice: If this parameter is left empty, the first audio stream, if it exists, is copied directly to the output file.</p>
+         * <p>Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
+         * </notice></p>
          * </blockquote>
          */
         @NameInMap("Audio")
         public TargetAudio audio;
 
         /**
-         * <p>The packaging container type. Only <code>mp4</code> and <code>ts</code> are supported.</p>
+         * <p>The packaging container type. Only mp4 and ts are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>mp4</p>
@@ -466,15 +458,15 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String container;
 
         /**
-         * <p>The media packaging settings.</p>
+         * <p>The media packaging configurations.</p>
          */
         @NameInMap("Segment")
         public CreateMediaConvertTaskRequestTargetGroupsTargetsSegment segment;
 
         /**
-         * <p>The playback speed of the output media. The value must be between 0.5 and 1.0, inclusive. The default value is 1.0.</p>
+         * <p>The media playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.</p>
          * <blockquote>
-         * <p>This parameter specifies the default playback speed of the output file as a ratio of the source file\&quot;s speed. It does not perform speed-up transcoding.</p>
+         * <p>The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -484,24 +476,24 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Float speed;
 
         /**
-         * <p>If true, removes metadata from the output file. The default is false.</p>
+         * <p>Specifies whether to remove metadata. Default value: false.</p>
          */
         @NameInMap("StripMetadata")
         public Boolean stripMetadata;
 
         /**
-         * <p>The subtitle processing parameters.</p>
+         * <p>The subtitle processing parameter settings. </p>
          * <blockquote>
-         * <p>Notice: You must use the <code>Subtitle.ExtractSubtitle</code> parameter to package subtitle streams. The <code>URI</code> in <code>Subtitle.ExtractSubtitle</code> must be in the same directory as or a subdirectory of <code>TargetGroups.URI</code>. The <code>Format</code> in <code>Subtitle.ExtractSubtitle</code> must be <code>vtt</code>. You only need to configure this parameter in one <code>Target</code> to package all subtitle streams.</p>
+         * <p>Notice: You must use the Subtitle.ExtractSubtitle parameter to package subtitle streams. The Subtitle.ExtractSubtitle.URI must be in the same directory as TargetGroups.URI or in its subdirectory. Subtitle.ExtractSubtitle.Format must be set to vtt. You only need to configure this in one Target to package all subtitle streams.</p>
          * </blockquote>
          */
         @NameInMap("Subtitle")
         public TargetSubtitle subtitle;
 
         /**
-         * <p>The OSS URI of the output HLS media playlist file for the subtask.</p>
+         * <p>The OSS address of the HLS Media Playlist file output by the packaging subtask.</p>
          * <blockquote>
-         * <p>Notice: This URI must be in the same directory as or a subdirectory of <code>TargetGroups.URI</code>.</p>
+         * <p>Notice: This URI must be in the same directory as or a subdirectory of TargetGroups.URI.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -511,9 +503,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String URI;
 
         /**
-         * <p>The video processing parameters.</p>
+         * <p>The video processing parameter settings.</p>
          * <blockquote>
-         * <p>Notice: If this parameter is left empty, the first video stream, if it exists, is copied directly to the output file.</p>
+         * <p>Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
+         * </notice></p>
          * </blockquote>
          */
         @NameInMap("Video")
@@ -592,13 +585,13 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargetGroups extends TeaModel {
         /**
-         * <p>A list of media packaging subtasks. Each <code>Target</code> corresponds to a variant stream (<code>#EXT-X-STREAM-INF</code>) in the HLS master playlist and generates a corresponding HLS media playlist.</p>
+         * <p>The list of media packaging subtasks. Each Target corresponds to a variant stream (#EXT-X-STREAM-INF) in the HLS Master Playlist and generates the corresponding HLS Media Playlist.</p>
          */
         @NameInMap("Targets")
         public java.util.List<CreateMediaConvertTaskRequestTargetGroupsTargets> targets;
 
         /**
-         * <p>The OSS URI of the output HLS master playlist file for the packaging task.</p>
+         * <p>The OSS address of the HLS Master Playlist file output by the packaging task.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object/master.m3u8</p>
@@ -631,12 +624,12 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargetsAttachedPicture extends TeaModel {
         /**
-         * <p>A list of indexes of the attached pictures in the source file to process. An empty list (default) indicates that no attached pictures are retained. An index of -1 indicates that all attached pictures are retained.</p>
+         * <p>The list of index numbers of the source file cover images to be processed. A null value (default) indicates that no cover images are retained. An index number of -1 indicates that all cover images are retained. </p>
          * <ul>
-         * <li>Example: <code>[0,1]</code> processes the attached pictures with index 0 and 1; <code>[1]</code> processes the attached picture with index 1; <code>[-1]</code> processes all attached pictures.</li>
+         * <li>Example: [0,1] processes the cover images with index numbers 0 and 1; [1] processes the cover image with index number 1; [-1] processes all cover images.</li>
          * </ul>
          * <blockquote>
-         * <p>If a specified index does not correspond to an existing attached picture, it is ignored.</p>
+         * <p>Only cover images with existing index numbers are processed. If the cover image corresponding to an index number does not exist, the index number is ignored.</p>
          * </blockquote>
          */
         @NameInMap("Stream")
@@ -659,12 +652,12 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargetsData extends TeaModel {
         /**
-         * <p>A list of indexes of the data streams in the source file to process. An empty list (default) indicates that no data streams are retained. An index of -1 indicates that all data streams are retained.</p>
+         * <p>The list of index numbers of the source file data streams to be processed. A null value (default) indicates that no data streams are retained. An index number of -1 indicates that all data streams are retained.</p>
          * <ul>
-         * <li>Example: <code>[0,1]</code> processes the data streams with index 0 and 1; <code>[1]</code> processes the data stream with index 1; <code>[-1]</code> processes all data streams.</li>
+         * <li>Example: [0,1] processes the data streams with index numbers 0 and 1; [1] processes the data stream with index number 1; [-1] processes all data streams.</li>
          * </ul>
          * <blockquote>
-         * <p>If a specified index does not correspond to an existing data stream, it is ignored.</p>
+         * <p>Only data streams with existing index numbers are processed. If the data stream corresponding to an index number does not exist, the index number is ignored.</p>
          * </blockquote>
          */
         @NameInMap("Stream")
@@ -687,7 +680,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargetsSegment extends TeaModel {
         /**
-         * <p>The duration of each segment, in seconds.</p>
+         * <p>The segment length, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -696,12 +689,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Double duration;
 
         /**
-         * <p>The segmentation method. Valid values include:</p>
+         * <p>The media segmentation format. Valid values:</p>
          * <ul>
-         * <li><p>hls</p>
-         * </li>
-         * <li><p>dash</p>
-         * </li>
+         * <li>hls</li>
+         * <li>dash</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -711,7 +702,7 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String format;
 
         /**
-         * <p>The starting sequence number. This parameter is supported only for HLS. The default value is 0.</p>
+         * <p>The start number. This parameter is supported only for hls. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -752,33 +743,32 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
 
     public static class CreateMediaConvertTaskRequestTargets extends TeaModel {
         /**
-         * <p>Settings for retaining attached pictures.</p>
+         * <p>The cover image retention configurations. By default, cover images are not retained.</p>
          * <blockquote>
-         * <p>Notice: Retaining attached pictures is supported only when the <code>Container</code> parameter is set to <code>mp4</code> or <code>mkv</code>.</p>
+         * <p>Notice: Cover images can be retained only when Container is set to mp4 or mkv.</p>
          * </blockquote>
          */
         @NameInMap("AttachedPicture")
         public CreateMediaConvertTaskRequestTargetsAttachedPicture attachedPicture;
 
         /**
-         * <p>The audio processing parameters.</p>
+         * <p>The audio processing parameter settings.</p>
          * <blockquote>
-         * <p>Notice: If this parameter is left empty, the first audio stream, if it exists, is copied directly to the output file.</p>
+         * <p>Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
+         * </notice></p>
          * </blockquote>
          */
         @NameInMap("Audio")
         public TargetAudio audio;
 
         /**
-         * <p>The media container type. Valid container types include:</p>
+         * <p>The media container type. Valid values:</p>
          * <ul>
-         * <li><p>Audio/video containers: mp4, mkv, mov, asf, avi, mxf, ts, flv</p>
-         * </li>
-         * <li><p>Audio-only containers: mp3, aac, flac, oga, ac3, opus</p>
-         * <blockquote>
-         * <p>Notice: </p>
+         * <li>Audio and video containers: mp4, mkv, mov, asf, avi, mxf, ts, and flv.</li>
+         * <li>Audio containers: mp3, aac, flac, oga, ac3, and opus.<blockquote>
+         * <p>Notice: The Container and URI parameters must be set at the same time. If you only extract subtitles, extract frames, generate sprite images, or convert media to animated images, you must set both Container and URI to null. In this case, parameters such as Segment, Video, Audio, and Speed are invalid.
+         * </notice></p>
          * </blockquote>
-         * <p>The <code>Container</code> and <code>URI</code> parameters must be set together. To perform only subtitle extraction, frame capture, sprite generation, or animated image generation, leave both <code>Container</code> and <code>URI</code> empty. In this case, parameters such as <code>Segment</code>, <code>Video</code>, <code>Audio</code>, and <code>Speed</code> are ignored.</p>
          * </li>
          * </ul>
          * 
@@ -789,30 +779,30 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String container;
 
         /**
-         * <p>Settings for retaining data streams.</p>
+         * <p>The data stream retention configurations. By default, data streams are not retained.</p>
          * <blockquote>
-         * <p>Notice: Retaining data streams is supported only when the <code>Container</code> parameter is set to <code>mp4</code>.</p>
+         * <p>Notice: Data streams can be retained only when Container is set to mp4.</p>
          * </blockquote>
          */
         @NameInMap("Data")
         public CreateMediaConvertTaskRequestTargetsData data;
 
         /**
-         * <p>The parameters for frame capture, sprite generation, and animated image generation.</p>
+         * <p>The parameter settings for frame capture, sprite snapshot capture, and animated image generation.</p>
          */
         @NameInMap("Image")
         public TargetImage image;
 
         /**
-         * <p>Settings for media segmentation.</p>
+         * <p>The media segmentation settings. By default, segmentation is not performed.</p>
          */
         @NameInMap("Segment")
         public CreateMediaConvertTaskRequestTargetsSegment segment;
 
         /**
-         * <p>The playback speed of the output media. The value must be between 0.5 and 1.0, inclusive. The default value is 1.0.</p>
+         * <p>The media playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.</p>
          * <blockquote>
-         * <p>This parameter specifies the default playback speed of the output file as a ratio of the source file\&quot;s speed. It does not perform speed-up transcoding.</p>
+         * <p>The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -822,32 +812,29 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public Float speed;
 
         /**
-         * <p>If true, removes metadata such as <code>title</code> and <code>album</code> from the media file. The default is false.</p>
+         * <p>Specifies whether to remove metadata such as <code>title</code> and <code>album</code> from the media file. Default value: false.</p>
          */
         @NameInMap("StripMetadata")
         public Boolean stripMetadata;
 
         /**
-         * <p>The subtitle processing parameters.</p>
+         * <p>The subtitle processing parameter settings.</p>
          * <blockquote>
-         * <p>Notice: If this parameter is left empty, the first subtitle stream, if it exists, is copied directly to the output file.</p>
+         * <p>Notice: If Subtitle is empty, the first subtitle stream (if any) is directly copied to the output file.
+         * </notice></p>
          * </blockquote>
          */
         @NameInMap("Subtitle")
         public TargetSubtitle subtitle;
 
         /**
-         * <p>The OSS URI of the output file for media transcoding.</p>
-         * <p>The URI must be in the <code>oss://${Bucket}/${Object}</code> format. In this format, <code>${Bucket}</code> is the name of the OSS bucket, which must be in the same region as the project, and <code>${Object}</code> is the full path to the object, including the file extension.</p>
+         * <p>The OSS URL of the media transcoding output file.</p>
+         * <p>The OSS URL format is <code>oss://${Bucket}/${Object}</code>, where <code>${Bucket}</code> is the name of the OSS bucket in the same region as the current project, and <code>${Object}</code> is the full path of the file including the file extension.</p>
          * <ul>
-         * <li><p>If the <strong>URI</strong> has a file extension, all output media files are saved to this <strong>URI</strong>. If multiple files are generated, they will overwrite each other.</p>
-         * </li>
-         * <li><p>If the <strong>URI</strong> does not have a file extension, the final output URI is generated based on the <strong>URI</strong>, <strong>Container</strong>, and <strong>Segment</strong> parameters. For example, if the <strong>URI</strong> is <code>oss://examplebucket/outputVideo</code>:</p>
-         * <ul>
-         * <li><p>If <strong>Container</strong> is <code>mp4</code> and <strong>Segment</strong> is empty, the OSS URI of the generated media file is <code>oss://examplebucket/outputVideo.mp4</code>.</p>
-         * </li>
-         * <li><p>If <strong>Container</strong> is <code>ts</code> and <strong>Format</strong> in <strong>Segment</strong> is <code>hls</code>, the process generates an m3u8 file with the OSS URI <code>oss://examplebucket/outputVideo.m3u8</code> and multiple TS files prefixed with <code>oss://examplebucket/outputVideo</code>.</p>
-         * </li>
+         * <li>If <strong>URI</strong> has file name extension, the OSS URL of the transcoded media file is the same as <strong>URI</strong>. If multiple output files are generated, they may overwrite each other.</li>
+         * <li>If <strong>URI</strong> does not have file name extension, the OSS URL of the transcoded media file is determined by the <strong>URI</strong>, <strong>Container</strong>, and <strong>Segment</strong> parameters. For example, if <strong>URI</strong> is <code>oss://examplebucket/outputVideo</code>:<ul>
+         * <li>If <strong>Container</strong> is <code>mp4</code> and <strong>Segment</strong> is empty, the OSS URL of the generated media file is <code>oss://examplebucket/outputVideo.mp4</code>.</li>
+         * <li>If <strong>Container</strong> is <code>ts</code> and <strong>Format</strong> in <strong>Segment</strong> is <code>hls</code>, an m3u8 file with the OSS URL <code>oss://examplebucket/outputVideo.m3u8</code> and multiple ts files with the <code>oss://examplebucket/outputVideo</code> prefix are generated.</li>
          * </ul>
          * </li>
          * </ul>
@@ -859,9 +846,10 @@ public class CreateMediaConvertTaskRequest extends TeaModel {
         public String URI;
 
         /**
-         * <p>The video processing parameters.</p>
+         * <p>The video processing parameter settings.</p>
          * <blockquote>
-         * <p>Notice: If this parameter is left empty, the first video stream, if it exists, is copied directly to the output file.</p>
+         * <p>Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
+         * </notice></p>
          * </blockquote>
          */
         @NameInMap("Video")

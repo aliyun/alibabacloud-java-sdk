@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class QuerySimilarImageClustersResponseBody extends TeaModel {
     /**
-     * <p>The pagination token. If the total number of clusters is greater than the value of MaxResults, this token can be used to retrieve the next page. This parameter has a value only if not all the clusters that meet the condition are returned.</p>
-     * <p>Pass this value as the value of NextToken in the next query to return the subsequent clusters.</p>
+     * <p>The pagination token. If the total number of clusters exceeds the value of MaxResults, this token is used for pagination. This parameter is returned only when not all eligible clusters are returned.</p>
+     * <p>Pass this value as NextToken in the next query to return the subsequent clusters.</p>
      * 
      * <strong>example:</strong>
      * <p>CAESEgoQCg4KClVwZGF0ZVRpbWUQARgBIs8ECgkAAJLUwUCAQ****</p>

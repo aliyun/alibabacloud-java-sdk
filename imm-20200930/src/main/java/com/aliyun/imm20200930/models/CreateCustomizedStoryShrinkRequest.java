@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateCustomizedStoryShrinkRequest extends TeaModel {
     /**
-     * <p>The cover image of the story. You can specify an image as the cover image of the custom story.</p>
+     * <p>The cover of the story. You can specify an image as the cover for the custom story.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Cover")
     public String coverShrink;
 
     /**
-     * <p>The custom labels. You can specify labels to help you identify and retrieve the story.</p>
+     * <p>The custom labels. These labels mark user-defined information for the story and can be used for retrieval.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -23,7 +23,7 @@ public class CreateCustomizedStoryShrinkRequest extends TeaModel {
     public String customLabelsShrink;
 
     /**
-     * <p>The name of the dataset.<a href="~~478160~~"></a></p>
+     * <p>The name of the dataset. For more information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,14 +33,14 @@ public class CreateCustomizedStoryShrinkRequest extends TeaModel {
     public String datasetName;
 
     /**
-     * <p>The files of the story. You can specify up to 100 files in a custom story.</p>
+     * <p>The list of files for the custom story. Each custom story supports up to 100 files.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Files")
     public String filesShrink;
 
     /**
-     * <p>The name of the project.<a href="~~478153~~"></a></p>
+     * <p>The name of the project. For more information about how to obtain the name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class CreateCustomizedStoryShrinkRequest extends TeaModel {
     public String storyName;
 
     /**
-     * <p>The subtype of the story. For information about valid subtypes, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</p>
+     * <p>The subtype of the story. Specifies the subtype of the album story to generate. For type descriptions and valid values, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,7 +70,7 @@ public class CreateCustomizedStoryShrinkRequest extends TeaModel {
     public String storySubType;
 
     /**
-     * <p>The type of the story. For information about valid types, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</p>
+     * <p>The type of the story. Specifies the type of the album story to generate. For type descriptions and valid values, see <a href="https://help.aliyun.com/document_detail/2743998.html">Story types and subtypes</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

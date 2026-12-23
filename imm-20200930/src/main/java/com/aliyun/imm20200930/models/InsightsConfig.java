@@ -4,24 +4,12 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class InsightsConfig extends TeaModel {
-    /**
-     * <p>The image content-aware configuration.</p>
-     */
     @NameInMap("Image")
     public ImageInsightsConfig image;
 
-    /**
-     * <p>The language.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>zh-Hans</p>
-     */
     @NameInMap("Language")
     public String language;
 
-    /**
-     * <p>The video content-aware configuration.</p>
-     */
     @NameInMap("Video")
     public VideoInsightsConfig video;
 

@@ -4,9 +4,6 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class PersonReferenceConfig extends TeaModel {
-    /**
-     * <p>Specifies whether to enable character reference configuration. Default value: false.</p>
-     */
     @NameInMap("Enable")
     public Boolean enable;
 

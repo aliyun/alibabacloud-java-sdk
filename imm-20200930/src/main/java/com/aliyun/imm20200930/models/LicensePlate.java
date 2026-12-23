@@ -23,7 +23,7 @@ public class LicensePlate extends TeaModel {
      * <p>The license plate number.</p>
      * 
      * <strong>example:</strong>
-     * <p>鲁A8***8</p>
+     * <p>川A0123</p>
      */
     @NameInMap("Content")
     public String content;

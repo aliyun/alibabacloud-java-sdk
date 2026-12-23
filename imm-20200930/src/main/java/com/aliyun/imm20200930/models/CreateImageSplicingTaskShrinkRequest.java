@@ -147,7 +147,7 @@ public class CreateImageSplicingTaskShrinkRequest extends TeaModel {
 
     /**
      * <p>The OSS URI where the output image is stored.</p>
-     * <p>The URI must be in the oss\://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.</p>
+     * <p>The URI must be in the oss://${bucketname}/${objectname} format. ${bucketname} is the name of the OSS bucket that is in the same region as the project. ${objectname} is the path of the file, including the file name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

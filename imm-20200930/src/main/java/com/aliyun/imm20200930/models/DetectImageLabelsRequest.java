@@ -23,7 +23,7 @@ public class DetectImageLabelsRequest extends TeaModel {
 
     /**
      * <p>The URI of the Object Storage Service (OSS) bucket in which you store the image.</p>
-     * <p>Specify the value in the oss\://${Bucket}/${Object} format. <code>${Bucket}</code> specifies the name of the OSS bucket that resides in the same region as the current project. <code>${Object}</code> specifies the complete path to the image file that has an extension.</p>
+     * <p>Specify the value in the oss://${Bucket}/${Object} format. <code>${Bucket}</code> specifies the name of the OSS bucket that resides in the same region as the current project. <code>${Object}</code> specifies the complete path to the image file that has an extension.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

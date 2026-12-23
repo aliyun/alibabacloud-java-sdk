@@ -8,19 +8,19 @@ public class ContextualMessage extends TeaModel {
      * <p>The message content.</p>
      * 
      * <strong>example:</strong>
-     * <p>你好</p>
+     * <p>Hello</p>
      */
     @NameInMap("Content")
     public String content;
 
     /**
-     * <p>The files involved in the dialogue.</p>
+     * <p>The list of files in the conversation.</p>
      */
     @NameInMap("Files")
     public java.util.List<ContextualFile> files;
 
     /**
-     * <p>The role in the dialogue.</p>
+     * <p>The conversation role.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>

@@ -17,13 +17,13 @@ public class GetDecodeBlindWatermarkResultResponseBody extends TeaModel {
      * <p>The watermark content.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云版权所有</p>
+     * <p>Alibaba Cloud Copyright</p>
      */
     @NameInMap("Content")
     public String content;
 
     /**
-     * <p>The time when the task ended. The time is in the ISO 8601 UTC timestamp format with millisecond precision.</p>
+     * <p>The end time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-03T09:45:56.87Z</p>
@@ -50,7 +50,7 @@ public class GetDecodeBlindWatermarkResultResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The project name.</p>
+     * <p>The name of the project.</p>
      * 
      * <strong>example:</strong>
      * <p>test-project</p>
@@ -59,7 +59,7 @@ public class GetDecodeBlindWatermarkResultResponseBody extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>93126E40-0296-4129-95E3-AFAC709372E5</p>
@@ -68,7 +68,7 @@ public class GetDecodeBlindWatermarkResultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the task started. The time is in the ISO 8601 UTC timestamp format with millisecond precision.</p>
+     * <p>The start time of the task. Format: ISO 8601 UTC timestamp with millisecond precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-03-03T09:44:31.029Z</p>
@@ -77,7 +77,7 @@ public class GetDecodeBlindWatermarkResultResponseBody extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The task status.</p>
+     * <p>The running status of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>Succeeded</p>
@@ -104,7 +104,7 @@ public class GetDecodeBlindWatermarkResultResponseBody extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The custom information.</p>
+     * <p>The user-defined data.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></p>

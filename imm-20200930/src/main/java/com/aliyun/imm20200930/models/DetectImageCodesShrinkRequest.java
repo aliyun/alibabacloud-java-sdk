@@ -16,7 +16,7 @@ public class DetectImageCodesShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test-project</p>
+     * <p>immtest</p>
      */
     @NameInMap("ProjectName")
     public String projectName;
@@ -27,7 +27,7 @@ public class DetectImageCodesShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>oss://test-bucket/test-object.jpg</p>
+     * <p>oss://bucketname/objectname</p>
      */
     @NameInMap("SourceURI")
     public String sourceURI;

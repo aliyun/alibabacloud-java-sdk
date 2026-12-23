@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SuspendTriggerRequest extends TeaModel {
     /**
-     * <p>The ID of the trigger.<a href="~~479912~~"></a></p>
+     * <p>The data integration ID. For more information, see <a href="https://help.aliyun.com/document_detail/479912.html">Create a trigger</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class SuspendTriggerRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The name of the project.<a href="~~478153~~"></a></p>
+     * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

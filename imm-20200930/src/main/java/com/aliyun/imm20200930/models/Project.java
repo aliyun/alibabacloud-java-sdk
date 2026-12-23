@@ -75,9 +75,6 @@ public class Project extends TeaModel {
 
     /**
      * <p>The description of the project.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>test project</p>
      */
     @NameInMap("Description")
     public String description;

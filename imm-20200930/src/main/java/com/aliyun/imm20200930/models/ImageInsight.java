@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class ImageInsight extends TeaModel {
     /**
+     * <p>The short description of the image content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>An orange tabby cat lying on the living room sofa with sunlight streaming in through the window</p>
+     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */
@@ -12,6 +17,11 @@ public class ImageInsight extends TeaModel {
     public String caption;
 
     /**
+     * <p>The image description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>The image shows a person wearing a dark suit jacket over a white shirt. The background features a gradient from light blue to gray</p>
+     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */
@@ -19,7 +29,7 @@ public class ImageInsight extends TeaModel {
     public String description;
 
     /**
-     * <p>The multilingual image content.</p>
+     * <p>The multilingual image information content.</p>
      */
     @NameInMap("MultilingualContent")
     public java.util.Map<String, MultilingualContentEntry> multilingualContent;

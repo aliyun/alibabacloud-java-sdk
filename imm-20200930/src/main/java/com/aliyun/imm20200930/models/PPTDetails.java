@@ -4,30 +4,12 @@ package com.aliyun.imm20200930.models;
 import com.aliyun.tea.*;
 
 public class PPTDetails extends TeaModel {
-    /**
-     * <p>The image path of the PPT frame capture.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;ppts/video_snapshots_0.jpg&quot;</p>
-     */
     @NameInMap("ImagePath")
     public String imagePath;
 
-    /**
-     * <p>The index of the PPT frame capture.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
-     */
     @NameInMap("PPTShotIndex")
     public Long PPTShotIndex;
 
-    /**
-     * <p>The time in the video.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>5000</p>
-     */
     @NameInMap("StartTime")
     public Long startTime;
 

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class LocationDateCluster extends TeaModel {
     /**
-     * <p>The addresses.</p>
+     * <p>The list of addresses in the group.</p>
      */
     @NameInMap("Addresses")
     public java.util.List<Address> addresses;
 
     /**
-     * <p>The time when the spatiotemporal cluster was created.</p>
+     * <p>The creation time of the group.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-11-16T13:14:34.882523669+08:00</p>
@@ -40,7 +40,7 @@ public class LocationDateCluster extends TeaModel {
     public java.util.Map<String, ?> customLabels;
 
     /**
-     * <p>The end time of the spatiotemporal cluster.</p>
+     * <p>The end time of the group.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-05-02T23:59:59.999999999+08:00</p>
@@ -49,15 +49,7 @@ public class LocationDateCluster extends TeaModel {
     public String locationDateClusterEndTime;
 
     /**
-     * <p>The administrative level of the spatiotemporal cluster.</p>
-     * <p>Enumerated values:</p>
-     * <ul>
-     * <li>country</li>
-     * <li>province</li>
-     * <li>city</li>
-     * <li>district</li>
-     * <li>township</li>
-     * </ul>
+     * <p>The administrative level of the group.</p>
      * 
      * <strong>example:</strong>
      * <p>province</p>
@@ -66,7 +58,7 @@ public class LocationDateCluster extends TeaModel {
     public String locationDateClusterLevel;
 
     /**
-     * <p>The start time of the spatiotemporal cluster.</p>
+     * <p>The start time of the group.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-05-01T00:00:00+08:00</p>
@@ -75,7 +67,7 @@ public class LocationDateCluster extends TeaModel {
     public String locationDateClusterStartTime;
 
     /**
-     * <p>The cluster ID.</p>
+     * <p>The ID of the group.</p>
      * 
      * <strong>example:</strong>
      * <p>location-date-cluster-14f48cb3-079d-4595-80c4-5735284b****</p>
@@ -84,16 +76,16 @@ public class LocationDateCluster extends TeaModel {
     public String objectId;
 
     /**
-     * <p>The custom title.</p>
+     * <p>The user-defined title.</p>
      * 
      * <strong>example:</strong>
-     * <p>杭州一日游</p>
+     * <p>One-day trip to Hangzhou</p>
      */
     @NameInMap("Title")
     public String title;
 
     /**
-     * <p>The time when the spatiotemporal cluster was updated.</p>
+     * <p>The update time of the group.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-11-16T13:15:05.65746784+08:00</p>

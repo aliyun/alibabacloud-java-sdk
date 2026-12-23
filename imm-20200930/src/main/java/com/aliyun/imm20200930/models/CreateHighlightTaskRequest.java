@@ -25,9 +25,10 @@ public class CreateHighlightTaskRequest extends TeaModel {
     /**
      * <p>The highlight recognition mode. Valid values:</p>
      * <ul>
-     * <li>Scene: scene and frame recognition</li>
-     * <li>Average: average clip recognition
-     * Default value: Average.</li>
+     * <li><p>Scene: scene and frame recognition</p>
+     * </li>
+     * <li><p>Average: average clip recognition. This is the default value.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,7 +38,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples">Asynchronous notification message format</a>.</p>
+     * <p>The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples">Asynchronous notification message format</a>.</p>
      */
     @NameInMap("Notification")
     public Notification notification;
@@ -60,7 +61,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The list of media resources to be processed. You can specify up to 10 videos.</p>
+     * <p>The list of media resources to be processed. A maximum of 10 videos are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Sources")
@@ -78,9 +79,12 @@ public class CreateHighlightTaskRequest extends TeaModel {
     /**
      * <p>The processing type. Valid values:</p>
      * <ul>
-     * <li>Retrieval: highlight extraction</li>
-     * <li>Concat: video composition</li>
-     * <li>Compose: one-click video creation</li>
+     * <li><p>Retrieval: highlight extraction</p>
+     * </li>
+     * <li><p>Concat: video composition</p>
+     * </li>
+     * <li><p>Compose: one-click video creation</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -194,7 +198,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestEditBackgroundMusics extends TeaModel {
         /**
-         * <p>The URI of the background music, which is an OSS URI. Only audio files are supported.</p>
+         * <p>The URI of the background music, which is an OSS URI. Only audio is supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,7 +241,8 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestEditTransitions extends TeaModel {
         /**
-         * <p>The duration of the transition. Unit: seconds. If the transition duration is greater than the clip duration minus 1, the transition effect on the clip does not take effect. Valid values: [0, 5].</p>
+         * <p>The duration of the transition. Unit: seconds. If the transition duration is greater than the clip duration minus 1, the transition effect on the clip does not take effect.
+         * Valid values: [0, 5].</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -246,7 +251,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public Double duration;
 
         /**
-         * <p>The transition effect. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/transition-effect">Transition effects</a>.</p>
+         * <p>The transition effect. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/transition-effect">Transition list</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,7 +261,8 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String transition;
 
         /**
-         * <p>The weight of the transition. Valid values: [1, 100]. Default value: 50. This parameter is valid only when TransitionMode is set to Random.</p>
+         * <p>The weight of the transition. Valid values: [1, 100]. Default value: 50.
+         * This parameter takes effect when TransitionMode is set to Random.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -297,7 +303,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestEditVfxEffects extends TeaModel {
         /**
-         * <p>The visual effect. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/effects">Visual effects</a>.</p>
+         * <p>The visual effect. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/effects">Visual effect list</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -307,7 +313,8 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String vfxEffect;
 
         /**
-         * <p>The weight of the visual effect. Valid values: [1, 100]. Default value: 50. This parameter is valid only when VfxEffectMode is set to Random.</p>
+         * <p>The weight of the visual effect. Valid values: [1, 100]. Default value: 50.
+         * This parameter takes effect when VfxEffectMode is set to Random.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -340,12 +347,14 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestEdit extends TeaModel {
         /**
-         * <p>The background music mode. Valid values:</p>
+         * <p>The background music mode. Default value: Closed. Valid values:</p>
          * <ul>
-         * <li>Random: custom background music, randomly selected based on weights</li>
-         * <li>Sequential: custom background music, applied in sequence</li>
-         * <li>Closed: no background music
-         * Default value: Closed.</li>
+         * <li><p>Random: custom background music, randomly selected based on weight</p>
+         * </li>
+         * <li><p>Sequential: custom background music, applied in sequence</p>
+         * </li>
+         * <li><p>Closed: no background music</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -355,7 +364,8 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String backgroundMusicMode;
 
         /**
-         * <p>The background music. This parameter is valid only when BackgroundMusicMode is set to Random or Sequential. <strong>The current maximum number of background music tracks is 1.</strong></p>
+         * <p>The background music. This parameter takes effect when BackgroundMusicMode is set to Random or Sequential.
+         * <strong>The current maximum number is 1.</strong></p>
          */
         @NameInMap("BackgroundMusics")
         public java.util.List<CreateHighlightTaskRequestEditBackgroundMusics> backgroundMusics;
@@ -374,13 +384,16 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The transition mode. Valid values:</p>
+         * <p>The transition mode. Default value: Closed. Valid values:</p>
          * <ul>
-         * <li>Auto: automatic transition</li>
-         * <li>Random: custom transition, randomly selected based on weights</li>
-         * <li>Sequential: custom transition, applied in sequence</li>
-         * <li>Closed: no transition
-         * Default value: Closed.</li>
+         * <li><p>Auto: automatic transition</p>
+         * </li>
+         * <li><p>Random: custom transition, randomly selected based on weight</p>
+         * </li>
+         * <li><p>Sequential: custom transition, applied in sequence</p>
+         * </li>
+         * <li><p>Closed: no transition</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -390,19 +403,23 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String transitionMode;
 
         /**
-         * <p>The transition effects. This parameter is valid only when TransitionMode is set to Random or Sequential. You can specify up to 10 transition effects.</p>
+         * <p>The transition effects. This parameter takes effect when TransitionMode is set to Random or Sequential.
+         * Maximum number: 10.</p>
          */
         @NameInMap("Transitions")
         public java.util.List<CreateHighlightTaskRequestEditTransitions> transitions;
 
         /**
-         * <p>The visual effect mode. Valid values:</p>
+         * <p>The visual effect mode. Default value: Closed. Valid values:</p>
          * <ul>
-         * <li>Auto: automatic visual effect</li>
-         * <li>Random: custom visual effect, randomly selected based on weights</li>
-         * <li>Sequential: custom visual effect, applied in sequence</li>
-         * <li>Closed: no visual effect
-         * Default value: Closed.</li>
+         * <li><p>Auto: automatic visual effect</p>
+         * </li>
+         * <li><p>Random: custom visual effect, randomly selected based on weight</p>
+         * </li>
+         * <li><p>Sequential: custom visual effect, applied in sequence</p>
+         * </li>
+         * <li><p>Closed: no visual effect</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -412,7 +429,8 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String vfxEffectMode;
 
         /**
-         * <p>The visual effects. This parameter is valid only when VfxEffectMode is set to Random or Sequential. You can specify up to 10 visual effects.</p>
+         * <p>The visual effects. This parameter takes effect when VfxEffectMode is set to Random or Sequential.
+         * Maximum number: 10.</p>
          */
         @NameInMap("VfxEffects")
         public java.util.List<CreateHighlightTaskRequestEditVfxEffects> vfxEffects;
@@ -484,10 +502,14 @@ public class CreateHighlightTaskRequest extends TeaModel {
         /**
          * <p>The highlight content. Valid values:</p>
          * <ul>
-         * <li>Pet</li>
-         * <li>Person</li>
-         * <li>Sports</li>
-         * <li>Meeting</li>
+         * <li><p>Pet</p>
+         * </li>
+         * <li><p>Person</p>
+         * </li>
+         * <li><p>Sports</p>
+         * </li>
+         * <li><p>Meeting</p>
+         * </li>
          * </ul>
          * <p>The value cannot exceed 100 characters in length.</p>
          * <p>This parameter is required.</p>
@@ -515,7 +537,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestOutputSegment extends TeaModel {
         /**
-         * <p>The length of each segment. Unit: seconds.</p>
+         * <p>The segment duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -526,8 +548,10 @@ public class CreateHighlightTaskRequest extends TeaModel {
         /**
          * <p>The media segmentation format. Valid values:</p>
          * <ul>
-         * <li>hls</li>
-         * <li>dash</li>
+         * <li><p>hls</p>
+         * </li>
+         * <li><p>dash</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -537,7 +561,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String format;
 
         /**
-         * <p>The start number. This parameter is supported only for hls. Default value: 0.</p>
+         * <p>The start number. Only hls is supported. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -578,7 +602,10 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestOutput extends TeaModel {
         /**
-         * <p>The audio processing parameter settings. &gt;Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.</notice></p>
+         * <p>The audio processing parameter settings.</p>
+         * <blockquote>
+         * <p>Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.</p>
+         * </blockquote>
          */
         @NameInMap("Audio")
         public TargetAudio audio;
@@ -589,7 +616,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
          * <li>Audio and video containers: mp4, mkv, mov, asf, avi, mxf, ts, and flv</li>
          * </ul>
          * <blockquote>
-         * <p>Notice: You must specify both Container and URI.</notice></p>
+         * <p>Notice: The Container and URI parameters must be set at the same time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -614,7 +641,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public CreateHighlightTaskRequestOutputSegment segment;
 
         /**
-         * <p>The playback speed multiplier for the media. Valid values: [0.5, 1.0]. Default value: 1.0.</p>
+         * <p>The playback speed of the media. Valid values: [0.5, 1.0]. Default value: 1.0.</p>
          * <blockquote>
          * <p>The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.</p>
          * </blockquote>
@@ -626,7 +653,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public Double speed;
 
         /**
-         * <p>The target duration of the video. Unit: seconds.</p>
+         * <p>The target video duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0</p>
@@ -645,7 +672,10 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public String URI;
 
         /**
-         * <p>The video processing parameter settings. &gt;Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.</notice></p>
+         * <p>The video processing parameter settings.</p>
+         * <blockquote>
+         * <p>Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.</p>
+         * </blockquote>
          */
         @NameInMap("Video")
         public TargetVideo video;
@@ -723,7 +753,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
 
     public static class CreateHighlightTaskRequestSources extends TeaModel {
         /**
-         * <p>The duration of the media clip. Unit: seconds. Default value: 0, which indicates the end time of the video. This parameter is valid only when Type is set to Concat.</p>
+         * <p>The duration of the media clip. Unit: seconds. Default value: 0, which indicates the end time of the video. This parameter takes effect only when Type is set to Concat.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -732,7 +762,7 @@ public class CreateHighlightTaskRequest extends TeaModel {
         public Double duration;
 
         /**
-         * <p>The start time of the media resource. Valid values: [0, video duration]. This parameter is valid only when Type is set to Concat. Unit: seconds.</p>
+         * <p>The start time of the media resource. Valid values: [0, video duration]. This parameter takes effect only when Type is set to Concat. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
