@@ -60,7 +60,7 @@ public class QueryConsumerAuthorizationRulesRequest extends TeaModel {
     public String environmentId;
 
     /**
-     * <p>The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
+     * <p>Gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway; when provided together with environmentId, both must belong to the same gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-xxxxxxxx</p>
@@ -69,7 +69,7 @@ public class QueryConsumerAuthorizationRulesRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>Specifies whether to group the results by API.</p>
+     * <p>Specifies whether to group by API.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -105,7 +105,7 @@ public class QueryConsumerAuthorizationRulesRequest extends TeaModel {
     public String parentResourceId;
 
     /**
-     * <p>The type of the authorized principal. Valid values: Consumer and ConsumerGroup.</p>
+     * <p>The type of the authorized principal. Valid values: Consumer, ConsumerGroup.</p>
      * 
      * <strong>example:</strong>
      * <p>ConsumerGroup</p>

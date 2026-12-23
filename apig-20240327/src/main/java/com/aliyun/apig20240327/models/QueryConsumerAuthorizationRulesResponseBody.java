@@ -181,7 +181,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public EnvironmentInfo environmentInfo;
 
         /**
-         * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
+         * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
          * 
          * <strong>example:</strong>
          * <p>ShortTerm</p>
@@ -214,7 +214,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
         public GatewayInfo gatewayInfo;
 
         /**
-         * <p>The type of the authorized principal. Valid values: Consumer and ConsumerGroup.</p>
+         * <p>The type of the authorized principal. Valid values: Consumer, ConsumerGroup.</p>
          * 
          * <strong>example:</strong>
          * <p>ConsumerGroup</p>

@@ -4,84 +4,30 @@ package com.aliyun.apig20240327.models;
 import com.aliyun.tea.*;
 
 public class HiMarketAuthCodeConfig extends TeaModel {
-    /**
-     * <p>The OAuth2 authorization endpoint URL.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://idp.example.com/oauth2/authorize">https://idp.example.com/oauth2/authorize</a></p>
-     */
     @NameInMap("authorizationEndpoint")
     public String authorizationEndpoint;
 
-    /**
-     * <p>The OAuth2 client ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>my-client-id</p>
-     */
     @NameInMap("clientId")
     public String clientId;
 
-    /**
-     * <p>The OAuth2 client secret, which is AES-encrypted when stored.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>my-client-secret</p>
-     */
     @NameInMap("clientSecret")
     public String clientSecret;
 
-    /**
-     * <p>The OIDC issuer URL.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://idp.example.com">https://idp.example.com</a></p>
-     */
     @NameInMap("issuer")
     public String issuer;
 
-    /**
-     * <p>The JWKS public key set URI, which is used for token signature verification.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://idp.example.com/.well-known/jwks.json">https://idp.example.com/.well-known/jwks.json</a></p>
-     */
     @NameInMap("jwkSetUri")
     public String jwkSetUri;
 
-    /**
-     * <p>The OAuth2 callback URL.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://gateway.example.com/callback">https://gateway.example.com/callback</a></p>
-     */
     @NameInMap("redirectUri")
     public String redirectUri;
 
-    /**
-     * <p>The OAuth2 authorization scopes, separated by spaces.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>openid profile email</p>
-     */
     @NameInMap("scopes")
     public String scopes;
 
-    /**
-     * <p>The OAuth2 token endpoint URL.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://idp.example.com/oauth2/token">https://idp.example.com/oauth2/token</a></p>
-     */
     @NameInMap("tokenEndpoint")
     public String tokenEndpoint;
 
-    /**
-     * <p>The OIDC UserInfo endpoint URL.</p>
-     * 
-     * <strong>example:</strong>
-     * <p><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></p>
-     */
     @NameInMap("userInfoEndpoint")
     public String userInfoEndpoint;
 

@@ -4,36 +4,15 @@ package com.aliyun.apig20240327.models;
 import com.aliyun.tea.*;
 
 public class HiMarketPortalDeployConfig extends TeaModel {
-    /**
-     * <p>The deployment status message.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>message</p>
-     */
     @NameInMap("message")
     public String message;
 
-    /**
-     * <p>The deployment platform type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SAE</p>
-     */
     @NameInMap("platform")
     public String platform;
 
-    /**
-     * <p>The Serverless App Engine (SAE) deployment configuration.</p>
-     */
     @NameInMap("saeConfig")
     public HiMarketPortalDeployConfigSaeConfig saeConfig;
 
-    /**
-     * <p>The deployment status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Running</p>
-     */
     @NameInMap("status")
     public String status;
 
@@ -75,75 +54,27 @@ public class HiMarketPortalDeployConfig extends TeaModel {
     }
 
     public static class HiMarketPortalDeployConfigSaeConfig extends TeaModel {
-        /**
-         * <p>The SAE application ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>app-xxx</p>
-         */
         @NameInMap("appId")
         public String appId;
 
-        /**
-         * <p>The SAE namespace ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou:default</p>
-         */
         @NameInMap("namespaceId")
         public String namespaceId;
 
-        /**
-         * <p>The OIDC role name used for SAE to access other cloud resources.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>apig-portal-oidc-role</p>
-         */
         @NameInMap("oidcRoleName")
         public String oidcRoleName;
 
-        /**
-         * <p>The region ID where SAE is deployed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
-         */
         @NameInMap("regionId")
         public String regionId;
 
-        /**
-         * <p>The number of instance replicas.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
-         */
         @NameInMap("replicas")
         public String replicas;
 
-        /**
-         * <p>The security group ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sg-xxx</p>
-         */
         @NameInMap("securityGroupId")
         public String securityGroupId;
 
-        /**
-         * <p>The vSwitch ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vsw-xxx</p>
-         */
         @NameInMap("vSwitchId")
         public String vSwitchId;
 
-        /**
-         * <p>VPC ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vpc-xxx</p>
-         */
         @NameInMap("vpcId")
         public String vpcId;
 

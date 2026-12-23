@@ -5,107 +5,46 @@ import com.aliyun.tea.*;
 
 public class AgentInfo extends TeaModel {
     /**
-     * <p>The associated resource information for the agent access capability. If the agent access capability is not configured, null is always returned.</p>
-     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */
     @NameInMap("agentAccess")
     public AgentInfoAgentAccess agentAccess;
 
-    /**
-     * <p>The agent ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>agent-1</p>
-     */
     @NameInMap("agentId")
     public String agentId;
 
-    /**
-     * <p>The type of the agent. DashScope (Model Studio) allows only agent access, Dify allows agent access and model access, ClaudeCode allows only model access, and Custom allows agent access and model access.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Custom</p>
-     */
     @NameInMap("agentType")
     public String agentType;
 
-    /**
-     * <p>The list of capabilities that the current agent type is allowed to configure. This field does not indicate that the capabilities are configured. To determine whether they are configured, check whether agentAccess or modelAccess is null.</p>
-     */
     @NameInMap("allowedCapabilities")
     public java.util.List<String> allowedCapabilities;
 
-    /**
-     * <p>The creation time of the agent, as a UNIX timestamp in milliseconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1755129600000</p>
-     */
     @NameInMap("createTimestamp")
     public Long createTimestamp;
 
-    /**
-     * <p>The description of the agent.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>custom agent</p>
-     */
     @NameInMap("description")
     public String description;
 
-    /**
-     * <p>The ID of the gateway to which the agent belongs. When reading the associated API deployment configuration, select the configuration whose gatewayId matches this value.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>gateway-1</p>
-     */
     @NameInMap("gatewayId")
     public String gatewayId;
 
     /**
-     * <p>The associated resource information for the model access capability. If the model access capability is not configured, null is always returned.</p>
-     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */
     @NameInMap("modelAccess")
     public AgentInfoModelAccess modelAccess;
 
-    /**
-     * <p>The name of the agent.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>my-agent</p>
-     */
     @NameInMap("name")
     public String name;
 
-    /**
-     * <p>The ID of the resource group where the agent is saved.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>rg-1</p>
-     */
     @NameInMap("resourceGroupId")
     public String resourceGroupId;
 
-    /**
-     * <p>The status of the agent. In the current phase, agents that are successfully created and can be queried always return Ready. Internal creation or compensation statuses are not returned externally.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Ready</p>
-     */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The last update time of the agent, as a UNIX timestamp in milliseconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1755129600000</p>
-     */
     @NameInMap("updateTimestamp")
     public Long updateTimestamp;
 
@@ -211,12 +150,6 @@ public class AgentInfo extends TeaModel {
     }
 
     public static class AgentInfoAgentAccess extends TeaModel {
-        /**
-         * <p>The ID of the HTTP API associated with the agent access capability. The frontend uses this ID to call existing HTTP API, route, consumer authorization, policy, and plug-in query operations.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{ &quot;httpApiId&quot;: &quot;api-abc123&quot; }</p>
-         */
         @NameInMap("httpApiId")
         public String httpApiId;
 
@@ -236,18 +169,9 @@ public class AgentInfo extends TeaModel {
     }
 
     public static class AgentInfoModelAccess extends TeaModel {
-        /**
-         * <p>The list of consumer identity bindings maintained by the agent domain. The Model API ID and the consumer IDs in the list jointly locate the agent identity and take effect for all routes of the Model API. Consumer details and their Model API authorization details are obtained through existing Consumer API and consumer authorization query operations.</p>
-         */
         @NameInMap("consumerIds")
         public java.util.List<String> consumerIds;
 
-        /**
-         * <p>The ID of the Model API associated with the model access capability. Model access does not distinguish between routes. The frontend uses this ID to query the basic information and all routes of the Model API.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{ &quot;modelApiId&quot;: &quot;model-api-1&quot; }</p>
-         */
         @NameInMap("modelApiId")
         public String modelApiId;
 

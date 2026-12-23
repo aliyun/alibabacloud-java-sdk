@@ -97,7 +97,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
         public GatewayInfo gatewayInfo;
 
         /**
-         * <p>The parent attached resource information.</p>
+         * <p>The parent mounted resource information.</p>
          */
         @NameInMap("parentResourceInfo")
         public ParentResourceInfo parentResourceInfo;
@@ -112,7 +112,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
         public String pluginAttachmentId;
 
         /**
-         * <p>The plugin type information.</p>
+         * <p>The plugin class information.</p>
          */
         @NameInMap("pluginClassInfo")
         public PluginClassInfo pluginClassInfo;
@@ -136,7 +136,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
         public String pluginId;
 
         /**
-         * <p>The list of attached resource information.</p>
+         * <p>The list of mounted resource information.</p>
          */
         @NameInMap("resourceInfos")
         public java.util.List<ResourceInfo> resourceInfos;
