@@ -35,7 +35,7 @@ public class CreatePlaybookRequest extends TeaModel {
     /**
      * <p>The language in which messages are received. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>zh</strong>: Chinese. This is the default value.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 

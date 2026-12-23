@@ -16,8 +16,8 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li><strong>desc</strong>: Descending (default).</li>
-     * <li><strong>asc</strong>: Ascending.</li>
+     * <li><strong>desc</strong>: Descending order. This is the default value.</li>
+     * <li><strong>asc</strong>: Ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,9 +38,9 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The type of the entity. Valid values:</p>
      * <ul>
-     * <li><strong>ip</strong>: IP address.</li>
-     * <li><strong>file</strong>: File.</li>
-     * <li><strong>process</strong>: Process.</li>
+     * <li><strong>ip</strong>: IP address entity.</li>
+     * <li><strong>file</strong>: File entity.</li>
+     * <li><strong>process</strong>: Process entity.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,7 +68,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public String eventUuid;
 
     /**
-     * <p>The UUID of the workflow task execution record.</p>
+     * <p>The UUID of the flow task execution record.</p>
      * 
      * <strong>example:</strong>
      * <p>550e8400-e29b-41d4-a716-4466***0000</p>
@@ -79,7 +79,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The field by which to sort the results.</p>
      * <blockquote>
-     * <p>You can obtain the field name from the response of the relevant operation.</p>
+     * <p>You can obtain the value of this parameter from the response of the operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -98,7 +98,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.</p>
+     * <p>Specifies the maximum number of entries to return per page in a paged query. The default number of entries for paging is 20. If the PageSize parameter is left empty, 10 entries are returned by default.</p>
      * <blockquote>
      * <p>Do not leave this parameter empty.</p>
      * </blockquote>
@@ -110,7 +110,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.</p>
+     * <p>The keyword for fuzzy match. The system queries entities, response scenarios, and response parameter fields based on the keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>12.x.x.x</p>
@@ -157,7 +157,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The UUID of the response strategy.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2584440.html">ListDisposeStrategy</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2584440.html">ListDisposeStrategy</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -176,7 +176,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public String reqUuid;
 
     /**
-     * <p>The ID of the response rule.</p>
+     * <p>The response rule ID.</p>
      * 
      * <strong>example:</strong>
      * <p>my-test-rule</p>
@@ -187,7 +187,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The scenario code of the response task.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeEnumItems~~">DescribeEnumItems</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sophonsoar-2022-07-28-describeenumitems">DescribeEnumItems</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public String sceneCode;
 
     /**
-     * <p>The ID of the Alibaba Cloud account for the response task.</p>
+     * <p>The ID of the Alibaba Cloud account.</p>
      * 
      * <strong>example:</strong>
      * <p>125xxxxx9870</p>
@@ -206,9 +206,9 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public String scope;
 
     /**
-     * <p>The trigger sources of the response tasks. The value is a string array. Valid values:</p>
+     * <p>The trigger source of the response task. The value is a string array. Valid values:</p>
      * <ul>
-     * <li><strong>system</strong>: Triggered by manual event response.</li>
+     * <li><strong>system</strong>: Triggered by manual response to an event.</li>
      * <li><strong>custom</strong>: Triggered by an event based on an automatic response rule.</li>
      * <li><strong>custom_alert</strong>: Triggered by an alert based on an automatic response rule.</li>
      * <li><strong>soar-manual</strong>: Triggered by manually calling a playbook in SOAR.</li>
@@ -224,7 +224,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The unique identifier of the response task.</p>
      * <blockquote>
-     * <p>This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.</p>
+     * <p>You can use this parameter to query a specific task. You can obtain the value of this parameter from the response of the operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -234,7 +234,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The statuses of the response tasks. The value is a string. Valid values:</p>
+     * <p>The list of task statuses. The value is a string array. Valid values:</p>
      * <ul>
      * <li><strong>11</strong>: Processing.</li>
      * <li><strong>21</strong>: Blocking.</li>
@@ -244,7 +244,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
      * <li><strong>20</strong>: Successful.</li>
      * <li><strong>90</strong>: Failed.</li>
      * <li><strong>91</strong>: Unblocking failed.</li>
-     * <li><strong>92</strong>: De-isolation failed.</li>
+     * <li><strong>92</strong>: Isolation removal failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     /**
      * <p>The trigger source of the response task. Valid values:</p>
      * <ul>
-     * <li><strong>system</strong>: Triggered by manual event response.</li>
+     * <li><strong>system</strong>: Triggered by manual response to an event.</li>
      * <li><strong>custom</strong>: Triggered by an event based on an automatic response rule.</li>
      * <li><strong>custom_alert</strong>: Triggered by an alert based on an automatic response rule.</li>
      * <li><strong>soar-manual</strong>: Triggered by manually calling a playbook in SOAR.</li>
@@ -270,7 +270,7 @@ public class DescribeProcessTasksRequest extends TeaModel {
     public String triggerSource;
 
     /**
-     * <p>The cloud service associated with the response tasks. The value is a string. Valid values:</p>
+     * <p>The cloud services associated with the response task. The value is a string array. Valid values:</p>
      * <ul>
      * <li><strong>WAF</strong>: Web Application Firewall (WAF).</li>
      * <li><strong>CFW</strong>: Cloud Firewall.</li>
