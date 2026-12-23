@@ -733,6 +733,149 @@ public class GetManagedAgentResponseBody extends TeaModel {
 
     }
 
+    public static class GetManagedAgentResponseBodyDataMemoryScopeMapping extends TeaModel {
+        /**
+         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.forwardedProps.customer.agentId</p>
+         */
+        @NameInMap("agentId")
+        public String agentId;
+
+        /**
+         * <p>预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.threadId</p>
+         */
+        @NameInMap("sessionId")
+        public String sessionId;
+
+        /**
+         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.forwardedProps.customer.teamId</p>
+         */
+        @NameInMap("teamId")
+        public String teamId;
+
+        /**
+         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.forwardedProps.customer.uid</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        public static GetManagedAgentResponseBodyDataMemoryScopeMapping build(java.util.Map<String, ?> map) throws Exception {
+            GetManagedAgentResponseBodyDataMemoryScopeMapping self = new GetManagedAgentResponseBodyDataMemoryScopeMapping();
+            return TeaModel.build(map, self);
+        }
+
+        public GetManagedAgentResponseBodyDataMemoryScopeMapping setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
+        }
+
+        public GetManagedAgentResponseBodyDataMemoryScopeMapping setSessionId(String sessionId) {
+            this.sessionId = sessionId;
+            return this;
+        }
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        public GetManagedAgentResponseBodyDataMemoryScopeMapping setTeamId(String teamId) {
+            this.teamId = teamId;
+            return this;
+        }
+        public String getTeamId() {
+            return this.teamId;
+        }
+
+        public GetManagedAgentResponseBodyDataMemoryScopeMapping setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
+        }
+
+    }
+
+    public static class GetManagedAgentResponseBodyDataMemoryScope extends TeaModel {
+        /**
+         * <p>仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("mapping")
+        public GetManagedAgentResponseBodyDataMemoryScopeMapping mapping;
+
+        /**
+         * <p>记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>custom</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        public static GetManagedAgentResponseBodyDataMemoryScope build(java.util.Map<String, ?> map) throws Exception {
+            GetManagedAgentResponseBodyDataMemoryScope self = new GetManagedAgentResponseBodyDataMemoryScope();
+            return TeaModel.build(map, self);
+        }
+
+        public GetManagedAgentResponseBodyDataMemoryScope setMapping(GetManagedAgentResponseBodyDataMemoryScopeMapping mapping) {
+            this.mapping = mapping;
+            return this;
+        }
+        public GetManagedAgentResponseBodyDataMemoryScopeMapping getMapping() {
+            return this.mapping;
+        }
+
+        public GetManagedAgentResponseBodyDataMemoryScope setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+    }
+
+    public static class GetManagedAgentResponseBodyDataMemory extends TeaModel {
+        /**
+         * <p>托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("scope")
+        public GetManagedAgentResponseBodyDataMemoryScope scope;
+
+        public static GetManagedAgentResponseBodyDataMemory build(java.util.Map<String, ?> map) throws Exception {
+            GetManagedAgentResponseBodyDataMemory self = new GetManagedAgentResponseBodyDataMemory();
+            return TeaModel.build(map, self);
+        }
+
+        public GetManagedAgentResponseBodyDataMemory setScope(GetManagedAgentResponseBodyDataMemoryScope scope) {
+            this.scope = scope;
+            return this;
+        }
+        public GetManagedAgentResponseBodyDataMemoryScope getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class GetManagedAgentResponseBodyDataModelQuota extends TeaModel {
         /**
          * <p>Specifies whether the quota is enabled. This field is not returned if no quota is configured.</p>
@@ -1877,6 +2020,15 @@ public class GetManagedAgentResponseBody extends TeaModel {
         public String latestVersionStatus;
 
         /**
+         * <p>托管智能体已保存的记忆范围配置（memory.scope），由 CreateManagedAgent、UpdateManagedAgent 和 GetManagedAgent 返回。该字段反映控制面保存的目标配置，不代表运行时已生效。</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("memory")
+        public GetManagedAgentResponseBodyDataMemory memory;
+
+        /**
          * <p>The model configuration information.</p>
          */
         @NameInMap("model")
@@ -2120,6 +2272,14 @@ public class GetManagedAgentResponseBody extends TeaModel {
         }
         public String getLatestVersionStatus() {
             return this.latestVersionStatus;
+        }
+
+        public GetManagedAgentResponseBodyData setMemory(GetManagedAgentResponseBodyDataMemory memory) {
+            this.memory = memory;
+            return this;
+        }
+        public GetManagedAgentResponseBodyDataMemory getMemory() {
+            return this.memory;
         }
 
         public GetManagedAgentResponseBodyData setModel(GetManagedAgentResponseBodyDataModel model) {

@@ -43,6 +43,13 @@ public class CreateSkillDraftRequest extends TeaModel {
         public String commitMsg;
 
         /**
+         * <strong>example:</strong>
+         * <p>代码审查助手</p>
+         */
+        @NameInMap("displayName")
+        public String displayName;
+
+        /**
          * <p>The JSON string of the skill card, which contains the complete skill information.</p>
          * 
          * <strong>example:</strong>
@@ -89,6 +96,14 @@ public class CreateSkillDraftRequest extends TeaModel {
         }
         public String getCommitMsg() {
             return this.commitMsg;
+        }
+
+        public CreateSkillDraftRequestBody setDisplayName(String displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+        public String getDisplayName() {
+            return this.displayName;
         }
 
         public CreateSkillDraftRequestBody setSkillCard(String skillCard) {

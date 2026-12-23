@@ -238,6 +238,16 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public String description;
 
         /**
+         * <strong>example:</strong>
+         * <p>代码审查助手</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("displayName")
+        public String displayName;
+
+        /**
          * <p>The total number of downloads.</p>
          * 
          * <strong>example:</strong>
@@ -394,6 +404,14 @@ public class GetSkillDetailResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public GetSkillDetailResponseBodyData setDisplayName(String displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+        public String getDisplayName() {
+            return this.displayName;
         }
 
         public GetSkillDetailResponseBodyData setDownloadCount(Long downloadCount) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateChunksRequest extends TeaModel {
     /**
-     * <p>同一资产内最多 100 条。</p>
+     * <p>A maximum of 100 items within the same asset.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
@@ -26,6 +26,7 @@ public class UpdateChunksRequest extends TeaModel {
 
     public static class UpdateChunksRequestBodyChunks extends TeaModel {
         /**
+         * <p>The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -35,7 +36,7 @@ public class UpdateChunksRequest extends TeaModel {
         public Integer chunkSeq;
 
         /**
-         * <p>原样回传查询返回的 chunkToken，请求开始已过期返回 Chunk.VersionConflict。</p>
+         * <p>The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -45,6 +46,12 @@ public class UpdateChunksRequest extends TeaModel {
         public String chunkToken;
 
         /**
+         * <p>Specifies whether to enable the chunk. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.
+         * Only the published results determined at the start of the request are modified. Indexes are synchronized asynchronously, and retrieval may experience brief delays.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -86,7 +93,7 @@ public class UpdateChunksRequest extends TeaModel {
 
     public static class UpdateChunksRequestBody extends TeaModel {
         /**
-         * <p>1 至 100 项，chunkSeq 不得重复。按请求开始读取的已发布结果校验所有令牌并固定写入目标。</p>
+         * <p>The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("chunks")

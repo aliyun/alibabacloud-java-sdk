@@ -13841,10 +13841,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>同步启停同一资产中 1 至 100 个 Chunk。每项必填 chunkSeq、chunkToken、enabled，序号不得重复，不支持正文。请求开始读取当前已发布结果，校验全部令牌后固定目标；已过期令牌整次返回 Chunk.VersionConflict。已有发布结果且未删除即可启停，包括 PENDING、PROCESSING、FAILED，不等待 FC。期间新结果发布不追随、不回滚，也不追加写后版本冲突；新结果不保证继承并发启停。写入允许部分成功，检查 results 和 failedCount。索引异步同步，检索可能短暂延迟。不调用 FC，不需要 clientToken 或轮询。</p>
+     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
      * 
      * <b>summary</b> : 
-     * <p>批量启停 Chunk</p>
+     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
      * 
      * @param tmpReq UpdateChunksRequest
      * @param headers map
@@ -13884,10 +13884,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>同步启停同一资产中 1 至 100 个 Chunk。每项必填 chunkSeq、chunkToken、enabled，序号不得重复，不支持正文。请求开始读取当前已发布结果，校验全部令牌后固定目标；已过期令牌整次返回 Chunk.VersionConflict。已有发布结果且未删除即可启停，包括 PENDING、PROCESSING、FAILED，不等待 FC。期间新结果发布不追随、不回滚，也不追加写后版本冲突；新结果不保证继承并发启停。写入允许部分成功，检查 results 和 failedCount。索引异步同步，检索可能短暂延迟。不调用 FC，不需要 clientToken 或轮询。</p>
+     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
      * 
      * <b>summary</b> : 
-     * <p>批量启停 Chunk</p>
+     * <p>Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.</p>
      * 
      * @param request UpdateChunksRequest
      * @return UpdateChunksResponse
@@ -14660,8 +14660,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</p>
-     * <h3>Select the configuration to modify</h3>
+     * <p>Modifies the logon or address book configurations of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</p>
+     * <h3>Select the configurations to modify</h3>
      * <table>
      * <thead>
      * <tr>
@@ -14670,54 +14670,109 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>DingTalk (<code>DingTalk</code>), Feishu (<code>Feishu</code>)</td>
-     * <td>Enterprise application credentials <code>metadata</code>, login switch <code>loginEnabled</code>, address book change synchronization switch <code>syncEnabled</code>, and synchronization scope <code>syncScope</code>. You must submit at least one item.</td>
+     * <td>DingTalk (DingTalk), Lark (Feishu)</td>
+     * <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
      * </tr>
      * <tr>
-     * <td>Custom identity provider (<code>CustomSSO</code>)</td>
-     * <td>SAML protocol <code>protocol</code>, login configuration <code>saml</code>, and login switch <code>loginEnabled</code>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+     * <td>WeCom (WeCom)</td>
+     * <td>Self-built application credentials, proxy server URL, QR code logon switch, address book synchronization switch, and incremental callback credentials.</td>
+     * </tr>
+     * <tr>
+     * <td>Custom identity provider (CustomSSO)</td>
+     * <td>Logon protocol protocol (SAML or OIDC), the corresponding saml or oidc configuration for the protocol, and logon switch loginEnabled. SAML and OIDC are mutually exclusive logon protocols. SCIM-based user synchronization is configured independently through <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
      * </tr>
      * </tbody></table>
-     * <h3>Update DingTalk or Feishu</h3>
-     * <p><code>metadata</code> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <code>encryptKey</code> and <code>verificationToken</code>.
+     * <h3>Update DingTalk or Lark</h3>
+     * <p>metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
      * To adjust synchronized departments:
      * <strong>Step 1:</strong> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
-     * <strong>Step 2:</strong> Save <code>syncScope</code> by using this operation. If you omit this field or pass <code>null</code>, the current scope is retained.
+     * <strong>Step 2:</strong> Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
      * <strong>Step 3:</strong> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-     * Saving the scope does not automatically trigger a full synchronization. <code>syncEnabled</code> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
-     * <h3>Configure custom single sign-on</h3>
-     * <p><code>CustomSSO</code> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <code>saml</code>.
+     * Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
+     * <h3>Update WeCom</h3>
+     * <p>Set the path parameter identityProviderType to WeCom. Use loginEnabled to control WeCom QR code logon and syncEnabled to control address book synchronization. You can update the two switches separately. WeCom does not support specifying the synchronization scope by department. Omit syncScope.
+     * When you update metadata, submit only the fields that need to be modified. Omitted fields retain the saved values. Do not pass null, empty strings, strings with only spaces, or the key masks displayed in the console. The response does not return the plaintext of keys.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>metadata field</th>
+     * <th>Description</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>corpId</td>
+     * <td>The enterprise ID in the &quot;My Enterprise&quot; section of the WeCom management console.</td>
+     * </tr>
+     * <tr>
+     * <td>agentId</td>
+     * <td>The AgentId on the details page of the WeCom self-built application. Pass it as a string.</td>
+     * </tr>
+     * <tr>
+     * <td>appSecret</td>
+     * <td>The secret of the self-built application, which is used for application authorization.</td>
+     * </tr>
+     * <tr>
+     * <td>proxyUrl</td>
+     * <td>The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as <a href="https://proxy.example.com">https://proxy.example.com</a>. Do not enter the address book callback path.</td>
+     * </tr>
+     * <tr>
+     * <td>contactSyncSecret</td>
+     * <td>The secret in &quot;Management Tools &gt; Address Book Synchronization&quot; of WeCom. Configure it separately from the secret of the self-built application.</td>
+     * </tr>
+     * <tr>
+     * <td>callbackToken</td>
+     * <td>When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature.</td>
+     * </tr>
+     * <tr>
+     * <td>encodingAesKey</td>
+     * <td>When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages.</td>
+     * </tr>
+     * <tr>
+     * <td>The first five configurations must be retained after the update. When you receive incremental events, the two callback credentials must be consistent with those on the WeCom side. If existing credentials are not changed, you can omit them. When you configure callbacks for the first time, generate the two credentials on the WeCom side first, call this operation to save them, confirm the update success by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then save the callback configuration on the WeCom side.</td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * <h3>Configure SAML single sign-on</h3>
+     * <p>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, enter the enterprise-side information in saml.
      * Choose one of the following two methods:</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Method</th>
-     * <th>Required configuration</th>
+     * <th>Required configurations</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td>Import metadata</td>
-     * <td><code>metadataXml</code>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+     * <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider. The maximum size is 1 MiB. Enter the XML content instead of the download URL or file path.</td>
      * </tr>
      * <tr>
      * <td>Manual entry</td>
-     * <td>Provide <code>entityId</code>, <code>loginUrl</code>, <code>bindingType</code>, and <code>x509Certificates</code> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <code>bindingType</code> to <code>HTTP-Redirect</code> or <code>HTTP-POST</code>. You can provide up to two certificates.</td>
+     * <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
      * </tr>
      * <tr>
-     * <td>The <code>entityId</code> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <code>HTTP-POST</code> and its corresponding URL take precedence.</td>
+     * <td>The entityId cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL are used first.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>After saving the configuration, set <code>loginEnabled=true</code> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <code>false</code> disables logon and retains the existing configuration.</td>
+     * <td>After you save the configuration, set loginEnabled=true to enable logon. You can also enable it when you submit a valid SAML configuration. Setting it to false disables logon and retains the existing configuration.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
+     * <h3>Configure OIDC single sign-on</h3>
+     * <ol>
+     * <li>First, obtain the Redirect URI by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> (protocol=OIDC) and configure it as the web callback URL of the enterprise IdP as is. Do not use loginCallbackUrl instead of the OIDC Redirect URI.</li>
+     * <li>Submit protocol=OIDC and the oidc configuration, including the issuer issuer, client identifier clientId, client authentication method clientAuthMethod, and the Discovery URL or corresponding endpoints. When you use Discovery, you can omit the manual endpoints provided by Discovery. scopes must include openid.</li>
+     * <li>When you use client secret authentication, submit clientSecret. The secret is used only as sensitive input and is not echoed in the response. When you use private key JWT, enter the corresponding client private key.</li>
+     * <li>ssoMappingClaim is used to associate existing synchronized users. For example, when Microsoft Entra ID uses oid, the SCIM externalId should be mapped to the objectId of the user in the same tenant. SCIM requires actual user provisioning, and OIDC does not automatically import the address book.</li>
+     * <li>After the configuration and user synchronization are ready, enable logon through loginEnabled. After the submission is accepted, continue to query the status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and verify the actual logon and synchronization results separately.</li>
+     * </ol>
      * <h3>Confirm that the configuration takes effect</h3>
-     * <p>After the request is accepted, <code>UPDATING</code> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <code>READY</code> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+     * <p>After the request is accepted, UPDATING is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
      * If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.</p>
+     * <p>Updates the bound DingTalk, Lark, WeCom, or custom identity provider in a specified workspace. The update takes effect asynchronously. Call GetIdentityProvider to query the processing result.</p>
      * 
      * @param tmpReq UpdateIdentityProviderRequest
      * @param headers map
@@ -14757,8 +14812,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</p>
-     * <h3>Select the configuration to modify</h3>
+     * <p>Modifies the logon or address book configurations of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).</p>
+     * <h3>Select the configurations to modify</h3>
      * <table>
      * <thead>
      * <tr>
@@ -14767,54 +14822,109 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>DingTalk (<code>DingTalk</code>), Feishu (<code>Feishu</code>)</td>
-     * <td>Enterprise application credentials <code>metadata</code>, login switch <code>loginEnabled</code>, address book change synchronization switch <code>syncEnabled</code>, and synchronization scope <code>syncScope</code>. You must submit at least one item.</td>
+     * <td>DingTalk (DingTalk), Lark (Feishu)</td>
+     * <td>Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item.</td>
      * </tr>
      * <tr>
-     * <td>Custom identity provider (<code>CustomSSO</code>)</td>
-     * <td>SAML protocol <code>protocol</code>, login configuration <code>saml</code>, and login switch <code>loginEnabled</code>. SCIM user synchronization is configured independently by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
+     * <td>WeCom (WeCom)</td>
+     * <td>Self-built application credentials, proxy server URL, QR code logon switch, address book synchronization switch, and incremental callback credentials.</td>
+     * </tr>
+     * <tr>
+     * <td>Custom identity provider (CustomSSO)</td>
+     * <td>Logon protocol protocol (SAML or OIDC), the corresponding saml or oidc configuration for the protocol, and logon switch loginEnabled. SAML and OIDC are mutually exclusive logon protocols. SCIM-based user synchronization is configured independently through <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</td>
      * </tr>
      * </tbody></table>
-     * <h3>Update DingTalk or Feishu</h3>
-     * <p><code>metadata</code> is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include <code>encryptKey</code> and <code>verificationToken</code>.
+     * <h3>Update DingTalk or Lark</h3>
+     * <p>metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
      * To adjust synchronized departments:
      * <strong>Step 1:</strong> Query and select departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a>.
-     * <strong>Step 2:</strong> Save <code>syncScope</code> by using this operation. If you omit this field or pass <code>null</code>, the current scope is retained.
+     * <strong>Step 2:</strong> Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
      * <strong>Step 3:</strong> Wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to synchronize users based on the new scope.
-     * Saving the scope does not automatically trigger a full synchronization. <code>syncEnabled</code> controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
-     * <h3>Configure custom single sign-on</h3>
-     * <p><code>CustomSSO</code> uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, fill in the enterprise-side information in <code>saml</code>.
+     * Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.</p>
+     * <h3>Update WeCom</h3>
+     * <p>Set the path parameter identityProviderType to WeCom. Use loginEnabled to control WeCom QR code logon and syncEnabled to control address book synchronization. You can update the two switches separately. WeCom does not support specifying the synchronization scope by department. Omit syncScope.
+     * When you update metadata, submit only the fields that need to be modified. Omitted fields retain the saved values. Do not pass null, empty strings, strings with only spaces, or the key masks displayed in the console. The response does not return the plaintext of keys.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>metadata field</th>
+     * <th>Description</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>corpId</td>
+     * <td>The enterprise ID in the &quot;My Enterprise&quot; section of the WeCom management console.</td>
+     * </tr>
+     * <tr>
+     * <td>agentId</td>
+     * <td>The AgentId on the details page of the WeCom self-built application. Pass it as a string.</td>
+     * </tr>
+     * <tr>
+     * <td>appSecret</td>
+     * <td>The secret of the self-built application, which is used for application authorization.</td>
+     * </tr>
+     * <tr>
+     * <td>proxyUrl</td>
+     * <td>The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as <a href="https://proxy.example.com">https://proxy.example.com</a>. Do not enter the address book callback path.</td>
+     * </tr>
+     * <tr>
+     * <td>contactSyncSecret</td>
+     * <td>The secret in &quot;Management Tools &gt; Address Book Synchronization&quot; of WeCom. Configure it separately from the secret of the self-built application.</td>
+     * </tr>
+     * <tr>
+     * <td>callbackToken</td>
+     * <td>When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature.</td>
+     * </tr>
+     * <tr>
+     * <td>encodingAesKey</td>
+     * <td>When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages.</td>
+     * </tr>
+     * <tr>
+     * <td>The first five configurations must be retained after the update. When you receive incremental events, the two callback credentials must be consistent with those on the WeCom side. If existing credentials are not changed, you can omit them. When you configure callbacks for the first time, generate the two credentials on the WeCom side first, call this operation to save them, confirm the update success by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and then save the callback configuration on the WeCom side.</td>
+     * <td></td>
+     * </tr>
+     * </tbody></table>
+     * <h3>Configure SAML single sign-on</h3>
+     * <p>CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> and configure it in the enterprise identity system. Then, enter the enterprise-side information in saml.
      * Choose one of the following two methods:</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Method</th>
-     * <th>Required configuration</th>
+     * <th>Required configurations</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td>Import metadata</td>
-     * <td><code>metadataXml</code>: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path.</td>
+     * <td>metadataXml: a single IdP metadata XML text exported from the enterprise identity provider. The maximum size is 1 MiB. Enter the XML content instead of the download URL or file path.</td>
      * </tr>
      * <tr>
      * <td>Manual entry</td>
-     * <td>Provide <code>entityId</code>, <code>loginUrl</code>, <code>bindingType</code>, and <code>x509Certificates</code> at the same time. Use an HTTPS login URL and a valid signing certificate. Set <code>bindingType</code> to <code>HTTP-Redirect</code> or <code>HTTP-POST</code>. You can provide up to two certificates.</td>
+     * <td>Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates.</td>
      * </tr>
      * <tr>
-     * <td>The <code>entityId</code> cannot be changed after it is saved. If the XML contains both binding methods at the same time, <code>HTTP-POST</code> and its corresponding URL take precedence.</td>
+     * <td>The entityId cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL are used first.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>After saving the configuration, set <code>loginEnabled=true</code> to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to <code>false</code> disables logon and retains the existing configuration.</td>
+     * <td>After you save the configuration, set loginEnabled=true to enable logon. You can also enable it when you submit a valid SAML configuration. Setting it to false disables logon and retains the existing configuration.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
+     * <h3>Configure OIDC single sign-on</h3>
+     * <ol>
+     * <li>First, obtain the Redirect URI by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> (protocol=OIDC) and configure it as the web callback URL of the enterprise IdP as is. Do not use loginCallbackUrl instead of the OIDC Redirect URI.</li>
+     * <li>Submit protocol=OIDC and the oidc configuration, including the issuer issuer, client identifier clientId, client authentication method clientAuthMethod, and the Discovery URL or corresponding endpoints. When you use Discovery, you can omit the manual endpoints provided by Discovery. scopes must include openid.</li>
+     * <li>When you use client secret authentication, submit clientSecret. The secret is used only as sensitive input and is not echoed in the response. When you use private key JWT, enter the corresponding client private key.</li>
+     * <li>ssoMappingClaim is used to associate existing synchronized users. For example, when Microsoft Entra ID uses oid, the SCIM externalId should be mapped to the objectId of the user in the same tenant. SCIM requires actual user provisioning, and OIDC does not automatically import the address book.</li>
+     * <li>After the configuration and user synchronization are ready, enable logon through loginEnabled. After the submission is accepted, continue to query the status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>, and verify the actual logon and synchronization results separately.</li>
+     * </ol>
      * <h3>Confirm that the configuration takes effect</h3>
-     * <p>After the request is accepted, <code>UPDATING</code> is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. <code>READY</code> indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+     * <p>After the request is accepted, UPDATING is usually returned. Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
      * If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM">GetIdentityProviderSCIM</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.</p>
+     * <p>Updates the bound DingTalk, Lark, WeCom, or custom identity provider in a specified workspace. The update takes effect asynchronously. Call GetIdentityProvider to query the processing result.</p>
      * 
      * @param request UpdateIdentityProviderRequest
      * @return UpdateIdentityProviderResponse
@@ -15932,6 +16042,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateSkillLabelsWithOptions(workspaceId, skillName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the metadata of a skill in a specified workspace. Currently, this operation supports setting or clearing the display name.</p>
+     * 
+     * @param tmpReq UpdateSkillMetaRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSkillMetaResponse
+     */
+    public UpdateSkillMetaResponse updateSkillMetaWithOptions(String workspaceId, String skillName, UpdateSkillMetaRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateSkillMetaShrinkRequest request = new UpdateSkillMetaShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSkillMeta"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/skills/" + com.aliyun.openapiutil.Client.getEncodeParam(skillName) + "/meta"),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSkillMetaResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the metadata of a skill in a specified workspace. Currently, this operation supports setting or clearing the display name.</p>
+     * 
+     * @param request UpdateSkillMetaRequest
+     * @return UpdateSkillMetaResponse
+     */
+    public UpdateSkillMetaResponse updateSkillMeta(String workspaceId, String skillName, UpdateSkillMetaRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateSkillMetaWithOptions(workspaceId, skillName, request, headers, runtime);
     }
 
     /**

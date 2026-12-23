@@ -245,27 +245,30 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
 
     public static class UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>The AgentCore credential referenced when the mode is set to CREDENTIAL.</p>
+         * <p>The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
          */
         @NameInMap("credentialId")
+        @Deprecated
         public String credentialId;
 
         /**
-         * <p>Specifies whether to enable ingress access control.</p>
+         * <p>Specifies whether to enable entry point access control.</p>
          */
         @NameInMap("enabled")
+        @Deprecated
         public Boolean enabled;
 
         /**
-         * <p>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.</p>
+         * <p>The access control mode. Valid values: ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>CREDENTIAL</p>
          */
         @NameInMap("mode")
+        @Deprecated
         public String mode;
 
         public static UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl build(java.util.Map<String, ?> map) throws Exception {
@@ -273,6 +276,7 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl setCredentialId(String credentialId) {
             this.credentialId = credentialId;
             return this;
@@ -281,6 +285,7 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
             return this.credentialId;
         }
 
+        @Deprecated
         public UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -289,6 +294,7 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
             return this.enabled;
         }
 
+        @Deprecated
         public UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl setMode(String mode) {
             this.mode = mode;
             return this;
@@ -394,6 +400,24 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
         @NameInMap("language")
         public String language;
 
+        /**
+         * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. It is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agentcore-my-bucket-hz</p>
+         */
+        @NameInMap("ossBucketName")
+        public String ossBucketName;
+
+        /**
+         * <p>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and must not start with / or . You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mcp/releases/server-v1.zip</p>
+         */
+        @NameInMap("ossObjectName")
+        public String ossObjectName;
+
         public static UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration build(java.util.Map<String, ?> map) throws Exception {
             UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration self = new UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration();
             return TeaModel.build(map, self);
@@ -421,6 +445,22 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
         }
         public String getLanguage() {
             return this.language;
+        }
+
+        public UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration setOssBucketName(String ossBucketName) {
+            this.ossBucketName = ossBucketName;
+            return this;
+        }
+        public String getOssBucketName() {
+            return this.ossBucketName;
+        }
+
+        public UpdateMcpTemplateConfigRequestBodyDeploymentConfigCodeConfiguration setOssObjectName(String ossObjectName) {
+            this.ossObjectName = ossObjectName;
+            return this;
+        }
+        public String getOssObjectName() {
+            return this.ossObjectName;
         }
 
     }
@@ -1594,9 +1634,10 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
 
     public static class UpdateMcpTemplateConfigRequestBodyDeploymentConfig extends TeaModel {
         /**
-         * <p>The MCP ingress access control.</p>
+         * <p>The MCP entry point access control.</p>
          */
         @NameInMap("accessControl")
+        @Deprecated
         public UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl accessControl;
 
         /**
@@ -1685,6 +1726,7 @@ public class UpdateMcpTemplateConfigRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public UpdateMcpTemplateConfigRequestBodyDeploymentConfig setAccessControl(UpdateMcpTemplateConfigRequestBodyDeploymentConfigAccessControl accessControl) {
             this.accessControl = accessControl;
             return this;

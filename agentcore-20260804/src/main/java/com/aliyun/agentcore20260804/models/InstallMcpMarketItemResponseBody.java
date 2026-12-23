@@ -107,27 +107,30 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
 
     public static class InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>References an AgentCore credential when the mode is CREDENTIAL.</p>
+         * <p>References an AgentCore credential when mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
          */
         @NameInMap("credentialId")
+        @Deprecated
         public String credentialId;
 
         /**
-         * <p>Specifies whether to enable entry access control.</p>
+         * <p>Specifies whether to enable entry point access control.</p>
          */
         @NameInMap("enabled")
+        @Deprecated
         public Boolean enabled;
 
         /**
-         * <p>ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
+         * <p>ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.</p>
          * 
          * <strong>example:</strong>
          * <p>CREDENTIAL</p>
          */
         @NameInMap("mode")
+        @Deprecated
         public String mode;
 
         public static InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl build(java.util.Map<String, ?> map) throws Exception {
@@ -135,6 +138,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl setCredentialId(String credentialId) {
             this.credentialId = credentialId;
             return this;
@@ -143,6 +147,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             return this.credentialId;
         }
 
+        @Deprecated
         public InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -151,6 +156,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             return this.enabled;
         }
 
+        @Deprecated
         public InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl setMode(String mode) {
             this.mode = mode;
             return this;
@@ -256,6 +262,24 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
         @NameInMap("language")
         public String language;
 
+        /**
+         * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries. The platform does not retain a copy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agentcore-my-bucket-hz</p>
+         */
+        @NameInMap("ossBucketName")
+        public String ossBucketName;
+
+        /**
+         * <p>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or . You must provide this parameter together with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mcp/releases/server-v1.zip</p>
+         */
+        @NameInMap("ossObjectName")
+        public String ossObjectName;
+
         public static InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration build(java.util.Map<String, ?> map) throws Exception {
             InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration self = new InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration();
             return TeaModel.build(map, self);
@@ -283,6 +307,22 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
         }
         public String getLanguage() {
             return this.language;
+        }
+
+        public InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration setOssBucketName(String ossBucketName) {
+            this.ossBucketName = ossBucketName;
+            return this;
+        }
+        public String getOssBucketName() {
+            return this.ossBucketName;
+        }
+
+        public InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration setOssObjectName(String ossObjectName) {
+            this.ossObjectName = ossObjectName;
+            return this;
+        }
+        public String getOssObjectName() {
+            return this.ossObjectName;
         }
 
     }
@@ -1461,9 +1501,10 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
 
     public static class InstallMcpMarketItemResponseBodyDataDeploymentConfig extends TeaModel {
         /**
-         * <p>The MCP entry access control.</p>
+         * <p>The MCP entry point access control.</p>
          */
         @NameInMap("accessControl")
+        @Deprecated
         public InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl accessControl;
 
         /**
@@ -1552,6 +1593,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public InstallMcpMarketItemResponseBodyDataDeploymentConfig setAccessControl(InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl accessControl) {
             this.accessControl = accessControl;
             return this;

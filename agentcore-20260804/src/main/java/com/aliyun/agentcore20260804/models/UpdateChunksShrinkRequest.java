@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateChunksShrinkRequest extends TeaModel {
     /**
-     * <p>同一资产内最多 100 条。</p>
+     * <p>A maximum of 100 items within the same asset.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

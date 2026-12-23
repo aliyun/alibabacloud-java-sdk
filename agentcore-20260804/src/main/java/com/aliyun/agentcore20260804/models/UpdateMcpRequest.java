@@ -283,27 +283,30 @@ public class UpdateMcpRequest extends TeaModel {
 
     public static class UpdateMcpRequestBodyDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>The AgentCore credential referenced when the mode is CREDENTIAL.</p>
+         * <p>References an AgentCore credential when mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
          */
         @NameInMap("credentialId")
+        @Deprecated
         public String credentialId;
 
         /**
          * <p>Specifies whether to enable entry access control.</p>
          */
         @NameInMap("enabled")
+        @Deprecated
         public Boolean enabled;
 
         /**
-         * <p>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication using AgentCore access credentials.</p>
+         * <p>ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>CREDENTIAL</p>
          */
         @NameInMap("mode")
+        @Deprecated
         public String mode;
 
         public static UpdateMcpRequestBodyDeploymentConfigAccessControl build(java.util.Map<String, ?> map) throws Exception {
@@ -311,6 +314,7 @@ public class UpdateMcpRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public UpdateMcpRequestBodyDeploymentConfigAccessControl setCredentialId(String credentialId) {
             this.credentialId = credentialId;
             return this;
@@ -319,6 +323,7 @@ public class UpdateMcpRequest extends TeaModel {
             return this.credentialId;
         }
 
+        @Deprecated
         public UpdateMcpRequestBodyDeploymentConfigAccessControl setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -327,6 +332,7 @@ public class UpdateMcpRequest extends TeaModel {
             return this.enabled;
         }
 
+        @Deprecated
         public UpdateMcpRequestBodyDeploymentConfigAccessControl setMode(String mode) {
             this.mode = mode;
             return this;
@@ -432,6 +438,24 @@ public class UpdateMcpRequest extends TeaModel {
         @NameInMap("language")
         public String language;
 
+        /**
+         * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agentcore-my-bucket-hz</p>
+         */
+        @NameInMap("ossBucketName")
+        public String ossBucketName;
+
+        /**
+         * <p>The relative object key of the ZIP code package in the customer&quot;s OSS bucket in the same region. The key must end with .zip and cannot start with / or . This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mcp/releases/server-v1.zip</p>
+         */
+        @NameInMap("ossObjectName")
+        public String ossObjectName;
+
         public static UpdateMcpRequestBodyDeploymentConfigCodeConfiguration build(java.util.Map<String, ?> map) throws Exception {
             UpdateMcpRequestBodyDeploymentConfigCodeConfiguration self = new UpdateMcpRequestBodyDeploymentConfigCodeConfiguration();
             return TeaModel.build(map, self);
@@ -459,6 +483,22 @@ public class UpdateMcpRequest extends TeaModel {
         }
         public String getLanguage() {
             return this.language;
+        }
+
+        public UpdateMcpRequestBodyDeploymentConfigCodeConfiguration setOssBucketName(String ossBucketName) {
+            this.ossBucketName = ossBucketName;
+            return this;
+        }
+        public String getOssBucketName() {
+            return this.ossBucketName;
+        }
+
+        public UpdateMcpRequestBodyDeploymentConfigCodeConfiguration setOssObjectName(String ossObjectName) {
+            this.ossObjectName = ossObjectName;
+            return this;
+        }
+        public String getOssObjectName() {
+            return this.ossObjectName;
         }
 
     }
@@ -1635,6 +1675,7 @@ public class UpdateMcpRequest extends TeaModel {
          * <p>The MCP entry access control.</p>
          */
         @NameInMap("accessControl")
+        @Deprecated
         public UpdateMcpRequestBodyDeploymentConfigAccessControl accessControl;
 
         /**
@@ -1723,6 +1764,7 @@ public class UpdateMcpRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public UpdateMcpRequestBodyDeploymentConfig setAccessControl(UpdateMcpRequestBodyDeploymentConfigAccessControl accessControl) {
             this.accessControl = accessControl;
             return this;
@@ -1969,7 +2011,7 @@ public class UpdateMcpRequest extends TeaModel {
         public java.util.List<String> customTags;
 
         /**
-         * <p>The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken and the server reuses the deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is supported only in CreateMcp and is not supported during updates.</p>
+         * <p>The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.</p>
          */
         @NameInMap("deploymentConfig")
         public UpdateMcpRequestBodyDeploymentConfig deploymentConfig;

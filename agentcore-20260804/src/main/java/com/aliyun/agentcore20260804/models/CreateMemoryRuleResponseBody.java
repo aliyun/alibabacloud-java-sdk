@@ -150,7 +150,7 @@ public class CreateMemoryRuleResponseBody extends TeaModel {
 
     public static class CreateMemoryRuleResponseBodyDataTrigger extends TeaModel {
         /**
-         * <p>Timing starts when the server receives the earliest pending message in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no pending messages. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.</p>
+         * <p>Triggers extraction after a specified time elapses from the first new message in the same session. Valid values: 10 to 3000 seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -162,7 +162,7 @@ public class CreateMemoryRuleResponseBody extends TeaModel {
         public Integer intervalSeconds;
 
         /**
-         * <p>Extraction is triggered when the cumulative number of pending messages in the same session reaches this threshold. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.</p>
+         * <p>Triggers extraction when the cumulative number of new messages in the same session reaches the specified threshold. Valid values: 1 to 50.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -174,7 +174,7 @@ public class CreateMemoryRuleResponseBody extends TeaModel {
         public Integer messageCount;
 
         /**
-         * <p>Extraction is triggered when the cumulative number of tokens in the text of pending messages in the same session reaches this threshold. Valid values: 100 to 500,000. Default value: 5,000.</p>
+         * <p>Triggers extraction when the cumulative token count of new messages in the same session reaches the specified threshold. Valid values: 100 to 500000. If the message count is not configured, extraction is also triggered when the cumulative number of messages reaches 100.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -281,7 +281,7 @@ public class CreateMemoryRuleResponseBody extends TeaModel {
         public CreateMemoryRuleResponseBodyDataStrategy strategy;
 
         /**
-         * <p>Returns all custom conditions after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.</p>
+         * <p>The configured custom trigger conditions. This field is not returned when the system default policy is used.</p>
          */
         @NameInMap("trigger")
         public CreateMemoryRuleResponseBodyDataTrigger trigger;

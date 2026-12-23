@@ -508,12 +508,14 @@ public class ListMcpsResponseBody extends TeaModel {
          * <p>credential-id</p>
          */
         @NameInMap("credentialId")
+        @Deprecated
         public String credentialId;
 
         /**
          * <p>Specifies whether entry access control is enabled.</p>
          */
         @NameInMap("enabled")
+        @Deprecated
         public Boolean enabled;
 
         /**
@@ -523,6 +525,7 @@ public class ListMcpsResponseBody extends TeaModel {
          * <p>CREDENTIAL</p>
          */
         @NameInMap("mode")
+        @Deprecated
         public String mode;
 
         public static ListMcpsResponseBodyItemsDeploymentConfigAccessControl build(java.util.Map<String, ?> map) throws Exception {
@@ -530,6 +533,7 @@ public class ListMcpsResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListMcpsResponseBodyItemsDeploymentConfigAccessControl setCredentialId(String credentialId) {
             this.credentialId = credentialId;
             return this;
@@ -538,6 +542,7 @@ public class ListMcpsResponseBody extends TeaModel {
             return this.credentialId;
         }
 
+        @Deprecated
         public ListMcpsResponseBodyItemsDeploymentConfigAccessControl setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -546,6 +551,7 @@ public class ListMcpsResponseBody extends TeaModel {
             return this.enabled;
         }
 
+        @Deprecated
         public ListMcpsResponseBodyItemsDeploymentConfigAccessControl setMode(String mode) {
             this.mode = mode;
             return this;
@@ -651,6 +657,24 @@ public class ListMcpsResponseBody extends TeaModel {
         @NameInMap("language")
         public String language;
 
+        /**
+         * <p>当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agentcore-my-bucket-hz</p>
+         */
+        @NameInMap("ossBucketName")
+        public String ossBucketName;
+
+        /**
+         * <p>客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mcp/releases/server-v1.zip</p>
+         */
+        @NameInMap("ossObjectName")
+        public String ossObjectName;
+
         public static ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration build(java.util.Map<String, ?> map) throws Exception {
             ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration self = new ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration();
             return TeaModel.build(map, self);
@@ -678,6 +702,22 @@ public class ListMcpsResponseBody extends TeaModel {
         }
         public String getLanguage() {
             return this.language;
+        }
+
+        public ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration setOssBucketName(String ossBucketName) {
+            this.ossBucketName = ossBucketName;
+            return this;
+        }
+        public String getOssBucketName() {
+            return this.ossBucketName;
+        }
+
+        public ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration setOssObjectName(String ossObjectName) {
+            this.ossObjectName = ossObjectName;
+            return this;
+        }
+        public String getOssObjectName() {
+            return this.ossObjectName;
         }
 
     }
@@ -1854,6 +1894,7 @@ public class ListMcpsResponseBody extends TeaModel {
          * <p>The MCP entry access control.</p>
          */
         @NameInMap("accessControl")
+        @Deprecated
         public ListMcpsResponseBodyItemsDeploymentConfigAccessControl accessControl;
 
         /**
@@ -1942,6 +1983,7 @@ public class ListMcpsResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListMcpsResponseBodyItemsDeploymentConfig setAccessControl(ListMcpsResponseBodyItemsDeploymentConfigAccessControl accessControl) {
             this.accessControl = accessControl;
             return this;

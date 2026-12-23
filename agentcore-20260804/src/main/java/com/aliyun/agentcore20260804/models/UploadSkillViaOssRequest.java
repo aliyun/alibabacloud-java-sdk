@@ -34,6 +34,15 @@ public class UploadSkillViaOssRequest extends TeaModel {
         public String commitMsg;
 
         /**
+         * <p>The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Code Review Assistant</p>
+         */
+        @NameInMap("displayName")
+        public String displayName;
+
+        /**
          * <p>The name of the OSS object.</p>
          * <p>This parameter is required.</p>
          * 
@@ -53,7 +62,7 @@ public class UploadSkillViaOssRequest extends TeaModel {
         public Boolean overwrite;
 
         /**
-         * <p>Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.</p>
+         * <p>Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -72,6 +81,14 @@ public class UploadSkillViaOssRequest extends TeaModel {
         }
         public String getCommitMsg() {
             return this.commitMsg;
+        }
+
+        public UploadSkillViaOssRequestBody setDisplayName(String displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+        public String getDisplayName() {
+            return this.displayName;
         }
 
         public UploadSkillViaOssRequestBody setOssObjectName(String ossObjectName) {

@@ -817,6 +817,149 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     }
 
+    public static class CreateManagedAgentRequestBodyMemoryScopeMapping extends TeaModel {
+        /**
+         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.forwardedProps.customer.agentId</p>
+         */
+        @NameInMap("agentId")
+        public String agentId;
+
+        /**
+         * <p>预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.threadId</p>
+         */
+        @NameInMap("sessionId")
+        public String sessionId;
+
+        /**
+         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.forwardedProps.customer.teamId</p>
+         */
+        @NameInMap("teamId")
+        public String teamId;
+
+        /**
+         * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$.forwardedProps.customer.uid</p>
+         */
+        @NameInMap("userId")
+        public String userId;
+
+        public static CreateManagedAgentRequestBodyMemoryScopeMapping build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyMemoryScopeMapping self = new CreateManagedAgentRequestBodyMemoryScopeMapping();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyMemoryScopeMapping setAgentId(String agentId) {
+            this.agentId = agentId;
+            return this;
+        }
+        public String getAgentId() {
+            return this.agentId;
+        }
+
+        public CreateManagedAgentRequestBodyMemoryScopeMapping setSessionId(String sessionId) {
+            this.sessionId = sessionId;
+            return this;
+        }
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        public CreateManagedAgentRequestBodyMemoryScopeMapping setTeamId(String teamId) {
+            this.teamId = teamId;
+            return this;
+        }
+        public String getTeamId() {
+            return this.teamId;
+        }
+
+        public CreateManagedAgentRequestBodyMemoryScopeMapping setUserId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+        public String getUserId() {
+            return this.userId;
+        }
+
+    }
+
+    public static class CreateManagedAgentRequestBodyMemoryScope extends TeaModel {
+        /**
+         * <p>仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("mapping")
+        public CreateManagedAgentRequestBodyMemoryScopeMapping mapping;
+
+        /**
+         * <p>记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>custom</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        public static CreateManagedAgentRequestBodyMemoryScope build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyMemoryScope self = new CreateManagedAgentRequestBodyMemoryScope();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyMemoryScope setMapping(CreateManagedAgentRequestBodyMemoryScopeMapping mapping) {
+            this.mapping = mapping;
+            return this;
+        }
+        public CreateManagedAgentRequestBodyMemoryScopeMapping getMapping() {
+            return this.mapping;
+        }
+
+        public CreateManagedAgentRequestBodyMemoryScope setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+    }
+
+    public static class CreateManagedAgentRequestBodyMemory extends TeaModel {
+        /**
+         * <p>托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("scope")
+        public CreateManagedAgentRequestBodyMemoryScope scope;
+
+        public static CreateManagedAgentRequestBodyMemory build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyMemory self = new CreateManagedAgentRequestBodyMemory();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyMemory setScope(CreateManagedAgentRequestBodyMemoryScope scope) {
+            this.scope = scope;
+            return this;
+        }
+        public CreateManagedAgentRequestBodyMemoryScope getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class CreateManagedAgentRequestBodyModelQuota extends TeaModel {
         /**
          * <p>Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.</p>
@@ -1801,6 +1944,15 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String instruction;
 
         /**
+         * <p>可选的记忆范围配置（memory.scope）。支持 mode（none | agent_identity | appflow | custom | custom_mapping）及 custom_mapping 下的 JSONPath 参数映射（mapping，消费 agentId/userId/teamId；sessionId 为预留字段，当前运行时不消费）；省略或传 null 时不设置该配置。</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("memory")
+        public CreateManagedAgentRequestBodyMemory memory;
+
+        /**
          * <p>The model configuration.</p>
          * <p>This parameter is required.</p>
          */
@@ -1949,6 +2101,14 @@ public class CreateManagedAgentRequest extends TeaModel {
         }
         public String getInstruction() {
             return this.instruction;
+        }
+
+        public CreateManagedAgentRequestBody setMemory(CreateManagedAgentRequestBodyMemory memory) {
+            this.memory = memory;
+            return this;
+        }
+        public CreateManagedAgentRequestBodyMemory getMemory() {
+            return this.memory;
         }
 
         public CreateManagedAgentRequestBody setModel(CreateManagedAgentRequestBodyModel model) {
