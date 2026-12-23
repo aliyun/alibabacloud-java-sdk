@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class TextModerationRequest extends TeaModel {
     /**
-     * <p>The type of the moderation service. Valid values:</p>
+     * <p>The service is offline and unavailable. The type of the moderation service. Valid values:</p>
      * <ul>
-     * <li>nickname_detection: user nickname</li>
-     * <li>chat_detection: chat interaction</li>
-     * <li>comment_detection: feed comment</li>
-     * <li>pgc_detection: PGC educational material</li>
+     * <li>nickname_detection: user nicknames</li>
+     * <li>chat_detection: chat interactions</li>
+     * <li>comment_detection: feed comments</li>
+     * <li>pgc_detection: professionally generated content (PGC) for teaching materials</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +20,7 @@ public class TextModerationRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>The parameter set required for the moderation service. The value is a JSON string.</p>
+     * <p>The set of parameters required by the moderation service. The value is a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;content&quot;:&quot;The map is still dark&quot;}</p>

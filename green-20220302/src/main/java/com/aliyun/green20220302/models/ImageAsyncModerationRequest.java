@@ -5,20 +5,17 @@ import com.aliyun.tea.*;
 
 public class ImageAsyncModerationRequest extends TeaModel {
     /**
-     * <p>The moderation services supported by Image Moderation Enhancement Edition. Valid values:</p>
+     * <p>The detection services supported by enhanced image detection. Valid values:</p>
      * <ul>
-     * <li>baselineCheck: General baseline check.</li>
-     * <li>baselineCheck_pro: General baseline check - Professional Edition.</li>
-     * <li>baselineCheck_cb: General baseline check - Overseas Edition.</li>
-     * <li>tonalityImprove: Content governance moderation.</li>
-     * <li>aigcCheck: AIGC image moderation.</li>
-     * <li>profilePhotoCheck: Profile photo moderation.</li>
-     * <li>advertisingCheck: Marketing material moderation.</li>
-     * <li>liveStreamCheck: Video or live stream snapshot moderation.</li>
+     * <li>postImageCheckByVL: image moderation service that integrates large and small models</li>
+     * <li>postImageCheckByVL_cb: image moderation service that integrates large and small models (international edition)</li>
+     * <li>adCheckByVL: ad traffic diversion detection service based on large models</li>
+     * <li>baselineCheckByVL: general-purpose image moderation service based on large models</li>
+     * <li>aigcDetector_explain: AI-generated image detection service (explainable edition)</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>baselineCheck</p>
+     * <p>postImageCheckByVL</p>
      */
     @NameInMap("Service")
     public String service;

@@ -8,13 +8,13 @@ public class TextModerationPlusRequest extends TeaModel {
      * <p>The type of the moderation service.</p>
      * 
      * <strong>example:</strong>
-     * <p>ugc_moderation_byllm</p>
+     * <p>ugc_moderation_byllm_pro</p>
      */
     @NameInMap("Service")
     public String service;
 
     /**
-     * <p>The parameter set required for the moderation service. The value is a JSON string.</p>
+     * <p>The parameter set required by the moderation service. The value is a JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>{

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TextModerationPlusResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates success.</p>
+     * <p>The status code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -76,10 +76,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
 
     public static class TextModerationPlusResponseBodyDataAdvice extends TeaModel {
         /**
-         * <p>The answer.</p>
+         * <p>The reply.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is a sample answer</p>
+         * <p>This is a sample reply</p>
          */
         @NameInMap("Answer")
         public String answer;
@@ -214,7 +214,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
          * <p>The output content.</p>
          * 
          * <strong>example:</strong>
-         * <p>Normal. The text contains no risky content</p>
+         * <p>Normal. No risk content is detected in the text</p>
          */
         @NameInMap("OutputText")
         public String outputText;
@@ -261,7 +261,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
          * <p>The matched keywords, separated by commas.</p>
          * 
          * <strong>example:</strong>
-         * <p>Custom keywords</p>
+         * <p>Custom keyword</p>
          */
         @NameInMap("KeyWords")
         public String keyWords;
@@ -309,7 +309,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         public Integer endPos;
 
         /**
-         * <p>The violating keyword.</p>
+         * <p>The non-compliant keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>Word A</p>
@@ -368,7 +368,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         public Float confidence;
 
         /**
-         * <p>The custom keyword matches.</p>
+         * <p>The matched custom keywords.</p>
          */
         @NameInMap("CustomizedHit")
         public java.util.List<TextModerationPlusResponseBodyDataResultCustomizedHit> customizedHit;
@@ -392,7 +392,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         public String label;
 
         /**
-         * <p>The position information of risk words.</p>
+         * <p>The position information of the risk words.</p>
          */
         @NameInMap("RiskPositions")
         public java.util.List<TextModerationPlusResponseBodyDataResultRiskPositions> riskPositions;
@@ -536,7 +536,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
 
     public static class TextModerationPlusResponseBodyData extends TeaModel {
         /**
-         * <p>The AccountId parameter specified in the request.</p>
+         * <p>The AccountId parameter provided in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -568,7 +568,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         /**
          * <p>The data ID of the moderated object.</p>
          * <blockquote>
-         * <p>If dataId is specified in the request parameters, the corresponding data ID is returned here.</p>
+         * <p>If you specify the dataId request parameter, the corresponding data ID is returned.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -593,7 +593,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         public TextModerationPlusResponseBodyDataExt ext;
 
         /**
-         * <p>The ID of the manual moderation task.</p>
+         * <p>The ID of the manual review task.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxxx-xxxxx</p>

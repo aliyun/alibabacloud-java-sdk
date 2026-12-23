@@ -521,15 +521,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this API operation, complete the following tasks:</p>
+     * <p>Before calling this API operation, make sure that the following requirements are met:</p>
      * <ol>
-     * <li><a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">Activate Content Moderation Enhanced Edition</a>.</li>
-     * <li>Fully understand the <a href="https://help.aliyun.com/document_detail/467826.html?#section-h06-qz6-1pt">billing methods and pricing</a> of Image Moderation Enhanced Edition.</li>
-     * <li>For more information about how to use the API operation and its parameters, refer to the <a href="https://help.aliyun.com/document_detail/467829.html">API operation documentation</a>.</li>
+     * <li>You have activated <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">Content Moderation Enhanced Edition</a>.</li>
+     * <li>You fully understand the <a href="https://help.aliyun.com/document_detail/467826.html?#section-h06-qz6-1pt">billing methods and pricing</a> of Image Moderation Enhanced Edition.</li>
+     * <li>For more information about how to use the API operation and its parameters, refer to the <a href="https://help.aliyun.com/document_detail/467829.html">API operation reference</a>.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Moderates images.</p>
+     * <p>Identifies content or elements in images that violate online content distribution regulations, disrupt platform content order, or degrade user experience. The API supports more than 90 content risk labels and over 100 risk control items. It enables you to implement further moderation or governance measures for specific images based on the comprehensive risk labels and confidence scores returned by the API, in accordance with industry-specific regulations or platform content governance rules.</p>
      * 
      * @param request ImageModerationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -565,15 +565,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this API operation, complete the following tasks:</p>
+     * <p>Before calling this API operation, make sure that the following requirements are met:</p>
      * <ol>
-     * <li><a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">Activate Content Moderation Enhanced Edition</a>.</li>
-     * <li>Fully understand the <a href="https://help.aliyun.com/document_detail/467826.html?#section-h06-qz6-1pt">billing methods and pricing</a> of Image Moderation Enhanced Edition.</li>
-     * <li>For more information about how to use the API operation and its parameters, refer to the <a href="https://help.aliyun.com/document_detail/467829.html">API operation documentation</a>.</li>
+     * <li>You have activated <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">Content Moderation Enhanced Edition</a>.</li>
+     * <li>You fully understand the <a href="https://help.aliyun.com/document_detail/467826.html?#section-h06-qz6-1pt">billing methods and pricing</a> of Image Moderation Enhanced Edition.</li>
+     * <li>For more information about how to use the API operation and its parameters, refer to the <a href="https://help.aliyun.com/document_detail/467829.html">API operation reference</a>.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Moderates images.</p>
+     * <p>Identifies content or elements in images that violate online content distribution regulations, disrupt platform content order, or degrade user experience. The API supports more than 90 content risk labels and over 100 risk control items. It enables you to implement further moderation or governance measures for specific images based on the comprehensive risk labels and confidence scores returned by the API, in accordance with industry-specific regulations or platform content governance rules.</p>
      * 
      * @param request ImageModerationRequest
      * @return ImageModerationResponse
@@ -1265,10 +1265,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</p>
+     * <p>This API operation is offline. Do not use it. For text moderation, use the TextModerationPlus API operation. Before using this API operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of the enhanced text moderation service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.</p>
+     * <p><em>[Important]</em>* This API operation has been retired and is no longer available. Do not use it. For text moderation, use the TextModerationPlus API operation.</p>
      * 
      * @param request TextModerationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1304,10 +1304,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of Text Moderation Enhanced Edition.</p>
+     * <p>This API operation is offline. Do not use it. For text moderation, use the TextModerationPlus API operation. Before using this API operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq">billing methods and pricing</a> of the enhanced text moderation service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.</p>
+     * <p><em>[Important]</em>* This API operation has been retired and is no longer available. Do not use it. For text moderation, use the TextModerationPlus API operation.</p>
      * 
      * @param request TextModerationRequest
      * @return TextModerationResponse
@@ -1319,10 +1319,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</p>
+     * <p>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated Content Moderation Enhanced</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of Text Moderation Plus.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.</p>
+     * <p>Provides the Text Moderation Plus service, which supports a wide range of risk labels and fine-grained detection switches.</p>
      * 
      * @param request TextModerationPlusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1358,10 +1358,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated the enhanced Content Moderation service</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of the PLUS edition of the enhanced text moderation service.</p>
+     * <p>Before you call this operation, make sure that you have <a href="https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn">activated Content Moderation Enhanced</a> and fully understand the <a href="https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n">billing methods and pricing</a> of Text Moderation Plus.</p>
      * 
      * <b>summary</b> : 
-     * <p>Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.</p>
+     * <p>Provides the Text Moderation Plus service, which supports a wide range of risk labels and fine-grained detection switches.</p>
      * 
      * @param request TextModerationPlusRequest
      * @return TextModerationPlusResponse
@@ -1543,10 +1543,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</p>
+     * <p>This operation is free of charge. Set the query interval to 30 seconds (query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the task result of the video moderation node in Video Moderation Enhanced Edition.</p>
+     * <p>Retrieves the task result of the moderation node for Video Moderation Enhanced Edition.</p>
      * 
      * @param request VideoModerationResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1582,10 +1582,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</p>
+     * <p>This operation is free of charge. Set the query interval to 30 seconds (query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the task result of the video moderation node in Video Moderation Enhanced Edition.</p>
+     * <p>Retrieves the task result of the moderation node for Video Moderation Enhanced Edition.</p>
      * 
      * @param request VideoModerationResultRequest
      * @return VideoModerationResultResponse

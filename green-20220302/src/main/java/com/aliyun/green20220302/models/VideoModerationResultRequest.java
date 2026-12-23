@@ -14,7 +14,7 @@ public class VideoModerationResultRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>The set of parameters required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.</p>
+     * <p>The parameter set required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;taskId&quot;:&quot;au_f_8PoWiZKoLbczp5HRn69VdT-1y8@U5&quot;}</p>

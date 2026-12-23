@@ -20,7 +20,7 @@ public class TextModerationResponseBody extends TeaModel {
     public TextModerationResponseBodyData data;
 
     /**
-     * <p>The response message returned for the request.</p>
+     * <p>The response message of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -79,7 +79,7 @@ public class TextModerationResponseBody extends TeaModel {
          * <p>The output content.</p>
          * 
          * <strong>example:</strong>
-         * <p>Normal. The text contains no risky content</p>
+         * <p>Normal. No risky content in the text</p>
          */
         @NameInMap("outputText")
         public String outputText;
@@ -123,7 +123,7 @@ public class TextModerationResponseBody extends TeaModel {
 
     public static class TextModerationResponseBodyData extends TeaModel {
         /**
-         * <p>The account ID passed in the request parameters.</p>
+         * <p>The account ID passed in the request parameters by the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -134,7 +134,7 @@ public class TextModerationResponseBody extends TeaModel {
         /**
          * <p>The data ID of the moderated object.</p>
          * <blockquote>
-         * <p>If dataId is specified in the moderation request parameters, the corresponding dataId is returned.</p>
+         * <p>If the dataId parameter is passed in the request parameters, the corresponding data ID is returned here.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -153,7 +153,7 @@ public class TextModerationResponseBody extends TeaModel {
         public String descriptions;
 
         /**
-         * <p>The device ID passed in the request parameters.</p>
+         * <p>The device ID passed in the request parameters by the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>device-demo-001</p>
@@ -170,8 +170,8 @@ public class TextModerationResponseBody extends TeaModel {
         /**
          * <p>The labels. Multiple labels are separated by commas (,). Valid values:</p>
          * <ul>
-         * <li>ad: advertisement</li>
-         * <li>profanity: profanity</li>
+         * <li>ad: advertising</li>
+         * <li>profanity: abuse</li>
          * <li>contraband: contraband</li>
          * <li>sexual_content: pornography</li>
          * <li>violence: violence and terrorism</li>
@@ -189,7 +189,7 @@ public class TextModerationResponseBody extends TeaModel {
         public String labels;
 
         /**
-         * <p>The manual moderation task ID.</p>
+         * <p>The ID of the manual moderation task.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxxx-xxxxx</p>
@@ -198,13 +198,13 @@ public class TextModerationResponseBody extends TeaModel {
         public String manualTaskId;
 
         /**
-         * <p>The JSON string for cause identification, which contains the following fields:</p>
+         * <p>The JSON string for cause location. The string contains the following fields:</p>
          * <ol>
-         * <li>riskTips: the fine-grained labels.</li>
-         * <li>riskWords: the hit risk words.</li>
-         * <li>adNums: the hit advertisement accounts.</li>
-         * <li>customizedWords: the hit custom words.</li>
-         * <li>customizedLibs: the names of the hit custom word libraries.</li>
+         * <li>riskTips: the fine-grained labels</li>
+         * <li>riskWords: the hit risk words</li>
+         * <li>adNums: the hit advertising accounts</li>
+         * <li>customizedWords: the hit custom words</li>
+         * <li>customizedLibs: the names of the hit custom word libraries</li>
          * <li>riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:</li>
          * </ol>
          * <ul>
