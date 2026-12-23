@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateBizConditionRequest extends TeaModel {
     /**
-     * <p>Required. Pass the parameters as a JSON object. Example: {&quot;Name&quot;:&quot;is_paid&quot;,&quot;DisplayName&quot;:&quot;已支付&quot;,&quot;BizEntityId&quot;:202,&quot;Logics&quot;:[{&quot;ModelId&quot;:301,&quot;Expression&quot;:&quot;pay_status = 1&quot;}]}. Replace the IDs, names, and expressions in the example with actual values.</p>
+     * <p>Required. Pass the parameters as a JSON object. Example: {&quot;Name&quot;:&quot;is_paid&quot;,&quot;DisplayName&quot;:&quot;Paid&quot;,&quot;BizEntityId&quot;:202,&quot;Logics&quot;:[{&quot;ModelId&quot;:301,&quot;Expression&quot;:&quot;pay_status = 1&quot;}]}. Replace the IDs, names, and expressions in the example with actual values.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Command")

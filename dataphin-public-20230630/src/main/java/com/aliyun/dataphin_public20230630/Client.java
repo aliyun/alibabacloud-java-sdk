@@ -6016,6 +6016,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a resource file in a specified environment.</p>
+     * 
+     * @param request DeleteResourceWithEnvRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteResourceWithEnvResponse
+     */
+    public DeleteResourceWithEnvResponse deleteResourceWithEnvWithOptions(DeleteResourceWithEnvRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
+            query.put("Comment", request.comment);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.env)) {
+            query.put("Env", request.env);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            query.put("ProjectId", request.projectId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteResourceWithEnv"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteResourceWithEnvResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a resource file in a specified environment.</p>
+     * 
+     * @param request DeleteResourceWithEnvRequest
+     * @return DeleteResourceWithEnvResponse
+     */
+    public DeleteResourceWithEnvResponse deleteResourceWithEnv(DeleteResourceWithEnvRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteResourceWithEnvWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Deletes row-level permissions.</p>
      * 
@@ -10079,6 +10149,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetFileStorageCredentialResponse getFileStorageCredential(GetFileStorageCredentialRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getFileStorageCredentialWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Obtains temporary read and write authorization for file storage (supports specifying the environment).</p>
+     * 
+     * @param request GetFileStorageCredentialWithEnvRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetFileStorageCredentialWithEnvResponse
+     */
+    public GetFileStorageCredentialWithEnvResponse getFileStorageCredentialWithEnvWithOptions(GetFileStorageCredentialWithEnvRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.env)) {
+            query.put("Env", request.env);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opTenantId)) {
+            query.put("OpTenantId", request.opTenantId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opUserId)) {
+            query.put("OpUserId", request.opUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectId)) {
+            query.put("ProjectId", request.projectId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.purpose)) {
+            query.put("Purpose", request.purpose);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.useVpcEndpoint)) {
+            query.put("UseVpcEndpoint", request.useVpcEndpoint);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetFileStorageCredentialWithEnv"),
+            new TeaPair("version", "2023-06-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetFileStorageCredentialWithEnvResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Obtains temporary read and write authorization for file storage (supports specifying the environment).</p>
+     * 
+     * @param request GetFileStorageCredentialWithEnvRequest
+     * @return GetFileStorageCredentialWithEnvResponse
+     */
+    public GetFileStorageCredentialWithEnvResponse getFileStorageCredentialWithEnv(GetFileStorageCredentialWithEnvRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getFileStorageCredentialWithEnvWithOptions(request, runtime);
     }
 
     /**

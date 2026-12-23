@@ -119,7 +119,7 @@ public class ListStatPeriodsResponseBody extends TeaModel {
          * <p>The name of the associated calendar. This can be empty if no calendar is associated.</p>
          * 
          * <strong>example:</strong>
-         * <p>交易日历</p>
+         * <p>Trading calendar</p>
          */
         @NameInMap("CalendarName")
         public String calendarName;
@@ -128,7 +128,7 @@ public class ListStatPeriodsResponseBody extends TeaModel {
          * <p>The business description of the statistical period.</p>
          * 
          * <strong>example:</strong>
-         * <p>最近1天</p>
+         * <p>Last 1 day</p>
          */
         @NameInMap("Description")
         public String description;
