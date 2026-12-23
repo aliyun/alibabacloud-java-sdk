@@ -694,6 +694,33 @@ public class SendAsyncChatMessageRequest extends TeaModel {
 
     public static class SendAsyncChatMessageRequestSegments extends TeaModel {
         /**
+         * <p>业务动作 ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>208</p>
+         */
+        @NameInMap("actionId")
+        public String actionId;
+
+        /**
+         * <p>技能或连接编码</p>
+         * 
+         * <strong>example:</strong>
+         * <p>quickbi</p>
+         */
+        @NameInMap("code")
+        public String code;
+
+        /**
+         * <p>多环境连接标识</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prod</p>
+         */
+        @NameInMap("connectionId")
+        public String connectionId;
+
+        /**
          * <p>The display content of the segment.</p>
          * 
          * <strong>example:</strong>
@@ -701,6 +728,24 @@ public class SendAsyncChatMessageRequest extends TeaModel {
          */
         @NameInMap("content")
         public String content;
+
+        /**
+         * <p>主对象所属图谱</p>
+         * 
+         * <strong>example:</strong>
+         * <p>crm</p>
+         */
+        @NameInMap("graphName")
+        public String graphName;
+
+        /**
+         * <p>是否为目录</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("isDir")
+        public Boolean isDir;
 
         /**
          * <p>The category of the mentioned object.</p>
@@ -739,6 +784,15 @@ public class SendAsyncChatMessageRequest extends TeaModel {
         public String objectType;
 
         /**
+         * <p>动作发布版本</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("publishedVersion")
+        public Long publishedVersion;
+
+        /**
          * <p>The session type.</p>
          * 
          * <strong>example:</strong>
@@ -756,9 +810,42 @@ public class SendAsyncChatMessageRequest extends TeaModel {
         @NameInMap("type")
         public String type;
 
+        /**
+         * <p>指定产出版本</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        @NameInMap("versionId")
+        public String versionId;
+
         public static SendAsyncChatMessageRequestSegments build(java.util.Map<String, ?> map) throws Exception {
             SendAsyncChatMessageRequestSegments self = new SendAsyncChatMessageRequestSegments();
             return TeaModel.build(map, self);
+        }
+
+        public SendAsyncChatMessageRequestSegments setActionId(String actionId) {
+            this.actionId = actionId;
+            return this;
+        }
+        public String getActionId() {
+            return this.actionId;
+        }
+
+        public SendAsyncChatMessageRequestSegments setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public SendAsyncChatMessageRequestSegments setConnectionId(String connectionId) {
+            this.connectionId = connectionId;
+            return this;
+        }
+        public String getConnectionId() {
+            return this.connectionId;
         }
 
         public SendAsyncChatMessageRequestSegments setContent(String content) {
@@ -767,6 +854,22 @@ public class SendAsyncChatMessageRequest extends TeaModel {
         }
         public String getContent() {
             return this.content;
+        }
+
+        public SendAsyncChatMessageRequestSegments setGraphName(String graphName) {
+            this.graphName = graphName;
+            return this;
+        }
+        public String getGraphName() {
+            return this.graphName;
+        }
+
+        public SendAsyncChatMessageRequestSegments setIsDir(Boolean isDir) {
+            this.isDir = isDir;
+            return this;
+        }
+        public Boolean getIsDir() {
+            return this.isDir;
         }
 
         public SendAsyncChatMessageRequestSegments setMentionType(String mentionType) {
@@ -801,6 +904,14 @@ public class SendAsyncChatMessageRequest extends TeaModel {
             return this.objectType;
         }
 
+        public SendAsyncChatMessageRequestSegments setPublishedVersion(Long publishedVersion) {
+            this.publishedVersion = publishedVersion;
+            return this;
+        }
+        public Long getPublishedVersion() {
+            return this.publishedVersion;
+        }
+
         public SendAsyncChatMessageRequestSegments setSessionType(String sessionType) {
             this.sessionType = sessionType;
             return this;
@@ -815,6 +926,14 @@ public class SendAsyncChatMessageRequest extends TeaModel {
         }
         public String getType() {
             return this.type;
+        }
+
+        public SendAsyncChatMessageRequestSegments setVersionId(String versionId) {
+            this.versionId = versionId;
+            return this;
+        }
+        public String getVersionId() {
+            return this.versionId;
         }
 
     }

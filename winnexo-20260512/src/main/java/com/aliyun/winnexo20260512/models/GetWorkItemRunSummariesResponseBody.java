@@ -77,6 +77,116 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public static class GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile extends TeaModel {
+        /**
+         * <p>工作项文件 ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>art_1</p>
+         */
+        @NameInMap("artifactId")
+        public String artifactId;
+
+        /**
+         * <p>文件内容类型</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text/markdown</p>
+         */
+        @NameInMap("contentType")
+        public String contentType;
+
+        /**
+         * <p>是否支持下载</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("downloadable")
+        public Boolean downloadable;
+
+        /**
+         * <p>报告文件名</p>
+         * 
+         * <strong>example:</strong>
+         * <p>运行总结.md</p>
+         */
+        @NameInMap("fileName")
+        public String fileName;
+
+        /**
+         * <p>是否支持在线预览</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("previewable")
+        public Boolean previewable;
+
+        /**
+         * <p>需重新鉴权的文件访问入口</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/api/v1/collaboration-groups/work-items/artifacts/access</p>
+         */
+        @NameInMap("refUrl")
+        public String refUrl;
+
+        public static GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile build(java.util.Map<String, ?> map) throws Exception {
+            GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile self = new GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile();
+            return TeaModel.build(map, self);
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile setArtifactId(String artifactId) {
+            this.artifactId = artifactId;
+            return this;
+        }
+        public String getArtifactId() {
+            return this.artifactId;
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile setContentType(String contentType) {
+            this.contentType = contentType;
+            return this;
+        }
+        public String getContentType() {
+            return this.contentType;
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile setDownloadable(Boolean downloadable) {
+            this.downloadable = downloadable;
+            return this;
+        }
+        public Boolean getDownloadable() {
+            return this.downloadable;
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile setFileName(String fileName) {
+            this.fileName = fileName;
+            return this;
+        }
+        public String getFileName() {
+            return this.fileName;
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile setPreviewable(Boolean previewable) {
+            this.previewable = previewable;
+            return this;
+        }
+        public Boolean getPreviewable() {
+            return this.previewable;
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile setRefUrl(String refUrl) {
+            this.refUrl = refUrl;
+            return this;
+        }
+        public String getRefUrl() {
+            return this.refUrl;
+        }
+
+    }
+
     public static class GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools extends TeaModel {
         /**
          * <p>The tool name.</p>
@@ -236,6 +346,15 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
          */
         @NameInMap("runSummaryError")
         public String runSummaryError;
+
+        /**
+         * <p>运行总结报告文件；历史文本总结或文件尚未生成时为空</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;artifactId&quot;:&quot;art_1&quot;,&quot;fileName&quot;:&quot;运行总结.md&quot;,&quot;contentType&quot;:&quot;text/markdown&quot;,&quot;refUrl&quot;:&quot;/api/v1/collaboration-groups/work-items/artifacts/access?...&quot;,&quot;previewable&quot;:true,&quot;downloadable&quot;:true}</p>
+         */
+        @NameInMap("runSummaryFile")
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile runSummaryFile;
 
         /**
          * <p>The generation time of the run summary, in ISO8601 format.</p>
@@ -398,6 +517,14 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
         }
         public String getRunSummaryError() {
             return this.runSummaryError;
+        }
+
+        public GetWorkItemRunSummariesResponseBodyItems setRunSummaryFile(GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile runSummaryFile) {
+            this.runSummaryFile = runSummaryFile;
+            return this;
+        }
+        public GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile getRunSummaryFile() {
+            return this.runSummaryFile;
         }
 
         public GetWorkItemRunSummariesResponseBodyItems setRunSummaryGeneratedAt(String runSummaryGeneratedAt) {

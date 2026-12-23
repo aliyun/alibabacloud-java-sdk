@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAgentSessionRequest extends TeaModel {
     /**
-     * <p>CodeAgent 应用标识；不传时默认为 winexo</p>
+     * <p>The application identifier. Default value: winexo.</p>
      * 
      * <strong>example:</strong>
      * <p>winexo</p>
@@ -14,7 +14,7 @@ public class DeleteAgentSessionRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token. If provided, the operation is executed with the user identity specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class DeleteAgentSessionRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>CodeAgent 运行环境标识；不传时由后端读取 CodeAgent 默认环境</p>
+     * <p>The CodeAgent environment identifier. If not provided, the default CodeAgent environment is used.</p>
      * 
      * <strong>example:</strong>
      * <p>prod</p>
@@ -32,7 +32,7 @@ public class DeleteAgentSessionRequest extends TeaModel {
     public String env;
 
     /**
-     * <p>代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserId 任选其一传递，同时传递时以 opsUserId 为准</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -41,7 +41,7 @@ public class DeleteAgentSessionRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserCode 任选其一传递，同时传递时以 opsUserId 为准</p>
+     * <p>The proxy user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -50,7 +50,7 @@ public class DeleteAgentSessionRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>要删除沙箱资源的 CodeAgent Session ID</p>
+     * <p>The ID of the session for which the CodeAgent sandbox resources are to be deleted.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class DeleteAgentSessionRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>租户ID，公共参数，缺省时使用调用方默认租户；后端固定使用鉴权身份中的租户，调用方不能跨租户删除</p>
+     * <p>The tenant ID used to identify the WINNEXO tenant to which the request belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

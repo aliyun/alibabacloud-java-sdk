@@ -5641,6 +5641,264 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.</p>
+     * 
+     * @param tmpReq CreateSessionScanMessageRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSessionScanMessageResponse
+     */
+    public CreateSessionScanMessageResponse createSessionScanMessageWithOptions(CreateSessionScanMessageRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateSessionScanMessageShrinkRequest request = new CreateSessionScanMessageShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.referenceFileIds)) {
+            request.referenceFileIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.referenceFileIds, "referenceFileIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.segments)) {
+            request.segmentsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.segments, "segments", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.skillCodes)) {
+            request.skillCodesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.skillCodes, "skillCodes", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.confirmationTurnId)) {
+            body.put("confirmationTurnId", request.confirmationTurnId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            body.put("content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.referenceFileIdsShrink)) {
+            body.put("referenceFileIds", request.referenceFileIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.requestKey)) {
+            body.put("requestKey", request.requestKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.segmentsShrink)) {
+            body.put("segments", request.segmentsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillCodesShrink)) {
+            body.put("skillCodes", request.skillCodesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetSkillCode)) {
+            body.put("targetSkillCode", request.targetSkillCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskKey)) {
+            body.put("taskKey", request.taskKey);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSessionScanMessage"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/createSessionScanMessage"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateSessionScanMessageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.</p>
+     * 
+     * @param request CreateSessionScanMessageRequest
+     * @return CreateSessionScanMessageResponse
+     */
+    public CreateSessionScanMessageResponse createSessionScanMessage(CreateSessionScanMessageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSessionScanMessageWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.</p>
+     * 
+     * @param tmpReq CreateSessionScanTaskRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSessionScanTaskResponse
+     */
+    public CreateSessionScanTaskResponse createSessionScanTaskWithOptions(CreateSessionScanTaskRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateSessionScanTaskShrinkRequest request = new CreateSessionScanTaskShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.agents)) {
+            request.agentsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.agents, "agents", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.analysis)) {
+            request.analysisShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.analysis, "analysis", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.fixedWindow)) {
+            request.fixedWindowShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fixedWindow, "fixedWindow", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.schedule)) {
+            request.scheduleShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.schedule, "schedule", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.scope)) {
+            request.scopeShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.scope, "scope", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentsShrink)) {
+            body.put("agents", request.agentsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.allPositions)) {
+            body.put("allPositions", request.allPositions);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.analysisShrink)) {
+            body.put("analysis", request.analysisShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.analysisType)) {
+            body.put("analysisType", request.analysisType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionMode)) {
+            body.put("executionMode", request.executionMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fixedWindowShrink)) {
+            body.put("fixedWindow", request.fixedWindowShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.graphName)) {
+            body.put("graphName", request.graphName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeCollaboration)) {
+            body.put("includeCollaboration", request.includeCollaboration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxRetryCount)) {
+            body.put("maxRetryCount", request.maxRetryCount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.requestKey)) {
+            body.put("requestKey", request.requestKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scheduleShrink)) {
+            body.put("schedule", request.scheduleShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scopeShrink)) {
+            body.put("scope", request.scopeShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startImmediately)) {
+            body.put("startImmediately", request.startImmediately);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSessionScanTask"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/createSessionScanTask"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateSessionScanTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.</p>
+     * 
+     * @param request CreateSessionScanTaskRequest
+     * @return CreateSessionScanTaskResponse
+     */
+    public CreateSessionScanTaskResponse createSessionScanTask(CreateSessionScanTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSessionScanTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creating an enterprise knowledge base root directory requires the knowledge base management feature permission. Creating a subdirectory requires the management permission of the associated knowledge base. The newly added digital employee association and version summary fields are supported only for standard enterprise knowledge base root directories and cannot be submitted together with a non-null parentId. The directory creation and these configurations are atomically saved in the same operation. After the directory is created, you can use the returned directoryId to call GetKnowledgeBaseConfiguration or the intelligent index configuration API. This API does not have an idempotency key. If a timeout occurs, verify the creation result first to avoid duplicate creations.</p>
      * 
      * <b>summary</b> : 
@@ -6635,10 +6893,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。</p>
+     * <p>Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.</p>
      * 
      * <b>summary</b> : 
-     * <p>删除 CodeAgent Session</p>
+     * <p>Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.</p>
      * 
      * @param request DeleteAgentSessionRequest
      * @param headers map
@@ -6698,10 +6956,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。</p>
+     * <p>Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.</p>
      * 
      * <b>summary</b> : 
-     * <p>删除 CodeAgent Session</p>
+     * <p>Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.</p>
      * 
      * @param request DeleteAgentSessionRequest
      * @return DeleteAgentSessionResponse
@@ -9903,6 +10161,225 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the status, progress, and whether follow-up questions are allowed for a specified execution.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status, progress, and whether follow-up questions are allowed for a specified execution.</p>
+     * 
+     * @param request GetSessionScanExecutionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSessionScanExecutionResponse
+     */
+    public GetSessionScanExecutionResponse getSessionScanExecutionWithOptions(GetSessionScanExecutionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskKey)) {
+            query.put("taskKey", request.taskKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSessionScanExecution"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/getSessionScanExecution"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSessionScanExecutionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the status, progress, and whether follow-up questions are allowed for a specified execution.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status, progress, and whether follow-up questions are allowed for a specified execution.</p>
+     * 
+     * @param request GetSessionScanExecutionRequest
+     * @return GetSessionScanExecutionResponse
+     */
+    public GetSessionScanExecutionResponse getSessionScanExecution(GetSessionScanExecutionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSessionScanExecutionWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.</p>
+     * 
+     * @param request GetSessionScanResultRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSessionScanResultResponse
+     */
+    public GetSessionScanResultResponse getSessionScanResultWithOptions(GetSessionScanResultRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.generationId)) {
+            query.put("generationId", request.generationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskKey)) {
+            query.put("taskKey", request.taskKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSessionScanResult"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/getSessionScanResult"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSessionScanResultResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.</p>
+     * 
+     * @param request GetSessionScanResultRequest
+     * @return GetSessionScanResultResponse
+     */
+    public GetSessionScanResultResponse getSessionScanResult(GetSessionScanResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSessionScanResultWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.</p>
+     * 
+     * @param request GetSessionScanTaskRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSessionScanTaskResponse
+     */
+    public GetSessionScanTaskResponse getSessionScanTaskWithOptions(GetSessionScanTaskRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.definitionId)) {
+            query.put("definitionId", request.definitionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSessionScanTask"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/getSessionScanTask"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSessionScanTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.</p>
+     * 
+     * @param request GetSessionScanTaskRequest
+     * @return GetSessionScanTaskResponse
+     */
+    public GetSessionScanTaskResponse getSessionScanTask(GetSessionScanTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSessionScanTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <p>Queries skill details by SkillCode or SkillName, including metadata, input parameter schema, and SKILL.md summary.</p>
      * <ul>
@@ -11897,6 +12374,93 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of application connections for a digital worker.</p>
+     * 
+     * @param request ListAgentConnectionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentConnectionsResponse
+     */
+    public ListAgentConnectionsResponse listAgentConnectionsWithOptions(ListAgentConnectionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            body.put("keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operatingObjectName)) {
+            body.put("operatingObjectName", request.operatingObjectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.page)) {
+            body.put("page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            body.put("status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentConnections"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/listAgentConnections"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentConnectionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the list of application connections for a digital worker.</p>
+     * 
+     * @param request ListAgentConnectionsRequest
+     * @return ListAgentConnectionsResponse
+     */
+    public ListAgentConnectionsResponse listAgentConnections(ListAgentConnectionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAgentConnectionsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries all digital employees of a tenant, including deactivated ones.
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
@@ -12556,6 +13120,95 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listAuthorizedUsersWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries available business actions.</p>
+     * 
+     * @param tmpReq ListAvailableBusinessActionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAvailableBusinessActionsResponse
+     */
+    public ListAvailableBusinessActionsResponse listAvailableBusinessActionsWithOptions(ListAvailableBusinessActionsRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListAvailableBusinessActionsShrinkRequest request = new ListAvailableBusinessActionsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.employeeRefs)) {
+            request.employeeRefsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.employeeRefs, "employeeRefs", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.employeeRefsShrink)) {
+            body.put("employeeRefs", request.employeeRefsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.page)) {
+            body.put("page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.search)) {
+            body.put("search", request.search);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAvailableBusinessActions"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/listAvailableBusinessActions"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAvailableBusinessActionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries available business actions.</p>
+     * 
+     * @param request ListAvailableBusinessActionsRequest
+     * @return ListAvailableBusinessActionsResponse
+     */
+    public ListAvailableBusinessActionsResponse listAvailableBusinessActions(ListAvailableBusinessActionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAvailableBusinessActionsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -13861,10 +14514,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。</p>
+     * <p>Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询可管理的数字员工</p>
+     * <p>Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.</p>
      * 
      * @param request ListManagedAgentsRequest
      * @param headers map
@@ -13932,10 +14585,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。</p>
+     * <p>Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询可管理的数字员工</p>
+     * <p>Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.</p>
      * 
      * @param request ListManagedAgentsRequest
      * @return ListManagedAgentsResponse
@@ -14564,6 +15217,241 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listScheduledTasksWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists execution records in descending order of creation time with pagination. You can filter records by task definition.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists execution records in descending order of creation time with pagination. You can filter records by task definition.</p>
+     * 
+     * @param request ListSessionScanExecutionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSessionScanExecutionsResponse
+     */
+    public ListSessionScanExecutionsResponse listSessionScanExecutionsWithOptions(ListSessionScanExecutionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.definitionId)) {
+            query.put("definitionId", request.definitionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSessionScanExecutions"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/listSessionScanExecutions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSessionScanExecutionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists execution records in descending order of creation time with pagination. You can filter records by task definition.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists execution records in descending order of creation time with pagination. You can filter records by task definition.</p>
+     * 
+     * @param request ListSessionScanExecutionsRequest
+     * @return ListSessionScanExecutionsResponse
+     */
+    public ListSessionScanExecutionsResponse listSessionScanExecutions(ListSessionScanExecutionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSessionScanExecutionsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.</p>
+     * 
+     * @param request ListSessionScanMessagesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSessionScanMessagesResponse
+     */
+    public ListSessionScanMessagesResponse listSessionScanMessagesWithOptions(ListSessionScanMessagesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.beforeFailedGenerationId)) {
+            query.put("beforeFailedGenerationId", request.beforeFailedGenerationId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.beforeMessageId)) {
+            query.put("beforeMessageId", request.beforeMessageId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskKey)) {
+            query.put("taskKey", request.taskKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSessionScanMessages"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/listSessionScanMessages"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSessionScanMessagesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.</p>
+     * 
+     * @param request ListSessionScanMessagesRequest
+     * @return ListSessionScanMessagesResponse
+     */
+    public ListSessionScanMessagesResponse listSessionScanMessages(ListSessionScanMessagesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSessionScanMessagesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.</p>
+     * 
+     * @param request ListSessionScanTasksRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSessionScanTasksResponse
+     */
+    public ListSessionScanTasksResponse listSessionScanTasksWithOptions(ListSessionScanTasksRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionMode)) {
+            query.put("executionMode", request.executionMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("pageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("pageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSessionScanTasks"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/listSessionScanTasks"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSessionScanTasksResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.</p>
+     * 
+     * @param request ListSessionScanTasksRequest
+     * @return ListSessionScanTasksResponse
+     */
+    public ListSessionScanTasksResponse listSessionScanTasks(ListSessionScanTasksRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSessionScanTasksWithOptions(request, headers, runtime);
     }
 
     /**
@@ -20187,6 +21075,85 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.</p>
+     * 
+     * @param request RunSessionScanTaskRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RunSessionScanTaskResponse
+     */
+    public RunSessionScanTaskResponse runSessionScanTaskWithOptions(RunSessionScanTaskRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.confirmScopeChange)) {
+            body.put("confirmScopeChange", request.confirmScopeChange);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.definitionId)) {
+            body.put("definitionId", request.definitionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.requestKey)) {
+            body.put("requestKey", request.requestKey);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RunSessionScanTask"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/runSessionScanTask"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RunSessionScanTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.</p>
+     * 
+     * @param request RunSessionScanTaskRequest
+     * @return RunSessionScanTaskResponse
+     */
+    public RunSessionScanTaskResponse runSessionScanTask(RunSessionScanTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.runSessionScanTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <p>This operation supports only the asynchronous mode. After a request is submitted, the system immediately returns <code>RunId</code> and <code>Status=Running</code>. The client polls for the final result by using <code>GetSkillRun</code>.</p>
      * <ul>
@@ -24184,6 +25151,147 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateScheduledTaskWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.</p>
+     * 
+     * @param tmpReq UpdateSessionScanTaskRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSessionScanTaskResponse
+     */
+    public UpdateSessionScanTaskResponse updateSessionScanTaskWithOptions(UpdateSessionScanTaskRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateSessionScanTaskShrinkRequest request = new UpdateSessionScanTaskShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.agents)) {
+            request.agentsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.agents, "agents", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.analysis)) {
+            request.analysisShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.analysis, "analysis", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.fixedWindow)) {
+            request.fixedWindowShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fixedWindow, "fixedWindow", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.scope)) {
+            request.scopeShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.scope, "scope", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.appToken)) {
+            query.put("appToken", request.appToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserCode)) {
+            query.put("opsUserCode", request.opsUserCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.opsUserId)) {
+            query.put("opsUserId", request.opsUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tenantId)) {
+            query.put("tenantId", request.tenantId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentsShrink)) {
+            body.put("agents", request.agentsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.allPositions)) {
+            body.put("allPositions", request.allPositions);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.analysisShrink)) {
+            body.put("analysis", request.analysisShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.analysisType)) {
+            body.put("analysisType", request.analysisType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.confirmScopeChange)) {
+            body.put("confirmScopeChange", request.confirmScopeChange);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.definitionId)) {
+            body.put("definitionId", request.definitionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.executionMode)) {
+            body.put("executionMode", request.executionMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fixedWindowShrink)) {
+            body.put("fixedWindow", request.fixedWindowShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.graphName)) {
+            body.put("graphName", request.graphName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeCollaboration)) {
+            body.put("includeCollaboration", request.includeCollaboration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxRetryCount)) {
+            body.put("maxRetryCount", request.maxRetryCount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scopeShrink)) {
+            body.put("scope", request.scopeShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.version)) {
+            body.put("version", request.version);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSessionScanTask"),
+            new TeaPair("version", "2026-05-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/openapi/updateSessionScanTask"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSessionScanTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.</p>
+     * 
+     * @param request UpdateSessionScanTaskRequest
+     * @return UpdateSessionScanTaskResponse
+     */
+    public UpdateSessionScanTaskResponse updateSessionScanTask(UpdateSessionScanTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateSessionScanTaskWithOptions(request, headers, runtime);
     }
 
     /**

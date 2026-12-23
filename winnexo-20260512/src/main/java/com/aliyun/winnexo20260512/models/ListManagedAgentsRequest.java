@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListManagedAgentsRequest extends TeaModel {
     /**
-     * <p>平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行</p>
+     * <p>The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class ListManagedAgentsRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>图谱技术名。未绑定时为空</p>
+     * <p>The technical name of the graph. This parameter is empty when no graph is bound.</p>
      * 
      * <strong>example:</strong>
      * <p>sales_graph</p>
@@ -23,7 +23,7 @@ public class ListManagedAgentsRequest extends TeaModel {
     public String graphName;
 
     /**
-     * <p>启用状态筛选。true 查询启用记录，false 查询停用记录，缺省查询两种状态</p>
+     * <p>The activation status filter. Valid values: true: Enabled records. false: Disabled records. If you do not specify this parameter, records in both states are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,16 +32,16 @@ public class ListManagedAgentsRequest extends TeaModel {
     public Boolean isActive;
 
     /**
-     * <p>用于匹配数字员工技术名或展示名的关键词，不区分大小写</p>
+     * <p>The keyword used to match the technical name or display name of the digital employee. The match is case-insensitive.</p>
      * 
      * <strong>example:</strong>
-     * <p>销售</p>
+     * <p>Sales</p>
      */
     @NameInMap("keyword")
     public String keyword;
 
     /**
-     * <p>代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserId 任选其一传递，同时传递时以 opsUserId 为准</p>
+     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -50,7 +50,7 @@ public class ListManagedAgentsRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserCode 任选其一传递，同时传递时以 opsUserId 为准</p>
+     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -59,7 +59,7 @@ public class ListManagedAgentsRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>当前页码。请求从 1 开始，默认第 1 页</p>
+     * <p>The current page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class ListManagedAgentsRequest extends TeaModel {
     public Long page;
 
     /**
-     * <p>每页条数，默认 20，最大 100</p>
+     * <p>The number of entries per page. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -77,7 +77,7 @@ public class ListManagedAgentsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>租户ID，公共参数，缺省时使用调用方默认租户</p>
+     * <p>The tenant ID. This is a common parameter. If you do not specify this parameter, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

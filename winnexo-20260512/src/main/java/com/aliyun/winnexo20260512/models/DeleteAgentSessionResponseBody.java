@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAgentSessionResponseBody extends TeaModel {
     /**
-     * <p>业务状态码；成功为 200，失败时为对应错误码</p>
+     * <p>The POP response code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>是否删除成功</p>
+     * <p>Indicates whether the CodeAgent sandbox session was successfully deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
     public Boolean deleted;
 
     /**
-     * <p>CodeAgent 返回的删除结果详情；无详情时为空</p>
+     * <p>The details of the deletion result returned by CodeAgent.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;success&quot;:true,&quot;message&quot;:&quot;Session exampleSessionId was deleted (state=Conv Idle, sandbox=sandbox-example)&quot;}</p>
@@ -32,7 +32,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
     public java.util.Map<String, ?> detail;
 
     /**
-     * <p>实际执行删除的 CodeAgent 环境标识</p>
+     * <p>The identifier of the CodeAgent environment where the delete operation was actually performed.</p>
      * 
      * <strong>example:</strong>
      * <p>prod</p>
@@ -41,7 +41,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
     public String env;
 
     /**
-     * <p>错误描述；成功时为空字符串</p>
+     * <p>The response message. The value is success if the request is successful, or an error description if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -50,7 +50,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>请求追踪 ID，用于定位本次调用</p>
+     * <p>The request ID, used for Tracing Analysis and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -59,7 +59,7 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>已执行删除的 CodeAgent Session ID</p>
+     * <p>The ID of the session for which the delete operation was performed.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSessionId</p>
