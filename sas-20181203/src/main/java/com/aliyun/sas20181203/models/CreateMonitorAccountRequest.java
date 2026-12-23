@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateMonitorAccountRequest extends TeaModel {
     /**
-     * <p>The account IDs of members in the resource directory.</p>
+     * <p>The list of member account IDs in the resource directory.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain the account IDs. Separate multiple account IDs with commas (,). If you specify a value for this parameter, the existing list of members is replaced by the new list that you specify. Otherwise, the existing list is cleared.</p>
+     * <p>You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain member account IDs. Separate multiple member account IDs with commas. The list of member accounts is fully replaced based on the specified list. If you do not specify this parameter, the existing list of member accounts is cleared.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -15,6 +15,13 @@ public class CreateMonitorAccountRequest extends TeaModel {
      */
     @NameInMap("AccountIds")
     public String accountIds;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static CreateMonitorAccountRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateMonitorAccountRequest self = new CreateMonitorAccountRequest();
@@ -27,6 +34,14 @@ public class CreateMonitorAccountRequest extends TeaModel {
     }
     public String getAccountIds() {
         return this.accountIds;
+    }
+
+    public CreateMonitorAccountRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

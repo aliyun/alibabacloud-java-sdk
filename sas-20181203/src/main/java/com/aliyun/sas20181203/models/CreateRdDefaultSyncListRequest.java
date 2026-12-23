@@ -16,6 +16,9 @@ public class CreateRdDefaultSyncListRequest extends TeaModel {
     @NameInMap("FolderIds")
     public String folderIds;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static CreateRdDefaultSyncListRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateRdDefaultSyncListRequest self = new CreateRdDefaultSyncListRequest();
         return TeaModel.build(map, self);
@@ -27,6 +30,14 @@ public class CreateRdDefaultSyncListRequest extends TeaModel {
     }
     public String getFolderIds() {
         return this.folderIds;
+    }
+
+    public CreateRdDefaultSyncListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

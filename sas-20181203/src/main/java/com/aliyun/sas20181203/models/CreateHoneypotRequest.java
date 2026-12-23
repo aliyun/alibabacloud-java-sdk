@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateHoneypotRequest extends TeaModel {
     /**
-     * <p>The honeypot image ID.</p>
+     * <p>The ID of the honeypot image.</p>
      * <blockquote>
      * <p>You can obtain this value from the <strong>HoneypotImageId</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
      * </blockquote>
@@ -18,7 +18,7 @@ public class CreateHoneypotRequest extends TeaModel {
     public String honeypotImageId;
 
     /**
-     * <p>The honeypot image name.</p>
+     * <p>The name of the honeypot image.</p>
      * <blockquote>
      * <p>You can obtain this value from the <strong>HoneypotImageName</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
      * </blockquote>
@@ -41,24 +41,24 @@ public class CreateHoneypotRequest extends TeaModel {
     public String honeypotName;
 
     /**
-     * <p>The custom configuration of the honeypot in JSON format. The following fields are included:</p>
+     * <p>The custom configurations of the honeypot. The value is in JSON format and includes the following fields:</p>
      * <ul>
-     * <li><strong>trojan_git</strong>: The Git counter-intelligence method. Valid values:<ul>
-     * <li><strong>zip</strong>: Git source code package.</li>
-     * <li><strong>web</strong>: .git folder leak.</li>
-     * <li><strong>close</strong>: Shutdown.</li>
+     * <li><strong>trojan_git</strong>: the Git countermeasure. Valid values:<ul>
+     * <li><strong>zip</strong>: Git source code package</li>
+     * <li><strong>web</strong>: .git folder leak</li>
+     * <li><strong>close</strong>: shutdown</li>
      * </ul>
      * </li>
-     * <li><strong>trojan_git_addr</strong>: The Git counter-intelligence endpoint.</li>
-     * <li><strong>trojan_git.zip</strong>: The Git counter-intelligence trojan package.</li>
-     * <li><strong>burp</strong>: The Burp counter-intelligence method. Valid values:<ul>
-     * <li><strong>open</strong>: Enabled.</li>
-     * <li><strong>close</strong>: Shutdown.</li>
+     * <li><strong>trojan_git_addr</strong>: the endpoint for the Git countermeasure</li>
+     * <li><strong>trojan_git.zip</strong>: the trojan package for the Git countermeasure</li>
+     * <li><strong>burp</strong>: the Burp countermeasure. Valid values:<ul>
+     * <li><strong>open</strong>: enabled</li>
+     * <li><strong>close</strong>: shutdown</li>
      * </ul>
      * </li>
-     * <li><strong>portrait_option</strong>: The tracing configuration. Valid values:<ul>
-     * <li><strong>false</strong>: Shutdown.</li>
-     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>portrait_option</strong>: the tracing configuration. Valid values:<ul>
+     * <li><strong>false</strong>: disabled</li>
+     * <li><strong>true</strong>: enabled</li>
      * </ul>
      * </li>
      * </ul>
@@ -72,7 +72,7 @@ public class CreateHoneypotRequest extends TeaModel {
     /**
      * <p>The ID of the honeypot management node.</p>
      * <blockquote>
-     * <p>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
+     * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -81,6 +81,18 @@ public class CreateHoneypotRequest extends TeaModel {
      */
     @NameInMap("NodeId")
     public String nodeId;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static CreateHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateHoneypotRequest self = new CreateHoneypotRequest();
@@ -125,6 +137,14 @@ public class CreateHoneypotRequest extends TeaModel {
     }
     public String getNodeId() {
         return this.nodeId;
+    }
+
+    public CreateHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

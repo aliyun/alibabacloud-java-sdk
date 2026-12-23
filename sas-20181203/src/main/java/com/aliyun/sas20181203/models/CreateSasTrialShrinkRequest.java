@@ -52,6 +52,13 @@ public class CreateSasTrialShrinkRequest extends TeaModel {
     public String requestFormShrink;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The trial type. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Trial not allowed.</li>
@@ -127,6 +134,14 @@ public class CreateSasTrialShrinkRequest extends TeaModel {
     }
     public String getRequestFormShrink() {
         return this.requestFormShrink;
+    }
+
+    public CreateSasTrialShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateSasTrialShrinkRequest setTryType(Integer tryType) {

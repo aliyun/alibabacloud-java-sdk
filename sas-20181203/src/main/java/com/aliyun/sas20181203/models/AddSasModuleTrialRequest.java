@@ -7,8 +7,8 @@ public class AddSasModuleTrialRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,8 +20,8 @@ public class AddSasModuleTrialRequest extends TeaModel {
     /**
      * <p>The module code. Valid values:</p>
      * <ul>
-     * <li><strong>vulFix</strong>: vulnerability remediation</li>
-     * <li><strong>cloudSiem</strong>: threat analysis and response</li>
+     * <li><strong>vulFix</strong>: Vulnerability fixing.</li>
+     * <li><strong>cloudSiem</strong>: Threat analysis and response.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,6 +29,18 @@ public class AddSasModuleTrialRequest extends TeaModel {
      */
     @NameInMap("ModuleCode")
     public String moduleCode;
+
+    /**
+     * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static AddSasModuleTrialRequest build(java.util.Map<String, ?> map) throws Exception {
         AddSasModuleTrialRequest self = new AddSasModuleTrialRequest();
@@ -49,6 +61,14 @@ public class AddSasModuleTrialRequest extends TeaModel {
     }
     public String getModuleCode() {
         return this.moduleCode;
+    }
+
+    public AddSasModuleTrialRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

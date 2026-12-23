@@ -15,6 +15,13 @@ public class DeleteHybridProxyRequest extends TeaModel {
     public String clusterName;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The UUID of the proxy server to delete. The UUID starts with inet-proxy-.</p>
      * <p>This parameter is required.</p>
      * 
@@ -35,6 +42,14 @@ public class DeleteHybridProxyRequest extends TeaModel {
     }
     public String getClusterName() {
         return this.clusterName;
+    }
+
+    public DeleteHybridProxyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteHybridProxyRequest setUuid(String uuid) {

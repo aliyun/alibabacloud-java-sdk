@@ -126,6 +126,9 @@ public class AddPrivateRegistryRequest extends TeaModel {
     @NameInMap("RegistryVersion")
     public String registryVersion;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The number of images scanned per hour.</p>
      * 
@@ -237,6 +240,14 @@ public class AddPrivateRegistryRequest extends TeaModel {
     }
     public String getRegistryVersion() {
         return this.registryVersion;
+    }
+
+    public AddPrivateRegistryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddPrivateRegistryRequest setTransPerHour(Integer transPerHour) {

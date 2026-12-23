@@ -70,6 +70,9 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     @NameInMap("ResetTime")
     public String resetTime;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:</p>
      * <ul>
@@ -143,6 +146,14 @@ public class CreateUniRestorePlanRequest extends TeaModel {
     }
     public String getResetTime() {
         return this.resetTime;
+    }
+
+    public CreateUniRestorePlanRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateUniRestorePlanRequest setRestoreInfo(String restoreInfo) {

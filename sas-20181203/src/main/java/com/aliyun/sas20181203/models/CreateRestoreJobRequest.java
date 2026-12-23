@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRestoreJobRequest extends TeaModel {
     /**
-     * <p>The directory in which the files included in the restoration task are located. This parameter is specified when you create the anti-ransomware policy. The value is a directory that requires protection.</p>
+     * <p>The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,16 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String includes;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The hash value of the snapshot.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -28,9 +35,9 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String snapshotHash;
 
     /**
-     * <p>The ID of the snapshot that you want to use for restoration.</p>
+     * <p>The ID of the snapshot to be restored.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -41,9 +48,9 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String snapshotId;
 
     /**
-     * <p>The version of the backup data.</p>
+     * <p>The restoration version of the server data, which is the backup version.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -54,10 +61,10 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String snapshotVersion;
 
     /**
-     * <p>The type of the data source. Valid values:</p>
+     * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_FILE</strong>: backup snapshots for Elastic Compute Service (ECS) files</li>
-     * <li><strong>File</strong>: backup snapshots for on-premises servers</li>
+     * <li><strong>ECS_FILE</strong>: Backup snapshots of ECS files.</li>
+     * <li><strong>File</strong>: Backup snapshots of on-premises servers.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,7 +74,7 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The path to which you want to restore data.</p>
+     * <p>The restoration path.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -77,7 +84,7 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String target;
 
     /**
-     * <p>The UUID of the server whose data you want to restore.</p>
+     * <p>The UUID of the server to be restored.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,9 +94,9 @@ public class CreateRestoreJobRequest extends TeaModel {
     public String uuid;
 
     /**
-     * <p>The ID of the backup vault that is used in the restoration task.</p>
+     * <p>The ID of the backup vault for the restoration task.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -110,6 +117,14 @@ public class CreateRestoreJobRequest extends TeaModel {
     }
     public String getIncludes() {
         return this.includes;
+    }
+
+    public CreateRestoreJobRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateRestoreJobRequest setSnapshotHash(String snapshotHash) {

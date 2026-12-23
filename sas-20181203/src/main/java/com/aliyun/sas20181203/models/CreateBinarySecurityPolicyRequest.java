@@ -49,6 +49,13 @@ public class CreateBinarySecurityPolicyRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -109,6 +116,14 @@ public class CreateBinarySecurityPolicyRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public CreateBinarySecurityPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateBinarySecurityPolicyRequest setResourceOwnerId(Long resourceOwnerId) {

@@ -24,6 +24,13 @@ public class CreateAttackPathSensitiveAssetConfigRequest extends TeaModel {
     @NameInMap("ConfigType")
     public String configType;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static CreateAttackPathSensitiveAssetConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateAttackPathSensitiveAssetConfigRequest self = new CreateAttackPathSensitiveAssetConfigRequest();
         return TeaModel.build(map, self);
@@ -43,6 +50,14 @@ public class CreateAttackPathSensitiveAssetConfigRequest extends TeaModel {
     }
     public String getConfigType() {
         return this.configType;
+    }
+
+    public CreateAttackPathSensitiveAssetConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public static class CreateAttackPathSensitiveAssetConfigRequestAttackPathAssetList extends TeaModel {

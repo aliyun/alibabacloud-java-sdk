@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddContainerDefenseRuleRequest extends TeaModel {
     /**
-     * <p>The description.</p>
+     * <p>The description of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>test-proc-defense</p>
@@ -14,7 +14,19 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The action to take when the rule is matched. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The action to perform when the rule is matched. Valid values:</p>
      * <ul>
      * <li><p><strong>1</strong>: Alert.</p>
      * </li>
@@ -29,7 +41,7 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     public Integer ruleAction;
 
     /**
-     * <p>The rule ID. You do not need to specify this parameter when creating a rule.</p>
+     * <p>The ID of the rule. You do not need to specify this parameter when creating a rule.</p>
      * 
      * <strong>example:</strong>
      * <p>500018</p>
@@ -38,7 +50,7 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     public Long ruleId;
 
     /**
-     * <p>The rule name.</p>
+     * <p>The name of the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>auto-test-rule-lt9umq</p>
@@ -47,7 +59,7 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The rule switch. Valid values:</p>
+     * <p>Specifies whether to enable the rule. Valid values:</p>
      * <ul>
      * <li><p><strong>0</strong>: Disabled.</p>
      * </li>
@@ -62,9 +74,9 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     public Integer ruleSwitch;
 
     /**
-     * <p>The rule type. Valid values:</p>
+     * <p>The type of the rule. Valid values:</p>
      * <ul>
-     * <li>2: user rule</li>
+     * <li>2: Custom rule</li>
      * </ul>
      * <blockquote>
      * <p>Notice: Only the value 2 is supported.</p>
@@ -77,7 +89,7 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     public Integer ruleType;
 
     /**
-     * <p>The scope. This parameter is required. Specify at least one Scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.</p>
+     * <p>The scope. This parameter is required. You must specify at least one scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.</p>
      */
     @NameInMap("Scope")
     public java.util.List<AddContainerDefenseRuleRequestScope> scope;
@@ -99,6 +111,14 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public AddContainerDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddContainerDefenseRuleRequest setRuleAction(Integer ruleAction) {
@@ -161,9 +181,9 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
         /**
          * <p>Specifies whether to include all namespaces. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: Specifies the namespaces to include by using the Namespaces parameter.</p>
+         * <li><p><strong>0</strong>: Specify the namespaces to include by using the Namespaces parameter.</p>
          * </li>
-         * <li><p><strong>1</strong>: Includes all namespaces.</p>
+         * <li><p><strong>1</strong>: Include all namespaces.</p>
          * </li>
          * </ul>
          * 
@@ -174,9 +194,9 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
         public Integer allNamespace;
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The ID of the cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -186,7 +206,7 @@ public class AddContainerDefenseRuleRequest extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The list of included namespaces.</p>
+         * <p>The list of namespaces to include.</p>
          */
         @NameInMap("Namespaces")
         public java.util.List<String> namespaces;

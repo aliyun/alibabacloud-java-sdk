@@ -75,6 +75,13 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     public Long orderIndex;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The name of the rule.</p>
      * <p>This parameter is required.</p>
      * 
@@ -165,6 +172,14 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     }
     public Long getOrderIndex() {
         return this.orderIndex;
+    }
+
+    public CreateInterceptionRuleShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateInterceptionRuleShrinkRequest setRuleName(String ruleName) {

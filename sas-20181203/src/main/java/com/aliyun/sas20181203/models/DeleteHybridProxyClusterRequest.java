@@ -14,6 +14,15 @@ public class DeleteHybridProxyClusterRequest extends TeaModel {
     @NameInMap("ClusterName")
     public String clusterName;
 
+    /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteHybridProxyClusterRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteHybridProxyClusterRequest self = new DeleteHybridProxyClusterRequest();
         return TeaModel.build(map, self);
@@ -25,6 +34,14 @@ public class DeleteHybridProxyClusterRequest extends TeaModel {
     }
     public String getClusterName() {
         return this.clusterName;
+    }
+
+    public DeleteHybridProxyClusterRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

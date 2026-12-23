@@ -138,6 +138,13 @@ public class CreateOssScanConfigRequest extends TeaModel {
     public Boolean realTimeIncr;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The days of the week when the scan is performed, represented by numbers.</p>
      */
     @NameInMap("ScanDayList")
@@ -288,6 +295,14 @@ public class CreateOssScanConfigRequest extends TeaModel {
     }
     public Boolean getRealTimeIncr() {
         return this.realTimeIncr;
+    }
+
+    public CreateOssScanConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateOssScanConfigRequest setScanDayList(java.util.List<Integer> scanDayList) {

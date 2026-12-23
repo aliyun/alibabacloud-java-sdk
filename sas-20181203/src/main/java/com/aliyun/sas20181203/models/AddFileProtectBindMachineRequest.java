@@ -22,6 +22,13 @@ public class AddFileProtectBindMachineRequest extends TeaModel {
     @NameInMap("NoneUuids")
     public java.util.List<String> noneUuids;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static AddFileProtectBindMachineRequest build(java.util.Map<String, ?> map) throws Exception {
         AddFileProtectBindMachineRequest self = new AddFileProtectBindMachineRequest();
         return TeaModel.build(map, self);
@@ -49,6 +56,14 @@ public class AddFileProtectBindMachineRequest extends TeaModel {
     }
     public java.util.List<String> getNoneUuids() {
         return this.noneUuids;
+    }
+
+    public AddFileProtectBindMachineRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     /**
-     * <p>Alert name:</p>
+     * <p>The alert name. Valid values:</p>
      * <ul>
-     * <li>ALL: All alerts</li>
+     * <li>ALL: All alerts.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String eventName;
 
     /**
-     * <p>Field used for whitelist in sensitive file alerts.</p>
+     * <p>The field used to determine the whitelist for sensitive file alerts.</p>
      * 
      * <strong>example:</strong>
      * <p>fileMd5</p>
@@ -26,7 +26,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String field;
 
     /**
-     * <p>Expected value of the field to be whitelisted.</p>
+     * <p>The expected field value to be whitelisted.</p>
      * 
      * <strong>example:</strong>
      * <p>b2cf9747ee49d8d9b105cf16e078cc16</p>
@@ -35,9 +35,9 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String fieldValue;
 
     /**
-     * <p>Rule judgment operator:</p>
+     * <p>The operator used for rule evaluation. Valid values:</p>
      * <ul>
-     * <li>strEqual: String equals</li>
+     * <li>strEqual: String equality.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String operator;
 
     /**
-     * <p>Remarks.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>whitelist</p>
@@ -56,9 +56,16 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>Business source:</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The business source. Valid values:</p>
      * <ul>
-     * <li>agentless: Agentless detection</li>
+     * <li>agentless: Agentless detection.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,10 +75,10 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>Effective target type:</p>
+     * <p>The target type to which the rule applies. Valid values:</p>
      * <ul>
-     * <li>ALL: All assets</li>
-     * <li>SELECTION_KEY: Assets selected via the asset selection component</li>
+     * <li>ALL: All assets.</li>
+     * <li>SELECTION_KEY: Assets selected by using the asset selection component.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -81,10 +88,10 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>Target effective scope:</p>
+     * <p>The target scope. Valid values:</p>
      * <ul>
-     * <li>ALL: All assets</li>
-     * <li>Other: Key of the asset range selected by the asset selection component</li>
+     * <li>ALL: All assets.</li>
+     * <li>Other values: The key of the asset scope selected by using the asset selection component.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -136,6 +143,14 @@ public class CreateMaliciousFileWhitelistConfigRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public CreateMaliciousFileWhitelistConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateMaliciousFileWhitelistConfigRequest setSource(String source) {

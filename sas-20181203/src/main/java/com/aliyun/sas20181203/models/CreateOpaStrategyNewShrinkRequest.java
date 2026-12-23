@@ -77,6 +77,13 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     public String registryScopeShrink;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The action to perform when the policy is matched. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Alert.</li>
@@ -212,6 +219,14 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     }
     public String getRegistryScopeShrink() {
         return this.registryScopeShrink;
+    }
+
+    public CreateOpaStrategyNewShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateOpaStrategyNewShrinkRequest setRuleAction(Integer ruleAction) {

@@ -10,6 +10,18 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     @NameInMap("ConfigList")
     public java.util.List<BatchUpdateMaliciousFileWhitelistConfigRequestConfigList> configList;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static BatchUpdateMaliciousFileWhitelistConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         BatchUpdateMaliciousFileWhitelistConfigRequest self = new BatchUpdateMaliciousFileWhitelistConfigRequest();
         return TeaModel.build(map, self);
@@ -21,6 +33,14 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
     }
     public java.util.List<BatchUpdateMaliciousFileWhitelistConfigRequestConfigList> getConfigList() {
         return this.configList;
+    }
+
+    public BatchUpdateMaliciousFileWhitelistConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public static class BatchUpdateMaliciousFileWhitelistConfigRequestConfigList extends TeaModel {
@@ -36,7 +56,7 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
         /**
          * <p>The alerting name. Valid values:</p>
          * <ul>
-         * <li><strong>ALL</strong>: all Alarm Metrics.</li>
+         * <li><strong>ALL</strong>: All Alarm Metrics.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -46,7 +66,7 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
         public String eventName;
 
         /**
-         * <p>The field used to determine the whitelist for sensitive file alerts.</p>
+         * <p>The field used for whitelist determination in sensitive file alerts.</p>
          * 
          * <strong>example:</strong>
          * <p>fileMd5</p>
@@ -64,9 +84,9 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
         public String fieldValue;
 
         /**
-         * <p>The operator used to evaluate the rule. Valid values:</p>
+         * <p>The operator used for rule determination. Valid values:</p>
          * <ul>
-         * <li>strEqual: equal to.</li>
+         * <li>strEqual: String equality.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -78,7 +98,7 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
         /**
          * <p>The business source. Valid values:</p>
          * <ul>
-         * <li>agentless: agentless detection.</li>
+         * <li>agentless: Agentless detection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -90,8 +110,8 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
         /**
          * <p>The type of the target to which the rule applies. Valid values:</p>
          * <ul>
-         * <li>ALL: all assets.</li>
-         * <li>SELECTION_KEY: assets selected by using the asset selection component.</li>
+         * <li>ALL: All assets.</li>
+         * <li>SELECTION_KEY: Assets selected by using the asset selection component.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -101,10 +121,10 @@ public class BatchUpdateMaliciousFileWhitelistConfigRequest extends TeaModel {
         public String targetType;
 
         /**
-         * <p>The scope of the target to which the rule applies. Valid values:</p>
+         * <p>The target scope to which the rule applies. Valid values:</p>
          * <ul>
-         * <li>ALL: all assets.</li>
-         * <li>Other values: the key of the asset scope selected by using the asset selection component.</li>
+         * <li>ALL: All assets.</li>
+         * <li>Other values: The key of the asset scope selected by using the asset selection component.</li>
          * </ul>
          * 
          * <strong>example:</strong>

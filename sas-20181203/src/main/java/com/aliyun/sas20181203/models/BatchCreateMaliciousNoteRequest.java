@@ -10,6 +10,15 @@ public class BatchCreateMaliciousNoteRequest extends TeaModel {
     @NameInMap("ImageMaliciousFileList")
     public java.util.List<BatchCreateMaliciousNoteRequestImageMaliciousFileList> imageMaliciousFileList;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static BatchCreateMaliciousNoteRequest build(java.util.Map<String, ?> map) throws Exception {
         BatchCreateMaliciousNoteRequest self = new BatchCreateMaliciousNoteRequest();
         return TeaModel.build(map, self);
@@ -23,9 +32,17 @@ public class BatchCreateMaliciousNoteRequest extends TeaModel {
         return this.imageMaliciousFileList;
     }
 
+    public BatchCreateMaliciousNoteRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static class BatchCreateMaliciousNoteRequestImageMaliciousFileList extends TeaModel {
         /**
-         * <p>The alert ID. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query this parameter.</p>
+         * <p>The ID of the alert. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

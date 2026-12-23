@@ -66,6 +66,9 @@ public class CreateFileDetectRequest extends TeaModel {
     @NameInMap("OssKey")
     public String ossKey;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The IP address of the access source.</p>
      * 
@@ -139,6 +142,14 @@ public class CreateFileDetectRequest extends TeaModel {
     }
     public String getOssKey() {
         return this.ossKey;
+    }
+
+    public CreateFileDetectRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateFileDetectRequest setSourceIp(String sourceIp) {

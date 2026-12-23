@@ -27,6 +27,9 @@ public class DeleteHoneypotProbeRequest extends TeaModel {
     @NameInMap("ProbeId")
     public String probeId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteHoneypotProbeRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteHoneypotProbeRequest self = new DeleteHoneypotProbeRequest();
         return TeaModel.build(map, self);
@@ -46,6 +49,14 @@ public class DeleteHoneypotProbeRequest extends TeaModel {
     }
     public String getProbeId() {
         return this.probeId;
+    }
+
+    public DeleteHoneypotProbeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

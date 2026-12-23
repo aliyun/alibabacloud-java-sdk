@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class AddVpcHoneyPotRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The ID of the VPC where the cloud honeypot is created.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID from the InstanceId response parameter.</p>
@@ -20,6 +27,14 @@ public class AddVpcHoneyPotRequest extends TeaModel {
     public static AddVpcHoneyPotRequest build(java.util.Map<String, ?> map) throws Exception {
         AddVpcHoneyPotRequest self = new AddVpcHoneyPotRequest();
         return TeaModel.build(map, self);
+    }
+
+    public AddVpcHoneyPotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddVpcHoneyPotRequest setVpcId(String vpcId) {

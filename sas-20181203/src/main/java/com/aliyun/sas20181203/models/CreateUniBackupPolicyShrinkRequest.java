@@ -106,6 +106,13 @@ public class CreateUniBackupPolicyShrinkRequest extends TeaModel {
     public String policyName;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The number of days for which backups are retained.</p>
      * <p>This parameter is required.</p>
      * 
@@ -214,6 +221,14 @@ public class CreateUniBackupPolicyShrinkRequest extends TeaModel {
     }
     public String getPolicyName() {
         return this.policyName;
+    }
+
+    public CreateUniBackupPolicyShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateUniBackupPolicyShrinkRequest setRetention(Integer retention) {

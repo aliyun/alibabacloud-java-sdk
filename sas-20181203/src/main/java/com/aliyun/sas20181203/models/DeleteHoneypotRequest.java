@@ -30,6 +30,9 @@ public class DeleteHoneypotRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteHoneypotRequest self = new DeleteHoneypotRequest();
         return TeaModel.build(map, self);
@@ -49,6 +52,14 @@ public class DeleteHoneypotRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DeleteHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

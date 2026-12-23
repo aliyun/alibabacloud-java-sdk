@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateMaliciousNoteRequest extends TeaModel {
     /**
-     * <p>The ID of the alert event to which you want to add remarks.</p>
+     * <p>The ID of the alert event to which you want to add a note.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation to obtain the ID of the alert event from the NoteId parameter.</p>
+     * <p>You can obtain this parameter by calling the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation and viewing the NoteId field.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class CreateMaliciousNoteRequest extends TeaModel {
     public Long eventId;
 
     /**
-     * <p>The remarks that you want to add.</p>
+     * <p>The note to add.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,6 +26,18 @@ public class CreateMaliciousNoteRequest extends TeaModel {
      */
     @NameInMap("Note")
     public String note;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static CreateMaliciousNoteRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateMaliciousNoteRequest self = new CreateMaliciousNoteRequest();
@@ -46,6 +58,14 @@ public class CreateMaliciousNoteRequest extends TeaModel {
     }
     public String getNote() {
         return this.note;
+    }
+
+    public CreateMaliciousNoteRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

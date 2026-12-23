@@ -17,6 +17,13 @@ public class DeleteCustomizeReportRequest extends TeaModel {
     @NameInMap("ReportId")
     public Long reportId;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteCustomizeReportRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteCustomizeReportRequest self = new DeleteCustomizeReportRequest();
         return TeaModel.build(map, self);
@@ -28,6 +35,14 @@ public class DeleteCustomizeReportRequest extends TeaModel {
     }
     public Long getReportId() {
         return this.reportId;
+    }
+
+    public DeleteCustomizeReportRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

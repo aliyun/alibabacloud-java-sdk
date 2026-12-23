@@ -5,11 +5,14 @@ import com.aliyun.tea.*;
 
 public class DeleteClientUserDefineRuleRequest extends TeaModel {
     /**
-     * <p>The IDs of the custom defense rules.</p>
+     * <p>The list of IDs of the user logon rules to delete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("IdList")
     public java.util.List<Long> idList;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DeleteClientUserDefineRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteClientUserDefineRuleRequest self = new DeleteClientUserDefineRuleRequest();
@@ -22,6 +25,14 @@ public class DeleteClientUserDefineRuleRequest extends TeaModel {
     }
     public java.util.List<Long> getIdList() {
         return this.idList;
+    }
+
+    public DeleteClientUserDefineRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

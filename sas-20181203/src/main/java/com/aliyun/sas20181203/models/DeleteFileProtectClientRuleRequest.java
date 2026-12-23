@@ -53,6 +53,9 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     @NameInMap("Platform")
     public String platform;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The action to be performed by the policy. Valid values:</p>
      * <ul>
@@ -129,6 +132,14 @@ public class DeleteFileProtectClientRuleRequest extends TeaModel {
     }
     public String getPlatform() {
         return this.platform;
+    }
+
+    public DeleteFileProtectClientRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteFileProtectClientRuleRequest setRuleAction(String ruleAction) {

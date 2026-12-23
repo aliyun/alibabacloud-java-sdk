@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DeleteAutoTagRulesRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The IDs of the rules. Separate multiple IDs with commas (,).</p>
      * <blockquote>
@@ -20,6 +23,14 @@ public class DeleteAutoTagRulesRequest extends TeaModel {
     public static DeleteAutoTagRulesRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteAutoTagRulesRequest self = new DeleteAutoTagRulesRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteAutoTagRulesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteAutoTagRulesRequest setRuleIdList(String ruleIdList) {

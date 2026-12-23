@@ -18,13 +18,25 @@ public class AddImageVulWhiteListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The reason for adding the whitelist.</p>
+     * <p>The reason for adding the entry to the whitelist.</p>
      * 
      * <strong>example:</strong>
      * <p>already config in another way</p>
      */
     @NameInMap("Reason")
     public String reason;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source of the whitelist. Valid values:</p>
@@ -43,7 +55,7 @@ public class AddImageVulWhiteListRequest extends TeaModel {
      * <p>The operation target. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
      * <li><strong>type</strong>: the target type. Set the value to repo.</li>
-     * <li><strong>target</strong>: the target content. Format: namespace/image repository.</li>
+     * <li><strong>target</strong>: the target content. Format: namespace/repository.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,8 +81,8 @@ public class AddImageVulWhiteListRequest extends TeaModel {
      * <p>The whitelist. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
      * <li><strong>Type</strong>: the vulnerability type. Valid values: cve and sca.</li>
-     * <li><strong>Name</strong>: the name in the vulnerability advisory.</li>
-     * <li><strong>AliasName</strong>: the alias in the vulnerability advisory.</li>
+     * <li><strong>Name</strong>: the name in the vulnerability announcement.</li>
+     * <li><strong>AliasName</strong>: the alias in the vulnerability announcement.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -98,6 +110,14 @@ public class AddImageVulWhiteListRequest extends TeaModel {
     }
     public String getReason() {
         return this.reason;
+    }
+
+    public AddImageVulWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddImageVulWhiteListRequest setSource(String source) {

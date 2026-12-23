@@ -77,6 +77,13 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     public String repoName;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The access source IP address.</p>
      * 
      * <strong>example:</strong>
@@ -179,6 +186,14 @@ public class CreateJenkinsImageScanTaskRequest extends TeaModel {
     }
     public String getRepoName() {
         return this.repoName;
+    }
+
+    public CreateJenkinsImageScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateJenkinsImageScanTaskRequest setSourceIp(String sourceIp) {

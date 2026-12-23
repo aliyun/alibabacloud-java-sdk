@@ -70,6 +70,13 @@ public class AddImageEventOperationRequest extends TeaModel {
     public String operationCode;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The rule scope in JSON format. Valid keys:</p>
      * <ul>
      * <li><strong>type</strong>: The scope type.</li>
@@ -152,6 +159,14 @@ public class AddImageEventOperationRequest extends TeaModel {
     }
     public String getOperationCode() {
         return this.operationCode;
+    }
+
+    public AddImageEventOperationRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddImageEventOperationRequest setScenarios(String scenarios) {

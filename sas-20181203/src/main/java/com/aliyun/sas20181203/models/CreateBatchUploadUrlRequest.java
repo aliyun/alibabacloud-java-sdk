@@ -12,6 +12,13 @@ public class CreateBatchUploadUrlRequest extends TeaModel {
     public java.util.List<String> md5List;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The file type. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Unknown file type.</li>
@@ -35,6 +42,14 @@ public class CreateBatchUploadUrlRequest extends TeaModel {
     }
     public java.util.List<String> getMd5List() {
         return this.md5List;
+    }
+
+    public CreateBatchUploadUrlRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateBatchUploadUrlRequest setType(Integer type) {

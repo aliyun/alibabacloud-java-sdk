@@ -14,6 +14,18 @@ public class DeleteBinarySecurityPolicyRequest extends TeaModel {
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The ID of the member accounts in the resource directory folder. This is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -37,6 +49,14 @@ public class DeleteBinarySecurityPolicyRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public DeleteBinarySecurityPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteBinarySecurityPolicyRequest setResourceOwnerId(Long resourceOwnerId) {

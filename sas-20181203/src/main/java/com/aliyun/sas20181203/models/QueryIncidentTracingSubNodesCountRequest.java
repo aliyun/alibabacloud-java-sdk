@@ -4,9 +4,6 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class QueryIncidentTracingSubNodesCountRequest extends TeaModel {
-    /**
-     * <p>List of key-value pairs composed of node IDs and types, where key-value pairs exist in the form of arrays</p>
-     */
     @NameInMap("VertexIdAndTypeList")
     public java.util.List<java.util.List<String>> vertexIdAndTypeList;
 

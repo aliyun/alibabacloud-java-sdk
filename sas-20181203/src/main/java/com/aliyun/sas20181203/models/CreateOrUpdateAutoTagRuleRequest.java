@@ -27,6 +27,13 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     public String expression;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The description of the rule.</p>
      * 
      * <strong>example:</strong>
@@ -103,6 +110,14 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     }
     public String getExpression() {
         return this.expression;
+    }
+
+    public CreateOrUpdateAutoTagRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateOrUpdateAutoTagRuleRequest setRuleDesc(String ruleDesc) {

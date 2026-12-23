@@ -23,6 +23,13 @@ public class CreateFileDetectUploadUrlRequest extends TeaModel {
     public java.util.List<String> hashKeyList;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The file type. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Uncertain file type.</li>
@@ -54,6 +61,14 @@ public class CreateFileDetectUploadUrlRequest extends TeaModel {
     }
     public java.util.List<String> getHashKeyList() {
         return this.hashKeyList;
+    }
+
+    public CreateFileDetectUploadUrlRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateFileDetectUploadUrlRequest setType(Integer type) {

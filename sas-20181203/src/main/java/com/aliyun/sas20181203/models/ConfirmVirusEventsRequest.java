@@ -43,6 +43,9 @@ public class ConfirmVirusEventsRequest extends TeaModel {
     @NameInMap("OperationRange")
     public String operationRange;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ConfirmVirusEventsRequest build(java.util.Map<String, ?> map) throws Exception {
         ConfirmVirusEventsRequest self = new ConfirmVirusEventsRequest();
         return TeaModel.build(map, self);
@@ -70,6 +73,14 @@ public class ConfirmVirusEventsRequest extends TeaModel {
     }
     public String getOperationRange() {
         return this.operationRange;
+    }
+
+    public ConfirmVirusEventsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

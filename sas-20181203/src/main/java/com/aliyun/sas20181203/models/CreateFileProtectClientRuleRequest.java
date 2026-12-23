@@ -75,6 +75,13 @@ public class CreateFileProtectClientRuleRequest extends TeaModel {
     public java.util.List<String> procPaths;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The action to perform when the rule is matched. Valid values:</p>
      * <ul>
      * <li><strong>monitor</strong>: Generates an alert.</li>
@@ -189,6 +196,14 @@ public class CreateFileProtectClientRuleRequest extends TeaModel {
     }
     public java.util.List<String> getProcPaths() {
         return this.procPaths;
+    }
+
+    public CreateFileProtectClientRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateFileProtectClientRuleRequest setRuleAction(String ruleAction) {

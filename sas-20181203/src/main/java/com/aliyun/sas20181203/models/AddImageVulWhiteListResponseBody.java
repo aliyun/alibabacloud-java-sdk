@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddImageVulWhiteListResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.</p>
+     * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,9 +14,9 @@ public class AddImageVulWhiteListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned processing result. Valid values:</p>
+     * <p>The processing result.</p>
      * <ul>
-     * <li><strong>true</strong>: The processing succeeded.</li>
+     * <li><strong>true</strong>: The processing is successful.</li>
      * <li><strong>false</strong>: The processing failed.</li>
      * </ul>
      * 
@@ -36,7 +36,7 @@ public class AddImageVulWhiteListResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned for the request.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -54,10 +54,10 @@ public class AddImageVulWhiteListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the API operation is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The API call was successful.</li>
-     * <li><strong>false</strong>: The API call failed.</li>
+     * <li><strong>true</strong>: The API operation is successful.</li>
+     * <li><strong>false</strong>: The API operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

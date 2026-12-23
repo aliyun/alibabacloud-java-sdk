@@ -17,6 +17,9 @@ public class DeleteCustomBlockRecordRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -31,6 +34,14 @@ public class DeleteCustomBlockRecordRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public DeleteCustomBlockRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteCustomBlockRecordRequest setResourceOwnerId(Long resourceOwnerId) {

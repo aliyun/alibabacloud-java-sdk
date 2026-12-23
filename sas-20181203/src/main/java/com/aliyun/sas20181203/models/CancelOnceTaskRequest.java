@@ -5,10 +5,16 @@ import com.aliyun.tea.*;
 
 public class CancelOnceTaskRequest extends TeaModel {
     /**
-     * <p>The ID of the task.</p>
-     * <blockquote>
-     * <p> You can call the <a href="~~GenerateOnceTask~~">GenerateOnceTask</a> operation to query the IDs of tasks.</p>
-     * </blockquote>
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The ID of the task to terminate. You can call the <a href="~~GenerateOnceTask~~">GenerateOnceTask</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -20,6 +26,14 @@ public class CancelOnceTaskRequest extends TeaModel {
     public static CancelOnceTaskRequest build(java.util.Map<String, ?> map) throws Exception {
         CancelOnceTaskRequest self = new CancelOnceTaskRequest();
         return TeaModel.build(map, self);
+    }
+
+    public CancelOnceTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CancelOnceTaskRequest setTaskId(String taskId) {

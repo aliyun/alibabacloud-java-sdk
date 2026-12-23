@@ -26,6 +26,13 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
     public java.util.List<AddUnknownThreatDetectProcessRequestProcessList> processList;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The list of asset UUIDs to which the processes are to be added.</p>
      */
     @NameInMap("UuidList")
@@ -58,6 +65,14 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
     }
     public java.util.List<AddUnknownThreatDetectProcessRequestProcessList> getProcessList() {
         return this.processList;
+    }
+
+    public AddUnknownThreatDetectProcessRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddUnknownThreatDetectProcessRequest setUuidList(java.util.List<String> uuidList) {

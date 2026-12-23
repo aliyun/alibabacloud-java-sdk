@@ -13,6 +13,13 @@ public class DeleteAttestorRequest extends TeaModel {
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -36,6 +43,14 @@ public class DeleteAttestorRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public DeleteAttestorRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteAttestorRequest setResourceOwnerId(Long resourceOwnerId) {

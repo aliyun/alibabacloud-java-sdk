@@ -41,6 +41,13 @@ public class CreateUnknownThreatDetectStrategyRequest extends TeaModel {
     public String name;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The whitelist mode. Valid values:</p>
      * <ul>
      * <li><strong>hash</strong>: process hash</li>
@@ -88,6 +95,14 @@ public class CreateUnknownThreatDetectStrategyRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public CreateUnknownThreatDetectStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateUnknownThreatDetectStrategyRequest setStudyMode(String studyMode) {

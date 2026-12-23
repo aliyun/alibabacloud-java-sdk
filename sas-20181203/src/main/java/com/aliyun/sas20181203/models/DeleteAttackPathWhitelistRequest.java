@@ -17,6 +17,13 @@ public class DeleteAttackPathWhitelistRequest extends TeaModel {
     @NameInMap("AttackPathWhitelistId")
     public String attackPathWhitelistId;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteAttackPathWhitelistRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteAttackPathWhitelistRequest self = new DeleteAttackPathWhitelistRequest();
         return TeaModel.build(map, self);
@@ -28,6 +35,14 @@ public class DeleteAttackPathWhitelistRequest extends TeaModel {
     }
     public String getAttackPathWhitelistId() {
         return this.attackPathWhitelistId;
+    }
+
+    public DeleteAttackPathWhitelistRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

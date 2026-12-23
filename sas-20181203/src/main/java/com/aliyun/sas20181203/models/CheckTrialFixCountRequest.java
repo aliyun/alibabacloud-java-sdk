@@ -5,22 +5,19 @@ import com.aliyun.tea.*;
 
 public class CheckTrialFixCountRequest extends TeaModel {
     /**
-     * <p>The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:</p>
+     * <p>The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><p><strong>name</strong>: the name of the vulnerability.</p>
-     * </li>
-     * <li><p><strong>uuid</strong>: the UUID of the server on which the vulnerability is detected.</p>
-     * </li>
-     * <li><p><strong>tag</strong>: the tag that is added to the vulnerability. Valid values:</p>
-     * <ul>
-     * <li><strong>oval</strong>: Linux software vulnerability.</li>
-     * <li><strong>system</strong>: Windows system vulnerability.</li>
-     * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+     * <li><strong>name</strong>: The name of the vulnerability.</li>
+     * <li><strong>uuid</strong>: The UUID of the server where the vulnerability exists.</li>
+     * <li><strong>tag</strong>: The tag of the vulnerability. Valid values:<ul>
+     * <li><strong>oval</strong>: Linux software vulnerability</li>
+     * <li><strong>system</strong>: Windows system vulnerability</li>
+     * <li><strong>cms</strong>: Web-CMS vulnerability</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p> You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.</p>
+     * <p>Pass this parameter by using Info or by using a combination of VulNames and Uuids.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,11 +27,18 @@ public class CheckTrialFixCountRequest extends TeaModel {
     public String info;
 
     /**
-     * <p>The type of the vulnerability that you want to fix. Valid values:</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The type of the vulnerability to be fixed. Valid values:</p>
      * <ul>
-     * <li><strong>cve</strong>: Linux software vulnerability.</li>
-     * <li><strong>sys</strong>: Windows system vulnerability.</li>
-     * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+     * <li><strong>cve</strong>: Linux vulnerability</li>
+     * <li><strong>sys</strong>: Windows vulnerability</li>
+     * <li><strong>cms</strong>: Web-CMS vulnerability</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -45,13 +49,13 @@ public class CheckTrialFixCountRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The UUIDs of the servers.</p>
+     * <p>The list of server UUIDs.</p>
      */
     @NameInMap("Uuids")
     public java.util.List<String> uuids;
 
     /**
-     * <p>The names of the vulnerabilities.</p>
+     * <p>The list of vulnerability names.</p>
      */
     @NameInMap("VulNames")
     public java.util.List<String> vulNames;
@@ -67,6 +71,14 @@ public class CheckTrialFixCountRequest extends TeaModel {
     }
     public String getInfo() {
         return this.info;
+    }
+
+    public CheckTrialFixCountRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CheckTrialFixCountRequest setType(String type) {

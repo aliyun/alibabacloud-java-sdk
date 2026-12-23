@@ -5,18 +5,33 @@ import com.aliyun.tea.*;
 
 public class CheckSecurityEventIdRequest extends TeaModel {
     /**
-     * <p>The IDs of the alert events to be verified. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result <strong>Data</strong> defaults to <strong>false</strong>, indicating that the events do not belong to the specified server.</p>
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to retrieve this parameter.</p>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
      * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The IDs of the alert events to verify. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result <strong>Data</strong> defaults to <strong>false</strong>, which indicates that the events do not belong to the server.</p>
+     * <blockquote>
+     * <p>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;1234567&quot;,&quot;98765432&quot;]</p>
      */
     @NameInMap("SecurityEventIds")
     public java.util.List<String> securityEventIds;
 
     /**
-     * <p>The UUID of the server to be verified.</p>
+     * <p>The UUID of the server to verify.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</p>
+     * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -29,6 +44,14 @@ public class CheckSecurityEventIdRequest extends TeaModel {
     public static CheckSecurityEventIdRequest build(java.util.Map<String, ?> map) throws Exception {
         CheckSecurityEventIdRequest self = new CheckSecurityEventIdRequest();
         return TeaModel.build(map, self);
+    }
+
+    public CheckSecurityEventIdRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CheckSecurityEventIdRequest setSecurityEventIds(java.util.List<String> securityEventIds) {

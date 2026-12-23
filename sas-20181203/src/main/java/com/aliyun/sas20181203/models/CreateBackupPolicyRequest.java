@@ -73,6 +73,13 @@ public class CreateBackupPolicyRequest extends TeaModel {
     public String policyVersion;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The asset selection method. Valid values:</p>
      * <ul>
      * <li><strong>ALL_MACHINE</strong>: all assets<blockquote>
@@ -142,6 +149,14 @@ public class CreateBackupPolicyRequest extends TeaModel {
     }
     public String getPolicyVersion() {
         return this.policyVersion;
+    }
+
+    public CreateBackupPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateBackupPolicyRequest setSelectType(String selectType) {

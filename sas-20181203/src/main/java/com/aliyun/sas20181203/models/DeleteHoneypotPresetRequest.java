@@ -30,6 +30,13 @@ public class DeleteHoneypotPresetRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteHoneypotPresetRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteHoneypotPresetRequest self = new DeleteHoneypotPresetRequest();
         return TeaModel.build(map, self);
@@ -49,6 +56,14 @@ public class DeleteHoneypotPresetRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DeleteHoneypotPresetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

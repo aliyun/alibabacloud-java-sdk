@@ -14,13 +14,13 @@ public class ListAssetCleanConfigResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The asset cleanup configurations.</p>
+     * <p>The list of host cleanup configurations.</p>
      */
     @NameInMap("Data")
     public java.util.List<ListAssetCleanConfigResponseBodyData> data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>20456DD5-5CBF-5015-9173-12CA4246B***</p>
@@ -59,7 +59,7 @@ public class ListAssetCleanConfigResponseBody extends TeaModel {
 
     public static class ListAssetCleanConfigResponseBodyData extends TeaModel {
         /**
-         * <p>The number of days before hosts whose provider cannot be identified are automatically cleaned after they enter the offline state. Valid value: an integer that ranges from 1 to 30.</p>
+         * <p>The number of days an external host can remain offline before it is automatically cleaned up. Valid values: integers from 1 to 30.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -68,10 +68,10 @@ public class ListAssetCleanConfigResponseBody extends TeaModel {
         public Integer cleanDays;
 
         /**
-         * <p>Indicates whether the configuration takes effect. Valid values:</p>
+         * <p>Indicates whether the configuration is effective. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: The configuration does not take effect.</li>
-         * <li><strong>1</strong>: The configuration takes effect.</li>
+         * <li><strong>0</strong>: invalid</li>
+         * <li><strong>1</strong>: valid</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -81,9 +81,9 @@ public class ListAssetCleanConfigResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The type of hosts that are cleaned.</p>
+         * <p>The type of host to clean up. Valid values:</p>
          * <ul>
-         * <li>The value is set to <strong>1</strong>, which indicates hosts whose provider cannot be identified.</li>
+         * <li><strong>1</strong>: external host</li>
          * </ul>
          * 
          * <strong>example:</strong>

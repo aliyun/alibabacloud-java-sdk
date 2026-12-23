@@ -5,14 +5,21 @@ import com.aliyun.tea.*;
 
 public class CreateOpaClusterPluginRequest extends TeaModel {
     /**
-     * <p>The cluster IDs.</p>
+     * <p>The IDs of the container clusters.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ClusterIds")
     public java.util.List<String> clusterIds;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static CreateOpaClusterPluginRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateOpaClusterPluginRequest self = new CreateOpaClusterPluginRequest();
@@ -25,6 +32,14 @@ public class CreateOpaClusterPluginRequest extends TeaModel {
     }
     public java.util.List<String> getClusterIds() {
         return this.clusterIds;
+    }
+
+    public CreateOpaClusterPluginRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

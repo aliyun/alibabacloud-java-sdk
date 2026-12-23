@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateInterceptionTargetRequest extends TeaModel {
     /**
-     * <p>The name of the application to which the network object belongs.</p>
+     * <p>Specifies the application name included in the network object.</p>
      * 
      * <strong>example:</strong>
      * <p>frontend</p>
@@ -32,13 +32,13 @@ public class CreateInterceptionTargetRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>An array that consists of the images of the network object.</p>
+     * <p>Specifies the list of images included in the network object.</p>
      */
     @NameInMap("ImageList")
     public java.util.List<String> imageList;
 
     /**
-     * <p>The namespace to which the network object belongs.</p>
+     * <p>Specifies the namespace included in the network object.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,13 +48,25 @@ public class CreateInterceptionTargetRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>An array that consists of the labels specified for the network object.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>Specifies the list of tags included in the network object.</p>
      */
     @NameInMap("TagList")
     public java.util.List<String> tagList;
 
     /**
-     * <p>The name of the object to be blocked.</p>
+     * <p>The name of the interception target.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,9 +76,9 @@ public class CreateInterceptionTargetRequest extends TeaModel {
     public String targetName;
 
     /**
-     * <p>The object type. Valid value:</p>
+     * <p>The object type. Valid values:</p>
      * <ul>
-     * <li><strong>IMAGE</strong></li>
+     * <li><strong>IMAGE</strong>: image</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -119,6 +131,14 @@ public class CreateInterceptionTargetRequest extends TeaModel {
     }
     public String getNamespace() {
         return this.namespace;
+    }
+
+    public CreateInterceptionTargetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateInterceptionTargetRequest setTagList(java.util.List<String> tagList) {

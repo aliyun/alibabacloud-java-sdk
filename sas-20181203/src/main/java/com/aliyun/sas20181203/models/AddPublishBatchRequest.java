@@ -38,6 +38,9 @@ public class AddPublishBatchRequest extends TeaModel {
     @NameInMap("OperationBase")
     public Integer operationBase;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>Specifies the target upgrade version.</p>
      * <p>This parameter is required.</p>
@@ -75,6 +78,14 @@ public class AddPublishBatchRequest extends TeaModel {
     }
     public Integer getOperationBase() {
         return this.operationBase;
+    }
+
+    public AddPublishBatchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddPublishBatchRequest setUpgradeVersion(String upgradeVersion) {

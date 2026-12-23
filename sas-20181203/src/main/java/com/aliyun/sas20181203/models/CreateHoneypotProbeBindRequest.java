@@ -50,6 +50,13 @@ public class CreateHoneypotProbeBindRequest extends TeaModel {
     public String probeId;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The list of listening IP addresses.</p>
      */
     @NameInMap("ServiceIpList")
@@ -90,6 +97,14 @@ public class CreateHoneypotProbeBindRequest extends TeaModel {
     }
     public String getProbeId() {
         return this.probeId;
+    }
+
+    public CreateHoneypotProbeBindRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateHoneypotProbeBindRequest setServiceIpList(java.util.List<String> serviceIpList) {

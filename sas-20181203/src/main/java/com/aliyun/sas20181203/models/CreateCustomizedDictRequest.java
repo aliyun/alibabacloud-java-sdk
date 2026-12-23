@@ -31,6 +31,13 @@ public class CreateCustomizedDictRequest extends TeaModel {
     public Boolean override;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
@@ -58,6 +65,14 @@ public class CreateCustomizedDictRequest extends TeaModel {
     }
     public Boolean getOverride() {
         return this.override;
+    }
+
+    public CreateCustomizedDictRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateCustomizedDictRequest setSourceIp(String sourceIp) {

@@ -35,6 +35,13 @@ public class CreateHybridProxyClusterRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static CreateHybridProxyClusterRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateHybridProxyClusterRequest self = new CreateHybridProxyClusterRequest();
         return TeaModel.build(map, self);
@@ -62,6 +69,14 @@ public class CreateHybridProxyClusterRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public CreateHybridProxyClusterRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

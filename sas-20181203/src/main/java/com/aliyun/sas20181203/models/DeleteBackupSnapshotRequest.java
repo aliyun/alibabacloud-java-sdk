@@ -16,6 +16,9 @@ public class DeleteBackupSnapshotRequest extends TeaModel {
     @NameInMap("BackupSnapshotList")
     public java.util.List<DeleteBackupSnapshotRequestBackupSnapshotList> backupSnapshotList;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>Specifies whether to retain the latest snapshot. Valid values:</p>
      * <ul>
@@ -48,6 +51,14 @@ public class DeleteBackupSnapshotRequest extends TeaModel {
     }
     public java.util.List<DeleteBackupSnapshotRequestBackupSnapshotList> getBackupSnapshotList() {
         return this.backupSnapshotList;
+    }
+
+    public DeleteBackupSnapshotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteBackupSnapshotRequest setRetainLatestSnapshot(Boolean retainLatestSnapshot) {

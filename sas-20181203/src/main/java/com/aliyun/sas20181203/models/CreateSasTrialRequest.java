@@ -52,6 +52,13 @@ public class CreateSasTrialRequest extends TeaModel {
     public CreateSasTrialRequestRequestForm requestForm;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The trial type. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Trial not allowed.</li>
@@ -127,6 +134,14 @@ public class CreateSasTrialRequest extends TeaModel {
     }
     public CreateSasTrialRequestRequestForm getRequestForm() {
         return this.requestForm;
+    }
+
+    public CreateSasTrialRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateSasTrialRequest setTryType(Integer tryType) {

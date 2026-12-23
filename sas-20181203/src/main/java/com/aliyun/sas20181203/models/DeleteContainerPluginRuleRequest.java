@@ -18,6 +18,13 @@ public class DeleteContainerPluginRuleRequest extends TeaModel {
     public String lang;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.</p>
      * <p>This parameter is required.</p>
      * 
@@ -38,6 +45,14 @@ public class DeleteContainerPluginRuleRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DeleteContainerPluginRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteContainerPluginRuleRequest setRuleId(Integer ruleId) {

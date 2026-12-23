@@ -7,8 +7,8 @@ public class CheckTrialFixCountResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the vulnerability can be fixed. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: Supported.</li>
+     * <li><strong>false</strong>: Not supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CheckTrialFixCountResponseBody extends TeaModel {
     public Boolean canFix;
 
     /**
-     * <p>The quota usage required for the current fix operation.</p>
+     * <p>The number of fix operations to be consumed by this fix.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -27,7 +27,7 @@ public class CheckTrialFixCountResponseBody extends TeaModel {
     public Integer expendCount;
 
     /**
-     * <p>The quota that remains after the current fix operation is complete.</p>
+     * <p>The number of remaining available fix operations after the current fix verification passes.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -36,7 +36,7 @@ public class CheckTrialFixCountResponseBody extends TeaModel {
     public Integer remainCount;
 
     /**
-     * <p>The number of the vulnerabilities that are fixed.</p>
+     * <p>The number of fixed vulnerabilities.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -45,7 +45,7 @@ public class CheckTrialFixCountResponseBody extends TeaModel {
     public Integer repairedCount;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>24A20733-10A0-4AF6-BE6B-E3322413BB68</p>
@@ -54,10 +54,10 @@ public class CheckTrialFixCountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether Security Center is in free trial. Valid values:</p>
+     * <p>Indicates whether the edition is a trial edition. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: Trial edition.</li>
+     * <li><strong>false</strong>: Non-trial edition.</li>
      * </ul>
      * 
      * <strong>example:</strong>

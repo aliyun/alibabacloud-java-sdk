@@ -30,6 +30,9 @@ public class DeleteHoneypotNodeRequest extends TeaModel {
     @NameInMap("NodeId")
     public String nodeId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteHoneypotNodeRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteHoneypotNodeRequest self = new DeleteHoneypotNodeRequest();
         return TeaModel.build(map, self);
@@ -49,6 +52,14 @@ public class DeleteHoneypotNodeRequest extends TeaModel {
     }
     public String getNodeId() {
         return this.nodeId;
+    }
+
+    public DeleteHoneypotNodeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

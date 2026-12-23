@@ -30,6 +30,13 @@ public class DeleteBaselineCheckWhiteRecordRequest extends TeaModel {
     public java.util.List<Long> recordIds;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The data source. Valid values:</p>
      * <ul>
      * <li><strong>default</strong>: server baseline</li>
@@ -69,6 +76,14 @@ public class DeleteBaselineCheckWhiteRecordRequest extends TeaModel {
     }
     public java.util.List<Long> getRecordIds() {
         return this.recordIds;
+    }
+
+    public DeleteBaselineCheckWhiteRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteBaselineCheckWhiteRecordRequest setSource(String source) {

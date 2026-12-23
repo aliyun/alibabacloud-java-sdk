@@ -63,6 +63,13 @@ public class CreateAgentlessScanTaskRequest extends TeaModel {
     public Boolean releaseAfterScan;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The region ID of the resource to be detected, such as cn-hangzhou.</p>
      * 
      * <strong>example:</strong>
@@ -166,6 +173,14 @@ public class CreateAgentlessScanTaskRequest extends TeaModel {
     }
     public Boolean getReleaseAfterScan() {
         return this.releaseAfterScan;
+    }
+
+    public CreateAgentlessScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateAgentlessScanTaskRequest setResourceRegionId(String resourceRegionId) {

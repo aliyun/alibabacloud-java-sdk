@@ -46,6 +46,13 @@ public class CreateAttackPathWhitelistRequest extends TeaModel {
     public String remark;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The whitelist name.</p>
      * <p>This parameter is required.</p>
      * 
@@ -104,6 +111,14 @@ public class CreateAttackPathWhitelistRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public CreateAttackPathWhitelistRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateAttackPathWhitelistRequest setWhitelistName(String whitelistName) {

@@ -72,6 +72,13 @@ public class CreateOssBucketScanTaskRequest extends TeaModel {
     public Long lastModifiedStartTime;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The detection mode. Valid values:</p>
      * <ul>
      * <li><p><strong>1</strong>: full file detection</p>
@@ -175,6 +182,14 @@ public class CreateOssBucketScanTaskRequest extends TeaModel {
     }
     public Long getLastModifiedStartTime() {
         return this.lastModifiedStartTime;
+    }
+
+    public CreateOssBucketScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateOssBucketScanTaskRequest setScanMode(Integer scanMode) {

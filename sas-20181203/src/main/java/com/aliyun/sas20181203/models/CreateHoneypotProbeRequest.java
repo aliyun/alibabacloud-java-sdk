@@ -103,6 +103,13 @@ public class CreateHoneypotProbeRequest extends TeaModel {
     public String proxyIp;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The UUID of the instance.</p>
      * <blockquote>
      * <p>This parameter is required when <strong>ProbeType</strong> is set to <strong>host_probe</strong>.</p>
@@ -201,6 +208,14 @@ public class CreateHoneypotProbeRequest extends TeaModel {
     }
     public String getProxyIp() {
         return this.proxyIp;
+    }
+
+    public CreateHoneypotProbeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateHoneypotProbeRequest setUuid(String uuid) {

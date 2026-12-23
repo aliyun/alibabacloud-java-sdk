@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateJenkinsImageRegistryRequest extends TeaModel {
     /**
-     * <p>The domain name of the image repository.</p>
+     * <p>The domain name of the repository.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -14,10 +14,10 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The additional parameters of the image repository. The value of this parameter contains the following fields:</p>
+     * <p>The additional parameters for the image repository. Parameters include:</p>
      * <ul>
-     * <li><strong>namespace</strong>: the namespace</li>
-     * <li><strong>authToken</strong>: the authorization token</li>
+     * <li><strong>namespace</strong>: The namespace.</li>
+     * <li><strong>authToken</strong>: The authorization token.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,8 +29,8 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     /**
      * <p>The network type. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Internet</li>
-     * <li><strong>2</strong>: Virtual Private Cloud (VPC)</li>
+     * <li><strong>1</strong>: Internet.</li>
+     * <li><strong>2</strong>: VPC.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>The number of days during which assets can be retained.</p>
+     * <p>The validity period of the asset in days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -58,10 +58,10 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public Integer persistenceDay;
 
     /**
-     * <p>The type of the protocol. Valid values:</p>
+     * <p>The protocol type. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: HTTP</li>
-     * <li><strong>2</strong>: HTTPS</li>
+     * <li><strong>1</strong>: HTTP.</li>
+     * <li><strong>2</strong>: HTTPS.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +71,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public Integer protocolType;
 
     /**
-     * <p>The region ID of the image repository.</p>
+     * <p>The region ID of the repository.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -80,7 +80,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The IP address of the image repository.</p>
+     * <p>The IP address of the repository.</p>
      * 
      * <strong>example:</strong>
      * <p>114.55.XXX.XXX</p>
@@ -100,7 +100,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     /**
      * <p>The type of the image repository. Valid values:</p>
      * <ul>
-     * <li><strong>CI/CD</strong>: Jenkins</li>
+     * <li><strong>CI/CD</strong>: Jenkins environment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,11 +110,11 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String registryType;
 
     /**
-     * <p>The version of the image repository. Default value: -. Valid values:</p>
+     * <p>The version of the image repository. Default value: <strong>-</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>-</strong>: the default version</li>
-     * <li><strong>V1</strong>: V1.0</li>
-     * <li><strong>V2</strong>: V2.0</li>
+     * <li><strong>-</strong>: Default.</li>
+     * <li><strong>V1</strong>: Version 1.0.</li>
+     * <li><strong>V2</strong>: Version 2.0.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -124,7 +124,14 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String registryVersion;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The IP address of the request source.</p>
      * 
      * <strong>example:</strong>
      * <p>41.121.XXX.XXX</p>
@@ -133,7 +140,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The number of images that can be scanned per hour.</p>
+     * <p>The number of images scanned per hour.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -151,7 +158,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String userName;
 
     /**
-     * <p>The ID of the VPC.</p>
+     * <p>The instance ID of the VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-2ze4aoqgeu51ydfb8****</p>
@@ -160,7 +167,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The whitelist of IP addresses.</p>
+     * <p>The IP address whitelist.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XXX.XXX</p>
@@ -259,6 +266,14 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     }
     public String getRegistryVersion() {
         return this.registryVersion;
+    }
+
+    public CreateJenkinsImageRegistryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateJenkinsImageRegistryRequest setSourceIp(String sourceIp) {

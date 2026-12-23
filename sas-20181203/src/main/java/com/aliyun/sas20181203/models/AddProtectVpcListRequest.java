@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class AddProtectVpcListRequest extends TeaModel {
     /**
-     * <p>Collection of new VPC instance IDs.</p>
+     * <p>The list of VPC-connected instance IDs to add.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> interface to obtain this parameter.</p>
+     * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class AddProtectVpcListRequest extends TeaModel {
     public String addVpcInstanceIdList;
 
     /**
-     * <p>Collection of VPC instance IDs to be deleted.</p>
+     * <p>The list of VPC-connected instance IDs to delete.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> interface to obtain this parameter.</p>
+     * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,6 +27,18 @@ public class AddProtectVpcListRequest extends TeaModel {
      */
     @NameInMap("DelVpcInstanceIdList")
     public String delVpcInstanceIdList;
+
+    /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static AddProtectVpcListRequest build(java.util.Map<String, ?> map) throws Exception {
         AddProtectVpcListRequest self = new AddProtectVpcListRequest();
@@ -47,6 +59,14 @@ public class AddProtectVpcListRequest extends TeaModel {
     }
     public String getDelVpcInstanceIdList() {
         return this.delVpcInstanceIdList;
+    }
+
+    public AddProtectVpcListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

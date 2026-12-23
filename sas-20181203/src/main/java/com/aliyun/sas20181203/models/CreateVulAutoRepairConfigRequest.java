@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateVulAutoRepairConfigRequest extends TeaModel {
     /**
-     * <p>The reason for adding the vulnerabilities that can be automatically fixed.</p>
+     * <p>The reason for adding the auto-fixable vulnerability.</p>
      * 
      * <strong>example:</strong>
      * <p>TestAutoRepair</p>
@@ -14,10 +14,22 @@ public class CreateVulAutoRepairConfigRequest extends TeaModel {
     public String reason;
 
     /**
-     * <p>The type of the vulnerability. Valid values:</p>
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The vulnerability type. Valid values:</p>
      * <ul>
-     * <li><strong>cve</strong>: Linux software vulnerability.</li>
-     * <li><strong>sys</strong>: Windows system vulnerability.</li>
+     * <li><strong>cve</strong>: Linux software vulnerability</li>
+     * <li><strong>sys</strong>: Windows system vulnerability</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -45,6 +57,14 @@ public class CreateVulAutoRepairConfigRequest extends TeaModel {
     }
     public String getReason() {
         return this.reason;
+    }
+
+    public CreateVulAutoRepairConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateVulAutoRepairConfigRequest setType(String type) {

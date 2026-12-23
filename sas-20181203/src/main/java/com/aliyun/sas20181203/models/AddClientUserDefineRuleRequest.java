@@ -170,6 +170,13 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public String registryKey;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:</p>
      * <ul>
      * <li><strong>add</strong>: Added by default.</li>
@@ -344,6 +351,14 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     }
     public String getRegistryKey() {
         return this.registryKey;
+    }
+
+    public AddClientUserDefineRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public AddClientUserDefineRuleRequest setTargetDefault(String targetDefault) {

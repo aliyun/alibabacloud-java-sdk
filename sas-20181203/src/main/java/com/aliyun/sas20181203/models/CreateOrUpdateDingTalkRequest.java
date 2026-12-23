@@ -75,6 +75,9 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     @NameInMap("IntervalTime")
     public Long intervalTime;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The name of the chatbot.</p>
      * <blockquote>
@@ -141,6 +144,14 @@ public class CreateOrUpdateDingTalkRequest extends TeaModel {
     }
     public Long getIntervalTime() {
         return this.intervalTime;
+    }
+
+    public CreateOrUpdateDingTalkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateOrUpdateDingTalkRequest setRuleActionName(String ruleActionName) {

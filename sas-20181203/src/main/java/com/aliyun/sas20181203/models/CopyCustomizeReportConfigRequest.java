@@ -31,6 +31,13 @@ public class CopyCustomizeReportConfigRequest extends TeaModel {
     public Long reportId;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source IP address of the request.</p>
      * 
      * <strong>example:</strong>
@@ -58,6 +65,14 @@ public class CopyCustomizeReportConfigRequest extends TeaModel {
     }
     public Long getReportId() {
         return this.reportId;
+    }
+
+    public CopyCustomizeReportConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CopyCustomizeReportConfigRequest setSourceIp(String sourceIp) {

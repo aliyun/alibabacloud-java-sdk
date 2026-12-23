@@ -140,7 +140,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a baseline whitelist record.</p>
+     * <p>Adds a baseline whitelist record.</p>
      * 
      * @param request AddBaselineCheckWhiteRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -159,6 +159,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.reason)) {
             query.put("Reason", request.reason);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.source)) {
@@ -188,7 +192,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a baseline whitelist record.</p>
+     * <p>Adds a baseline whitelist record.</p>
      * 
      * @param request AddBaselineCheckWhiteRecordRequest
      * @return AddBaselineCheckWhiteRecordResponse
@@ -445,6 +449,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegistryKey", request.registryKey);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.targetDefault)) {
             query.put("TargetDefault", request.targetDefault);
         }
@@ -597,6 +605,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AuthInfo", request.authInfo);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.vendor)) {
             query.put("Vendor", request.vendor);
         }
@@ -632,7 +644,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a non-image process defense rule.</p>
+     * <p>Creates a non-image program defense rule.</p>
      * 
      * @param tmpReq AddContainerDefenseRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -649,6 +661,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
@@ -698,7 +714,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a non-image process defense rule.</p>
+     * <p>Creates a non-image program defense rule.</p>
      * 
      * @param request AddContainerDefenseRuleRequest
      * @return AddContainerDefenseRuleResponse
@@ -710,7 +726,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a defense rule against container escapes.</p>
+     * <p>Creates a container escape prevention rule.</p>
      * 
      * @param request AddContainerPluginRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -725,6 +741,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.mode)) {
             query.put("Mode", request.mode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
@@ -766,7 +786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a defense rule against container escapes.</p>
+     * <p>Creates a container escape prevention rule.</p>
      * 
      * @param request AddContainerPluginRuleRequest
      * @return AddContainerPluginRuleResponse
@@ -797,6 +817,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.noneUuids)) {
             query.put("NoneUuids", request.noneUuids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -864,6 +888,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.periodUnit)) {
             query.put("PeriodUnit", request.periodUnit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.uuids)) {
@@ -941,6 +969,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("OperationCode", request.operationCode);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.scenarios)) {
             query.put("Scenarios", request.scenarios);
         }
@@ -980,7 +1012,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds image vulnerabilities to the whitelist.</p>
+     * <p>Adds image vulnerabilities to a whitelist.</p>
      * 
      * @param request AddImageVulWhiteListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -995,6 +1027,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.reason)) {
             query.put("Reason", request.reason);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.source)) {
@@ -1032,7 +1068,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds image vulnerabilities to the whitelist.</p>
+     * <p>Adds image vulnerabilities to a whitelist.</p>
      * 
      * @param request AddImageVulWhiteListRequest
      * @return AddImageVulWhiteListResponse
@@ -1044,7 +1080,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a command that is used to install the Security Center agent.</p>
+     * <p>Generates the installation command for the agent.</p>
      * 
      * @param request AddInstallCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1077,6 +1113,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProxyCluster", request.proxyCluster);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.vendorName)) {
             query.put("VendorName", request.vendorName);
         }
@@ -1100,7 +1140,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a command that is used to install the Security Center agent.</p>
+     * <p>Generates the installation command for the agent.</p>
      * 
      * @param request AddInstallCodeRequest
      * @return AddInstallCodeResponse
@@ -1260,6 +1300,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegistryVersion", request.registryVersion);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.transPerHour)) {
             query.put("TransPerHour", request.transPerHour);
         }
@@ -1306,7 +1350,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Add or update the whitelist for VPC purchases</p>
+     * <p>Adds or updates the VPC purchase whitelist.</p>
      * 
      * @param request AddProtectVpcListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1321,6 +1365,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.delVpcInstanceIdList)) {
             query.put("DelVpcInstanceIdList", request.delVpcInstanceIdList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1342,7 +1390,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Add or update the whitelist for VPC purchases</p>
+     * <p>Adds or updates the VPC purchase whitelist.</p>
      * 
      * @param request AddProtectVpcListRequest
      * @return AddProtectVpcListResponse
@@ -1376,6 +1424,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.operationBase)) {
             query.put("OperationBase", request.operationBase);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.upgradeVersion)) {
@@ -1416,10 +1468,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</p>
+     * <p>Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a rule for container tamper-proofing.</p>
+     * <p>Adds a container file defense rule.</p>
      * 
      * @param request AddSasContainerWebDefenseRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1430,6 +1482,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.pathConfDTOList)) {
             query.put("PathConfDTOList", request.pathConfDTOList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
@@ -1455,10 +1511,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</p>
+     * <p>Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a rule for container tamper-proofing.</p>
+     * <p>Adds a container file defense rule.</p>
      * 
      * @param request AddSasContainerWebDefenseRuleRequest
      * @return AddSasContainerWebDefenseRuleResponse
@@ -1470,7 +1526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a trial for the value-added modules of Security Center, including vulnerability remediation and threat analysis and response.</p>
+     * <p>Activates a trial for the value-added features of Security Center, including vulnerability fixing and threat analysis and response.</p>
      * 
      * @param request AddSasModuleTrialRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1485,6 +1541,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.moduleCode)) {
             query.put("ModuleCode", request.moduleCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1506,7 +1566,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a trial for the value-added modules of Security Center, including vulnerability remediation and threat analysis and response.</p>
+     * <p>Activates a trial for the value-added features of Security Center, including vulnerability fixing and threat analysis and response.</p>
      * 
      * @param request AddSasModuleTrialRequest
      * @return AddSasModuleTrialResponse
@@ -1653,6 +1713,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProcessList", request.processList);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.uuidList)) {
             query.put("UuidList", request.uuidList);
         }
@@ -1697,6 +1761,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public AddVpcHoneyPotResponse addVpcHoneyPotWithOptions(AddVpcHoneyPotRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.vpcId)) {
             query.put("VpcId", request.vpcId);
         }
@@ -1805,6 +1873,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ImageMaliciousFileList", request.imageMaliciousFileList);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -1849,6 +1921,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ConfigIdList", request.configIdList);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -1880,7 +1956,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or disables multiple features in proactive defense at a time.</p>
+     * <p>Modifies the status of defense switches in batches.</p>
      * 
      * @param request BatchOperateCommonOverallConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1891,6 +1967,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.config)) {
             query.put("Config", request.config);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.typeList)) {
@@ -1916,7 +1996,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or disables multiple features in proactive defense at a time.</p>
+     * <p>Modifies the status of defense switches in batches.</p>
      * 
      * @param request BatchOperateCommonOverallConfigRequest
      * @return BatchOperateCommonOverallConfigResponse
@@ -1939,6 +2019,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.configList)) {
             query.put("ConfigList", request.configList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -2116,7 +2200,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancels the main task.</p>
+     * <p>Cancels the execution of a main task.</p>
      * 
      * @param request CancelOnceTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2125,6 +2209,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CancelOnceTaskResponse cancelOnceTaskWithOptions(CancelOnceTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
             query.put("TaskId", request.taskId);
         }
@@ -2148,7 +2236,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancels the main task.</p>
+     * <p>Cancels the execution of a main task.</p>
      * 
      * @param request CancelOnceTaskRequest
      * @return CancelOnceTaskResponse
@@ -2540,7 +2628,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the language settings of log analysis. The modification on the language settings takes effect within 12 hours and affects only the language of the descriptions for security events in security logs.</p>
+     * <p>Modifies the language settings for log analysis. Log language updates may be delayed by up to 12 hours and only affect the description language of security events in security logs.</p>
      * 
      * @param request ChangeUserLangRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2549,6 +2637,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ChangeUserLangResponse changeUserLangWithOptions(ChangeUserLangRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.userLang)) {
             query.put("UserLang", request.userLang);
         }
@@ -2572,7 +2664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the language settings of log analysis. The modification on the language settings takes effect within 12 hours and affects only the language of the descriptions for security events in security logs.</p>
+     * <p>Modifies the language settings for log analysis. Log language updates may be delayed by up to 12 hours and only affect the description language of security events in security logs.</p>
      * 
      * @param request ChangeUserLangRequest
      * @return ChangeUserLangResponse
@@ -2593,6 +2685,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CheckSecurityEventIdResponse checkSecurityEventIdWithOptions(CheckSecurityEventIdRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.securityEventIds)) {
             query.put("SecurityEventIds", request.securityEventIds);
         }
@@ -2676,10 +2772,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.</p>
+     * <p>Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether the remaining quota of the vulnerability fixing feature is sufficient for a free trial user of Security Center and queries the quota usage required for the current fix operation.</p>
+     * <p>Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.</p>
      * 
      * @param request CheckTrialFixCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2690,6 +2786,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.info)) {
             query.put("Info", request.info);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.type)) {
@@ -2723,10 +2823,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.</p>
+     * <p>Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether the remaining quota of the vulnerability fixing feature is sufficient for a free trial user of Security Center and queries the quota usage required for the current fix operation.</p>
+     * <p>Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.</p>
      * 
      * @param request CheckTrialFixCountRequest
      * @return CheckTrialFixCountResponse
@@ -2738,7 +2838,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether Elastic Compute Service (ECS) instances exist.</p>
+     * <p>Checks whether the user has Elastic Compute Service (ECS) assets.</p>
      * 
      * @param request CheckUserHasEcsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2749,6 +2849,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
             query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -2770,7 +2874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether Elastic Compute Service (ECS) instances exist.</p>
+     * <p>Checks whether the user has Elastic Compute Service (ECS) assets.</p>
      * 
      * @param request CheckUserHasEcsRequest
      * @return CheckUserHasEcsResponse
@@ -2801,6 +2905,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.operationRange)) {
             query.put("OperationRange", request.operationRange);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -2849,6 +2957,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.reportId)) {
             query.put("ReportId", request.reportId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
@@ -2919,6 +3031,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ReleaseAfterScan", request.releaseAfterScan);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.resourceRegionId)) {
             query.put("ResourceRegionId", request.resourceRegionId);
         }
@@ -2970,7 +3086,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a defense rule against brute-force attacks.</p>
+     * <p>Creates a protection rule against brute-force attacks.</p>
      * 
      * @param tmpReq CreateAntiBruteForceRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3003,6 +3119,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.protocolTypeShrink)) {
             query.put("ProtocolType", request.protocolTypeShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
@@ -3040,7 +3160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a defense rule against brute-force attacks.</p>
+     * <p>Creates a protection rule against brute-force attacks.</p>
      * 
      * @param request CreateAntiBruteForceRuleRequest
      * @return CreateAntiBruteForceRuleResponse
@@ -3133,6 +3253,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ConfigType", request.configType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -3187,6 +3311,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
             query.put("Remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.whitelistName)) {
@@ -3255,6 +3383,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
             query.put("Remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
@@ -3327,6 +3459,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("PolicyVersion", request.policyVersion);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.selectType)) {
             query.put("SelectType", request.selectType);
         }
@@ -3381,6 +3517,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.md5List)) {
             query.put("Md5List", request.md5List);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.type)) {
@@ -3441,6 +3581,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
             query.put("Remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
@@ -3801,6 +3945,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Lang", request.lang);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -3856,6 +4004,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Lang", request.lang);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -3909,6 +4061,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.expireTime)) {
             query.put("ExpireTime", request.expireTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
@@ -3968,6 +4124,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.override)) {
             query.put("Override", request.override);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
@@ -4293,6 +4453,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("OssKey", request.ossKey);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
             query.put("SourceIp", request.sourceIp);
         }
@@ -4495,6 +4659,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("HashKeyList", request.hashKeyList);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.type)) {
             query.put("Type", request.type);
         }
@@ -4577,6 +4745,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProcPaths", request.procPaths);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
             query.put("RuleAction", request.ruleAction);
         }
@@ -4657,6 +4829,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.procPaths)) {
             query.put("ProcPaths", request.procPaths);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
@@ -4754,9 +4930,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation to create a honeypot instance, complete the following steps:</p>
+     * <p>Before you call this operation to create a honeypot instance, complete the following prerequisites:</p>
      * <ol>
-     * <li>If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.</li>
+     * <li>If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.</li>
      * <li>Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.</li>
      * <li>Use the obtained NodeId to call this operation (CreateHoneypot) to create a honeypot instance.</li>
      * </ol>
@@ -4791,6 +4967,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("NodeId", request.nodeId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -4810,9 +4990,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation to create a honeypot instance, complete the following steps:</p>
+     * <p>Before you call this operation to create a honeypot instance, complete the following prerequisites:</p>
      * <ol>
-     * <li>If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.</li>
+     * <li>If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.</li>
      * <li>Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.</li>
      * <li>Use the obtained NodeId to call this operation (CreateHoneypot) to create a honeypot instance.</li>
      * </ol>
@@ -4852,6 +5032,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nodeName)) {
             query.put("NodeName", request.nodeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.securityGroupProbeIpList)) {
@@ -4919,6 +5103,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.presetName)) {
             query.put("PresetName", request.presetName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -4997,6 +5185,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProxyIp", request.proxyIp);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
             query.put("Uuid", request.uuid);
         }
@@ -5064,6 +5256,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProbeId", request.probeId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.serviceIpList)) {
             query.put("ServiceIpList", request.serviceIpList);
         }
@@ -5121,6 +5317,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
             query.put("Remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -5193,6 +5393,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("OrderIndex", request.orderIndex);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
             query.put("RuleName", request.ruleName);
         }
@@ -5240,7 +5444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a defense object.</p>
+     * <p>Creates an interception target object.</p>
      * 
      * @param request CreateInterceptionTargetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5267,6 +5471,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.namespace)) {
             query.put("Namespace", request.namespace);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.tagList)) {
@@ -5300,7 +5508,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a defense object.</p>
+     * <p>Creates an interception target object.</p>
      * 
      * @param request CreateInterceptionTargetRequest
      * @return CreateInterceptionTargetResponse
@@ -5312,7 +5520,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a Jenkins image repository.</p>
+     * <p>Creates a Jenkins image repository and token.</p>
      * 
      * @param request CreateJenkinsImageRegistryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5321,6 +5529,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateJenkinsImageRegistryResponse createJenkinsImageRegistryWithOptions(CreateJenkinsImageRegistryRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
             query.put("SourceIp", request.sourceIp);
         }
@@ -5406,7 +5618,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a Jenkins image repository.</p>
+     * <p>Creates a Jenkins image repository and token.</p>
      * 
      * @param request CreateJenkinsImageRegistryRequest
      * @return CreateJenkinsImageRegistryResponse
@@ -5429,6 +5641,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.jenkinsEnv)) {
             query.put("JenkinsEnv", request.jenkinsEnv);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
@@ -5508,7 +5724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Get alert whitelist configuration details</p>
+     * <p>Creates a whitelist rule for sensitive file alerts detected by agentless detection.</p>
      * 
      * @param request CreateMaliciousFileWhitelistConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5535,6 +5751,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.remark)) {
             query.put("Remark", request.remark);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.source)) {
@@ -5568,7 +5788,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Get alert whitelist configuration details</p>
+     * <p>Creates a whitelist rule for sensitive file alerts detected by agentless detection.</p>
      * 
      * @param request CreateMaliciousFileWhitelistConfigRequest
      * @return CreateMaliciousFileWhitelistConfigResponse
@@ -5580,7 +5800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds remarks to alert events for agentless detection.</p>
+     * <p>Creates a note for an agentless detection alert.</p>
      * 
      * @param request CreateMaliciousNoteRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5595,6 +5815,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.note)) {
             query.put("Note", request.note);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -5616,7 +5840,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds remarks to alert events for agentless detection.</p>
+     * <p>Creates a note for an agentless detection alert.</p>
      * 
      * @param request CreateMaliciousNoteRequest
      * @return CreateMaliciousNoteResponse
@@ -5628,10 +5852,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.</p>
+     * <p>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+     * Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a list of members of the account monitored by Security Center type by using the multi-account management feature.</p>
+     * <p>Creates the list of monitored accounts in Security Center for the multi-account management feature.</p>
      * 
      * @param request CreateMonitorAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5642,6 +5867,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.accountIds)) {
             query.put("AccountIds", request.accountIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -5663,10 +5892,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.</p>
+     * <p>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+     * Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a list of members of the account monitored by Security Center type by using the multi-account management feature.</p>
+     * <p>Creates the list of monitored accounts in Security Center for the multi-account management feature.</p>
      * 
      * @param request CreateMonitorAccountRequest
      * @return CreateMonitorAccountResponse
@@ -5678,7 +5908,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Installs the components that are required by at-risk image blocking. The components are policy-template-controller, gatekeeper, and logtail-ds.</p>
+     * <p>Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.</p>
      * 
      * @param request CreateOpaClusterPluginRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5689,6 +5919,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clusterIds)) {
             query.put("ClusterIds", request.clusterIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -5710,7 +5944,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Installs the components that are required by at-risk image blocking. The components are policy-template-controller, gatekeeper, and logtail-ds.</p>
+     * <p>Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.</p>
      * 
      * @param request CreateOpaClusterPluginRequest
      * @return CreateOpaClusterPluginResponse
@@ -5773,6 +6007,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegistryScope", request.registryScopeShrink);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
             query.put("RuleAction", request.ruleAction);
         }
@@ -5832,10 +6070,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.</p>
+     * <p>A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the mapping between an asset and an asset group. For example, you can call this operation to modify the server group to which the asset belongs or the asset list of the asset group.</p>
+     * <p>Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.</p>
      * 
      * @param request CreateOrUpdateAssetGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5850,6 +6088,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.groupName)) {
             query.put("GroupName", request.groupName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.uuids)) {
@@ -5875,10 +6117,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.</p>
+     * <p>A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the mapping between an asset and an asset group. For example, you can call this operation to modify the server group to which the asset belongs or the asset list of the asset group.</p>
+     * <p>Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.</p>
      * 
      * @param request CreateOrUpdateAssetGroupRequest
      * @return CreateOrUpdateAssetGroupResponse
@@ -5905,6 +6147,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.expression)) {
             query.put("Expression", request.expression);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleDesc)) {
@@ -5985,6 +6231,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.intervalTime)) {
             query.put("IntervalTime", request.intervalTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleActionName)) {
@@ -6079,6 +6329,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.lastModifiedStartTime)) {
             query.put("LastModifiedStartTime", request.lastModifiedStartTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.scanMode)) {
@@ -6202,6 +6456,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RealTimeIncr", request.realTimeIncr);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.scanDayList)) {
             query.put("ScanDayList", request.scanDayList);
         }
@@ -6264,6 +6522,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("FolderIds", request.folderIds);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -6298,10 +6560,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</p>
+     * <p>Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a restoration task.</p>
+     * <p>Creates an anti-ransomware restoration task.</p>
      * 
      * @param request CreateRestoreJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6312,6 +6574,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.includes)) {
             query.put("Includes", request.includes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.snapshotHash)) {
@@ -6361,10 +6627,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</p>
+     * <p>Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a restoration task.</p>
+     * <p>Creates an anti-ransomware restoration task.</p>
      * 
      * @param request CreateRestoreJobRequest
      * @return CreateRestoreJobResponse
@@ -6400,6 +6666,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
             query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
@@ -6824,6 +7094,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("PolicyName", request.policyName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.retention)) {
             query.put("Retention", request.retention);
         }
@@ -6907,6 +7181,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ResetTime", request.resetTime);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.restoreInfo)) {
             query.put("RestoreInfo", request.restoreInfo);
         }
@@ -6969,6 +7247,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.studyMode)) {
@@ -7168,6 +7450,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Param", request.param);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.scanPath)) {
             query.put("ScanPath", request.scanPath);
         }
@@ -7211,7 +7497,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a batch list of vulnerabilities that can be automatically fixed. After creation, the list is used for vulnerability selection in vulnerability fix tasks in the task center.</p>
+     * <p>Creates a batch list of vulnerabilities that can be automatically fixed. The created list can be used to select vulnerabilities for fix tasks in the task center.</p>
      * 
      * @param request CreateVulAutoRepairConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7222,6 +7508,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.reason)) {
             query.put("Reason", request.reason);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.type)) {
@@ -7251,7 +7541,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a batch list of vulnerabilities that can be automatically fixed. After creation, the list is used for vulnerability selection in vulnerability fix tasks in the task center.</p>
+     * <p>Creates a batch list of vulnerabilities that can be automatically fixed. The created list can be used to select vulnerabilities for fix tasks in the task center.</p>
      * 
      * @param request CreateVulAutoRepairConfigRequest
      * @return CreateVulAutoRepairConfigResponse
@@ -7274,6 +7564,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.ids)) {
             query.put("Ids", request.ids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -7320,6 +7614,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AttackPathSensitiveAssetConfigId", request.attackPathSensitiveAssetConfigId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -7364,6 +7662,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AttackPathWhitelistId", request.attackPathWhitelistId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -7406,6 +7708,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
@@ -7456,6 +7762,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteAutoTagRulesResponse deleteAutoTagRulesWithOptions(DeleteAutoTagRulesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleIdList)) {
             query.put("RuleIdList", request.ruleIdList);
         }
@@ -7491,7 +7801,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes ransomware mitigation policies.</p>
+     * <p>Deletes an anti-ransomware protection policy.</p>
      * 
      * @param request DeleteBackupPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7506,6 +7816,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.policyVersion)) {
             query.put("PolicyVersion", request.policyVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -7527,7 +7841,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes ransomware mitigation policies.</p>
+     * <p>Deletes an anti-ransomware protection policy.</p>
      * 
      * @param request DeleteBackupPolicyRequest
      * @return DeleteBackupPolicyResponse
@@ -7539,7 +7853,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a server from a specified anti-ransomware policy.</p>
+     * <p>Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.</p>
      * 
      * @param request DeleteBackupPolicyMachineRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7554,6 +7868,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.policyVersion)) {
             query.put("PolicyVersion", request.policyVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
@@ -7583,7 +7901,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a server from a specified anti-ransomware policy.</p>
+     * <p>Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.</p>
      * 
      * @param request DeleteBackupPolicyMachineRequest
      * @return DeleteBackupPolicyMachineResponse
@@ -7610,6 +7928,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.backupSnapshotList)) {
             query.put("BackupSnapshotList", request.backupSnapshotList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.retainLatestSnapshot)) {
@@ -7668,6 +7990,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RecordIds", request.recordIds);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.source)) {
             query.put("Source", request.source);
         }
@@ -7714,6 +8040,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
@@ -7909,7 +8239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes specified custom defense rules.</p>
+     * <p>Deletes the specified user-defined rules.</p>
      * 
      * @param request DeleteClientUserDefineRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7920,6 +8250,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.idList)) {
             query.put("IdList", request.idList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -7941,7 +8275,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes specified custom defense rules.</p>
+     * <p>Deletes the specified user-defined rules.</p>
      * 
      * @param request DeleteClientUserDefineRuleRequest
      * @return DeleteClientUserDefineRuleResponse
@@ -7953,7 +8287,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete multi-cloud asset synchronization configuration.</p>
+     * <p>Deletes the multi-cloud asset synchronization configuration.</p>
      * 
      * @param request DeleteCloudVendorAccountAKRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7968,6 +8302,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.authModules)) {
             query.put("AuthModules", request.authModules);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -7989,7 +8327,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete multi-cloud asset synchronization configuration.</p>
+     * <p>Deletes the multi-cloud asset synchronization configuration.</p>
      * 
      * @param request DeleteCloudVendorAccountAKRequest
      * @return DeleteCloudVendorAccountAKResponse
@@ -8001,7 +8339,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a rule for non-image program defense.</p>
+     * <p>Deletes defense rules for non-image programs.</p>
      * 
      * @param request DeleteContainerDefenseRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8010,6 +8348,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteContainerDefenseRuleResponse deleteContainerDefenseRuleWithOptions(DeleteContainerDefenseRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleIds)) {
             query.put("RuleIds", request.ruleIds);
         }
@@ -8033,7 +8375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a rule for non-image program defense.</p>
+     * <p>Deletes defense rules for non-image programs.</p>
      * 
      * @param request DeleteContainerDefenseRuleRequest
      * @return DeleteContainerDefenseRuleResponse
@@ -8056,6 +8398,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
             query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleId)) {
@@ -8106,6 +8452,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Id", request.id);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerId)) {
             query.put("ResourceOwnerId", request.resourceOwnerId);
         }
@@ -8154,6 +8504,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ReportId", request.reportId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -8194,6 +8548,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteCustomizedDictResponse deleteCustomizedDictWithOptions(DeleteCustomizedDictRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
             query.put("SourceIp", request.sourceIp);
         }
@@ -8273,7 +8631,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DingTalk chatbot on the DingTalk Chatbot tab of the Notification Settings page.</p>
+     * <p>Deletes a DingTalk chatbot notification in Security Center.</p>
      * 
      * @param request DeleteDingTalkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8284,6 +8642,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.ids)) {
             query.put("Ids", request.ids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -8305,7 +8667,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DingTalk chatbot on the DingTalk Chatbot tab of the Notification Settings page.</p>
+     * <p>Deletes a DingTalk chatbot notification in Security Center.</p>
      * 
      * @param request DeleteDingTalkRequest
      * @return DeleteDingTalkResponse
@@ -8390,6 +8752,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Platform", request.platform);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
             query.put("RuleAction", request.ruleAction);
         }
@@ -8433,7 +8799,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes core file protection rules.</p>
+     * <p>Deletes the rules for the core file protection feature.</p>
      * 
      * @param request DeleteFileProtectRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8444,6 +8810,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.id)) {
             query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -8465,7 +8835,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes core file protection rules.</p>
+     * <p>Deletes the rules for the core file protection feature.</p>
      * 
      * @param request DeleteFileProtectRuleRequest
      * @return DeleteFileProtectRuleResponse
@@ -8491,6 +8861,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.groupId)) {
             query.put("GroupId", request.groupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
@@ -8548,6 +8922,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Lang", request.lang);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -8594,6 +8972,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
             query.put("NodeId", request.nodeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -8644,6 +9026,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Lang", request.lang);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -8690,6 +9076,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.probeId)) {
             query.put("ProbeId", request.probeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -8744,6 +9134,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProbeId", request.probeId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -8788,6 +9182,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ClusterName", request.clusterName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.uuid)) {
             query.put("Uuid", request.uuid);
         }
@@ -8823,7 +9221,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a proxy cluster by cluster name.</p>
+     * <p>Deletes a proxy cluster by name.</p>
      * 
      * @param request DeleteHybridProxyClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8834,6 +9232,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clusterName)) {
             query.put("ClusterName", request.clusterName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -8855,7 +9257,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a proxy cluster by cluster name.</p>
+     * <p>Deletes a proxy cluster by name.</p>
      * 
      * @param request DeleteHybridProxyClusterRequest
      * @return DeleteHybridProxyClusterResponse
@@ -28082,7 +28484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics of vulnerabilities in Security Center.</p>
+     * <p>Queries the statistics of the vulnerability library in Security Center.</p>
      * 
      * @param request DescribeVulMetaCountStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28114,7 +28516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the statistics of vulnerabilities in Security Center.</p>
+     * <p>Queries the statistics of the vulnerability library in Security Center.</p>
      * 
      * @param request DescribeVulMetaCountStatisticsRequest
      * @return DescribeVulMetaCountStatisticsResponse
@@ -36176,7 +36578,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the baselines that are supported by at-risk image blocking.</p>
+     * <p>Queries the baselines supported for detection by the risky image blocking feature.</p>
      * 
      * @param request GetOpaClusterBaseLineListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -36208,7 +36610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the baselines that are supported by at-risk image blocking.</p>
+     * <p>Queries the baselines supported for detection by the risky image blocking feature.</p>
      * 
      * @param request GetOpaClusterBaseLineListRequest
      * @return GetOpaClusterBaseLineListResponse
@@ -39703,7 +40105,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configurations for cleaning offline hosts whose provider cannot be identified.</p>
+     * <p>Queries the cleanup configurations for external hosts.</p>
      * 
      * @param request ListAssetCleanConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -39735,7 +40137,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configurations for cleaning offline hosts whose provider cannot be identified.</p>
+     * <p>Queries the cleanup configurations for external hosts.</p>
      * 
      * @param request ListAssetCleanConfigRequest
      * @return ListAssetCleanConfigResponse
@@ -39903,7 +40305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the required asset.</p>
+     * <p>Queries the selected assets.</p>
      * 
      * @param request ListAssetSelectionTargetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -39947,7 +40349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the required asset.</p>
+     * <p>Queries the selected assets.</p>
      * 
      * @param request ListAssetSelectionTargetRequest
      * @return ListAssetSelectionTargetResponse
@@ -41511,7 +41913,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the supported types of custom defense rules.</p>
+     * <p>Queries the supported custom rule types.</p>
      * 
      * @param request ListClientUserDefineRuleTypesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -41543,7 +41945,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the supported types of custom defense rules.</p>
+     * <p>Queries the supported custom rule types.</p>
      * 
      * @param request ListClientUserDefineRuleTypesRequest
      * @return ListClientUserDefineRuleTypesResponse

@@ -77,6 +77,13 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     public CreateOpaStrategyNewRequestRegistryScope registryScope;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The action to perform when the policy is matched. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Alert.</li>
@@ -212,6 +219,14 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     }
     public CreateOpaStrategyNewRequestRegistryScope getRegistryScope() {
         return this.registryScope;
+    }
+
+    public CreateOpaStrategyNewRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateOpaStrategyNewRequest setRuleAction(Integer ruleAction) {

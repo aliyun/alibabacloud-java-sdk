@@ -5,10 +5,17 @@ import com.aliyun.tea.*;
 
 public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
     /**
-     * <p>The paths that you want to protect.</p>
+     * <p>The list of defense paths for the rule.</p>
      */
     @NameInMap("PathConfDTOList")
     public java.util.List<AddSasContainerWebDefenseRuleRequestPathConfDTOList> pathConfDTOList;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The name of the rule.</p>
@@ -32,6 +39,14 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         return this.pathConfDTOList;
     }
 
+    public AddSasContainerWebDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public AddSasContainerWebDefenseRuleRequest setRuleName(String ruleName) {
         this.ruleName = ruleName;
         return this;
@@ -51,10 +66,10 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String backupPath;
 
         /**
-         * <p>The prevention mode. Valid values:</p>
+         * <p>The action to perform. Valid values:</p>
          * <ul>
-         * <li><strong>block</strong></li>
-         * <li><strong>audit</strong></li>
+         * <li><strong>block</strong>: Block.</li>
+         * <li><strong>audit</strong>: Alert.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -64,7 +79,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String defenseMode;
 
         /**
-         * <p>The path that you want to protect.</p>
+         * <p>The defense path.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -74,7 +89,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String defensePath;
 
         /**
-         * <p>The file that you want to exclude.</p>
+         * <p>The excluded files.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/test/aa</p>
@@ -83,7 +98,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String excludeFile;
 
         /**
-         * <p>The path to the file that you want to exclude.</p>
+         * <p>The excluded file path.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/test/tt</p>
@@ -92,7 +107,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String excludeFilePath;
 
         /**
-         * <p>The type of the file that you want to exclude.</p>
+         * <p>The excluded file type.</p>
          * 
          * <strong>example:</strong>
          * <p>jsp</p>
@@ -101,10 +116,10 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String excludeFileType;
 
         /**
-         * <p>The protecion mode. Valid values:</p>
+         * <p>Defense mode. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: basic mode (whitelist)</li>
-         * <li><strong>1</strong>: complex mode (blacklist)</li>
+         * <li><strong>0</strong>: Basic pattern (whitelist).</li>
+         * <li><strong>1</strong>: Complex pattern (blacklist).</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -115,7 +130,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public Integer guardType;
 
         /**
-         * <p>The file that you want to include.</p>
+         * <p>The included files.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/test/t1</p>
@@ -124,7 +139,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String includeFile;
 
         /**
-         * <p>The type of the file that you want to include.</p>
+         * <p>The included file type.</p>
          * 
          * <strong>example:</strong>
          * <p>*.jsp</p>
@@ -133,7 +148,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String includeFileType;
 
         /**
-         * <p>The processes that you want to add to the whitelist.</p>
+         * <p>The list of whitelisted processes.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("ProcessPathList")

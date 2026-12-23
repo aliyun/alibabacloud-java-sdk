@@ -7,13 +7,13 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     /**
      * <p>The alert notification level. Valid values:</p>
      * <ul>
-     * <li><p>0: no alert</p>
+     * <li><p>0: No alert.</p>
      * </li>
-     * <li><p>1: reminder</p>
+     * <li><p>1: Reminder.</p>
      * </li>
-     * <li><p>2: suspicious</p>
+     * <li><p>2: Suspicious.</p>
      * </li>
-     * <li><p>3: high-risk</p>
+     * <li><p>3: High-risk.</p>
      * </li>
      * </ul>
      * 
@@ -24,14 +24,14 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     public Integer alertLevel;
 
     /**
-     * <p>The list of file operations.</p>
+     * <p>The list of operations performed on files.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("FileOps")
     public java.util.List<String> fileOps;
 
     /**
-     * <p>The list of file paths to monitor. Wildcards are supported.</p>
+     * <p>The list of monitored file paths. Wildcards are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("FilePaths")
@@ -40,8 +40,8 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     /**
      * <p>The operating system type. Valid values:</p>
      * <ul>
-     * <li><strong>windows</strong>: Windows</li>
-     * <li><strong>linux</strong>: Linux</li>
+     * <li><strong>windows</strong>: Windows.</li>
+     * <li><strong>linux</strong>: Linux.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,18 +51,30 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The list of process paths to monitor. Wildcards are supported.</p>
+     * <p>The list of paths monitored by processes. Wildcards are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ProcPaths")
     public java.util.List<String> procPaths;
 
     /**
-     * <p>The action that the rule takes on the client. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The action of the rule on the client. Valid values:</p>
      * <ul>
-     * <li><p>pass: allow</p>
+     * <li><p>pass: Allow.</p>
      * </li>
-     * <li><p>alert: alert</p>
+     * <li><p>alert: Alert.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -84,7 +96,7 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The rule status. Valid values:</p>
+     * <p>The status of the rule.</p>
      * <ul>
      * <li><strong>1</strong>: Enabled.</li>
      * <li><strong>0</strong>: Disabled.</li>
@@ -97,7 +109,7 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The switch ID associated with the rule.</p>
+     * <p>The ID of the switch associated with the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>FILE_PROTECT_RULE_SWITCH_TYPE_0000</p>
@@ -148,6 +160,14 @@ public class CreateFileProtectRuleRequest extends TeaModel {
     }
     public java.util.List<String> getProcPaths() {
         return this.procPaths;
+    }
+
+    public CreateFileProtectRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateFileProtectRuleRequest setRuleAction(String ruleAction) {

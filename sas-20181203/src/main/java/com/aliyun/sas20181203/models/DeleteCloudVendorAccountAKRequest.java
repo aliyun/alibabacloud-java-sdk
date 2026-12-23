@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteCloudVendorAccountAKRequest extends TeaModel {
     /**
-     * <p>The unique ID of the AccessKey pair.</p>
+     * <p>The unique ID of the AccessKey (AK).</p>
+     * <blockquote>
+     * <h2>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain the AuthId.</h2>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +18,13 @@ public class DeleteCloudVendorAccountAKRequest extends TeaModel {
     public Long authId;
 
     /**
-     * <p>The modules that are associated with the AccessKey pair.</p>
+     * <p>The list of modules associated with the AK.</p>
      */
     @NameInMap("AuthModules")
     public java.util.List<String> authModules;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DeleteCloudVendorAccountAKRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteCloudVendorAccountAKRequest self = new DeleteCloudVendorAccountAKRequest();
@@ -39,6 +45,14 @@ public class DeleteCloudVendorAccountAKRequest extends TeaModel {
     }
     public java.util.List<String> getAuthModules() {
         return this.authModules;
+    }
+
+    public DeleteCloudVendorAccountAKRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

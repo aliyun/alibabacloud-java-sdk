@@ -11,6 +11,13 @@ public class DeleteAntiBruteForceRuleRequest extends TeaModel {
     @NameInMap("Ids")
     public java.util.List<Long> ids;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteAntiBruteForceRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteAntiBruteForceRuleRequest self = new DeleteAntiBruteForceRuleRequest();
         return TeaModel.build(map, self);
@@ -22,6 +29,14 @@ public class DeleteAntiBruteForceRuleRequest extends TeaModel {
     }
     public java.util.List<Long> getIds() {
         return this.ids;
+    }
+
+    public DeleteAntiBruteForceRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

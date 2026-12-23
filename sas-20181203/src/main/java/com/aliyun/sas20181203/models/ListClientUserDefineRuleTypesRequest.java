@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListClientUserDefineRuleTypesRequest extends TeaModel {
     /**
+     * <p>The ID of the primary Alibaba Cloud account of the member accounts in the resource folder.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

@@ -39,6 +39,13 @@ public class CreateCustomBlockRecordRequest extends TeaModel {
     @NameInMap("ExpireTime")
     public Long expireTime;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -79,6 +86,14 @@ public class CreateCustomBlockRecordRequest extends TeaModel {
     }
     public Long getExpireTime() {
         return this.expireTime;
+    }
+
+    public CreateCustomBlockRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public CreateCustomBlockRecordRequest setResourceOwnerId(Long resourceOwnerId) {
