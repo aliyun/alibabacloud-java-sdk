@@ -20,6 +20,12 @@ public class RunInstancesShrinkRequest extends TeaModel {
     public Boolean autoInstallCloudAssistant;
 
     /**
+     * <p>Specifies whether to install the cloud security component.</p>
+     */
+    @NameInMap("AutoInstallSAS")
+    public Boolean autoInstallSAS;
+
+    /**
      * <p>The automatic release time of the pay-as-you-go instance. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
      * <ul>
      * <li><p>If the value of seconds (<code>ss</code>) is not <code>00</code>, the time is automatically set to the start of the current minute (<code>mm</code>).</p>
@@ -558,6 +564,14 @@ public class RunInstancesShrinkRequest extends TeaModel {
     }
     public Boolean getAutoInstallCloudAssistant() {
         return this.autoInstallCloudAssistant;
+    }
+
+    public RunInstancesShrinkRequest setAutoInstallSAS(Boolean autoInstallSAS) {
+        this.autoInstallSAS = autoInstallSAS;
+        return this;
+    }
+    public Boolean getAutoInstallSAS() {
+        return this.autoInstallSAS;
     }
 
     public RunInstancesShrinkRequest setAutoReleaseTime(String autoReleaseTime) {

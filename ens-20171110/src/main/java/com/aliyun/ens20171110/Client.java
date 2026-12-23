@@ -17931,6 +17931,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AutoInstallCloudAssistant", request.autoInstallCloudAssistant);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.autoInstallSAS)) {
+            query.put("AutoInstallSAS", request.autoInstallSAS);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.autoReleaseTime)) {
             query.put("AutoReleaseTime", request.autoReleaseTime);
         }
