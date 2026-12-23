@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeExporterOutputListResponseBody extends TeaModel {
     /**
-     * <p>The status code.</p>
-     * <blockquote>
-     * <p>A status code of 200 indicates success. Other values indicate failure.</p>
-     * </blockquote>
+     * <p>The status code returned by the operation. <code>200</code> indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +17,7 @@ public class DescribeExporterOutputListResponseBody extends TeaModel {
     public DescribeExporterOutputListResponseBodyDatapoints datapoints;
 
     /**
-     * <p>The error message.</p>
+     * <p>The message returned by the operation. If the request fails, this field indicates the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>sucess</p>
@@ -29,7 +26,7 @@ public class DescribeExporterOutputListResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The current page number.</p>
+     * <p>The page number of the returned result.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,20 +44,13 @@ public class DescribeExporterOutputListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:  </p>
-     * <ul>
-     * <li><code>true</code>: The call was successful.</li>
-     * <li><code>false</code>: The call failed.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
+     * <p>Indicates whether the request is successful. <code>true</code> indicates success, and <code>false</code> indicates failure.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total number of export configurations that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>25</p>

@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteExporterOutputResponseBody extends TeaModel {
     /**
-     * <p>The status code.</p>
-     * <blockquote>
-     * <p>A status code of 200 indicates success, and other values indicate failure.</p>
-     * </blockquote>
+     * <p>The business status code. A value of <code>200</code> indicates that the deletion was successful, and other values indicate failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -17,7 +14,7 @@ public class DeleteExporterOutputResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The processing result message returned by the API.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -26,7 +23,7 @@ public class DeleteExporterOutputResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>2DECF751-7AFA-43BB-8C63-2B6B07E51AE1</p>
@@ -35,14 +32,7 @@ public class DeleteExporterOutputResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:  </p>
-     * <ul>
-     * <li><code>true</code>: The call was successful.</li>
-     * <li><code>false</code>: The call failed.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
+     * <p>Indicates whether the deletion was successful. A value of <code>true</code> indicates success, and a value of <code>false</code> indicates failure.</p>
      */
     @NameInMap("Success")
     public Boolean success;

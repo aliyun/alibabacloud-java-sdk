@@ -2028,7 +2028,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporterrule</p>
+     * <p>Invokes the DeleteExporterRule API operation to delete export rules.</p>
      * 
      * @deprecated OpenAPI DeleteExporterRule is deprecated
      * 
@@ -2064,7 +2064,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporterrule</p>
+     * <p>Invokes the DeleteExporterRule API operation to delete export rules.</p>
      * 
      * @deprecated OpenAPI DeleteExporterRule is deprecated
      * 
@@ -9444,8 +9444,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>exporter</p>
+     * <p>Creates or modifies a monitoring data export configuration.</p>
      * 
      * @deprecated OpenAPI PutExporterOutput is deprecated
      * 
@@ -9492,8 +9497,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <blockquote>
+     * <p>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>exporter</p>
+     * <p>Creates or modifies a monitoring data export configuration.</p>
      * 
      * @deprecated OpenAPI PutExporterOutput is deprecated
      * 

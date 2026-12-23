@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteExporterOutputRequest extends TeaModel {
     /**
-     * <p>The destination name of the configuration.</p>
+     * <p>The name of the monitoring data export destination to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
