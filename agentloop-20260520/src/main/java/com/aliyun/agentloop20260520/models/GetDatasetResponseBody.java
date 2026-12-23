@@ -14,6 +14,12 @@ public class GetDatasetResponseBody extends TeaModel {
     public String agentSpace;
 
     /**
+     * <p>复制自数据广场时的开源许可证与来源归属快照信息。</p>
+     */
+    @NameInMap("attribution")
+    public GetDatasetResponseBodyAttribution attribution;
+
+    /**
      * <p>The time when the resource was created in RFC 3339 format.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
      * 
@@ -132,6 +138,14 @@ public class GetDatasetResponseBody extends TeaModel {
         return this.agentSpace;
     }
 
+    public GetDatasetResponseBody setAttribution(GetDatasetResponseBodyAttribution attribution) {
+        this.attribution = attribution;
+        return this;
+    }
+    public GetDatasetResponseBodyAttribution getAttribution() {
+        return this.attribution;
+    }
+
     public GetDatasetResponseBody setCreateTime(String createTime) {
         this.createTime = createTime;
         return this;
@@ -210,6 +224,164 @@ public class GetDatasetResponseBody extends TeaModel {
     }
     public String getUpdateTime() {
         return this.updateTime;
+    }
+
+    public static class GetDatasetResponseBodyAttribution extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>Datacurve AI</p>
+         */
+        @NameInMap("author")
+        public String author;
+
+        /**
+         * <strong>example:</strong>
+         * <p>deepswe</p>
+         */
+        @NameInMap("catalogId")
+        public String catalogId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>Apache-2.0</p>
+         */
+        @NameInMap("license")
+        public String license;
+
+        /**
+         * <strong>example:</strong>
+         * <p>Apache License, Version 2.0</p>
+         */
+        @NameInMap("licenseText")
+        public String licenseText;
+
+        /**
+         * <strong>example:</strong>
+         * <p>DeepSWE</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <strong>example:</strong>
+         * <p>DeepSWE by Datacurve AI, licensed under Apache-2.0</p>
+         */
+        @NameInMap("notice")
+        public String notice;
+
+        /**
+         * <strong>example:</strong>
+         * <p>2026-12-21</p>
+         */
+        @NameInMap("releaseId")
+        public String releaseId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
+         */
+        @NameInMap("sha256")
+        public String sha256;
+
+        /**
+         * <strong>example:</strong>
+         * <p><a href="https://github.com/datacurve-ai/deep-swe">https://github.com/datacurve-ai/deep-swe</a></p>
+         */
+        @NameInMap("sourceUrl")
+        public String sourceUrl;
+
+        /**
+         * <strong>example:</strong>
+         * <p>sample-20</p>
+         */
+        @NameInMap("variantId")
+        public String variantId;
+
+        public static GetDatasetResponseBodyAttribution build(java.util.Map<String, ?> map) throws Exception {
+            GetDatasetResponseBodyAttribution self = new GetDatasetResponseBodyAttribution();
+            return TeaModel.build(map, self);
+        }
+
+        public GetDatasetResponseBodyAttribution setAuthor(String author) {
+            this.author = author;
+            return this;
+        }
+        public String getAuthor() {
+            return this.author;
+        }
+
+        public GetDatasetResponseBodyAttribution setCatalogId(String catalogId) {
+            this.catalogId = catalogId;
+            return this;
+        }
+        public String getCatalogId() {
+            return this.catalogId;
+        }
+
+        public GetDatasetResponseBodyAttribution setLicense(String license) {
+            this.license = license;
+            return this;
+        }
+        public String getLicense() {
+            return this.license;
+        }
+
+        public GetDatasetResponseBodyAttribution setLicenseText(String licenseText) {
+            this.licenseText = licenseText;
+            return this;
+        }
+        public String getLicenseText() {
+            return this.licenseText;
+        }
+
+        public GetDatasetResponseBodyAttribution setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public GetDatasetResponseBodyAttribution setNotice(String notice) {
+            this.notice = notice;
+            return this;
+        }
+        public String getNotice() {
+            return this.notice;
+        }
+
+        public GetDatasetResponseBodyAttribution setReleaseId(String releaseId) {
+            this.releaseId = releaseId;
+            return this;
+        }
+        public String getReleaseId() {
+            return this.releaseId;
+        }
+
+        public GetDatasetResponseBodyAttribution setSha256(String sha256) {
+            this.sha256 = sha256;
+            return this;
+        }
+        public String getSha256() {
+            return this.sha256;
+        }
+
+        public GetDatasetResponseBodyAttribution setSourceUrl(String sourceUrl) {
+            this.sourceUrl = sourceUrl;
+            return this;
+        }
+        public String getSourceUrl() {
+            return this.sourceUrl;
+        }
+
+        public GetDatasetResponseBodyAttribution setVariantId(String variantId) {
+            this.variantId = variantId;
+            return this;
+        }
+        public String getVariantId() {
+            return this.variantId;
+        }
+
     }
 
 }
