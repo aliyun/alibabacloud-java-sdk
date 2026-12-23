@@ -17,7 +17,7 @@ public class DataField extends TeaModel {
      * <p>The ID of the table field.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>0</p>
      */
     @NameInMap("id")
     public Integer id;
@@ -32,7 +32,7 @@ public class DataField extends TeaModel {
     public String name;
 
     /**
-     * <p>The type of the table field.</p>
+     * <p>The data type of the table field.</p>
      */
     @NameInMap("type")
     public FullDataType type;

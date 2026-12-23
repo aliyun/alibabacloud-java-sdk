@@ -5,117 +5,64 @@ import com.aliyun.tea.*;
 
 public class Catalog extends TeaModel {
     /**
-     * <p>The creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
+     * <p>The time when the catalog was created.</p>
      */
     @NameInMap("createdAt")
     public Long createdAt;
 
     /**
-     * <p>The creator.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
+     * <p>The user who created the catalog.</p>
      */
     @NameInMap("createdBy")
     public String createdBy;
 
     /**
      * <p>The ID of the data catalog.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>clg-paimon-xxxx</p>
      */
     @NameInMap("id")
     public String id;
 
-    /**
-     * <p>Indicates whether the data catalog is shared.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
     @NameInMap("isShared")
     public Boolean isShared;
 
     /**
      * <p>The name of the data catalog.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>test_catalog</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The extended options.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;comment&quot;:&quot;Example catalog&quot;}</p>
+     * <p>The extension options.</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;
 
     /**
      * <p>The owner.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
      */
     @NameInMap("owner")
     public String owner;
 
-    /**
-     * <p>The share ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>share-xxxx</p>
-     */
     @NameInMap("shareId")
     public String shareId;
 
     /**
-     * <p>The status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>NEW
-     * INITIALIZING
-     * INITIALIZE_FAILED
-     * RUNNING
-     * TERMINATED
-     * DELETING
-     * DELETE_FAILED 
-     * DELETED
-     * STORAGE_RESTRICTED</p>
+     * <p>The status of the catalog.</p>
      */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>PAIMON</p>
-     */
     @NameInMap("type")
     public String type;
 
     /**
-     * <p>The last update time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
+     * <p>The time when the catalog was last modified.</p>
      */
     @NameInMap("updatedAt")
     public Long updatedAt;
 
     /**
-     * <p>The last updater.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
+     * <p>The user who last modified the catalog.</p>
      */
     @NameInMap("updatedBy")
     public String updatedBy;

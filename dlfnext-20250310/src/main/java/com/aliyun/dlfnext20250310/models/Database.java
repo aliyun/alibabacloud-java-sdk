@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Database extends TeaModel {
     /**
-     * <p>The creation time.</p>
+     * <p>The time when the database was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -14,7 +14,7 @@ public class Database extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>The creator.</p>
+     * <p>The user who created the database.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>
@@ -23,7 +23,7 @@ public class Database extends TeaModel {
     public String createdBy;
 
     /**
-     * <p>The database UUID.</p>
+     * <p>The UUID of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class Database extends TeaModel {
     public String id;
 
     /**
-     * <p>The database storage path.</p>
+     * <p>The storage path of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://clg-paimon-xxx/db-xxx</p>
@@ -41,7 +41,7 @@ public class Database extends TeaModel {
     public String location;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>test_database</p>
@@ -50,16 +50,13 @@ public class Database extends TeaModel {
     public String name;
 
     /**
-     * <p>The extended options.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;comment&quot;:&quot;Created by test&quot;}</p>
+     * <p>The extension options.</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;
 
     /**
-     * <p>The database owner.</p>
+     * <p>The owner of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>
@@ -67,26 +64,14 @@ public class Database extends TeaModel {
     @NameInMap("owner")
     public String owner;
 
-    /**
-     * <p>The database status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>active</p>
-     */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The number of tables in the database.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
-     */
     @NameInMap("tableCount")
     public Long tableCount;
 
     /**
-     * <p>The update time.</p>
+     * <p>The time when the database was last updated.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -95,7 +80,7 @@ public class Database extends TeaModel {
     public Long updatedAt;
 
     /**
-     * <p>The updater.</p>
+     * <p>The user who last updated the database.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>

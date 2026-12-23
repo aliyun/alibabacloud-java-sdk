@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CleanRoomOutputDestination extends TeaModel {
     /**
-     * <p>The ID of the managed Paimon catalog under the creator&quot;s account.</p>
+     * <p>创建者账号下托管 Paimon catalog 的 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>clg-paimon-0123456789abcdef0123456789abcdef</p>
@@ -14,7 +14,7 @@ public class CleanRoomOutputDestination extends TeaModel {
     public String catalogId;
 
     /**
-     * <p>The name of the destination Paimon catalog under the creator&quot;s account.</p>
+     * <p>创建者账号下目标 Paimon catalog 的名称。</p>
      * 
      * <strong>example:</strong>
      * <p>prod_paimon_catalog</p>
@@ -23,7 +23,7 @@ public class CleanRoomOutputDestination extends TeaModel {
     public String catalogName;
 
     /**
-     * <p>The ID of the destination Paimon database.</p>
+     * <p>目标 Paimon 数据库的 databaseId。</p>
      * 
      * <strong>example:</strong>
      * <p>db-0123456789abcdef0123456789abcdef</p>
@@ -32,7 +32,7 @@ public class CleanRoomOutputDestination extends TeaModel {
     public String databaseId;
 
     /**
-     * <p>The name of the destination Paimon database, which is located in the creator&quot;s account and is not the system database.</p>
+     * <p>目标 Paimon 数据库名称（位于创建者账号内且非 system 库）。</p>
      * 
      * <strong>example:</strong>
      * <p>cleanroom_outputs</p>
@@ -41,7 +41,7 @@ public class CleanRoomOutputDestination extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The output destination type. Valid values: TABLE.</p>
+     * <p>输出目标类型，当前取值：TABLE。</p>
      * 
      * <strong>example:</strong>
      * <p>TABLE</p>
@@ -50,7 +50,7 @@ public class CleanRoomOutputDestination extends TeaModel {
     public String destinationType;
 
     /**
-     * <p>The result table format. The value is fixed to PAIMON.</p>
+     * <p>结果表格式，当前固定为 PAIMON。</p>
      * 
      * <strong>example:</strong>
      * <p>PAIMON</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class IcebergTableMetadata extends TeaModel {
     /**
-     * <p>The latest Iceberg snapshot.</p>
+     * <p>The latest snapshot of the Iceberg table.</p>
      */
     @NameInMap("currentSnapshot")
     public IcebergSnapshot currentSnapshot;
@@ -16,9 +16,6 @@ public class IcebergTableMetadata extends TeaModel {
     @NameInMap("fields")
     public java.util.List<IcebergNestedField> fields;
 
-    /**
-     * <p>The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.</p>
-     */
     @NameInMap("identifierFieldIds")
     public java.util.List<Integer> identifierFieldIds;
 
@@ -30,9 +27,6 @@ public class IcebergTableMetadata extends TeaModel {
 
     /**
      * <p>The properties.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;write.format.default&quot;:&quot;parquet&quot;}</p>
      */
     @NameInMap("properties")
     public java.util.Map<String, String> properties;

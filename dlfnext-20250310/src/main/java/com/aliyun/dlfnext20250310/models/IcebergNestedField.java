@@ -14,7 +14,7 @@ public class IcebergNestedField extends TeaModel {
     public String doc;
 
     /**
-     * <p>id</p>
+     * <p>The ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class IcebergNestedField extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies whether the column is optional.</p>
+     * <p>Indicates whether the field is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

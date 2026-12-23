@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CleanRoomCollaboratorSpec extends TeaModel {
     /**
-     * <p>The unique alias of the invited participant in the Clean Room. The alias must match the regular expression [a-z][a-z0-9_]{0,63}, cannot be the same as the alias of the creator or other participants, and cannot be modified after creation.</p>
+     * <p>被邀请方在 Clean Room 中的唯一别名，匹配 [a-z][a-z0-9_]{0,63}，不能与创建者或其他参与方重复，创建后不可修改。</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CleanRoomCollaboratorSpec extends TeaModel {
     public String alias;
 
     /**
-     * <p>The ID of the Alibaba Cloud account of the invited collaborator. The value must be a positive integer and cannot be the same as the ID of the creator or other invited participants.</p>
+     * <p>被邀请协作方的阿里云主账号 ID，须为正整数，不能与创建者或其他被邀请方重复。</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

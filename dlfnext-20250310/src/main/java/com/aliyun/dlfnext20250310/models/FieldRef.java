@@ -4,27 +4,12 @@ package com.aliyun.dlfnext20250310.models;
 import com.aliyun.tea.*;
 
 public class FieldRef extends TeaModel {
-    /**
-     * <p>The data sequence of the field.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("index")
     public Integer index;
 
-    /**
-     * <p>The field name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>name</p>
-     */
     @NameInMap("name")
     public String name;
 
-    /**
-     * <p>The data type of the field.</p>
-     */
     @NameInMap("type")
     public FullDataType type;
 

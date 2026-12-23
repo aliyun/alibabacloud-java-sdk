@@ -32,7 +32,7 @@ public class ShareResource extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The shared resource type.</p>
+     * <p>The share type.</p>
      * 
      * <strong>example:</strong>
      * <p>TABLE</p>

@@ -14,7 +14,7 @@ public class PartitionSummaries extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The partitions.</p>
+     * <p>A list of partition storage overviews.</p>
      */
     @NameInMap("partitions")
     public java.util.List<PartitionSummary> partitions;

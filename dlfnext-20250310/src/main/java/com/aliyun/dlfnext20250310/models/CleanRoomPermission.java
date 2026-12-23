@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CleanRoomPermission extends TeaModel {
     /**
-     * <p>The ARN of the RAM user or RAM role in the caller&quot;s account. The format is acs:ram::<accountId>:user/<userName> or acs:ram::<accountId>:role/<roleName>.</p>
+     * <p>调用方所属账号内的 RAM 用户或 RAM 角色 ARN，格式为 acs:ram::<accountId>:user/<userName> 或 acs:ram::<accountId>:role/<roleName>。</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::1234567890123456:user/analyst</p>
@@ -14,12 +14,7 @@ public class CleanRoomPermission extends TeaModel {
     public String principal;
 
     /**
-     * <p>The workspace-level permissions granted to the principal. Valid values:</p>
-     * <ul>
-     * <li>BROWSE_CLEAN_ROOM: Grants read-only access to view the workspace, assets, analysis, and execution records.</li>
-     * <li>EXECUTE_CLEAN_ROOM_TASK: Grants permission to initiate executions, which implicitly includes view permissions.</li>
-     * <li>NONE: Revokes permissions. This value is used only when setting permissions.</li>
-     * </ul>
+     * <p>授予该主体的空间级权限，取值：BROWSE_CLEAN_ROOM（只读查看空间、资产、分析与运行记录）、EXECUTE_CLEAN_ROOM_TASK（可发起运行并隐含查看权限）、NONE（撤销权限，仅在设置权限时使用）。</p>
      * 
      * <strong>example:</strong>
      * <p>EXECUTE_CLEAN_ROOM_TASK</p>

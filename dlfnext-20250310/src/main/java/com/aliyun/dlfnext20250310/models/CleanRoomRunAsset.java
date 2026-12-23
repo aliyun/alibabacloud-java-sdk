@@ -5,28 +5,28 @@ import com.aliyun.tea.*;
 
 public class CleanRoomRunAsset extends TeaModel {
     /**
-     * <p>The asset version frozen at runtime.</p>
+     * <p>运行启动时冻结的资产可见范围版本号。</p>
      * 
      * <strong>example:</strong>
-     * <p>2</p>
+     * <p>1</p>
      */
     @NameInMap("assetVersion")
     public Integer assetVersion;
 
     /**
-     * <p>The asset referenced at runtime, in the format of <participant alias>.<asset alias>.</p>
+     * <p>资产引用名称，格式为 &lt;参与方别名&gt;.&lt;资产别名&gt;。</p>
      * 
      * <strong>example:</strong>
-     * <p>owner.trips</p>
+     * <p>partner_a.users</p>
      */
     @NameInMap("ref")
     public String ref;
 
     /**
-     * <p>The Paimon snapshot ID frozen at runtime.</p>
+     * <p>运行启动时冻结的源托管 Paimon 表快照 ID，确保整次运行读取一致的数据视图。</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>42</p>
      */
     @NameInMap("snapshotId")
     public Long snapshotId;

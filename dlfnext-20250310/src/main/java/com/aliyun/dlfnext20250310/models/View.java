@@ -6,45 +6,30 @@ import com.aliyun.tea.*;
 public class View extends TeaModel {
     /**
      * <p>The creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
      */
     @NameInMap("createdAt")
     public Long createdAt;
 
     /**
      * <p>The creator.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
      */
     @NameInMap("createdBy")
     public String createdBy;
 
     /**
      * <p>The UUID of the view.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("id")
     public String id;
 
     /**
      * <p>The name of the view.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>view_test</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
      * <p>The owner of the view.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
      */
     @NameInMap("owner")
     public String owner;
@@ -57,18 +42,12 @@ public class View extends TeaModel {
 
     /**
      * <p>The time of the last update.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
      */
     @NameInMap("updatedAt")
     public Long updatedAt;
 
     /**
      * <p>The user who last updated the view.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
      */
     @NameInMap("updatedBy")
     public String updatedBy;

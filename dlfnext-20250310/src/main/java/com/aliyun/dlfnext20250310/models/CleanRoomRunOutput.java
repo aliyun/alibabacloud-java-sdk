@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CleanRoomRunOutput extends TeaModel {
     /**
-     * <p>The physical location information of the result table in the target Paimon database of the creator. This information is returned only when the status is PUBLISHED and the caller is the creator of the Clean Room.</p>
+     * <p>结果表在创建者目标 Paimon 库中的物理定位信息，仅在 status 为 PUBLISHED 且调用方为 Clean Room 创建者时返回。</p>
      */
     @NameInMap("delivery")
     public CleanRoomOutputDelivery delivery;
 
     /**
-     * <p>The publish time of the output table as a UNIX timestamp in milliseconds. This field is empty if the table is not published.</p>
+     * <p>输出表发布时间，Unix 毫秒时间戳，未发布时为空。</p>
      * 
      * <strong>example:</strong>
      * <p>1735689715000</p>
@@ -20,7 +20,7 @@ public class CleanRoomRunOutput extends TeaModel {
     public Long publishedAt;
 
     /**
-     * <p>The total number of rows in the output results that are written and passed validation.</p>
+     * <p>实际写入并校验通过的输出结果总行数。</p>
      * 
      * <strong>example:</strong>
      * <p>128</p>
@@ -29,7 +29,7 @@ public class CleanRoomRunOutput extends TeaModel {
     public Long recordCount;
 
     /**
-     * <p>The publish status of the output table. Valid values: PUBLISHED (passed validation and published) and REJECTED (rejected due to validation failures such as row count).</p>
+     * <p>输出表发布状态，取值：PUBLISHED（校验通过并已发布）、REJECTED（未通过行数等校验被拒绝）。</p>
      * 
      * <strong>example:</strong>
      * <p>PUBLISHED</p>
@@ -38,7 +38,7 @@ public class CleanRoomRunOutput extends TeaModel {
     public String status;
 
     /**
-     * <p>The logical output table name declared in the analysis definition.</p>
+     * <p>分析定义中声明的逻辑输出表名。</p>
      * 
      * <strong>example:</strong>
      * <p>overlap_summary</p>

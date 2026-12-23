@@ -11,19 +11,19 @@ public class FullDataType extends TeaModel {
     public FullDataType element;
 
     /**
-     * <p>The list of field definitions. This parameter is required when the type is ROW.</p>
+     * <p>The list of field definitions. This parameter is required when type is ROW.</p>
      */
     @NameInMap("fields")
     public java.util.List<DataField> fields;
 
     /**
-     * <p>The data type of the key. This parameter is required when the type is MAP.</p>
+     * <p>The data type of the key. This parameter is required when type is MAP.</p>
      */
     @NameInMap("key")
     public FullDataType key;
 
     /**
-     * <p>The data type of the element. This parameter is required when the type is ARRAY or MULTISET.</p>
+     * <p>The data type of the element. This parameter is required when type is ARRAY or MULTISET.</p>
      * 
      * <strong>example:</strong>
      * <p>STRING</p>
@@ -32,7 +32,7 @@ public class FullDataType extends TeaModel {
     public String type;
 
     /**
-     * <p>The data type of the value. This parameter is required when the type is MAP.</p>
+     * <p>The data type of the value. This parameter is required when type is MAP.</p>
      */
     @NameInMap("value")
     public FullDataType value;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AskDlfUsageSummary extends TeaModel {
     /**
-     * <p>The time of this query, in UNIX milliseconds.</p>
+     * <p>本次查询时间，Unix 毫秒。</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AskDlfUsageSummary extends TeaModel {
     public Long dataAsOf;
 
     /**
-     * <p>The grouping details of the confirmed usage.</p>
+     * <p>已确认用量的分组明细。</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("groups")
@@ -44,7 +44,7 @@ public class AskDlfUsageSummary extends TeaModel {
 
     public static class AskDlfUsageSummaryGroups extends TeaModel {
         /**
-         * <p>The number of cache creation input tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>缓存写入输入 Token，十进制整数字符串。未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -56,7 +56,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String cacheCreationTokens;
 
         /**
-         * <p>The cache mode.</p>
+         * <p>缓存模式。</p>
          * 
          * <strong>example:</strong>
          * <p>IMPLICIT</p>
@@ -65,7 +65,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String cacheMode;
 
         /**
-         * <p>The number of cache hit input tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>缓存命中输入 Token，十进制整数字符串。未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>256</p>
@@ -77,7 +77,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String cachedTokens;
 
         /**
-         * <p>The calendar day in UTC+8 when grouped by day, in the YYYY-MM-DD format.</p>
+         * <p>按日分组时返回 UTC+8 的自然日，格式为 YYYY-MM-DD。</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02</p>
@@ -86,7 +86,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String date;
 
         /**
-         * <p>The deployment scope of Model Studio.</p>
+         * <p>百炼部署范围。</p>
          * 
          * <strong>example:</strong>
          * <p>MAINLAND_CHINA</p>
@@ -95,7 +95,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String deploymentScope;
 
         /**
-         * <p>The number of image input tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>图像输入 Token，十进制整数字符串。未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -107,7 +107,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String imageTokens;
 
         /**
-         * <p>The input volume range for a single call.</p>
+         * <p>单次调用的输入量区间。</p>
          * 
          * <strong>example:</strong>
          * <p>0_TO_1M</p>
@@ -116,7 +116,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String inputTier;
 
         /**
-         * <p>The total number of input tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>总输入 Token，十进制整数字符串。未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -128,7 +128,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String inputTokens;
 
         /**
-         * <p>The model name in the response. If omitted, the requested model name is used.</p>
+         * <p>回包模型名，缺省时使用请求模型名。</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3.8-max</p>
@@ -137,7 +137,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String model;
 
         /**
-         * <p>The number of output tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>输出 Token，十进制整数字符串。未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -149,7 +149,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String outputTokens;
 
         /**
-         * <p>The protocol used for the call.</p>
+         * <p>调用协议。</p>
          * 
          * <strong>example:</strong>
          * <p>CHAT</p>
@@ -158,7 +158,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The region of the Model Studio service.</p>
+         * <p>百炼服务地域。</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -167,7 +167,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String providerRegion;
 
         /**
-         * <p>The number of regular input tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>普通输入 Token，十进制整数字符串，未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>768</p>
@@ -176,7 +176,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String regularInputTokens;
 
         /**
-         * <p>The number of confirmed calls for this group, as a decimal integer string.</p>
+         * <p>此分组的确认调用次数，十进制整数字符串。</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -185,7 +185,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String requestCount;
 
         /**
-         * <p>The service source that uses Model Studio.</p>
+         * <p>使用百炼的服务来源。</p>
          * 
          * <strong>example:</strong>
          * <p>MORAX</p>
@@ -194,7 +194,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String sourceSystem;
 
         /**
-         * <p>The number of text input tokens, as a decimal integer string. This field can be empty if unknown.</p>
+         * <p>文本输入 Token，十进制整数字符串。未知时可为空。</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -206,7 +206,7 @@ public class AskDlfUsageSummary extends TeaModel {
         public String textTokens;
 
         /**
-         * <p>The usage scenario returned when grouped by scenario, or UNCLASSIFIED if unclassified.</p>
+         * <p>按场景分组时返回业务场景，未分类返回 UNCLASSIFIED。</p>
          * 
          * <strong>example:</strong>
          * <p>CHAT</p>

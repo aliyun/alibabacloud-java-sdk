@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class JuiceMeta extends TeaModel {
     /**
-     * <p>The catalog ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>clg-paimon-0123456789abcdef0123456789abcdef</p>
      */
@@ -14,8 +12,6 @@ public class JuiceMeta extends TeaModel {
     public String catalogId;
 
     /**
-     * <p>The comment.</p>
-     * 
      * <strong>example:</strong>
      * <p>shared training data</p>
      */
@@ -23,8 +19,6 @@ public class JuiceMeta extends TeaModel {
     public String comment;
 
     /**
-     * <p>The creation time. UNIX timestamp in milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1704067200000</p>
      */
@@ -32,8 +26,6 @@ public class JuiceMeta extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>The data storage directory.</p>
-     * 
      * <strong>example:</strong>
      * <p>oss://example-bucket/db-0123.db/obj_tbl-0123</p>
      */
@@ -41,8 +33,6 @@ public class JuiceMeta extends TeaModel {
     public String location;
 
     /**
-     * <p>The file system mount address.</p>
-     * 
      * <strong>example:</strong>
      * <p>dlf://example.com:12345/example-volume</p>
      */
@@ -50,8 +40,6 @@ public class JuiceMeta extends TeaModel {
     public String metaAddress;
 
     /**
-     * <p>The JuiceMeta instance name.</p>
-     * 
      * <strong>example:</strong>
      * <p>fs1</p>
      */
@@ -59,8 +47,6 @@ public class JuiceMeta extends TeaModel {
     public String name;
 
     /**
-     * <p>The instance status. Valid values: CREATING, RUNNING, CREATE_FAILED, DELETING, and DELETE_FAILED.</p>
-     * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
      */
@@ -68,8 +54,6 @@ public class JuiceMeta extends TeaModel {
     public String status;
 
     /**
-     * <p>The VPC ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>vpc-bp1example</p>
      */
@@ -77,8 +61,6 @@ public class JuiceMeta extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The vSwitch ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>vsw-bp1example</p>
      */
@@ -86,8 +68,6 @@ public class JuiceMeta extends TeaModel {
     public String vswitchId;
 
     /**
-     * <p>The zone ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-j</p>
      */

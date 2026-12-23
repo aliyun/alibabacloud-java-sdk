@@ -4,137 +4,45 @@ package com.aliyun.dlfnext20250310.models;
 import com.aliyun.tea.*;
 
 public class CacheCluster extends TeaModel {
-    /**
-     * <p>The cluster ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>dc-wqewqr*****</p>
-     */
     @NameInMap("clusterId")
     public String clusterId;
 
-    /**
-     * <p>The cluster name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cluster_name</p>
-     */
     @NameInMap("clusterName")
     public String clusterName;
 
-    /**
-     * <p>The creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
-     */
     @NameInMap("createdAt")
     public Long createdAt;
 
-    /**
-     * <p>The name of the creator.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
-     */
     @NameInMap("createdBy")
     public String createdBy;
 
-    /**
-     * <p>The deployed instance version.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1.0.0</p>
-     */
     @NameInMap("deployInstanceVersion")
     public String deployInstanceVersion;
 
-    /**
-     * <p>The deployed options version.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("deployOptionsVersion")
     public Long deployOptionsVersion;
 
-    /**
-     * <p>The instance version.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1.0.0</p>
-     */
     @NameInMap("instanceVersion")
     public String instanceVersion;
 
-    /**
-     * <p>The cache cluster configuration.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;worker.replicas&quot;:&quot;2&quot;}</p>
-     */
     @NameInMap("options")
     public java.util.Map<String, String> options;
 
-    /**
-     * <p>The options version.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("optionsVersion")
     public Long optionsVersion;
 
-    /**
-     * <p>The cache cluster status. Valid values:</p>
-     * <ul>
-     * <li>NEW: The cluster is created but not started.</li>
-     * <li>STARTING: The cluster is starting.</li>
-     * <li>START_FAILED: The cluster failed to start.</li>
-     * <li>RUNNING: The cluster is running.</li>
-     * <li>PENDING_RESTART: The cluster is pending a restart.</li>
-     * <li>PENDING_TERMINATE: The cluster is pending termination.</li>
-     * <li>TERMINATING: The cluster is being terminated.</li>
-     * <li>TERMINATE_FAILED: The cluster failed to terminate.</li>
-     * <li>TERMINATED: The cluster is terminated.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>RUNNING</p>
-     */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The update time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1764555848748</p>
-     */
     @NameInMap("updatedAt")
     public Long updatedAt;
 
-    /**
-     * <p>The name of the updater.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
-     */
     @NameInMap("updatedBy")
     public String updatedBy;
 
-    /**
-     * <p>The list of vSwitches.</p>
-     */
     @NameInMap("vSwitches")
     public java.util.List<CacheClusterVSwitches> vSwitches;
 
-    /**
-     * <p>VPC ID</p>
-     * 
-     * <strong>example:</strong>
-     * <p>vpc-2ze****</p>
-     */
     @NameInMap("vpcId")
     public String vpcId;
 
@@ -256,21 +164,9 @@ public class CacheCluster extends TeaModel {
     }
 
     public static class CacheClusterVSwitches extends TeaModel {
-        /**
-         * <p>The vSwitch ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vsw-bp1thxw8sgypzj2j*****</p>
-         */
         @NameInMap("vSwitchId")
         public String vSwitchId;
 
-        /**
-         * <p>The zone of the instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou-e</p>
-         */
         @NameInMap("zone")
         public String zone;
 

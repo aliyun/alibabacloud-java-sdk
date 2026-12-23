@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class IcebergSnapshot extends TeaModel {
     /**
-     * <p>The number of added rows.</p>
+     * <p>Number of added rows</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class IcebergSnapshot extends TeaModel {
     public Long addedRows;
 
     /**
-     * <p>id</p>
+     * <p>ID</p>
      * 
      * <strong>example:</strong>
      * <p>2443368274334000657</p>
@@ -22,17 +22,11 @@ public class IcebergSnapshot extends TeaModel {
     @NameInMap("id")
     public Long id;
 
-    /**
-     * <p>The string representation of the snapshot ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2443368274334000657</p>
-     */
     @NameInMap("idString")
     public String idString;
 
     /**
-     * <p>The operation.</p>
+     * <p>Operation</p>
      * 
      * <strong>example:</strong>
      * <p>append</p>
@@ -41,7 +35,7 @@ public class IcebergSnapshot extends TeaModel {
     public String operation;
 
     /**
-     * <p>The parent ID.</p>
+     * <p>Parent ID</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -49,17 +43,11 @@ public class IcebergSnapshot extends TeaModel {
     @NameInMap("parentId")
     public Long parentId;
 
-    /**
-     * <p>The string representation of the parent snapshot ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
-     */
     @NameInMap("parentIdString")
     public String parentIdString;
 
     /**
-     * <p>The schema ID.</p>
+     * <p>Schema ordinal number</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -68,7 +56,7 @@ public class IcebergSnapshot extends TeaModel {
     public Long schemaId;
 
     /**
-     * <p>The sequence number.</p>
+     * <p>Sequence number</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -77,16 +65,13 @@ public class IcebergSnapshot extends TeaModel {
     public Long sequenceNumber;
 
     /**
-     * <p>The summary.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;operation&quot;:&quot;append&quot;,&quot;total-records&quot;:&quot;3&quot;}</p>
+     * <p>Summary</p>
      */
     @NameInMap("summary")
     public java.util.Map<String, String> summary;
 
     /**
-     * <p>The timestamp.</p>
+     * <p>Timestamp</p>
      * 
      * <strong>example:</strong>
      * <p>1750313724369</p>

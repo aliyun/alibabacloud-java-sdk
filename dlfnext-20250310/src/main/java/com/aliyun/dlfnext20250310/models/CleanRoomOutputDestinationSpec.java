@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CleanRoomOutputDestinationSpec extends TeaModel {
     /**
-     * <p>The ID of the non-shared managed Paimon catalog under the creator account. The ID can be up to 64 characters in length. This parameter is required when destinationType is set to TABLE.</p>
+     * <p>创建者账号下的非共享托管 Paimon catalog ID（最长 64 个字符；destinationType 为 TABLE 时必填）。</p>
      * 
      * <strong>example:</strong>
      * <p>clg-paimon-0123456789abcdef0123456789abcdef</p>
@@ -14,7 +14,7 @@ public class CleanRoomOutputDestinationSpec extends TeaModel {
     public String catalogId;
 
     /**
-     * <p>The name of the existing non-system database in the destination Paimon catalog. The name can be up to 128 characters in length. This parameter is required when destinationType is set to TABLE.</p>
+     * <p>目标 Paimon catalog 中已存在的非 system 数据库名称（最长 128 个字符；destinationType 为 TABLE 时必填）。</p>
      * 
      * <strong>example:</strong>
      * <p>cleanroom_outputs</p>
@@ -23,7 +23,7 @@ public class CleanRoomOutputDestinationSpec extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The output destination type. Currently, only TABLE is supported.</p>
+     * <p>输出目标类型，当前仅支持 TABLE。</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class CleanRoomOutputDestinationSpec extends TeaModel {
     public String destinationType;
 
     /**
-     * <p>The destination table format. Only PAIMON is supported. Default value: PAIMON.</p>
+     * <p>目标表格式（可选），仅支持 PAIMON，省略时默认为 PAIMON。</p>
      * 
      * <strong>example:</strong>
      * <p>PAIMON</p>

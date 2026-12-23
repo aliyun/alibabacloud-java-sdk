@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Share extends TeaModel {
     /**
-     * <p>The comment information of the share.</p>
+     * <p>The comment on the share.</p>
      * 
      * <strong>example:</strong>
      * <p>demo</p>
@@ -14,7 +14,7 @@ public class Share extends TeaModel {
     public String comment;
 
     /**
-     * <p>The creation time of the share.</p>
+     * <p>The time when the share was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -23,7 +23,7 @@ public class Share extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>The creator.</p>
+     * <p>The user who created the share.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>
@@ -31,12 +31,6 @@ public class Share extends TeaModel {
     @NameInMap("createdBy")
     public String createdBy;
 
-    /**
-     * <p>Specifies whether write operations are allowed on shared resources.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
     @NameInMap("enableWrite")
     public Boolean enableWrite;
 
@@ -77,7 +71,7 @@ public class Share extends TeaModel {
     public String shareName;
 
     /**
-     * <p>The update time.</p>
+     * <p>The time when the share was last updated.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -86,7 +80,7 @@ public class Share extends TeaModel {
     public Long updatedAt;
 
     /**
-     * <p>The updater.</p>
+     * <p>The user who last updated the share.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>

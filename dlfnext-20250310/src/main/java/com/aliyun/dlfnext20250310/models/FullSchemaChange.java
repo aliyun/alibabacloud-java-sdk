@@ -14,7 +14,7 @@ public class FullSchemaChange extends TeaModel {
     public String action;
 
     /**
-     * <p>The description. This parameter is required when <code>action</code> is <code>UpdateComment</code> or <code>AddColumn</code>.</p>
+     * <p>The description. This parameter is required when action is UpdateComment or AddColumn.</p>
      * 
      * <strong>example:</strong>
      * <p>col_comment</p>
@@ -23,19 +23,19 @@ public class FullSchemaChange extends TeaModel {
     public String comment;
 
     /**
-     * <p>The column type. This parameter is required when <code>action</code> is <code>AddColumn</code>.</p>
+     * <p>The data type of the field. This parameter is required when action is AddColumn.</p>
      */
     @NameInMap("dataType")
     public FullDataType dataType;
 
     /**
-     * <p>The table column names. This parameter is required when <code>action</code> is <code>AddColumn</code>, <code>RenameColumn</code>, <code>DropColumn</code>, <code>UpdateColumnComment</code>, <code>UpdateColumnType</code>, or <code>UpdateColumnNullability</code>.</p>
+     * <p>A list of table field names. This parameter is required when action is AddColumn, RenameColumn, DropColumn, UpdateColumnComment, UpdateColumnType, or UpdateColumnNullability.</p>
      */
     @NameInMap("fieldNames")
     public java.util.List<String> fieldNames;
 
     /**
-     * <p>Specifies whether the column is nullable. This parameter is required when the <code>action</code> is <code>UpdateColumnType</code>.</p>
+     * <p>Specifies whether the field can be null. This parameter is required when action is UpdateColumnType.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,7 +44,7 @@ public class FullSchemaChange extends TeaModel {
     public Boolean keepNullability;
 
     /**
-     * <p>The key for the configuration. This parameter is required when <code>action</code> is <code>SetOption</code> or <code>RemoveOption</code>.</p>
+     * <p>The key for the configuration. This parameter is required when action is SetOption or RemoveOption.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;true&quot;</p>
@@ -53,13 +53,13 @@ public class FullSchemaChange extends TeaModel {
     public String key;
 
     /**
-     * <p>The column to move. This parameter is required when <code>action</code> is <code>AddColumn</code> or <code>UpdateColumnPosition</code>.</p>
+     * <p>The column to shift. This parameter is required when action is AddColumn or UpdateColumnPosition.</p>
      */
     @NameInMap("move")
     public Move move;
 
     /**
-     * <p>The new description for the column. This parameter is required when <code>action</code> is <code>UpdateColumnComment</code>.</p>
+     * <p>The new description of the field. This parameter is required when action is UpdateColumnComment.</p>
      * 
      * <strong>example:</strong>
      * <p>col_comment_test</p>
@@ -68,13 +68,13 @@ public class FullSchemaChange extends TeaModel {
     public String newComment;
 
     /**
-     * <p>The new column type. This parameter is required when <code>action</code> is <code>UpdateColumnType</code>.</p>
+     * <p>The new data type of the field. This parameter is required when action is UpdateColumnType.</p>
      */
     @NameInMap("newDataType")
     public FullDataType newDataType;
 
     /**
-     * <p>The new name of the column. This parameter is required when <code>action</code> is <code>RenameColumn</code>.</p>
+     * <p>The new name of the field. This parameter is required when action is RenameColumn.</p>
      * 
      * <strong>example:</strong>
      * <p>new_col_test</p>
@@ -83,7 +83,7 @@ public class FullSchemaChange extends TeaModel {
     public String newName;
 
     /**
-     * <p>Specifies whether the new column is nullable. This parameter is required when <code>action</code> is <code>UpdateColumnType</code>.</p>
+     * <p>Specifies whether the new field can be null. This parameter is required when action is UpdateColumnType.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -92,7 +92,7 @@ public class FullSchemaChange extends TeaModel {
     public Boolean newNullability;
 
     /**
-     * <p>The value of the configuration. This parameter is required when <code>action</code> is <code>SetOption</code>.</p>
+     * <p>The value of the configuration. This parameter is required when action is SetOption.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;manifest.delete-file-drop-stats&quot;</p>

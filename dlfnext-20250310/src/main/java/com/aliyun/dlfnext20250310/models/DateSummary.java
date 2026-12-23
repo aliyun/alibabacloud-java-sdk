@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DateSummary extends TeaModel {
     /**
-     * <p>The date.</p>
+     * <p>The date of the storage overview.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-06-01</p>
@@ -14,7 +14,7 @@ public class DateSummary extends TeaModel {
     public String date;
 
     /**
-     * <p>The value.</p>
+     * <p>The value of the storage overview.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

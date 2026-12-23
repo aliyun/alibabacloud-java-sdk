@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TagResource extends TeaModel {
     /**
-     * <p>The resource ID, which is the catalog ID.</p>
+     * <p>资源 ID,即数据目录 ID</p>
      * 
      * <strong>example:</strong>
      * <p>clg-paimon-0424965be0c240acb4159688c9e2c4b6</p>
@@ -14,7 +14,7 @@ public class TagResource extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The resource type, which is fixed to CATALOGRESOURCE.</p>
+     * <p>资源类型,固定为 CATALOGRESOURCE</p>
      * 
      * <strong>example:</strong>
      * <p>CATALOGRESOURCE</p>
@@ -23,7 +23,7 @@ public class TagResource extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag key.</p>
+     * <p>标签键</p>
      * 
      * <strong>example:</strong>
      * <p>team</p>
@@ -32,7 +32,7 @@ public class TagResource extends TeaModel {
     public String tagKey;
 
     /**
-     * <p>The tag value.</p>
+     * <p>标签值</p>
      * 
      * <strong>example:</strong>
      * <p>recommendation</p>

@@ -6,18 +6,12 @@ import com.aliyun.tea.*;
 public class FunctionDefinition extends TeaModel {
     /**
      * <p>required in FileFunctionDefinition</p>
-     * 
-     * <strong>example:</strong>
-     * <p>com.aliyun.pai.flinkjob.udf.CtrKV</p>
      */
     @NameInMap("className")
     public String className;
 
     /**
      * <p>required in SQLFunctionDefinition/LambdaFunctionDefinition</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{}</p>
      */
     @NameInMap("definition")
     public String definition;
@@ -30,28 +24,16 @@ public class FunctionDefinition extends TeaModel {
 
     /**
      * <p>required in FileFunctionDefinition</p>
-     * 
-     * <strong>example:</strong>
-     * <p>function_name</p>
      */
     @NameInMap("functionName")
     public String functionName;
 
     /**
      * <p>required in LambdaFunctionDefinition/FileFunctionDefinition</p>
-     * 
-     * <strong>example:</strong>
-     * <p>zh-CN</p>
      */
     @NameInMap("language")
     public String language;
 
-    /**
-     * <p>The type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>PAIMON</p>
-     */
     @NameInMap("type")
     public String type;
 

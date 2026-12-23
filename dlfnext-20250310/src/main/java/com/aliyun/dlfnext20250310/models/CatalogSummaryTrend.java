@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CatalogSummaryTrend extends TeaModel {
     /**
-     * <p>The trend of total metadata requests.</p>
+     * <p>The trend of the total number of metadata requests.</p>
      */
     @NameInMap("apiVisitCount")
     public java.util.List<DateSummary> apiVisitCount;
 
     /**
-     * <p>The trend of file access count.</p>
+     * <p>The trend of the file access count.</p>
      */
     @NameInMap("fileAccessCount")
     public java.util.List<DateSummary> fileAccessCount;
@@ -23,19 +23,19 @@ public class CatalogSummaryTrend extends TeaModel {
     public java.util.List<DateSummary> throughput;
 
     /**
-     * <p>The trend of total file count.</p>
+     * <p>The trend of the total number of files.</p>
      */
     @NameInMap("totalFileCount")
     public java.util.List<DateSummary> totalFileCount;
 
     /**
-     * <p>The trend of total storage capacity.</p>
+     * <p>The trend of the total storage capacity.</p>
      */
     @NameInMap("totalFileSizeInBytes")
     public java.util.List<DateSummary> totalFileSizeInBytes;
 
     /**
-     * <p>The trend of total metadata object count.</p>
+     * <p>The trend of the total number of metadata objects.</p>
      */
     @NameInMap("totalMetaCount")
     public java.util.List<DateSummary> totalMetaCount;

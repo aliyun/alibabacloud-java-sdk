@@ -5,128 +5,68 @@ import com.aliyun.tea.*;
 
 public class DatabaseSummary extends TeaModel {
     /**
-     * <p>The database creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
+     * <p>The time when the database was created.</p>
      */
     @NameInMap("createdAt")
     public Long createdAt;
 
     /**
-     * <p>The database name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>default</p>
+     * <p>The name of the database.</p>
      */
     @NameInMap("databaseName")
     public String databaseName;
 
     /**
      * <p>The date when the storage overview data was updated.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2025-06-01</p>
      */
     @NameInMap("generatedDate")
     public String generatedDate;
 
     /**
      * <p>The storage location.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>oss://clg-paimon-xxx/db-xxx</p>
      */
     @NameInMap("location")
     public String location;
 
-    /**
-     * <p>The storage size of Archive data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeArchiveSize")
     public Long objTypeArchiveSize;
 
-    /**
-     * <p>The storage size of Cold Archive data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeColdArchiveSize")
     public Long objTypeColdArchiveSize;
 
-    /**
-     * <p>The storage size of Infrequent Access data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeIaSize")
     public Long objTypeIaSize;
 
-    /**
-     * <p>The storage size of Standard data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeStandardSize")
     public Long objTypeStandardSize;
 
     /**
      * <p>The total number of partitions.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1000</p>
      */
     @NameInMap("partitionCount")
     public Long partitionCount;
 
     /**
      * <p>The total number of tables.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>50</p>
      */
     @NameInMap("tableCount")
     public Long tableCount;
 
     /**
      * <p>The total number of files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2000</p>
      */
     @NameInMap("totalFileCount")
     public Long totalFileCount;
 
     /**
      * <p>The storage capacity.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1048576</p>
      */
     @NameInMap("totalFileSizeInBytes")
     public Long totalFileSizeInBytes;
 
-    /**
-     * <p>The total number of metadata files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1500</p>
-     */
     @NameInMap("totalMetaFileCount")
     public Long totalMetaFileCount;
 
-    /**
-     * <p>The storage size of metadata files, in bytes.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("totalMetaSizeInBytes")
     public Long totalMetaSizeInBytes;
 

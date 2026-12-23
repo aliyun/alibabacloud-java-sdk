@@ -5,245 +5,116 @@ import com.aliyun.tea.*;
 
 public class TableSummary extends TeaModel {
     /**
-     * <p>The table creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
+     * <p>The time when the table was created.</p>
      */
     @NameInMap("createdAt")
     public Long createdAt;
 
     /**
      * <p>The database name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>default</p>
      */
     @NameInMap("databaseName")
     public String databaseName;
 
     /**
-     * <p>The update date of the storage overview data.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2025-06-01</p>
+     * <p>The date when the storage overview data was updated.</p>
      */
     @NameInMap("generatedDate")
     public String generatedDate;
 
     /**
-     * <p>The last data access time of the table.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1744970111419</p>
+     * <p>The time when the table data was last accessed.</p>
      */
     @NameInMap("lastAccessTime")
     public Long lastAccessTime;
 
-    /**
-     * <p>The last requester.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
-     */
     @NameInMap("lastRequester")
     public String lastRequester;
 
-    /**
-     * <p>The storage size of the latest snapshot, in bytes.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1024</p>
-     */
     @NameInMap("latestSnapshotDataSizeInBytes")
     public Long latestSnapshotDataSizeInBytes;
 
-    /**
-     * <p>The storage size of archived data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeArchiveSize")
     public Long objTypeArchiveSize;
 
-    /**
-     * <p>The storage size of cold archive data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeColdArchiveSize")
     public Long objTypeColdArchiveSize;
 
-    /**
-     * <p>The storage size of infrequently accessed data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeIaSize")
     public Long objTypeIaSize;
 
-    /**
-     * <p>The storage size of standard data files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("objTypeStandardSize")
     public Long objTypeStandardSize;
 
     /**
      * <p>The total number of partitions.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10</p>
      */
     @NameInMap("partitionCount")
     public Long partitionCount;
 
     /**
      * <p>The storage location.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>oss://clg-xxxx/db-xxxx/tbl-xxxx</p>
      */
     @NameInMap("path")
     public String path;
 
-    /**
-     * <p>The storage action parameters.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
-     */
     @NameInMap("storageActionParams")
     public java.util.Map<String, String> storageActionParams;
 
-    /**
-     * <p>The storage class conversion time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1767491579459</p>
-     */
     @NameInMap("storageActionTimestamp")
     public Long storageActionTimestamp;
 
-    /**
-     * <p>The storage class.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>STANDARD</p>
-     */
     @NameInMap("storageClass")
     public String storageClass;
 
     /**
      * <p>The table name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>table1</p>
      */
     @NameInMap("tableName")
     public String tableName;
 
-    /**
-     * <p>The top requester of the day.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
-     */
     @NameInMap("topRequester")
     public String topRequester;
 
-    /**
-     * <p>The total number of file accesses.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10</p>
-     */
     @NameInMap("totalFileAccessNum")
     public Long totalFileAccessNum;
 
-    /**
-     * <p>The total number of file accesses in the last 7 days.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>100</p>
-     */
     @NameInMap("totalFileAccessNum30d")
     public Long totalFileAccessNum30d;
 
-    /**
-     * <p>The total number of file accesses in the last 30 days.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>30</p>
-     */
     @NameInMap("totalFileAccessNum7d")
     public Long totalFileAccessNum7d;
 
     /**
-     * <p>The total number of table files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>100</p>
+     * <p>The total number of files in the table.</p>
      */
     @NameInMap("totalFileCount")
     public Long totalFileCount;
 
     /**
      * <p>The storage capacity of the table, in bytes.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1024</p>
      */
     @NameInMap("totalFileSizeInBytes")
     public Long totalFileSizeInBytes;
 
-    /**
-     * <p>The number of metadata files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10</p>
-     */
     @NameInMap("totalMetaFileCount")
     public Long totalMetaFileCount;
 
-    /**
-     * <p>The storage size of metadata files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10240</p>
-     */
     @NameInMap("totalMetaSizeInBytes")
     public Long totalMetaSizeInBytes;
 
     /**
-     * <p>The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
+     * <p>Creation timestamp in milliseconds</p>
      */
     @NameInMap("unaccessedStdIaPartitionCount180d")
     public Long unaccessedStdIaPartitionCount180d;
 
     /**
-     * <p>The number of standard storage partitions that have not been accessed in the last 30 days.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
+     * <p>Creation timestamp in milliseconds</p>
      */
     @NameInMap("unaccessedStdPartitionCount30d")
     public Long unaccessedStdPartitionCount30d;
 
-    /**
-     * <p>The update time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1764555981383</p>
-     */
     @NameInMap("updatedAt")
     public Long updatedAt;
 

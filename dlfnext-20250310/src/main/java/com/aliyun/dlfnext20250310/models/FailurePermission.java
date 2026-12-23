@@ -6,18 +6,12 @@ import com.aliyun.tea.*;
 public class FailurePermission extends TeaModel {
     /**
      * <p>The error code.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>空</p>
      */
     @NameInMap("errorCode")
     public String errorCode;
 
     /**
      * <p>The error message.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>空</p>
      */
     @NameInMap("errorMessage")
     public String errorMessage;

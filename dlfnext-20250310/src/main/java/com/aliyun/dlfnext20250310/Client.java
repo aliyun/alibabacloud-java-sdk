@@ -132,6 +132,75 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+     * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+     * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Transitions the storage class of a specified partition or restores the partition.</p>
+     * 
+     * @param request AlterPartitionStorageRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AlterPartitionStorageResponse
+     */
+    public AlterPartitionStorageResponse alterPartitionStorageWithOptions(String catalogId, String database, String table, AlterPartitionStorageRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.partitionName)) {
+            body.put("partitionName", request.partitionName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageAction)) {
+            body.put("storageAction", request.storageAction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageActionParams)) {
+            body.put("storageActionParams", request.storageActionParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageClass)) {
+            body.put("storageClass", request.storageClass);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AlterPartitionStorage"),
+            new TeaPair("version", "2025-03-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dlf/v1/" + com.aliyun.openapiutil.Client.getEncodeParam(catalogId) + "/databases/" + com.aliyun.openapiutil.Client.getEncodeParam(database) + "/tables/" + com.aliyun.openapiutil.Client.getEncodeParam(table) + "/partitions/storage"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AlterPartitionStorageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+     * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+     * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Transitions the storage class of a specified partition or restores the partition.</p>
+     * 
+     * @param request AlterPartitionStorageRequest
+     * @return AlterPartitionStorageResponse
+     */
+    public AlterPartitionStorageResponse alterPartitionStorage(String catalogId, String database, String table, AlterPartitionStorageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.alterPartitionStorageWithOptions(catalogId, database, table, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Updates a receiver.</p>
      * 
@@ -431,6 +500,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.alterTableSchemaWithOptions(catalogId, database, table, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Converts the storage class of a specified non-partitioned table or restores the table.</p>
+     * 
+     * @param request AlterTableStorageRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AlterTableStorageResponse
+     */
+    public AlterTableStorageResponse alterTableStorageWithOptions(String catalogId, String database, String table, AlterTableStorageRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.storageAction)) {
+            body.put("storageAction", request.storageAction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageActionParams)) {
+            body.put("storageActionParams", request.storageActionParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storageClass)) {
+            body.put("storageClass", request.storageClass);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AlterTableStorage"),
+            new TeaPair("version", "2025-03-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dlf/v1/" + com.aliyun.openapiutil.Client.getEncodeParam(catalogId) + "/databases/" + com.aliyun.openapiutil.Client.getEncodeParam(database) + "/tables/" + com.aliyun.openapiutil.Client.getEncodeParam(table) + "/storage"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AlterTableStorageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Converts the storage class of a specified non-partitioned table or restores the table.</p>
+     * 
+     * @param request AlterTableStorageRequest
+     * @return AlterTableStorageResponse
+     */
+    public AlterTableStorageResponse alterTableStorage(String catalogId, String database, String table, AlterTableStorageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.alterTableStorageWithOptions(catalogId, database, table, request, headers, runtime);
     }
 
     /**

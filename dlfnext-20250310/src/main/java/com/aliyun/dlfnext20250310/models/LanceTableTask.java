@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class LanceTableTask extends TeaModel {
     /**
-     * <p>The Lance branch name. It is empty for the main branch.</p>
-     * 
      * <strong>example:</strong>
      * <p>regression/child</p>
      */
@@ -14,32 +12,22 @@ public class LanceTableTask extends TeaModel {
     public String branch;
 
     /**
-     * <p>LANCE catalog ID</p>
-     * 
      * <strong>example:</strong>
      * <p>clg-lance-0123456789abcdef0123456789abcdef</p>
      */
     @NameInMap("catalogId")
     public String catalogId;
 
-    /**
-     * <p>Specifies whether periodic small file compaction is enabled.</p>
-     */
     @NameInMap("compactEnabled")
     public Boolean compactEnabled;
 
     /**
-     * <p>The JSON object where both keys and values are strings. An empty object {} is returned when not configured.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{}</p>
+     * <p>JSON object，键和值均为字符串；未配置时返回空对象 {}。</p>
      */
     @NameInMap("config")
     public java.util.Map<String, String> config;
 
     /**
-     * <p>The configuration version. This value must be passed when updating or deleting.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -47,29 +35,19 @@ public class LanceTableTask extends TeaModel {
     public Long configVersion;
 
     /**
-     * <p>The Morax job deployment ID. It is empty when the job has not been submitted.</p>
-     * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
      */
     @NameInMap("deploymentId")
     public String deploymentId;
 
-    /**
-     * <p>Specifies whether the nextRunAt time has been reached based on the current database time. This does not indicate that the job has started.</p>
-     */
     @NameInMap("due")
     public Boolean due;
 
-    /**
-     * <p>Specifies whether periodic index building is enabled.</p>
-     */
     @NameInMap("indexEnabled")
     public Boolean indexEnabled;
 
     /**
-     * <p>The maintenance interval in seconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>3600</p>
      */
@@ -77,8 +55,6 @@ public class LanceTableTask extends TeaModel {
     public Integer intervalSeconds;
 
     /**
-     * <p>The Lance namespace. It is case-sensitive and can be up to 2,048 characters in length. An empty string indicates the root namespace. Multiple levels are separated by $.</p>
-     * 
      * <strong>example:</strong>
      * <p>default</p>
      */
@@ -86,8 +62,6 @@ public class LanceTableTask extends TeaModel {
     public String namespaceName;
 
     /**
-     * <p>The next allowed scheduling time in Unix epoch milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1704070800000</p>
      */
@@ -95,8 +69,6 @@ public class LanceTableTask extends TeaModel {
     public Long nextRunAt;
 
     /**
-     * <p>The execution status. SUSPEND indicates idle, and RUNNING indicates that the job is being submitted or tracked.</p>
-     * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
      */
@@ -104,8 +76,6 @@ public class LanceTableTask extends TeaModel {
     public String status;
 
     /**
-     * <p>The Lance table name. It is case-sensitive and can be up to 2,048 characters in length, excluding the .lance suffix.</p>
-     * 
      * <strong>example:</strong>
      * <p>documents</p>
      */
@@ -113,8 +83,6 @@ public class LanceTableTask extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The OSS URI of the Lance dataset.</p>
-     * 
      * <strong>example:</strong>
      * <p>oss://example-bucket/path/documents.lance</p>
      */
@@ -122,8 +90,6 @@ public class LanceTableTask extends TeaModel {
     public String tableUri;
 
     /**
-     * <p>The last update time in Unix epoch milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1704067200000</p>
      */

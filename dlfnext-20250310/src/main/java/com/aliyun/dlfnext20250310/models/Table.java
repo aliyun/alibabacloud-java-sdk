@@ -5,166 +5,91 @@ import com.aliyun.tea.*;
 
 public class Table extends TeaModel {
     /**
-     * <p>The creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741266704867</p>
+     * <p>The time when the table was created.</p>
      */
     @NameInMap("createdAt")
     public Long createdAt;
 
     /**
-     * <p>The creator.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
+     * <p>The user who created the table.</p>
      */
     @NameInMap("createdBy")
     public String createdBy;
 
-    /**
-     * <p>The Iceberg table metadata.</p>
-     */
     @NameInMap("icebergTableMetadata")
     public IcebergTableMetadata icebergTableMetadata;
 
     /**
      * <p>The UUID of the table.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("id")
     public String id;
 
     /**
-     * <p>Specifies whether the table is an external table.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
+     * <p>Indicates whether the table is an external table.</p>
      */
     @NameInMap("isExternal")
     public Boolean isExternal;
 
     /**
      * <p>The name of the table.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>table_test</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
      * <p>The owner of the table.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
      */
     @NameInMap("owner")
     public String owner;
 
     /**
      * <p>The path of the table.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>oss://clg-paimon-xxx/db-xxx/tbl-xxxx</p>
      */
     @NameInMap("path")
     public String path;
 
     /**
-     * <p>The table schema information.</p>
+     * <p>The table schema.</p>
      */
     @NameInMap("schema")
     public Schema schema;
 
     /**
-     * <p>The ID of the table schema information.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
+     * <p>The ID of the table schema.</p>
      */
     @NameInMap("schemaId")
     public Long schemaId;
 
-    /**
-     * <p>The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>active</p>
-     */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The storage class transition status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>None</p>
-     */
     @NameInMap("storageAction")
     public String storageAction;
 
-    /**
-     * <p>The parameters for the storage action.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
-     */
     @NameInMap("storageActionParams")
     public java.util.Map<String, String> storageActionParams;
 
-    /**
-     * <p>The time of the storage class transition.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1764556155852</p>
-     */
     @NameInMap("storageActionTimestamp")
     public Long storageActionTimestamp;
 
-    /**
-     * <p>The storage class.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>STANDARD</p>
-     */
     @NameInMap("storageClass")
     public String storageClass;
 
-    /**
-     * <p>The refresh status of the storage class.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CONFIRMED</p>
-     */
     @NameInMap("storageRefreshStatus")
     public String storageRefreshStatus;
 
-    /**
-     * <p>The type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>PAIMON</p>
-     */
     @NameInMap("type")
     public String type;
 
     /**
-     * <p>The update time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741266704867</p>
+     * <p>The time when the table was last updated.</p>
      */
     @NameInMap("updatedAt")
     public Long updatedAt;
 
     /**
-     * <p>The updater.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:ram::[accountId]:root</p>
+     * <p>The user who last updated the table.</p>
      */
     @NameInMap("updatedBy")
     public String updatedBy;

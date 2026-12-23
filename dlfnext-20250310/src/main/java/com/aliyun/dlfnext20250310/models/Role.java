@@ -23,7 +23,7 @@ public class Role extends TeaModel {
     public String createdBy;
 
     /**
-     * <p>The role description.</p>
+     * <p>The description of the role.</p>
      * 
      * <strong>example:</strong>
      * <p>role_description</p>
@@ -41,7 +41,7 @@ public class Role extends TeaModel {
     public String displayName;
 
     /**
-     * <p>Indicates whether the role is a system role.</p>
+     * <p>Indicates whether the role is a predefined role.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -86,7 +86,7 @@ public class Role extends TeaModel {
     public String updatedBy;
 
     /**
-     * <p>The users for the role.</p>
+     * <p>A list of user information.</p>
      */
     @NameInMap("users")
     public java.util.List<User> users;

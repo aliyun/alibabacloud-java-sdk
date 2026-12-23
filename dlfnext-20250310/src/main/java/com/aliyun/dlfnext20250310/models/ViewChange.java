@@ -4,56 +4,35 @@ package com.aliyun.dlfnext20250310.models;
 import com.aliyun.tea.*;
 
 public class ViewChange extends TeaModel {
-    /**
-     * <p>The type of the view change operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>updateComment</p>
-     */
     @NameInMap("action")
     public String action;
 
     /**
-     * <p>The view comment. Required when you perform the updateComment operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>View update description</p>
+     * <p>required in UpdateComment</p>
      */
     @NameInMap("comment")
     public String comment;
 
     /**
-     * <p>The dialect used in the view query statement. Required when you perform the addDialect, updateDialect, or dropDialect operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>flink</p>
+     * <p>required in AddDialect/UpdateDialect/DropDialect</p>
      */
     @NameInMap("dialect")
     public String dialect;
 
     /**
-     * <p>The key of the view property. Required when you perform the setOption or removeOption operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>view_option</p>
+     * <p>required in SetOption/RemoveOption</p>
      */
     @NameInMap("key")
     public String key;
 
     /**
-     * <p>The view query statement. Required when you perform the addDialect or updateDialect operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SELECT region, SUM(amount) AS total_amount FROM sales GROUP BY region</p>
+     * <p>required in AddDialect/UpdateDialect</p>
      */
     @NameInMap("query")
     public String query;
 
     /**
-     * <p>The value of the view property. Required when you perform the setOption operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>enabled</p>
+     * <p>required in SetOption</p>
      */
     @NameInMap("value")
     public String value;

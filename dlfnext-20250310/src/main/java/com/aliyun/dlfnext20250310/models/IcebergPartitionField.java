@@ -32,7 +32,7 @@ public class IcebergPartitionField extends TeaModel {
     public Long sourceId;
 
     /**
-     * <p>The transform rule.</p>
+     * <p>The transformation rule.</p>
      * 
      * <strong>example:</strong>
      * <p>day</p>
