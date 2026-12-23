@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOptimizationProjectResponseBody extends TeaModel {
     /**
-     * <p>The details of the optimization project.</p>
+     * <p>The optimization project details.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;projectName&quot;:&quot;dingtalk-qa&quot;,&quot;status&quot;:&quot;Active&quot;}</p>

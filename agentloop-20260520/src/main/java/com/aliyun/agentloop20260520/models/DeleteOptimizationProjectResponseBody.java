@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteOptimizationProjectResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the deletion operation is completed.</p>
+     * <p>Indicates whether the deletion operation is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

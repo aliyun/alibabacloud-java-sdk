@@ -262,6 +262,81 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
+     * Sending <code>create</code> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop the generation, set the action to <code>stop</code>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</p>
+     * 
+     * @param request CreateChatRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateChatResponse
+     */
+    public CreateChatResponse createChatWithOptions(CreateChatRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.action)) {
+            body.put("action", request.action);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.digitalEmployeeName)) {
+            body.put("digitalEmployeeName", request.digitalEmployeeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.messages)) {
+            body.put("messages", request.messages);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.threadId)) {
+            body.put("threadId", request.threadId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateChat"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/chat"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateChatResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
+     * Sending <code>create</code> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop the generation, set the action to <code>stop</code>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).</p>
+     * 
+     * @param request CreateChatRequest
+     * @return CreateChatResponse
+     */
+    public CreateChatResponse createChat(CreateChatRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createChatWithOptions(request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Creates a context store.</p>
      * 
@@ -1026,6 +1101,185 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>首次使用全局助手前调用一次，将 <code>name</code> 设为 <code>agentloop_bot</code>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <code>GetLoopieAgent</code> 查询，或调用 <code>CreateLoopieThread</code> 创建会话。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>为当前主账号创建 Loopie 智能体。</p>
+     * 
+     * @param request CreateLoopieAgentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateLoopieAgentResponse
+     */
+    public CreateLoopieAgentResponse createLoopieAgentWithOptions(CreateLoopieAgentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateLoopieAgent"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateLoopieAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>首次使用全局助手前调用一次，将 <code>name</code> 设为 <code>agentloop_bot</code>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <code>GetLoopieAgent</code> 查询，或调用 <code>CreateLoopieThread</code> 创建会话。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>为当前主账号创建 Loopie 智能体。</p>
+     * 
+     * @param request CreateLoopieAgentRequest
+     * @return CreateLoopieAgentResponse
+     */
+    public CreateLoopieAgentResponse createLoopieAgent(CreateLoopieAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createLoopieAgentWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</p>
+     * 
+     * @param request CreateLoopieArtifactUploadTokenRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateLoopieArtifactUploadTokenResponse
+     */
+    public CreateLoopieArtifactUploadTokenResponse createLoopieArtifactUploadTokenWithOptions(CreateLoopieArtifactUploadTokenRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.artifactPath)) {
+            body.put("artifactPath", request.artifactPath);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateLoopieArtifactUploadToken"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/artifact/uploadToken"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateLoopieArtifactUploadTokenResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.</p>
+     * 
+     * @param request CreateLoopieArtifactUploadTokenRequest
+     * @return CreateLoopieArtifactUploadTokenResponse
+     */
+    public CreateLoopieArtifactUploadTokenResponse createLoopieArtifactUploadToken(CreateLoopieArtifactUploadTokenRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createLoopieArtifactUploadTokenWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a Loopie session and returns the session ID for sending messages and querying history.</p>
+     * 
+     * @param request CreateLoopieThreadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateLoopieThreadResponse
+     */
+    public CreateLoopieThreadResponse createLoopieThreadWithOptions(String name, CreateLoopieThreadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentspace)) {
+            body.put("agentspace", request.agentspace);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.attributes)) {
+            body.put("attributes", request.attributes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("title", request.title);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateLoopieThread"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/threads"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateLoopieThreadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a Loopie session and returns the session ID for sending messages and querying history.</p>
+     * 
+     * @param request CreateLoopieThreadRequest
+     * @return CreateLoopieThreadResponse
+     */
+    public CreateLoopieThreadResponse createLoopieThread(String name, CreateLoopieThreadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createLoopieThreadWithOptions(name, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.</p>
      * 
@@ -1098,7 +1352,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an optimization project.</p>
@@ -1153,7 +1407,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an optimization project.</p>
@@ -1954,7 +2208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</p>
+     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an optimization project.</p>
@@ -1991,7 +2245,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</p>
+     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an optimization project.</p>
@@ -2846,7 +3100,215 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</p>
+     * <p>Currently, the <code>name</code> parameter is fixed to <code>agentloop_bot</code>. Call <code>CreateLoopieAgent</code> to initialize the agent before the first use.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the Loopie agent of the current Alibaba Cloud account by business name.</p>
+     * 
+     * @param request GetLoopieAgentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLoopieAgentResponse
+     */
+    public GetLoopieAgentResponse getLoopieAgentWithOptions(String name, GetLoopieAgentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLoopieAgent"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLoopieAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Currently, the <code>name</code> parameter is fixed to <code>agentloop_bot</code>. Call <code>CreateLoopieAgent</code> to initialize the agent before the first use.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the Loopie agent of the current Alibaba Cloud account by business name.</p>
+     * 
+     * @param request GetLoopieAgentRequest
+     * @return GetLoopieAgentResponse
+     */
+    public GetLoopieAgentResponse getLoopieAgent(String name, GetLoopieAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getLoopieAgentWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>请在返回的 <code>expire</code> 时间前使用下载地址。<code>artifactPath</code> 须指向具体文件（不能以 <code>/</code> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>为指定的 Loopie 产物文件生成临时下载地址。</p>
+     * 
+     * @param request GetLoopieArtifactDownloadUrlRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLoopieArtifactDownloadUrlResponse
+     */
+    public GetLoopieArtifactDownloadUrlResponse getLoopieArtifactDownloadUrlWithOptions(GetLoopieArtifactDownloadUrlRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.artifactPath)) {
+            query.put("artifactPath", request.artifactPath);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLoopieArtifactDownloadUrl"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/artifact/downloadUrl"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLoopieArtifactDownloadUrlResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>请在返回的 <code>expire</code> 时间前使用下载地址。<code>artifactPath</code> 须指向具体文件（不能以 <code>/</code> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>为指定的 Loopie 产物文件生成临时下载地址。</p>
+     * 
+     * @param request GetLoopieArtifactDownloadUrlRequest
+     * @return GetLoopieArtifactDownloadUrlResponse
+     */
+    public GetLoopieArtifactDownloadUrlResponse getLoopieArtifactDownloadUrl(GetLoopieArtifactDownloadUrlRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getLoopieArtifactDownloadUrlWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtain the <code>threadId</code> through <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. To read historical messages, call <code>GetLoopieThreadData</code>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the title, status, and context of a Loopie session by session ID.</p>
+     * 
+     * @param request GetLoopieThreadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLoopieThreadResponse
+     */
+    public GetLoopieThreadResponse getLoopieThreadWithOptions(String name, String threadId, GetLoopieThreadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLoopieThread"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/threads/" + com.aliyun.openapiutil.Client.getEncodeParam(threadId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLoopieThreadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtain the <code>threadId</code> through <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. To read historical messages, call <code>GetLoopieThreadData</code>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the title, status, and context of a Loopie session by session ID.</p>
+     * 
+     * @param request GetLoopieThreadRequest
+     * @return GetLoopieThreadResponse
+     */
+    public GetLoopieThreadResponse getLoopieThread(String name, String threadId, GetLoopieThreadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getLoopieThreadWithOptions(name, threadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the historical messages of a Loopie session by session ID by using paging.</p>
+     * 
+     * @param request GetLoopieThreadDataRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetLoopieThreadDataResponse
+     */
+    public GetLoopieThreadDataResponse getLoopieThreadDataWithOptions(String name, String threadId, GetLoopieThreadDataRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetLoopieThreadData"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/threads/" + com.aliyun.openapiutil.Client.getEncodeParam(threadId) + "/data"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetLoopieThreadDataResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the historical messages of a Loopie session by session ID by using paging.</p>
+     * 
+     * @param request GetLoopieThreadDataRequest
+     * @return GetLoopieThreadDataResponse
+     */
+    public GetLoopieThreadDataResponse getLoopieThreadData(String name, String threadId, GetLoopieThreadDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getLoopieThreadDataWithOptions(name, threadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries an optimization project.</p>
@@ -2877,7 +3339,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</p>
+     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries an optimization project.</p>
@@ -4026,7 +4488,149 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</p>
+     * <p>The session artifact folder uses <code>threads/{threadId}/</code>, and the upload folder uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</p>
+     * 
+     * @param request ListLoopieArtifactsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListLoopieArtifactsResponse
+     */
+    public ListLoopieArtifactsResponse listLoopieArtifactsWithOptions(String name, ListLoopieArtifactsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.artifactPath)) {
+            query.put("artifactPath", request.artifactPath);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListLoopieArtifacts"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/artifacts"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListLoopieArtifactsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The session artifact folder uses <code>threads/{threadId}/</code>, and the upload folder uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.</p>
+     * 
+     * @param request ListLoopieArtifactsRequest
+     * @return ListLoopieArtifactsResponse
+     */
+    public ListLoopieArtifactsResponse listLoopieArtifacts(String name, ListLoopieArtifactsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listLoopieArtifactsWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, keep the filter conditions unchanged and continue to paginate, even if the <code>threads</code> array on the current page is empty. When filtering for global assistant sessions, filter by <code>attributes.entry_type</code> being <code>global_assistant</code> in the returned items.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</p>
+     * 
+     * @param request ListLoopieThreadsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListLoopieThreadsResponse
+     */
+    public ListLoopieThreadsResponse listLoopieThreadsWithOptions(String name, ListLoopieThreadsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentspace)) {
+            query.put("agentspace", request.agentspace);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeMission)) {
+            query.put("includeMission", request.includeMission);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.objectId)) {
+            query.put("objectId", request.objectId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.objectType)) {
+            query.put("objectType", request.objectType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.threadId)) {
+            query.put("threadId", request.threadId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListLoopieThreads"),
+            new TeaPair("version", "2026-05-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/threads"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListLoopieThreadsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, keep the filter conditions unchanged and continue to paginate, even if the <code>threads</code> array on the current page is empty. When filtering for global assistant sessions, filter by <code>attributes.entry_type</code> being <code>global_assistant</code> in the returned items.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.</p>
+     * 
+     * @param request ListLoopieThreadsRequest
+     * @return ListLoopieThreadsResponse
+     */
+    public ListLoopieThreadsResponse listLoopieThreads(String name, ListLoopieThreadsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listLoopieThreadsWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists optimization projects.</p>
@@ -4067,7 +4671,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</p>
+     * <p>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists optimization projects.</p>
@@ -4814,6 +5418,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public RunPipelineResponse runPipelineWithOptions(String agentSpace, String pipelineName, RunPipelineRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.backfill)) {
+            body.put("backfill", request.backfill);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.fromTime)) {
             body.put("fromTime", request.fromTime);
         }
@@ -5904,7 +6512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates an optimization project.</p>
@@ -5955,7 +6563,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates an optimization project.</p>

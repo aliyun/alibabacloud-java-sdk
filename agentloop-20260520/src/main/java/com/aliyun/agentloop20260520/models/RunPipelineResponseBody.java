@@ -49,6 +49,15 @@ public class RunPipelineResponseBody extends TeaModel {
     @NameInMap("status")
     public String status;
 
+    /**
+     * <p>The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Backfill</p>
+     */
+    @NameInMap("triggerType")
+    public String triggerType;
+
     public static RunPipelineResponseBody build(java.util.Map<String, ?> map) throws Exception {
         RunPipelineResponseBody self = new RunPipelineResponseBody();
         return TeaModel.build(map, self);
@@ -92,6 +101,14 @@ public class RunPipelineResponseBody extends TeaModel {
     }
     public String getStatus() {
         return this.status;
+    }
+
+    public RunPipelineResponseBody setTriggerType(String triggerType) {
+        this.triggerType = triggerType;
+        return this;
+    }
+    public String getTriggerType() {
+        return this.triggerType;
     }
 
 }

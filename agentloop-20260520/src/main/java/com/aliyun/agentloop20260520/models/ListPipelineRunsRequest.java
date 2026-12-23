@@ -50,7 +50,7 @@ public class ListPipelineRunsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>Filters the results by trigger type. Valid values: Manual, Scheduled, and RunOnce. If you do not specify this parameter, the results are not filtered by trigger type.</p>
+     * <p>Filters by trigger type. Valid values: Manual, Scheduled, and RunOnce. If you do not specify this parameter, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>Scheduled</p>

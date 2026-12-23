@@ -29,6 +29,18 @@ public class GetPipelineRunResponseBody extends TeaModel {
     public Integer attempt;
 
     /**
+     * <p>The frozen configuration for the current backfill.</p>
+     */
+    @NameInMap("backfill")
+    public GetPipelineRunResponseBodyBackfill backfill;
+
+    /**
+     * <p>The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.</p>
+     */
+    @NameInMap("backfillStats")
+    public GetPipelineRunResponseBodyBackfillStats backfillStats;
+
+    /**
      * <p>The semantic error code.</p>
      * 
      * <strong>example:</strong>
@@ -198,7 +210,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
     public String triggerTime;
 
     /**
-     * <p>The trigger type. Valid values: Scheduled, Manual, and RunOnce.</p>
+     * <p>The trigger type: Scheduled, Manual, or RunOnce.</p>
      * 
      * <strong>example:</strong>
      * <p>Scheduled</p>
@@ -233,6 +245,22 @@ public class GetPipelineRunResponseBody extends TeaModel {
     }
     public Integer getAttempt() {
         return this.attempt;
+    }
+
+    public GetPipelineRunResponseBody setBackfill(GetPipelineRunResponseBodyBackfill backfill) {
+        this.backfill = backfill;
+        return this;
+    }
+    public GetPipelineRunResponseBodyBackfill getBackfill() {
+        return this.backfill;
+    }
+
+    public GetPipelineRunResponseBody setBackfillStats(GetPipelineRunResponseBodyBackfillStats backfillStats) {
+        this.backfillStats = backfillStats;
+        return this;
+    }
+    public GetPipelineRunResponseBodyBackfillStats getBackfillStats() {
+        return this.backfillStats;
     }
 
     public GetPipelineRunResponseBody setErrorCode(String errorCode) {
@@ -688,6 +716,155 @@ public class GetPipelineRunResponseBody extends TeaModel {
         }
         public Long getTotalTokens() {
             return this.totalTokens;
+        }
+
+    }
+
+    public static class GetPipelineRunResponseBodyBackfill extends TeaModel {
+        /**
+         * <p>The UUID v4 confirmed for the current run, which is shared across all windows.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>e806cf4b-3548-45cc-9404-0f1567aa2147</p>
+         */
+        @NameInMap("backfillId")
+        public String backfillId;
+
+        /**
+         * <p>The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.</p>
+         */
+        @NameInMap("keyColumns")
+        public java.util.List<String> keyColumns;
+
+        /**
+         * <p>The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SkipExisting</p>
+         */
+        @NameInMap("onConflict")
+        public String onConflict;
+
+        public static GetPipelineRunResponseBodyBackfill build(java.util.Map<String, ?> map) throws Exception {
+            GetPipelineRunResponseBodyBackfill self = new GetPipelineRunResponseBodyBackfill();
+            return TeaModel.build(map, self);
+        }
+
+        public GetPipelineRunResponseBodyBackfill setBackfillId(String backfillId) {
+            this.backfillId = backfillId;
+            return this;
+        }
+        public String getBackfillId() {
+            return this.backfillId;
+        }
+
+        public GetPipelineRunResponseBodyBackfill setKeyColumns(java.util.List<String> keyColumns) {
+            this.keyColumns = keyColumns;
+            return this;
+        }
+        public java.util.List<String> getKeyColumns() {
+            return this.keyColumns;
+        }
+
+        public GetPipelineRunResponseBodyBackfill setOnConflict(String onConflict) {
+            this.onConflict = onConflict;
+            return this;
+        }
+        public String getOnConflict() {
+            return this.onConflict;
+        }
+
+    }
+
+    public static class GetPipelineRunResponseBodyBackfillStats extends TeaModel {
+        /**
+         * <p>The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("conflicts")
+        public Long conflicts;
+
+        /**
+         * <p>The number of records that are confirmed to be inserted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9</p>
+         */
+        @NameInMap("inserted")
+        public Long inserted;
+
+        /**
+         * <p>The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>15</p>
+         */
+        @NameInMap("skipped")
+        public Long skipped;
+
+        /**
+         * <p>The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("unconfirmed")
+        public Long unconfirmed;
+
+        /**
+         * <p>The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("updated")
+        public Long updated;
+
+        public static GetPipelineRunResponseBodyBackfillStats build(java.util.Map<String, ?> map) throws Exception {
+            GetPipelineRunResponseBodyBackfillStats self = new GetPipelineRunResponseBodyBackfillStats();
+            return TeaModel.build(map, self);
+        }
+
+        public GetPipelineRunResponseBodyBackfillStats setConflicts(Long conflicts) {
+            this.conflicts = conflicts;
+            return this;
+        }
+        public Long getConflicts() {
+            return this.conflicts;
+        }
+
+        public GetPipelineRunResponseBodyBackfillStats setInserted(Long inserted) {
+            this.inserted = inserted;
+            return this;
+        }
+        public Long getInserted() {
+            return this.inserted;
+        }
+
+        public GetPipelineRunResponseBodyBackfillStats setSkipped(Long skipped) {
+            this.skipped = skipped;
+            return this;
+        }
+        public Long getSkipped() {
+            return this.skipped;
+        }
+
+        public GetPipelineRunResponseBodyBackfillStats setUnconfirmed(Long unconfirmed) {
+            this.unconfirmed = unconfirmed;
+            return this;
+        }
+        public Long getUnconfirmed() {
+            return this.unconfirmed;
+        }
+
+        public GetPipelineRunResponseBodyBackfillStats setUpdated(Long updated) {
+            this.updated = updated;
+            return this;
+        }
+        public Long getUpdated() {
+            return this.updated;
         }
 
     }

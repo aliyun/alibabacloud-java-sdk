@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOptimizationProjectsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of items per page for the current query.</p>
+     * <p>The maximum number of results per page for this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListOptimizationProjectsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>An empty string indicates that the last page has been reached.</p>
+     * <p>An empty string indicates that the last page is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJ2IjoxLCJsayI6ImRpbmd0YWxrLXFhIn0.9-SlYAIYfBTWhYruMsV3m1UPW0JDDb1GDtwT5aTT0Wg</p>

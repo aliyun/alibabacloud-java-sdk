@@ -18,7 +18,7 @@ public class InvokeGymActionRequest extends TeaModel {
      * <p>Extended parameters for the action. When action is smoke, supports sampleInput (JSON object or string) and force (boolean, default false); when action is release, supports optional reason (string, up to 256 characters)</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;请返回连通性自检响应&quot;},&quot;force&quot;:false}</p>
+     * <p>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;Return the connectivity self-check response&quot;},&quot;force&quot;:false}</p>
      */
     @NameInMap("params")
     public java.util.Map<String, ?> params;
