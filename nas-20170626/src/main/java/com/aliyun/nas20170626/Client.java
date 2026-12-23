@@ -3061,6 +3061,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("FsetId", request.fsetId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.mountTargetType)) {
+            query.put("MountTargetType", request.mountTargetType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.path)) {
             query.put("Path", request.path);
         }
@@ -7515,17 +7519,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information about protocol service export directories.
+     * <p>Queries the details of protocol service export directories.
      * <strong>Before you begin</strong>
-     * Before you call this operation, make sure that each dependent resource in the following three-tier resource model exists:</p>
+     * Before you call this operation, make sure that the following dependent resources in the three-tier resource model exist:</p>
      * <ol>
-     * <li><strong>File system (FileSystem)</strong>: Call <a href="https://www.alibabacloud.com/help/en/nas/developer-reference/api-nas-2017-06-26-describefilesystems">DescribeFileSystems</a> to obtain the FileSystemId.</li>
-     * <li><strong>Protocol service (ProtocolService)</strong>: Call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs">DescribeProtocolService</a> to obtain the ProtocolServiceId, or call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolservice-cpfs">CreateProtocolService</a> to create a protocol service.</li>
-     * <li><strong>Export directory (ProtocolMountTarget)</strong>: Call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs">CreateProtocolMountTarget</a> to create an export directory and obtain the ExportId, or call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs">DescribeProtocolMountTarget</a> to query the export directory.</li>
+     * <li><strong>File system (FileSystem)</strong>: Call the <a href="https://www.alibabacloud.com/help/en/nas/developer-reference/api-nas-2017-06-26-describefilesystems">DescribeFileSystems</a> operation to obtain the FileSystemId.</li>
+     * <li><strong>Protocol service (ProtocolService)</strong>: Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs">DescribeProtocolService</a> operation to obtain the ProtocolServiceId, or call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolservice-cpfs">CreateProtocolService</a> operation to create a protocol service.</li>
+     * <li><strong>Export directory (ProtocolMountTarget)</strong>: Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs">CreateProtocolMountTarget</a> operation to create an export directory and obtain the ExportId, or call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs">DescribeProtocolMountTarget</a> operation to query export directories.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about protocol service export directories.</p>
+     * <p>Queries the details of protocol service export directories.</p>
      * 
      * @param request GetProtocolMountTargetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7577,17 +7581,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information about protocol service export directories.
+     * <p>Queries the details of protocol service export directories.
      * <strong>Before you begin</strong>
-     * Before you call this operation, make sure that each dependent resource in the following three-tier resource model exists:</p>
+     * Before you call this operation, make sure that the following dependent resources in the three-tier resource model exist:</p>
      * <ol>
-     * <li><strong>File system (FileSystem)</strong>: Call <a href="https://www.alibabacloud.com/help/en/nas/developer-reference/api-nas-2017-06-26-describefilesystems">DescribeFileSystems</a> to obtain the FileSystemId.</li>
-     * <li><strong>Protocol service (ProtocolService)</strong>: Call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs">DescribeProtocolService</a> to obtain the ProtocolServiceId, or call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolservice-cpfs">CreateProtocolService</a> to create a protocol service.</li>
-     * <li><strong>Export directory (ProtocolMountTarget)</strong>: Call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs">CreateProtocolMountTarget</a> to create an export directory and obtain the ExportId, or call <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs">DescribeProtocolMountTarget</a> to query the export directory.</li>
+     * <li><strong>File system (FileSystem)</strong>: Call the <a href="https://www.alibabacloud.com/help/en/nas/developer-reference/api-nas-2017-06-26-describefilesystems">DescribeFileSystems</a> operation to obtain the FileSystemId.</li>
+     * <li><strong>Protocol service (ProtocolService)</strong>: Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs">DescribeProtocolService</a> operation to obtain the ProtocolServiceId, or call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolservice-cpfs">CreateProtocolService</a> operation to create a protocol service.</li>
+     * <li><strong>Export directory (ProtocolMountTarget)</strong>: Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs">CreateProtocolMountTarget</a> operation to create an export directory and obtain the ExportId, or call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs">DescribeProtocolMountTarget</a> operation to query export directories.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about protocol service export directories.</p>
+     * <p>Queries the details of protocol service export directories.</p>
      * 
      * @param request GetProtocolMountTargetRequest
      * @return GetProtocolMountTargetResponse

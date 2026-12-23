@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetProtocolMountTargetRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on your client to ensure that the value is unique across different requests.</p>
-     * <p>The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests.</p>
+     * <p>The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
      * </blockquote>
@@ -22,7 +22,7 @@ public class GetProtocolMountTargetRequest extends TeaModel {
      * <p><strong>How to obtain</strong>:</p>
      * <ul>
      * <li>Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-createprotocolmounttarget-cpfs">CreateProtocolMountTarget</a> operation to create an export directory and obtain the ExportId from the response.</li>
-     * <li>Alternatively, call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs">DescribeProtocolMountTarget</a> operation to query the export directory list and obtain the ExportId from the response.</li>
+     * <li>Alternatively, call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolmounttarget-cpfs">DescribeProtocolMountTarget</a> operation to query the list of export directories and obtain the ExportId from the response.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -61,7 +61,7 @@ public class GetProtocolMountTargetRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.</p>
+     * <p>The token that is used to retrieve the next page of results when the returned results are truncated.</p>
      * 
      * <strong>example:</strong>
      * <p>M18xMA==</p>
@@ -71,7 +71,7 @@ public class GetProtocolMountTargetRequest extends TeaModel {
 
     /**
      * <p>The ID of the protocol service. <strong>Required</strong>.</p>
-     * <p><strong>How to obtain</strong>: Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs">DescribeProtocolService</a> operation to query the protocol service list and obtain the ProtocolServiceId from the response.</p>
+     * <p><strong>How to obtain</strong>: Call the <a href="https://www.alibabacloud.com/help/en/cpfs/cpfsonecs/developer-reference/api-nas-2017-06-26-describeprotocolservice-cpfs">DescribeProtocolService</a> operation to query the list of protocol services and obtain the ProtocolServiceId from the response.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

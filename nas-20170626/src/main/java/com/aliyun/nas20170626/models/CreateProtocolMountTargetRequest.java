@@ -86,6 +86,15 @@ public class CreateProtocolMountTargetRequest extends TeaModel {
     public String fsetId;
 
     /**
+     * <p>The mount target type. Valid values: CPFS-NFS and NFS.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CPFS-NFS</p>
+     */
+    @NameInMap("MountTargetType")
+    public String mountTargetType;
+
+    /**
      * <p>The path of the CPFS directory to be exported.</p>
      * <p>Limits:</p>
      * <ul>
@@ -207,6 +216,14 @@ public class CreateProtocolMountTargetRequest extends TeaModel {
     }
     public String getFsetId() {
         return this.fsetId;
+    }
+
+    public CreateProtocolMountTargetRequest setMountTargetType(String mountTargetType) {
+        this.mountTargetType = mountTargetType;
+        return this;
+    }
+    public String getMountTargetType() {
+        return this.mountTargetType;
     }
 
     public CreateProtocolMountTargetRequest setPath(String path) {

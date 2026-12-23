@@ -80,7 +80,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
          * <p>The description of the protocol service export directory.</p>
          * 
          * <strong>example:</strong>
-         * <p>The description of the protocol service export directory.</p>
+         * <p>此协议服务导出目录的描述。</p>
          */
         @NameInMap("Description")
         public String description;
@@ -102,6 +102,15 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
          */
         @NameInMap("FsetId")
         public String fsetId;
+
+        /**
+         * <p>The mount target type. Valid values: CPFS-NFS and NFS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CPFS-NFS</p>
+         */
+        @NameInMap("MountTargetType")
+        public String mountTargetType;
 
         /**
          * <p>The exported directory of the protocol service.</p>
@@ -215,6 +224,14 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
         }
         public String getFsetId() {
             return this.fsetId;
+        }
+
+        public DescribeProtocolMountTargetResponseBodyProtocolMountTargets setMountTargetType(String mountTargetType) {
+            this.mountTargetType = mountTargetType;
+            return this;
+        }
+        public String getMountTargetType() {
+            return this.mountTargetType;
         }
 
         public DescribeProtocolMountTargetResponseBodyProtocolMountTargets setPath(String path) {
