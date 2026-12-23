@@ -89,6 +89,13 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
         public String apiKeyId;
 
         /**
+         * <strong>example:</strong>
+         * <p>MAIN</p>
+         */
+        @NameInMap("KeyType")
+        public String keyType;
+
+        /**
          * <p>The new masked API key returned by Model Studio, such as sk_***cdef.</p>
          * 
          * <strong>example:</strong>
@@ -96,6 +103,13 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
          */
         @NameInMap("MaskedApiKey")
         public String maskedApiKey;
+
+        /**
+         * <strong>example:</strong>
+         * <p>123456</p>
+         */
+        @NameInMap("ParentApiKeyId")
+        public String parentApiKeyId;
 
         /**
          * <p>The new plaintext API key returned by Model Studio. This key is returned only once during the reset operation.</p>
@@ -137,12 +151,28 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
             return this.apiKeyId;
         }
 
+        public RotateTokenPlanKeyResponseBodyData setKeyType(String keyType) {
+            this.keyType = keyType;
+            return this;
+        }
+        public String getKeyType() {
+            return this.keyType;
+        }
+
         public RotateTokenPlanKeyResponseBodyData setMaskedApiKey(String maskedApiKey) {
             this.maskedApiKey = maskedApiKey;
             return this;
         }
         public String getMaskedApiKey() {
             return this.maskedApiKey;
+        }
+
+        public RotateTokenPlanKeyResponseBodyData setParentApiKeyId(String parentApiKeyId) {
+            this.parentApiKeyId = parentApiKeyId;
+            return this;
+        }
+        public String getParentApiKeyId() {
+            return this.parentApiKeyId;
         }
 
         public RotateTokenPlanKeyResponseBodyData setPlainApiKey(String plainApiKey) {

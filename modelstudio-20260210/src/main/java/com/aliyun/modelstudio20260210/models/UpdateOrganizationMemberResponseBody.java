@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateOrganizationMemberResponseBody extends TeaModel {
     /**
-     * <p>The error code. This parameter is empty if the request is successful.</p>
+     * <p>The response status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -17,13 +17,13 @@ public class UpdateOrganizationMemberResponseBody extends TeaModel {
      * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
-     * <p>None</p>
+     * <p>200</p>
      */
     @NameInMap("HttpStatusCode")
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message. This parameter is empty if the request is successful.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>Successful</p>

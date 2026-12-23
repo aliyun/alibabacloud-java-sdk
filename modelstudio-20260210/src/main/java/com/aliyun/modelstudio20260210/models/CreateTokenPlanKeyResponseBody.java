@@ -103,6 +103,13 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
         public String description;
 
         /**
+         * <strong>example:</strong>
+         * <p>MAIN</p>
+         */
+        @NameInMap("KeyType")
+        public String keyType;
+
+        /**
          * <p>The masked API key returned by Model Studio, such as sk_***cdef.</p>
          * 
          * <strong>example:</strong>
@@ -110,6 +117,20 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
          */
         @NameInMap("MaskedApiKey")
         public String maskedApiKey;
+
+        /**
+         * <strong>example:</strong>
+         * <p>默认API Key</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <strong>example:</strong>
+         * <p>12345</p>
+         */
+        @NameInMap("ParentApiKeyId")
+        public String parentApiKeyId;
 
         /**
          * <p>The plaintext API key returned by Model Studio. This key is returned only once upon creation.</p>
@@ -158,12 +179,36 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
             return this.description;
         }
 
+        public CreateTokenPlanKeyResponseBodyData setKeyType(String keyType) {
+            this.keyType = keyType;
+            return this;
+        }
+        public String getKeyType() {
+            return this.keyType;
+        }
+
         public CreateTokenPlanKeyResponseBodyData setMaskedApiKey(String maskedApiKey) {
             this.maskedApiKey = maskedApiKey;
             return this;
         }
         public String getMaskedApiKey() {
             return this.maskedApiKey;
+        }
+
+        public CreateTokenPlanKeyResponseBodyData setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public CreateTokenPlanKeyResponseBodyData setParentApiKeyId(String parentApiKeyId) {
+            this.parentApiKeyId = parentApiKeyId;
+            return this;
+        }
+        public String getParentApiKeyId() {
+            return this.parentApiKeyId;
         }
 
         public CreateTokenPlanKeyResponseBodyData setPlainApiKey(String plainApiKey) {

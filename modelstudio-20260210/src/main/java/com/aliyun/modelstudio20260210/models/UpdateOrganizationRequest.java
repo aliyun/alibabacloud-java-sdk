@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateOrganizationRequest extends TeaModel {
     /**
-     * <p>The description of the organization.</p>
+     * <p>The organization description.</p>
      * 
      * <strong>example:</strong>
      * <p>New organization description</p>
@@ -14,7 +14,7 @@ public class UpdateOrganizationRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the organization.</p>
+     * <p>The organization name.</p>
      * 
      * <strong>example:</strong>
      * <p>New organization name</p>

@@ -566,6 +566,13 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
         public String accountName;
 
         /**
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("ApiKeyCount")
+        public Integer apiKeyCount;
+
+        /**
          * <p>API Key ID</p>
          * 
          * <strong>example:</strong>
@@ -687,6 +694,14 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
         }
         public String getAccountName() {
             return this.accountName;
+        }
+
+        public ListOrganizationMembersResponseBodyData setApiKeyCount(Integer apiKeyCount) {
+            this.apiKeyCount = apiKeyCount;
+            return this;
+        }
+        public Integer getApiKeyCount() {
+            return this.apiKeyCount;
         }
 
         public ListOrganizationMembersResponseBodyData setApiKeyId(String apiKeyId) {

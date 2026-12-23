@@ -23,6 +23,13 @@ public class CreateTokenPlanKeyRequest extends TeaModel {
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <strong>example:</strong>
+     * <p>默认API Key</p>
+     */
+    @NameInMap("Name")
+    public String name;
+
     public static CreateTokenPlanKeyRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateTokenPlanKeyRequest self = new CreateTokenPlanKeyRequest();
         return TeaModel.build(map, self);
@@ -42,6 +49,14 @@ public class CreateTokenPlanKeyRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public CreateTokenPlanKeyRequest setName(String name) {
+        this.name = name;
+        return this;
+    }
+    public String getName() {
+        return this.name;
     }
 
 }
