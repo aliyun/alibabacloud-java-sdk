@@ -269,6 +269,12 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
 
     public static class ListLlmTemplatesResponseBodyData extends TeaModel {
         /**
+         * <p>When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.</p>
+         */
+        @NameInMap("Capabilities")
+        public java.util.List<String> capabilities;
+
+        /**
          * <p>The model configuration JSON object.</p>
          * 
          * <strong>example:</strong>
@@ -419,6 +425,14 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         public static ListLlmTemplatesResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListLlmTemplatesResponseBodyData self = new ListLlmTemplatesResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public ListLlmTemplatesResponseBodyData setCapabilities(java.util.List<String> capabilities) {
+            this.capabilities = capabilities;
+            return this;
+        }
+        public java.util.List<String> getCapabilities() {
+            return this.capabilities;
         }
 
         public ListLlmTemplatesResponseBodyData setConfig(String config) {
