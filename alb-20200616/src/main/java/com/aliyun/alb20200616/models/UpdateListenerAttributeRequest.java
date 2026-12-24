@@ -43,6 +43,13 @@ public class UpdateListenerAttributeRequest extends TeaModel {
     public String clientToken;
 
     /**
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
+    @NameInMap("ConnectTimeout")
+    public Integer connectTimeout;
+
+    /**
      * <p>The list of default rule actions.</p>
      */
     @NameInMap("DefaultActions")
@@ -191,6 +198,14 @@ public class UpdateListenerAttributeRequest extends TeaModel {
     }
     public String getClientToken() {
         return this.clientToken;
+    }
+
+    public UpdateListenerAttributeRequest setConnectTimeout(Integer connectTimeout) {
+        this.connectTimeout = connectTimeout;
+        return this;
+    }
+    public Integer getConnectTimeout() {
+        return this.connectTimeout;
     }
 
     public UpdateListenerAttributeRequest setDefaultActions(java.util.List<UpdateListenerAttributeRequestDefaultActions> defaultActions) {

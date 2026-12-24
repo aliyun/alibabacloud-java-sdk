@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAddressIpVersionRequest extends TeaModel {
     /**
-     * <p>The target IP address version. A value of <code>Ipv4</code> indicates IPv4 single-stack. A value of <code>DualStack</code> indicates IPv4/IPv6 dual-stack.</p>
+     * <p>The target IP address version. A value of <code>Ipv4</code> indicates IPv4 single-stack. A value of <code>DualStack</code> indicates IPv4 and IPv6 dual-stack.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateAddressIpVersionRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. A value of <code>true</code> indicates that only the request parameters and business conditions are verified. If the verification passes, <code>DryRunOperation</code> is returned. If the verification fails, the corresponding error is returned. In both cases, the instance is not changed. A value of <code>false</code> is the default value and indicates that the change is submitted after the verification passes.</p>
+     * <p>Specifies whether to perform a dry run. A value of <code>true</code> indicates that only the request parameters and business conditions are verified. If the verification passes, <code>DryRunOperation</code> is returned. If the verification fails, a corresponding error is returned. In both cases, the instance is not changed. A value of <code>false</code> is the default value, which indicates that the change is submitted after the verification passes.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -30,6 +30,9 @@ public class CreateServerGroupRequest extends TeaModel {
     @NameInMap("ConnectionDrainConfig")
     public CreateServerGroupRequestConnectionDrainConfig connectionDrainConfig;
 
+    @NameInMap("ConnectionSettings")
+    public java.util.List<CreateServerGroupRequestConnectionSettings> connectionSettings;
+
     /**
      * <p>Specifies whether to enable cross-zone load balancing for the server group. Valid values:</p>
      * <ul>
@@ -268,6 +271,14 @@ public class CreateServerGroupRequest extends TeaModel {
         return this.connectionDrainConfig;
     }
 
+    public CreateServerGroupRequest setConnectionSettings(java.util.List<CreateServerGroupRequestConnectionSettings> connectionSettings) {
+        this.connectionSettings = connectionSettings;
+        return this;
+    }
+    public java.util.List<CreateServerGroupRequestConnectionSettings> getConnectionSettings() {
+        return this.connectionSettings;
+    }
+
     public CreateServerGroupRequest setCrossZoneEnabled(Boolean crossZoneEnabled) {
         this.crossZoneEnabled = crossZoneEnabled;
         return this;
@@ -448,6 +459,44 @@ public class CreateServerGroupRequest extends TeaModel {
         }
         public Integer getConnectionDrainTimeout() {
             return this.connectionDrainTimeout;
+        }
+
+    }
+
+    public static class CreateServerGroupRequestConnectionSettings extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>RequestTimeout</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <strong>example:</strong>
+         * <p>600</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static CreateServerGroupRequestConnectionSettings build(java.util.Map<String, ?> map) throws Exception {
+            CreateServerGroupRequestConnectionSettings self = new CreateServerGroupRequestConnectionSettings();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateServerGroupRequestConnectionSettings setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public CreateServerGroupRequestConnectionSettings setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
         }
 
     }

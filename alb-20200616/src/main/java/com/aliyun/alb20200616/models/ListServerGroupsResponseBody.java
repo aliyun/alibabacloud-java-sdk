@@ -141,6 +141,44 @@ public class ListServerGroupsResponseBody extends TeaModel {
 
     }
 
+    public static class ListServerGroupsResponseBodyServerGroupsConnectionSettings extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>RequestTimeout</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <strong>example:</strong>
+         * <p>600</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static ListServerGroupsResponseBodyServerGroupsConnectionSettings build(java.util.Map<String, ?> map) throws Exception {
+            ListServerGroupsResponseBodyServerGroupsConnectionSettings self = new ListServerGroupsResponseBodyServerGroupsConnectionSettings();
+            return TeaModel.build(map, self);
+        }
+
+        public ListServerGroupsResponseBodyServerGroupsConnectionSettings setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public ListServerGroupsResponseBodyServerGroupsConnectionSettings setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
+    }
+
     public static class ListServerGroupsResponseBodyServerGroupsHealthCheckConfig extends TeaModel {
         /**
          * <p>The list of status codes that indicate a successful health check.</p>
@@ -646,6 +684,9 @@ public class ListServerGroupsResponseBody extends TeaModel {
         @NameInMap("ConnectionDrainConfig")
         public ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig connectionDrainConfig;
 
+        @NameInMap("ConnectionSettings")
+        public java.util.List<ListServerGroupsResponseBodyServerGroupsConnectionSettings> connectionSettings;
+
         /**
          * <p>The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
          * 
@@ -892,6 +933,14 @@ public class ListServerGroupsResponseBody extends TeaModel {
         }
         public ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig getConnectionDrainConfig() {
             return this.connectionDrainConfig;
+        }
+
+        public ListServerGroupsResponseBodyServerGroups setConnectionSettings(java.util.List<ListServerGroupsResponseBodyServerGroupsConnectionSettings> connectionSettings) {
+            this.connectionSettings = connectionSettings;
+            return this;
+        }
+        public java.util.List<ListServerGroupsResponseBodyServerGroupsConnectionSettings> getConnectionSettings() {
+            return this.connectionSettings;
         }
 
         public ListServerGroupsResponseBodyServerGroups setCreateTime(String createTime) {

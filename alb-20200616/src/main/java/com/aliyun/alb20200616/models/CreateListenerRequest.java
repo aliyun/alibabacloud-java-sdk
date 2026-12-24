@@ -13,8 +13,8 @@ public class CreateListenerRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable mutual authentication. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes.</li>
-     * <li><strong>false</strong> (default): no.</li>
+     * <li><strong>true</strong>: enables mutual authentication.</li>
+     * <li><strong>false</strong> (default): disables mutual authentication.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -24,16 +24,16 @@ public class CreateListenerRequest extends TeaModel {
     public Boolean caEnabled;
 
     /**
-     * <p>The certificate list.</p>
+     * <p>The certificate list information.</p>
      */
     @NameInMap("Certificates")
     public java.util.List<CreateListenerRequestCertificates> certificates;
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can generate the parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
+     * <p>You can generate a value for this parameter from your client to ensure that the value is unique among different requests. The client token only supports ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,6 +41,15 @@ public class CreateListenerRequest extends TeaModel {
      */
     @NameInMap("ClientToken")
     public String clientToken;
+
+    /**
+     * <p>The connection timeout period between ALB and the backend server. Unit: seconds. Valid values: 5 to 120. Default value: 5. If the timeout period is exceeded, an HTTP 502 error code is recorded and the system retries the next backend server. Set this value greater than the health check timeout period.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
+    @NameInMap("ConnectTimeout")
+    public Integer connectTimeout;
 
     /**
      * <p>The list of rule actions.</p>
@@ -52,9 +61,9 @@ public class CreateListenerRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: performs a dry run and does not create the listener. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the <code>DryRunOperation</code> error code.</p>
+     * <li><p><strong>true</strong>: performs a dry run and does not create the listener. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, the system returns an HTTP 2xx status code and creates the listener.</p>
+     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</p>
      * </li>
      * </ul>
      * 
@@ -78,7 +87,7 @@ public class CreateListenerRequest extends TeaModel {
     public Boolean gzipEnabled;
 
     /**
-     * <p>Specifies whether to enable <code>HTTP/2</code>. Valid values:</p>
+     * <p>Specifies whether to enable the <code>HTTP/2</code> feature. Valid values:</p>
      * <ul>
      * <li><strong>true</strong> (default): yes.</li>
      * <li><strong>false</strong>: no.</li>
@@ -97,7 +106,7 @@ public class CreateListenerRequest extends TeaModel {
      * <p>The idle connection timeout period. Unit: seconds.</p>
      * <p>Valid values: <strong>1</strong> to <strong>600</strong>.</p>
      * <p>Default value: <strong>15</strong>.</p>
-     * <p>If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.</p>
+     * <p>If no access request is received within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.</p>
      * <blockquote>
      * <p>You can apply to increase the quota to extend the maximum idle connection timeout period to 3,600 seconds.</p>
      * </blockquote>
@@ -110,7 +119,7 @@ public class CreateListenerRequest extends TeaModel {
 
     /**
      * <p>The custom name of the listener.</p>
-     * <p>The name must be 2 to 256 characters in length, and can contain letters, digits, Chinese characters, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+     * <p>The name must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
      * 
      * <strong>example:</strong>
      * <p>HTTP_80</p>
@@ -141,7 +150,7 @@ public class CreateListenerRequest extends TeaModel {
     public String listenerProtocol;
 
     /**
-     * <p>The instance ID of the application load balancing instance.</p>
+     * <p>The instance ID of the Application Load Balancing (ALB).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -160,7 +169,7 @@ public class CreateListenerRequest extends TeaModel {
      * <p>The request timeout period. Unit: seconds.</p>
      * <p>Valid values: <strong>1</strong> to <strong>600</strong>.</p>
      * <p>Default value: <strong>60</strong>.</p>
-     * <p>If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an <code>HTTP 504</code> error code to the client.</p>
+     * <p>If the backend server does not return a response within the timeout period, load balancing stops waiting and returns an <code>HTTP 504</code> error code to the client.</p>
      * <blockquote>
      * <p>You can apply to increase the quota to extend the maximum request timeout period to 3,600 seconds.</p>
      * </blockquote>
@@ -191,7 +200,7 @@ public class CreateListenerRequest extends TeaModel {
     public java.util.List<CreateListenerRequestTag> tag;
 
     /**
-     * <p>The X-Forwarded-For configuration.</p>
+     * <p>The configuration of the X-Forwarded-For header fields.</p>
      */
     @NameInMap("XForwardedForConfig")
     public CreateListenerRequestXForwardedForConfig XForwardedForConfig;
@@ -231,6 +240,14 @@ public class CreateListenerRequest extends TeaModel {
     }
     public String getClientToken() {
         return this.clientToken;
+    }
+
+    public CreateListenerRequest setConnectTimeout(Integer connectTimeout) {
+        this.connectTimeout = connectTimeout;
+        return this;
+    }
+    public Integer getConnectTimeout() {
+        return this.connectTimeout;
     }
 
     public CreateListenerRequest setDefaultActions(java.util.List<CreateListenerRequestDefaultActions> defaultActions) {
@@ -349,7 +366,7 @@ public class CreateListenerRequest extends TeaModel {
         /**
          * <p>The ID of the CA certificate.</p>
          * <blockquote>
-         * <p>This parameter is required when the <strong>CaEnabled</strong> parameter is set to <strong>true</strong>.</p>
+         * <p>This parameter is required when <strong>CaEnabled</strong> is set to <strong>true</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -378,8 +395,8 @@ public class CreateListenerRequest extends TeaModel {
          * <p>The ID of the default certificate. You can add only one default server certificate.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required when the <strong>ListenerProtocol</strong> parameter is set to <strong>HTTPS</strong> or <strong>QUIC</strong>.</li>
-         * <li>To add more server certificates, call the <a href="https://help.aliyun.com/document_detail/2254830.html">AssociateAdditionalCertificatesWithListener</a> operation to configure additional certificates after the listener is created.</li>
+         * <li>This parameter is required when <strong>ListenerProtocol</strong> is set to <strong>HTTPS</strong> or <strong>QUIC</strong>.</li>
+         * <li>To add more server certificates, call <a href="https://help.aliyun.com/document_detail/2254830.html">AssociateAdditionalCertificatesWithListener</a> to configure additional certificates after the listener is created.</li>
          * </ul>
          * </blockquote>
          * 
@@ -432,7 +449,7 @@ public class CreateListenerRequest extends TeaModel {
 
     public static class CreateListenerRequestDefaultActionsForwardGroupConfig extends TeaModel {
         /**
-         * <p>The destination server group tuples for forwarding.</p>
+         * <p>The destination server tuples for forwarding.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("ServerGroupTuples")
@@ -455,14 +472,15 @@ public class CreateListenerRequest extends TeaModel {
 
     public static class CreateListenerRequestDefaultActions extends TeaModel {
         /**
-         * <p>The configuration for the forward action. You can add up to 20 forward action configurations.</p>
+         * <p>The configuration for the forward action. You can add up to 20 configurations for forward actions.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("ForwardGroupConfig")
         public CreateListenerRequestDefaultActionsForwardGroupConfig forwardGroupConfig;
 
         /**
-         * <p>The action type. You can add only one action type. Valid values: <strong>ForwardGroup</strong>: forwards requests to multiple server groups.</p>
+         * <p>The action type. You can specify only one action type.</p>
+         * <p>Valid values: <strong>ForwardGroup</strong>, which indicates that requests are forwarded to multiple server groups.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -548,7 +566,7 @@ public class CreateListenerRequest extends TeaModel {
 
     public static class CreateListenerRequestTag extends TeaModel {
         /**
-         * <p>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag key. The key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>env</p>
@@ -557,7 +575,7 @@ public class CreateListenerRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag value. The value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>product</p>
@@ -590,8 +608,7 @@ public class CreateListenerRequest extends TeaModel {
 
     public static class CreateListenerRequestXForwardedForConfig extends TeaModel {
         /**
-         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertClientVerifyEnabled</strong> is set to <strong>true</strong>.</p>
-         * <p>The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
+         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertClientVerifyEnabled</strong> is set to <strong>true</strong>. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
          * <blockquote>
          * <p>This parameter is supported only by HTTPS listeners.</p>
          * </blockquote>
@@ -603,7 +620,7 @@ public class CreateListenerRequest extends TeaModel {
         public String XForwardedForClientCertClientVerifyAlias;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-clientverify</code> header to obtain the verification result of the client certificate that is used to access the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-clientverify</code> header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -619,8 +636,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForClientCertClientVerifyEnabled;
 
         /**
-         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertFingerprintEnabled</strong> is set to <strong>true</strong>.</p>
-         * <p>The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
+         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertFingerprintEnabled</strong> is set to <strong>true</strong>. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
          * <blockquote>
          * <p>This parameter is supported only by HTTPS listeners.</p>
          * </blockquote>
@@ -632,7 +648,7 @@ public class CreateListenerRequest extends TeaModel {
         public String XForwardedForClientCertFingerprintAlias;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-fingerprint</code> header to obtain the fingerprint of the client certificate that is used to access the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-fingerprint</code> header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -648,8 +664,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForClientCertFingerprintEnabled;
 
         /**
-         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertIssuerDNEnabled</strong> is set to <strong>true</strong>.</p>
-         * <p>The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
+         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertIssuerDNEnabled</strong> is set to <strong>true</strong>. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
          * <blockquote>
          * <p>This parameter is supported only by HTTPS listeners.</p>
          * </blockquote>
@@ -661,7 +676,7 @@ public class CreateListenerRequest extends TeaModel {
         public String XForwardedForClientCertIssuerDNAlias;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-issuerdn</code> header to obtain the issuer information of the client certificate that is used to access the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-issuerdn</code> header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -677,8 +692,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForClientCertIssuerDNEnabled;
 
         /**
-         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertSubjectDNEnabled</strong> is set to <strong>true</strong>.</p>
-         * <p>The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
+         * <p>The custom header name. This parameter takes effect only when <strong>XForwardedForClientCertSubjectDNEnabled</strong> is set to <strong>true</strong>. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.</p>
          * <blockquote>
          * <p>This parameter is supported only by HTTPS listeners.</p>
          * </blockquote>
@@ -690,7 +704,7 @@ public class CreateListenerRequest extends TeaModel {
         public String XForwardedForClientCertSubjectDNAlias;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-subjectdn</code> header to obtain the subject information of the client certificate that is used to access the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-subjectdn</code> header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -706,7 +720,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForClientCertSubjectDNEnabled;
 
         /**
-         * <p>Specifies whether to allow ALB to obtain the real IP address of the client from the X-Forwarded-For header. Valid values:</p>
+         * <p>Specifies whether to allow ALB to retrieve the real client IP address from the <code>X-Forwarded-For</code> header field. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -723,7 +737,7 @@ public class CreateListenerRequest extends TeaModel {
 
         /**
          * <p>The trusted proxy IP addresses.</p>
-         * <p>Application Load Balancing (ALB) traverses the <code>X-Forwarded-For</code> header from back to front and selects the first IP address that is not in the trusted IP address list as the real IP address of the client. This IP address is used for source IP address-based throttling.</p>
+         * <p>Application Load Balancing (ALB) traverses the <code>X-Forwarded-For</code> header field from back to front and selects the first IP address that is not in the trusted IP address list as the real client IP address. This IP address is used for source IP address-based rate limiting.</p>
          * 
          * <strong>example:</strong>
          * <p>10.1.1.0/24</p>
@@ -732,7 +746,7 @@ public class CreateListenerRequest extends TeaModel {
         public String XForwardedForClientSourceIpsTrusted;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Client-srcport</code> header to obtain the port of the client that accesses the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Client-srcport</code> header field to obtain the port of the client that accesses the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -748,15 +762,15 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForClientSrcPortEnabled;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-For</code> header to obtain the real IP address of the client. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-For</code> header field to obtain the real IP address of the client. Valid values:</p>
          * <ul>
          * <li><strong>true</strong> (default): yes.</li>
          * <li><strong>false</strong>: no.</li>
          * </ul>
          * <blockquote>
          * <ol>
-         * <li>If you set this parameter to <strong>true</strong>, the default value of <strong>XForwardedForProcessingMode</strong> is <strong>append</strong>. You can change the value to <strong>remove</strong>.</li>
-         * <li>If you set this parameter to <strong>false</strong>, ALB retains the <code>X-Forwarded-For</code> header before forwarding the request to the backend server and does not perform additional processing.</li>
+         * <li>If you set this parameter to <strong>true</strong>, the default value of <strong>XForwardedForProcessingMode</strong> is <strong>append</strong>, and you can change it to <strong>remove</strong>.</li>
+         * <li>If you set this parameter to <strong>false</strong>, ALB retains the <code>X-Forwarded-For</code> header field before sending the request to the backend server and does not perform additional processing.</li>
          * <li>This parameter is supported by HTTP and HTTPS listeners.</li>
          * </ol>
          * </blockquote>
@@ -768,7 +782,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForEnabled;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Host</code> header to obtain the domain name of the client that accesses the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Host</code> header field to obtain the domain name of the client that accesses the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -784,15 +798,15 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForHostEnabled;
 
         /**
-         * <p>The processing mode of the <code>X-Forwarded-For</code> header. This parameter takes effect only when <strong>XForwardedForEnabled</strong> is set to <strong>true</strong>. Valid values:</p>
+         * <p>The processing mode of the <code>X-Forwarded-For</code> header field. This parameter takes effect only when <strong>XForwardedForEnabled</strong> is set to <strong>true</strong>. Valid values:</p>
          * <ul>
          * <li><strong>append</strong> (default): appends the IP address.</li>
-         * <li><strong>remove</strong>: removes the header.</li>
+         * <li><strong>remove</strong>: removes the header field.</li>
          * </ul>
          * <blockquote>
          * <ol>
-         * <li>If you set this parameter to <strong>append</strong>, ALB adds the IP address of the last hop to the <code>X-Forwarded-For</code> header before forwarding the request to the backend server.</li>
-         * <li>If you set this parameter to <strong>remove</strong>, ALB removes the <code>X-Forwarded-For</code> header before forwarding the request to the backend server, regardless of whether the request contains the <code>X-Forwarded-For</code> header.</li>
+         * <li>If you set this parameter to <strong>append</strong>, the IP address of the last hop is added to the <code>X-Forwarded-For</code> header field before the request is sent to the backend server.</li>
+         * <li>If you set this parameter to <strong>remove</strong>, the <code>X-Forwarded-For</code> header field is removed before the request is sent to the backend server, regardless of whether the request carries the <code>X-Forwarded-For</code> header field.</li>
          * <li>This parameter is supported by HTTP and HTTPS listeners.</li>
          * </ol>
          * </blockquote>
@@ -804,7 +818,7 @@ public class CreateListenerRequest extends TeaModel {
         public String XForwardedForProcessingMode;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Proto</code> header to obtain the listener protocol of the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Proto</code> header field to obtain the listener protocol of the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -820,7 +834,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForProtoEnabled;
 
         /**
-         * <p>Specifies whether to use the <code>SLB-ID</code> header to obtain the instance ID of the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>SLB-ID</code> header field to obtain the instance ID of the load balancing. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>
@@ -836,7 +850,7 @@ public class CreateListenerRequest extends TeaModel {
         public Boolean XForwardedForSLBIdEnabled;
 
         /**
-         * <p>Specifies whether to use the <code>X-Forwarded-Port</code> header to obtain the listener port of the load balancing instance. Valid values:</p>
+         * <p>Specifies whether to use the <code>X-Forwarded-Port</code> header field to obtain the listener port of the load balancing instance. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong> (default): no.</li>

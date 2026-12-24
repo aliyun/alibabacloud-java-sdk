@@ -31,6 +31,12 @@ public class UpdateServerGroupAttributeRequest extends TeaModel {
     public UpdateServerGroupAttributeRequestConnectionDrainConfig connectionDrainConfig;
 
     /**
+     * <p>The server group connection settings.</p>
+     */
+    @NameInMap("ConnectionSettings")
+    public java.util.List<UpdateServerGroupAttributeRequestConnectionSettings> connectionSettings;
+
+    /**
      * <p>Specifies whether to enable cross-AZ load balancing for the server group. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: enables cross-AZ load balancing (default).</p>
@@ -195,6 +201,14 @@ public class UpdateServerGroupAttributeRequest extends TeaModel {
         return this.connectionDrainConfig;
     }
 
+    public UpdateServerGroupAttributeRequest setConnectionSettings(java.util.List<UpdateServerGroupAttributeRequestConnectionSettings> connectionSettings) {
+        this.connectionSettings = connectionSettings;
+        return this;
+    }
+    public java.util.List<UpdateServerGroupAttributeRequestConnectionSettings> getConnectionSettings() {
+        return this.connectionSettings;
+    }
+
     public UpdateServerGroupAttributeRequest setCrossZoneEnabled(Boolean crossZoneEnabled) {
         this.crossZoneEnabled = crossZoneEnabled;
         return this;
@@ -342,6 +356,57 @@ public class UpdateServerGroupAttributeRequest extends TeaModel {
         }
         public Integer getConnectionDrainTimeout() {
             return this.connectionDrainTimeout;
+        }
+
+    }
+
+    public static class UpdateServerGroupAttributeRequestConnectionSettings extends TeaModel {
+        /**
+         * <p>The name of the supported setting. Maximum length: 256 characters. Valid values: </p>
+         * <ul>
+         * <li><strong>RequestTimeout</strong>: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.</li>
+         * </ul>
+         * <blockquote>
+         * <p>You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>RequestTimeout</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <p>The value of the setting. Maximum length: 1,024 characters. Valid values: </p>
+         * <ul>
+         * <li><strong>RequestTimeout</strong>: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>600</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static UpdateServerGroupAttributeRequestConnectionSettings build(java.util.Map<String, ?> map) throws Exception {
+            UpdateServerGroupAttributeRequestConnectionSettings self = new UpdateServerGroupAttributeRequestConnectionSettings();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateServerGroupAttributeRequestConnectionSettings setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public UpdateServerGroupAttributeRequestConnectionSettings setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
         }
 
     }

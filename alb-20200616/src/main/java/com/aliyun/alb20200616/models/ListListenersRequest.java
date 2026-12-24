@@ -13,9 +13,9 @@ public class ListListenersRequest extends TeaModel {
     /**
      * <p>The listener protocol used for filtering. Valid values:</p>
      * <ul>
-     * <li><strong>HTTP</strong>: The protocol type is HTTP.</li>
-     * <li><strong>HTTPS</strong>: The protocol type is HTTPS.</li>
-     * <li><strong>QUIC</strong>: The protocol type is QUIC.</li>
+     * <li><strong>HTTP</strong>: The Protocol Type is HTTP.</li>
+     * <li><strong>HTTPS</strong>: The Protocol Type is HTTPS.</li>
+     * <li><strong>QUIC</strong>: The Protocol Type is QUIC.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class ListListenersRequest extends TeaModel {
     public java.util.List<String> loadBalancerIds;
 
     /**
-     * <p>The maximum number of entries to return in a single call. This parameter is optional. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return for a single request. This parameter is optional. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -40,10 +40,10 @@ public class ListListenersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that indicates whether a subsequent query is available. Valid values:</p>
+     * <p>The token for the next query. Valid values:</p>
      * <ul>
-     * <li>Leave this parameter empty for the first query or when no subsequent query is required.</li>
-     * <li>For a subsequent query, set this parameter to the <strong>NextToken</strong> value returned by the previous API call.</li>
+     * <li>For the first query and when there is no next query, you do not need to specify this parameter.</li>
+     * <li>If there is a next query, set the value to the <strong>NextToken</strong> value returned by the previous API call.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class ListListenersRequest extends TeaModel {
 
     public static class ListListenersRequestTag extends TeaModel {
         /**
-         * <p>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>env</p>
@@ -122,7 +122,7 @@ public class ListListenersRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>product</p>
