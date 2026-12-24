@@ -4,9 +4,23 @@ package com.aliyun.osssddp20240222.models;
 import com.aliyun.tea.*;
 
 public class UpgradeSddpVersionRequest extends TeaModel {
+    /**
+     * <p>The idempotency parameter. <strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
+     */
     @NameInMap("ClientToken")
     public String clientToken;
 
+    /**
+     * <p>The version number to upgrade to.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("OssVersion")
     public Integer ossVersion;
 

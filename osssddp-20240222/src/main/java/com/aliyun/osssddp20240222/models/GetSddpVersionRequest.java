@@ -4,6 +4,14 @@ package com.aliyun.osssddp20240222.models;
 import com.aliyun.tea.*;
 
 public class GetSddpVersionRequest extends TeaModel {
+    /**
+     * <p>The idempotency parameter. <strong>[Deprecated]</strong></p>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li></li>
+     * </ul>
+     */
     @NameInMap("ClientToken")
     public String clientToken;
 

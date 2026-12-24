@@ -1,0 +1,29 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.osssddp20240222.models;
+
+import com.aliyun.tea.*;
+
+public class SddpListRegionRequest extends TeaModel {
+    /**
+     * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zh_cn</p>
+     */
+    @NameInMap("Lang")
+    public String lang;
+
+    public static SddpListRegionRequest build(java.util.Map<String, ?> map) throws Exception {
+        SddpListRegionRequest self = new SddpListRegionRequest();
+        return TeaModel.build(map, self);
+    }
+
+    public SddpListRegionRequest setLang(String lang) {
+        this.lang = lang;
+        return this;
+    }
+    public String getLang() {
+        return this.lang;
+    }
+
+}

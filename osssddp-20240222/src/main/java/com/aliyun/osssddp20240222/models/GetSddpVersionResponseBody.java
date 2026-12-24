@@ -4,9 +4,21 @@ package com.aliyun.osssddp20240222.models;
 import com.aliyun.tea.*;
 
 public class GetSddpVersionResponseBody extends TeaModel {
+    /**
+     * <p>The Sensitive Data Discovery and Protection version number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("Content")
     public Integer content;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>9A5A8001-B192-50DB-A3ED-7BF63D0741C9</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
