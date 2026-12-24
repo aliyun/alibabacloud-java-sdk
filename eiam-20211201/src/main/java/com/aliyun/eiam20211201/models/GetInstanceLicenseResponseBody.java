@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstanceLicenseResponseBody extends TeaModel {
     /**
-     * <p>The license information.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("License")
     public GetInstanceLicenseResponseBodyLicense license;
@@ -42,7 +42,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
 
     public static class GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail extends TeaModel {
         /**
-         * <p>The conditional access license status.</p>
+         * <p>The license status of conditional access.</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>
@@ -51,7 +51,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public String conditionalAccessPolicyLicenseStatus;
 
         /**
-         * <p>一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。</p>
+         * <p>The license status of the identity security gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>
@@ -114,7 +114,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public Long pamActiveUserPurchasedQuota;
 
         /**
-         * <p>Specifies whether elastic billing for PAM is enabled.</p>
+         * <p>Specifies whether elastic billing is enabled for PAM.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -123,7 +123,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public Boolean pamElasticBillingEnabled;
 
         /**
-         * <p>The Privileged Access Management (PAM) license status.</p>
+         * <p>The license status of Privileged Access Management (PAM).</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>
@@ -132,7 +132,7 @@ public class GetInstanceLicenseResponseBody extends TeaModel {
         public String pamLicenseStatus;
 
         /**
-         * <p>The number of active users in the subscription plan.</p>
+         * <p>The number of active subscription users.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

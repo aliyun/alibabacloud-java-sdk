@@ -10212,10 +10212,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
+     * <p>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the active license information for an instance.</p>
+     * <p>Queries the active license information of an instance.</p>
      * 
      * @param request GetInstanceLicenseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10247,10 +10247,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
+     * <p>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the active license information for an instance.</p>
+     * <p>Queries the active license information of an instance.</p>
      * 
      * @param request GetInstanceLicenseRequest
      * @return GetInstanceLicenseResponse
@@ -11610,7 +11610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of one or more EIAM applications by using paging.</p>
+     * <p>Queries the information of one or more EIAM applications by paging.</p>
      * 
      * @param request ListApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11702,7 +11702,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of one or more EIAM applications by using paging.</p>
+     * <p>Queries the information of one or more EIAM applications by paging.</p>
      * 
      * @param request ListApplicationsRequest
      * @return ListApplicationsResponse
@@ -12679,6 +12679,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("CloudAccountId", request.cloudAccountId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountRoleHealth)) {
+            query.put("CloudAccountRoleHealth", request.cloudAccountRoleHealth);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountRoleNameStartsWith)) {
+            query.put("CloudAccountRoleNameStartsWith", request.cloudAccountRoleNameStartsWith);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.filter)) {
             query.put("Filter", request.filter);
         }
@@ -12693,6 +12701,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
             query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -12735,6 +12747,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListCloudAccountsResponse listCloudAccountsWithOptions(ListCloudAccountsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountHealth)) {
+            query.put("CloudAccountHealth", request.cloudAccountHealth);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountNameStartsWith)) {
+            query.put("CloudAccountNameStartsWith", request.cloudAccountNameStartsWith);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.filter)) {
             query.put("Filter", request.filter);
         }
@@ -12749,6 +12769,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
             query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.privilegeStatus)) {
+            query.put("PrivilegeStatus", request.privilegeStatus);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -12791,6 +12815,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListCloudPermissionTemplatesResponse listCloudPermissionTemplatesWithOptions(ListCloudPermissionTemplatesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.approvalExemptStatus)) {
+            query.put("ApprovalExemptStatus", request.approvalExemptStatus);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.cloudAccountId)) {
             query.put("CloudAccountId", request.cloudAccountId);
         }
@@ -12821,6 +12849,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
             query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(

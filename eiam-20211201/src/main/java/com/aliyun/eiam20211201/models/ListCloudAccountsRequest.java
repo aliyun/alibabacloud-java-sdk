@@ -5,6 +5,24 @@ import com.aliyun.tea.*;
 
 public class ListCloudAccountsRequest extends TeaModel {
     /**
+     * <p>The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>healthy</p>
+     */
+    @NameInMap("CloudAccountHealth")
+    public String cloudAccountHealth;
+
+    /**
+     * <p>The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>prod</p>
+     */
+    @NameInMap("CloudAccountNameStartsWith")
+    public String cloudAccountNameStartsWith;
+
+    /**
      * <p>The filter conditions.</p>
      */
     @NameInMap("Filter")
@@ -45,9 +63,34 @@ public class ListCloudAccountsRequest extends TeaModel {
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>enabled</p>
+     */
+    @NameInMap("PrivilegeStatus")
+    public String privilegeStatus;
+
     public static ListCloudAccountsRequest build(java.util.Map<String, ?> map) throws Exception {
         ListCloudAccountsRequest self = new ListCloudAccountsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListCloudAccountsRequest setCloudAccountHealth(String cloudAccountHealth) {
+        this.cloudAccountHealth = cloudAccountHealth;
+        return this;
+    }
+    public String getCloudAccountHealth() {
+        return this.cloudAccountHealth;
+    }
+
+    public ListCloudAccountsRequest setCloudAccountNameStartsWith(String cloudAccountNameStartsWith) {
+        this.cloudAccountNameStartsWith = cloudAccountNameStartsWith;
+        return this;
+    }
+    public String getCloudAccountNameStartsWith() {
+        return this.cloudAccountNameStartsWith;
     }
 
     public ListCloudAccountsRequest setFilter(java.util.List<ListCloudAccountsRequestFilter> filter) {
@@ -80,6 +123,14 @@ public class ListCloudAccountsRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListCloudAccountsRequest setPrivilegeStatus(String privilegeStatus) {
+        this.privilegeStatus = privilegeStatus;
+        return this;
+    }
+    public String getPrivilegeStatus() {
+        return this.privilegeStatus;
     }
 
     public static class ListCloudAccountsRequestFilter extends TeaModel {

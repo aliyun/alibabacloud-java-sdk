@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class ListCloudPermissionTemplatesRequest extends TeaModel {
     /**
+     * <p>The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>enabled</p>
+     */
+    @NameInMap("ApprovalExemptStatus")
+    public String approvalExemptStatus;
+
+    /**
      * <p>The ID of the cloud account.</p>
      * <p>This parameter is required.</p>
      * 
@@ -78,9 +87,26 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>initializing</p>
+     */
+    @NameInMap("Status")
+    public String status;
+
     public static ListCloudPermissionTemplatesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListCloudPermissionTemplatesRequest self = new ListCloudPermissionTemplatesRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListCloudPermissionTemplatesRequest setApprovalExemptStatus(String approvalExemptStatus) {
+        this.approvalExemptStatus = approvalExemptStatus;
+        return this;
+    }
+    public String getApprovalExemptStatus() {
+        return this.approvalExemptStatus;
     }
 
     public ListCloudPermissionTemplatesRequest setCloudAccountId(String cloudAccountId) {
@@ -145,6 +171,14 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListCloudPermissionTemplatesRequest setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
     }
 
 }

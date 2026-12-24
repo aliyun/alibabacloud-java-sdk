@@ -15,6 +15,24 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     public String cloudAccountId;
 
     /**
+     * <p>The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>healthy</p>
+     */
+    @NameInMap("CloudAccountRoleHealth")
+    public String cloudAccountRoleHealth;
+
+    /**
+     * <p>The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>prod</p>
+     */
+    @NameInMap("CloudAccountRoleNameStartsWith")
+    public String cloudAccountRoleNameStartsWith;
+
+    /**
      * <p>The filter conditions.</p>
      */
     @NameInMap("Filter")
@@ -57,6 +75,15 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     @NameInMap("NextToken")
     public String nextToken;
 
+    /**
+     * <p>The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>enabled</p>
+     */
+    @NameInMap("Status")
+    public String status;
+
     public static ListCloudAccountRolesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListCloudAccountRolesRequest self = new ListCloudAccountRolesRequest();
         return TeaModel.build(map, self);
@@ -68,6 +95,22 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     }
     public String getCloudAccountId() {
         return this.cloudAccountId;
+    }
+
+    public ListCloudAccountRolesRequest setCloudAccountRoleHealth(String cloudAccountRoleHealth) {
+        this.cloudAccountRoleHealth = cloudAccountRoleHealth;
+        return this;
+    }
+    public String getCloudAccountRoleHealth() {
+        return this.cloudAccountRoleHealth;
+    }
+
+    public ListCloudAccountRolesRequest setCloudAccountRoleNameStartsWith(String cloudAccountRoleNameStartsWith) {
+        this.cloudAccountRoleNameStartsWith = cloudAccountRoleNameStartsWith;
+        return this;
+    }
+    public String getCloudAccountRoleNameStartsWith() {
+        return this.cloudAccountRoleNameStartsWith;
     }
 
     public ListCloudAccountRolesRequest setFilter(java.util.List<ListCloudAccountRolesRequestFilter> filter) {
@@ -100,6 +143,14 @@ public class ListCloudAccountRolesRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListCloudAccountRolesRequest setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
     }
 
     public static class ListCloudAccountRolesRequestFilter extends TeaModel {
