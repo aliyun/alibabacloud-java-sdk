@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListInstancesRequest extends TeaModel {
     /**
-     * <p>The end time of the query range, specified as a UNIX timestamp in milliseconds.</p>
+     * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1790899200000</p>
@@ -14,13 +14,13 @@ public class ListInstancesRequest extends TeaModel {
     public Long endTimeMs;
 
     /**
-     * <p>A list of instance IDs to return.</p>
+     * <p>The list of instance IDs.</p>
      */
     @NameInMap("instanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>An array of instance statuses. The operation returns only instances whose status is in this array.</p>
+     * <p>The list of instance statuses.</p>
      */
     @NameInMap("instanceStatus")
     public java.util.List<String> instanceStatus;
@@ -35,7 +35,7 @@ public class ListInstancesRequest extends TeaModel {
     public String limit;
 
     /**
-     * <p>The function version or alias.</p>
+     * <p>The version or alias of the function.</p>
      * 
      * <strong>example:</strong>
      * <p>LATEST</p>
@@ -44,7 +44,7 @@ public class ListInstancesRequest extends TeaModel {
     public String qualifier;
 
     /**
-     * <p>The token that specifies where to start the query. It is returned in a truncated response and can be used to retrieve the next page of results.</p>
+     * <p>The start marker.</p>
      * 
      * <strong>example:</strong>
      * <p>c-01234567-89abcdef-0123456789ab～</p>
@@ -53,7 +53,7 @@ public class ListInstancesRequest extends TeaModel {
     public String startKey;
 
     /**
-     * <p>The start time of the query range, specified as a UNIX timestamp in milliseconds.</p>
+     * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1790812800000</p>
@@ -62,7 +62,7 @@ public class ListInstancesRequest extends TeaModel {
     public Long startTimeMs;
 
     /**
-     * <p>Specifies whether to list all active instances.</p>
+     * <p>Specifies whether to list all instances. Valid values: true, false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

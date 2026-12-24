@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class PutScalingConfigRequest extends TeaModel {
     /**
-     * <p>The elastic configuration for the function.</p>
+     * <p>The elastic configuration of the function.</p>
      */
     @NameInMap("body")
     public PutScalingConfigInput body;
 
     /**
-     * <p>The function alias.</p>
+     * <p>The alias of the function.</p>
      * 
      * <strong>example:</strong>
      * <p>LATEST</p>

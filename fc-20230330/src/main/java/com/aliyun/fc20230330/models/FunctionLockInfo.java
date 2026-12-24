@@ -14,7 +14,7 @@ public class FunctionLockInfo extends TeaModel {
     public String lockedAt;
 
     /**
-     * <p>The name of the locking entity.</p>
+     * <p>The name of the lock owner.</p>
      * 
      * <strong>example:</strong>
      * <p>AgentRun</p>

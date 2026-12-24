@@ -67,8 +67,7 @@ public class ProvisionConfig extends TeaModel {
     /**
      * <p>The current target number of resources. If a metric-based scaling policy or scheduled scaling policy exists, this value is the number of resources calculated by the policy. Otherwise, it is the default number of provisioned instances.</p>
      * <blockquote>
-     * <p>What is the difference between target and defaultTarget?\
-     * Assume that the number of provisioned instances is configured as 1, and then a scheduled scaling policy is added to set the number of provisioned instances to 5 during a specific time period.</p>
+     * <p>What is the difference between target and defaultTarget?<br>Assume that the number of provisioned instances is configured as 1, and then a scheduled scaling policy is added to set the number of provisioned instances to 5 during a specific time period.</p>
      * <ul>
      * <li>During the <strong>active period</strong> of the scheduled scaling policy, target and defaultTarget are 5 and 1, respectively.</li>
      * <li>During the <strong>inactive period</strong> of the scheduled scaling policy, both target and defaultTarget are 1.</li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTagResourcesShrinkRequest extends TeaModel {
     /**
-     * <p>The number of resources to return.</p>
+     * <p>The resource count.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class ListTagResourcesShrinkRequest extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>The token that is used to retrieve the next page of results.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNCNhYmM=</p>
@@ -40,7 +40,7 @@ public class ListTagResourcesShrinkRequest extends TeaModel {
 
     /**
      * <p>The list of tags.</p>
-     * <p>You can specify up to 20 tags.</p>
+     * <p>You can specify up to 20 tags in a single query.</p>
      */
     @NameInMap("Tag")
     public String tagShrink;

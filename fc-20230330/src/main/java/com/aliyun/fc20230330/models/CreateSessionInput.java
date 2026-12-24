@@ -4,14 +4,20 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class CreateSessionInput extends TeaModel {
+    /**
+     * <p>Specifies whether to allow the session to access the Internet.</p>
+     */
     @NameInMap("allowInternetAccess")
     public Boolean allowInternetAccess;
 
+    /**
+     * <p>Specifies whether to save only the file system during auto-pause.</p>
+     */
     @NameInMap("autoPauseFileSystemOnly")
     public Boolean autoPauseFileSystemOnly;
 
     /**
-     * <p>Specifies whether to disable session ID reuse. Default value: False, which indicates that after a session expires, you can use the same SessionID to initiate requests. The system treats this as a new session and binds it to a new instance. If set to True, the SessionID cannot be reused after the session expires.</p>
+     * <p>Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID. The system treats the request as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -19,41 +25,59 @@ public class CreateSessionInput extends TeaModel {
     @NameInMap("disableSessionIdReuse")
     public Boolean disableSessionIdReuse;
 
+    /**
+     * <p>Specifies whether to enable automatic session pause.</p>
+     */
     @NameInMap("enableAutoPause")
     public Boolean enableAutoPause;
 
+    /**
+     * <p>Specifies whether to enable automatic session resume.</p>
+     */
     @NameInMap("enableAutoResume")
     public Boolean enableAutoResume;
 
     /**
-     * <p>The JuiceFs mount configuration.</p>
+     * <p>The JuiceFS mount configuration.</p>
      */
     @NameInMap("juiceFsConfig")
     public JuiceFsConfig juiceFsConfig;
 
     /**
-     * <p>The NAS configuration. After this parameter is configured, instances associated with the session can access the specified NAS resources.</p>
+     * <p>The NAS configuration. If configured, the instance associated with the session can access the specified NAS resources.</p>
      */
     @NameInMap("nasConfig")
     public NASConfig nasConfig;
 
+    /**
+     * <p>The network configuration used when creating the session.</p>
+     */
     @NameInMap("network")
     public CreateSessionNetworkConfig network;
 
     /**
-     * <p>The OSS configuration. After this parameter is configured, instances associated with the session can access the specified OSS resources.</p>
+     * <p>The OSS configuration. If configured, the instance associated with the session can access the specified OSS resources.</p>
      */
     @NameInMap("ossMountConfig")
     public OSSMountConfig ossMountConfig;
 
     /**
-     * <p>The PolarFs configuration. After this parameter is configured, instances associated with the session can access the specified PolarFs resources.</p>
+     * <p>The deep hibernation retention period, in seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>86400</p>
+     */
+    @NameInMap("pausedExpirationSeconds")
+    public Long pausedExpirationSeconds;
+
+    /**
+     * <p>The PolarFS configuration. If configured, the instance associated with the session can access the specified PolarFS resources.</p>
      */
     @NameInMap("polarFsConfig")
     public PolarFsConfig polarFsConfig;
 
     /**
-     * <p>The custom session ID. If not configured, the server generates one. If configured, this value is used as the session ID. This parameter is applicable only to the HEADER_FIELD affinity mode. Format: The length is limited to [0,64]. The first character must be from <strong>a-zA-Z0-9_</strong>. Subsequent characters can be from <strong>a-zA-Z0-9_-</strong>.</p>
+     * <p>The custom session ID. If you do not specify this parameter, the server generates a session ID. If you specify this parameter, the specified value is used as the session ID. This parameter applies only to the HEADER_FIELD affinity mode. Format requirements: The length is limited to 0 to 64 characters. The first character must be <strong>a-zA-Z0-9_</strong>, and subsequent characters can be <strong>a-zA-Z0-9_-</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>custom-test-session-id</p>
@@ -71,7 +95,7 @@ public class CreateSessionInput extends TeaModel {
     public Long sessionIdleTimeoutInSeconds;
 
     /**
-     * <p>The session lifetime.</p>
+     * <p>The session TTL.</p>
      * 
      * <strong>example:</strong>
      * <p>21600</p>
@@ -79,6 +103,21 @@ public class CreateSessionInput extends TeaModel {
     @NameInMap("sessionTTLInSeconds")
     public Long sessionTTLInSeconds;
 
+    /**
+     * <p>The user snapshot retention period, in seconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>604800</p>
+     */
+    @NameInMap("snapshotExpirationSeconds")
+    public Long snapshotExpirationSeconds;
+
+    /**
+     * <p>The snapshot ID, which is generated by the server as a standard UUID string.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>550e8400-e29b-41d4-a716-446655440000</p>
+     */
     @NameInMap("snapshotId")
     public String snapshotId;
 
@@ -159,6 +198,14 @@ public class CreateSessionInput extends TeaModel {
         return this.ossMountConfig;
     }
 
+    public CreateSessionInput setPausedExpirationSeconds(Long pausedExpirationSeconds) {
+        this.pausedExpirationSeconds = pausedExpirationSeconds;
+        return this;
+    }
+    public Long getPausedExpirationSeconds() {
+        return this.pausedExpirationSeconds;
+    }
+
     public CreateSessionInput setPolarFsConfig(PolarFsConfig polarFsConfig) {
         this.polarFsConfig = polarFsConfig;
         return this;
@@ -189,6 +236,14 @@ public class CreateSessionInput extends TeaModel {
     }
     public Long getSessionTTLInSeconds() {
         return this.sessionTTLInSeconds;
+    }
+
+    public CreateSessionInput setSnapshotExpirationSeconds(Long snapshotExpirationSeconds) {
+        this.snapshotExpirationSeconds = snapshotExpirationSeconds;
+        return this;
+    }
+    public Long getSnapshotExpirationSeconds() {
+        return this.snapshotExpirationSeconds;
     }
 
     public CreateSessionInput setSnapshotId(String snapshotId) {

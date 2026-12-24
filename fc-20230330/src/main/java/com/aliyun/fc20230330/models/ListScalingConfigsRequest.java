@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListScalingConfigsRequest extends TeaModel {
     /**
-     * <p>The name of the function.</p>
+     * <p>The function name.</p>
      * 
      * <strong>example:</strong>
      * <p>my-func</p>

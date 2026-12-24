@@ -4,29 +4,44 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class JuiceFsMountConfig extends TeaModel {
+    /**
+     * <p>The additional JuiceFS mount parameters.</p>
+     */
     @NameInMap("args")
     public java.util.List<String> args;
 
     /**
      * <p>The directory mounted to the function.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/mnt/dir</p>
      */
     @NameInMap("mountDir")
     public String mountDir;
 
     /**
      * <p>The JuiceFS remote directory.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/share</p>
      */
     @NameInMap("remoteDir")
     public String remoteDir;
 
     /**
      * <p>The token information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>example-juicefs-token</p>
      */
     @NameInMap("token")
     public String token;
 
     /**
      * <p>The JuiceFS name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my-juicefs</p>
      */
     @NameInMap("volumeName")
     public String volumeName;

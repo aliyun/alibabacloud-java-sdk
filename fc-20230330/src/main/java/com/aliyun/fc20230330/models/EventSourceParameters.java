@@ -4,39 +4,21 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class EventSourceParameters extends TeaModel {
-    /**
-     * <p>Custom parameter settings when the event source is Data Transmission Service DTS.</p>
-     */
     @NameInMap("sourceDTSParameters")
     public SourceDTSParameters sourceDTSParameters;
 
-    /**
-     * <p>Custom parameter settings when the event source is Kafka.</p>
-     */
     @NameInMap("sourceKafkaParameters")
     public SourceKafkaParameters sourceKafkaParameters;
 
-    /**
-     * <p>Custom parameter settings when the event source is Simple Message Queue (formerly MNS).</p>
-     */
     @NameInMap("sourceMNSParameters")
     public SourceMNSParameters sourceMNSParameters;
 
-    /**
-     * <p>Custom parameter settings when the event source is ApsaraMQ for MQTT.</p>
-     */
     @NameInMap("sourceMQTTParameters")
     public SourceMQTTParameters sourceMQTTParameters;
 
-    /**
-     * <p>Custom parameter settings when the event source is Message Queue for RabbitMQ.</p>
-     */
     @NameInMap("sourceRabbitMQParameters")
     public SourceRabbitMQParameters sourceRabbitMQParameters;
 
-    /**
-     * <p>Custom parameter settings when the event source is Message Queue for RocketMQ.</p>
-     */
     @NameInMap("sourceRocketMQParameters")
     public SourceRocketMQParameters sourceRocketMQParameters;
 

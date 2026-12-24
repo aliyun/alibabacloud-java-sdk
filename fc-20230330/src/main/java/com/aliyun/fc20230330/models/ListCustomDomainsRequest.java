@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCustomDomainsRequest extends TeaModel {
     /**
-     * <p>The number of custom domain names to return.</p>
+     * <p>The number of custom domain names returned.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

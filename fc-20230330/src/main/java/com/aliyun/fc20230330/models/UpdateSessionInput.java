@@ -4,14 +4,20 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class UpdateSessionInput extends TeaModel {
+    /**
+     * <p>Specifies whether to allow the session to access the Internet.</p>
+     */
     @NameInMap("allowInternetAccess")
     public Boolean allowInternetAccess;
 
+    /**
+     * <p>The auto-pause file system only.</p>
+     */
     @NameInMap("autoPauseFileSystemOnly")
     public Boolean autoPauseFileSystemOnly;
 
     /**
-     * <p>Specifies whether to disable session ID reuse after the session expires. Default value: False, which indicates that after a session expires, you can use the same session ID to initiate requests. The system treats the request as a new session and binds it to a new instance. If you set this parameter to True, the session ID cannot be reused after the session expires.</p>
+     * <p>Default value: false. Indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. When set to true, the session ID cannot be reused after the session expires.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -19,24 +25,54 @@ public class UpdateSessionInput extends TeaModel {
     @NameInMap("disableSessionIdReuse")
     public Boolean disableSessionIdReuse;
 
+    /**
+     * <p>Specifies whether to enable automatic session pause.</p>
+     */
     @NameInMap("enableAutoPause")
     public Boolean enableAutoPause;
 
+    /**
+     * <p>Specifies whether to enable automatic session resume.</p>
+     */
     @NameInMap("enableAutoResume")
     public Boolean enableAutoResume;
 
+    /**
+     * <p>The JuiceFS mount configuration.</p>
+     */
     @NameInMap("juiceFsConfig")
     public JuiceFsConfig juiceFsConfig;
 
+    /**
+     * <p>The session NAS mount point configuration.</p>
+     */
     @NameInMap("nasConfig")
     public NASConfig nasConfig;
 
+    /**
+     * <p>The session network configuration to be updated.</p>
+     */
     @NameInMap("network")
     public UpdateSessionNetworkConfig network;
 
+    /**
+     * <p>The session OSS mount point configuration.</p>
+     */
     @NameInMap("ossMountConfig")
     public OSSMountConfig ossMountConfig;
 
+    /**
+     * <p>The deep sleep retention duration in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. The update takes effect on the next successful pause. Modification is not allowed in the paused state.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>86400</p>
+     */
+    @NameInMap("pausedExpirationSeconds")
+    public Long pausedExpirationSeconds;
+
+    /**
+     * <p>The session PolarFS mount point configuration.</p>
+     */
     @NameInMap("polarFsConfig")
     public PolarFsConfig polarFsConfig;
 
@@ -50,13 +86,22 @@ public class UpdateSessionInput extends TeaModel {
     public Long sessionIdleTimeoutInSeconds;
 
     /**
-     * <p>The session lifetime.</p>
+     * <p>The session lifecycle.</p>
      * 
      * <strong>example:</strong>
      * <p>21600</p>
      */
     @NameInMap("sessionTTLInSeconds")
     public Long sessionTTLInSeconds;
+
+    /**
+     * <p>The retention duration for subsequently created user snapshots in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. This only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>86400</p>
+     */
+    @NameInMap("snapshotExpirationSeconds")
+    public Long snapshotExpirationSeconds;
 
     public static UpdateSessionInput build(java.util.Map<String, ?> map) throws Exception {
         UpdateSessionInput self = new UpdateSessionInput();
@@ -135,6 +180,14 @@ public class UpdateSessionInput extends TeaModel {
         return this.ossMountConfig;
     }
 
+    public UpdateSessionInput setPausedExpirationSeconds(Long pausedExpirationSeconds) {
+        this.pausedExpirationSeconds = pausedExpirationSeconds;
+        return this;
+    }
+    public Long getPausedExpirationSeconds() {
+        return this.pausedExpirationSeconds;
+    }
+
     public UpdateSessionInput setPolarFsConfig(PolarFsConfig polarFsConfig) {
         this.polarFsConfig = polarFsConfig;
         return this;
@@ -157,6 +210,14 @@ public class UpdateSessionInput extends TeaModel {
     }
     public Long getSessionTTLInSeconds() {
         return this.sessionTTLInSeconds;
+    }
+
+    public UpdateSessionInput setSnapshotExpirationSeconds(Long snapshotExpirationSeconds) {
+        this.snapshotExpirationSeconds = snapshotExpirationSeconds;
+        return this;
+    }
+    public Long getSnapshotExpirationSeconds() {
+        return this.snapshotExpirationSeconds;
     }
 
 }

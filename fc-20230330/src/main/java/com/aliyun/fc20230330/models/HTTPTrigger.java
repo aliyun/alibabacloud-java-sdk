@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class HTTPTrigger extends TeaModel {
     /**
-     * <p>The public domain address. You can access HTTP triggers over the Internet by using HTTP or HTTPS.</p>
+     * <p>The public domain name. You can access the HTTP trigger over the Internet by using the HTTP or HTTPS protocol.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://svc-func-xxxxxxxx.cn-hangzhou.fcapp.run">https://svc-func-xxxxxxxx.cn-hangzhou.fcapp.run</a></p>
@@ -14,7 +14,7 @@ public class HTTPTrigger extends TeaModel {
     public String urlInternet;
 
     /**
-     * <p>The private endpoint. In a VPC, you can access HTTP triggers by using HTTP or HTTPS.</p>
+     * <p>The private domain name. You can access the HTTP trigger in a VPC by using the HTTP or HTTPS protocol.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://svc-func-xxxxxxxx.cn-hangzhou-vpc.fcapp.run">https://svc-func-xxxxxxxx.cn-hangzhou-vpc.fcapp.run</a></p>

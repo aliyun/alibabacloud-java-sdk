@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class PutLayerACLRequest extends TeaModel {
     /**
-     * <p>The access permissions of the layer. Valid values: 1 (public) and 0 (private). The default value is 0.</p>
+     * <p>Sets the access permissions for the layer. Valid values:</p>
+     * <ul>
+     * <li>1: Public.</li>
+     * <li>0: Private.
+     * Default value: 0.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +19,7 @@ public class PutLayerACLRequest extends TeaModel {
     public String acl;
 
     /**
-     * <p>Specifies whether to make the layer public. Valid values: true and false.</p>
+     * <p>Specifies whether the layer is public. Valid values: true and false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

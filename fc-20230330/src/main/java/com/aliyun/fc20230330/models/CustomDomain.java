@@ -34,6 +34,9 @@ public class CustomDomain extends TeaModel {
     @NameInMap("certConfig")
     public CertConfig certConfig;
 
+    /**
+     * <p>The Cross-Origin Resource Sharing (CORS) configuration of the custom domain name.</p>
+     */
     @NameInMap("corsConfig")
     public CORSConfig corsConfig;
 
@@ -55,6 +58,9 @@ public class CustomDomain extends TeaModel {
     @NameInMap("domainName")
     public String domainName;
 
+    /**
+     * <p>Specifies whether the custom domain name is used for E2B micro-sandboxes.</p>
+     */
     @NameInMap("isE2B")
     public Boolean isE2B;
 
@@ -68,7 +74,7 @@ public class CustomDomain extends TeaModel {
     public String lastModifiedTime;
 
     /**
-     * <p>The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both the HTTP and HTTPS protocols.</p>
+     * <p>The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both HTTP and HTTPS protocols.</p>
      * 
      * <strong>example:</strong>
      * <p>HTTP</p>
@@ -77,7 +83,7 @@ public class CustomDomain extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The route table that maps paths to functions when the custom domain name is accessed.</p>
+     * <p>The route table that maps the PATH to the function when the custom domain name is accessed.</p>
      */
     @NameInMap("routeConfig")
     public RouteConfig routeConfig;
@@ -92,13 +98,13 @@ public class CustomDomain extends TeaModel {
     public String subdomainCount;
 
     /**
-     * <p>The TLS configuration.</p>
+     * <p>The TLS configuration information.</p>
      */
     @NameInMap("tlsConfig")
     public TLSConfig tlsConfig;
 
     /**
-     * <p>The Web Application Firewall (WAF) configuration.</p>
+     * <p>The Web Application Firewall configuration information.</p>
      */
     @NameInMap("wafConfig")
     public WAFConfig wafConfig;

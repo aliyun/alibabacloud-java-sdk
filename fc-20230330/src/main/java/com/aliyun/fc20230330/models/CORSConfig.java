@@ -50,7 +50,7 @@ public class CORSConfig extends TeaModel {
     public java.util.List<String> exposeHeaders;
 
     /**
-     * <p>The cache time for preflight requests, in seconds.</p>
+     * <p>The cache duration for preflight requests, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>

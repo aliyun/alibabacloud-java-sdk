@@ -14,7 +14,7 @@ public class CreateTriggerInput extends TeaModel {
     public String description;
 
     /**
-     * <p>The RAM role that is used by the event source such as Object Storage Service (OSS) to invoke the function.</p>
+     * <p>The role required for an event source, such as OSS, to invoke the function.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::1234567890:role/fc-test</p>
@@ -32,7 +32,7 @@ public class CreateTriggerInput extends TeaModel {
     public String qualifier;
 
     /**
-     * <p>The Alibaba Cloud Resource Name (ARN) of the trigger event source.</p>
+     * <p>The Alibaba Cloud Resource Name (ARN) of the event source for the trigger.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:oss:cn-shanghai:12345:mybucket</p>
@@ -41,16 +41,16 @@ public class CreateTriggerInput extends TeaModel {
     public String sourceArn;
 
     /**
-     * <p>The configurations of the trigger. The configurations vary based on the trigger type. The following items list the data structures for different types of triggers:</p>
+     * <p>The trigger configuration. The configuration varies based on the trigger type. For specific formats, refer to the following data structures:</p>
      * <ul>
-     * <li>OSS triggers: <a href="https://help.aliyun.com/document_detail/2766465.html">OSSTriggerConfig</a>.</li>
-     * <li>Simple Log Service trigger: <a href="https://help.aliyun.com/document_detail/2618711.html">LogTriggerConfig</a>.</li>
-     * <li>Time triggers: <a href="https://help.aliyun.com/document_detail/2754638.html">TimerTriggerConfig</a>.</li>
-     * <li>HTTP triggers: <a href="https://help.aliyun.com/document_detail/2766461.html">HTTPTriggerConfig</a>.</li>
-     * <li>Tablestore triggers: Specify the <strong>SourceArnm</strong> parameter and leave this parameter empty.</li>
-     * <li>Alibaba Cloud CDN event triggers: <a href="https://help.aliyun.com/document_detail/2766462.html">CDNEventsTriggerConfig</a>.</li>
-     * <li>MNS topic triggers: <a href="https://help.aliyun.com/document_detail/2766464.html">MnsTopicTriggerConfig</a>.</li>
-     * <li>EventBridge-based triggers: <a href="https://help.aliyun.com/document_detail/2766447.html">EventBridgeTriggerConfig</a>.</li>
+     * <li>OSS trigger: Refer to <a href="https://help.aliyun.com/document_detail/2766465.html">OSSTriggerConfig</a>.</li>
+     * <li>Log Service trigger: Refer to SLSTriggerConfig.</li>
+     * <li>Time trigger: Refer to <a href="https://help.aliyun.com/document_detail/2754638.html">TimerTriggerConfig</a>.</li>
+     * <li>HTTP trigger: Refer to <a href="https://help.aliyun.com/document_detail/2766461.html">HTTPTriggerConfig</a>.</li>
+     * <li>Tablestore trigger: You only need to specify the complete <strong>SourceArn</strong> parameter. No additional configuration is required. Set this parameter to an empty JSON object {}.</li>
+     * <li>CDN event trigger: Refer to <a href="https://help.aliyun.com/document_detail/2766462.html">CDNTriggerConfig</a>.</li>
+     * <li>MNS topic trigger: Refer to <a href="https://help.aliyun.com/document_detail/2766464.html">MNSTopicTriggerConfig</a>.</li>
+     * <li>EventBridge trigger: Refer to <a href="https://help.aliyun.com/document_detail/2766447.html">EventBridgeTriggerConfig</a>.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -61,7 +61,7 @@ public class CreateTriggerInput extends TeaModel {
     public String triggerConfig;
 
     /**
-     * <p>The name of the trigger. The name can contain only letters, digits, hyphens (-), and underscores (_). The name must be 1 to 128 characters in length and cannot start with a digit or a hyphen (-).</p>
+     * <p>The name of the trigger. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or a hyphen (-) and must be 1 to 128 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -73,14 +73,14 @@ public class CreateTriggerInput extends TeaModel {
     /**
      * <p>The type of the trigger. Valid values:</p>
      * <ul>
-     * <li><strong>oss</strong>: OSS event triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513613.html">Overview</a>.</li>
-     * <li><strong>log</strong>: Simple Log Service triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513638.html">Simple Log Service triggers</a>.</li>
-     * <li><strong>timer</strong>: time triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513611.html">Time triggers</a>.</li>
-     * <li><strong>http</strong>: HTTP triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513634.html">Overview</a>.</li>
-     * <li><strong>tablestore</strong>: Tablestore triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513640.html">Tablestore triggers</a>.</li>
-     * <li><strong>cdn_events</strong>: CDN event triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513636.html">Overview</a>.</li>
-     * <li><strong>mns_topic</strong>: Message Service (MNS) topic triggers. For more information, see <a href="https://help.aliyun.com/document_detail/2513641.html">MNS topic triggers</a>.</li>
-     * <li><strong>eventbridge</strong>: EventBridge-based triggers.</li>
+     * <li><strong>oss</strong>: OSS trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513613.html">OSS trigger overview</a>.</li>
+     * <li><strong>log</strong>: Log Service trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513638.html">Log Service trigger overview</a>.</li>
+     * <li><strong>timer</strong>: Time trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513611.html">Time trigger overview</a>.</li>
+     * <li><strong>http</strong>: HTTP trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513634.html">HTTP trigger overview</a>.</li>
+     * <li><strong>tablestore</strong>: Tablestore trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513640.html">Tablestore trigger overview</a>.</li>
+     * <li><strong>cdn_events</strong>: CDN event trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513636.html">CDN event trigger overview</a>.</li>
+     * <li><strong>mns_topic</strong>: MNS topic trigger. For more information, see <a href="https://help.aliyun.com/document_detail/2513641.html">MNS topic trigger overview</a>.</li>
+     * <li><strong>eventbridge</strong>: EventBridge trigger.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

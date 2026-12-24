@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CertConfig extends TeaModel {
     /**
-     * <p>The name of the certificate.</p>
+     * <p>The certificate name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CertConfig extends TeaModel {
     public String certName;
 
     /**
-     * <p>The certificate in the .pem format.</p>
+     * <p>The PEM format certificate.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class CertConfig extends TeaModel {
     public String certificate;
 
     /**
-     * <p>The private key in the .pem format.</p>
+     * <p>The PEM format private key.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class PolarFsConfig extends TeaModel {
     public Integer groupId;
 
     /**
-     * <p>The mount points.</p>
+     * <p>The list of mount points.</p>
      */
     @NameInMap("mountPoints")
     public java.util.List<PolarFsMountConfig> mountPoints;

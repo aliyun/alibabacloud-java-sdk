@@ -14,7 +14,7 @@ public class ListSnapshotsRequest extends TeaModel {
     public String functionName;
 
     /**
-     * <p>The maximum number of snapshots to return. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The maximum number of snapshots to return in this request. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListSnapshotsRequest extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>The pagination token used to retrieve more results.</p>
+     * <p>The starting token used to return more results.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0be03****f84eb48b699f0a4883</p>
@@ -41,7 +41,7 @@ public class ListSnapshotsRequest extends TeaModel {
     public String qualifier;
 
     /**
-     * <p>The source session ID from which the snapshot was created. When specified, functionName must also be specified.</p>
+     * <p>The source session ID used to create the snapshot. If specified, functionName must also be specified.</p>
      * 
      * <strong>example:</strong>
      * <p>test-session-id-1</p>

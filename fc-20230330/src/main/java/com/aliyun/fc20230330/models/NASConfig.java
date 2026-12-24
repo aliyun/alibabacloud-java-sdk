@@ -14,7 +14,7 @@ public class NASConfig extends TeaModel {
     public Integer groupId;
 
     /**
-     * <p>The mount targets.</p>
+     * <p>The list of mount points.</p>
      */
     @NameInMap("mountPoints")
     public java.util.List<NASMountConfig> mountPoints;

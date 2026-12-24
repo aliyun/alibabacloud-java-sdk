@@ -4,10 +4,18 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class CreateSnapshotInput extends TeaModel {
+    /**
+     * <p>The description of the snapshot. It cannot contain control characters and is limited to 256 UTF-8 bytes in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Snapshot for production environment</p>
+     */
     @NameInMap("description")
     public String description;
 
     /**
+     * <p>The unique identifier of the function session.</p>
+     * 
      * <strong>example:</strong>
      * <p>custom-test-session-id</p>
      */

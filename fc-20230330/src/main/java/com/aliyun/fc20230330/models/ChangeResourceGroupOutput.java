@@ -4,12 +4,30 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class ChangeResourceGroupOutput extends TeaModel {
+    /**
+     * <p>The ID of the new resource group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-aek0example0abc0d</p>
+     */
     @NameInMap("NewResourceGroupId")
     public String newResourceGroupId;
 
+    /**
+     * <p>The ID of the original resource group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-aek0example0abc0d</p>
+     */
     @NameInMap("OldResourceGroupId")
     public String oldResourceGroupId;
 
+    /**
+     * <p>The ID of the resource whose resource group is changed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>example-function-one</p>
+     */
     @NameInMap("ResourceId")
     public String resourceId;
 

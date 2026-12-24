@@ -4,9 +4,15 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class Session extends TeaModel {
+    /**
+     * <p>Specifies whether to allow the session to access the Internet.</p>
+     */
     @NameInMap("allowInternetAccess")
     public Boolean allowInternetAccess;
 
+    /**
+     * <p>Specifies whether to save only the file system during auto-pause.</p>
+     */
     @NameInMap("autoPauseFileSystemOnly")
     public Boolean autoPauseFileSystemOnly;
 
@@ -29,12 +35,7 @@ public class Session extends TeaModel {
     public String createdTime;
 
     /**
-     * <p>Specifies whether to disable session ID reuse after the session expires. Valid values:</p>
-     * <ul>
-     * <li>False: After the session expires, you can use the same session ID to initiate requests. The system treats it as a new session and binds it to a new instance.</li>
-     * <li>True: After the session expires, the session ID cannot be reused.</li>
-     * </ul>
-     * <p>Default value: False.</p>
+     * <p>Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -42,9 +43,15 @@ public class Session extends TeaModel {
     @NameInMap("disableSessionIdReuse")
     public Boolean disableSessionIdReuse;
 
+    /**
+     * <p>Specifies whether to enable auto-pause for the session.</p>
+     */
     @NameInMap("enableAutoPause")
     public Boolean enableAutoPause;
 
+    /**
+     * <p>Specifies whether to enable auto-resume for the session.</p>
+     */
     @NameInMap("enableAutoResume")
     public Boolean enableAutoResume;
 
@@ -57,6 +64,9 @@ public class Session extends TeaModel {
     @NameInMap("functionName")
     public String functionName;
 
+    /**
+     * <p>The JuiceFS mount configuration.</p>
+     */
     @NameInMap("juiceFsConfig")
     public JuiceFsConfig juiceFsConfig;
 
@@ -70,22 +80,40 @@ public class Session extends TeaModel {
     public String lastModifiedTime;
 
     /**
-     * <p>The NAS configuration. After configuration, the instance associated with the session can access the specified NAS resource.</p>
+     * <p>The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.</p>
      */
     @NameInMap("nasConfig")
     public NASConfig nasConfig;
 
+    /**
+     * <p>The network configuration of the session.</p>
+     */
     @NameInMap("network")
     public CreateSessionNetworkConfig network;
 
+    /**
+     * <p>The OSS mount configuration, which allows the associated function instance to access specified OSS resources.</p>
+     */
     @NameInMap("ossMountConfig")
     public OSSMountConfig ossMountConfig;
 
+    /**
+     * <p>The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>600</p>
+     */
+    @NameInMap("pausedExpirationSeconds")
+    public Long pausedExpirationSeconds;
+
+    /**
+     * <p>The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.</p>
+     */
     @NameInMap("polarFsConfig")
     public PolarFsConfig polarFsConfig;
 
     /**
-     * <p>The qualifier passed when the customer created the session. If not specified, the default value is LATEST.</p>
+     * <p>The qualifier passed when the session is created. If not specified, the default value LATEST is used.</p>
      * 
      * <strong>example:</strong>
      * <p>AliasName1</p>
@@ -112,7 +140,7 @@ public class Session extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The session idle timeout.</p>
+     * <p>The idle timeout of the session.</p>
      * 
      * <strong>example:</strong>
      * <p>1800</p>
@@ -121,11 +149,7 @@ public class Session extends TeaModel {
     public Long sessionIdleTimeoutInSeconds;
 
     /**
-     * <p>The session status. Valid values:</p>
-     * <ul>
-     * <li>Active: The session is valid.</li>
-     * <li>Expired: The session has expired.</li>
-     * </ul>
+     * <p>The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -134,7 +158,7 @@ public class Session extends TeaModel {
     public String sessionStatus;
 
     /**
-     * <p>The maximum session lifetime.</p>
+     * <p>The maximum time-to-live (TTL) of the session.</p>
      * 
      * <strong>example:</strong>
      * <p>21600</p>
@@ -142,6 +166,21 @@ public class Session extends TeaModel {
     @NameInMap("sessionTTLInSeconds")
     public Long sessionTTLInSeconds;
 
+    /**
+     * <p>The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>600</p>
+     */
+    @NameInMap("snapshotExpirationSeconds")
+    public Long snapshotExpirationSeconds;
+
+    /**
+     * <p>The traffic access token of the session.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>example-traffic-access-token</p>
+     */
     @NameInMap("trafficAccessToken")
     public String trafficAccessToken;
 
@@ -254,6 +293,14 @@ public class Session extends TeaModel {
         return this.ossMountConfig;
     }
 
+    public Session setPausedExpirationSeconds(Long pausedExpirationSeconds) {
+        this.pausedExpirationSeconds = pausedExpirationSeconds;
+        return this;
+    }
+    public Long getPausedExpirationSeconds() {
+        return this.pausedExpirationSeconds;
+    }
+
     public Session setPolarFsConfig(PolarFsConfig polarFsConfig) {
         this.polarFsConfig = polarFsConfig;
         return this;
@@ -308,6 +355,14 @@ public class Session extends TeaModel {
     }
     public Long getSessionTTLInSeconds() {
         return this.sessionTTLInSeconds;
+    }
+
+    public Session setSnapshotExpirationSeconds(Long snapshotExpirationSeconds) {
+        this.snapshotExpirationSeconds = snapshotExpirationSeconds;
+        return this;
+    }
+    public Long getSnapshotExpirationSeconds() {
+        return this.snapshotExpirationSeconds;
     }
 
     public Session setTrafficAccessToken(String trafficAccessToken) {

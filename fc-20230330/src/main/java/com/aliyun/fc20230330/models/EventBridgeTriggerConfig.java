@@ -4,63 +4,26 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class EventBridgeTriggerConfig extends TeaModel {
-    /**
-     * <p>The method used by the trigger to invoke the function. Valid values:</p>
-     * <ul>
-     * <li><p><strong>true</strong>: synchronous call.</p>
-     * </li>
-     * <li><p><strong>false</strong>: asynchronous invocation.</p>
-     * </li>
-     * </ul>
-     * <blockquote>
-     * <p>Default value: <strong>false</strong></p>
-     * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
-     */
     @NameInMap("asyncInvocationType")
     public Boolean asyncInvocationType;
 
     /**
-     * <p>Event pattern. Use JSON format. For detailed rules, see <a href="https://help.aliyun.com/document_detail/181432.html">event pattern</a>.</p>
-     * 
      * <strong>example:</strong>
      * <p>{}</p>
      */
     @NameInMap("eventRuleFilterPattern")
     public String eventRuleFilterPattern;
 
-    /**
-     * <p>Event target configuration</p>
-     */
     @NameInMap("eventSinkConfig")
     public EventSinkConfig eventSinkConfig;
 
-    /**
-     * <p>Event source configuration.</p>
-     */
     @NameInMap("eventSourceConfig")
     public EventSourceConfig eventSourceConfig;
 
-    /**
-     * <p>Environment parameter configuration</p>
-     */
     @NameInMap("runOptions")
     public RunOptions runOptions;
 
     /**
-     * <p>Whether to enable the trigger. Valid values:</p>
-     * <ul>
-     * <li><p><strong>true</strong>: enable the trigger.</p>
-     * </li>
-     * <li><p><strong>false</strong>: disable the trigger.</p>
-     * </li>
-     * </ul>
-     * <blockquote>
-     * <p>Default value: <strong>true</strong></p>
-     * </blockquote>
-     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

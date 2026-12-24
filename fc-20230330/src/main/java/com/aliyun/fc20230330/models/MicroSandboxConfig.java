@@ -5,25 +5,37 @@ import com.aliyun.tea.*;
 
 public class MicroSandboxConfig extends TeaModel {
     /**
-     * <p>The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.</p>
+     * <p>The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cri-xxxxxxxxxx</p>
      */
     @NameInMap("acrInstanceId")
     public String acrInstanceId;
 
     /**
      * <p>The image address.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>fc-e2b-registry.cn-hangzhou.cr.aliyuncs.com/runtime/base:v0.0.53</p>
      */
     @NameInMap("image")
     public String image;
 
     /**
      * <p>The operating system type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>linux-amd64</p>
      */
     @NameInMap("osType")
     public String osType;
 
     /**
      * <p>The ready command.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>curl -fs <a href="http://127.0.0.1:8080/health">http://127.0.0.1:8080/health</a></p>
      */
     @NameInMap("readyCommand")
     public String readyCommand;
@@ -35,7 +47,10 @@ public class MicroSandboxConfig extends TeaModel {
     public RegistryConfig registryConfig;
 
     /**
-     * <p>The startup command.</p>
+     * <p>The start command.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/usr/local/bin/start-service</p>
      */
     @NameInMap("startCommand")
     public String startCommand;

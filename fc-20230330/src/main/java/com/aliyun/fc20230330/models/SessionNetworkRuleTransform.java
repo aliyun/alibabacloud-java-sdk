@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SessionNetworkRuleTransform extends TeaModel {
     /**
-     * <p>The list of rules for replacing placeholders in HTTP header values before the request is forwarded to the matched host.</p>
+     * <p>The list of rules for replacing placeholders in HTTP header values before forwarding requests to the matched host.</p>
      */
     @NameInMap("headerValueReplacements")
     public java.util.List<SessionNetworkHeaderValueReplacement> headerValueReplacements;
 
     /**
-     * <p>The HTTP headers injected or overwritten before the request is forwarded to the matched host. Header values are returned in plaintext in GetSession and ListSessions.</p>
+     * <p>The HTTP headers injected or overwritten before forwarding requests to the matched host. Header values are returned in plaintext in GetSession and ListSessions.</p>
      */
     @NameInMap("headers")
     public java.util.Map<String, String> headers;

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class TracingConfig extends TeaModel {
     /**
-     * <p>The parameters for Tracing Analysis. The value is a map[string]string where the key is &quot;endpoint&quot; and the value is the internal network endpoint for Tracing Analysis. For example: endpoint: http\://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/otlp/traces.</p>
+     * <p>The tracing parameters. The parameter is a map[string]string, where the key is &quot;endpoint&quot; and the value is your Tracing Analysis internal network endpoint. Example: endpoint: <a href="http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/otlp/traces">http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/otlp/traces</a>.</p>
      */
     @NameInMap("params")
     public java.util.Map<String, String> params;
 
     /**
-     * <p>The Protocol Type for Tracing Analysis. Only Jaeger is supported.</p>
+     * <p>The Tracing Analysis protocol type. Currently, only Jaeger is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>Jaeger</p>

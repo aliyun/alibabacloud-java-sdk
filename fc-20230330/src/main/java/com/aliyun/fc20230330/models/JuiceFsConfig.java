@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class JuiceFsConfig extends TeaModel {
     /**
-     * <p>A map of environment variables (key-value pairs) to set for the JuiceFS client.</p>
+     * <p>The custom environment variables.</p>
      */
     @NameInMap("envs")
     public java.util.Map<String, String> envs;
 
     /**
-     * <p>An array of JuiceFsMountConfig objects, each specifying the configuration for a mount point.</p>
+     * <p>The list of JuiceFS mount point configurations, where each item represents the configuration of a mount point.</p>
      */
     @NameInMap("mountPoints")
     public java.util.List<JuiceFsMountConfig> mountPoints;

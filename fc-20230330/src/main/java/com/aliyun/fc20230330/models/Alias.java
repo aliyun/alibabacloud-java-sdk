@@ -11,7 +11,7 @@ public class Alias extends TeaModel {
     public java.util.Map<String, Float> additionalVersionWeight;
 
     /**
-     * <p>The name of the alias.</p>
+     * <p>The alias.</p>
      * 
      * <strong>example:</strong>
      * <p>prod</p>
@@ -20,7 +20,7 @@ public class Alias extends TeaModel {
     public String aliasName;
 
     /**
-     * <p>The time when the alias was created.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2006-01-02T15:04:05Z07:00</p>
@@ -29,7 +29,7 @@ public class Alias extends TeaModel {
     public String createdTime;
 
     /**
-     * <p>The description of the alias.</p>
+     * <p>The alias description.</p>
      * 
      * <strong>example:</strong>
      * <p>alias for pre env</p>
@@ -38,7 +38,7 @@ public class Alias extends TeaModel {
     public String description;
 
     /**
-     * <p>The time when the alias was modified.</p>
+     * <p>The modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>2006-01-02T15:04:05Z07:00</p>
@@ -47,7 +47,7 @@ public class Alias extends TeaModel {
     public String lastModifiedTime;
 
     /**
-     * <p>The version to which the alias points.</p>
+     * <p>The version pointed to by the alias.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

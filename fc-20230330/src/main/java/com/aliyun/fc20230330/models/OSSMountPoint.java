@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OSSMountPoint extends TeaModel {
     /**
-     * <p>The OSS bucket that you want to mount.</p>
+     * <p>The mounted OSS bucket.</p>
      * 
      * <strong>example:</strong>
      * <p>my-bucket</p>
@@ -14,7 +14,7 @@ public class OSSMountPoint extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The path of the mounted OSS bucket.</p>
+     * <p>The mounted OSS bucket path.</p>
      * 
      * <strong>example:</strong>
      * <p>/my-dir</p>
@@ -41,7 +41,13 @@ public class OSSMountPoint extends TeaModel {
     public String mountDir;
 
     /**
-     * <p>Specifies whether it is read-only.</p>
+     * <p>Specifies whether to allow mounting OSS to a local directory that contains existing files or subdirectories.</p>
+     */
+    @NameInMap("nonempty")
+    public Boolean nonempty;
+
+    /**
+     * <p>Specifies whether the mount is read-only.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -84,6 +90,14 @@ public class OSSMountPoint extends TeaModel {
     }
     public String getMountDir() {
         return this.mountDir;
+    }
+
+    public OSSMountPoint setNonempty(Boolean nonempty) {
+        this.nonempty = nonempty;
+        return this;
+    }
+    public Boolean getNonempty() {
+        return this.nonempty;
     }
 
     public OSSMountPoint setReadOnly(Boolean readOnly) {

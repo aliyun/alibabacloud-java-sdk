@@ -4,6 +4,12 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class PauseSessionRequest extends TeaModel {
+    /**
+     * <p>Specifies whether to save only the file system.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("fileSystemOnly")
     public String fileSystemOnly;
 

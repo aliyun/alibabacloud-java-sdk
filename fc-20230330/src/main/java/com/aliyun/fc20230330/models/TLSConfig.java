@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TLSConfig extends TeaModel {
     /**
-     * <p>The TLS cipher suites.</p>
+     * <p>The list of TLS cipher suites.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("cipherSuites")
@@ -25,7 +25,7 @@ public class TLSConfig extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>TLSv1.0</p>
+     * <p>TLSv1.2</p>
      */
     @NameInMap("minVersion")
     public String minVersion;

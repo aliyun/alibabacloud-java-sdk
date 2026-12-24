@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VPCConfig extends TeaModel {
     /**
-     * <p>The RAM role that is assumed by Function Compute to access VPC.</p>
+     * <p>The RAM role that grants Function Compute the required permissions to access the user VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::188077086902****:role/fc-test</p>
@@ -23,7 +23,7 @@ public class VPCConfig extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The list of vSwitches.</p>
+     * <p>The vSwitch list.</p>
      */
     @NameInMap("vSwitchIds")
     public java.util.List<String> vSwitchIds;

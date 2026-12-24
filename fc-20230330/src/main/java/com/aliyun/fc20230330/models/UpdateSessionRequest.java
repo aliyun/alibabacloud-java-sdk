@@ -11,7 +11,7 @@ public class UpdateSessionRequest extends TeaModel {
     public UpdateSessionInput body;
 
     /**
-     * <p>The alias or version of the function associated with the session ID to update.</p>
+     * <p>The alias or version of the function associated with the session ID to be updated.</p>
      * 
      * <strong>example:</strong>
      * <p>aliasName1</p>

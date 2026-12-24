@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AsyncTaskEvent extends TeaModel {
     /**
-     * <p>The details of the event payload.</p>
+     * <p>The event payload content.</p>
      * 
      * <strong>example:</strong>
      * <p>body</p>
@@ -23,17 +23,26 @@ public class AsyncTaskEvent extends TeaModel {
     public Long eventId;
 
     /**
-     * <p>The state of the event.</p>
+     * <p>The event execution status. Valid values:</p>
      * <ul>
-     * <li>Enqueued: The asynchronous invocation is enqueued and is waiting to be executed.</li>
-     * <li>Succeeded: The invocation is successful.</li>
-     * <li>Failed: The invocation fails.</li>
-     * <li>Running: The invocation is being executed.</li>
-     * <li>Stopped: The invocation is terminated.</li>
-     * <li>Stopping: The invocation is being terminated.</li>
-     * <li>Invalid: The invocation is invalid and not executed due to specific reasons. For example, the function is deleted.</li>
-     * <li>Expired: The maximum validity period of messages is specified for asynchronous invocation. The invocation is discarded and not executed because the specified maximum validity period of has elapsed.</li>
-     * <li>Retrying: The asynchronous invocation is being retried due to an execution error.</li>
+     * <li><p>Enqueued: The asynchronous message is enqueued and waiting to be processed.</p>
+     * </li>
+     * <li><p>Succeeded: The call succeeded.</p>
+     * </li>
+     * <li><p>Failed: The call failed.</p>
+     * </li>
+     * <li><p>Running: The call is running.</p>
+     * </li>
+     * <li><p>Stopped: The call is stopped.</p>
+     * </li>
+     * <li><p>Stopping: The execution is stopping.</p>
+     * </li>
+     * <li><p>Invalid: The execution is in an invalid state because the function was deleted or for other reasons. The task was not executed.</p>
+     * </li>
+     * <li><p>Expired: A maximum queue waiting period was configured for the task. The task was discarded because it expired. The task was not executed.</p>
+     * </li>
+     * <li><p>Retrying: The asynchronous call is being retried due to an execution error.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +52,7 @@ public class AsyncTaskEvent extends TeaModel {
     public String status;
 
     /**
-     * <p>The timestamp when the event occurred. Unit: milliseconds.</p>
+     * <p>The time when the event occurred, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1647420449721</p>

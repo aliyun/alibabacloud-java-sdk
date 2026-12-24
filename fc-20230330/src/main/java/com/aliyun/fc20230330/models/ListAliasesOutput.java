@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListAliasesOutput extends TeaModel {
     /**
-     * <p>The information about aliases.</p>
+     * <p>The alias list.</p>
      */
     @NameInMap("aliases")
     public java.util.List<Alias> aliases;
 
     /**
-     * <p>The next version.</p>
+     * <p>The next version name.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>

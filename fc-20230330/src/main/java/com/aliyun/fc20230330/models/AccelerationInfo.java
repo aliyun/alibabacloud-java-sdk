@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AccelerationInfo extends TeaModel {
     /**
-     * <p>The status of image acceleration.</p>
+     * <p>The image acceleration status.</p>
      * 
      * <strong>example:</strong>
      * <p>Ready</p>

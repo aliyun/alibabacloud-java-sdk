@@ -4,21 +4,9 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class MCPSSESessionAffinityConfig extends TeaModel {
-    /**
-     * <p>The maximum number of sessions that a single instance can handle through simultaneous processing. Valid values: 1 to 200.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>20</p>
-     */
     @NameInMap("sessionConcurrencyPerInstance")
     public Long sessionConcurrencyPerInstance;
 
-    /**
-     * <p>The SSE path.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>/sse</p>
-     */
     @NameInMap("sseEndpointPath")
     public String sseEndpointPath;
 

@@ -4,14 +4,26 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class InstanceInfo extends TeaModel {
+    /**
+     * <p>The time when the instance was created, represented as a UNIX timestamp in milliseconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("createdTimeMs")
     public Long createdTimeMs;
 
+    /**
+     * <p>The time when the instance was destroyed, represented as a UNIX timestamp in milliseconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
+     */
     @NameInMap("destroyedTimeMs")
     public Long destroyedTimeMs;
 
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1ef6b6ff-7f7b-485e-ab49-501ac681****</p>
@@ -19,17 +31,35 @@ public class InstanceInfo extends TeaModel {
     @NameInMap("instanceId")
     public String instanceId;
 
+    /**
+     * <p>The version or alias of the function to which the instance belongs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3</p>
+     */
     @NameInMap("qualifier")
     public String qualifier;
 
+    /**
+     * <p>The resource type of the instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Normal</p>
+     */
     @NameInMap("resourceType")
     public String resourceType;
 
+    /**
+     * <p>The instance status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Destroyed</p>
+     */
     @NameInMap("status")
     public String status;
 
     /**
-     * <p>The version of the function to which the instance belongs. If the instance is under the LATEST alias of the function, the returned version number is 0.</p>
+     * <p>The version of the function to which the instance belongs. If the function instance belongs to the LATEST alias, 0 is returned as the version ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class ListScalingConfigsOutput extends TeaModel {
     /**
      * <p>Paging token for the next request.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>next_token</p>
      */
     @NameInMap("nextToken")
     public String nextToken;

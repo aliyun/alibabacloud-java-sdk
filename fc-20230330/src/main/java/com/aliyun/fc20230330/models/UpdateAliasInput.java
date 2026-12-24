@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateAliasInput extends TeaModel {
     /**
-     * <p>Weight of the canary release version</p>
+     * <p>The weight of the canary release version.</p>
      */
     @NameInMap("additionalVersionWeight")
     public java.util.Map<String, Float> additionalVersionWeight;
 
     /**
-     * <p>Description of the alias</p>
+     * <p>The description of the alias.</p>
      * 
      * <strong>example:</strong>
      * <p>my alias</p>
@@ -20,7 +20,7 @@ public class UpdateAliasInput extends TeaModel {
     public String description;
 
     /**
-     * <p>Version that the alias points to</p>
+     * <p>The version pointed to by the alias.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

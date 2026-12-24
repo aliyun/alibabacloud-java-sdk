@@ -4,6 +4,9 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class ResumeSessionRequest extends TeaModel {
+    /**
+     * <p>Specifies whether to save only the file system.</p>
+     */
     @NameInMap("fileSystemOnly")
     public Boolean fileSystemOnly;
 

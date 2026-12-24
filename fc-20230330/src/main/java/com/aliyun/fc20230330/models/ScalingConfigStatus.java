@@ -6,45 +6,30 @@ import com.aliyun.tea.*;
 public class ScalingConfigStatus extends TeaModel {
     /**
      * <p>The error message that is returned when an instance fails to be created.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>image not found</p>
      */
     @NameInMap("currentError")
     public String currentError;
 
     /**
      * <p>The current number of instances.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("currentInstances")
     public Long currentInstances;
 
     /**
      * <p>Specifies whether mix mode is enabled.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>False</p>
      */
     @NameInMap("enableMixMode")
     public Boolean enableMixMode;
 
     /**
      * <p>Specifies whether on-demand scaling is enabled.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>True</p>
      */
     @NameInMap("enableOnDemandScaling")
     public Boolean enableOnDemandScaling;
 
     /**
      * <p>The resource identifier of the function.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>acs:fc:cn-shanghai:124:functions/myFunction/prod</p>
      */
     @NameInMap("functionArn")
     public String functionArn;
@@ -57,27 +42,18 @@ public class ScalingConfigStatus extends TeaModel {
 
     /**
      * <p>The minimum number of instances.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("minInstances")
     public Long minInstances;
 
     /**
      * <p>The request dispatch policy.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Balanced</p>
      */
     @NameInMap("requestDispatchPolicy")
     public String requestDispatchPolicy;
 
     /**
      * <p>The ID of the resident resource pool.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>fc-pool-a2b664c1f87171j4******</p>
      */
     @NameInMap("residentPoolId")
     public String residentPoolId;
@@ -90,9 +66,6 @@ public class ScalingConfigStatus extends TeaModel {
 
     /**
      * <p>The target number of instances.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10</p>
      */
     @NameInMap("targetInstances")
     public Long targetInstances;

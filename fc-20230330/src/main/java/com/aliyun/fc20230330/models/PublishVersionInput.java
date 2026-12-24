@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PublishVersionInput extends TeaModel {
     /**
-     * <p>The description of the layer version.</p>
+     * <p>The version description.</p>
      * 
      * <strong>example:</strong>
      * <p>my version</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PolarFsMountConfig extends TeaModel {
     /**
-     * <p>The additional mount parameter settings.</p>
+     * <p>The other mount parameter settings.</p>
      * 
      * <strong>example:</strong>
      * <p>--skip-delete-rows-check=false  --skip-dir-nlink=0</p>
@@ -14,7 +14,7 @@ public class PolarFsMountConfig extends TeaModel {
     public String extraOptions;
 
     /**
-     * <p>The PolarFS instance ID.</p>
+     * <p>The PolarFs instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pfs-xxx</p>
@@ -41,7 +41,7 @@ public class PolarFsMountConfig extends TeaModel {
     public Boolean readOnly;
 
     /**
-     * <p>The PolarFS directory.</p>
+     * <p>The PolarFs directory.</p>
      * 
      * <strong>example:</strong>
      * <p>/share</p>

@@ -6,36 +6,24 @@ import com.aliyun.tea.*;
 public class ScheduledPolicy extends TeaModel {
     /**
      * <p>The end time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1633449590000</p>
      */
     @NameInMap("endTime")
     public String endTime;
 
     /**
      * <p>The policy name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>student_app_shop_analyzer</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
      * <p>The schedule configuration.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>。</p>
      */
     @NameInMap("scheduleExpression")
     public String scheduleExpression;
 
     /**
      * <p>The start time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1764432000000</p>
      */
     @NameInMap("startTime")
     public String startTime;
@@ -52,18 +40,12 @@ public class ScheduledPolicy extends TeaModel {
      * </li>
      * </ul>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>5</p>
      */
     @NameInMap("target")
     public Long target;
 
     /**
      * <p>The time zone. If this parameter is left empty, the times for startTime, endTime, and scheduleExpression must be in UTC format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>。</p>
      */
     @NameInMap("timeZone")
     public String timeZone;

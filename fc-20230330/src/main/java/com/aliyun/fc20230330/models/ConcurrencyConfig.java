@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConcurrencyConfig extends TeaModel {
     /**
-     * <p>The Alibaba Cloud Resource Name (ARN).</p>
+     * <p>The identifier of the Alibaba Cloud resource.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:fc:cn-shanghai:123:functions/demo</p>
@@ -14,7 +14,7 @@ public class ConcurrencyConfig extends TeaModel {
     public String functionArn;
 
     /**
-     * <p>The reserved concurrency of the function. Other functions cannot use the concurrency. The reserved concurrency includes the total concurrency of provisioned instances and on-demand instances.</p>
+     * <p>The reserved concurrency, which is a portion of the account concurrency reserved for the function and cannot be used by other functions. The reserved concurrency includes the total concurrency of provisioned instances and on-demand instances.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

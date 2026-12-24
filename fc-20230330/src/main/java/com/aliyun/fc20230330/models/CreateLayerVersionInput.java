@@ -11,7 +11,7 @@ public class CreateLayerVersionInput extends TeaModel {
     public InputCodeLocation code;
 
     /**
-     * <p>The runtimes that are supported by the layer.</p>
+     * <p>The list of runtime environments supported by the layer.</p>
      */
     @NameInMap("compatibleRuntime")
     public java.util.List<String> compatibleRuntime;
@@ -26,7 +26,7 @@ public class CreateLayerVersionInput extends TeaModel {
     public String description;
 
     /**
-     * <p>The license agreement for the layer.</p>
+     * <p>The license agreement of the layer.</p>
      * 
      * <strong>example:</strong>
      * <p>Apache</p>

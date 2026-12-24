@@ -23,7 +23,7 @@ public class Function extends TeaModel {
     public Long codeSize;
 
     /**
-     * <p>The CPU specification of the function, in vCPUs, in multiples of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.</p>
+     * <p>The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of CPU to memory size (in GB) must be between 1:1 and 1:4.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class Function extends TeaModel {
     public Float cpu;
 
     /**
-     * <p>The creation time of the function.</p>
+     * <p>The time when the function was created.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-04-01T08:15:27Z</p>
@@ -41,7 +41,7 @@ public class Function extends TeaModel {
     public String createdTime;
 
     /**
-     * <p>The custom container runtime configuration. After successful configuration, the function can use a custom container image to execute the function. Either code or customContainerConfig must be specified.</p>
+     * <p>The configuration for the custom container runtime. After this configuration is successful, the function can use a custom container image for execution. You must specify either code or customContainerConfig.</p>
      */
     @NameInMap("customContainerConfig")
     public CustomContainerConfig customContainerConfig;
@@ -68,11 +68,13 @@ public class Function extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to disable STS token injection. Valid values:
-     * None: Injects STS tokens in all ways.
-     * Env: Does not inject STS tokens through environment variables.
-     * Request: Does not inject STS tokens through requests, including context and headers.
-     * All: Does not inject STS tokens in any way.</p>
+     * <p>Specifies whether to disable Security Token Service (STS) token injection. Valid values:</p>
+     * <ul>
+     * <li>None: Injects tokens into both environment variables and requests.</li>
+     * <li>Env: Does not inject tokens into environment variables.</li>
+     * <li>Request: Does not inject tokens into requests, including context and headers.</li>
+     * <li>All: Does not inject tokens into either environment variables or requests.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Env</p>
@@ -81,7 +83,7 @@ public class Function extends TeaModel {
     public String disableInjectCredentials;
 
     /**
-     * <p>Specifies whether to disable the creation of on-demand instances. When enabled, on-demand instances are not created and only provisioned instances can be used.</p>
+     * <p>Specifies whether to disable the creation of on-demand instances. If this feature is enabled, on-demand instances are not created, and only provisioned instances can be used.</p>
      */
     @NameInMap("disableOndemand")
     @Deprecated
@@ -97,20 +99,20 @@ public class Function extends TeaModel {
     public Integer diskSize;
 
     /**
-     * <p>When a sessionAffinity type is set, the corresponding affinity configuration must be specified. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.</p>
+     * <p>When you set the session affinity type, you must configure the related affinity settings. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.</p>
      */
     @NameInMap("enableLongLiving")
     @Deprecated
     public Boolean enableLongLiving;
 
     /**
-     * <p>The environment variables of the function, which can be accessed in the runtime environment.</p>
+     * <p>The environment variables of the function. You can access the configured environment variables in the runtime environment.</p>
      */
     @NameInMap("environmentVariables")
     public java.util.Map<String, String> environmentVariables;
 
     /**
-     * <p>The function resource identifier.</p>
+     * <p>The Alibaba Cloud Resource Name (ARN) of the function.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:fc:cn-shanghai:123:functions/functionName</p>
@@ -143,7 +145,7 @@ public class Function extends TeaModel {
     public GPUConfig gpuConfig;
 
     /**
-     * <p>The function entry point for execution. The specific format depends on the runtime.</p>
+     * <p>The entry point for function execution. The specific format depends on the runtime.</p>
      * 
      * <strong>example:</strong>
      * <p>index.handler</p>
@@ -152,7 +154,7 @@ public class Function extends TeaModel {
     public String handler;
 
     /**
-     * <p>The instance deferred release time.</p>
+     * <p>The idle timeout period before an instance is released.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -161,7 +163,7 @@ public class Function extends TeaModel {
     public Integer idleTimeout;
 
     /**
-     * <p>The maximum instance concurrency.</p>
+     * <p>The maximum concurrency of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -170,19 +172,22 @@ public class Function extends TeaModel {
     public Integer instanceConcurrency;
 
     /**
-     * <p>The instance isolation mode.</p>
+     * <p>The isolation mode of the instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SHARE</p>
      */
     @NameInMap("instanceIsolationMode")
     public String instanceIsolationMode;
 
     /**
-     * <p>The instance lifecycle hook method configuration.</p>
+     * <p>The configuration for instance lifecycle hooks.</p>
      */
     @NameInMap("instanceLifecycleConfig")
     public InstanceLifecycleConfig instanceLifecycleConfig;
 
     /**
-     * <p>Specifies whether the function is allowed to access the Internet. Default value: true.</p>
+     * <p>Specifies whether to allow the function to access the Internet. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -190,11 +195,14 @@ public class Function extends TeaModel {
     @NameInMap("internetAccess")
     public Boolean internetAccess;
 
+    /**
+     * <p>The configuration for function invocation restrictions.</p>
+     */
     @NameInMap("invocationRestriction")
     public FunctionRestriction invocationRestriction;
 
     /**
-     * <p>The JuiceFs mount configuration.</p>
+     * <p>The JuiceFS mount configuration.</p>
      */
     @NameInMap("juiceFsConfig")
     public JuiceFsConfig juiceFsConfig;
@@ -209,7 +217,7 @@ public class Function extends TeaModel {
     public String lastModifiedTime;
 
     /**
-     * <p>The status of the most recent function update operation. When a function is created, this value is Successful. Valid values: Successful, Failed, and InProgress.</p>
+     * <p>The status of the most recent function update operation. When a function is successfully created, this value is Successful. Valid values: Successful, Failed, and InProgress.</p>
      * 
      * <strong>example:</strong>
      * <p>InProgress</p>
@@ -218,7 +226,7 @@ public class Function extends TeaModel {
     public String lastUpdateStatus;
 
     /**
-     * <p>The reason why the most recent function update operation has the current status.</p>
+     * <p>The reason for the current status of the most recent function update operation.</p>
      * 
      * <strong>example:</strong>
      * <p>The system is currently processing the acceleration optimization for the image.</p>
@@ -227,7 +235,7 @@ public class Function extends TeaModel {
     public String lastUpdateStatusReason;
 
     /**
-     * <p>The status code of the reason why the most recent function update operation has the current status.</p>
+     * <p>The status code indicating the reason for the current status of the most recent function update operation.</p>
      * 
      * <strong>example:</strong>
      * <p>ImageOptimizing</p>
@@ -242,7 +250,7 @@ public class Function extends TeaModel {
     public java.util.List<FunctionLayer> layers;
 
     /**
-     * <p>The function lock information.</p>
+     * <p>The lock information of the function.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;lockedBy&quot;:&quot;AgentRun&quot;,&quot;lockedAt&quot;:&quot;2025-04-05T10:00:00Z&quot;,&quot;lockedResources&quot;:[&quot;function&quot;,&quot;trigger&quot;,&quot;version&quot;,&quot;alias&quot;]}</p>
@@ -257,7 +265,7 @@ public class Function extends TeaModel {
     public LogConfig logConfig;
 
     /**
-     * <p>The memory specification of the function, in MB, in multiples of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.</p>
+     * <p>The memory specification of the function, in MB. The value must be a multiple of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of CPU to memory size (in GB) must be between 1:1 and 1:4.</p>
      * 
      * <strong>example:</strong>
      * <p>512</p>
@@ -265,35 +273,41 @@ public class Function extends TeaModel {
     @NameInMap("memorySize")
     public Integer memorySize;
 
+    /**
+     * <p>The MicroSandbox configuration.</p>
+     */
     @NameInMap("microSandboxConfig")
     public MicroSandboxConfig microSandboxConfig;
 
     /**
-     * <p>The NAS configuration. After this parameter is configured, the function can access the specified NAS resources.</p>
+     * <p>The Apsara File Storage NAS configuration. After this parameter is configured, the function can access the specified NAS resources.</p>
      */
     @NameInMap("nasConfig")
     public NASConfig nasConfig;
 
     /**
-     * <p>The OSS mount configuration.</p>
+     * <p>The Object Storage Service (OSS) mount configuration.</p>
      */
     @NameInMap("ossMountConfig")
     public OSSMountConfig ossMountConfig;
 
     /**
-     * <p>The PolarFs configuration. After you configure this parameter, the function can access the specified PolarFs resource.</p>
+     * <p>The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.</p>
      */
     @NameInMap("polarFsConfig")
     public PolarFsConfig polarFsConfig;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-a1b2c3d4e5f6g7h</p>
      */
     @NameInMap("resourceGroupId")
     public String resourceGroupId;
 
     /**
-     * <p>The RAM role granted by the user to Function Compute. After this parameter is set, Function Compute assumes this role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services, such as OSS and OTS.</p>
+     * <p>The Resource Access Management (RAM) role that grants the required permissions to Function Compute. After this role is configured, Function Compute assumes the role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services, such as OSS and Tablestore.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::188077086902****:role/fc-test</p>
@@ -302,7 +316,7 @@ public class Function extends TeaModel {
     public String role;
 
     /**
-     * <p>The runtime environment of the function. Currently supported runtime environments include: nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.</p>
+     * <p>The runtime environment of the function. Supported runtime environments include nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.</p>
      * 
      * <strong>example:</strong>
      * <p>python3.10</p>
@@ -310,8 +324,11 @@ public class Function extends TeaModel {
     @NameInMap("runtime")
     public String runtime;
 
+    @NameInMap("securityGuardConfig")
+    public SecurityGuardConfig securityGuardConfig;
+
     /**
-     * <p>The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this to MCP_SSE. To use cookie-based affinity, set this to GENERATED_COOKIE. To use header-based affinity, set this to HEADER_FIELD. If not set or set to NONE, no affinity is applied and requests are routed based on the default Function Compute scheduling policy.</p>
+     * <p>The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity takes effect, and requests are routed based on the default scheduling policy of Function Compute.</p>
      * 
      * <strong>example:</strong>
      * <p>MCP_SSE</p>
@@ -320,10 +337,10 @@ public class Function extends TeaModel {
     public String sessionAffinity;
 
     /**
-     * <p>When a sessionAffinity type is set, the corresponding affinity configuration must be specified. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.</p>
+     * <p>When you set the session affinity type, you must configure the related affinity settings. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;sseEndpointPath\&quot;:\&quot;/sse\&quot;, \&quot;sessionConcurrencyPerInstance\&quot;:20}</p>
+     * <p>{&quot;sseEndpointPath&quot;:&quot;/sse&quot;, &quot;sessionConcurrencyPerInstance&quot;:20}</p>
      */
     @NameInMap("sessionAffinityConfig")
     public String sessionAffinityConfig;
@@ -338,7 +355,7 @@ public class Function extends TeaModel {
     public String state;
 
     /**
-     * <p>The reason why the function is in the current state.</p>
+     * <p>The reason for the current state of the function.</p>
      * 
      * <strong>example:</strong>
      * <p>Function creating</p>
@@ -347,7 +364,7 @@ public class Function extends TeaModel {
     public String stateReason;
 
     /**
-     * <p>The status code of the reason why the function is in the current state.</p>
+     * <p>The status code for the reason why the function is in the current state.</p>
      * 
      * <strong>example:</strong>
      * <p>Creating</p>
@@ -362,7 +379,7 @@ public class Function extends TeaModel {
     public java.util.List<Tag> tags;
 
     /**
-     * <p>The timeout period for function execution, in seconds. The minimum value is 1, the maximum value is 86400, and the default value is 3. The function is terminated if it exceeds this time limit.</p>
+     * <p>The timeout period for function execution, in seconds. Valid values: 1 to 86400. Default value: 3. If the execution exceeds this period, the function is terminated.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -371,7 +388,7 @@ public class Function extends TeaModel {
     public Integer timeout;
 
     /**
-     * <p>The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal function operations.</p>
+     * <p>The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.</p>
      */
     @NameInMap("tracingConfig")
     public TracingConfig tracingConfig;
@@ -707,6 +724,14 @@ public class Function extends TeaModel {
     }
     public String getRuntime() {
         return this.runtime;
+    }
+
+    public Function setSecurityGuardConfig(SecurityGuardConfig securityGuardConfig) {
+        this.securityGuardConfig = securityGuardConfig;
+        return this;
+    }
+    public SecurityGuardConfig getSecurityGuardConfig() {
+        return this.securityGuardConfig;
     }
 
     public Function setSessionAffinity(String sessionAffinity) {

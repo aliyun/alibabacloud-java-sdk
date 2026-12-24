@@ -4,9 +4,6 @@ package com.aliyun.fc20230330.models;
 import com.aliyun.tea.*;
 
 public class Filter extends TeaModel {
-    /**
-     * <p>Description of event filter rules.</p>
-     */
     @NameInMap("key")
     public Key key;
 

@@ -5,11 +5,17 @@ import com.aliyun.tea.*;
 
 public class ListInstancesOutput extends TeaModel {
     /**
-     * <p>List of instance information.</p>
+     * <p>The instance list information.</p>
      */
     @NameInMap("instances")
     public java.util.List<InstanceInfo> instances;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4E0B2B4F-895E-4AD8-9278-9B55A21C3B70</p>
+     */
     @NameInMap("requestId")
     public String requestId;
 
