@@ -5,43 +5,67 @@ import com.aliyun.tea.*;
 
 public class PrepayResource extends TeaModel {
     /**
-     * <p>The catalog ID.</p>
+     * <p>The ID of the data catalog.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>clg-xxxx</p>
      */
     @NameInMap("catalogId")
     public String catalogId;
 
     /**
-     * <p>The catalog name.</p>
+     * <p>The name of the data catalog.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test_catalog</p>
      */
     @NameInMap("catalogName")
     public String catalogName;
 
     /**
-     * <p>The number of CUs.</p>
+     * <p>The current number of subscription CUs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
      */
     @NameInMap("cu")
     public Integer cu;
 
     /**
-     * <p>The time when the subscription expires.</p>
+     * <p>The expiration time of the subscription.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1769356800000</p>
      */
     @NameInMap("expireTime")
     public Long expireTime;
 
     /**
-     * <p>The time when the resources are purchased.</p>
+     * <p>The purchase time of the subscription.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1764070447351</p>
      */
     @NameInMap("gmtCreate")
     public Long gmtCreate;
 
     /**
-     * <p>The instance ID of computing resource.</p>
+     * <p>The instance ID of the subscription compute resource.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dlf-cu-quota-xxxx</p>
      */
     @NameInMap("instanceId")
     public String instanceId;
 
     /**
-     * <p>The status of the computing resource.</p>
+     * <p>The status of the subscription compute resource.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>RUNNING
+     * UPGRADING
+     * CEASED
+     * RELEASED</p>
      */
     @NameInMap("instanceStatus")
     public String instanceStatus;
