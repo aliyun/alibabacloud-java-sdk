@@ -560,6 +560,9 @@ public class InitializeV2AdvanceRequest extends TeaModel {
     @NameInMap("SceneCode")
     public String sceneCode;
 
+    @NameInMap("SceneId")
+    public String sceneId;
+
     /**
      * <p>The pattern that represents different security levels of the authentication flow. Valid values:</p>
      * <p>01: Normal pattern. This is the default value.
@@ -1128,6 +1131,14 @@ public class InitializeV2AdvanceRequest extends TeaModel {
     }
     public String getSceneCode() {
         return this.sceneCode;
+    }
+
+    public InitializeV2AdvanceRequest setSceneId(String sceneId) {
+        this.sceneId = sceneId;
+        return this;
+    }
+    public String getSceneId() {
+        return this.sceneId;
     }
 
     public InitializeV2AdvanceRequest setSecurityLevel(String securityLevel) {

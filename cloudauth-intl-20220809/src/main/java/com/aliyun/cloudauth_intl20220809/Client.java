@@ -2300,6 +2300,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("SceneCode", request.sceneCode);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
+            body.put("SceneId", request.sceneId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
             new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
@@ -3449,6 +3453,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("MerchantBizId", request.merchantBizId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
+            query.put("SceneId", request.sceneId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceFacePictureUrl)) {
             query.put("SourceFacePictureUrl", request.sourceFacePictureUrl);
         }
@@ -3766,6 +3774,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("SceneCode", request.sceneCode);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
+            body.put("SceneId", request.sceneId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceFacePicture)) {
             body.put("SourceFacePicture", request.sourceFacePicture);
         }
@@ -4002,6 +4014,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.productCode)) {
             query.put("ProductCode", request.productCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
+            query.put("SceneId", request.sceneId);
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
@@ -4490,6 +4506,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.returnFaces)) {
             query.put("ReturnFaces", request.returnFaces);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
+            query.put("SceneId", request.sceneId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceFacePictureFile)) {
@@ -5547,6 +5567,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.sceneCode)) {
             query.put("SceneCode", request.sceneCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sceneId)) {
+            query.put("SceneId", request.sceneId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.securityLevel)) {

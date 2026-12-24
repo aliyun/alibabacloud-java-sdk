@@ -34,6 +34,9 @@ public class FaceCompareV2AdvanceRequest extends TeaModel {
     @NameInMap("MerchantBizId")
     public String merchantBizId;
 
+    @NameInMap("SceneId")
+    public String sceneId;
+
     /**
      * <p>The Base64-encoded portrait photo.</p>
      * <p>Note</p>
@@ -125,6 +128,14 @@ public class FaceCompareV2AdvanceRequest extends TeaModel {
     }
     public String getMerchantBizId() {
         return this.merchantBizId;
+    }
+
+    public FaceCompareV2AdvanceRequest setSceneId(String sceneId) {
+        this.sceneId = sceneId;
+        return this;
+    }
+    public String getSceneId() {
+        return this.sceneId;
     }
 
     public FaceCompareV2AdvanceRequest setSourceFacePicture(String sourceFacePicture) {

@@ -102,6 +102,9 @@ public class FaceVerifyIntlAdvanceRequest extends TeaModel {
     @NameInMap("ReturnFaces")
     public String returnFaces;
 
+    @NameInMap("SceneId")
+    public String sceneId;
+
     /**
      * <p>The Base64-encoded portrait photo.</p>
      * <p>Note</p>
@@ -290,6 +293,14 @@ public class FaceVerifyIntlAdvanceRequest extends TeaModel {
     }
     public String getReturnFaces() {
         return this.returnFaces;
+    }
+
+    public FaceVerifyIntlAdvanceRequest setSceneId(String sceneId) {
+        this.sceneId = sceneId;
+        return this;
+    }
+    public String getSceneId() {
+        return this.sceneId;
     }
 
     public FaceVerifyIntlAdvanceRequest setSourceFacePicture(String sourceFacePicture) {

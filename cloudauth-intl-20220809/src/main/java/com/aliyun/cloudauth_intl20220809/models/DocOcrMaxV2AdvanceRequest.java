@@ -172,6 +172,9 @@ public class DocOcrMaxV2AdvanceRequest extends TeaModel {
     @NameInMap("SceneCode")
     public String sceneCode;
 
+    @NameInMap("SceneId")
+    public String sceneId;
+
     public static DocOcrMaxV2AdvanceRequest build(java.util.Map<String, ?> map) throws Exception {
         DocOcrMaxV2AdvanceRequest self = new DocOcrMaxV2AdvanceRequest();
         return TeaModel.build(map, self);
@@ -287,6 +290,14 @@ public class DocOcrMaxV2AdvanceRequest extends TeaModel {
     }
     public String getSceneCode() {
         return this.sceneCode;
+    }
+
+    public DocOcrMaxV2AdvanceRequest setSceneId(String sceneId) {
+        this.sceneId = sceneId;
+        return this;
+    }
+    public String getSceneId() {
+        return this.sceneId;
     }
 
 }

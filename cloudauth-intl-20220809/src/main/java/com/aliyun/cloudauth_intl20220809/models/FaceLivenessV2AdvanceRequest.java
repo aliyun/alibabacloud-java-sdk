@@ -86,6 +86,9 @@ public class FaceLivenessV2AdvanceRequest extends TeaModel {
     @NameInMap("ProductCode")
     public String productCode;
 
+    @NameInMap("SceneId")
+    public String sceneId;
+
     public static FaceLivenessV2AdvanceRequest build(java.util.Map<String, ?> map) throws Exception {
         FaceLivenessV2AdvanceRequest self = new FaceLivenessV2AdvanceRequest();
         return TeaModel.build(map, self);
@@ -153,6 +156,14 @@ public class FaceLivenessV2AdvanceRequest extends TeaModel {
     }
     public String getProductCode() {
         return this.productCode;
+    }
+
+    public FaceLivenessV2AdvanceRequest setSceneId(String sceneId) {
+        this.sceneId = sceneId;
+        return this;
+    }
+    public String getSceneId() {
+        return this.sceneId;
     }
 
 }

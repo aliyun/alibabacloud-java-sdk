@@ -141,6 +141,9 @@ public class FaceDuplicationCheckIntlRequest extends TeaModel {
     @NameInMap("SceneCode")
     public String sceneCode;
 
+    @NameInMap("SceneId")
+    public String sceneId;
+
     /**
      * <p>The Base64-encoded portrait photo.</p>
      * 
@@ -324,6 +327,14 @@ public class FaceDuplicationCheckIntlRequest extends TeaModel {
     }
     public String getSceneCode() {
         return this.sceneCode;
+    }
+
+    public FaceDuplicationCheckIntlRequest setSceneId(String sceneId) {
+        this.sceneId = sceneId;
+        return this;
+    }
+    public String getSceneId() {
+        return this.sceneId;
     }
 
     public FaceDuplicationCheckIntlRequest setSourceFacePicture(String sourceFacePicture) {
