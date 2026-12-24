@@ -65,6 +65,9 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     @NameInMap("TaskId")
     public String taskId;
 
+    @NameInMap("UseNewCommercialFlow")
+    public Boolean useNewCommercialFlow;
+
     public static SubmitTranslationTaskShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         SubmitTranslationTaskShrinkRequest self = new SubmitTranslationTaskShrinkRequest();
         return TeaModel.build(map, self);
@@ -108,6 +111,14 @@ public class SubmitTranslationTaskShrinkRequest extends TeaModel {
     }
     public String getTaskId() {
         return this.taskId;
+    }
+
+    public SubmitTranslationTaskShrinkRequest setUseNewCommercialFlow(Boolean useNewCommercialFlow) {
+        this.useNewCommercialFlow = useNewCommercialFlow;
+        return this;
+    }
+    public Boolean getUseNewCommercialFlow() {
+        return this.useNewCommercialFlow;
     }
 
 }

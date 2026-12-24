@@ -110,6 +110,9 @@ public class ListTranslationTasksRequest extends TeaModel {
     @NameInMap("TaskId")
     public String taskId;
 
+    @NameInMap("UseNewCommercialFlow")
+    public Boolean useNewCommercialFlow;
+
     public static ListTranslationTasksRequest build(java.util.Map<String, ?> map) throws Exception {
         ListTranslationTasksRequest self = new ListTranslationTasksRequest();
         return TeaModel.build(map, self);
@@ -193,6 +196,14 @@ public class ListTranslationTasksRequest extends TeaModel {
     }
     public String getTaskId() {
         return this.taskId;
+    }
+
+    public ListTranslationTasksRequest setUseNewCommercialFlow(Boolean useNewCommercialFlow) {
+        this.useNewCommercialFlow = useNewCommercialFlow;
+        return this;
+    }
+    public Boolean getUseNewCommercialFlow() {
+        return this.useNewCommercialFlow;
     }
 
 }

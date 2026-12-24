@@ -91,6 +91,93 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class ListTranslationTasksResponseBodyDataConcurrencyCategories extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Limit")
+        public Integer limit;
+
+        /**
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("ProcessingTaskCount")
+        public Long processingTaskCount;
+
+        /**
+         * <strong>example:</strong>
+         * <p>OFFICE</p>
+         */
+        @NameInMap("Type")
+        public String type;
+
+        public static ListTranslationTasksResponseBodyDataConcurrencyCategories build(java.util.Map<String, ?> map) throws Exception {
+            ListTranslationTasksResponseBodyDataConcurrencyCategories self = new ListTranslationTasksResponseBodyDataConcurrencyCategories();
+            return TeaModel.build(map, self);
+        }
+
+        public ListTranslationTasksResponseBodyDataConcurrencyCategories setLimit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+        public Integer getLimit() {
+            return this.limit;
+        }
+
+        public ListTranslationTasksResponseBodyDataConcurrencyCategories setProcessingTaskCount(Long processingTaskCount) {
+            this.processingTaskCount = processingTaskCount;
+            return this;
+        }
+        public Long getProcessingTaskCount() {
+            return this.processingTaskCount;
+        }
+
+        public ListTranslationTasksResponseBodyDataConcurrencyCategories setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
+    public static class ListTranslationTasksResponseBodyDataConcurrency extends TeaModel {
+        @NameInMap("Categories")
+        public java.util.List<ListTranslationTasksResponseBodyDataConcurrencyCategories> categories;
+
+        /**
+         * <strong>example:</strong>
+         * <p>FREE</p>
+         */
+        @NameInMap("SeatTier")
+        public String seatTier;
+
+        public static ListTranslationTasksResponseBodyDataConcurrency build(java.util.Map<String, ?> map) throws Exception {
+            ListTranslationTasksResponseBodyDataConcurrency self = new ListTranslationTasksResponseBodyDataConcurrency();
+            return TeaModel.build(map, self);
+        }
+
+        public ListTranslationTasksResponseBodyDataConcurrency setCategories(java.util.List<ListTranslationTasksResponseBodyDataConcurrencyCategories> categories) {
+            this.categories = categories;
+            return this;
+        }
+        public java.util.List<ListTranslationTasksResponseBodyDataConcurrencyCategories> getCategories() {
+            return this.categories;
+        }
+
+        public ListTranslationTasksResponseBodyDataConcurrency setSeatTier(String seatTier) {
+            this.seatTier = seatTier;
+            return this;
+        }
+        public String getSeatTier() {
+            return this.seatTier;
+        }
+
+    }
+
     public static class ListTranslationTasksResponseBodyDataList extends TeaModel {
         /**
          * <p>The task completion time, in 13-digit timestamp format.</p>
@@ -488,6 +575,9 @@ public class ListTranslationTasksResponseBody extends TeaModel {
     }
 
     public static class ListTranslationTasksResponseBodyData extends TeaModel {
+        @NameInMap("Concurrency")
+        public ListTranslationTasksResponseBodyDataConcurrency concurrency;
+
         /**
          * <p>The data list.</p>
          */
@@ -528,6 +618,14 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         public static ListTranslationTasksResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListTranslationTasksResponseBodyData self = new ListTranslationTasksResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public ListTranslationTasksResponseBodyData setConcurrency(ListTranslationTasksResponseBodyDataConcurrency concurrency) {
+            this.concurrency = concurrency;
+            return this;
+        }
+        public ListTranslationTasksResponseBodyDataConcurrency getConcurrency() {
+            return this.concurrency;
         }
 
         public ListTranslationTasksResponseBodyData setList(java.util.List<ListTranslationTasksResponseBodyDataList> list) {

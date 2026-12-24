@@ -119,6 +119,9 @@ public class GetTranslatedFileUrlResponseBody extends TeaModel {
         @NameInMap("FileName")
         public String fileName;
 
+        @NameInMap("TopUpRequired")
+        public Boolean topUpRequired;
+
         public static GetTranslatedFileUrlResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetTranslatedFileUrlResponseBodyData self = new GetTranslatedFileUrlResponseBodyData();
             return TeaModel.build(map, self);
@@ -146,6 +149,14 @@ public class GetTranslatedFileUrlResponseBody extends TeaModel {
         }
         public String getFileName() {
             return this.fileName;
+        }
+
+        public GetTranslatedFileUrlResponseBodyData setTopUpRequired(Boolean topUpRequired) {
+            this.topUpRequired = topUpRequired;
+            return this;
+        }
+        public Boolean getTopUpRequired() {
+            return this.topUpRequired;
         }
 
     }

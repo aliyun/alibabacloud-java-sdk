@@ -297,6 +297,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         @NameInMap("CostTime")
         public Long costTime;
 
+        @NameInMap("CreditsDeducted")
+        public Boolean creditsDeducted;
+
         /**
          * <p>The error message returned when the task fails.</p>
          * 
@@ -391,6 +394,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
          */
         @NameInMap("Fonts")
         public java.util.Map<String, java.util.List<String>> fonts;
+
+        @NameInMap("FullPreviewAllowed")
+        public Boolean fullPreviewAllowed;
 
         /**
          * <p>The ID of the organization to which the task belongs.</p>
@@ -537,6 +543,14 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             return this.costTime;
         }
 
+        public GetTranslationTaskResponseBodyData setCreditsDeducted(Boolean creditsDeducted) {
+            this.creditsDeducted = creditsDeducted;
+            return this;
+        }
+        public Boolean getCreditsDeducted() {
+            return this.creditsDeducted;
+        }
+
         public GetTranslationTaskResponseBodyData setErrorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
             return this;
@@ -599,6 +613,14 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
         public java.util.Map<String, java.util.List<String>> getFonts() {
             return this.fonts;
+        }
+
+        public GetTranslationTaskResponseBodyData setFullPreviewAllowed(Boolean fullPreviewAllowed) {
+            this.fullPreviewAllowed = fullPreviewAllowed;
+            return this;
+        }
+        public Boolean getFullPreviewAllowed() {
+            return this.fullPreviewAllowed;
         }
 
         public GetTranslationTaskResponseBodyData setOrgId(String orgId) {
