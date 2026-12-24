@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     /**
-     * <p>The global association catalog version used for this preview.</p>
+     * <p>本次预览使用的全局关联目录版本。</p>
      * 
      * <strong>example:</strong>
      * <p>03ac8b5b92cb9c2675119d64c31d2520c069647aa9b88979df1bb115472c02b4</p>
@@ -14,7 +14,7 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public String catalogRevision;
 
     /**
-     * <p>The number of entities returned on this page.</p>
+     * <p>本页返回实体数量。</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,13 +23,13 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The primary entities, associated sub-entities, and total count by entity type.</p>
+     * <p>按实体类型统计的主实体、关联子实体及总数。</p>
      */
     @NameInMap("entitySummaries")
     public java.util.List<ObserveGroupEntitySummary> entitySummaries;
 
     /**
-     * <p>The total count after filtering by entity role, type, and keyword.</p>
+     * <p>经实体角色、类型与关键词过滤后的总数。</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -38,13 +38,13 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public Integer filteredCount;
 
     /**
-     * <p>The list of matched entities on this page.</p>
+     * <p>本页匹配实体列表。</p>
      */
     @NameInMap("instances")
     public java.util.List<ObserveGroupInstance> instances;
 
     /**
-     * <p>The deduplicated count of primary entities.</p>
+     * <p>去重后的主实体数量。</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -53,7 +53,7 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public Long mainCount;
 
     /**
-     * <p>The maximum number of entities returned on this page.</p>
+     * <p>本页最多返回实体数量。</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -62,7 +62,7 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The next page token, which is empty if there is no next page.</p>
+     * <p>下一页令牌，空表示无下一页。</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjEwLCJyZXF1ZXN0SGFzaCI6IjAzYWM4YjViOTJjYjljMjY3NTExOWQ2NGMzMWQyNTIwYzA2OTY0N2FhOWI4ODk3OWRmMWJiMTE1NDcyYzAyYjQifQ==</p>
@@ -71,7 +71,7 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The deduplicated count of associated sub-entities.</p>
+     * <p>去重后的关联子实体数量。</p>
      * 
      * <strong>example:</strong>
      * <p>9</p>
@@ -80,13 +80,13 @@ public class ObserveGroupDiscoverRulesPreview extends TeaModel {
     public Long relatedCount;
 
     /**
-     * <p>The primary entities, associated sub-entities, and total count by rule.</p>
+     * <p>按规则分别统计的主实体、关联子实体及总数。</p>
      */
     @NameInMap("ruleCounts")
     public java.util.List<ObserveGroupRuleCount> ruleCounts;
 
     /**
-     * <p>The deduplicated total count of entities.</p>
+     * <p>去重后的实体总数。</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>

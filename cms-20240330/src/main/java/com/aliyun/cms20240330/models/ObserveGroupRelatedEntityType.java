@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ObserveGroupRelatedEntityType extends TeaModel {
     /**
-     * <p>The Chinese name of the entity.</p>
+     * <p>实体中文名称。</p>
      * 
      * <strong>example:</strong>
      * <p>RocketMQ Topic</p>
@@ -14,7 +14,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String cnName;
 
     /**
-     * <p>The association direction, which is currently fixed as outgoing, indicating that associated entities are searched along the direct outgoing edges of the primary entity.</p>
+     * <p>关联方向，当前固定为 outgoing，表示沿主实体的直接出边查找关联实体。</p>
      * 
      * <strong>example:</strong>
      * <p>outgoing</p>
@@ -23,7 +23,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String direction;
 
     /**
-     * <p>The entity domain.</p>
+     * <p>实体域。</p>
      * 
      * <strong>example:</strong>
      * <p>acs</p>
@@ -32,7 +32,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String domain;
 
     /**
-     * <p>The English name of the entity.</p>
+     * <p>实体英文名称。</p>
      * 
      * <strong>example:</strong>
      * <p>RocketMQ Topic</p>
@@ -41,7 +41,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String enName;
 
     /**
-     * <p>The CommonSchema group to which the entity belongs.</p>
+     * <p>实体所属 CommonSchema group。</p>
      * 
      * <strong>example:</strong>
      * <p>acs-rocketmq</p>
@@ -50,7 +50,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String entityGroup;
 
     /**
-     * <p>The direct outgoing edge relationship, such as use, run_on, calls, or contains.</p>
+     * <p>直接出边关系，use / run_on / calls / contains。</p>
      * 
      * <strong>example:</strong>
      * <p>contains</p>
@@ -59,7 +59,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String relation;
 
     /**
-     * <p>The associated entity type.</p>
+     * <p>关联实体类型。</p>
      * 
      * <strong>example:</strong>
      * <p>acs.rocketmq.topic</p>
@@ -68,7 +68,7 @@ public class ObserveGroupRelatedEntityType extends TeaModel {
     public String type;
 
     /**
-     * <p>The effective CommonSchema version.</p>
+     * <p>生效 CommonSchema 版本。</p>
      * 
      * <strong>example:</strong>
      * <p>0.1.14</p>

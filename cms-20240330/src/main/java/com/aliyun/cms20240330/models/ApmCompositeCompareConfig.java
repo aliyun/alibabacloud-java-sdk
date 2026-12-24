@@ -5,50 +5,29 @@ import com.aliyun.tea.*;
 
 public class ApmCompositeCompareConfig extends TeaModel {
     /**
-     * <p>The aggregate functions.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>AVG</p>
      */
     @NameInMap("aggregate")
     public String aggregate;
 
     /**
-     * <p>The comparison operator.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>GT</p>
+     * <p>OUT_OF_BAND</p>
      */
     @NameInMap("operator")
     public String operator;
 
     /**
-     * <p>The threshold.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("threshold")
     public Float threshold;
 
-    /**
-     * <p>The year-over-year time unit. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>day</p>
-     */
     @NameInMap("yoyTimeUnit")
     public String yoyTimeUnit;
 
-    /**
-     * <p>The year-over-year time value. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("yoyTimeValue")
     public Integer yoyTimeValue;
 

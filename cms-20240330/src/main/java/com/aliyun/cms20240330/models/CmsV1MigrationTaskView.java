@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CmsV1MigrationTaskView extends TeaModel {
     /**
-     * <p>The migration batch ID.</p>
+     * <p>迁移批次 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>00112233-4455-4677-8899-aabbccddeeff</p>
@@ -14,7 +14,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String batchId;
 
     /**
-     * <p>Indicates whether to provide a recovery prompt for existing frozen tasks. This field does not grant authorization. Each recovery re-verifies the original bindings. Tasks with the SUCCESS status are not retried.</p>
+     * <p>仅为已有冻结任务提供恢复提示，不代表授权；每次恢复仍重新核验原绑定。SUCCESS 不重试。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,7 +23,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public Boolean canRecover;
 
     /**
-     * <p>The task failure description.</p>
+     * <p>任务失败说明。</p>
      * 
      * <strong>example:</strong>
      * <p>UNSUPPORTED_RESOURCE: source members cannot be translated without loss</p>
@@ -32,7 +32,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The source application group name.</p>
+     * <p>源应用分组名称。</p>
      * 
      * <strong>example:</strong>
      * <p>order-service</p>
@@ -41,7 +41,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String groupName;
 
     /**
-     * <p>The target observation group ID.</p>
+     * <p>目标观测分组 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>og-0123456789abcdef</p>
@@ -50,7 +50,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String observeGroupId;
 
     /**
-     * <p>The source CloudMonitor 1.0 application group ID.</p>
+     * <p>源云监控 1.0 应用分组 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>247675311</p>
@@ -59,7 +59,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String originGroupId;
 
     /**
-     * <p>Indicates whether the source 1.0 group is persistently set to read-only.</p>
+     * <p>源 1.0 分组是否已持久只读。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -68,7 +68,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public Boolean sourceReadOnly;
 
     /**
-     * <p>The migration task status. Valid values: PENDING, RUNNING, SUCCESS, SKIPPED, and FAILED.</p>
+     * <p>迁移任务状态，PENDING / RUNNING / SUCCESS / SKIPPED / FAILED。</p>
      * 
      * <strong>example:</strong>
      * <p>FAILED</p>
@@ -77,7 +77,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String status;
 
     /**
-     * <p>The takeover stage. Valid values: PENDING, SOURCE_LOCKED, TARGET_CREATED, READ_ONLY, and NEEDS_REVIEW.</p>
+     * <p>接管阶段，PENDING / SOURCE_LOCKED / TARGET_CREATED / READ_ONLY / NEEDS_REVIEW。</p>
      * 
      * <strong>example:</strong>
      * <p>SOURCE_LOCKED</p>
@@ -86,7 +86,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String takeoverStage;
 
     /**
-     * <p>The target observation group name.</p>
+     * <p>目标观测分组名称。</p>
      * 
      * <strong>example:</strong>
      * <p>order-service</p>
@@ -95,7 +95,7 @@ public class CmsV1MigrationTaskView extends TeaModel {
     public String targetGroupName;
 
     /**
-     * <p>The migration task ID.</p>
+     * <p>迁移任务 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>

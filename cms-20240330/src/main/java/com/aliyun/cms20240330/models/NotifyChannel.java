@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class NotifyChannel extends TeaModel {
     /**
-     * <p>The type of the notification channel.</p>
+     * <p>The notification channel type.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;DingTalk&quot;</p>

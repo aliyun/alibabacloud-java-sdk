@@ -5,37 +5,25 @@ import com.aliyun.tea.*;
 
 public class AlertTargetConflictOrigin extends TeaModel {
     /**
-     * <p>The modification time in ISO 8601 format, including the time zone. This is not the synchronization completion time and can be empty.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2026-11-17T17:00:02+08:00</p>
+     * <p>ISO 8601 格式，包含时区；不是同步完成时间，可为空。</p>
      */
     @NameInMap("gmtModified")
     public String gmtModified;
 
     /**
-     * <p>The original business identifier of the origin, which is saved and returned as-is for newly detected objects without masking. The physical row ID is not returned.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cms-contact-1001</p>
+     * <p>新检测原样保存并返回原点业务标识，不脱敏，不返回物理行 ID。</p>
      */
     @NameInMap("identifier")
     public String identifier;
 
     /**
-     * <p>The original name of the origin, which is saved and returned as-is for newly detected objects without masking and displayed as plain text.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>On-call contact</p>
+     * <p>新检测原样保存并返回原点名称，不脱敏；按纯文本展示。</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The origin type of the independent or derived object, such as DIRECT_WEBHOOK or CONTACT_CALLBACK.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CMS_CONTACT</p>
+     * <p>独立对象或派生对象的原点类型，例如 DIRECT_WEBHOOK、CONTACT_CALLBACK。</p>
      */
     @NameInMap("originKind")
     public String originKind;

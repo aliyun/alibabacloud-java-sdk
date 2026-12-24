@@ -8,7 +8,7 @@ public class Tag extends TeaModel {
      * <p>The tag key.</p>
      * 
      * <strong>example:</strong>
-     * <p>env</p>
+     * <p>test-key</p>
      */
     @NameInMap("key")
     public String key;
@@ -17,7 +17,7 @@ public class Tag extends TeaModel {
      * <p>The tag value.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>test-value</p>
      */
     @NameInMap("value")
     public String value;

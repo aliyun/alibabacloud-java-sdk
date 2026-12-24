@@ -12,9 +12,6 @@ public class SubscriptionDetail extends TeaModel {
 
     /**
      * <p>Specifies whether to subscribe to legacy product events (events with an empty workspace from CMS 1.0, ARMS, or SLS).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
      */
     @NameInMap("subscribeLegacyEvent")
     public Boolean subscribeLegacyEvent;

@@ -4,129 +4,45 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentEventStruct extends TeaModel {
-    /**
-     * <p>The automatic recovery time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("autoRecoverTime")
     public Long autoRecoverTime;
 
-    /**
-     * <p>The content.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>The CPU usage of the user-service instance i-abc123 reached 95%, triggering an alert</p>
-     */
     @NameInMap("content")
     public String content;
 
-    /**
-     * <p>The count.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>6</p>
-     */
     @NameInMap("count")
     public Integer count;
 
-    /**
-     * <p>The dimension.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;regionId&quot;:&quot;cn-hangzhou&quot;}</p>
-     */
     @NameInMap("dimension")
     public java.util.Map<String, String> dimension;
 
-    /**
-     * <p>The dimension used for grouping.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;severity&quot;:&quot;Critical&quot;}</p>
-     */
     @NameInMap("groupBy")
     public java.util.Map<String, String> groupBy;
 
-    /**
-     * <p>The incident event ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>event-001</p>
-     */
     @NameInMap("incidentEventId")
     public String incidentEventId;
 
-    /**
-     * <p>The incident ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>incident-001</p>
-     */
     @NameInMap("incidentId")
     public String incidentId;
 
-    /**
-     * <p>The last time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("lastTime")
     public Long lastTime;
 
-    /**
-     * <p>The manual recovery time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("recoverTime")
     public Long recoverTime;
 
-    /**
-     * <p>The resource information associated with the event.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;resourceId&quot;:&quot;i-example001&quot;}</p>
-     */
     @NameInMap("resource")
     public java.util.Map<String, String> resource;
 
-    /**
-     * <p>The status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("status")
     public Long status;
 
-    /**
-     * <p>The time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2025-03-11T08:21:58Z</p>
-     */
     @NameInMap("time")
     public String time;
 
-    /**
-     * <p>The title.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>High CPU usage in the user service</p>
-     */
     @NameInMap("title")
     public String title;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>user-12345</p>
-     */
     @NameInMap("userId")
     public String userId;
 

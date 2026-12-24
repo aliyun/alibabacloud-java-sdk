@@ -4,117 +4,45 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentPlanStruct extends TeaModel {
-    /**
-     * <p>The wait time for automatic recovery.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>3600</p>
-     */
     @NameInMap("autoRecoverSeconds")
     public Integer autoRecoverSeconds;
 
-    /**
-     * <p>The timeout period for closing the incident.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>86400000</p>
-     */
     @NameInMap("closeExpire")
     public Long closeExpire;
 
-    /**
-     * <p>The list of teams or roles involved in the collaboration.</p>
-     */
     @NameInMap("corporation")
     public java.util.List<IncidentPlanCorporationStruct> corporation;
 
-    /**
-     * <p>The plan description.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Emergency response plan for excessive database connections</p>
-     */
     @NameInMap("description")
     public String description;
 
-    /**
-     * <p>The list of escalation policy IDs.</p>
-     */
     @NameInMap("escalationId")
     public java.util.List<String> escalationId;
 
-    /**
-     * <p>The creation time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("gmtCreate")
     public Long gmtCreate;
 
-    /**
-     * <p>The last modification time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("gmtModified")
     public Long gmtModified;
 
-    /**
-     * <p>The grouping field path.</p>
-     */
     @NameInMap("groupBy")
     public java.util.List<IncidentPlanFieldPath> groupBy;
 
-    /**
-     * <p>The incident plan ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>plan-001</p>
-     */
     @NameInMap("incidentPlanId")
     public String incidentPlanId;
 
-    /**
-     * <p>The plan name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Incident plan for database connection alerts</p>
-     */
     @NameInMap("name")
     public String name;
 
-    /**
-     * <p>The list of resource field mapping paths.</p>
-     */
     @NameInMap("resourceFiled")
     public java.util.List<IncidentPlanFieldPath> resourceFiled;
 
-    /**
-     * <p>The status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Running</p>
-     */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>123456</p>
-     */
     @NameInMap("userId")
     public Long userId;
 
-    /**
-     * <p>The workspace name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>workspace-test</p>
-     */
     @NameInMap("workspace")
     public String workspace;
 

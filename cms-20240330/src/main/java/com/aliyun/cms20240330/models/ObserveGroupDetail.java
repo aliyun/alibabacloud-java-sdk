@@ -50,6 +50,12 @@ public class ObserveGroupDetail extends TeaModel {
     public String groupId;
 
     /**
+     * <p>og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。</p>
+     */
+    @NameInMap("groupKind")
+    public String groupKind;
+
+    /**
      * <p>观测分组名称（同 workspace 下唯一）。</p>
      */
     @NameInMap("groupName")
@@ -194,6 +200,14 @@ public class ObserveGroupDetail extends TeaModel {
     }
     public String getGroupId() {
         return this.groupId;
+    }
+
+    public ObserveGroupDetail setGroupKind(String groupKind) {
+        this.groupKind = groupKind;
+        return this;
+    }
+    public String getGroupKind() {
+        return this.groupKind;
     }
 
     public ObserveGroupDetail setGroupName(String groupName) {

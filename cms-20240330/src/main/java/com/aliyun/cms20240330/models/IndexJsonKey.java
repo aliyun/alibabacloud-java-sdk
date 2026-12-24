@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class IndexJsonKey extends TeaModel {
     /**
-     * <p>Specifies whether the field contains Chinese characters.</p>
+     * <p>Specifies whether Chinese characters are included.</p>
      * <ul>
-     * <li><p><code>true</code>: The field contains Chinese characters.</p>
-     * </li>
-     * <li><p><code>false</code>: The field does not contain Chinese characters.</p>
-     * </li>
+     * <li>true: Chinese characters are included.</li>
+     * <li>false: Chinese characters are not included.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -4,33 +4,15 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class AlertRuleAlertMetricInput extends TeaModel {
-    /**
-     * <p>The list of filter conditions entered by the user. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.</p>
-     */
     @NameInMap("filterValues")
     public java.util.List<AlertRuleAlertMetricInputFilterValue> filterValues;
 
-    /**
-     * <p>The key of the metric group selected by the user.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>apm.jvm</p>
-     */
     @NameInMap("groupId")
     public String groupId;
 
-    /**
-     * <p>The key of the predefined metric selected by the user.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>appstat.jvm.GcPsMarkSweepCount</p>
-     */
     @NameInMap("metricId")
     public String metricId;
 
-    /**
-     * <p>The list of input parameters. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.</p>
-     */
     @NameInMap("paramValues")
     public java.util.List<AlertRuleAlertMetricInputParamValue> paramValues;
 

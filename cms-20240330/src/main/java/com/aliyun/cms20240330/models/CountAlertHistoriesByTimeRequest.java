@@ -1,0 +1,292 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.cms20240330.models;
+
+import com.aliyun.tea.*;
+
+public class CountAlertHistoriesByTimeRequest extends TeaModel {
+    /**
+     * <p>The ID of the alert rule used to filter historical records.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rule-abc123</p>
+     */
+    @NameInMap("alertRuleId")
+    public String alertRuleId;
+
+    /**
+     * <p>The business source, such as CI--CloudInsight.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ecs</p>
+     */
+    @NameInMap("bizSource")
+    public String bizSource;
+
+    /**
+     * <p>The keyword in the display name of the alert rule.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Monitoring topic</p>
+     */
+    @NameInMap("displayNameKeyWord")
+    public String displayNameKeyWord;
+
+    /**
+     * <p>The unique identifier of the alert object.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>i-bp1234567890abcdef</p>
+     */
+    @NameInMap("instanceKey")
+    public String instanceKey;
+
+    /**
+     * <p>The statistical time interval, in seconds. Default value: 300.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>300</p>
+     */
+    @NameInMap("interval")
+    public Integer interval;
+
+    /**
+     * <p>The tag filter conditions.</p>
+     */
+    @NameInMap("labelFilter")
+    public AlertRuleLabelFilter labelFilter;
+
+    /**
+     * <p>The latest alert level of the alert records.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WARNING</p>
+     */
+    @NameInMap("latestLevel")
+    public String latestLevel;
+
+    /**
+     * <p>The maximum alert level of the alert records.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CRITICAL</p>
+     */
+    @NameInMap("maxLevel")
+    public String maxLevel;
+
+    /**
+     * <p>Filters the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.</p>
+     */
+    @NameInMap("notificationFilter")
+    public AlertRuleNotificationFilter notificationFilter;
+
+    /**
+     * <p>The filtering method for the monitored resource scope. If set to <code>true</code>, only alert records in the global monitoring scope are counted, and instance IDs are ignored. If set to <code>false</code>, the records are filtered by instance ID. In this case, you must also specify <code>observeResourceInstanceId</code>. Alerts triggered by global rules that match the instance conditions are also counted.</p>
+     */
+    @NameInMap("observeResourceGlobalScope")
+    public Boolean observeResourceGlobalScope;
+
+    /**
+     * <p>The IDs of the monitored resource instances used to filter alert history. Separate multiple IDs with commas (,). The system matches any of the specified instances. When you specify instance IDs, you must explicitly specify <code>observeResourceGlobalScope</code>. If <code>observeResourceGlobalScope</code> is set to <code>false</code>, the records are filtered by instance. If it is set to <code>true</code>, the instance IDs are ignored.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>demoapp001@demo</p>
+     */
+    @NameInMap("observeResourceInstanceId")
+    public String observeResourceInstanceId;
+
+    /**
+     * <p>The identifier of the monitored resource type used to filter alert history. For example, <code>apm.service</code> indicates the application monitoring service.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>apm.service</p>
+     */
+    @NameInMap("observeResourceType")
+    public String observeResourceType;
+
+    /**
+     * <p>The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 1 hour ago.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1739866071668</p>
+     */
+    @NameInMap("startTimeFrom")
+    public Long startTimeFrom;
+
+    /**
+     * <p>The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1739866071668</p>
+     */
+    @NameInMap("startTimeTo")
+    public Long startTimeTo;
+
+    /**
+     * <p>The status used to filter alert history.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>OK</p>
+     */
+    @NameInMap("status")
+    public String status;
+
+    /**
+     * <p>The name of the sub-grouping query field. If specified, the system groups and counts the data by this field.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>level</p>
+     */
+    @NameInMap("subGroupByField")
+    public String subGroupByField;
+
+    /**
+     * <p>The name of the workspace.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>workspace-test</p>
+     */
+    @NameInMap("workspace")
+    public String workspace;
+
+    public static CountAlertHistoriesByTimeRequest build(java.util.Map<String, ?> map) throws Exception {
+        CountAlertHistoriesByTimeRequest self = new CountAlertHistoriesByTimeRequest();
+        return TeaModel.build(map, self);
+    }
+
+    public CountAlertHistoriesByTimeRequest setAlertRuleId(String alertRuleId) {
+        this.alertRuleId = alertRuleId;
+        return this;
+    }
+    public String getAlertRuleId() {
+        return this.alertRuleId;
+    }
+
+    public CountAlertHistoriesByTimeRequest setBizSource(String bizSource) {
+        this.bizSource = bizSource;
+        return this;
+    }
+    public String getBizSource() {
+        return this.bizSource;
+    }
+
+    public CountAlertHistoriesByTimeRequest setDisplayNameKeyWord(String displayNameKeyWord) {
+        this.displayNameKeyWord = displayNameKeyWord;
+        return this;
+    }
+    public String getDisplayNameKeyWord() {
+        return this.displayNameKeyWord;
+    }
+
+    public CountAlertHistoriesByTimeRequest setInstanceKey(String instanceKey) {
+        this.instanceKey = instanceKey;
+        return this;
+    }
+    public String getInstanceKey() {
+        return this.instanceKey;
+    }
+
+    public CountAlertHistoriesByTimeRequest setInterval(Integer interval) {
+        this.interval = interval;
+        return this;
+    }
+    public Integer getInterval() {
+        return this.interval;
+    }
+
+    public CountAlertHistoriesByTimeRequest setLabelFilter(AlertRuleLabelFilter labelFilter) {
+        this.labelFilter = labelFilter;
+        return this;
+    }
+    public AlertRuleLabelFilter getLabelFilter() {
+        return this.labelFilter;
+    }
+
+    public CountAlertHistoriesByTimeRequest setLatestLevel(String latestLevel) {
+        this.latestLevel = latestLevel;
+        return this;
+    }
+    public String getLatestLevel() {
+        return this.latestLevel;
+    }
+
+    public CountAlertHistoriesByTimeRequest setMaxLevel(String maxLevel) {
+        this.maxLevel = maxLevel;
+        return this;
+    }
+    public String getMaxLevel() {
+        return this.maxLevel;
+    }
+
+    public CountAlertHistoriesByTimeRequest setNotificationFilter(AlertRuleNotificationFilter notificationFilter) {
+        this.notificationFilter = notificationFilter;
+        return this;
+    }
+    public AlertRuleNotificationFilter getNotificationFilter() {
+        return this.notificationFilter;
+    }
+
+    public CountAlertHistoriesByTimeRequest setObserveResourceGlobalScope(Boolean observeResourceGlobalScope) {
+        this.observeResourceGlobalScope = observeResourceGlobalScope;
+        return this;
+    }
+    public Boolean getObserveResourceGlobalScope() {
+        return this.observeResourceGlobalScope;
+    }
+
+    public CountAlertHistoriesByTimeRequest setObserveResourceInstanceId(String observeResourceInstanceId) {
+        this.observeResourceInstanceId = observeResourceInstanceId;
+        return this;
+    }
+    public String getObserveResourceInstanceId() {
+        return this.observeResourceInstanceId;
+    }
+
+    public CountAlertHistoriesByTimeRequest setObserveResourceType(String observeResourceType) {
+        this.observeResourceType = observeResourceType;
+        return this;
+    }
+    public String getObserveResourceType() {
+        return this.observeResourceType;
+    }
+
+    public CountAlertHistoriesByTimeRequest setStartTimeFrom(Long startTimeFrom) {
+        this.startTimeFrom = startTimeFrom;
+        return this;
+    }
+    public Long getStartTimeFrom() {
+        return this.startTimeFrom;
+    }
+
+    public CountAlertHistoriesByTimeRequest setStartTimeTo(Long startTimeTo) {
+        this.startTimeTo = startTimeTo;
+        return this;
+    }
+    public Long getStartTimeTo() {
+        return this.startTimeTo;
+    }
+
+    public CountAlertHistoriesByTimeRequest setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
+    }
+
+    public CountAlertHistoriesByTimeRequest setSubGroupByField(String subGroupByField) {
+        this.subGroupByField = subGroupByField;
+        return this;
+    }
+    public String getSubGroupByField() {
+        return this.subGroupByField;
+    }
+
+    public CountAlertHistoriesByTimeRequest setWorkspace(String workspace) {
+        this.workspace = workspace;
+        return this;
+    }
+    public String getWorkspace() {
+        return this.workspace;
+    }
+
+}

@@ -4,30 +4,12 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class FilterCondition extends TeaModel {
-    /**
-     * <p>The field name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>region</p>
-     */
     @NameInMap("field")
     public String field;
 
-    /**
-     * <p>The operator.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>EQ</p>
-     */
     @NameInMap("op")
     public String op;
 
-    /**
-     * <p>The comparison value.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cn-hangzhou</p>
-     */
     @NameInMap("value")
     public String value;
 

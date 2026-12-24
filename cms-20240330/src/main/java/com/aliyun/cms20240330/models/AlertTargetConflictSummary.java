@@ -5,58 +5,49 @@ import com.aliyun.tea.*;
 
 public class AlertTargetConflictSummary extends TeaModel {
     /**
-     * <p>The complete candidate array saved during detection. Business identifiers and names from new detections are returned as-is without masking. Multiple items from the same source are allowed, and source-to-single-value mapping overrides are not used.</p>
+     * <p>检测时保存的完整候选数组；新检测的业务标识与名称原样返回，不脱敏；同一来源允许多项，不用来源到单值的映射覆盖。</p>
      */
     @NameInMap("candidates")
     public java.util.List<AlertTargetConflictCandidate> candidates;
 
     /**
-     * <p>The non-mutually exclusive tags, including inter-source, source-to-target, and same-source candidate differences.</p>
+     * <p>非互斥标签：来源间、来源与目标、同源候选差异。</p>
      */
     @NameInMap("conflictKinds")
     public java.util.List<String> conflictKinds;
 
     /**
-     * <p>The CMS, ARMS, and OBS source tags involved in the conflict.</p>
+     * <p>参与冲突的 CMS、ARMS、OBS 来源标签。</p>
      */
     @NameInMap("conflictSources")
     public java.util.List<String> conflictSources;
 
     /**
-     * <p>The difference field names or paths saved during detection. The original text of dynamic keys from new detections is retained without masking.</p>
+     * <p>检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。</p>
      */
     @NameInMap("differenceFields")
     public java.util.List<String> differenceFields;
 
     /**
-     * <p>The stable and opaque target identity key, which is not a raw identifier, content hash, or authorization credential.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>opaque-example-contact-key</p>
+     * <p>稳定不透明目标身份键；不是裸标识、内容 hash 或授权凭据。</p>
      */
     @NameInMap("objectKey")
     public String objectKey;
 
     /**
-     * <p>The object type, such as CONTACT, CONTACT_GROUP, ALERT_ROBOT, or WEBHOOK. Schedules are not included.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CONTACT</p>
+     * <p>CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK；不包含排班。</p>
      */
     @NameInMap("objectType")
     public String objectType;
 
     /**
-     * <p>The observation time in ISO 8601 format with time zone, indicating the last complete evaluation time for this identity.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2026-11-17T17:00:02+08:00</p>
+     * <p>ISO 8601 格式，包含时区；本身份最后完整评估的观察时间。</p>
      */
     @NameInMap("observedAt")
     public String observedAt;
 
     /**
-     * <p>The prediction saved along with the detection. When disabled, the state is NOT_ENABLED.</p>
+     * <p>与检测一并保存的预判；未启用时 State 为 NOT_ENABLED。</p>
      */
     @NameInMap("prediction")
     public AlertTargetConflictPrediction prediction;

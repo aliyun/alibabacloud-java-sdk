@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class AlertRuleTemplateBody extends TeaModel {
     /**
-     * <p>The template description.</p>
+     * <p>模板描述</p>
      * 
      * <strong>example:</strong>
-     * <p>Alert template for sustained CPU usage above 80%</p>
+     * <p>CPU 使用率持续高于 80% 的告警模板</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The business-level key-value labels. This is a JSON object string, such as {&quot;env&quot;:&quot;prod&quot;}. The default value is an empty object. An empty string is equivalent to not passing this parameter.</p>
+     * <p>业务级 key-value 标签，JSON 对象字符串，如 {&quot;env&quot;:&quot;prod&quot;}，缺省为空对象；空串等价于不传</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;env&quot;:&quot;prod&quot;}</p>
@@ -23,7 +23,7 @@ public class AlertRuleTemplateBody extends TeaModel {
     public String labels;
 
     /**
-     * <p>The rule configurations. This is a v2 wire JSON object string, and the top level must include datasourceConfig.</p>
+     * <p>规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;datasourceConfig&quot;:{&quot;type&quot;:&quot;PROMETHEUS&quot;,&quot;regionId&quot;:&quot;cn-hangzhou&quot;},&quot;queryConfig&quot;:{&quot;type&quot;:&quot;PROMQL_QUERY&quot;,&quot;expr&quot;:&quot;up == 0&quot;}}</p>
@@ -32,7 +32,7 @@ public class AlertRuleTemplateBody extends TeaModel {
     public String ruleConfigs;
 
     /**
-     * <p>The scenario labels. This is a JSON array string, such as [&quot;Runbook&quot;]. The default value is an empty array. An empty string is equivalent to not passing this parameter.</p>
+     * <p>场景标签，JSON 数组字符串，如 [&quot;Runbook&quot;]，缺省为空数组；空串等价于不传</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;Runbook&quot;]</p>
@@ -41,7 +41,7 @@ public class AlertRuleTemplateBody extends TeaModel {
     public String scenes;
 
     /**
-     * <p>The schema version of the template. The default value is v2. v1 is rejected by the backend.</p>
+     * <p>模板 schema 版本，缺省为 v2；v1 已被后端拒绝</p>
      * 
      * <strong>example:</strong>
      * <p>v2</p>
@@ -50,7 +50,7 @@ public class AlertRuleTemplateBody extends TeaModel {
     public String schemaVersion;
 
     /**
-     * <p>The enabling status of the template. Valid values: 1: Enabled. 0: Disabled. Default value: 1.</p>
+     * <p>模板启用状态：1 启用，0 禁用；缺省为 1</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,7 +59,7 @@ public class AlertRuleTemplateBody extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The template name.</p>
+     * <p>模板名称</p>
      * 
      * <strong>example:</strong>
      * <p>prod-cpu-high-template</p>

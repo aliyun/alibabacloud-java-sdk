@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CmsV1MigrationPreview extends TeaModel {
     /**
-     * <p>The itemized check results for name and resource support.</p>
+     * <p>名称和资源支持等分项检查结果。</p>
      */
     @NameInMap("checks")
     public java.util.List<CmsV1MigrationCheck> checks;
 
     /**
-     * <p>The name of the source application group.</p>
+     * <p>源应用分组名称。</p>
      * 
      * <strong>example:</strong>
      * <p>order-service</p>
@@ -20,7 +20,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public String groupName;
 
     /**
-     * <p>Indicates whether the dry run is passed.</p>
+     * <p>是否通过预检。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -29,7 +29,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public Boolean migratable;
 
     /**
-     * <p>The ID of the target observation group.</p>
+     * <p>目标观测分组 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>og-0123456789abcdef</p>
@@ -38,7 +38,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public String observeGroupId;
 
     /**
-     * <p>The ID of the source CloudMonitor 1.0 application group.</p>
+     * <p>源云监控 1.0 应用分组 ID。</p>
      * 
      * <strong>example:</strong>
      * <p>247675311</p>
@@ -47,7 +47,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public String originGroupId;
 
     /**
-     * <p>The reason for the dry run failure.</p>
+     * <p>预检失败原因。</p>
      * 
      * <strong>example:</strong>
      * <p>NAME_INVALID</p>
@@ -56,7 +56,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public String reason;
 
     /**
-     * <p>Indicates whether the source 1.0 group is persistently read-only.</p>
+     * <p>源 1.0 分组是否已持久只读。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -65,7 +65,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public Boolean sourceReadOnly;
 
     /**
-     * <p>The type of the source application group. custom indicates a custom group, tag indicates a tag-based group, and regMgr indicates a resource group-based group.</p>
+     * <p>来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -74,7 +74,7 @@ public class CmsV1MigrationPreview extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The name of the target observation group.</p>
+     * <p>目标观测分组名称。</p>
      * 
      * <strong>example:</strong>
      * <p>order-service</p>

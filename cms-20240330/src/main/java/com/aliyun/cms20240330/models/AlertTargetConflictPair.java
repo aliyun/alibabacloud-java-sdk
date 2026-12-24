@@ -5,43 +5,31 @@ import com.aliyun.tea.*;
 
 public class AlertTargetConflictPair extends TeaModel {
     /**
-     * <p>The conflict category. SOURCE_SOURCE_DIFFERENCE indicates differences between sources. SOURCE_TARGET_DIFFERENCE indicates differences between the source and OBS. SAME_SOURCE_DIFFERENCE indicates differences between candidates from the same source.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SOURCE_SOURCE_DIFFERENCE</p>
+     * <p>SOURCE_SOURCE_DIFFERENCE：来源之间不同；SOURCE_TARGET_DIFFERENCE：来源与 OBS 不同；SAME_SOURCE_DIFFERENCE：同源候选不同。</p>
      */
     @NameInMap("conflictKind")
     public String conflictKind;
 
     /**
-     * <p>The names or paths of the difference fields saved during detection. New detections retain the original text of dynamic keys without masking.</p>
+     * <p>检测时保存的差异字段名或路径；新检测保留动态键原文，不脱敏。</p>
      */
     @NameInMap("differenceFields")
     public java.util.List<String> differenceFields;
 
     /**
-     * <p>The CandidateRef in the Candidates array.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>opaque-cms-1</p>
+     * <p>对应 Candidates 数组中的 CandidateRef。</p>
      */
     @NameInMap("leftCandidateRef")
     public String leftCandidateRef;
 
     /**
-     * <p>The opaque identifier of the saved comparison pair, which can be used as the Pair parameter in detail requests. It is valid only within the current result version and ObjectKey.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>pair-0001</p>
+     * <p>保存的比较对不透明标识，可作为详情请求 Pair；仅在本结果版本和 ObjectKey 内有效。</p>
      */
     @NameInMap("pair")
     public String pair;
 
     /**
-     * <p>The CandidateRef in the Candidates array.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>opaque-obs-1</p>
+     * <p>对应 Candidates 数组中的 CandidateRef。</p>
      */
     @NameInMap("rightCandidateRef")
     public String rightCandidateRef;

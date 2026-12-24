@@ -11,7 +11,7 @@ public class PushingSetting extends TeaModel {
     public java.util.List<String> alertActionIds;
 
     /**
-     * <p>The list of restore action IDs.</p>
+     * <p>The list of recovery action IDs.</p>
      */
     @NameInMap("restoreActionIds")
     public java.util.List<String> restoreActionIds;

@@ -4,27 +4,12 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentContactStruct extends TeaModel {
-    /**
-     * <p>The channel list.</p>
-     */
     @NameInMap("channel")
     public java.util.List<String> channel;
 
-    /**
-     * <p>The contact ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>627415</p>
-     */
     @NameInMap("contactId")
     public String contactId;
 
-    /**
-     * <p>The contact type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>GROUP</p>
-     */
     @NameInMap("contactType")
     public String contactType;
 

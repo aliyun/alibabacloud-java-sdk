@@ -4,84 +4,30 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentTimeline extends TeaModel {
-    /**
-     * <p>The child type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>comment</p>
-     */
     @NameInMap("childType")
     public String childType;
 
-    /**
-     * <p>The content.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>The operations team has been notified to investigate.</p>
-     */
     @NameInMap("content")
     public String content;
 
-    /**
-     * <p>The ID of the event.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>incident-001</p>
-     */
     @NameInMap("incidentId")
     public String incidentId;
 
-    /**
-     * <p>The unique ID of the timeline node.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>timeline-001</p>
-     */
     @NameInMap("incidentTimelineId")
     public String incidentTimelineId;
 
-    /**
-     * <p>The timestamp.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("time")
     public Long time;
 
-    /**
-     * <p>The ID of the timeline.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>timeline-main-001</p>
-     */
     @NameInMap("timelineId")
     public String timelineId;
 
-    /**
-     * <p>The timeline title.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>The operations team has been contacted.</p>
-     */
     @NameInMap("title")
     public String title;
 
-    /**
-     * <p>The type.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>ACTION</p>
-     */
     @NameInMap("type")
     public String type;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>user-12345</p>
-     */
     @NameInMap("userId")
     public String userId;
 

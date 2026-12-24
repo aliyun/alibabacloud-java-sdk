@@ -4,30 +4,12 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentResourceDetail extends TeaModel {
-    /**
-     * <p>An additional resource identifier.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>app-prod-web-01</p>
-     */
     @NameInMap("extraId")
     public String extraId;
 
-    /**
-     * <p>The resource ID object.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{ &quot;type&quot;: &quot;ecs&quot;, &quot;id&quot;: &quot;i-bp1234567890abcdef&quot; }</p>
-     */
     @NameInMap("resourceId")
     public java.util.Map<String, ?> resourceId;
 
-    /**
-     * <p>The resource type. This indicates the cloud product to which the resource belongs.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>ecs</p>
-     */
     @NameInMap("type")
     public String type;
 

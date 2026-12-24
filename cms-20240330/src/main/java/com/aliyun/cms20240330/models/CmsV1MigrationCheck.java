@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CmsV1MigrationCheck extends TeaModel {
     /**
-     * <p>The check result code, where NAME_ indicates a naming issue and UNSUPPORTED_ indicates an unsupported resource.</p>
+     * <p>检查结果码，NAME_ 表示名称问题，UNSUPPORTED_ 表示资源不支持。</p>
      * 
      * <strong>example:</strong>
      * <p>NAME_INVALID</p>
@@ -14,7 +14,7 @@ public class CmsV1MigrationCheck extends TeaModel {
     public String code;
 
     /**
-     * <p>The check result description.</p>
+     * <p>检查结果说明。</p>
      * 
      * <strong>example:</strong>
      * <p>Target name must contain 1 to 256 characters</p>

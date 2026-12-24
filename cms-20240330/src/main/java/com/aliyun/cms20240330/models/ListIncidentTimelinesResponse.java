@@ -1,0 +1,45 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.cms20240330.models;
+
+import com.aliyun.tea.*;
+
+public class ListIncidentTimelinesResponse extends TeaModel {
+    @NameInMap("headers")
+    public java.util.Map<String, String> headers;
+
+    @NameInMap("statusCode")
+    public Integer statusCode;
+
+    @NameInMap("body")
+    public ListIncidentTimelinesResponseBody body;
+
+    public static ListIncidentTimelinesResponse build(java.util.Map<String, ?> map) throws Exception {
+        ListIncidentTimelinesResponse self = new ListIncidentTimelinesResponse();
+        return TeaModel.build(map, self);
+    }
+
+    public ListIncidentTimelinesResponse setHeaders(java.util.Map<String, String> headers) {
+        this.headers = headers;
+        return this;
+    }
+    public java.util.Map<String, String> getHeaders() {
+        return this.headers;
+    }
+
+    public ListIncidentTimelinesResponse setStatusCode(Integer statusCode) {
+        this.statusCode = statusCode;
+        return this;
+    }
+    public Integer getStatusCode() {
+        return this.statusCode;
+    }
+
+    public ListIncidentTimelinesResponse setBody(ListIncidentTimelinesResponseBody body) {
+        this.body = body;
+        return this;
+    }
+    public ListIncidentTimelinesResponseBody getBody() {
+        return this.body;
+    }
+
+}

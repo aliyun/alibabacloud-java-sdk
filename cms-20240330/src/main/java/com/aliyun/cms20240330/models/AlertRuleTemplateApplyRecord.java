@@ -5,17 +5,13 @@ import com.aliyun.tea.*;
 
 public class AlertRuleTemplateApplyRecord extends TeaModel {
     /**
-     * <p>The effective configuration for the rule application.</p>
-     * 
      * <strong>example:</strong>
-     * <p>{&quot;workspace&quot;:&quot;ws-1&quot;,&quot;displayName&quot;:&quot;CPU alert&quot;}</p>
+     * <p>{&quot;workspace&quot;:&quot;ws-1&quot;,&quot;displayName&quot;:&quot;CPU 告警&quot;}</p>
      */
     @NameInMap("applyConfig")
     public String applyConfig;
 
     /**
-     * <p>The time when the record was created.</p>
-     * 
      * <strong>example:</strong>
      * <p>1680861352600</p>
      */
@@ -23,8 +19,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public Long gmtCreate;
 
     /**
-     * <p>The time when the record was updated.</p>
-     * 
      * <strong>example:</strong>
      * <p>1680861352600</p>
      */
@@ -32,8 +26,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public Long gmtModified;
 
     /**
-     * <p>The record ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -41,8 +33,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public Long id;
 
     /**
-     * <p>The region ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
@@ -50,8 +40,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The rule ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>12345</p>
      */
@@ -59,8 +47,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public String ruleId;
 
     /**
-     * <p>The status.</p>
-     * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
      */
@@ -68,8 +54,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public String status;
 
     /**
-     * <p>The UUID of the alert rule template.</p>
-     * 
      * <strong>example:</strong>
      * <p>template-prometheus-ack-node-cpu-usage-exceeds-85</p>
      */
@@ -77,8 +61,6 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
     public String templateUuid;
 
     /**
-     * <p>The user ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>1654218965343050</p>
      */

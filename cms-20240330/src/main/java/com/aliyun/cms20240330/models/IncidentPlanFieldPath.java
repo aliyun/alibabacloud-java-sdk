@@ -4,18 +4,9 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentPlanFieldPath extends TeaModel {
-    /**
-     * <p>The field alias.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Service name.</p>
-     */
     @NameInMap("fieldAlias")
     public String fieldAlias;
 
-    /**
-     * <p>A list of field paths.</p>
-     */
     @NameInMap("fieldPath")
     public java.util.List<String> fieldPath;
 

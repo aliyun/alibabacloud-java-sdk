@@ -5,51 +5,31 @@ import com.aliyun.tea.*;
 
 public class AlertTargetConflictPrediction extends TeaModel {
     /**
-     * <p>The predicted action. Valid values: CREATE_OBS, UPDATE_OBS, KEEP_OBS, and REQUIRES_REVIEW. This parameter is returned only when the prediction is available.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>UPDATE_OBS</p>
+     * <p>CREATE_OBS、UPDATE_OBS、KEEP_OBS 或 REQUIRES_REVIEW；仅在预判可用时返回。</p>
      */
     @NameInMap("action")
     public String action;
 
     /**
-     * <p>The predicted reason, such as TARGET_ABSENT, CONTENT_EQUAL, SOURCE_NEWER, TYPE_IMMUTABLE, or SAME_SOURCE_TIME_AMBIGUOUS. This is a security rule code.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>The preferred source CMS for the policy has available candidates</p>
+     * <p>例如 TARGET_ABSENT、CONTENT_EQUAL、SOURCE_NEWER、TYPE_IMMUTABLE、SAME_SOURCE_TIME_AMBIGUOUS；是安全规则码。</p>
      */
     @NameInMap("reason")
     public String reason;
 
     /**
-     * <p>The security reference of the selected candidate. This parameter is empty when no candidate is selected.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>opaque-cms-1</p>
+     * <p>选定候选的安全引用，未能选定时为空。</p>
      */
     @NameInMap("selectedCandidateRef")
     public String selectedCandidateRef;
 
     /**
-     * <p>The selected source. This parameter is returned only when the algorithm can definitively select a complete source. The priority of CMS is higher than that of ARMS. A lower-priority source is not used as a fallback when the selection is unresolved.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CMS</p>
+     * <p>仅算法确实可选定完整来源时返回，优先级 CMS 高于 ARMS；未决时不以低优先来源兜底。</p>
      */
     @NameInMap("selectedSource")
     public String selectedSource;
 
     /**
-     * <p>The prediction state. Valid values:</p>
-     * <ul>
-     * <li>AVAILABLE: Predictable.</li>
-     * <li>UNAVAILABLE: Unresolved due to identical source content or sequence order, and no candidate is selected.</li>
-     * <li>NOT_ENABLED: The capability is not enabled.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>AVAILABLE</p>
+     * <p>AVAILABLE：可预判；UNAVAILABLE：同源内容或时间等未决，不任选候选；NOT_ENABLED：能力未启用。</p>
      */
     @NameInMap("state")
     public String state;

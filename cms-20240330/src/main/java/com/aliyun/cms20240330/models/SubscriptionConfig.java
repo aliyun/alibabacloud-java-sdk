@@ -16,9 +16,6 @@ public class SubscriptionConfig extends TeaModel {
      * <li>true: Subscribe.</li>
      * <li>false/null: Do not subscribe.</li>
      * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
      */
     @NameInMap("subscribeLegacyEvent")
     public Boolean subscribeLegacyEvent;

@@ -5,41 +5,25 @@ import com.aliyun.tea.*;
 
 public class ObserveGroupPromInstance extends TeaModel {
     /**
-     * <p>The ID of the Prometheus instance, such as rw-xxxxxxxxxx.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>prom-12345</p>
+     * <p>Prometheus 实例 ID，如 rw-xxxxxxxxxx。</p>
      */
     @NameInMap("id")
     public String id;
 
     /**
-     * <p>The source of the instance. Valid values:</p>
-     * <ul>
-     * <li>system: The system automatically identifies the instance based on the workspace or UModel.</li>
-     * <li>custom: The user manually selects the instance in the console.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>Prometheus</p>
+     * <p>实例来源：system 表示系统根据 workspace/UModel 自动识别，custom 表示用户在控制台手动选择。</p>
      */
     @NameInMap("kind")
     public String kind;
 
     /**
-     * <p>The region where the Prometheus instance resides. If left empty, the backend automatically populates it with the region of the workspace to which the observation group belongs.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cn-hangzhou</p>
+     * <p>Prometheus 实例所在地域。为空时后端按观测分组所属 workspace 地域补齐。</p>
      */
     @NameInMap("region")
     public String region;
 
     /**
-     * <p>The time when the record is written or selected, in the yyyy-MM-dd HH:mm:ss format.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2024-01-15 10:30:00</p>
+     * <p>记录写入或选择时间，格式 yyyy-MM-dd HH:mm:ss。</p>
      */
     @NameInMap("time")
     public String time;

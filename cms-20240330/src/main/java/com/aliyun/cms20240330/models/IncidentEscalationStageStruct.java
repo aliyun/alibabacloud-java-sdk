@@ -4,81 +4,30 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentEscalationStageStruct extends TeaModel {
-    /**
-     * <p>The list of contacts.</p>
-     */
     @NameInMap("contact")
     public java.util.List<IncidentContactStruct> contact;
 
-    /**
-     * <p>The number of notifications sent per cycle.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>3</p>
-     */
     @NameInMap("cycleNotifyCount")
     public Integer cycleNotifyCount;
 
-    /**
-     * <p>The notification interval.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>300</p>
-     */
     @NameInMap("cycleNotifyTime")
     public Integer cycleNotifyTime;
 
-    /**
-     * <p>The description.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Primary owner responsible for handling production environment alerts.</p>
-     */
     @NameInMap("description")
     public String description;
 
-    /**
-     * <p>The effective time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>2025-04-05T00:00:00Z</p>
-     */
     @NameInMap("effectTime")
     public String effectTime;
 
-    /**
-     * <p>The name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Operations team.</p>
-     */
     @NameInMap("name")
     public String name;
 
-    /**
-     * <p>The stage index.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
     @NameInMap("stageIndex")
     public Integer stageIndex;
 
-    /**
-     * <p>The time zone.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Asia/Shanghai</p>
-     */
     @NameInMap("timeZone")
     public String timeZone;
 
-    /**
-     * <p>The waiting time before the next stage begins.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>600</p>
-     */
     @NameInMap("waitToNextStageTime")
     public Integer waitToNextStageTime;
 

@@ -12,9 +12,6 @@ public class EventResourceForEventView extends TeaModel {
 
     /**
      * <p>The tags.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{ &quot;env&quot;: &quot;prod&quot;, &quot;project&quot;: &quot;payment-gateway&quot; }</p>
      */
     @NameInMap("tags")
     public java.util.Map<String, ?> tags;
@@ -43,36 +40,24 @@ public class EventResourceForEventView extends TeaModel {
     public static class EventResourceForEventViewEntity extends TeaModel {
         /**
          * <p>The product domain to which the resource belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;ECS&quot;</p>
          */
         @NameInMap("domain")
         public String domain;
 
         /**
          * <p>The instance ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;i-bp123456&quot;</p>
          */
         @NameInMap("entityId")
         public String entityId;
 
         /**
          * <p>The specific type of the resource.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;Instance&quot;</p>
          */
         @NameInMap("entityType")
         public String entityType;
 
         /**
          * <p>Extra properties of the resource.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{ &quot;name&quot;: &quot;web-server-01&quot;, &quot;ip&quot;: &quot;10.0.0.1&quot; }</p>
          */
         @NameInMap("prop")
         public java.util.Map<String, ?> prop;

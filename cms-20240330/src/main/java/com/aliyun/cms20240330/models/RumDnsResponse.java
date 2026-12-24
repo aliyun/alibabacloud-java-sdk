@@ -4,30 +4,12 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class RumDnsResponse extends TeaModel {
-    /**
-     * <p>The domain name for RUM reporting.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>rum</p>
-     */
     @NameInMap("domain")
     public String domain;
 
-    /**
-     * <p>The message returned if initialization fails.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;&quot;</p>
-     */
     @NameInMap("message")
     public String message;
 
-    /**
-     * <p>The DNS initialization status of the domain name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
-     */
     @NameInMap("result")
     public Boolean result;
 

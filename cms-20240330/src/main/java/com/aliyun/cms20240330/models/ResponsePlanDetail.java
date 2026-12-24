@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class ResponsePlanDetail extends TeaModel {
     /**
      * <p>The number of seconds for automatic recovery. If no new trigger occurs within this duration, the event is automatically recovered.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>300</p>
      */
     @NameInMap("autoRecoverSeconds")
     public Long autoRecoverSeconds;
@@ -116,18 +113,12 @@ public class ResponsePlanDetail extends TeaModel {
     public static class ResponsePlanDetailRepeatNotifySetting extends TeaModel {
         /**
          * <p>The target event status at which repeated notifications stop.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>RECOVERED</p>
          */
         @NameInMap("endIncidentState")
         public String endIncidentState;
 
         /**
          * <p>The interval for repeated notifications, in seconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>300</p>
          */
         @NameInMap("repeatInterval")
         public Integer repeatInterval;

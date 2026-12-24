@@ -6,18 +6,12 @@ import com.aliyun.tea.*;
 public class IncidentEscalationStageForView extends TeaModel {
     /**
      * <p>The number of loop notifications.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>3</p>
      */
     @NameInMap("cycleNotifyCount")
     public Integer cycleNotifyCount;
 
     /**
      * <p>The loop notification interval.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>5</p>
      */
     @NameInMap("cycleNotifyInterval")
     public Integer cycleNotifyInterval;
@@ -31,9 +25,6 @@ public class IncidentEscalationStageForView extends TeaModel {
     /**
      * <p>The stage index.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("index")
     public Integer index;
@@ -46,18 +37,12 @@ public class IncidentEscalationStageForView extends TeaModel {
 
     /**
      * <p>The target event state.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>&quot;Open&quot;</p>
      */
     @NameInMap("targetIncidentState")
     public String targetIncidentState;
 
     /**
      * <p>The trigger delay time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>30</p>
      */
     @NameInMap("triggerDelay")
     public Integer triggerDelay;

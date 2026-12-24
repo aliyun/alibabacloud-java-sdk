@@ -4,72 +4,30 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentMemberStruct extends TeaModel {
-    /**
-     * <p>The acknowledgment information struct.</p>
-     */
     @NameInMap("acknowledge")
     public IncidentMemberStructAcknowledge acknowledge;
 
-    /**
-     * <p>The contact ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>user-12345</p>
-     */
     @NameInMap("contactId")
     public String contactId;
 
-    /**
-     * <p>The contact list.</p>
-     */
     @NameInMap("contacts")
     public java.util.List<IncidentMemberStructContacts> contacts;
 
-    /**
-     * <p>The escalation stage information.</p>
-     */
     @NameInMap("escalation")
     public IncidentMemberStructEscalation escalation;
 
-    /**
-     * <p>The incident ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>incident-001</p>
-     */
     @NameInMap("incidentId")
     public String incidentId;
 
-    /**
-     * <p>The incident member ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>member-001</p>
-     */
     @NameInMap("incidentMemberId")
     public String incidentMemberId;
 
-    /**
-     * <p>The scheduling group.</p>
-     */
     @NameInMap("scheduleGroup")
     public IncidentMemberStructScheduleGroup scheduleGroup;
 
-    /**
-     * <p>The time.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1794984221885</p>
-     */
     @NameInMap("time")
     public Long time;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>4123456</p>
-     */
     @NameInMap("userId")
     public Long userId;
 
@@ -151,21 +109,9 @@ public class IncidentMemberStruct extends TeaModel {
     }
 
     public static class IncidentMemberStructAcknowledge extends TeaModel {
-        /**
-         * <p>The acknowledgment level.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
-         */
         @NameInMap("breakLevel")
         public String breakLevel;
 
-        /**
-         * <p>The verification time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
-         */
         @NameInMap("verifyTime")
         public Long verifyTime;
 
@@ -193,21 +139,9 @@ public class IncidentMemberStruct extends TeaModel {
     }
 
     public static class IncidentMemberStructContacts extends TeaModel {
-        /**
-         * <p>The channel.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>dingtalk</p>
-         */
         @NameInMap("channel")
         public String channel;
 
-        /**
-         * <p>The contact ID (masked).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>user-12345</p>
-         */
         @NameInMap("contactMask")
         public String contactMask;
 
@@ -235,48 +169,18 @@ public class IncidentMemberStruct extends TeaModel {
     }
 
     public static class IncidentMemberStructEscalation extends TeaModel {
-        /**
-         * <p>The description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Notify the O&amp;M team</p>
-         */
         @NameInMap("description")
         public String description;
 
-        /**
-         * <p>The incident escalation ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>escalation-001</p>
-         */
         @NameInMap("incidentEscalationId")
         public String incidentEscalationId;
 
-        /**
-         * <p>The name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Stage 1</p>
-         */
         @NameInMap("name")
         public String name;
 
-        /**
-         * <p>The escalation stage index.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
-         */
         @NameInMap("stageIndex")
         public String stageIndex;
 
-        /**
-         * <p>The title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Alert escalated to the O&amp;M team</p>
-         */
         @NameInMap("title")
         public String title;
 
@@ -328,21 +232,9 @@ public class IncidentMemberStruct extends TeaModel {
     }
 
     public static class IncidentMemberStructScheduleGroup extends TeaModel {
-        /**
-         * <p>The contact ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>group-001</p>
-         */
         @NameInMap("contactId")
         public String contactId;
 
-        /**
-         * <p>The name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Night on-call group</p>
-         */
         @NameInMap("name")
         public String name;
 

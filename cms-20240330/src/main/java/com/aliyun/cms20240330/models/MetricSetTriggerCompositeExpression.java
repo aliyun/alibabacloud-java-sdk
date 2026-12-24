@@ -4,30 +4,12 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class MetricSetTriggerCompositeExpression extends TeaModel {
-    /**
-     * <p>The list of sub-conditions, where each item is a simple comparison expression.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[{&quot;expressionType&quot;:&quot;SIMPLE&quot;,&quot;queryName&quot;:&quot;cpuQuery&quot;,&quot;operator&quot;:&quot;GT&quot;,&quot;threshold&quot;:80}]</p>
-     */
     @NameInMap("conditions")
     public java.util.List<MetricSetTriggerSimpleExpression> conditions;
 
-    /**
-     * <p>The expression type, which is fixed to COMPOSITE.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>COMPOSITE</p>
-     */
     @NameInMap("expressionType")
     public String expressionType;
 
-    /**
-     * <p>The logical operator. Valid values: AND (all conditions are met), OR (any condition is met), and UNLESS (the first condition is met and none of the others are met).</p>
-     * 
-     * <strong>example:</strong>
-     * <p>AND</p>
-     */
     @NameInMap("logicOperator")
     public String logicOperator;
 

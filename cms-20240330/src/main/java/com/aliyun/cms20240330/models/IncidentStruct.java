@@ -4,84 +4,33 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentStruct extends TeaModel {
-    /**
-     * <p>The content of the event.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Detected that the connection count of RDS instance rds-bp1234567890abcdef has reached 1000, triggering an alert.</p>
-     */
     @NameInMap("content")
     public String content;
 
-    /**
-     * <p>The list of escalation policies.</p>
-     */
     @NameInMap("escalations")
     public java.util.List<IncidentEscalationStruct> escalations;
 
-    /**
-     * <p>The unique ID of the event.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>incident-001</p>
-     */
     @NameInMap("incidentId")
     public String incidentId;
 
-    /**
-     * <p>The associated incident plan.</p>
-     */
     @NameInMap("incidentPlan")
     public IncidentPlanStruct incidentPlan;
 
-    /**
-     * <p>The details of the associated resource.</p>
-     */
     @NameInMap("resource")
     public IncidentResourceDetail resource;
 
-    /**
-     * <p>The severity level of the event.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>P1</p>
-     */
     @NameInMap("severity")
     public String severity;
 
-    /**
-     * <p>The current status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>OPEN</p>
-     */
     @NameInMap("status")
     public String status;
 
-    /**
-     * <p>The timestamp.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("time")
     public Long time;
 
-    /**
-     * <p>The title of the event.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Excessively high database connection count.</p>
-     */
     @NameInMap("title")
     public String title;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>user-12345</p>
-     */
     @NameInMap("userId")
     public String userId;
 

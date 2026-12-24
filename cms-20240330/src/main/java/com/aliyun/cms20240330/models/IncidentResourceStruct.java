@@ -4,63 +4,24 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class IncidentResourceStruct extends TeaModel {
-    /**
-     * <p>The description.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Production web server</p>
-     */
     @NameInMap("description")
     public String description;
 
-    /**
-     * <p>The incident ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>incident-001</p>
-     */
     @NameInMap("incidentId")
     public String incidentId;
 
-    /**
-     * <p>The unique ID of the resource in the incident.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>res-001</p>
-     */
     @NameInMap("incidentResourceId")
     public String incidentResourceId;
 
-    /**
-     * <p>The incident resource details object.</p>
-     */
     @NameInMap("resource")
     public IncidentResourceDetail resource;
 
-    /**
-     * <p>The source.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cloudmonitor</p>
-     */
     @NameInMap("source")
     public String source;
 
-    /**
-     * <p>The timestamp.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1741234567890</p>
-     */
     @NameInMap("time")
     public Long time;
 
-    /**
-     * <p>The user ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>123456</p>
-     */
     @NameInMap("userId")
     public Long userId;
 

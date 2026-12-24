@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class Hook extends TeaModel {
     /**
-     * <p>Specifies whether to enable debug mode.</p>
-     * 
      * <strong>example:</strong>
      * <p>false</p>
      */
@@ -14,16 +12,14 @@ public class Hook extends TeaModel {
     public Boolean debug;
 
     /**
-     * <p>The description.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Check whether the commands in tool calls are safe.</p>
+     * <p>检查工具调用中的命令是否安全。</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>Specifies whether the Hook is enabled. It is executed only when this parameter is set to true. If not configured, the Hook is disabled.</p>
+     * <p>仅为 true 时执行；未配置时不启用。</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +28,7 @@ public class Hook extends TeaModel {
     public Boolean enable;
 
     /**
-     * <p>The event. Each Hook processes only one event.</p>
+     * <p>每个 Hook 仅处理一个事件。</p>
      * 
      * <strong>example:</strong>
      * <p>ToolStart</p>
@@ -41,13 +37,13 @@ public class Hook extends TeaModel {
     public String event;
 
     /**
-     * <p>The execution configuration. Configures the synchronous execution, total timeout, number of retries, and invalid return value handling policy for the Hook.</p>
+     * <p>配置该 Hook 的同步执行、总超时、重试次数和非法返回值处理策略。</p>
      */
     @NameInMap("execution")
     public HookExecution execution;
 
     /**
-     * <p>Specifies whether to hide Hook invocation events. When set to true, Hook invocation events are not sent to the frontend, regardless of whether debug mode is enabled.</p>
+     * <p>为 true 时，Hook 调用事件不发送给前端，无论是否开启 debug。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -56,7 +52,7 @@ public class Hook extends TeaModel {
     public Boolean invisible;
 
     /**
-     * <p>The list of tool names. Only ToolStart and ToolEnd perform an exact match based on the actual tool name. Tool names such as Read, Write, Bash, and Edit are supported. Wildcards are not supported. An empty array does not restrict tools. This field is ignored for other events.</p>
+     * <p>仅 ToolStart、ToolEnd 按实际工具名称精确匹配，支持 Read、Write、Bash、Edit 等工具名称，不支持通配符；空数组不限制工具，其他事件忽略此字段。</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;Read&quot;,&quot;Write&quot;,&quot;Bash&quot;,&quot;Edit&quot;]</p>
@@ -65,7 +61,7 @@ public class Hook extends TeaModel {
     public java.util.List<String> match;
 
     /**
-     * <p>The Hook name. Only digits, letters, underscores, and hyphens are allowed, and it cannot be empty. Hooks with the same name are executed independently in the order of the list.</p>
+     * <p>仅允许数字、英文字母、下划线和连字符，不能为空；同名 Hook 仍按列表顺序独立执行。</p>
      * 
      * <strong>example:</strong>
      * <p>command-guard</p>
@@ -74,8 +70,6 @@ public class Hook extends TeaModel {
     public String name;
 
     /**
-     * <p>The configuration protocol version.</p>
-     * 
      * <strong>example:</strong>
      * <p>v1</p>
      */
@@ -83,7 +77,7 @@ public class Hook extends TeaModel {
     public String schemaVersion;
 
     /**
-     * <p>The effective scope. A value of all indicates Chat and Mission. A value of chat or mission indicates that the Hook takes effect only in the corresponding scenario.</p>
+     * <p>all 表示 Chat 和 Mission；chat 或 mission 表示仅对应场景生效。</p>
      * 
      * <strong>example:</strong>
      * <p>all</p>
@@ -178,7 +172,7 @@ public class Hook extends TeaModel {
 
     public static class HookExecution extends TeaModel {
         /**
-         * <p>The invalid return value handling policy. If the handler return value is still invalid after retries, it is processed as allow or reject.</p>
+         * <p>重试后 Handler 返回值仍不合法时，按 allow 或 reject 处理。</p>
          * 
          * <strong>example:</strong>
          * <p>allow</p>
@@ -187,16 +181,16 @@ public class Hook extends TeaModel {
         public String failResult;
 
         /**
-         * <p>The execution instruction. For the prompt type, it is a prompt. For the bash type, it is a Bash script. For the python3 type, it is a Python 3 script. For the hint type, it is contextual text directly appended. Non-empty UTF-8 text must be provided for all four types.</p>
+         * <p>prompt 类型为提示词，bash 类型为 Bash 脚本，python3 类型为 Python 3 脚本，hint 类型为直接追加到上下文的文本；这四种类型必须提供非空 UTF-8 文本。</p>
          * 
          * <strong>example:</strong>
-         * <p>Check whether the current tool call is safe.</p>
+         * <p>检查当前工具调用是否安全。</p>
          */
         @NameInMap("instruction")
         public String instruction;
 
         /**
-         * <p>The maximum number of retries. Specifies the number of additional attempts after a failure. Valid values: 0 to 3.</p>
+         * <p>失败后的额外尝试次数，取值范围为 0–3 次。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -205,7 +199,7 @@ public class Hook extends TeaModel {
         public Long maxRetry;
 
         /**
-         * <p>The timeout period in seconds. Valid values: 1 to 30. All attempts and waits for this Hook share this timeout period.</p>
+         * <p>超时范围为 1–30 秒，该 Hook 的全部尝试与等待共用此超时。</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -214,7 +208,7 @@ public class Hook extends TeaModel {
         public Long timeoutSeconds;
 
         /**
-         * <p>The handler type. Only prompt, bash, python3, and hint are supported.</p>
+         * <p>仅支持 prompt、bash、python3 和 hint。</p>
          * 
          * <strong>example:</strong>
          * <p>prompt</p>
