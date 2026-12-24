@@ -59,6 +59,15 @@ public class ExperimentRecord extends TeaModel {
     public String datasetProject;
 
     /**
+     * <p>The dataset historical version number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>v1</p>
+     */
+    @NameInMap("datasetVersion")
+    public String datasetVersion;
+
+    /**
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
@@ -262,6 +271,14 @@ public class ExperimentRecord extends TeaModel {
     }
     public String getDatasetProject() {
         return this.datasetProject;
+    }
+
+    public ExperimentRecord setDatasetVersion(String datasetVersion) {
+        this.datasetVersion = datasetVersion;
+        return this;
+    }
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     public ExperimentRecord setErrorMessage(String errorMessage) {

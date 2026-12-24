@@ -870,6 +870,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("datasetId", request.datasetId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.datasetVersion)) {
+            body.put("datasetVersion", request.datasetVersion);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             body.put("description", request.description);
         }
@@ -3147,10 +3151,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>请在返回的 <code>expire</code> 时间前使用下载地址。<code>artifactPath</code> 须指向具体文件（不能以 <code>/</code> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</p>
+     * <p>Use the download URL before the returned <code>expire</code> time. The <code>artifactPath</code> must point to a specific file and cannot end with a slash (<code>/</code>). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.</p>
      * 
      * <b>summary</b> : 
-     * <p>为指定的 Loopie 产物文件生成临时下载地址。</p>
+     * <p>Generates a temporary download URL for a specified Loopie artifact file.</p>
      * 
      * @param request GetLoopieArtifactDownloadUrlRequest
      * @param headers map
@@ -3188,10 +3192,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>请在返回的 <code>expire</code> 时间前使用下载地址。<code>artifactPath</code> 须指向具体文件（不能以 <code>/</code> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</p>
+     * <p>Use the download URL before the returned <code>expire</code> time. The <code>artifactPath</code> must point to a specific file and cannot end with a slash (<code>/</code>). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.</p>
      * 
      * <b>summary</b> : 
-     * <p>为指定的 Loopie 产物文件生成临时下载地址。</p>
+     * <p>Generates a temporary download URL for a specified Loopie artifact file.</p>
      * 
      * @param request GetLoopieArtifactDownloadUrlRequest
      * @return GetLoopieArtifactDownloadUrlResponse
@@ -6290,6 +6294,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.datasetProject)) {
             body.put("datasetProject", request.datasetProject);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.datasetVersion)) {
+            body.put("datasetVersion", request.datasetVersion);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {

@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLoopieArtifactDownloadUrlRequest extends TeaModel {
     /**
+     * <p>The path of the artifact file. Specify a file under threads/{threadId}/ or upload/. The maximum length of the path is 1,024 bytes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class GetLoopieArtifactDownloadUrlRequest extends TeaModel {
     public String artifactPath;
 
     /**
+     * <p>The service name of the Loopie assistant. Set this parameter to agentloop_bot.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

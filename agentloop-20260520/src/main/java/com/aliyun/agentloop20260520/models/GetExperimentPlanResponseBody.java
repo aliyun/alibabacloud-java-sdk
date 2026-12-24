@@ -32,6 +32,15 @@ public class GetExperimentPlanResponseBody extends TeaModel {
     public String datasetId;
 
     /**
+     * <p>The historical version number of the dataset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>v1</p>
+     */
+    @NameInMap("datasetVersion")
+    public String datasetVersion;
+
+    /**
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
@@ -175,6 +184,14 @@ public class GetExperimentPlanResponseBody extends TeaModel {
     }
     public String getDatasetId() {
         return this.datasetId;
+    }
+
+    public GetExperimentPlanResponseBody setDatasetVersion(String datasetVersion) {
+        this.datasetVersion = datasetVersion;
+        return this;
+    }
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     public GetExperimentPlanResponseBody setDescription(String description) {

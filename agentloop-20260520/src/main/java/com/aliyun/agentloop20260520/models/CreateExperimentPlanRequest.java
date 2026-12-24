@@ -23,6 +23,15 @@ public class CreateExperimentPlanRequest extends TeaModel {
     public String datasetId;
 
     /**
+     * <p>Optional. If missing or blank, the current real-time data is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>v1</p>
+     */
+    @NameInMap("datasetVersion")
+    public String datasetVersion;
+
+    /**
      * <p>The description of the experiment plan.</p>
      * 
      * <strong>example:</strong>
@@ -125,6 +134,14 @@ public class CreateExperimentPlanRequest extends TeaModel {
     }
     public String getDatasetId() {
         return this.datasetId;
+    }
+
+    public CreateExperimentPlanRequest setDatasetVersion(String datasetVersion) {
+        this.datasetVersion = datasetVersion;
+        return this;
+    }
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     public CreateExperimentPlanRequest setDescription(String description) {

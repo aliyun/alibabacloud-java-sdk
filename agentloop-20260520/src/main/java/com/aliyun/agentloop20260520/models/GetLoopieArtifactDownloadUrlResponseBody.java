@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetLoopieArtifactDownloadUrlResponseBody extends TeaModel {
     /**
+     * <p>The expiration time of the download URL. The value is a UNIX timestamp in seconds.</p>
+     * 
      * <strong>example:</strong>
      * <p>1796115900</p>
      */
@@ -12,6 +14,8 @@ public class GetLoopieArtifactDownloadUrlResponseBody extends TeaModel {
     public Long expire;
 
     /**
+     * <p>The unique identifier of the request, which is used for troubleshooting.</p>
+     * 
      * <strong>example:</strong>
      * <p>7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211</p>
      */
@@ -19,6 +23,8 @@ public class GetLoopieArtifactDownloadUrlResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The signed temporary download URL. Use the URL within its validity period and keep it secure to prevent leakage.</p>
+     * 
      * <strong>example:</strong>
      * <p><a href="https://example-bucket.oss-cn-beijing.aliyuncs.com/threads/thread-abc123/report.md?Expires=1796115900&Signature=">https://example-bucket.oss-cn-beijing.aliyuncs.com/threads/thread-abc123/report.md?Expires=1796115900&amp;Signature=</a>****</p>
      */

@@ -32,6 +32,15 @@ public class UpdateExperimentPlanRequest extends TeaModel {
     public String datasetProject;
 
     /**
+     * <p>Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>v1</p>
+     */
+    @NameInMap("datasetVersion")
+    public String datasetVersion;
+
+    /**
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
@@ -139,6 +148,14 @@ public class UpdateExperimentPlanRequest extends TeaModel {
     }
     public String getDatasetProject() {
         return this.datasetProject;
+    }
+
+    public UpdateExperimentPlanRequest setDatasetVersion(String datasetVersion) {
+        this.datasetVersion = datasetVersion;
+        return this;
+    }
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     public UpdateExperimentPlanRequest setDescription(String description) {
