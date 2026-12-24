@@ -18,6 +18,19 @@ public class GetApprovalResponseBody extends TeaModel {
     public String actionPlan;
 
     /**
+     * <p>The execution scenario of the agent.</p>
+     * <ul>
+     * <li>Chat</li>
+     * <li>ScheduledTask</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Chat</p>
+     */
+    @NameInMap("AgentScene")
+    public String agentScene;
+
+    /**
      * <p>The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.</p>
      * 
      * <strong>example:</strong>
@@ -208,6 +221,14 @@ public class GetApprovalResponseBody extends TeaModel {
     }
     public String getActionPlan() {
         return this.actionPlan;
+    }
+
+    public GetApprovalResponseBody setAgentScene(String agentScene) {
+        this.agentScene = agentScene;
+        return this;
+    }
+    public String getAgentScene() {
+        return this.agentScene;
     }
 
     public GetApprovalResponseBody setApprovalReqId(String approvalReqId) {

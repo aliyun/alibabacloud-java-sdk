@@ -94,6 +94,19 @@ public class ListApprovalsResponseBody extends TeaModel {
 
     public static class ListApprovalsResponseBodyApprovals extends TeaModel {
         /**
+         * <p>The execution scenario of the agent.</p>
+         * <ul>
+         * <li>Chat</li>
+         * <li>ScheduledTask</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Chat</p>
+         */
+        @NameInMap("AgentScene")
+        public String agentScene;
+
+        /**
          * <p>The approval ID. Use this ID to query approval details or process the approval.</p>
          * 
          * <strong>example:</strong>
@@ -207,6 +220,14 @@ public class ListApprovalsResponseBody extends TeaModel {
         public static ListApprovalsResponseBodyApprovals build(java.util.Map<String, ?> map) throws Exception {
             ListApprovalsResponseBodyApprovals self = new ListApprovalsResponseBodyApprovals();
             return TeaModel.build(map, self);
+        }
+
+        public ListApprovalsResponseBodyApprovals setAgentScene(String agentScene) {
+            this.agentScene = agentScene;
+            return this;
+        }
+        public String getAgentScene() {
+            return this.agentScene;
         }
 
         public ListApprovalsResponseBodyApprovals setApprovalReqId(String approvalReqId) {
