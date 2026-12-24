@@ -12,45 +12,30 @@ public class ConditionBasicInfo extends TeaModel {
 
     /**
      * <p>Condition ID, which may be the primary key in the database or a transformed identifier such as a, b, or c</p>
-     * 
-     * <strong>example:</strong>
-     * <p>a</p>
      */
     @NameInMap("Cid")
     public String cid;
 
     /**
      * <p>Exclude</p>
-     * 
-     * <strong>example:</strong>
-     * <p>0</p>
      */
     @NameInMap("Exclusion")
     public Integer exclusion;
 
     /**
      * <p>Primary key in the database</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("Id")
     public Long id;
 
     /**
      * <p>Lambda expression; for example: a&amp;&amp;b</p>
-     * 
-     * <strong>example:</strong>
-     * <p>a</p>
      */
     @NameInMap("Lambda")
     public String lambda;
 
     /**
      * <p>Condition name</p>
-     * 
-     * <strong>example:</strong>
-     * <p>示例条件</p>
      */
     @NameInMap("Name")
     public String name;
@@ -63,18 +48,12 @@ public class ConditionBasicInfo extends TeaModel {
 
     /**
      * <p>ID of the rule to which the condition belongs</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
      */
     @NameInMap("Rid")
     public String rid;
 
     /**
      * <p>User group</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1234abc56</p>
      */
     @NameInMap("UserGroup")
     public String userGroup;
@@ -159,27 +138,18 @@ public class ConditionBasicInfo extends TeaModel {
     public static class ConditionBasicInfoCheckRangeAnchor extends TeaModel {
         /**
          * <p>Condition ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>a</p>
          */
         @NameInMap("Cid")
         public String cid;
 
         /**
          * <p>Hit count</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         @NameInMap("Hit_time")
         public Integer hitTime;
 
         /**
          * <p>Location</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BEFORE</p>
          */
         @NameInMap("Location")
         public String location;
@@ -218,18 +188,12 @@ public class ConditionBasicInfo extends TeaModel {
     public static class ConditionBasicInfoCheckRangeRange extends TeaModel {
         /**
          * <p>Start index of the conversation</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         @NameInMap("From")
         public Integer from;
 
         /**
          * <p>End index of the conversation</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
          */
         @NameInMap("To")
         public Integer to;
@@ -260,18 +224,12 @@ public class ConditionBasicInfo extends TeaModel {
     public static class ConditionBasicInfoCheckRange extends TeaModel {
         /**
          * <p>false: relative position; the sentence position is determined in combination with the anchor and the role</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
          */
         @NameInMap("Absolute")
         public Boolean absolute;
 
         /**
          * <p>true: Every sentence must satisfy the condition;</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
          */
         @NameInMap("AllSentencesSatisfy")
         public Boolean allSentencesSatisfy;
@@ -290,18 +248,12 @@ public class ConditionBasicInfo extends TeaModel {
 
         /**
          * <p>Corresponds to RoleType.type</p>
-         * 
-         * <strong>example:</strong>
-         * <p>客服</p>
          */
         @NameInMap("Role")
         public String role;
 
         /**
          * <p>Corresponds to RoleType.id</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         @NameInMap("RoleId")
         public Integer roleId;

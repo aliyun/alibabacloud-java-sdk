@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetResultToReviewResponseBody extends TeaModel {
     /**
-     * <p>The result code. A value of <strong>200</strong> indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.</p>
+     * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class GetResultToReviewResponseBody extends TeaModel {
     public GetResultToReviewResponseBodyData data;
 
     /**
-     * <p>The error details when an error occurs, or <strong>successful</strong> when the request is successful.</p>
+     * <p>The error message. This field displays the error details when an error occurs, or <strong>successful</strong> when the request succeeds.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -38,7 +38,7 @@ public class GetResultToReviewResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. <strong>true</strong> indicates success, and <strong>false</strong> or <strong>null</strong> indicates failure.</p>
+     * <p>Indicates whether the request is successful. You can use this field to determine the request status. A value of <strong>true</strong> indicates success, whereas <strong>false</strong> or <strong>null</strong> indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -1570,7 +1570,7 @@ public class GetResultToReviewResponseBody extends TeaModel {
         public String audioScheme;
 
         /**
-         * <p>The audio URL, excluding http:// and https://. This value and AudioScheme form the complete URL.</p>
+         * <p>The audio URL. This value does not include http:// or https:// and forms a complete URL with AudioScheme.</p>
          * 
          * <strong>example:</strong>
          * <p>sca-ccc-test.oss-cn-beijing.aliyuncs.com/xxxxx</p>
@@ -1630,11 +1630,11 @@ public class GetResultToReviewResponseBody extends TeaModel {
         public Float smartCheckScore;
 
         /**
-         * <p>The current status of the task. Valid values:</p>
+         * <p>The current status of the task. You can use this field to determine whether the task is complete. Valid values:</p>
          * <ul>
-         * <li>0: The task is not completed.</li>
-         * <li>1: The task is completed.
-         * You can use this field to determine whether the task is completed. Any other value indicates an error.</li>
+         * <li>0: The task is not complete.</li>
+         * <li>1: The task is complete.
+         * Any other value indicates an error.</li>
          * </ul>
          * 
          * <strong>example:</strong>

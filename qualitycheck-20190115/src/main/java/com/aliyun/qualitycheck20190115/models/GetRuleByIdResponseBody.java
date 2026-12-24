@@ -15,9 +15,6 @@ public class GetRuleByIdResponseBody extends TeaModel {
 
     /**
      * <p>The detailed information about the rule.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>无</p>
      */
     @NameInMap("Data")
     public RulesInfo data;

@@ -2755,7 +2755,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.</p>
+     * <p>Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.</p>
      * 
      * @param request GetResultToReviewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2791,7 +2791,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.</p>
+     * <p>Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.</p>
      * 
      * @param request GetResultToReviewRequest
      * @return GetResultToReviewResponse
@@ -4561,6 +4561,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public RunCompletionMessageResponse runCompletionMessage(RunCompletionMessageRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.runCompletionMessageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</p>
+     * <ol>
+     * <li><strong>Select a model.</strong> Explicitly specify <code>ModelCode</code> in the request and set it to <code>JEV_PLUS</code> or <code>JEV_TURBO</code>. Do not specify <code>model</code> in <code>Input</code>.</li>
+     * <li><strong>Ask questions.</strong> Place the business material in <code>Input.state</code> and the questions in <code>Input.questions</code>. To perform a single classification, pass only one <code>choice</code> question.</li>
+     * <li><strong>Read the results.</strong> After a successful call, retrieve the structured results from <code>Data.answers</code> by question ID. The API returns all results at once and does not support streaming text.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.</p>
+     * 
+     * @param tmpReq RunDecisionModelRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RunDecisionModelResponse
+     */
+    public RunDecisionModelResponse runDecisionModelWithOptions(RunDecisionModelRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        RunDecisionModelShrinkRequest request = new RunDecisionModelShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.input)) {
+            request.inputShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.input, "Input", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.inputShrink)) {
+            body.put("Input", request.inputShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelCode)) {
+            body.put("ModelCode", request.modelCode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RunDecisionModel"),
+            new TeaPair("version", "2019-01-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RunDecisionModelResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</p>
+     * <ol>
+     * <li><strong>Select a model.</strong> Explicitly specify <code>ModelCode</code> in the request and set it to <code>JEV_PLUS</code> or <code>JEV_TURBO</code>. Do not specify <code>model</code> in <code>Input</code>.</li>
+     * <li><strong>Ask questions.</strong> Place the business material in <code>Input.state</code> and the questions in <code>Input.questions</code>. To perform a single classification, pass only one <code>choice</code> question.</li>
+     * <li><strong>Read the results.</strong> After a successful call, retrieve the structured results from <code>Data.answers</code> by question ID. The API returns all results at once and does not support streaming text.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.</p>
+     * 
+     * @param request RunDecisionModelRequest
+     * @return RunDecisionModelResponse
+     */
+    public RunDecisionModelResponse runDecisionModel(RunDecisionModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.runDecisionModelWithOptions(request, runtime);
     }
 
     /**
