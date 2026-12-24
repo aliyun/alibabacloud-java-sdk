@@ -14,6 +14,13 @@ public class ValidateEmailResponseBody extends TeaModel {
     public String domainPart;
 
     /**
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("IsAsync")
+    public Boolean isAsync;
+
+    /**
      * <p>Indicates whether the address is a free email address.</p>
      * 
      * <strong>example:</strong>
@@ -80,6 +87,14 @@ public class ValidateEmailResponseBody extends TeaModel {
     }
     public String getDomainPart() {
         return this.domainPart;
+    }
+
+    public ValidateEmailResponseBody setIsAsync(Boolean isAsync) {
+        this.isAsync = isAsync;
+        return this;
+    }
+    public Boolean getIsAsync() {
+        return this.isAsync;
     }
 
     public ValidateEmailResponseBody setIsFreeMail(Boolean isFreeMail) {

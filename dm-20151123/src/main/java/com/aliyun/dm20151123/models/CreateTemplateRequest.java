@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTemplateRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -17,7 +17,7 @@ public class CreateTemplateRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>Abandoned, historical reasons for compatibility</p>
@@ -32,7 +32,7 @@ public class CreateTemplateRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>Abandoned, historical reasons for compatibility</p>
@@ -41,7 +41,7 @@ public class CreateTemplateRequest extends TeaModel {
     public String smsContent;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

@@ -1246,9 +1246,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>The <strong>templateType</strong> field specifies the type of the template to create. A value of 0 indicates an email template.</li>
-     * <li>For an email template, you must specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender nickname), and <code>templateText</code> (HTML body of the email).</li>
+     * <li>For an email template, you must specify <code>templateSubject</code> (the email subject), <code>templateNickName</code> (the sender nickname), and <code>templateText</code> (the HTML body of the email).</li>
      * <li>The template name (<code>templateName</code>) must be unique within the same account.</li>
-     * <li>The default status of a newly created template is Pending Review.</li>
+     * <li>After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console &gt; Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1331,9 +1331,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>The <strong>templateType</strong> field specifies the type of the template to create. A value of 0 indicates an email template.</li>
-     * <li>For an email template, you must specify <code>templateSubject</code> (email subject), <code>templateNickName</code> (sender nickname), and <code>templateText</code> (HTML body of the email).</li>
+     * <li>For an email template, you must specify <code>templateSubject</code> (the email subject), <code>templateNickName</code> (the sender nickname), and <code>templateText</code> (the HTML body of the email).</li>
      * <li>The template name (<code>templateName</code>) must be unique within the same account.</li>
-     * <li>The default status of a newly created template is Pending Review.</li>
+     * <li>After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console &gt; Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5242,6 +5242,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ValidateEmailResponse validateEmailWithOptions(ValidateEmailRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.asyncOnRateLimit)) {
+            query.put("AsyncOnRateLimit", request.asyncOnRateLimit);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.checkGraylist)) {
             query.put("CheckGraylist", request.checkGraylist);
         }

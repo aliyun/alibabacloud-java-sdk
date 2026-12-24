@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class ValidateEmailRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("AsyncOnRateLimit")
+    public Boolean asyncOnRateLimit;
+
+    /**
      * <p>Specifies whether to check the graylist. Default value: false. The result is asynchronously notified through EventBridge.</p>
      * 
      * <strong>example:</strong>
@@ -48,6 +55,14 @@ public class ValidateEmailRequest extends TeaModel {
     public static ValidateEmailRequest build(java.util.Map<String, ?> map) throws Exception {
         ValidateEmailRequest self = new ValidateEmailRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ValidateEmailRequest setAsyncOnRateLimit(Boolean asyncOnRateLimit) {
+        this.asyncOnRateLimit = asyncOnRateLimit;
+        return this;
+    }
+    public Boolean getAsyncOnRateLimit() {
+        return this.asyncOnRateLimit;
     }
 
     public ValidateEmailRequest setCheckGraylist(Boolean checkGraylist) {
