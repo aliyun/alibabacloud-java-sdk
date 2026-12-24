@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateUserInvitationCodeResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field may be empty if the call is successful. If the call fails, a value such as PARAM_ERROR indicates that the parameter value is invalid.</p>
+     * <p>The business error code. This field may be empty upon success. Upon failure, a value such as PARAM_ERROR indicates that the parameter value is invalid.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -29,7 +29,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The business error message. This field may be empty if the call is successful. If the call fails, this field describes the cause of the error.</p>
+     * <p>The business error message. This field may be empty upon success. Upon failure, it describes the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -107,7 +107,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
 
     public static class CreateUserInvitationCodeResponseBodyData extends TeaModel {
         /**
-         * <p>企业 AD 域名；便捷账号为空。</p>
+         * <p>The enterprise AD domain name. This field is empty for convenience accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>corp.example.com</p>
@@ -116,7 +116,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String adDomain;
 
         /**
-         * <p>The binding time when the terminal uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</p>
+         * <p>The binding time when the terminal uses the code to complete management, in ISO 8601 format, UTC time zone, accurate to milliseconds. This field is empty for newly created codes because no terminal is bound yet.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -125,7 +125,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String bindTime;
 
         /**
-         * <p>The logon identifier (EndUserId) of the user corresponding to the management code.</p>
+         * <p>The user logon identifier (EndUserId) corresponding to the management code.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -134,7 +134,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String endUserId;
 
         /**
-         * <p>The expiration time of the management code calculated by the server. This field is empty if the code is permanently valid. To determine whether the code has expired, use the Expired field.</p>
+         * <p>The expiration time of the management code calculated by the server, in ISO 8601 format, UTC time zone, accurate to milliseconds. This field is empty when the code is permanently valid. To check whether the code has expired, use the Expired field.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -143,7 +143,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>The expiration flag calculated by the server. A value of true indicates that the validity period has expired. A value of false indicates that the code has not expired or is permanently valid. This field is independent of the usage status indicated by Status.</p>
+         * <p>Indicates whether the code has expired as calculated by the server. A value of true indicates that the validity period has expired. A value of false indicates that the code has not expired or is permanently valid. This field is independent of the usage status in the Status field.</p>
          */
         @NameInMap("Expired")
         public Boolean expired;
@@ -167,7 +167,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String invitationCode;
 
         /**
-         * <p>The client type of the bound terminal. This field is empty for a newly created code because it is not yet bound to a terminal.</p>
+         * <p>The client type of the bound terminal. This field is empty for newly created codes because no terminal is bound yet.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -176,7 +176,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String platform;
 
         /**
-         * <p>The usage status of the management code. A value of ACTIVE indicates that the code is unused. A value of USED indicates that the code is used. The creation response returns ACTIVE. Expiration does not change the usage status. Use the Expired field to determine whether the code has expired.</p>
+         * <p>The usage status of the management code. Valid values: ACTIVE (unused) and USED (used). The creation response returns ACTIVE. Expiration does not change the usage status. Use the Expired field to check for expiration.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -185,7 +185,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the terminal group specified for the management code.</p>
+         * <p>The ID of the terminal group specified by the management code.</p>
          * 
          * <strong>example:</strong>
          * <p>tg-example</p>
@@ -194,7 +194,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String terminalGroupId;
 
         /**
-         * <p>The display name of the terminal group. This creation operation does not populate this display field, so it may be empty in the creation response.</p>
+         * <p>The display name of the terminal group. This creation operation does not populate this display field, and it may be empty in the creation response.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -203,7 +203,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String terminalGroupName;
 
         /**
-         * <p>The display name of the user. This creation operation does not populate this display field, so it may be empty in the creation response.</p>
+         * <p>The display name of the user. This creation operation does not populate this display field, and it may be empty in the creation response.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -212,7 +212,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String userName;
 
         /**
-         * <p>账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。</p>
+         * <p>The account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account).</p>
          * 
          * <strong>example:</strong>
          * <p>AD</p>
@@ -221,7 +221,7 @@ public class CreateUserInvitationCodeResponseBody extends TeaModel {
         public String userType;
 
         /**
-         * <p>The UUID of the terminal that uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.</p>
+         * <p>The UUID of the terminal that uses the code to complete management. This field is empty for newly created codes because no terminal is bound yet.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>

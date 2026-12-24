@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class SetLoginConfigRequest extends TeaModel {
     /**
+     * <p>控制纳管软终端在登录流程中是否隐藏组织 ID 页面。取值：true（隐藏）、false（不隐藏，默认）。不传时保留分组原有配置。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("HideOrgIdPage")
+    public Boolean hideOrgIdPage;
+
+    /**
      * <p>The main business type.</p>
      * 
      * <strong>example:</strong>
@@ -34,6 +43,14 @@ public class SetLoginConfigRequest extends TeaModel {
     public static SetLoginConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         SetLoginConfigRequest self = new SetLoginConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SetLoginConfigRequest setHideOrgIdPage(Boolean hideOrgIdPage) {
+        this.hideOrgIdPage = hideOrgIdPage;
+        return this;
+    }
+    public Boolean getHideOrgIdPage() {
+        return this.hideOrgIdPage;
     }
 
     public SetLoginConfigRequest setMainBizType(String mainBizType) {
