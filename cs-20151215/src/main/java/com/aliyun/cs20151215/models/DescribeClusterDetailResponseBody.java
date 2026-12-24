@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeClusterDetailResponseBody extends TeaModel {
     /**
-     * <p>The auto mode configuration.</p>
+     * <p>The intelligent managed mode configuration.</p>
      */
     @NameInMap("auto_mode")
     public DescribeClusterDetailResponseBodyAutoMode autoMode;
@@ -29,15 +29,15 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The specifications of the cluster when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:</p>
+     * <p>The specification of the cluster when <code>cluster_type</code> is set to <code>ManagedKubernetes</code> and <code>profile</code> is configured. Valid values:</p>
      * <ul>
-     * <li>ack.standard: Basic Edition. This is the default value if this parameter is left empty.</li>
-     * <li>ack.pro.small: Pro Edition.</li>
-     * <li>ack.pro.xlarge: Pro XL.</li>
-     * <li>ack.pro.2xlarge: Pro 2XL.</li>
-     * <li>ack.pro.4xlarge: Pro 4XL. You must contact customer service to apply for whitelist access.</li>
+     * <li><code>ack.standard</code>: Basic Edition. This is the default value if this parameter is left empty.</li>
+     * <li><code>ack.pro.small</code>: Pro Edition.</li>
+     * <li><code>ack.pro.xlarge</code>: Pro XL.</li>
+     * <li><code>ack.pro.2xlarge</code>: Pro 2XL.</li>
+     * <li><code>ack.pro.4xlarge</code>: Pro 4XL. To use this specification, contact customer service to apply for whitelist access.</li>
      * </ul>
-     * <p>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</p>
+     * <p>Pro XL, Pro 2XL, and Pro 4XL are three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</p>
      * <p>For more information about the cluster management fees for Pro Edition and provisioned control plane editions, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</p>
      * 
      * <strong>example:</strong>
@@ -49,9 +49,12 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     /**
      * <p>The cluster type. Valid values:</p>
      * <ul>
-     * <li>Kubernetes: ACK dedicated cluster.</li>
-     * <li>ManagedKubernetes: ACK ACK cluster, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).</li>
-     * <li>ExternalKubernetes: registered cluster.</li>
+     * <li><p><code>Kubernetes</code>: ACK dedicated cluster.</p>
+     * </li>
+     * <li><p><code>ManagedKubernetes</code>: ACK ACK clusters, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).</p>
+     * </li>
+     * <li><p><code>ExternalKubernetes</code>: registered cluster.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,7 +64,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String clusterType;
 
     /**
-     * <p>The Pod CIDR block for Flannel network configuration.</p>
+     * <p>The pod CIDR block for Flannel network configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>172.20.xx.xx/16</p>
@@ -70,7 +73,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String containerCidr;
 
     /**
-     * <p>The control plane configuration for an ACK dedicated cluster.</p>
+     * <p>The control plane configuration for dedicated clusters.</p>
      */
     @NameInMap("control_plane_config")
     public DescribeClusterDetailResponseBodyControlPlaneConfig controlPlaneConfig;
@@ -123,7 +126,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String dockerVersion;
 
     /**
-     * <p>The instance ID of the Ingress LB for the cluster.</p>
+     * <p>The instance ID of the Server Load Balancer (SLB) used for the cluster Ingress.</p>
      * 
      * <strong>example:</strong>
      * <p>lb-2zehc05z3b8dwiifh****</p>
@@ -133,7 +136,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String externalLoadbalancerId;
 
     /**
-     * <p>The custom Subject Alternative Names (SANs) for the API server certificate.</p>
+     * <p>The custom Subject Alternative Names (SANs) of the API server certificate.</p>
      */
     @NameInMap("extra_sans")
     public java.util.List<String> extraSans;
@@ -148,10 +151,10 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String initVersion;
 
     /**
-     * <p>The IP protocol stack of the cluster. Valid values:</p>
+     * <p>The IP stack of the cluster. Valid values:</p>
      * <ul>
-     * <li>ipv4: The cluster supports only the IPv4 protocol stack.</li>
-     * <li>dual: The cluster supports both IPv4 and IPv6 protocol stacks.</li>
+     * <li>ipv4: Creates a cluster that supports only the IPv4 stack.</li>
+     * <li>dual: Creates a cluster that supports both IPv4 and IPv6 stacks.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -161,13 +164,13 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String ipStack;
 
     /**
-     * <p>The maintenance window configuration of the cluster. This parameter takes effect only for managed clusters, namely ACK Pro clusters.</p>
+     * <p>The maintenance window configuration of the cluster. This configuration takes effect only for managed clusters, namely ACK Pro clusters.</p>
      */
     @NameInMap("maintenance_window")
     public MaintenanceWindow maintenanceWindow;
 
     /**
-     * <p>The access endpoint of the cluster, including the internal network access endpoint and the public network access endpoint.</p>
+     * <p>The access endpoints of the cluster, including the internal network access endpoint and the public network access endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;intranet_api_server_endpoint&quot;:&quot;<a href="https://192.168.xx.xx:6443%5C%22***%7D">https://192.168.xx.xx:6443\&quot;***}</a></p>
@@ -194,7 +197,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The network type of the cluster, such as VPC.</p>
+     * <p>The network type used by the cluster, such as VPC.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc</p>
@@ -213,7 +216,8 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String nextVersion;
 
     /**
-     * <p>The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node. This parameter applies only to the Flannel network plugin.</p>
+     * <p>Applicable only to the Flannel network plugin. </p>
+     * <p>The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node.</p>
      * 
      * <strong>example:</strong>
      * <p>26</p>
@@ -235,12 +239,13 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public java.util.Map<String, String> parameters;
 
     /**
-     * <p>Specifies whether to enable PrivateZone for the cluster. Valid values:  </p>
+     * <p>Specifies whether PrivateZone is enabled for the cluster.  </p>
+     * <p>Valid values:</p>
      * <ul>
-     * <li><code>true</code>: enabled.</li>
-     * <li><code>false</code>: disabled.</li>
+     * <li><code>true</code>: Enabled.</li>
+     * <li><code>false</code>: Disabled.</li>
      * </ul>
-     * <p>Default value: false.</p>
+     * <p>Default value: <code>false</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -250,16 +255,13 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public Boolean privateZone;
 
     /**
-     * <p>The subtype of the cluster. Valid values:</p>
+     * <p>The child class of the cluster.</p>
+     * <p>Valid values:</p>
      * <ul>
-     * <li><p><code>Default</code>: ACK managed cluster, including ACK cluster Pro and ACK cluster Basic.</p>
-     * </li>
-     * <li><p><code>Edge</code>: ACK Edge cluster, including ACK Edge cluster Pro and ACK Edge cluster Basic.</p>
-     * </li>
-     * <li><p><code>Serverless</code>: ACK Serverless cluster, including ACK Serverless cluster Pro and ACK Serverless cluster Basic.</p>
-     * </li>
-     * <li><p><code>Lingjun</code>: ACK Lingjun cluster, which provides only the Pro edition.</p>
-     * </li>
+     * <li><code>Default</code>: ACK managed clusters, including ACK cluster Pro Edition and ACK cluster Basic Edition.</li>
+     * <li><code>Edge</code>: ACK Edge clusters, including ACK Edge cluster Pro Edition and ACK Edge cluster Basic Edition.</li>
+     * <li><code>Serverless</code>: ACK Serverless clusters, including ACK Serverless cluster Pro Edition and ACK Serverless cluster Basic Edition.</li>
+     * <li><code>Lingjun</code>: ACK Lingjun clusters, providing only the Pro edition.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -269,10 +271,11 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String profile;
 
     /**
-     * <p>The kube-proxy mode. Valid values:</p>
+     * <p>The kube-proxy mode.</p>
+     * <p>Valid values:</p>
      * <ul>
-     * <li><code>iptables</code>: the mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.</li>
-     * <li><code>ipvs</code>: the high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.</li>
+     * <li><code>iptables</code>: Uses the mature and stable kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.</li>
+     * <li><code>ipvs</code>: Uses the high-performance kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -315,7 +318,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The CIDR block of the Service network.</p>
+     * <p>The CIDR block of the service network.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -334,7 +337,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public Long size;
 
     /**
-     * <p>The cluster status. Valid values:</p>
+     * <p>The running status of the cluster. Valid values:</p>
      * <ul>
      * <li><code>initial</code>: The cluster is being created.</li>
      * <li><code>failed</code>: The cluster creation failed.</li>
@@ -360,7 +363,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String state;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use container_cidr to obtain the Pod CIDR block. The Pod CIDR block. It must be a valid private CIDR block, specifically one of the following CIDR blocks or their subnets: 10.0.0.0/8, 172.16.0.0/12 to 172.31.0.0/16, and 192.168.0.0/16. It cannot overlap with the CIDR block of the VPC or the CIDR blocks used by existing Kubernetes clusters in the VPC. It cannot be modified after the cluster is created. For more information about cluster network planning, see <a href="https://help.aliyun.com/document_detail/~~86500~~">Plan CIDR blocks for Kubernetes clusters in a VPC</a>.</p>
+     * <p>The Pod CIDR block.</p>
      * 
      * <strong>example:</strong>
      * <p>172.20.xx.xx/16</p>
@@ -370,7 +373,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String subnetCidr;
 
     /**
-     * <p>The cluster version support policy. The value is case-sensitive. Valid values:</p>
+     * <p>The cluster version support policy. Valid values (case-sensitive):</p>
      * <ul>
      * <li>Standard: Standard support.</li>
      * <li>Extended: Extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch updates.
@@ -384,7 +387,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String supportPolicy;
 
     /**
-     * <p>The cluster resource tags.</p>
+     * <p>The resource tags of the cluster.</p>
      */
     @NameInMap("tags")
     public java.util.List<Tag> tags;
@@ -417,7 +420,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public String vpcId;
 
     /**
-     * <p><strong>[Deprecated]</strong> To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, use the vswitch_ids of the node pool. The vSwitch ID.</p>
+     * <p>The vSwitch ID. <strong>[Deprecated]</strong> To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, query the vswitch_ids of the node pool.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-2zete8s4qocqg0mf6****,vsw-2zete8s4qocqg0mf6****</p>
@@ -433,7 +436,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
     public java.util.List<String> vswitchIds;
 
     /**
-     * <p>The name of the RAM role for worker nodes. It is used to authorize ECS instances as worker nodes in the cluster.</p>
+     * <p>The name of the Resource Access Management (RAM) role for worker nodes, which provides authorization for an ECS instance to serve as a worker node in the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>KubernetesWorkerRole-ec87d15b-edca-4302-933f-c8a16bf0****</p>
@@ -826,7 +829,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyAutoMode extends TeaModel {
         /**
-         * <p>Specifies whether auto mode is enabled.</p>
+         * <p>Specifies whether to enable the intelligent managed mode.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -851,7 +854,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyControlPlaneConfig extends TeaModel {
         /**
-         * <p>Specifies whether auto-renewal is enabled for the node.</p>
+         * <p>Specifies whether to enable auto-renewal for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -860,7 +863,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Boolean autoRenew;
 
         /**
-         * <p>The auto-renewal period for the node.</p>
+         * <p>The auto-renewal period for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -869,7 +872,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Long autoRenewPeriod;
 
         /**
-         * <p>The billing method for the control plane node.</p>
+         * <p>The billing method for the control plane nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>PrePaid</p>
@@ -878,7 +881,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String chargeType;
 
         /**
-         * <p>Specifies whether CloudMonitor is installed on the node.</p>
+         * <p>Specifies whether to install the CloudMonitor agent on the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -887,7 +890,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Boolean cloudMonitorFlags;
 
         /**
-         * <p>The CPU management policy for the node.</p>
+         * <p>The CPU management policy for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>none</p>
@@ -923,13 +926,13 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String imageType;
 
         /**
-         * <p>The metadata access configuration for the ECS instance.</p>
+         * <p>The metadata access configuration for the ECS instances.</p>
          */
         @NameInMap("instance_metadata_options")
         public InstanceMetadataOptions instanceMetadataOptions;
 
         /**
-         * <p>The instance types of the node.</p>
+         * <p>The instance types of the nodes.</p>
          */
         @NameInMap("instance_types")
         public java.util.List<String> instanceTypes;
@@ -944,7 +947,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String keyPair;
 
         /**
-         * <p>The service port range for nodes.</p>
+         * <p>The service port range for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>30000-32767</p>
@@ -953,7 +956,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String nodePortRange;
 
         /**
-         * <p>The subscription period for the node.</p>
+         * <p>The subscription period for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -962,7 +965,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Long period;
 
         /**
-         * <p>The unit of the subscription period for the node.</p>
+         * <p>The unit of the subscription period for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -980,7 +983,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String runtime;
 
         /**
-         * <p>Specifies whether Alibaba Cloud OS security hardening is enabled.</p>
+         * <p>Specifies whether to enable security hardening for Alibaba Cloud OS.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -998,7 +1001,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>Specifies whether MLPS 2.0 security hardening is enabled.</p>
+         * <p>Specifies whether to enable MLPS 2.0 security hardening.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1007,7 +1010,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Boolean socEnabled;
 
         /**
-         * <p>Specifies whether performance bursting is enabled for the system cloud disk of the node.</p>
+         * <p>Specifies whether to enable bursting for the system cloud disks of the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1016,7 +1019,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Boolean systemDiskBurstingEnabled;
 
         /**
-         * <p>The category of the system cloud disk for the node.</p>
+         * <p>The category of the system cloud disks for the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_essd</p>
@@ -1025,7 +1028,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String systemDiskCategory;
 
         /**
-         * <p>The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs.</p>
+         * <p>The performance level of the system cloud disks for the nodes. This parameter takes effect only for ESSDs.</p>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>
@@ -1034,7 +1037,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String systemDiskPerformanceLevel;
 
         /**
-         * <p>The provisioned read and write IOPS for the system cloud disk of the node.</p>
+         * <p>The provisioned read and write IOPS for the system cloud disks of the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1043,7 +1046,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Long systemDiskProvisionedIops;
 
         /**
-         * <p>The size of the system cloud disk for the node. The minimum value is 40.</p>
+         * <p>The size of the system cloud disks for the nodes. Minimum value: 40.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -1052,7 +1055,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Long systemDiskSize;
 
         /**
-         * <p>The ID of the automatic snapshot policy for the node.</p>
+         * <p>The ID of the automatic snapshot policy for the system cloud disks of the nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>sp-2zej1nogjvovnz4z****</p>
@@ -1261,15 +1264,15 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigInternalDnsConfig extends TeaModel {
         /**
-         * <p>The VPCs where the resolution of the internal domain name records takes effect. By default, this includes the VPC where the cluster is deployed.</p>
+         * <p>The VPC scope where the resolution of internal DNS records takes effect. By default, this includes the VPC where the cluster is deployed.</p>
          */
         @NameInMap("bind_vpcs")
         public java.util.List<String> bindVpcs;
 
         /**
-         * <p>Specifies whether internal domain name access is enabled for the cluster. Valid values: </p>
+         * <p>Specifies whether to enable internal DNS access for the cluster. Valid values: </p>
          * <ul>
-         * <li>true: Internal domain name access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name.</li>
+         * <li>true: Internal DNS access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name of the cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1321,7 +1324,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String endpointType;
 
         /**
-         * <p>The Server Load Balancer (SLB) instance associated with the endpoint.</p>
+         * <p>The SLB instance associated with the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>nlb-0ogk9aaxxxxxxx</p>
@@ -1362,7 +1365,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyControlPlaneEndpointsConfig extends TeaModel {
         /**
-         * <p>The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the CLB IP address.</p>
+         * <p>The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name of the cluster is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the IP address of the CLB instance.</p>
          */
         @NameInMap("internal_dns_config")
         public DescribeClusterDetailResponseBodyControlPlaneEndpointsConfigInternalDnsConfig internalDnsConfig;
@@ -1398,11 +1401,12 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade extends TeaModel {
         /**
-         * <p>The automatic upgrade channel of the cluster. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>. Valid values:</p>
+         * <p>The automatic upgrade channel for the cluster. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li>patch: the latest patch version.</li>
-         * <li>stable: the second latest minor version.</li>
-         * <li>rapid: the latest minor version.</li>
+         * <li>patch: the latest patch version</li>
+         * <li>stable: the second latest minor version</li>
+         * <li>rapid: the latest minor version</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1412,7 +1416,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String channel;
 
         /**
-         * <p>Specifies whether to enable automatic cluster upgrade.</p>
+         * <p>Specifies whether automatic upgrade is enabled for the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1445,7 +1449,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyOperationPolicy extends TeaModel {
         /**
-         * <p>The automatic upgrade configuration of the cluster.</p>
+         * <p>The automatic upgrade configuration for the cluster.</p>
          */
         @NameInMap("cluster_auto_upgrade")
         public DescribeClusterDetailResponseBodyOperationPolicyClusterAutoUpgrade clusterAutoUpgrade;
@@ -1467,7 +1471,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
 
     public static class DescribeClusterDetailResponseBodyRrsaConfig extends TeaModel {
         /**
-         * <p>The default audience of the OpenID Connect (OIDC) token. If multiple values are specified, they are separated by commas (,). The values are used as an array for the <code>aud</code> field in the OIDC token.</p>
+         * <p>The default audience of the OpenID Connect (OIDC) token. If multiple values are included, they are separated by commas (,). This value is used as an array for the <code>aud</code> field in the OIDC token.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://kubernetes.default.svc,https://example.***.com">https://kubernetes.default.svc,https://example.***.com</a></p>
@@ -1476,7 +1480,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String audience;
 
         /**
-         * <p>Specifies whether to enable RRSA.</p>
+         * <p>Specifies whether RRSA is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1485,7 +1489,7 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The issuer of the OIDC token. If multiple values are specified, they are separated by commas (,). The first value is used as the <code>iss</code> field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).</p>
+         * <p>The issuer of the OIDC token. If multiple values are included, they are separated by commas (,). The first value is used as the <code>iss</code> field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oidc-ack-***,https://kubernetes.default.svc">https://oidc-ack-***,https://kubernetes.default.svc</a></p>
@@ -1494,13 +1498,13 @@ public class DescribeClusterDetailResponseBody extends TeaModel {
         public String issuer;
 
         /**
-         * <p>The URL of the OIDC public key.</p>
+         * <p>The URL of the JSON Web Key Set (JWKS) for the OIDC IdP.</p>
          */
         @NameInMap("jwks_url")
         public String jwksUrl;
 
         /**
-         * <p>The maximum validity period that can be configured for the OIDC token.</p>
+         * <p>The maximum configurable expiration time of the OIDC token.</p>
          * 
          * <strong>example:</strong>
          * <p>12h</p>

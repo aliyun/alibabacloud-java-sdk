@@ -8,7 +8,7 @@ public class DescribeKubernetesVersionMetadataRequest extends TeaModel {
      * <p>The cluster type. Valid values:</p>
      * <ul>
      * <li><code>Kubernetes</code>: ACK dedicated cluster.</li>
-     * <li><code>ManagedKubernetes</code>: ACK managed cluster, including ACK Pro clusters, ACK basic clusters, ACK Serverless Pro clusters, ACK Serverless basic clusters, ACK Edge Pro clusters, and ACK Edge basic clusters.</li>
+     * <li><code>ManagedKubernetes</code>: ACK managed cluster, including ACK Pro clusters, ACK Basic clusters, ACK Serverless Pro clusters, ACK Serverless Basic clusters, ACK Edge Pro clusters, and ACK Edge Basic clusters.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,7 +20,7 @@ public class DescribeKubernetesVersionMetadataRequest extends TeaModel {
 
     /**
      * <p>The Kubernetes version of the cluster, which is consistent with the Kubernetes community baseline version. We recommend that you select the latest version. If you do not specify this parameter, the latest version is used by default.</p>
-     * <p>For more information about the Kubernetes versions supported by ACK, see <a href="https://help.aliyun.com/document_detail/185269.html">Overview of Kubernetes releases</a>.</p>
+     * <p>For more information about the Kubernetes versions supported by ACK, see <a href="https://help.aliyun.com/document_detail/185269.html">Kubernetes version release overview</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>1.32.1-aliyun.1</p>
@@ -31,10 +31,10 @@ public class DescribeKubernetesVersionMetadataRequest extends TeaModel {
     /**
      * <p>The query mode. Valid values:</p>
      * <ul>
-     * <li><code>supported</code>: queries supported versions.</li>
-     * <li><code>creatable</code>: queries versions available for cluster creation.</li>
+     * <li><code>supported</code>: Queries supported versions.</li>
+     * <li><code>creatable</code>: Queries versions available for cluster creation.</li>
      * </ul>
-     * <p>If you specify <code>KubernetesVersion</code>, the query mode is ignored.</p>
+     * <p>If you specify KubernetesVersion, the query mode is ignored.</p>
      * <p>If you do not specify a query mode, versions available for cluster creation are returned by default.</p>
      * 
      * <strong>example:</strong>
@@ -46,8 +46,8 @@ public class DescribeKubernetesVersionMetadataRequest extends TeaModel {
     /**
      * <p>The cluster profile that indicates the scenario. Valid values:</p>
      * <ul>
-     * <li><code>Default</code>: non-edge scenario cluster.</li>
-     * <li><code>Edge</code>: edge scenario cluster.</li>
+     * <li><code>Default</code>: Non-edge scenario cluster.</li>
+     * <li><code>Edge</code>: Edge scenario cluster.</li>
      * <li><code>Serverless</code>: ASK cluster.</li>
      * </ul>
      * <p>Default value: <code>Default</code>.</p>
@@ -59,16 +59,14 @@ public class DescribeKubernetesVersionMetadataRequest extends TeaModel {
     public String profile;
 
     /**
-     * <p>Specifies whether to query the upgradable versions of the cluster version. This parameter takes effect only when the KubernetesVersion parameter is specified. Valid values:</p>
+     * <p>Specifies whether to query the upgradable versions of the cluster version. This parameter takes effect only when the KubernetesVersion parameter is specified.</p>
      * <ul>
-     * <li><p>true: queries upgradable versions.</p>
-     * </li>
-     * <li><p>false: does not query upgradable versions.</p>
-     * </li>
+     * <li>true: Queries upgradable versions.</li>
+     * <li>false: Does not query upgradable versions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>1.30.1-aliyun.1</p>
+     * <p>true</p>
      */
     @NameInMap("QueryUpgradableVersion")
     public Boolean queryUpgradableVersion;
@@ -84,13 +82,13 @@ public class DescribeKubernetesVersionMetadataRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The version support policy. The values are case-sensitive. Valid values:</p>
+     * <p>The version support policy. The value is case-sensitive. Valid values:</p>
      * <ul>
-     * <li>Standard: standard support. This is the default value.</li>
-     * <li>Extended: extended support.
-     * When this parameter is set to Extended: if Mode is set to supported, versions in the extended support period are additionally returned; if Mode is set to creatable, the latest extended support patch version of the major version in the extended support period is additionally returned; upgradable_versions returns the extended support patch versions of the major version.
-     * Extended support applies only to ACK Pro managed clusters (ClusterSpec is set to ack.pro.* and Profile is set to Default). Other cluster types (ACK standard clusters, ACS clusters, ACK Edge managed clusters, and ACK dedicated clusters) do not support extended support. If you specify a version in the extended support period to create or upgrade these clusters, the request will be rejected.</li>
+     * <li>Standard: Standard support. This is the default value.</li>
+     * <li>Extended: Extended support.</li>
      * </ul>
+     * <p>If you set this parameter to Extended: when Mode is set to supported, versions in the extended support period are additionally returned; when Mode is set to creatable, the latest extended support patch version of the major version in the extended support period is additionally returned; upgradable_versions returns the extended support patch versions of the major version.</p>
+     * <p>Extended support applies only to ACK Pro managed clusters (ClusterSpec is set to ack.pro.* and Profile is set to Default). Other cluster types (ACK Standard, ACS, ACK Edge managed, and ACK dedicated clusters) do not support extended support. If you specify a version in the extended support period to create or upgrade these clusters, the request is rejected.</p>
      * 
      * <strong>example:</strong>
      * <p>Extended</p>

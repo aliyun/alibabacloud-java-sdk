@@ -8,7 +8,7 @@ public class ModifyPolicyInstanceRequest extends TeaModel {
      * <p>The governance action of the rule. Valid values:</p>
      * <ul>
      * <li><code>deny</code>: Blocks non-compliant deployments.</li>
-     * <li><code>warn</code>: Generates an alert.</li>
+     * <li><code>warn</code>: Triggers an alert.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,10 +33,10 @@ public class ModifyPolicyInstanceRequest extends TeaModel {
     public java.util.List<String> namespaces;
 
     /**
-     * <p>The configuration parameters of the current rule instance. For more information about the rules for parameter settings, see <a href="https://help.aliyun.com/document_detail/359819.html">Container security policy rule library</a>.</p>
+     * <p>The configuration parameters of the current rule instance. For more information about parameter settings rules, see <a href="https://help.aliyun.com/document_detail/359819.html">Container security policy rule library</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;restrictedNamespaces&quot;: [ &quot;test&quot; ]</p>
+     * <p>{&quot;restrictedNamespaces&quot;: [&quot;test&quot;]}</p>
      */
     @NameInMap("parameters")
     public java.util.Map<String, ?> parameters;

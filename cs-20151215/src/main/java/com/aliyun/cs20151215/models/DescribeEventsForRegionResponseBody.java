@@ -157,7 +157,7 @@ public class DescribeEventsForRegionResponseBody extends TeaModel {
         public String subject;
 
         /**
-         * <p>The time when the event was generated. The time follows the ISO 8601 standard and includes time zone information.</p>
+         * <p>The time when the event was generated. The time is in ISO 8601 format and includes time zone information.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-14T10:00:56+08:00</p>
@@ -248,7 +248,7 @@ public class DescribeEventsForRegionResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The maximum number of results to display per page.</p>
+         * <p>The maximum number of results to display on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

@@ -12,6 +12,9 @@ public class DescribeClusterEventsResponseBody extends TeaModel {
 
     /**
      * <p>The pagination token.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0123456789ab4cde8f0123456789abcd</p>
      */
     @NameInMap("next_token")
     public String nextToken;

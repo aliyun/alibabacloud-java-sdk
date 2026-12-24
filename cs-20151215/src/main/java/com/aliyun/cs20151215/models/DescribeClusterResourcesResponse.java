@@ -53,7 +53,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The type of the dependent resource.</p>
+         * <p>The dependent resource type.</p>
          * 
          * <strong>example:</strong>
          * <p>ALIYUN::VPC::NatGateway</p>
@@ -62,7 +62,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The instance ID of the dependent resource.</p>
+         * <p>The dependent resource instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-wz9sphwk42sdtjixo****</p>
@@ -162,7 +162,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
 
     public static class DescribeClusterResourcesResponseBodyDeleteBehavior extends TeaModel {
         /**
-         * <p>Specifies whether the resource is deleted by default when the cluster is deleted.</p>
+         * <p>Specifies whether the resource is deleted by default when the cluster is deleted. Valid values:</p>
          * <ul>
          * <li><p>true: The resource is deleted by default.</p>
          * </li>
@@ -177,11 +177,11 @@ public class DescribeClusterResourcesResponse extends TeaModel {
         public Boolean deleteByDefault;
 
         /**
-         * <p>Specifies whether the default behavior returned in <code>delete_by_default</code> can be changed.</p>
+         * <p>Specifies whether the default behavior returned in <code>delete_by_default</code> can be changed. Valid values:</p>
          * <ul>
-         * <li><p>true: The default behavior can be changed.</p>
+         * <li><p>true: The behavior can be changed.</p>
          * </li>
-         * <li><p>false: The default behavior cannot be changed.</p>
+         * <li><p>false: The behavior cannot be changed.</p>
          * </li>
          * </ul>
          * 
@@ -225,7 +225,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The time when the resource was created.</p>
+         * <p>The resource creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-08-15T14:34:42+08:00</p>
@@ -243,7 +243,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The resource metadata. For more information about the source information of resources, see <a href="https://help.aliyun.com/document_detail/133836.html">ListStackResources</a>.</p>
+         * <p>The resource information. For more information about the source information of resources, see <a href="https://help.aliyun.com/document_detail/133836.html">ListStackResources</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Id&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Name&quot;:&quot;KubernetesWorkerRole&quot;,&quot;Type&quot;:&quot;ALIYUN::RAM::Role&quot;,&quot;Status&quot;:&quot;CREATE_COMPLETE&quot;,&quot;StatusReason&quot;:&quot;state changed&quot;,&quot;Updated&quot;:&quot;2025-04-10T06:21:17&quot;,&quot;PhysicalId&quot;:&quot;KubernetesWorkerRole-7e611193-225f-40f6-bc3c-ea8633******&quot;}</p>
@@ -264,11 +264,11 @@ public class DescribeClusterResourcesResponse extends TeaModel {
          * <p>The resource state. Valid values:</p>
          * <ul>
          * <li><code>CREATE_COMPLETE</code>: The resource is created.</li>
-         * <li><code>CREATE_FAILED</code>: The resource failed to be created.</li>
+         * <li><code>CREATE_FAILED</code>: Resource creation failed.</li>
          * <li><code>CREATE_IN_PROGRESS</code>: The resource is being created.</li>
-         * <li><code>DELETE_FAILED</code>: The resource failed to be deleted.</li>
+         * <li><code>DELETE_FAILED</code>: Resource deletion failed.</li>
          * <li><code>DELETE_IN_PROGRESS</code>: The resource is being deleted.</li>
-         * <li><code>ROLLBACK_COMPLETE</code>: The rollback is successful.</li>
+         * <li><code>ROLLBACK_COMPLETE</code>: The rollback succeeded.</li>
          * <li><code>ROLLBACK_FAILED</code>: The rollback failed.</li>
          * <li><code>ROLLBACK_IN_PROGRESS</code>: The rollback is in progress.</li>
          * </ul>
@@ -280,7 +280,7 @@ public class DescribeClusterResourcesResponse extends TeaModel {
         public String state;
 
         /**
-         * <p>Specifies whether the resource is created by ACK:</p>
+         * <p>Specifies whether the resource is created by ACK. Valid values:</p>
          * <ul>
          * <li>1: The resource is created by ACK.</li>
          * <li>0: The resource is an existing resource.</li>

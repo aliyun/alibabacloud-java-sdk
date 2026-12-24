@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNodePoolComponentInstanceNodesShrinkRequest extends TeaModel {
     /**
-     * <p>Filters nodes by the specified configuration revision of the node component.</p>
+     * <p>Filters nodes by the specified configuration version number of the node component.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class ListNodePoolComponentInstanceNodesShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Specifies the list of node names to query.</p>
+     * <p>The list of node names to query.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;cn-hangzhou.10.91.xx.xx&quot;]</p>

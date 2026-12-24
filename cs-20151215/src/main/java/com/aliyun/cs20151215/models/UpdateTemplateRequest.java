@@ -43,9 +43,9 @@ public class UpdateTemplateRequest extends TeaModel {
     /**
      * <p>The templatetype.</p>
      * <ul>
-     * <li><p>If you set the value to <code>kubernetes</code>, the template is displayed on the Orchestration Templates page in the console.</p>
+     * <li><p>If you set this parameter to <code>kubernetes</code>, the template is displayed on the Orchestration Templates page in the console.</p>
      * </li>
-     * <li><p>If you do not specify this parameter or set the value to other values, the template is not displayed on the Orchestration Templates page in the console.</p>
+     * <li><p>If you do not specify this parameter or set it to another value, the template is not displayed on the Orchestration Templates page in the console.</p>
      * </li>
      * </ul>
      * <p>Recommended Settings: <code>kubernetes</code>.</p>

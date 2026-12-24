@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateNodePoolComponentInstanceRequest extends TeaModel {
     /**
-     * <p>The node component configuration.</p>
+     * <p>The configuration of the node component.</p>
      */
     @NameInMap("config")
     public UpdateNodePoolComponentInstanceRequestConfig config;
@@ -32,7 +32,7 @@ public class UpdateNodePoolComponentInstanceRequest extends TeaModel {
     public UpdateNodePoolComponentInstanceRequestRollingPolicy rollingPolicy;
 
     /**
-     * <p>The node component version.</p>
+     * <p>The version of the node component.</p>
      * 
      * <strong>example:</strong>
      * <p>1.33.3-aliyun.1</p>
@@ -195,7 +195,7 @@ public class UpdateNodePoolComponentInstanceRequest extends TeaModel {
         public Long maxParallelism;
 
         /**
-         * <p>The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</p>
+         * <p>The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</p>
          * 
          * <strong>example:</strong>
          * <p>NotPause</p>

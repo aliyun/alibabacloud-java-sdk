@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeClusterRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> Do not specify this parameter.</p>
+     * <p><strong>[Deprecated]</strong> You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -44,7 +44,7 @@ public class UpgradeClusterRequest extends TeaModel {
     public UpgradeClusterRequestRollingPolicy rollingPolicy;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use the next_version parameter instead.</p>
+     * <p><strong>[Deprecated]</strong> Use the <code>next_version</code> parameter instead.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -104,7 +104,7 @@ public class UpgradeClusterRequest extends TeaModel {
     public static class UpgradeClusterRequestRollingPolicy extends TeaModel {
         /**
          * <p>The maximum number of worker nodes that can be upgraded in parallel per batch.</p>
-         * <p>During the worker node upgrade process, nodes are upgraded in sequence based on the specified maximum parallelism. The number of nodes upgraded in each batch increases in the sequence of 1, 2, 4, 8, and so on, until the maximum parallelism is reached. After the maximum parallelism is reached, each subsequent batch upgrades the maximum number of nodes in parallel.</p>
+         * <p>During the worker node upgrade process, nodes are upgraded in sequence based on the specified maximum parallelism. The number of nodes upgraded in each batch increases in the sequence of 1, 2, 4, 8, and so on, until the maximum parallelism is reached. After the maximum parallelism is reached, each batch upgrades the maximum number of nodes in parallel.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

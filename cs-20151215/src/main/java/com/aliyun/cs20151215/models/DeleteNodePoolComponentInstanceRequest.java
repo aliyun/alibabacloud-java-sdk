@@ -32,7 +32,7 @@ public class DeleteNodePoolComponentInstanceRequest extends TeaModel {
     public Long maxParallelism;
 
     /**
-     * <p>The list of nodes to be rotated. Default value: all nodes.</p>
+     * <p>The list of nodes to rotate. Default value: all nodes.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;cn-hangzhou.10.91.xx.xx&quot;]</p>
@@ -41,7 +41,7 @@ public class DeleteNodePoolComponentInstanceRequest extends TeaModel {
     public java.util.List<String> nodeNames;
 
     /**
-     * <p>The automatic pause policy during node upgrades. Valid values:</p>
+     * <p>The auto-pause policy during a node upgrade. Valid values:</p>
      * <ul>
      * <li>NotPause</li>
      * <li>FirstBatch</li>

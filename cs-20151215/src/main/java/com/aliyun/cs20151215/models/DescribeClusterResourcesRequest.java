@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeClusterResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to query the resources created by cluster add-ons. Valid values:</p>
+     * <p>Specifies whether to query the resources created by cluster components. Valid values:</p>
      * <ul>
      * <li><p>true: Queries the resources.</p>
      * </li>

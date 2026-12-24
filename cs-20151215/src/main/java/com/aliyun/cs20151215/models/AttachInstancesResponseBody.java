@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AttachInstancesResponseBody extends TeaModel {
     /**
-     * <p>The list of node addition information.</p>
+     * <p>The list of node addition results.</p>
      */
     @NameInMap("list")
     public java.util.List<AttachInstancesResponseBodyList> list;

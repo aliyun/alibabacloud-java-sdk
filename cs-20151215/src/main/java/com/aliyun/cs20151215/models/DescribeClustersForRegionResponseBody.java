@@ -57,16 +57,16 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The specifications of the cluster. Valid values:</p>
+         * <p>The cluster specification. Valid values:</p>
          * <ul>
          * <li><code>ack.standard</code>: Basic Edition.</li>
          * <li><code>ack.pro.small</code>: Pro Edition.</li>
          * <li><code>ack.pro.xlarge</code>: Pro XL.</li>
          * <li><code>ack.pro.2xlarge</code>: Pro 2XL.</li>
-         * <li><code>ack.pro.4xlarge</code>: Pro 4XL (contact customer service to apply for whitelist access).</li>
+         * <li><code>ack.pro.4xlarge</code>: Pro 4XL. To use this specification, contact customer service to apply for whitelist access.</li>
          * </ul>
-         * <p>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. By pre-allocating and dedicating control plane resources, these tiers ensure that API concurrency and pod scheduling capabilities remain consistently high. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</p>
-         * <p>For more information about the cluster management fees for Pro Edition and provisioned control plane editions, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</p>
+         * <p>Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane">ACK Pro provisioned control plane</a>. These tiers pre-allocate and reserve control plane resources to ensure that API concurrency and pod scheduling capabilities remain consistently high. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.</p>
+         * <p>For more information about the cluster management fees for Pro Edition and provisioned control plane clusters, see &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee">Cluster management fees</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ack.standard</p>
@@ -77,8 +77,8 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         /**
          * <p>The cluster type. Valid values:</p>
          * <ul>
-         * <li>Kubernetes: ACK dedicated cluster.</li>
-         * <li>ManagedKubernetes: ACK managed cluster, including ACK managed clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).</li>
+         * <li>Kubernetes: dedicated ACK cluster.</li>
+         * <li>ManagedKubernetes: managed ACK clusters, including ACK managed clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).</li>
          * <li>ExternalKubernetes: registered cluster.</li>
          * </ul>
          * 
@@ -89,7 +89,7 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         public String clusterType;
 
         /**
-         * <p>The CIDR block for pods in the cluster.</p>
+         * <p>The Pod CIDR block of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>172.20.0.0/16</p>
@@ -138,11 +138,7 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         public String initVersion;
 
         /**
-         * <p>The IP stack of the cluster. Valid values:</p>
-         * <ul>
-         * <li>ipv4: The cluster supports only the IPv4 protocol stack.</li>
-         * <li>dual: The cluster supports both IPv4 and IPv6 protocol stacks.</li>
-         * </ul>
+         * <p>The IP stack of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>ipv4</p>
@@ -169,12 +165,12 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         public String nextVersion;
 
         /**
-         * <p>The subtype of the cluster. Valid values:</p>
+         * <p>The cluster subtype. Valid values:</p>
          * <ul>
          * <li>Default: ACK managed cluster, including ACK managed cluster Pro Edition and Basic Edition.</li>
          * <li>Edge: ACK Edge cluster, including ACK Edge cluster Pro Edition and Basic Edition.</li>
          * <li>Serverless: ACK Serverless cluster, including ACK Serverless cluster Pro Edition and Basic Edition.</li>
-         * <li>LingJun: ACK Lingjun cluster, which provides only the Pro Edition.</li>
+         * <li>LingJun: ACK Lingjun cluster, which provides only Pro Edition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,7 +216,7 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The CIDR block for services.</p>
+         * <p>The service CIDR block.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -265,7 +261,7 @@ public class DescribeClustersForRegionResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The version support policy of the cluster. The values are case-sensitive. Valid values:</p>
+         * <p>The version support policy for the cluster. The values are case-sensitive. Valid values:</p>
          * <ul>
          * <li>Standard: standard support.</li>
          * <li>Extended: extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch updates.

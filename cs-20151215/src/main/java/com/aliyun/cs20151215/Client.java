@@ -66,7 +66,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before calling this operation, read <a href="https://help.aliyun.com/document_detail/86919.html">Limits</a> to ensure that the ECS instances to be added meet the requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</p>
+     * <p>Adds existing ECS instances to an ACK cluster as worker nodes or re-adds removed worker node instances to a node pool.</p>
      * 
      * @deprecated OpenAPI AttachInstances is deprecated
      * 
@@ -159,7 +159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before calling this operation, read <a href="https://help.aliyun.com/document_detail/86919.html">Limits</a> to ensure that the ECS instances to be added meet the requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</p>
+     * <p>Adds existing ECS instances to an ACK cluster as worker nodes or re-adds removed worker node instances to a node pool.</p>
      * 
      * @deprecated OpenAPI AttachInstances is deprecated
      * 
@@ -176,7 +176,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds existing ECS instances to a node pool in an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</p>
+     * <p>Attaches existing ECS instances to a node pool. You can call this operation to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool.</p>
      * 
      * @param request AttachInstancesToNodePoolRequest
      * @param headers map
@@ -226,7 +226,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds existing ECS instances to a node pool in an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.</p>
+     * <p>Attaches existing ECS instances to a node pool. You can call this operation to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool.</p>
      * 
      * @param request AttachInstancesToNodePoolRequest
      * @return AttachInstancesToNodePoolResponse
@@ -628,7 +628,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This API is not yet available. Stay tuned.</p>
+     * <p>Notice: This API is not yet available. Stay tuned.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -679,7 +679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This API is not yet available. Stay tuned.</p>
+     * <p>Notice: This API is not yet available. Stay tuned.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -2037,6 +2037,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：集群需处于 running 状态（可通过 DescribeClustersV1 查询集群 state）；集群处于 initial、unavailable、failed 等非 running 状态时调用会返回 InvalidClusterStatus.Forbidden(400)。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes an unused node pool. When a node pool is deleted, all pods on its nodes are deleted, which may trigger rescheduling. If rescheduling fails, your services may be affected. Ensure that the cluster has sufficient resources for rescheduling.</p>
      * 
@@ -2071,6 +2074,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：集群需处于 running 状态（可通过 DescribeClustersV1 查询集群 state）；集群处于 initial、unavailable、failed 等非 running 状态时调用会返回 InvalidClusterStatus.Forbidden(400)。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes an unused node pool. When a node pool is deleted, all pods on its nodes are deleted, which may trigger rescheduling. If rescheduling fails, your services may be affected. Ensure that the cluster has sufficient resources for rescheduling.</p>
      * 
@@ -2208,6 +2214,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：目标组件实例需处于 active 状态（可通过 ListNodePoolComponentInstances 查询当前状态）；处于 installing、upgrading 等中间状态时需等待状态变更为 active 后再卸载，否则返回 InvalidNodePoolStatus.Forbidden。</p>
+     * 
      * <b>summary</b> : 
      * <p>Uninstalls a node component.</p>
      * 
@@ -2264,6 +2273,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：目标组件实例需处于 active 状态（可通过 ListNodePoolComponentInstances 查询当前状态）；处于 installing、upgrading 等中间状态时需等待状态变更为 active 后再卸载，否则返回 InvalidNodePoolStatus.Forbidden。</p>
+     * 
      * <b>summary</b> : 
      * <p>Uninstalls a node component.</p>
      * 
@@ -2788,7 +2800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the upgrade status of components by name.</p>
+     * <p>Queries the upgrade status of a component by name.</p>
      * 
      * @deprecated OpenAPI DescribeClusterAddonsUpgradeStatus is deprecated
      * 
@@ -2832,7 +2844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the upgrade status of components by name.</p>
+     * <p>Queries the upgrade status of a component by name.</p>
      * 
      * @deprecated OpenAPI DescribeClusterAddonsUpgradeStatus is deprecated
      * 
@@ -2849,7 +2861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of all installed components in a cluster based on the cluster ID.</p>
+     * <p>Queries the details of all components installed in a cluster based on the cluster ID.</p>
      * 
      * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
      * 
@@ -2879,7 +2891,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of all installed components in a cluster based on the cluster ID.</p>
+     * <p>Queries the details of all components installed in a cluster based on the cluster ID.</p>
      * 
      * @deprecated OpenAPI DescribeClusterAddonsVersion is deprecated
      * @return DescribeClusterAddonsVersionResponse
@@ -2894,7 +2906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the script for adding existing nodes to a cluster node pool. If you need to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool, you can manually add the existing nodes to a node pool. You can call this operation to obtain the script for adding existing nodes.</p>
+     * <p>Generates a script to add existing ECS instances to an ACK cluster as worker nodes or rejoin removed worker nodes to a node pool. You can call the DescribeClusterAttachScripts operation to obtain the script for adding existing nodes.</p>
      * 
      * @param request DescribeClusterAttachScriptsRequest
      * @param headers map
@@ -2960,7 +2972,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the script for adding existing nodes to a cluster node pool. If you need to add existing ECS instances to an ACK cluster as worker nodes or re-add removed worker nodes to a node pool, you can manually add the existing nodes to a node pool. You can call this operation to obtain the script for adding existing nodes.</p>
+     * <p>Generates a script to add existing ECS instances to an ACK cluster as worker nodes or rejoin removed worker nodes to a node pool. You can call the DescribeClusterAttachScripts operation to obtain the script for adding existing nodes.</p>
      * 
      * @param request DescribeClusterAttachScriptsRequest
      * @return DescribeClusterAttachScriptsResponse
@@ -3110,7 +3122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>クラスター内の指定されたノードプールの構成を照会します。</p>
+     * <p>Queries the configuration of a specified node pool in a cluster by node pool ID.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3136,7 +3148,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>クラスター内の指定されたノードプールの構成を照会します。</p>
+     * <p>Queries the configuration of a specified node pool in a cluster by node pool ID.</p>
      * @return DescribeClusterNodePoolDetailResponse
      */
     public DescribeClusterNodePoolDetailResponse describeClusterNodePoolDetail(String ClusterId, String NodepoolId) throws Exception {
@@ -3148,12 +3160,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
-     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
-     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</li>
-     * <li>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
-     * <li>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
-     * <li>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</li>
+     * <li>When removing a node, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
+     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
+     * <li>If a desired number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the node count at the desired value.</li>
+     * <li>Removing a node involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
+     * <li>When a node is removed, ACK drains the node. Ensure that other nodes in the cluster have sufficient resources to prevent scheduling failures for application pods.</li>
+     * <li>Check the node affinity rules and scheduling policies of the pods on the node to be removed to ensure that the pods can be scheduled to other nodes after the node is removed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3192,12 +3204,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
-     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
-     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</li>
-     * <li>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
-     * <li>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
-     * <li>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</li>
+     * <li>When removing a node, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
+     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
+     * <li>If a desired number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the node count at the desired value.</li>
+     * <li>Removing a node involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
+     * <li>When a node is removed, ACK drains the node. Ensure that other nodes in the cluster have sufficient resources to prevent scheduling failures for application pods.</li>
+     * <li>Check the node affinity rules and scheduling policies of the pods on the node to be removed to ensure that the pods can be scheduled to other nodes after the node is removed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3289,7 +3301,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call this operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.</p>
+     * <p>Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call the DescribeClusterResources operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.</p>
      * 
      * @param request DescribeClusterResourcesRequest
      * @param headers map
@@ -3323,7 +3335,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call this operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.</p>
+     * <p>Queries the associated resources of a specified cluster. When you use Container Service for Kubernetes (ACK), you also use resources of other associated Alibaba Cloud services. You can call the DescribeClusterResources operation to query the associated resources of a specified cluster, such as VPCs and SLB instances. To query node pools or nodes, call the DescribeClusterNodePools or DescribeClusterNodes operation.</p>
      * 
      * @param request DescribeClusterResourcesRequest
      * @return DescribeClusterResourcesResponse
@@ -3336,7 +3348,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tasks in a cluster.</p>
+     * <p>Queries the tasks in a cluster.</p>
      * 
      * @param request DescribeClusterTasksRequest
      * @param headers map
@@ -3382,7 +3394,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tasks in a cluster.</p>
+     * <p>Queries the tasks in a cluster.</p>
      * 
      * @param request DescribeClusterTasksRequest
      * @return DescribeClusterTasksResponse
@@ -3617,7 +3629,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all clusters in a specified region.</p>
+     * <p>Queries a list of all clusters in a specified region.</p>
      * 
      * @param request DescribeClustersForRegionRequest
      * @param headers map
@@ -3675,7 +3687,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all clusters in a specified region.</p>
+     * <p>Queries a list of all clusters in a specified region.</p>
      * 
      * @param request DescribeClustersForRegionRequest
      * @return DescribeClustersForRegionResponse
@@ -3688,7 +3700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DescribeClustersV1 operation to query a list of conditional ACK clusters, such as those with a specified cluster type and cluster specifications, under the current account.</p>
+     * <p>Invokes the DescribeClustersV1 operation to query a list of ACK clusters that match conditional criteria, such as cluster type and cluster specifications, under the current account.</p>
      * 
      * @param request DescribeClustersV1Request
      * @param headers map
@@ -3750,7 +3762,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DescribeClustersV1 operation to query a list of conditional ACK clusters, such as those with a specified cluster type and cluster specifications, under the current account.</p>
+     * <p>Invokes the DescribeClustersV1 operation to query a list of ACK clusters that match conditional criteria, such as cluster type and cluster specifications, under the current account.</p>
      * 
      * @param request DescribeClustersV1Request
      * @return DescribeClustersV1Response
@@ -3958,7 +3970,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of Kubernetes versions, including version information, release and expiration dates, compatible operating systems, and used runtimes.</p>
+     * <p>Queries the details of Kubernetes versions, including version information, release dates, expiration dates, compatible operating systems, and supported runtimes.</p>
      * 
      * @param request DescribeKubernetesVersionMetadataRequest
      * @param headers map
@@ -4020,7 +4032,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of Kubernetes versions, including version information, release and expiration dates, compatible operating systems, and used runtimes.</p>
+     * <p>Queries the details of Kubernetes versions, including version information, release dates, expiration dates, compatible operating systems, and supported runtimes.</p>
      * 
      * @param request DescribeKubernetesVersionMetadataRequest
      * @return DescribeKubernetesVersionMetadataResponse
@@ -4080,7 +4092,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of policy governance rule libraries for container security policies in ACK clusters. These policies provide various built-in rule libraries, including Compliance, Infra, K8s-general, and PSP, to ensure secure container operations in production environments.</p>
+     * <p>Provides a comprehensive set of built-in rule libraries for container security policies in ACK clusters, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call the DescribePolicies operation to query the list of policy governance rule libraries.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4106,7 +4118,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of policy governance rule libraries for container security policies in ACK clusters. These policies provide various built-in rule libraries, including Compliance, Infra, K8s-general, and PSP, to ensure secure container operations in production environments.</p>
+     * <p>Provides a comprehensive set of built-in rule libraries for container security policies in ACK clusters, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call the DescribePolicies operation to query the list of policy governance rule libraries.</p>
      * @return DescribePoliciesResponse
      */
     public DescribePoliciesResponse describePolicies() throws Exception {
@@ -4153,6 +4165,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：集群需已安装 gatekeeper 与 policy-template-controller 组件（或托管版 managed-gatekeeper 与 managed-policy-template-controller），否则返回 InvalidOperation.NotInstallRequiredAddon(400)。如需审计相关统计，可另安装日志组件 logtail-ds 或 loongcollector。上述组件可通过 InstallClusterAddons 安装。</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries the details of policy governance in a specified ACK cluster. Container security policies for ACK clusters provide a rich built-in rule library, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call this operation to obtain information such as the counts of enabled policies at different severity levels, policy governance audit logs, and interception and alerting status.</p>
      * 
@@ -4179,6 +4194,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：集群需已安装 gatekeeper 与 policy-template-controller 组件（或托管版 managed-gatekeeper 与 managed-policy-template-controller），否则返回 InvalidOperation.NotInstallRequiredAddon(400)。如需审计相关统计，可另安装日志组件 logtail-ds 或 loongcollector。上述组件可通过 InstallClusterAddons 安装。</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries the details of policy governance in a specified ACK cluster. Container security policies for ACK clusters provide a rich built-in rule library, including Compliance, Infra, K8s-general, and PSP, to ensure the secure operation of containers in production environments. You can call this operation to obtain information such as the counts of enabled policies at different severity levels, policy governance audit logs, and interception and alerting status.</p>
      * @return DescribePolicyGovernanceInClusterResponse
@@ -4191,7 +4209,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of specified policy rule instances in an ACK cluster, such as the policy description and governance level. You can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance in the cluster.</p>
+     * <p>Queries the details of specified policy rule instances in a cluster, such as policy descriptions and governance levels. In an ACK cluster, you can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance.</p>
      * 
      * @param request DescribePolicyInstancesRequest
      * @param headers map
@@ -4229,7 +4247,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of specified policy rule instances in an ACK cluster, such as the policy description and governance level. You can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance in the cluster.</p>
+     * <p>Queries the details of specified policy rule instances in a cluster, such as policy descriptions and governance levels. In an ACK cluster, you can select a security policy type, configure related enforcement actions and scopes, and create and deploy a policy instance.</p>
      * 
      * @param request DescribePolicyInstancesRequest
      * @return DescribePolicyInstancesResponse
@@ -4279,7 +4297,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of regions.</p>
+     * <p>Queries regions.</p>
      * 
      * @param request DescribeRegionsRequest
      * @param headers map
@@ -4321,7 +4339,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of regions.</p>
+     * <p>Queries regions.</p>
      * 
      * @param request DescribeRegionsRequest
      * @return DescribeRegionsResponse
@@ -4726,7 +4744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center.</p>
+     * <p>Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center to submit an application.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4752,7 +4770,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center.</p>
+     * <p>Queries the quotas for ACK clusters, node pools, and nodes. To increase a quota, go to Quota Center to submit an application.</p>
      * @return DescribeUserQuotaResponse
      */
     public DescribeUserQuotaResponse describeUserQuota() throws Exception {
@@ -4910,7 +4928,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a specific check task based on the cluster ID and check task ID. The intelligent O&amp;M platform for containers provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. The response includes information such as the check status, specific check items, and the creation and completion time of the check.</p>
+     * <p>Queries the details of a specific check task for a Kubernetes cluster. The intelligent O&amp;M platform for containers provides comprehensive cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. You can call this operation to retrieve information such as the check status, specific check items, and the creation and completion times of the check based on the cluster ID and check task ID.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4936,7 +4954,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a specific check task based on the cluster ID and check task ID. The intelligent O&amp;M platform for containers provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. The response includes information such as the check status, specific check items, and the creation and completion time of the check.</p>
+     * <p>Queries the details of a specific check task for a Kubernetes cluster. The intelligent O&amp;M platform for containers provides comprehensive cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. You can call this operation to retrieve information such as the check status, specific check items, and the creation and completion times of the check based on the cluster ID and check task ID.</p>
      * @return GetClusterCheckResponse
      */
     public GetClusterCheckResponse getClusterCheck(String clusterId, String checkId) throws Exception {
@@ -5362,7 +5380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>To enhance Kubernetes capabilities, ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component name and version.</p>
+     * <p>Installs components in an ACK cluster to enhance Kubernetes capabilities. ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component names and versions.</p>
      * 
      * @param request InstallClusterAddonsRequest
      * @param headers map
@@ -5391,7 +5409,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>To enhance Kubernetes capabilities, ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component name and version.</p>
+     * <p>Installs components in an ACK cluster to enhance Kubernetes capabilities. ACK clusters support various components, such as managed core components, and application, logging and monitoring, networking, storage, and security components. You can call the InstallClusterAddons operation to install components by specifying the component names and versions.</p>
      * 
      * @param request InstallClusterAddonsRequest
      * @return InstallClusterAddonsResponse
@@ -5467,10 +5485,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The standalone native AG-UI API that returns a text/event-stream upon successful stream establishment.</p>
+     * <p>The standalone native AG-UI endpoint that returns text/event-stream after a stream is successfully established.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates an intelligent assistant session run over the AG-UI protocol.</p>
+     * <p>Initiates an agent session run over the AG-UI protocol.</p>
      * 
      * @param request InvokeAgentRequest
      * @param headers map
@@ -5536,10 +5554,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The standalone native AG-UI API that returns a text/event-stream upon successful stream establishment.</p>
+     * <p>The standalone native AG-UI endpoint that returns text/event-stream after a stream is successfully established.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates an intelligent assistant session run over the AG-UI protocol.</p>
+     * <p>Initiates an agent session run over the AG-UI protocol.</p>
      * 
      * @param request InvokeAgentRequest
      * @return InvokeAgentResponse
@@ -5982,7 +6000,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of node component instances.</p>
+     * <p>Queries a list of node component instances.</p>
      * 
      * @param request ListNodePoolComponentInstancesRequest
      * @param headers map
@@ -6020,7 +6038,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of node component instances.</p>
+     * <p>Queries a list of node component instances.</p>
      * 
      * @param request ListNodePoolComponentInstancesRequest
      * @return ListNodePoolComponentInstancesResponse
@@ -6033,7 +6051,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the installable node components for a node pool.</p>
+     * <p>Queries the node components that can be installed in a node pool.</p>
      * 
      * @param tmpReq ListNodePoolComponentsRequest
      * @param headers map
@@ -6097,7 +6115,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the installable node components for a node pool.</p>
+     * <p>Queries the node components that can be installed in a node pool.</p>
      * 
      * @param request ListNodePoolComponentsRequest
      * @return ListNodePoolComponentsResponse
@@ -6216,7 +6234,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tag list of clusters. You can add tag key-value pairs to clusters so that developers and O&amp;M engineers can classify and manage clusters more flexibly. This better supports requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.</p>
+     * <p>Retrieves all sessions.</p>
+     * 
+     * @param request ListSessionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSessionsResponse
+     */
+    public ListSessionsResponse listSessionsWithOptions(ListSessionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filters)) {
+            query.put("filters", request.filters);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("max_results", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("next_token", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSessions"),
+            new TeaPair("version", "2015-12-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/intelligence/sessions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSessionsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves all sessions.</p>
+     * 
+     * @param request ListSessionsRequest
+     * @return ListSessionsResponse
+     */
+    public ListSessionsResponse listSessions(ListSessionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSessionsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the tags of clusters. You can add tag key-value pairs to clusters to help developers and O&amp;M engineers classify and manage clusters more flexibly, and better support requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.</p>
      * 
      * @param tmpReq ListTagResourcesRequest
      * @param headers map
@@ -6276,7 +6349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tag list of clusters. You can add tag key-value pairs to clusters so that developers and O&amp;M engineers can classify and manage clusters more flexibly. This better supports requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.</p>
+     * <p>Queries the tags of clusters. You can add tag key-value pairs to clusters to help developers and O&amp;M engineers classify and manage clusters more flexibly, and better support requirements such as monitoring, cost analysis, and tenant isolation. You can call the ListTagResources operation to obtain the list of resource tags and query tag details, such as key-value pairs and associated clusters.</p>
      * 
      * @param request ListTagResourcesRequest
      * @return ListTagResourcesResponse
@@ -6408,7 +6481,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This API is not yet available. Stay tuned.</p>
+     * <p>Notice: This API is not yet available. Stay tuned.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -6451,7 +6524,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This API is not yet available. Stay tuned.</p>
+     * <p>Notice: This API is not yet available. Stay tuned.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -6806,11 +6879,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>ACK allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool and are applied to newly added nodes.</p>
+     * <p>Container Service for Kubernetes (ACK) allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool. New nodes added to the node pool also use the new configurations.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet, which may affect node and workload operations. Perform this operation during off-peak hours.</p>
+     * <p>Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet. This may affect the running of nodes and workloads. Perform this operation during off-peak hours.</p>
      * 
      * @param request ModifyNodePoolNodeConfigRequest
      * @param headers map
@@ -6861,11 +6934,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>ACK allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool and are applied to newly added nodes.</p>
+     * <p>Container Service for Kubernetes (ACK) allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool. New nodes added to the node pool also use the new configurations.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet, which may affect node and workload operations. Perform this operation during off-peak hours.</p>
+     * <p>Modifies the node configurations in a node pool of a cluster, such as kubelet configurations and node rolling update configurations. Modifying node configurations updates the configurations in batches and restarts kubelet. This may affect the running of nodes and workloads. Perform this operation during off-peak hours.</p>
      * 
      * @param request ModifyNodePoolNodeConfigRequest
      * @return ModifyNodePoolNodeConfigResponse
@@ -6878,7 +6951,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a policy rule instance in a specified cluster. You can modify the governance action, such as alert or block, and the namespace scope of the policy instance.</p>
+     * <p>Updates a policy rule instance in a specified cluster to adjust the enforcement action (alert or block) and namespace scope of the policy instance.</p>
      * 
      * @param request ModifyPolicyInstanceRequest
      * @param headers map
@@ -6924,7 +6997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a policy rule instance in a specified cluster. You can modify the governance action, such as alert or block, and the namespace scope of the policy instance.</p>
+     * <p>Updates a policy rule instance in a specified cluster to adjust the enforcement action (alert or block) and namespace scope of the policy instance.</p>
      * 
      * @param request ModifyPolicyInstanceRequest
      * @return ModifyPolicyInstanceResponse
@@ -7041,10 +7114,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>暂停集群组件的升级任务。
-     * 请求说明：该接口为 POST 请求，请求体不可为空，至少需传入空 JSON 对象 <code>{}</code>，否则返回 400（Request body can\&quot;t be empty）。</p>
+     * <p>Pauses the upgrade task for a cluster component.
+     * Request description: This operation uses the POST method. The request body cannot be empty. You must pass at least an empty JSON object <code>{}</code>. Otherwise, a 400 error (Request body can\&quot;t be empty) is returned.</p>
      * <blockquote>
-     * <p>该接口已废弃，建议改用 PauseTask 暂停组件升级任务。</p>
+     * <p><strong>[Deprecated]</strong> This operation is deprecated. Use PauseTask to pause a component upgrade task.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -7078,10 +7151,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>暂停集群组件的升级任务。
-     * 请求说明：该接口为 POST 请求，请求体不可为空，至少需传入空 JSON 对象 <code>{}</code>，否则返回 400（Request body can\&quot;t be empty）。</p>
+     * <p>Pauses the upgrade task for a cluster component.
+     * Request description: This operation uses the POST method. The request body cannot be empty. You must pass at least an empty JSON object <code>{}</code>. Otherwise, a 400 error (Request body can\&quot;t be empty) is returned.</p>
      * <blockquote>
-     * <p>该接口已废弃，建议改用 PauseTask 暂停组件升级任务。</p>
+     * <p><strong>[Deprecated]</strong> This operation is deprecated. Use PauseTask to pause a component upgrade task.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -7294,6 +7367,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：调用账号需已存在服务关联角色 AliyunCSDefaultRole（信任服务 cs.aliyuncs.com），否则调用会返回 EntityNotExist.Role。可在容器服务 ACK 控制台的授权页面完成一键授权，或通过 RAM CreateRole 创建该角色，信任策略中 Principal.Service 设置为 cs.aliyuncs.com；角色创建后可能需要等待短暂时间生效。</p>
+     * 
      * <b>summary</b> : 
      * <p>Repairs a node pool in a cluster.</p>
      * 
@@ -7336,6 +7412,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：调用账号需已存在服务关联角色 AliyunCSDefaultRole（信任服务 cs.aliyuncs.com），否则调用会返回 EntityNotExist.Role。可在容器服务 ACK 控制台的授权页面完成一键授权，或通过 RAM CreateRole 创建该角色，信任策略中 Principal.Service 设置为 cs.aliyuncs.com；角色创建后可能需要等待短暂时间生效。</p>
+     * 
      * <b>summary</b> : 
      * <p>Repairs a node pool in a cluster.</p>
      * 
@@ -7514,7 +7593,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. The container intelligent O&amp;M platform automatically triggers checks before upgrade, migration, or installation operations. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to perform cluster checks. Regularly check and maintain clusters to prevent security risks.</p>
+     * <p>Initiates a cluster check. The Container Intelligence Service platform provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. Before upgrade, migration, or installation operations, the platform automatically triggers checks. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to run a cluster check. Regularly check and maintain your clusters to prevent security risks.</p>
      * 
      * @param request RunClusterCheckRequest
      * @param headers map
@@ -7556,7 +7635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade, cluster migration, component installation, component upgrade, and node pool checks. The container intelligent O&amp;M platform automatically triggers checks before upgrade, migration, or installation operations. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to perform cluster checks. Regularly check and maintain clusters to prevent security risks.</p>
+     * <p>Initiates a cluster check. The Container Intelligence Service platform provides comprehensive Kubernetes cluster check capabilities, including cluster upgrade checks, cluster migration checks, component installation checks, component upgrade checks, and node pool checks. Before upgrade, migration, or installation operations, the platform automatically triggers checks. You can perform change operations only after the checks pass. You can also manually call the RunClusterCheck operation to run a cluster check. Regularly check and maintain your clusters to prevent security risks.</p>
      * 
      * @param request RunClusterCheckRequest
      * @return RunClusterCheckResponse
@@ -8484,14 +8563,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Do not disable or delete the KMS key used for encryption at rest in the KMS console or by calling API operations while enabling or disabling the feature, or after the feature is enabled. Otherwise, the API server of the cluster becomes unavailable. As a result, objects such as Secrets and ServiceAccounts cannot be retrieved, which affects the normal operation of your applications. For more information, see <a href="https://help.aliyun.com/document_detail/177372.html">Use Alibaba Cloud KMS to encrypt Secrets at rest</a>.</p>
+     * <p>Do not use the KMS console or OpenAPI to disable or delete the KMS key used by this feature while enabling or disabling the encryption at rest feature, or after the feature is successfully enabled. Otherwise, the cluster API server becomes unavailable, which prevents you from retrieving objects such as Secrets and ServiceAccounts and affects the normal operation of your applications. For more information, see <a href="https://help.aliyun.com/document_detail/177372.html">Use Alibaba Cloud KMS to encrypt Secrets at rest</a>.</p>
      * <ul>
-     * <li>The user or role that calls this API operation must be granted the required cluster RBAC permissions, such as the O&amp;M engineer or administrator permissions. Otherwise, the &quot;ForbiddenUpdateKMSState&quot; error code is returned.</li>
-     * <li>After this API operation is successfully called, the cluster status changes to &quot;Updating&quot;. After the update is complete, the cluster status changes back to &quot;Running&quot;. You must wait at least 5 minutes after an update is complete before you can call this API operation for the same cluster again. Otherwise, the &quot;409&quot; status code is returned.</li>
+     * <li>The user or role that calls this API must be granted the required cluster RBAC permissions (O&amp;M engineer or administrator permissions). Otherwise, the &quot;ForbiddenUpdateKMSState&quot; error code is returned.</li>
+     * <li>After this API is successfully called, the cluster status changes to &quot;Updating&quot;. After the update is complete, the cluster status changes back to &quot;Running&quot;. After an update is complete for a cluster, you must wait at least 5 minutes before calling this API again. Otherwise, the &quot;409&quot; status code is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the encryption at rest configuration for Secrets in a specified cluster.</p>
+     * <p>Updates the Secret encryption at rest configuration for a specified cluster.</p>
      * 
      * @param request UpdateKMSEncryptionRequest
      * @param headers map
@@ -8529,14 +8608,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Do not disable or delete the KMS key used for encryption at rest in the KMS console or by calling API operations while enabling or disabling the feature, or after the feature is enabled. Otherwise, the API server of the cluster becomes unavailable. As a result, objects such as Secrets and ServiceAccounts cannot be retrieved, which affects the normal operation of your applications. For more information, see <a href="https://help.aliyun.com/document_detail/177372.html">Use Alibaba Cloud KMS to encrypt Secrets at rest</a>.</p>
+     * <p>Do not use the KMS console or OpenAPI to disable or delete the KMS key used by this feature while enabling or disabling the encryption at rest feature, or after the feature is successfully enabled. Otherwise, the cluster API server becomes unavailable, which prevents you from retrieving objects such as Secrets and ServiceAccounts and affects the normal operation of your applications. For more information, see <a href="https://help.aliyun.com/document_detail/177372.html">Use Alibaba Cloud KMS to encrypt Secrets at rest</a>.</p>
      * <ul>
-     * <li>The user or role that calls this API operation must be granted the required cluster RBAC permissions, such as the O&amp;M engineer or administrator permissions. Otherwise, the &quot;ForbiddenUpdateKMSState&quot; error code is returned.</li>
-     * <li>After this API operation is successfully called, the cluster status changes to &quot;Updating&quot;. After the update is complete, the cluster status changes back to &quot;Running&quot;. You must wait at least 5 minutes after an update is complete before you can call this API operation for the same cluster again. Otherwise, the &quot;409&quot; status code is returned.</li>
+     * <li>The user or role that calls this API must be granted the required cluster RBAC permissions (O&amp;M engineer or administrator permissions). Otherwise, the &quot;ForbiddenUpdateKMSState&quot; error code is returned.</li>
+     * <li>After this API is successfully called, the cluster status changes to &quot;Updating&quot;. After the update is complete, the cluster status changes back to &quot;Running&quot;. After an update is complete for a cluster, you must wait at least 5 minutes before calling this API again. Otherwise, the &quot;409&quot; status code is returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the encryption at rest configuration for Secrets in a specified cluster.</p>
+     * <p>Updates the Secret encryption at rest configuration for a specified cluster.</p>
      * 
      * @param request UpdateKMSEncryptionRequest
      * @return UpdateKMSEncryptionResponse
@@ -8752,7 +8831,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources declaratively to specify how an application should run or be configured.</p>
+     * <p>Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources in a declarative manner to specify how an application should run or be configured.</p>
      * 
      * @param request UpdateTemplateRequest
      * @param headers map
@@ -8802,7 +8881,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources declaratively to specify how an application should run or be configured.</p>
+     * <p>Updates the configuration of an orchestration template. An orchestration template defines and describes a set of Kubernetes cluster resources in a declarative manner to specify how an application should run or be configured.</p>
      * 
      * @param request UpdateTemplateRequest
      * @return UpdateTemplateResponse
@@ -8869,19 +8948,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you successfully call the UpgradeCluster operation, the API returns the task_id of the upgrade task. You can manage the task by calling the following task operations:</p>
+     * <p>After you successfully call the UpgradeCluster operation, the API returns the <code>task_id</code> of the upgrade task. You can manage the task by calling the following task operations:</p>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2667985.html">Call DescribeTaskInfo to query task details</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667986.html">Call PauseTask to pause a running task</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667987.html">Call ResumeTask to resume a paused task</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667988.html">Call CancelTask to cancel a running task</a><blockquote>
-     * <p>Notice: Starting from July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use <a href="https://help.aliyun.com/document_detail/2667922.html">UpgradeClusterNodepool</a> to upgrade worker nodes. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation</a>.</notice></p>
+     * <p>Notice: Starting July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use <a href="https://help.aliyun.com/document_detail/2667922.html">UpgradeClusterNodepool</a> to upgrade worker nodes. For more information, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation</a>.</notice></p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades an ACK cluster to mitigate potential security and stability risks associated with outdated versions and enable new features of the latest cluster version. You can call the UpgradeCluster operation to manually upgrade the cluster.</p>
+     * <p>Upgrades an ACK cluster to avoid potential security and stability risks of outdated versions and use new features of the latest version. You can call this operation to manually upgrade a cluster.</p>
      * 
      * @param request UpgradeClusterRequest
      * @param headers map
@@ -8931,19 +9010,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you successfully call the UpgradeCluster operation, the API returns the task_id of the upgrade task. You can manage the task by calling the following task operations:</p>
+     * <p>After you successfully call the UpgradeCluster operation, the API returns the <code>task_id</code> of the upgrade task. You can manage the task by calling the following task operations:</p>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2667985.html">Call DescribeTaskInfo to query task details</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667986.html">Call PauseTask to pause a running task</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667987.html">Call ResumeTask to resume a paused task</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667988.html">Call CancelTask to cancel a running task</a><blockquote>
-     * <p>Notice: Starting from July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use <a href="https://help.aliyun.com/document_detail/2667922.html">UpgradeClusterNodepool</a> to upgrade worker nodes. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation</a>.</notice></p>
+     * <p>Notice: Starting July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use <a href="https://help.aliyun.com/document_detail/2667922.html">UpgradeClusterNodepool</a> to upgrade worker nodes. For more information, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation</a>.</notice></p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades an ACK cluster to mitigate potential security and stability risks associated with outdated versions and enable new features of the latest cluster version. You can call the UpgradeCluster operation to manually upgrade the cluster.</p>
+     * <p>Upgrades an ACK cluster to avoid potential security and stability risks of outdated versions and use new features of the latest version. You can call this operation to manually upgrade a cluster.</p>
      * 
      * @param request UpgradeClusterRequest
      * @return UpgradeClusterResponse

@@ -44,7 +44,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
 
     public static class DescribeKubernetesVersionMetadataResponseBodyImages extends TeaModel {
         /**
-         * <p>The architecture of the image.</p>
+         * <p>The image architecture.</p>
          * 
          * <strong>example:</strong>
          * <p>x86_64</p>
@@ -53,12 +53,12 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public String architecture;
 
         /**
-         * <p>The category of the image. Valid values:</p>
+         * <p>The image category. Valid values:</p>
          * <ul>
-         * <li><code>system</code>: public image</li>
-         * <li><code>self</code>: custom image</li>
-         * <li><code>others</code>: shared image</li>
-         * <li><code>marketplace</code>: Alibaba Cloud Marketplace image</li>
+         * <li><code>system</code>: Public images.</li>
+         * <li><code>self</code>: Custom images.</li>
+         * <li><code>others</code>: Shared images.</li>
+         * <li><code>marketplace</code>: Alibaba Cloud Marketplace images.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -68,7 +68,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public String imageCategory;
 
         /**
-         * <p>The ID of the image.</p>
+         * <p>The image ID.</p>
          * 
          * <strong>example:</strong>
          * <p>aliyun_3_x64_20G_alibase_20241218.vhd</p>
@@ -77,7 +77,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The name of the image.</p>
+         * <p>The image name.</p>
          * 
          * <strong>example:</strong>
          * <p>Alibaba Cloud Linux 3.2104</p>
@@ -86,7 +86,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public String imageName;
 
         /**
-         * <p>The type of the operating system distribution. Use this field to specify the operating system for nodes. Valid values:</p>
+         * <p>The operating system distribution type. We recommend that you use this field to specify the node operating system. Valid values:</p>
          * <ul>
          * <li><code>CentOS</code></li>
          * <li><code>AliyunLinux</code></li>
@@ -106,7 +106,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public String imageType;
 
         /**
-         * <p>The type of the operating system. Examples:</p>
+         * <p>The operating system type. Valid values:</p>
          * <ul>
          * <li><code>Windows</code></li>
          * <li><code>Linux</code></li>
@@ -227,7 +227,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public java.util.Map<String, ?> capabilities;
 
         /**
-         * <p>Specifies whether the Kubernetes version is available for cluster creation.</p>
+         * <p>Indicates whether the Kubernetes version can be used to create clusters.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -245,7 +245,7 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public String expirationDate;
 
         /**
-         * <p>The expiration time of the extended support for the Kubernetes version. An empty value indicates that extended support is not provided for this version.</p>
+         * <p>The expiration time of the extended support for the Kubernetes version, in ISO 8601 UTC format, such as 2026-04-30T00:00:00Z. An empty value indicates that extended support is not provided for this version.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-04-30T00:00:00Z</p>
@@ -288,12 +288,12 @@ public class DescribeKubernetesVersionMetadataResponse extends TeaModel {
         public java.util.List<Runtime> runtimes;
 
         /**
-         * <p>The support policy required to obtain the patch version. The values are case-sensitive. Valid values:</p>
+         * <p>The support policy required to obtain this patch version. The value is case-sensitive. Valid values:</p>
          * <ul>
-         * <li>Standard: regular patch version</li>
-         * <li>Extended: patch version exclusive to the extended support period, which includes backported CVE and critical bug fixes, and is only available for clusters with extended support enabled
-         * This field always has a value. It shares the same name and value range as the support_policy of the cluster. You can directly compare the policy enabled for the cluster with the policy required for this version.</li>
+         * <li>Standard: Standard patch version.</li>
+         * <li>Extended: Patch version exclusive to the extended support period, which includes backported CVE and critical bug fixes. Only clusters with extended support enabled can be upgraded to this version.</li>
          * </ul>
+         * <p>This field always has a value. It shares the same name and value range as the support_policy of the cluster. You can directly compare the policy enabled for the cluster with the policy required for this version.</p>
          * 
          * <strong>example:</strong>
          * <p>Extended</p>

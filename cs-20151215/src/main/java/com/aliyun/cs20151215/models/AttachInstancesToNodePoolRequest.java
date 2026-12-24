@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class AttachInstancesToNodePoolRequest extends TeaModel {
     /**
-     * <p><strong>[Deprecated]</strong> Use <code>format_disk_option</code> instead. Valid values:</p>
+     * <p><strong>[Deprecated]</strong> Use format_disk_option instead. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: equivalent to setting <code>format_disk_option</code> to <code>DataDisk</code>.</li>
-     * <li><code>false</code>: equivalent to setting <code>format_disk_option</code> to <code>SystemDisk</code>.</li>
+     * <li><code>true</code>: equivalent to setting format_disk_option to <code>DataDisk</code>.</li>
+     * <li><code>false</code>: equivalent to setting format_disk_option to <code>SystemDisk</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class AttachInstancesToNodePoolRequest extends TeaModel {
     public Boolean formatDisk;
 
     /**
-     * <p>The disk formatting method. This parameter is mutually exclusive with <code>format_disk</code> set to <code>true</code>. Valid values:</p>
+     * <p>The disk formatting method. This parameter is mutually exclusive with format_disk when format_disk is set to <code>true</code>. Valid values:</p>
      * <ul>
      * <li><code>SystemDisk</code>: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.</li>
      * <li><code>DataDisk</code>: If a data cloud disk or local disk is mounted, the last disk is formatted and mounted to store container runtime data.</li>
@@ -29,7 +29,7 @@ public class AttachInstancesToNodePoolRequest extends TeaModel {
      * <p>Warning: The <code>DataDisk</code> option is retained only for historical compatibility and is strongly discouraged.
      * This option uses the last disk in lexicographical order of device names under <code>/dev</code> (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.</p>
      * </blockquote>
-     * <p>Disks with recognizable file systems during import skip the formatting step and are mounted directly.</p>
+     * <p>Disks with recognizable file systems during import skip the formatting step and are directly mounted.</p>
      * 
      * <strong>example:</strong>
      * <p>NodePoolDiskConfig</p>
@@ -46,10 +46,8 @@ public class AttachInstancesToNodePoolRequest extends TeaModel {
     /**
      * <p>Specifies whether to retain the original instance name. Valid values:</p>
      * <ul>
-     * <li><p><code>true</code>: Retains the instance name.</p>
-     * </li>
-     * <li><p><code>false</code>: Does not retain the instance name.</p>
-     * </li>
+     * <li><code>true</code>: Retains the instance name.</li>
+     * <li><code>false</code>: Does not retain the instance name.</li>
      * </ul>
      * <p>Default value: <code>true</code>.</p>
      * 
@@ -63,7 +61,7 @@ public class AttachInstancesToNodePoolRequest extends TeaModel {
      * <p>The SSH logon password for the instances to be added.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>ExampleOnly123!</p>
      */
     @NameInMap("password")
     public String password;

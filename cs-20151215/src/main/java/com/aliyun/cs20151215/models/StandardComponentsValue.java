@@ -26,7 +26,7 @@ public class StandardComponentsValue extends TeaModel {
      * <p>The description of the component features.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>Sample component feature description</p>
      */
     @NameInMap("description")
     public String description;
@@ -34,9 +34,9 @@ public class StandardComponentsValue extends TeaModel {
     /**
      * <p>Specifies whether the component is required for the cluster. Valid values:</p>
      * <ul>
-     * <li><p>true: The component is required and must be installed when the cluster is created.</p>
+     * <li><p><code>true</code>: The component is required and must be installed when the cluster is created.</p>
      * </li>
-     * <li><p>false: The component is not required. You can install it in the Components module after the cluster is created.</p>
+     * <li><p><code>false</code>: The component is optional. After the cluster is created, you can install it by using the component management feature.</p>
      * </li>
      * </ul>
      * 
@@ -47,10 +47,10 @@ public class StandardComponentsValue extends TeaModel {
     public String required;
 
     /**
-     * <p>Specifies whether to disable the default installation of the component. When a cluster is created, components required for the cluster are installed. In addition, some components related to logs or routing, such as Ingress, are installed by default. If you do not want to install these components by default, you can set this parameter to disable the default installation. Valid values:</p>
+     * <p>Specifies whether to disable default installation. When a cluster is created, in addition to the required components, some log- or routing-related components such as Ingress are installed by default. If you do not want to install them by default, you can set this parameter to disable default installation. Valid values:</p>
      * <ul>
-     * <li>true: disables the default installation.</li>
-     * <li>false: enables the default installation.</li>
+     * <li><code>true</code>: Default installation is disabled.</li>
+     * <li><code>false</code>: Default installation is enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>

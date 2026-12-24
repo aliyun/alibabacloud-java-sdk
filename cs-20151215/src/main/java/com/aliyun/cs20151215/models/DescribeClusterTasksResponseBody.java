@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class DescribeClusterTasksResponseBody extends TeaModel {
     /**
      * <p>The pagination token.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0123456789ab4cde8f0123456789abcd</p>
      */
     @NameInMap("next_token")
     public String nextToken;
@@ -26,7 +29,7 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The array of tasks.</p>
+     * <p>The task array.</p>
      */
     @NameInMap("tasks")
     public java.util.List<DescribeClusterTasksResponseBodyTasks> tasks;
@@ -79,7 +82,7 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The number of items per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -180,13 +183,13 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
         public String created;
 
         /**
-         * <p>The node fault message.</p>
+         * <p>The task fault message.</p>
          */
         @NameInMap("error")
         public DescribeClusterTasksResponseBodyTasksError error;
 
         /**
-         * <p>The task status.</p>
+         * <p>The task state.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>

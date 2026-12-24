@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyNodePoolNodeConfigRequest extends TeaModel {
     /**
-     * <p>The containerd runtime configurations.</p>
+     * <p>The containerd runtime configuration.</p>
      */
     @NameInMap("containerd_config")
     public ContainerdConfig containerdConfig;
@@ -81,7 +81,7 @@ public class ModifyNodePoolNodeConfigRequest extends TeaModel {
 
     public static class ModifyNodePoolNodeConfigRequestOsConfig extends TeaModel {
         /**
-         * <p>The hugepage configurations.</p>
+         * <p>The hugepage configuration.</p>
          */
         @NameInMap("hugepage")
         public Hugepage hugepage;
@@ -126,7 +126,7 @@ public class ModifyNodePoolNodeConfigRequest extends TeaModel {
         public Long maxFailedNodes;
 
         /**
-         * <p>Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.</p>
+         * <p>Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.</p>
          * <p>Valid values: 1 to 10.</p>
          * <p>Default value: 10.</p>
          * 

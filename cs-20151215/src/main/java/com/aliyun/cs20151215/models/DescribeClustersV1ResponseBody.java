@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeClustersV1ResponseBody extends TeaModel {
     /**
-     * <p>The list of cluster information.</p>
+     * <p>The list of cluster details.</p>
      */
     @NameInMap("clusters")
     public java.util.List<DescribeClustersV1ResponseBodyClusters> clusters;
@@ -39,7 +39,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
 
     public static class DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade extends TeaModel {
         /**
-         * <p>The cluster auto-upgrade channel. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</p>
+         * <p>The cluster auto upgrade channel. For more information, see <a href="https://help.aliyun.com/document_detail/2712866.html">Upgrade channels</a>.</p>
          * <p>Valid values:</p>
          * <ul>
          * <li>patch: The latest patch version.</li>
@@ -54,7 +54,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String channel;
 
         /**
-         * <p>Indicates whether cluster auto-upgrade is enabled.</p>
+         * <p>Indicates whether cluster auto upgrade is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -87,7 +87,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
 
     public static class DescribeClustersV1ResponseBodyClustersOperationPolicy extends TeaModel {
         /**
-         * <p>The cluster auto-upgrade.</p>
+         * <p>The cluster auto upgrade.</p>
          */
         @NameInMap("cluster_auto_upgrade")
         public DescribeClustersV1ResponseBodyClustersOperationPolicyClusterAutoUpgrade clusterAutoUpgrade;
@@ -118,7 +118,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String clusterDomain;
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c3fb96524f9274b4495df0f12a6b5****</p>
@@ -127,7 +127,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The cluster specifications.</p>
+         * <p>The specification of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>ack.standard</p>
@@ -145,7 +145,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String clusterType;
 
         /**
-         * <p>The Pod network CIDR block for Flannel network configuration.</p>
+         * <p>The CIDR block for pods in the Flannel network configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>172.20.xx.xx/16</p>
@@ -154,7 +154,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String containerCidr;
 
         /**
-         * <p>The cluster creation time.</p>
+         * <p>The time when the cluster was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-07T09:57:26+08:00</p>
@@ -172,10 +172,10 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String currentVersion;
 
         /**
-         * <p>Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API operations. Valid values:</p>
+         * <p>Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Deletion protection is enabled. The cluster cannot be deleted through the console or API operations.</li>
-         * <li><code>false</code>: Deletion protection is disabled. The cluster can be deleted through the console or API operations.</li>
+         * <li><code>true</code>: Deletion protection is enabled. The cluster cannot be deleted through the console or API.</li>
+         * <li><code>false</code>: Deletion protection is disabled. The cluster can be deleted through the console or API.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public Boolean deletionProtection;
 
         /**
-         * <p>The Docker version of the cluster.</p>
+         * <p>The Docker version used by the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>19.03.5</p>
@@ -195,7 +195,8 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String dockerVersion;
 
         /**
-         * <p>The Ingress Server Load Balancer (SLB) instance in the cluster. Default instance type: guaranteed-performance (slb.s1.small).</p>
+         * <p>The ID of the Server Load Balancer (SLB) instance used for the Ingress in the cluster.</p>
+         * <p>Default instance type: guaranteed-performance (slb.s1.small).</p>
          * 
          * <strong>example:</strong>
          * <p>lb-2vcrbmlevo6kjpgch****</p>
@@ -205,7 +206,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String externalLoadbalancerId;
 
         /**
-         * <p>The cluster version. For the Kubernetes versions supported by ACK, see <a href="https://help.aliyun.com/document_detail/185269.html">Kubernetes version overview</a>.</p>
+         * <p>The cluster version. For the Kubernetes versions supported by ACK, see <a href="https://help.aliyun.com/document_detail/185269.html">Overview of Kubernetes versions</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>1.32.1-aliyun.1</p>
@@ -214,10 +215,10 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String initVersion;
 
         /**
-         * <p>The IP protocol stack of the cluster. Valid values:</p>
+         * <p>The IP stack of the cluster. Valid values:</p>
          * <ul>
-         * <li><code>ipv4</code>: Creates a cluster that supports only the IPv4 protocol stack.</li>
-         * <li><code>dual</code>: Creates a cluster that supports the dual-stack IPv4/IPv6 protocol stack.</li>
+         * <li>ipv4: Creates a cluster that supports only the IPv4 stack.</li>
+         * <li>dual: Creates a cluster that supports both IPv4 and IPv6 stacks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,13 +228,13 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String ipStack;
 
         /**
-         * <p>The cluster maintenance window. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.</p>
+         * <p>The maintenance window of the cluster. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.</p>
          */
         @NameInMap("maintenance_window")
         public MaintenanceWindow maintenanceWindow;
 
         /**
-         * <p>The access addresses of the cluster API server, including the internal network access address and the public network access address.</p>
+         * <p>The access endpoints of the cluster API server, including the internal network access address and the public network access address.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;api_server_endpoint&quot;:&quot;&quot;,&quot;intranet_api_server_endpoint&quot;:&quot;<a href="https://192.168.xx.xx:6443%5C%22%7D">https://192.168.xx.xx:6443\&quot;}</a></p>
@@ -242,7 +243,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String masterUrl;
 
         /**
-         * <p>The metadata information of the cluster.</p>
+         * <p>The metadata of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Addons&quot;:[{&quot;config&quot;:***}}</p>
@@ -251,7 +252,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String metaData;
 
         /**
-         * <p>The cluster name. Fuzzy match is supported.</p>
+         * <p>The cluster name. You can use this parameter to perform a fuzzy search.</p>
          * 
          * <strong>example:</strong>
          * <p>cluster-demo</p>
@@ -285,13 +286,13 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String nextVersion;
 
         /**
-         * <p>The automated O&amp;M policy of the cluster.</p>
+         * <p>The cluster auto O&amp;M policy.</p>
          */
         @NameInMap("operation_policy")
         public DescribeClustersV1ResponseBodyClustersOperationPolicy operationPolicy;
 
         /**
-         * <p>The Private Zone configuration of the cluster. Valid values:</p>
+         * <p>Indicates whether Private Zone is enabled for the cluster. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Private Zone is enabled.</li>
          * <li><code>false</code>: Private Zone is disabled.</li>
@@ -305,7 +306,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public Boolean privateZone;
 
         /**
-         * <p>The cluster subtype.</p>
+         * <p>The subtype of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>Default</p>
@@ -316,7 +317,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         /**
          * <p>The kube-proxy mode. Valid values:</p>
          * <ul>
-         * <li><code>iptables</code>: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. However, the performance is average and heavily affected by the scale. This mode is suitable for clusters with a small number of services.</li>
+         * <li><code>iptables</code>: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. This mode provides average performance and is significantly affected by the scale of services. It is suitable for clusters with a small number of services.</li>
          * <li><code>ipvs</code>: The high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of services and scenarios that require high-performance load balancing.</li>
          * </ul>
          * 
@@ -354,7 +355,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The service network CIDR block.</p>
+         * <p>The CIDR block for services.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -364,7 +365,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String serviceCidr;
 
         /**
-         * <p>The current number of nodes in the cluster, including master nodes and worker nodes.</p>
+         * <p>The current number of nodes in the cluster, including the master node and worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -373,7 +374,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public Long size;
 
         /**
-         * <p>The running status of the cluster. Valid values:</p>
+         * <p>The running state of the cluster. Valid values:</p>
          * <ul>
          * <li><code>initial</code>: The cluster is being created.</li>
          * <li><code>failed</code>: The cluster failed to be created.</li>
@@ -388,7 +389,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
          * <li><code>deleting</code>: The cluster is being deleted.</li>
          * <li><code>deleted</code>: The cluster is deleted.</li>
          * <li><code>delete_failed</code>: The cluster failed to be deleted.</li>
-         * <li><code>waiting</code>: The cluster is waiting to be connected.</li>
+         * <li><code>waiting</code>: Waiting for the accessed state.</li>
          * <li><code>disconnected</code>: The cluster is disconnected.</li>
          * </ul>
          * 
@@ -399,7 +400,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p><strong>[Deprecated]</strong> Use container_cidr to obtain the Pod network CIDR block.</p>
+         * <p><strong>[Deprecated]</strong> Use container_cidr to obtain the pod CIDR block.</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -458,7 +459,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public java.util.List<String> vswitchIds;
 
         /**
-         * <p>The name of the worker RAM role, which is used to authorize ECS instances as worker nodes of the cluster.</p>
+         * <p>The name of the Resource Access Management (RAM) role for worker nodes, which is used for the authorization of an ECS instance to serve as a worker node in the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>KubernetesWorkerRole-ec87d15b-edca-4302-933f-c8a16bf0****</p>
@@ -799,7 +800,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -808,7 +809,7 @@ public class DescribeClustersV1ResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total count.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

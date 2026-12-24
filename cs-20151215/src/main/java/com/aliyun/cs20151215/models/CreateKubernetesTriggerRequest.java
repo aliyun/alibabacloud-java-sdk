@@ -6,9 +6,7 @@ import com.aliyun.tea.*;
 public class CreateKubernetesTriggerRequest extends TeaModel {
     /**
      * <p>The action of the trigger. Valid values:</p>
-     * <ul>
-     * <li><code>redeploy</code>: Redeploys the resources defined in <code>project_id</code>.</li>
-     * </ul>
+     * <p><code>redeploy</code>: Redeploys the resources defined in <code>project_id</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +26,7 @@ public class CreateKubernetesTriggerRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The project name of the trigger. It consists of the namespace and the name of the application, in the format of <code>${namespace}/${name}</code>. Example: <code>default/test-app</code>.</p>
+     * <p>The name of the trigger project. It consists of the namespace and the name of the application in the <code>${namespace}/${name}</code> format. Example: <code>default/test-app</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,10 +38,12 @@ public class CreateKubernetesTriggerRequest extends TeaModel {
     /**
      * <p>The type of the trigger. Valid values:</p>
      * <ul>
-     * <li><code>deployment</code>: The trigger for stateless applications.</li>
-     * <li><code>application</code>: The trigger for applications in Hybrid Cloud Application Center.
-     * Default value: <code>deployment</code>.</li>
+     * <li><p><code>deployment</code>: the trigger for stateless applications. </p>
+     * </li>
+     * <li><p><code>application</code>: the trigger for Hybrid Cloud Application Center applications.</p>
+     * </li>
      * </ul>
+     * <p>Default value: <code>deployment</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>deployment</p>

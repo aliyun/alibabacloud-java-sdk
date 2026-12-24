@@ -7,12 +7,12 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>The CPU management policy for the node. The following two policies are supported when the cluster version is 1.12.6 or later:</p>
      * <ul>
-     * <li><code>static</code>: Allows you to enhance CPU affinity and exclusivity for pods with specific resource characteristics on the node.</li>
+     * <li><code>static</code>: Allows enhanced CPU affinity and exclusivity for pods with specific resource characteristics on the node.</li>
      * <li><code>none</code>: Enables the existing default CPU affinity scheme.</li>
      * </ul>
      * <p>Default value: <code>none</code>.</p>
      * <blockquote>
-     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
+     * <p>This parameter is not supported if nodepool_id is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -22,10 +22,10 @@ public class AttachInstancesRequest extends TeaModel {
     public String cpuPolicy;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use <code>format_disk_option</code> instead.</p>
+     * <p><strong>[Deprecated]</strong> Use format_disk_option instead.</p>
      * <ul>
-     * <li><code>true</code>: Equivalent to setting <code>format_disk_option</code> to <code>DataDisk</code>.</li>
-     * <li><code>false</code>: Equivalent to setting <code>format_disk_option</code> to <code>SystemDisk</code>.</li>
+     * <li><code>true</code>: Equivalent to setting format_disk_option to <code>DataDisk</code>.</li>
+     * <li><code>false</code>: Equivalent to setting format_disk_option to <code>SystemDisk</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,15 +36,15 @@ public class AttachInstancesRequest extends TeaModel {
     public Boolean formatDisk;
 
     /**
-     * <p>The disk formatting method. This parameter is mutually exclusive with <code>format_disk</code> set to <code>true</code>. Valid values:</p>
+     * <p>The disk formatting method. This parameter is mutually exclusive with format_disk set to <code>true</code>. Valid values:</p>
      * <ul>
      * <li><code>SystemDisk</code>: No additional initialization is performed. Container runtime data is stored on the system cloud disk or any disk that is already mounted to the relevant directory during import.</li>
      * <li><code>DataDisk</code>: If a data cloud disk or local disk is mounted, the last disk is formatted and mounted to store container runtime data.</li>
-     * <li><code>NodePoolDiskConfig</code>: Initializes data cloud disks based on the configuration of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the <code>disk_name</code> field of the node pool and the <code>DiskName</code> field of the block storage. Local disks are matched sequentially based on the PCI address order. Node pool configurations that do not match any disk are ignored. You must specify <code>nodepool_id</code> when you use this option.</li>
+     * <li><code>NodePoolDiskConfig</code>: Initializes data cloud disks based on the configuration of the imported node pool. Cloud disks and elastic ephemeral disks are matched based on the disk_name field of the node pool and the DiskName field of the block storage. Local disks are matched sequentially by PCI address. Node pool configurations that do not match any disk are ignored. You must specify nodepool_id when using this option.</li>
      * </ul>
      * <blockquote>
-     * <p>Warning: The <code>DataDisk</code> option is retained only for historical compatibility and is strongly discouraged.
-     * This option uses the last disk in lexicographical order of device names under <code>/dev</code> (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.</p>
+     * <p>Warning: The <code>DataDisk</code> option is retained only for backward compatibility and is strongly discouraged.
+     * This option uses the last disk in lexicographical order of device names under /dev (NVMe is preferred). Note that nvme9 takes precedence over nvme10. Operating systems with newer kernels such as Alinux 4 cannot guarantee a stable device order.</p>
      * </blockquote>
      * <p>Disks with recognizable file systems during import skip the formatting step and are directly mounted.</p>
      * 
@@ -63,7 +63,7 @@ public class AttachInstancesRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
+     * <p>This parameter is not supported if nodepool_id is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -115,9 +115,9 @@ public class AttachInstancesRequest extends TeaModel {
     public Boolean keepInstanceName;
 
     /**
-     * <p>The name of the key pair for the instances to be added. You can specify either the key_pair or password parameter, or leave both empty.</p>
+     * <p>The name of the key pair used to log on to the instances to be added. You can specify either key_pair or password, or leave both empty.</p>
      * <blockquote>
-     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
+     * <p>This parameter is not supported if nodepool_id is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -136,7 +136,7 @@ public class AttachInstancesRequest extends TeaModel {
     public String nodepoolId;
 
     /**
-     * <p>The SSH logon password for the instances to be added. You can specify either the key_pair or password parameter, or leave both empty.</p>
+     * <p>The SSH logon password for the instances to be added. You can specify either key_pair or password, or leave both empty.</p>
      * <p>The password must meet the following requirements:</p>
      * <ul>
      * <li>The password is 8 to 30 characters in length.</li>
@@ -160,32 +160,32 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>The container runtime.</p>
      * <blockquote>
-     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
+     * <p>This parameter is not supported if nodepool_id is specified.</p>
      * </blockquote>
-     * <p>name: The name of the container runtime. ACK supports the following three container runtimes:</p>
+     * <p>name: the name of the container runtime. ACK supports the following three container runtimes:</p>
      * <ul>
      * <li>containerd: Recommended. Supported by all cluster versions.</li>
      * <li>Sandboxed-Container.runv: Sandboxed containers that provide higher isolation. Supported by clusters runtime version 1.24 and earlier.</li>
      * <li>docker: Supported by clusters runtime version 1.22 and earlier.</li>
      * </ul>
      * <p>Default value: containerd.</p>
-     * <p>version: The version of the container runtime. The default value is the latest version.</p>
+     * <p>version: the version of the container runtime. The default value is the latest version.</p>
      * <p>For more information about the changes to the sandboxed container runtime, see <a href="https://help.aliyun.com/document_detail/160312.html">Sandboxed container runtime release notes</a>.</p>
      */
     @NameInMap("runtime")
     public Runtime runtime;
 
     /**
-     * <p>The node labels. Label definition rules:</p>
+     * <p>The node labels. Rules for defining labels:</p>
      * <ul>
      * <li>A label is a case-sensitive key-value pair. You can configure up to 20 labels.</li>
      * <li>Label keys must be unique and can be up to 64 characters in length.</li>
      * <li>Label values can be empty and can be up to 128 characters in length.</li>
-     * <li>Label keys and values cannot start with <code>aliyun</code>, <code>acs:</code>, <code>https://</code>, or <code>http://</code>.</li>
+     * <li>Label keys and values cannot start with aliyun, acs:, https://, or http://.</li>
      * </ul>
      * <p>For more information, see <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#syntax-and-character-set">Labels and Selectors</a>.</p>
      * <blockquote>
-     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
+     * <p>This parameter is not supported if nodepool_id is specified.</p>
      * </blockquote>
      */
     @NameInMap("tags")
@@ -194,7 +194,7 @@ public class AttachInstancesRequest extends TeaModel {
     /**
      * <p>The custom data for the node. For more information, see <a href="https://help.aliyun.com/document_detail/49121.html">Generate instance user data</a>.</p>
      * <blockquote>
-     * <p>This parameter is not supported if <code>nodepool_id</code> is specified.</p>
+     * <p>This parameter is not supported if nodepool_id is specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

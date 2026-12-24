@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeAddonsRequest extends TeaModel {
     /**
-     * <p>The cluster profile. Valid values:</p>
+     * <p>The cluster type. Valid values:</p>
      * <ul>
-     * <li>Default: managed cluster.</li>
-     * <li>Serverless: Serverless cluster.</li>
-     * <li>Edge: edge cluster.</li>
+     * <li><code>Default</code>: managed cluster.</li>
+     * <li><code>Serverless</code>: Serverless cluster.</li>
+     * <li><code>Edge</code>: edge cluster.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,11 +19,11 @@ public class DescribeAddonsRequest extends TeaModel {
     public String clusterProfile;
 
     /**
-     * <p>The cluster specifications. You can specify this parameter when you set cluster_type to ManagedKubernetes and configure profile. Valid values:</p>
+     * <p>If you set <code>cluster_type</code> to <code>ManagedKubernetes</code> and configure <code>profile</code>, you can further specify the cluster specifications.</p>
      * <ul>
-     * <li><p>ack.pro.small: ACK Pro.</p>
+     * <li><p><code>ack.pro.small</code>: ACK Pro.</p>
      * </li>
-     * <li><p>ack.standard: ACK Basic. This is the default value if this parameter is left empty.</p>
+     * <li><p><code>ack.standard</code>: ACK Basic. This is the default value if the parameter is left empty.</p>
      * </li>
      * </ul>
      * 
@@ -35,11 +35,11 @@ public class DescribeAddonsRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>Kubernetes: ACK dedicated cluster.</p>
+     * <li><p><code>Kubernetes</code>: ACK dedicated cluster.</p>
      * </li>
-     * <li><p>ManagedKubernetes: ACK ACK clusters, including ACK ACK clusters (ACK Pro and ACK Basic), ACK Serverless clusters (Pro and Basic), ACK Edge clusters (Pro and Basic), and ACK Lingjun clusters (Pro).</p>
+     * <li><p><code>ManagedKubernetes</code>: ACK managed clusters, including ACK managed clusters (ACK Pro and ACK Basic), ACK Serverless clusters (Pro and Basic editions), ACK Edge clusters (Pro and Basic editions), and ACK Lingjun clusters (Pro edition).</p>
      * </li>
-     * <li><p>ExternalKubernetes: registered cluster.</p>
+     * <li><p><code>ExternalKubernetes</code>: registered cluster.</p>
      * </li>
      * </ul>
      * 
