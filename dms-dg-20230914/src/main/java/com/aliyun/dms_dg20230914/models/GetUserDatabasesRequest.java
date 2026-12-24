@@ -4,30 +4,84 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class GetUserDatabasesRequest extends TeaModel {
+    /**
+     * <p>The database type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>MYSQL</p>
+     */
     @NameInMap("DbType")
     public String dbType;
 
+    /**
+     * <p>The gateway ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-nmz841r7b681****</p>
+     */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The address used to access the database through the gateway host.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127.0.XX.XX</p>
+     */
     @NameInMap("Host")
     public String host;
 
+    /**
+     * <p>The database instance ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>db-22h1qa9d452f****</p>
+     */
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <p>The page number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public String pageNumber;
 
+    /**
+     * <p>The number of entries per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("PageSize")
     public String pageSize;
 
+    /**
+     * <p>The port used to access the database through the gateway host.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3306</p>
+     */
     @NameInMap("Port")
     public Integer port;
 
+    /**
+     * <p>The region ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The search keyword.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gateway</p>
+     */
     @NameInMap("SearchKey")
     public String searchKey;
 

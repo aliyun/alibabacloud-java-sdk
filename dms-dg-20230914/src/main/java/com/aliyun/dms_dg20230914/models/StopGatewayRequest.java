@@ -5,11 +5,21 @@ import com.aliyun.tea.*;
 
 public class StopGatewayRequest extends TeaModel {
     /**
+     * <p>The ID of the gateway.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-nmz841r7b681****</p>
      */
     @NameInMap("GatewayId")
     public String gatewayId;
 
+    /**
+     * <p>The ID of the gateway node instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-node-hvsGB7qVCaaW****-v-0</p>
+     */
     @NameInMap("GatewayInstanceId")
     public String gatewayInstanceId;
 

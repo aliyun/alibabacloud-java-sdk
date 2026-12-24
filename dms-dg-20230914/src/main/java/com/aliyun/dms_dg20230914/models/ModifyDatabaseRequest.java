@@ -4,35 +4,77 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class ModifyDatabaseRequest extends TeaModel {
+    /**
+     * <p>The database description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("DbDescription")
     public String dbDescription;
 
+    /**
+     * <p>The name of the database.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("DbName")
     public String dbName;
 
+    /**
+     * <p>The password used to access the database.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>817130****</p>
+     */
     @NameInMap("DbPassword")
     public String dbPassword;
 
+    /**
+     * <p>The database type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>MYSQL</p>
+     */
     @NameInMap("DbType")
     public String dbType;
 
+    /**
+     * <p>The username used to access the database.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("DbUserName")
     public String dbUserName;
 
     /**
+     * <p>The address used to access the database through the host where the gateway resides.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127.0.XX.XX</p>
      */
     @NameInMap("Host")
     public String host;
 
     /**
+     * <p>The database instance ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-db-n2a285spnpy3****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
+     * <p>The port used to access the database through the host where the gateway resides.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3306</p>
      */
     @NameInMap("Port")
     public Integer port;

@@ -4,15 +4,39 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class GetUserGatewaysRequest extends TeaModel {
+    /**
+     * <p>The page number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("PageNumber")
     public Integer pageNumber;
 
+    /**
+     * <p>The number of entries per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The region where the gateway is located.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The search keyword.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>gateway</p>
+     */
     @NameInMap("SearchKey")
     public String searchKey;
 

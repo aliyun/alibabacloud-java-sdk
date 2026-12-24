@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateGatewayVerifyCodeRequest extends TeaModel {
     /**
+     * <p>The gateway ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-8e0j08630s08****</p>
      */
     @NameInMap("GatewayId")
     public String gatewayId;

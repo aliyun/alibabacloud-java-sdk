@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteDatabaseRequest extends TeaModel {
     /**
+     * <p>The database instance ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>db-22h1qa9d452f****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;

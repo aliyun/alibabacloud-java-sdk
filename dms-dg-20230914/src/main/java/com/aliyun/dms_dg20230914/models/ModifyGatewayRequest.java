@@ -4,17 +4,31 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class ModifyGatewayRequest extends TeaModel {
+    /**
+     * <p>The gateway description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DG_Test</p>
+     */
     @NameInMap("GatewayDesc")
     public String gatewayDesc;
 
     /**
+     * <p>The gateway ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-nmz841r7b681****</p>
      */
     @NameInMap("GatewayId")
     public String gatewayId;
 
     /**
+     * <p>The gateway name.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
      */
     @NameInMap("GatewayName")
     public String gatewayName;

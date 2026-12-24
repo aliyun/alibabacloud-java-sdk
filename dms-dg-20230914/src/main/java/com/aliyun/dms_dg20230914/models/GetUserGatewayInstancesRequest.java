@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class GetUserGatewayInstancesRequest extends TeaModel {
     /**
+     * <p>The gateway ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-nmz841r7b681****</p>
      */
     @NameInMap("GatewayId")
     public String gatewayId;

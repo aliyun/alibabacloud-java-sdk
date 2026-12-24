@@ -8,7 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
-        this._endpointRule = "";
+        this._productId = "dms-dg";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
+        this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("dms-dg", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -27,6 +30,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.</p>
+     * 
      * @param request AddDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return AddDatabaseResponse
@@ -92,6 +98,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Connects databases from other cloud providers or on-premises environments to Alibaba Cloud.</p>
+     * 
      * @param request AddDatabaseRequest
      * @return AddDatabaseResponse
      */
@@ -101,6 +110,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Adds multiple databases to a database gateway.</p>
+     * 
      * @param request AddDatabaseListRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return AddDatabaseListResponse
@@ -134,6 +146,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Adds multiple databases to a database gateway.</p>
+     * 
      * @param request AddDatabaseListRequest
      * @return AddDatabaseListResponse
      */
@@ -143,7 +158,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @param request CheckDGEnabledRequest
+     * <b>summary</b> : 
+     * <p>Checks whether the current user has activated Database Gateway.</p>
+     * 
      * @param runtime runtime options for this request RuntimeOptions
      * @return CheckDGEnabledResponse
      */
@@ -164,6 +181,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Checks whether the current user has activated Database Gateway.</p>
      * @return CheckDGEnabledResponse
      */
     public CheckDGEnabledResponse checkDGEnabled() throws Exception {
@@ -172,6 +191,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Tests database connectivity.</p>
+     * 
      * @param request ConnectDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ConnectDatabaseResponse
@@ -225,6 +247,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Tests database connectivity.</p>
+     * 
      * @param request ConnectDatabaseRequest
      * @return ConnectDatabaseResponse
      */
@@ -234,8 +259,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 创建网关
-     *
+     * <b>summary</b> : 
+     * <p>Creates a database gateway.</p>
+     * 
      * @param request CreateGatewayRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateGatewayResponse
@@ -273,8 +299,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 创建网关
-     *
+     * <b>summary</b> : 
+     * <p>Creates a database gateway.</p>
+     * 
      * @param request CreateGatewayRequest
      * @return CreateGatewayResponse
      */
@@ -284,8 +311,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 创建网关的随机验证码
-     *
+     * <b>summary</b> : 
+     * <p>Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.</p>
+     * 
      * @param request CreateGatewayVerifyCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateGatewayVerifyCodeResponse
@@ -315,8 +343,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 创建网关的随机验证码
-     *
+     * <b>summary</b> : 
+     * <p>Generates the verification code required for on-premises gateway installation. This verification code corresponds to the gateway created in the cloud.</p>
+     * 
      * @param request CreateGatewayVerifyCodeRequest
      * @return CreateGatewayVerifyCodeResponse
      */
@@ -326,6 +355,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a database added to a Database Gateway.</p>
+     * 
      * @param request DeleteDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteDatabaseResponse
@@ -355,6 +387,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a database added to a Database Gateway.</p>
+     * 
      * @param request DeleteDatabaseRequest
      * @return DeleteDatabaseResponse
      */
@@ -364,8 +399,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 删除网关
-     *
+     * <b>summary</b> : 
+     * <p>Deletes a specified gateway.</p>
+     * 
      * @param request DeleteGatewayRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteGatewayResponse
@@ -395,8 +431,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 删除网关
-     *
+     * <b>summary</b> : 
+     * <p>Deletes a specified gateway.</p>
+     * 
      * @param request DeleteGatewayRequest
      * @return DeleteGatewayResponse
      */
@@ -406,6 +443,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified database gateway node.</p>
+     * 
      * @param request DeleteGatewayInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DeleteGatewayInstanceResponse
@@ -443,6 +483,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified database gateway node.</p>
+     * 
      * @param request DeleteGatewayInstanceRequest
      * @return DeleteGatewayInstanceResponse
      */
@@ -452,6 +495,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the regions where Database Gateway can be created.</p>
+     * 
      * @param request DescribeRegionsRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeRegionsResponse
@@ -481,6 +527,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the regions where Database Gateway can be created.</p>
+     * 
      * @param request DescribeRegionsRequest
      * @return DescribeRegionsResponse
      */
@@ -490,6 +539,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.</p>
+     * 
      * @param request DownloadGatewayProgramRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DownloadGatewayProgramResponse
@@ -523,6 +575,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the download URL of the gateway program. Any Alibaba Cloud user can download the program without authentication.</p>
+     * 
      * @param request DownloadGatewayProgramRequest
      * @return DownloadGatewayProgramResponse
      */
@@ -532,8 +587,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 根据GatewayId查找网关详情
-     *
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.</p>
+     * 
      * @param request FindUserGatewayByIdRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return FindUserGatewayByIdResponse
@@ -563,8 +619,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 根据GatewayId查找网关详情
-     *
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a gateway, including the creator of the gateway and the number of running gateway nodes.</p>
+     * 
      * @param request FindUserGatewayByIdRequest
      * @return FindUserGatewayByIdResponse
      */
@@ -574,6 +631,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the list of databases added to a specified gateway.</p>
+     * 
      * @param request GetUserDatabasesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetUserDatabasesResponse
@@ -635,6 +695,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the list of databases added to a specified gateway.</p>
+     * 
      * @param request GetUserDatabasesRequest
      * @return GetUserDatabasesResponse
      */
@@ -644,6 +707,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a gateway node.</p>
+     * 
      * @param request GetUserGatewayInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetUserGatewayInstancesResponse
@@ -673,6 +739,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a gateway node.</p>
+     * 
      * @param request GetUserGatewayInstancesRequest
      * @return GetUserGatewayInstancesResponse
      */
@@ -682,8 +751,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 获取用户DG网关列表
-     *
+     * <b>summary</b> : 
+     * <p>Retrieves the list of DG gateways created by the user.</p>
+     * 
      * @param request GetUserGatewaysRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetUserGatewaysResponse
@@ -725,8 +795,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 获取用户DG网关列表
-     *
+     * <b>summary</b> : 
+     * <p>Retrieves the list of DG gateways created by the user.</p>
+     * 
      * @param request GetUserGatewaysRequest
      * @return GetUserGatewaysResponse
      */
@@ -736,6 +807,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves a list of database access points.</p>
+     * 
      * @param request ListDatabaseAccessPointRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListDatabaseAccessPointResponse
@@ -797,6 +871,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves a list of database access points.</p>
+     * 
      * @param request ListDatabaseAccessPointRequest
      * @return ListDatabaseAccessPointResponse
      */
@@ -806,6 +883,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the description and other information of a database.</p>
+     * 
      * @param request ModifyDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyDatabaseResponse
@@ -863,6 +943,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Modifies the description and other information of a database.</p>
+     * 
      * @param request ModifyDatabaseRequest
      * @return ModifyDatabaseResponse
      */
@@ -872,8 +955,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 修改网关信息
-     *
+     * <b>summary</b> : 
+     * <p>Call this API to modify the basic information of a gateway, including the gateway name and gateway description.</p>
+     * 
      * @param request ModifyGatewayRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyGatewayResponse
@@ -911,8 +995,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 修改网关信息
-     *
+     * <b>summary</b> : 
+     * <p>Call this API to modify the basic information of a gateway, including the gateway name and gateway description.</p>
+     * 
      * @param request ModifyGatewayRequest
      * @return ModifyGatewayResponse
      */
@@ -922,6 +1007,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Call this API operation to reconnect a database gateway to a database.</p>
+     * 
      * @param request RetryDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return RetryDatabaseResponse
@@ -987,6 +1075,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Call this API operation to reconnect a database gateway to a database.</p>
+     * 
      * @param request RetryDatabaseRequest
      * @return RetryDatabaseResponse
      */
@@ -996,8 +1087,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 停止网关实例
-     *
+     * <b>summary</b> : 
+     * <p>Stops a gateway.</p>
+     * 
      * @param request StopGatewayRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return StopGatewayResponse
@@ -1031,8 +1123,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * @summary 停止网关实例
-     *
+     * <b>summary</b> : 
+     * <p>Stops a gateway.</p>
+     * 
      * @param request StopGatewayRequest
      * @return StopGatewayResponse
      */

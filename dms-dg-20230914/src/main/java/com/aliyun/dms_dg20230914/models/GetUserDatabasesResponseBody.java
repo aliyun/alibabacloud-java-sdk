@@ -4,27 +4,75 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class GetUserDatabasesResponseBody extends TeaModel {
+    /**
+     * <p>The details of the request failure.</p>
+     */
+    @NameInMap("AccessDeniedDetail")
+    public GetUserDatabasesResponseBodyAccessDeniedDetail accessDeniedDetail;
+
+    /**
+     * <p>The response code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The number of added databases.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
+     */
     @NameInMap("Count")
     public Integer count;
 
     @NameInMap("DbInstanceList")
     public GetUserDatabasesResponseBodyDbInstanceList dbInstanceList;
 
+    /**
+     * <p>The error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Gateway exception, please launch local dg first</p>
+     */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
+    /**
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>514F794F-7E30-5DAA-97C0-0B0D75DA0259</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.                                 </li>
+     * <li><strong>false</strong>: The request fails.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public String success;
 
     public static GetUserDatabasesResponseBody build(java.util.Map<String, ?> map) throws Exception {
         GetUserDatabasesResponseBody self = new GetUserDatabasesResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public GetUserDatabasesResponseBody setAccessDeniedDetail(GetUserDatabasesResponseBodyAccessDeniedDetail accessDeniedDetail) {
+        this.accessDeniedDetail = accessDeniedDetail;
+        return this;
+    }
+    public GetUserDatabasesResponseBodyAccessDeniedDetail getAccessDeniedDetail() {
+        return this.accessDeniedDetail;
     }
 
     public GetUserDatabasesResponseBody setCode(String code) {
@@ -75,6 +123,133 @@ public class GetUserDatabasesResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class GetUserDatabasesResponseBodyAccessDeniedDetail extends TeaModel {
+        /**
+         * <p>The name of the API operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dms-dg:GetUserDatabases</p>
+         */
+        @NameInMap("AuthAction")
+        public String authAction;
+
+        /**
+         * <p>The identity used for authentication in the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>23894333884425****</p>
+         */
+        @NameInMap("AuthPrincipalDisplayName")
+        public String authPrincipalDisplayName;
+
+        /**
+         * <p>The owner ID of the authorization principal.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1218522260143***</p>
+         */
+        @NameInMap("AuthPrincipalOwnerId")
+        public String authPrincipalOwnerId;
+
+        /**
+         * <p>The type of the authorization principal.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SubUser</p>
+         */
+        @NameInMap("AuthPrincipalType")
+        public String authPrincipalType;
+
+        /**
+         * <p>The complete encoded diagnostic message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AQEAAAAAaKvGBjQwQzQ3OUI0LUVDNjQtNTIwQi1CRENDLTY5MDVDQ0Y3N0MxRA==</p>
+         */
+        @NameInMap("EncodedDiagnosticMessage")
+        public String encodedDiagnosticMessage;
+
+        /**
+         * <p>The reason for the authentication failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ExplicitDeny</p>
+         */
+        @NameInMap("NoPermissionType")
+        public String noPermissionType;
+
+        /**
+         * <p>The type of the policy that caused the authentication failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>COST_OPTIMIZED</p>
+         */
+        @NameInMap("PolicyType")
+        public String policyType;
+
+        public static GetUserDatabasesResponseBodyAccessDeniedDetail build(java.util.Map<String, ?> map) throws Exception {
+            GetUserDatabasesResponseBodyAccessDeniedDetail self = new GetUserDatabasesResponseBodyAccessDeniedDetail();
+            return TeaModel.build(map, self);
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setAuthAction(String authAction) {
+            this.authAction = authAction;
+            return this;
+        }
+        public String getAuthAction() {
+            return this.authAction;
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setAuthPrincipalDisplayName(String authPrincipalDisplayName) {
+            this.authPrincipalDisplayName = authPrincipalDisplayName;
+            return this;
+        }
+        public String getAuthPrincipalDisplayName() {
+            return this.authPrincipalDisplayName;
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setAuthPrincipalOwnerId(String authPrincipalOwnerId) {
+            this.authPrincipalOwnerId = authPrincipalOwnerId;
+            return this;
+        }
+        public String getAuthPrincipalOwnerId() {
+            return this.authPrincipalOwnerId;
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setAuthPrincipalType(String authPrincipalType) {
+            this.authPrincipalType = authPrincipalType;
+            return this;
+        }
+        public String getAuthPrincipalType() {
+            return this.authPrincipalType;
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setEncodedDiagnosticMessage(String encodedDiagnosticMessage) {
+            this.encodedDiagnosticMessage = encodedDiagnosticMessage;
+            return this;
+        }
+        public String getEncodedDiagnosticMessage() {
+            return this.encodedDiagnosticMessage;
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setNoPermissionType(String noPermissionType) {
+            this.noPermissionType = noPermissionType;
+            return this;
+        }
+        public String getNoPermissionType() {
+            return this.noPermissionType;
+        }
+
+        public GetUserDatabasesResponseBodyAccessDeniedDetail setPolicyType(String policyType) {
+            this.policyType = policyType;
+            return this;
+        }
+        public String getPolicyType() {
+            return this.policyType;
+        }
+
+    }
+
     public static class GetUserDatabasesResponseBodyDbInstanceListDbInstance extends TeaModel {
         /**
          * <p>连接使用的主机</p>
@@ -99,7 +274,6 @@ public class GetUserDatabasesResponseBody extends TeaModel {
 
         /**
          * <p>数据库所在网关ID。</p>
-         * <br>
          * <p>This parameter is required.</p>
          */
         @NameInMap("GatewayId")
@@ -119,7 +293,6 @@ public class GetUserDatabasesResponseBody extends TeaModel {
 
         /**
          * <p>通过网关所在宿主机去访问数据库的地址。</p>
-         * <br>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Host")
@@ -157,7 +330,6 @@ public class GetUserDatabasesResponseBody extends TeaModel {
 
         /**
          * <p>通过网关所在宿主机去访问数据库的端口。</p>
-         * <br>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Port")
@@ -165,7 +337,6 @@ public class GetUserDatabasesResponseBody extends TeaModel {
 
         /**
          * <p>所在的地域编号</p>
-         * <br>
          * <p>This parameter is required.</p>
          */
         @NameInMap("RegionId")

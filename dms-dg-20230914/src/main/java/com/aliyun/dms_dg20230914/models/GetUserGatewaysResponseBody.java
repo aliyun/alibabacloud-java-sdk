@@ -4,27 +4,75 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class GetUserGatewaysResponseBody extends TeaModel {
+    /**
+     * <p>The access denial details.</p>
+     */
+    @NameInMap("AccessDeniedDetail")
+    public GetUserGatewaysResponseBodyAccessDeniedDetail accessDeniedDetail;
+
+    /**
+     * <p>The response code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The number of gateways created.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("Count")
     public Integer count;
 
+    /**
+     * <p>The error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Gateway exception, please launch local dg first</p>
+     */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     @NameInMap("GatewayList")
     public GetUserGatewaysResponseBodyGatewayList gatewayList;
 
+    /**
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>41FC4DFE-EA8A-5A56-A16C-F607C3409C79</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>Specifies whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.                                 </li>
+     * <li><strong>false</strong>: The request fails.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
     public static GetUserGatewaysResponseBody build(java.util.Map<String, ?> map) throws Exception {
         GetUserGatewaysResponseBody self = new GetUserGatewaysResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public GetUserGatewaysResponseBody setAccessDeniedDetail(GetUserGatewaysResponseBodyAccessDeniedDetail accessDeniedDetail) {
+        this.accessDeniedDetail = accessDeniedDetail;
+        return this;
+    }
+    public GetUserGatewaysResponseBodyAccessDeniedDetail getAccessDeniedDetail() {
+        return this.accessDeniedDetail;
     }
 
     public GetUserGatewaysResponseBody setCode(String code) {
@@ -75,6 +123,133 @@ public class GetUserGatewaysResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class GetUserGatewaysResponseBodyAccessDeniedDetail extends TeaModel {
+        /**
+         * <p>The API operation name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dms-dg:GetUserGateways</p>
+         */
+        @NameInMap("AuthAction")
+        public String authAction;
+
+        /**
+         * <p>The identity used for authentication in the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>23894333884425****</p>
+         */
+        @NameInMap("AuthPrincipalDisplayName")
+        public String authPrincipalDisplayName;
+
+        /**
+         * <p>The owner ID of the authenticated principal.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1218522260143***</p>
+         */
+        @NameInMap("AuthPrincipalOwnerId")
+        public String authPrincipalOwnerId;
+
+        /**
+         * <p>The type of the authenticated principal.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SubUser</p>
+         */
+        @NameInMap("AuthPrincipalType")
+        public String authPrincipalType;
+
+        /**
+         * <p>The encoded complete diagnostic message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AQFprivgaa4r4EEyRDc1QjgxLUY2QkMtNTZDNS1BMkFELTQ5NEUzNURBMjQwNQ==</p>
+         */
+        @NameInMap("EncodedDiagnosticMessage")
+        public String encodedDiagnosticMessage;
+
+        /**
+         * <p>The reason for the authentication failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ExplicitDeny</p>
+         */
+        @NameInMap("NoPermissionType")
+        public String noPermissionType;
+
+        /**
+         * <p>The type of the policy that caused the authentication failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>COST_OPTIMIZED</p>
+         */
+        @NameInMap("PolicyType")
+        public String policyType;
+
+        public static GetUserGatewaysResponseBodyAccessDeniedDetail build(java.util.Map<String, ?> map) throws Exception {
+            GetUserGatewaysResponseBodyAccessDeniedDetail self = new GetUserGatewaysResponseBodyAccessDeniedDetail();
+            return TeaModel.build(map, self);
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setAuthAction(String authAction) {
+            this.authAction = authAction;
+            return this;
+        }
+        public String getAuthAction() {
+            return this.authAction;
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setAuthPrincipalDisplayName(String authPrincipalDisplayName) {
+            this.authPrincipalDisplayName = authPrincipalDisplayName;
+            return this;
+        }
+        public String getAuthPrincipalDisplayName() {
+            return this.authPrincipalDisplayName;
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setAuthPrincipalOwnerId(String authPrincipalOwnerId) {
+            this.authPrincipalOwnerId = authPrincipalOwnerId;
+            return this;
+        }
+        public String getAuthPrincipalOwnerId() {
+            return this.authPrincipalOwnerId;
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setAuthPrincipalType(String authPrincipalType) {
+            this.authPrincipalType = authPrincipalType;
+            return this;
+        }
+        public String getAuthPrincipalType() {
+            return this.authPrincipalType;
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setEncodedDiagnosticMessage(String encodedDiagnosticMessage) {
+            this.encodedDiagnosticMessage = encodedDiagnosticMessage;
+            return this;
+        }
+        public String getEncodedDiagnosticMessage() {
+            return this.encodedDiagnosticMessage;
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setNoPermissionType(String noPermissionType) {
+            this.noPermissionType = noPermissionType;
+            return this;
+        }
+        public String getNoPermissionType() {
+            return this.noPermissionType;
+        }
+
+        public GetUserGatewaysResponseBodyAccessDeniedDetail setPolicyType(String policyType) {
+            this.policyType = policyType;
+            return this;
+        }
+        public String getPolicyType() {
+            return this.policyType;
+        }
+
+    }
+
     public static class GetUserGatewaysResponseBodyGatewayListGateway extends TeaModel {
         /**
          * <p>创建用户id</p>
@@ -108,7 +283,6 @@ public class GetUserGatewaysResponseBody extends TeaModel {
 
         /**
          * <p>网关的名称</p>
-         * <br>
          * <p>This parameter is required.</p>
          */
         @NameInMap("GatewayName")

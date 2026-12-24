@@ -4,15 +4,31 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class CreateGatewayRequest extends TeaModel {
+    /**
+     * <p>The description of the gateway, such as its purpose.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DG_Test</p>
+     */
     @NameInMap("GatewayDesc")
     public String gatewayDesc;
 
     /**
+     * <p>The name of the gateway.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DG</p>
      */
     @NameInMap("GatewayName")
     public String gatewayName;
 
+    /**
+     * <p>The region where the new gateway is located.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
     @NameInMap("RegionId")
     public String regionId;
 

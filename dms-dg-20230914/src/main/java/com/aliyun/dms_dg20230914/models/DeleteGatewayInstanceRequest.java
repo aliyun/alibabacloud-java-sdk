@@ -5,19 +5,31 @@ import com.aliyun.tea.*;
 
 public class DeleteGatewayInstanceRequest extends TeaModel {
     /**
+     * <p>The gateway ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-nmz841r7b681****</p>
      */
     @NameInMap("GatewayId")
     public String gatewayId;
 
     /**
+     * <p>The gateway node ID.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dg-node-QeH6VfT8GRnPrYWX****</p>
      */
     @NameInMap("GatewayInstanceId")
     public String gatewayInstanceId;
 
     /**
+     * <p>The region where the gateway is located.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;

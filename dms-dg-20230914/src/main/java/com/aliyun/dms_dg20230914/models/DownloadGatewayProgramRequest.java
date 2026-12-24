@@ -4,9 +4,21 @@ package com.aliyun.dms_dg20230914.models;
 import com.aliyun.tea.*;
 
 public class DownloadGatewayProgramRequest extends TeaModel {
+    /**
+     * <p>The DG version.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3.0</p>
+     */
     @NameInMap("DgVersion")
     public String dgVersion;
 
+    /**
+     * <p>The operating system of the user.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>LINUX</p>
+     */
     @NameInMap("UserOS")
     public String userOS;
 
