@@ -57,6 +57,7 @@ public class CreateAndAttachPolicyRequest extends TeaModel {
      * <p>env-test</p>
      */
     @NameInMap("environmentId")
+    @Deprecated
     public String environmentId;
 
     /**
@@ -122,6 +123,7 @@ public class CreateAndAttachPolicyRequest extends TeaModel {
         return this.description;
     }
 
+    @Deprecated
     public CreateAndAttachPolicyRequest setEnvironmentId(String environmentId) {
         this.environmentId = environmentId;
         return this;

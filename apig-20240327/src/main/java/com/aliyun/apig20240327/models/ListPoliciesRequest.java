@@ -38,6 +38,7 @@ public class ListPoliciesRequest extends TeaModel {
      * <p>env-cq7l5s5lhtgi6qasrdc0</p>
      */
     @NameInMap("environmentId")
+    @Deprecated
     public String environmentId;
 
     /**
@@ -106,6 +107,7 @@ public class ListPoliciesRequest extends TeaModel {
         return this.attachResourceType;
     }
 
+    @Deprecated
     public ListPoliciesRequest setEnvironmentId(String environmentId) {
         this.environmentId = environmentId;
         return this;

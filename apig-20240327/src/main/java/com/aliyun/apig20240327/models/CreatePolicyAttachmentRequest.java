@@ -26,17 +26,16 @@ public class CreatePolicyAttachmentRequest extends TeaModel {
 
     /**
      * <p>The environment ID.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>env-cquqsollhtgid***</p>
      */
     @NameInMap("environmentId")
+    @Deprecated
     public String environmentId;
 
     /**
      * <p>The gateway instance ID.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cq7l5s5lhtgi6qas***</p>
@@ -75,6 +74,7 @@ public class CreatePolicyAttachmentRequest extends TeaModel {
         return this.attachResourceType;
     }
 
+    @Deprecated
     public CreatePolicyAttachmentRequest setEnvironmentId(String environmentId) {
         this.environmentId = environmentId;
         return this;
