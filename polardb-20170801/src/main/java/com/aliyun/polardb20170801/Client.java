@@ -6490,15 +6490,37 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Creates a knowledge base.</p>
      * 
-     * @param request CreateKnowledgeBaseRequest
+     * @param tmpReq CreateKnowledgeBaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateKnowledgeBaseResponse
      */
-    public CreateKnowledgeBaseResponse createKnowledgeBaseWithOptions(CreateKnowledgeBaseRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateKnowledgeBaseResponse createKnowledgeBaseWithOptions(CreateKnowledgeBaseRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateKnowledgeBaseShrinkRequest request = new CreateKnowledgeBaseShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.shardingStrategyConfig)) {
+            request.shardingStrategyConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.shardingStrategyConfig, "ShardingStrategyConfig", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.administrators)) {
+            query.put("Administrators", request.administrators);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.embeddingDimension)) {
+            query.put("EmbeddingDimension", request.embeddingDimension);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.embeddingModel)) {
+            query.put("EmbeddingModel", request.embeddingModel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.indexMode)) {
+            query.put("IndexMode", request.indexMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.knowledgeBaseType)) {
@@ -6517,12 +6539,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegionId", request.regionId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.rerankModel)) {
+            query.put("RerankModel", request.rerankModel);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.searchMode)) {
             query.put("SearchMode", request.searchMode);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.shardingStrategyConfigShrink)) {
+            query.put("ShardingStrategyConfig", request.shardingStrategyConfigShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceDeleteSyncEnabled)) {
             query.put("SourceDeleteSyncEnabled", request.sourceDeleteSyncEnabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.stagingEnabled)) {
+            query.put("StagingEnabled", request.stagingEnabled);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -39647,15 +39681,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Updates a knowledge base.</p>
      * 
-     * @param request UpdateKnowledgeBaseRequest
+     * @param tmpReq UpdateKnowledgeBaseRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return UpdateKnowledgeBaseResponse
      */
-    public UpdateKnowledgeBaseResponse updateKnowledgeBaseWithOptions(UpdateKnowledgeBaseRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public UpdateKnowledgeBaseResponse updateKnowledgeBaseWithOptions(UpdateKnowledgeBaseRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateKnowledgeBaseShrinkRequest request = new UpdateKnowledgeBaseShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.shardingStrategyConfig)) {
+            request.shardingStrategyConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.shardingStrategyConfig, "ShardingStrategyConfig", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.administrators)) {
+            query.put("Administrators", request.administrators);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.inheritSpaceStrategy)) {
+            query.put("InheritSpaceStrategy", request.inheritSpaceStrategy);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.knowledgeBaseId)) {
@@ -39674,8 +39722,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("SearchMode", request.searchMode);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.shardingStrategyConfigShrink)) {
+            query.put("ShardingStrategyConfig", request.shardingStrategyConfigShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceDeleteSyncEnabled)) {
             query.put("SourceDeleteSyncEnabled", request.sourceDeleteSyncEnabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.stagingEnabled)) {
+            query.put("StagingEnabled", request.stagingEnabled);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -39792,6 +39848,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.embeddingDimension)) {
+            query.put("EmbeddingDimension", request.embeddingDimension);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.embeddingModel)) {
+            query.put("EmbeddingModel", request.embeddingModel);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.knowledgeSpaceId)) {

@@ -14,6 +14,24 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1536</p>
+     */
+    @NameInMap("EmbeddingDimension")
+    public Integer embeddingDimension;
+
+    /**
+     * <p>The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3.7-text-embedding</p>
+     */
+    @NameInMap("EmbeddingModel")
+    public String embeddingModel;
+
+    /**
      * <p>The unique identifier of the knowledge space.</p>
      * <p>This parameter is required.</p>
      * 
@@ -61,7 +79,10 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
     public String rerankModel;
 
     /**
-     * <p>The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.</p>
+     * <p>The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</p>
      */
     @NameInMap("ShardingStrategyConfig")
     public UpdateKnowledgeSpaceRequestShardingStrategyConfig shardingStrategyConfig;
@@ -77,6 +98,22 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public UpdateKnowledgeSpaceRequest setEmbeddingDimension(Integer embeddingDimension) {
+        this.embeddingDimension = embeddingDimension;
+        return this;
+    }
+    public Integer getEmbeddingDimension() {
+        return this.embeddingDimension;
+    }
+
+    public UpdateKnowledgeSpaceRequest setEmbeddingModel(String embeddingModel) {
+        this.embeddingModel = embeddingModel;
+        return this;
+    }
+    public String getEmbeddingModel() {
+        return this.embeddingModel;
     }
 
     public UpdateKnowledgeSpaceRequest setKnowledgeSpaceId(String knowledgeSpaceId) {
@@ -171,13 +208,13 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy extends TeaModel {
         /**
-         * <p>The parameters of the default chunking strategy. MaxTokens and MergePeers take effect only when Type is set to hybrid.</p>
+         * <p>The parameters for the default chunking strategy. MaxTokens and MergePeers can be specified only when Type is set to hybrid.</p>
          */
         @NameInMap("Parameters")
         public UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategyParameters parameters;
 
         /**
-         * <p>The type of the default chunking strategy. Valid values: hybrid and hierarchical.</p>
+         * <p>The type of the default chunking strategy. Required when DefaultStrategy is specified. Valid values: hybrid or hierarchical.</p>
          * 
          * <strong>example:</strong>
          * <p>hybrid</p>
@@ -210,7 +247,7 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch extends TeaModel {
         /**
-         * <p>The content type. Currently, only table is supported.</p>
+         * <p>The content type. Required when Match is specified. Currently, only table is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>table</p>
@@ -277,13 +314,13 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy extends TeaModel {
         /**
-         * <p>The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</p>
+         * <p>The chunking strategy parameters for the override rule. MaxTokens can be specified only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</p>
          */
         @NameInMap("Parameters")
         public UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategyParameters parameters;
 
         /**
-         * <p>The type of the chunking strategy used after a rule is matched. Valid values: hybrid and hierarchical.</p>
+         * <p>The type of the chunking strategy for the rule. Required when Strategy is specified. Valid values: hybrid or hierarchical.</p>
          * 
          * <strong>example:</strong>
          * <p>hierarchical</p>
@@ -316,13 +353,13 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSpaceRequestShardingStrategyConfigRules extends TeaModel {
         /**
-         * <p>The match conditions of the rule. Currently, only exact match for table content by content type is supported.</p>
+         * <p>The match condition for the rule. Required when a rule is specified. Matches table content by exact match on content type.</p>
          */
         @NameInMap("Match")
         public UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesMatch match;
 
         /**
-         * <p>The chunking strategy used after a successful match.</p>
+         * <p>The chunking strategy for the rule. Required when a rule is specified. This strategy is used after a successful match.</p>
          */
         @NameInMap("Strategy")
         public UpdateKnowledgeSpaceRequestShardingStrategyConfigRulesStrategy strategy;
@@ -352,13 +389,13 @@ public class UpdateKnowledgeSpaceRequest extends TeaModel {
 
     public static class UpdateKnowledgeSpaceRequestShardingStrategyConfig extends TeaModel {
         /**
-         * <p>The default chunking strategy. This strategy is used when no rules are matched.</p>
+         * <p>The default chunking strategy. Required when ShardingStrategyConfig is specified. This strategy is used when no rules are matched.</p>
          */
         @NameInMap("DefaultStrategy")
         public UpdateKnowledgeSpaceRequestShardingStrategyConfigDefaultStrategy defaultStrategy;
 
         /**
-         * <p>The list of override rules matched in sequence. Currently, a maximum of one exact match rule with ContentType set to table is supported.</p>
+         * <p>The list of optional override rules. Currently, a maximum of one rule is supported. Each rule must specify both Match and Strategy.</p>
          */
         @NameInMap("Rules")
         public java.util.List<UpdateKnowledgeSpaceRequestShardingStrategyConfigRules> rules;

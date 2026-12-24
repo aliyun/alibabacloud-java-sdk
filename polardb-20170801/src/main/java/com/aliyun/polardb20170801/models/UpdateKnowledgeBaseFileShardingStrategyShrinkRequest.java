@@ -45,6 +45,9 @@ public class UpdateKnowledgeBaseFileShardingStrategyShrinkRequest extends TeaMod
 
     /**
      * <p>The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</p>
      */
     @NameInMap("ShardingStrategyConfig")
     public String shardingStrategyConfigShrink;

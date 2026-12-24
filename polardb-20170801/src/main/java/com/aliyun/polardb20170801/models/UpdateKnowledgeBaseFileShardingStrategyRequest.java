@@ -45,6 +45,9 @@ public class UpdateKnowledgeBaseFileShardingStrategyRequest extends TeaModel {
 
     /**
      * <p>The file-level chunking strategy configuration. This parameter is required when InheritSpaceStrategy is not set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</p>
      */
     @NameInMap("ShardingStrategyConfig")
     public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig shardingStrategyConfig;
@@ -144,11 +147,7 @@ public class UpdateKnowledgeBaseFileShardingStrategyRequest extends TeaModel {
         public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategyParameters parameters;
 
         /**
-         * <p>The type of the default chunking strategy. Valid values:</p>
-         * <ul>
-         * <li>hybrid: Splits by document structure and limits the token count.</li>
-         * <li>hierarchical: Splits only by document structure.</li>
-         * </ul>
+         * <p>The default chunking strategy type. Valid values: hybrid (chunks by document structure and limits the number of tokens) or hierarchical (chunks only by document structure).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -182,7 +181,7 @@ public class UpdateKnowledgeBaseFileShardingStrategyRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch extends TeaModel {
         /**
-         * <p>The content type. Currently, only table is supported, which matches content that is parsed as tables.</p>
+         * <p>The content type. Currently, only table is supported, which matches content parsed as tables.</p>
          * 
          * <strong>example:</strong>
          * <p>table</p>
@@ -254,17 +253,13 @@ public class UpdateKnowledgeBaseFileShardingStrategyRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategy extends TeaModel {
         /**
-         * <p>The chunking strategy parameters of the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</p>
+         * <p>The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type=hybrid. MarkdownTables supports auto, on, or off.</p>
          */
         @NameInMap("Parameters")
         public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesStrategyParameters parameters;
 
         /**
-         * <p>The chunking strategy type of the override rule. Valid values:</p>
-         * <ul>
-         * <li>hybrid</li>
-         * <li>hierarchical</li>
-         * </ul>
+         * <p>The chunking strategy type of the override rule. Valid values: hybrid or hierarchical.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -298,14 +293,14 @@ public class UpdateKnowledgeBaseFileShardingStrategyRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules extends TeaModel {
         /**
-         * <p>The rule match condition. Currently, only exact matching by content type for table content is supported.</p>
+         * <p>The rule matching condition. Currently, only exact match for table content by content type is supported.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Match")
         public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRulesMatch match;
 
         /**
-         * <p>The chunking strategy to use when the rule is matched.</p>
+         * <p>The chunking strategy used after a successful match.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("Strategy")
@@ -336,14 +331,14 @@ public class UpdateKnowledgeBaseFileShardingStrategyRequest extends TeaModel {
 
     public static class UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfig extends TeaModel {
         /**
-         * <p>The default chunking strategy. This strategy is used when no rule is matched.</p>
+         * <p>The default chunking strategy. This strategy is used when no rules are matched.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("DefaultStrategy")
         public UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigDefaultStrategy defaultStrategy;
 
         /**
-         * <p>The list of override rules that are matched in order. Currently, a maximum of one exact-match rule with ContentType set to table is supported.</p>
+         * <p>The list of override rules matched in sequence. Currently, up to one exact match rule for ContentType=table is supported.</p>
          */
         @NameInMap("Rules")
         public java.util.List<UpdateKnowledgeBaseFileShardingStrategyRequestShardingStrategyConfigRules> rules;

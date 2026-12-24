@@ -14,6 +14,24 @@ public class UpdateKnowledgeSpaceShrinkRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1536</p>
+     */
+    @NameInMap("EmbeddingDimension")
+    public Integer embeddingDimension;
+
+    /**
+     * <p>The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3.7-text-embedding</p>
+     */
+    @NameInMap("EmbeddingModel")
+    public String embeddingModel;
+
+    /**
      * <p>The unique identifier of the knowledge space.</p>
      * <p>This parameter is required.</p>
      * 
@@ -61,7 +79,10 @@ public class UpdateKnowledgeSpaceShrinkRequest extends TeaModel {
     public String rerankModel;
 
     /**
-     * <p>The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.</p>
+     * <p>The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</p>
      */
     @NameInMap("ShardingStrategyConfig")
     public String shardingStrategyConfigShrink;
@@ -77,6 +98,22 @@ public class UpdateKnowledgeSpaceShrinkRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public UpdateKnowledgeSpaceShrinkRequest setEmbeddingDimension(Integer embeddingDimension) {
+        this.embeddingDimension = embeddingDimension;
+        return this;
+    }
+    public Integer getEmbeddingDimension() {
+        return this.embeddingDimension;
+    }
+
+    public UpdateKnowledgeSpaceShrinkRequest setEmbeddingModel(String embeddingModel) {
+        this.embeddingModel = embeddingModel;
+        return this;
+    }
+    public String getEmbeddingModel() {
+        return this.embeddingModel;
     }
 
     public UpdateKnowledgeSpaceShrinkRequest setKnowledgeSpaceId(String knowledgeSpaceId) {
