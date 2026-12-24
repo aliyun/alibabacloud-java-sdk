@@ -29,7 +29,7 @@ public class DescribeImageBaselineCheckResultRequest extends TeaModel {
     public String criteriaType;
 
     /**
-     * <p>The page number of the current page when paging in a paged query. Default value: 20, which indicates the first page.</p>
+     * <p>The page number of the current page during a paging query. Default value: 20, which indicates the first page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeImageBaselineCheckResultRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The UUID of the image.</p>
+     * <p>The image UUID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class DescribeImageBaselineCheckResultRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of logon configuration entries to return on each page when paging in a paged query. Default value: <strong>20</strong>, which indicates that 20 logon configuration entries are displayed on each page.</p>
+     * <p>The number of logon configuration entries to return on each page during a paging query. Default value: <strong>20</strong>, which indicates that 20 logon configuration entries are returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -70,13 +70,25 @@ public class DescribeImageBaselineCheckResultRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The risk level of the baselines to query. Separate multiple risk levels with commas (,). By default, all risk levels are queried. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The risk level of the baseline to query. Separate multiple levels with commas (,). By default, all levels are queried. Valid values:</p>
      * <ul>
-     * <li><p><strong>high</strong>: high risk</p>
+     * <li><p><strong>high</strong>: high-risk</p>
      * </li>
-     * <li><p><strong>medium</strong>: medium risk</p>
+     * <li><p><strong>medium</strong>: medium-risk</p>
      * </li>
-     * <li><p><strong>low</strong>: low risk</p>
+     * <li><p><strong>low</strong>: low-risk</p>
      * </li>
      * </ul>
      * 
@@ -143,6 +155,14 @@ public class DescribeImageBaselineCheckResultRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageBaselineCheckResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageBaselineCheckResultRequest setRiskLevel(String riskLevel) {

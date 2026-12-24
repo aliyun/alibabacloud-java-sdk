@@ -22,6 +22,9 @@ public class DeleteVulAutoRepairConfigRequest extends TeaModel {
     @NameInMap("ConfigIdList")
     public java.util.List<Long> configIdList;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The vulnerability type. Valid values: </p>
      * <ul>
@@ -54,6 +57,14 @@ public class DeleteVulAutoRepairConfigRequest extends TeaModel {
     }
     public java.util.List<Long> getConfigIdList() {
         return this.configIdList;
+    }
+
+    public DeleteVulAutoRepairConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteVulAutoRepairConfigRequest setType(String type) {

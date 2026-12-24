@@ -5,7 +5,6 @@ import com.aliyun.tea.*;
 
 public class DescribeHoneyPotSuspStatisticsRequest extends TeaModel {
     /**
-     * <p>Specifies the source of the request. Set the value to <strong>honeypot</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +14,6 @@ public class DescribeHoneyPotSuspStatisticsRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
-     * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
-     * </ul>
-     * 
      * <strong>example:</strong>
      * <p>zh</p>
      */
@@ -28,7 +21,13 @@ public class DescribeHoneyPotSuspStatisticsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies the time range of the data to query. Unit: days.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,11 +37,6 @@ public class DescribeHoneyPotSuspStatisticsRequest extends TeaModel {
     public Integer statisticsDays;
 
     /**
-     * <p>Specifies the Asset Type to query. Valid values:</p>
-     * <ul>
-     * <li><strong>vpcInstanceId</strong>: VPC-connected instance</li>
-     * <li><strong>uuid</strong>: server</li>
-     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -70,6 +64,14 @@ public class DescribeHoneyPotSuspStatisticsRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeHoneyPotSuspStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeHoneyPotSuspStatisticsRequest setStatisticsDays(Integer statisticsDays) {

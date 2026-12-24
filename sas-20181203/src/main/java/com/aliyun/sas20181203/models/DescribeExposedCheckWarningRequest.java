@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeExposedCheckWarningRequest extends TeaModel {
     /**
-     * <p>The language type for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,9 +18,21 @@ public class DescribeExposedCheckWarningRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The type to which the baseline belongs.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
      * <blockquote>
-     * <p>The <strong>TypeName</strong> field returned by calling the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>Specifies the type to which the baseline belongs.</p>
+     * <blockquote>
+     * <p>The value of the <strong>TypeName</strong> field returned by the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,9 +42,9 @@ public class DescribeExposedCheckWarningRequest extends TeaModel {
     public String typeName;
 
     /**
-     * <p>The UUID of the server to query. Separate multiple UUIDs with commas (,).</p>
+     * <p>The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of a server.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -52,6 +64,14 @@ public class DescribeExposedCheckWarningRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeExposedCheckWarningRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeExposedCheckWarningRequest setTypeName(String typeName) {

@@ -17,6 +17,9 @@ public class DescribeContainerScanConfigRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeContainerScanConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeContainerScanConfigRequest self = new DescribeContainerScanConfigRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DescribeContainerScanConfigRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeContainerScanConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

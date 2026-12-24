@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeCustomizedDictUploadInfoRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address.</p>
      * 
@@ -16,6 +19,14 @@ public class DescribeCustomizedDictUploadInfoRequest extends TeaModel {
     public static DescribeCustomizedDictUploadInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeCustomizedDictUploadInfoRequest self = new DescribeCustomizedDictUploadInfoRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeCustomizedDictUploadInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCustomizedDictUploadInfoRequest setSourceIp(String sourceIp) {

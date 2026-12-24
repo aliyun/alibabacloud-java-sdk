@@ -17,6 +17,9 @@ public class DescribeContainerStatisticsRequest extends TeaModel {
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeContainerStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeContainerStatisticsRequest self = new DescribeContainerStatisticsRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DescribeContainerStatisticsRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public DescribeContainerStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

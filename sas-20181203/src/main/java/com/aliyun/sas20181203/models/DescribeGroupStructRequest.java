@@ -17,6 +17,9 @@ public class DescribeGroupStructRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeGroupStructRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeGroupStructRequest self = new DescribeGroupStructRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DescribeGroupStructRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeGroupStructRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

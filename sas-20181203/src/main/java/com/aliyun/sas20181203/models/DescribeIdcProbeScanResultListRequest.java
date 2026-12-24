@@ -68,6 +68,9 @@ public class DescribeIdcProbeScanResultListRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The status list of the corresponding probes. Separate multiple values with commas. Valid values:</p>
      * <ul>
@@ -135,6 +138,14 @@ public class DescribeIdcProbeScanResultListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeIdcProbeScanResultListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeIdcProbeScanResultListRequest setStatus(String status) {

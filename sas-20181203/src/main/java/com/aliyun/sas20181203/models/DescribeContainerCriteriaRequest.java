@@ -30,6 +30,9 @@ public class DescribeContainerCriteriaRequest extends TeaModel {
     @NameInMap("IncludeMulticloud")
     public Boolean includeMulticloud;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The value of the search field. Fuzzy search is supported for application names, node names, namespaces, cluster names, public IP addresses, pod IP addresses, regions, pods, instance IDs, cluster IDs, and container IDs.</p>
      * 
@@ -58,6 +61,14 @@ public class DescribeContainerCriteriaRequest extends TeaModel {
     }
     public Boolean getIncludeMulticloud() {
         return this.includeMulticloud;
+    }
+
+    public DescribeContainerCriteriaRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeContainerCriteriaRequest setValue(String value) {

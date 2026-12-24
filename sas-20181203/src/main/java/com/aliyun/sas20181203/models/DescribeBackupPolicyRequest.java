@@ -17,6 +17,18 @@ public class DescribeBackupPolicyRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeBackupPolicyRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeBackupPolicyRequest self = new DescribeBackupPolicyRequest();
         return TeaModel.build(map, self);
@@ -28,6 +40,14 @@ public class DescribeBackupPolicyRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public DescribeBackupPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

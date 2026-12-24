@@ -17,6 +17,18 @@ public class DescribeGroupedTagsRequest extends TeaModel {
     @NameInMap("MachineTypes")
     public String machineTypes;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeGroupedTagsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeGroupedTagsRequest self = new DescribeGroupedTagsRequest();
         return TeaModel.build(map, self);
@@ -28,6 +40,14 @@ public class DescribeGroupedTagsRequest extends TeaModel {
     }
     public String getMachineTypes() {
         return this.machineTypes;
+    }
+
+    public DescribeGroupedTagsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

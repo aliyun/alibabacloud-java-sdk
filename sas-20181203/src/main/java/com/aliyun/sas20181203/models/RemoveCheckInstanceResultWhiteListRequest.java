@@ -20,6 +20,11 @@ public class RemoveCheckInstanceResultWhiteListRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

@@ -48,6 +48,9 @@ public class DescribeBackUpExportInfoRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeBackUpExportInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeBackUpExportInfoRequest self = new DescribeBackUpExportInfoRequest();
         return TeaModel.build(map, self);
@@ -83,6 +86,14 @@ public class DescribeBackUpExportInfoRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeBackUpExportInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

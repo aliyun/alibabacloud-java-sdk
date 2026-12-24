@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBruteForceRecordsRequest extends TeaModel {
     /**
-     * <p>The IP address that is blocked.</p>
+     * <p>The IP address blocked in defense against brute-force attacks.</p>
      * 
      * <strong>example:</strong>
      * <p>175.106.XX.XX</p>
@@ -14,7 +14,7 @@ public class DescribeBruteForceRecordsRequest extends TeaModel {
     public String blockIp;
 
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,16 +23,16 @@ public class DescribeBruteForceRecordsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The ID of the server.</p>
+     * <p>The instance ID of the server to query.</p>
      * 
      * <strong>example:</strong>
-     * <p>i-bp1g6wxdwps7s9dz****</p>
+     * <p>i-bp1fu4aqltf1huhc****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page. We recommend that you do not leave this parameter empty.</p>
+     * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -44,20 +44,23 @@ public class DescribeBruteForceRecordsRequest extends TeaModel {
      * <p>The name or IP address of the server to query.</p>
      * 
      * <strong>example:</strong>
-     * <p>1.2.XX.XX</p>
+     * <p>222.185.XX.XX</p>
      */
     @NameInMap("Remark")
     public String remark;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
     /**
-     * <p>The status of the defense rule. Valid values:</p>
+     * <p>The status of the defense rule against brute-force attacks. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: invalid</li>
-     * <li><strong>1</strong>: enabled</li>
-     * <li><strong>2</strong>: failed</li>
+     * <li><strong>0</strong>: Invalid.</li>
+     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>2</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,6 +112,14 @@ public class DescribeBruteForceRecordsRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public DescribeBruteForceRecordsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeBruteForceRecordsRequest setResourceOwnerId(Long resourceOwnerId) {

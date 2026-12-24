@@ -8,7 +8,7 @@ public class UpdateClientAlertModeRequest extends TeaModel {
      * <p>Specifies the protection mode. Valid values:</p>
      * <ul>
      * <li><strong>strict</strong>: Strict mode. Defense mode has a certain risk of false positives and is recommended during critical event protection.</li>
-     * <li><strong>balance</strong>: Balanced mode. Defense mode detects more suspicious risks while reducing false positives.</li>
+     * <li><strong>balance</strong>: Balance mode. Defense mode detects more suspicious risks while reducing false positives.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,6 +18,11 @@ public class UpdateClientAlertModeRequest extends TeaModel {
     public String mode;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>1766185894104675</p>
      */

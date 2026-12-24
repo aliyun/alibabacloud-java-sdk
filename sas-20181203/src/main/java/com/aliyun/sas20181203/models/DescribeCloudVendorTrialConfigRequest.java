@@ -17,6 +17,9 @@ public class DescribeCloudVendorTrialConfigRequest extends TeaModel {
     @NameInMap("AuthId")
     public Long authId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
@@ -42,6 +45,14 @@ public class DescribeCloudVendorTrialConfigRequest extends TeaModel {
     }
     public Long getAuthId() {
         return this.authId;
+    }
+
+    public DescribeCloudVendorTrialConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCloudVendorTrialConfigRequest setVendor(String vendor) {

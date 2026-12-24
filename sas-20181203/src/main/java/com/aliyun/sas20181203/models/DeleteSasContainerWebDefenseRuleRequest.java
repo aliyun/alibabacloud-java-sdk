@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DeleteSasContainerWebDefenseRuleRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The rule ID.</p>
      * <blockquote>
@@ -20,6 +23,14 @@ public class DeleteSasContainerWebDefenseRuleRequest extends TeaModel {
     public static DeleteSasContainerWebDefenseRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteSasContainerWebDefenseRuleRequest self = new DeleteSasContainerWebDefenseRuleRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteSasContainerWebDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteSasContainerWebDefenseRuleRequest setRuleId(Long ruleId) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteImageVulWhitelistRequest extends TeaModel {
     /**
-     * <p>The IDs of the vulnerability whitelists. Separate multiple IDs with commas (,). This parameter is essentially required. If this parameter is not specified, the API returns an error response with Code: -101 (illegal parameter, param is ids).</p>
+     * <p>The IDs of the vulnerability whitelists. Separate multiple IDs with commas (,). This parameter is required. If this parameter is not specified, the API returns an error response with Code: -101 (illegal parameter, param is ids).</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -26,6 +26,18 @@ public class DeleteImageVulWhitelistRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteImageVulWhitelistRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteImageVulWhitelistRequest self = new DeleteImageVulWhitelistRequest();
         return TeaModel.build(map, self);
@@ -45,6 +57,14 @@ public class DeleteImageVulWhitelistRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DeleteImageVulWhitelistRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

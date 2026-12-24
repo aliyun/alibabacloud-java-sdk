@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     /**
-     * <p>Specifies whether to check the rule on the backend. Valid values:</p>
+     * <p>Specifies whether to perform a backend check. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: yes</li>
+     * <li><strong>false</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,6 +27,8 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     public String expression;
 
     /**
+     * <p>The ID of the member accounts in a resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -43,10 +45,7 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     public String ruleDesc;
 
     /**
-     * <p>The ID of the rule.</p>
-     * <blockquote>
-     * <p> You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to query the ID.</p>
-     * </blockquote>
+     * <p>The rule ID. You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain the value.</p>
      * 
      * <strong>example:</strong>
      * <p>300566</p>
@@ -55,7 +54,7 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     public Long ruleId;
 
     /**
-     * <p>The name of the rule.</p>
+     * <p>The rule name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,10 +64,10 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The tag specified by the operation type of the rule.</p>
+     * <p>The tagging content.</p>
      * <ul>
-     * <li>If TagType is set to group, set this parameter to {&quot;groupId&quot;:XXX}. XXX specifies the ID of the group. You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to query the ID.</li>
-     * <li>If TagType is set to tag, set this parameter to {&quot;tagId&quot;:XXX}. XXX specifies the ID of the tag. You can call the <a href="~~DescribeGroupedTags~~">DescribeGroupedTags</a> operation to query the ID.</li>
+     * <li>If TagType is set to group, set this parameter to {&quot;groupId&quot;:XXX}, where XXX is the group ID. You can call the <a href="~~DescribeGroupStruct~~">DescribeGroupStruct</a> operation to obtain the value.</li>
+     * <li>If TagType is set to tag, set this parameter to {&quot;tagId&quot;:XXX}, where XXX is the tag ID. You can call the <a href="~~DescribeGroupedTags~~">DescribeGroupedTags</a> operation to obtain the value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,10 +77,10 @@ public class CreateOrUpdateAutoTagRuleRequest extends TeaModel {
     public String tagContext;
 
     /**
-     * <p>The operation type of the rule. Valid values:</p>
+     * <p>The tagging type. Valid values:</p>
      * <ul>
-     * <li><strong>group</strong></li>
-     * <li><strong>tag</strong></li>
+     * <li><strong>group</strong>: group</li>
+     * <li><strong>tag</strong>: tag</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

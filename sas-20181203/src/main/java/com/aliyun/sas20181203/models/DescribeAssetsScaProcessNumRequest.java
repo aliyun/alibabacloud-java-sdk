@@ -7,8 +7,8 @@ public class DescribeAssetsScaProcessNumRequest extends TeaModel {
     /**
      * <p>The type of the application process. Default value: java. Valid values:</p>
      * <ul>
-     * <li><strong>java</strong></li>
-     * <li><strong>php</strong></li>
+     * <li><strong>java</strong>: Java process.</li>
+     * <li><strong>php</strong>: PHP process.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -16,6 +16,9 @@ public class DescribeAssetsScaProcessNumRequest extends TeaModel {
      */
     @NameInMap("BizType")
     public String bizType;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The UUIDs of the servers.</p>
@@ -35,6 +38,14 @@ public class DescribeAssetsScaProcessNumRequest extends TeaModel {
     }
     public String getBizType() {
         return this.bizType;
+    }
+
+    public DescribeAssetsScaProcessNumRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeAssetsScaProcessNumRequest setUuidList(java.util.List<String> uuidList) {

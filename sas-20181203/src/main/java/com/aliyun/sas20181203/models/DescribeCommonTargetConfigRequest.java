@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeCommonTargetConfigRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The configuration type. Valid values:</p>
      * <ul>
@@ -91,6 +94,14 @@ public class DescribeCommonTargetConfigRequest extends TeaModel {
     public static DescribeCommonTargetConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeCommonTargetConfigRequest self = new DescribeCommonTargetConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeCommonTargetConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCommonTargetConfigRequest setType(String type) {

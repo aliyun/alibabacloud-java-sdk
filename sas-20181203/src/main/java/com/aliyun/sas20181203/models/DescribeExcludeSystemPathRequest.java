@@ -24,6 +24,9 @@ public class DescribeExcludeSystemPathRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeExcludeSystemPathRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeExcludeSystemPathRequest self = new DescribeExcludeSystemPathRequest();
         return TeaModel.build(map, self);
@@ -43,6 +46,14 @@ public class DescribeExcludeSystemPathRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeExcludeSystemPathRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

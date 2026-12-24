@@ -56,6 +56,9 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The unique key of the Security Center client. You can query the asset to obtain the UUID of the Security Center client installed on the server.</p>
      * 
@@ -108,6 +111,14 @@ public class DescribeHybridProxyLinkedClientListRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public DescribeHybridProxyLinkedClientListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeHybridProxyLinkedClientListRequest setUuid(String uuid) {

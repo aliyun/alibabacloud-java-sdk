@@ -13,6 +13,9 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends TeaModel {
     @NameInMap("ConfigId")
     public Long configId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteMaliciousFileWhitelistConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteMaliciousFileWhitelistConfigRequest self = new DeleteMaliciousFileWhitelistConfigRequest();
         return TeaModel.build(map, self);
@@ -24,6 +27,14 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends TeaModel {
     }
     public Long getConfigId() {
         return this.configId;
+    }
+
+    public DeleteMaliciousFileWhitelistConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

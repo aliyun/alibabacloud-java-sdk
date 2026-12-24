@@ -42,6 +42,9 @@ public class DescribeChartListRequest extends TeaModel {
     @NameInMap("ReportId")
     public String reportId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeChartListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeChartListRequest self = new DescribeChartListRequest();
         return TeaModel.build(map, self);
@@ -69,6 +72,14 @@ public class DescribeChartListRequest extends TeaModel {
     }
     public String getReportId() {
         return this.reportId;
+    }
+
+    public DescribeChartListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class UpdateCommonSwitchConfigRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>1766185894104675</p>
      */
@@ -14,8 +16,8 @@ public class UpdateCommonSwitchConfigRequest extends TeaModel {
     /**
      * <p>Specifies whether the switch takes effect by default. Valid values:</p>
      * <ul>
-     * <li><strong>add</strong>: Takes effect by default for newly added servers.</li>
-     * <li><strong>del</strong>: Does not take effect by default for newly added servers.</li>
+     * <li><strong>add</strong>: The switch takes effect by default for newly added servers.</li>
+     * <li><strong>del</strong>: The switch does not take effect by default for newly added servers.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -25,10 +27,7 @@ public class UpdateCommonSwitchConfigRequest extends TeaModel {
     public String targetDefault;
 
     /**
-     * <p>The general switch type.</p>
-     * <blockquote>
-     * <p>You can obtain this parameter from the SwitchId response parameter of the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> and <a href="~~ListSystemClientRules~~">ListSystemClientRules</a> operations.</p>
-     * </blockquote>
+     * <p>The general switch type. You can obtain this parameter from the SwitchId response parameter of the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> and <a href="~~ListSystemClientRules~~">ListSystemClientRules</a> operations.</p>
      * 
      * <strong>example:</strong>
      * <p>USER-DEFINE-RULE-SWITCH-TYPE_190****</p>

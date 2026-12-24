@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DeleteIdcProbeRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The UUID of the asset.</p>
      * <blockquote>
@@ -20,6 +23,14 @@ public class DeleteIdcProbeRequest extends TeaModel {
     public static DeleteIdcProbeRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteIdcProbeRequest self = new DeleteIdcProbeRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteIdcProbeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteIdcProbeRequest setUuid(String uuid) {

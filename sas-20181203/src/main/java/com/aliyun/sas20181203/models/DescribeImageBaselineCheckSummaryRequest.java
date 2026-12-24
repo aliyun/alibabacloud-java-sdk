@@ -71,6 +71,9 @@ public class DescribeImageBaselineCheckSummaryRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The risk level of the baselines to query. Separate multiple levels with commas (,). Valid values:</p>
      * <ul>
@@ -145,6 +148,14 @@ public class DescribeImageBaselineCheckSummaryRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageBaselineCheckSummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageBaselineCheckSummaryRequest setRiskLevel(String riskLevel) {

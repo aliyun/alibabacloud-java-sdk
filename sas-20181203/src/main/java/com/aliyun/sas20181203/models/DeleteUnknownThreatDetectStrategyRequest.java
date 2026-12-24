@@ -13,6 +13,9 @@ public class DeleteUnknownThreatDetectStrategyRequest extends TeaModel {
     @NameInMap("IdList")
     public java.util.List<Long> idList;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteUnknownThreatDetectStrategyRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteUnknownThreatDetectStrategyRequest self = new DeleteUnknownThreatDetectStrategyRequest();
         return TeaModel.build(map, self);
@@ -24,6 +27,14 @@ public class DeleteUnknownThreatDetectStrategyRequest extends TeaModel {
     }
     public java.util.List<Long> getIdList() {
         return this.idList;
+    }
+
+    public DeleteUnknownThreatDetectStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

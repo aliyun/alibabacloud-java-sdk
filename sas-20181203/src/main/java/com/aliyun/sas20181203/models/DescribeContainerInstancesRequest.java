@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class DescribeContainerInstancesRequest extends TeaModel {
     /**
-     * <p>The search conditions for assets. This parameter is in JSON format. Note that field names are case-sensitive. The following fields are included:</p>
+     * <p>Specifies the conditions for searching for assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. The parameter includes the following fields:</p>
      * <ul>
      * <li><strong>name</strong>: the search item.</li>
      * <li><strong>value</strong>: the value of the search item.</li>
-     * <li><strong>logicalExp</strong>: the logical relationship between multiple conditions. Valid values:<ul>
-     * <li><strong>OR</strong>: The conditions are in an OR relationship.</li>
-     * <li><strong>AND</strong>: The conditions are in an AND relationship.<blockquote>
-     * <p>You can search for assets by container ID, cluster ID, cluster name, cluster type, risk level, region, and other conditions. Call the <a href="~~DescribeContainerCriteria~~">DescribeContainerCriteria</a> operation to query the supported search conditions.</p>
+     * <li><strong>logicalExp</strong>: the logical relationship between multiple search items. Valid values:<ul>
+     * <li><strong>OR</strong>: specifies an OR relationship between multiple conditions.</li>
+     * <li><strong>AND</strong>: specifies an AND relationship between multiple conditions.<blockquote>
+     * <p>You can search for assets by using conditions such as container ID, cluster ID, cluster name, cluster type, risk level, and region. You can call the <a href="~~DescribeContainerCriteria~~">DescribeContainerCriteria</a> operation to query the supported search conditions.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -26,7 +26,7 @@ public class DescribeContainerInstancesRequest extends TeaModel {
     public String criteria;
 
     /**
-     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>Specifies the page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,10 +35,10 @@ public class DescribeContainerInstancesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The logical relationship between multiple search conditions. Valid values:</p>
+     * <p>Specifies the logical relationship between multiple search conditions. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: The conditions are in an OR relationship.</li>
-     * <li><strong>AND</strong>: The conditions are in an AND relationship.</li>
+     * <li><strong>OR</strong>: specifies an OR relationship between multiple conditions.</li>
+     * <li><strong>AND</strong>: specifies an AND relationship between multiple conditions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,9 +48,9 @@ public class DescribeContainerInstancesRequest extends TeaModel {
     public String logicalExp;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+     * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -58,6 +58,18 @@ public class DescribeContainerInstancesRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribeContainerInstancesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeContainerInstancesRequest self = new DescribeContainerInstancesRequest();
@@ -94,6 +106,14 @@ public class DescribeContainerInstancesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeContainerInstancesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

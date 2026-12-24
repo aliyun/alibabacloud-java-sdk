@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeClusterInfoListRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The operation value. The value specifies the ID of the cluster.</p>
      * 
@@ -43,6 +46,14 @@ public class DescribeClusterInfoListRequest extends TeaModel {
     public static DescribeClusterInfoListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeClusterInfoListRequest self = new DescribeClusterInfoListRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeClusterInfoListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeClusterInfoListRequest setTarget(String target) {

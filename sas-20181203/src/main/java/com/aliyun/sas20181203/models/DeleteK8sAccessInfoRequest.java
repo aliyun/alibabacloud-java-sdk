@@ -53,6 +53,9 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteK8sAccessInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteK8sAccessInfoRequest self = new DeleteK8sAccessInfoRequest();
         return TeaModel.build(map, self);
@@ -99,6 +102,14 @@ public class DeleteK8sAccessInfoRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public DeleteK8sAccessInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

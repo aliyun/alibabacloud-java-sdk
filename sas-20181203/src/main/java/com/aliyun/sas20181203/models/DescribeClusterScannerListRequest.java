@@ -25,6 +25,9 @@ public class DescribeClusterScannerListRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of scanner statuses. Valid values:</p>
      * <ul>
@@ -57,6 +60,14 @@ public class DescribeClusterScannerListRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeClusterScannerListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeClusterScannerListRequest setStatusList(java.util.List<String> statusList) {

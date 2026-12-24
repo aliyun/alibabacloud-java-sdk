@@ -17,6 +17,9 @@ public class DescribeHcExportInfoRequest extends TeaModel {
     @NameInMap("ExportId")
     public Long exportId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeHcExportInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeHcExportInfoRequest self = new DescribeHcExportInfoRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DescribeHcExportInfoRequest extends TeaModel {
     }
     public Long getExportId() {
         return this.exportId;
+    }
+
+    public DescribeHcExportInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

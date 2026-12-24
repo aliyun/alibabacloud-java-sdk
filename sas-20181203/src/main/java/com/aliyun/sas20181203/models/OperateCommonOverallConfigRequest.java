@@ -28,7 +28,11 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>Specifies whether to only precheck the request. Valid values: true: Prechecks the request without performing the actual operation. false: Performs the actual operation.</p>
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <ul>
+     * <li>true: Prechecks the request without performing the actual operation.</li>
+     * <li>false: Performs the actual operation.</li>
+     * </ul>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
@@ -38,7 +42,7 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
      * <ul>
      * <li><strong>true</strong>: required</li>
      * <li><strong>false</strong>: not required<blockquote>
-     * <p>This value is valid only when <strong>Config</strong> is set to <strong>on</strong>.</p>
+     * <p>This value takes effect only when <strong>Config</strong> is set to <strong>on</strong>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -50,6 +54,11 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
     public Boolean noTargetAsOn;
 
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>1766185894104675</p>
      */
@@ -68,8 +77,8 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
     /**
      * <p>The configuration type. Valid values:</p>
      * <ul>
-     * <li><strong>kdump_switch</strong>: proactive defense optimization experience</li>
-     * <li><strong>threat_detect</strong>: adaptive threat detection capability</li>
+     * <li><strong>kdump_switch</strong>: proactive defense optimization</li>
+     * <li><strong>threat_detect</strong>: adaptive threat detection</li>
      * <li><strong>suspicious_aggregation</strong>: alerting associate</li>
      * <li><strong>alidetect</strong>: file detection</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_38857</strong>: high-risk operations executed by Linux entry services</li>
@@ -91,44 +100,44 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
      * <li><strong>USER-ENABLE-SWITCH-TYPE_63725</strong>: suspicious script or binary file implantation by Windows entry services</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_3277</strong>: suspicious process startup in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_50983</strong>: command obfuscation in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_51200</strong>: downloading and running malicious files via Linux command line</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_51200</strong>: malicious file download and execution via Linux command line</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_71131</strong>: suspicious behavior sequences executed by Linux entry services</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_51225</strong>: high-risk commands executed by Windows PowerShell</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_51226</strong>: suspicious commands executed by Windows PowerShell</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_51225</strong>: high-risk command execution by Windows PowerShell</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_51226</strong>: suspicious command execution by Windows PowerShell</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_52821</strong>: suspicious process startup in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_57242</strong>: malicious command execution in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_57340</strong>: downloading and running malicious files via Windows command line</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_57340</strong>: malicious file download and execution via Windows command line</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_39659</strong>: sensitive registry key protection in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_52816</strong>: high-risk account manipulation in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54365</strong>: creation of service auto-start items in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54366</strong>: creation of high-risk auto-start items in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54367</strong>: creation of scheduled node auto-start items in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54368</strong>: creation of registry auto-start items in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54369</strong>: creation of WMI auto-start items in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54365</strong>: service auto-start item creation in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54366</strong>: high-risk auto-start item creation in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54367</strong>: scheduled node auto-start item creation in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54368</strong>: registry auto-start item creation in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54369</strong>: WMI auto-start item creation in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_50869</strong>: unauthorized execution of high-risk commands in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_53272</strong>: privilege escalation by exploiting kernel vulnerabilities in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54395</strong>: unauthorized reading and writing of sensitive files in Linux</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_53272</strong>: privilege escalation exploiting kernel vulnerabilities in Linux</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54395</strong>: unauthorized read and write operations on sensitive files in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_57897</strong>: suspected privilege escalation in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_52825</strong>: unauthorized execution of high-risk commands in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_5507</strong>: malicious drivers in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_50876</strong>: evasion of security software in Linux</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_50876</strong>: security software evasion in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_53168</strong>: process debugging in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_54699</strong>: dynamic-link library hijacking in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_62981</strong>: bypassing security monitoring in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_52815</strong>: loading of high-risk drivers in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_52823</strong>: running high-risk ARK tools in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54373</strong>: evasion of security software in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54374</strong>: clearing intrusion traces in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_62981</strong>: security monitoring bypass in Linux</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_52815</strong>: high-risk driver loading in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_52823</strong>: high-risk ARK tool execution in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54373</strong>: security software evasion in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54374</strong>: intrusion trace cleanup in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_54265</strong>: PAM module hijacking in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_54953</strong>: HashDump attacks in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_54383</strong>: credential theft by Mimikatz in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_54383</strong>: Mimikatz credential theft in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_54384</strong>: HashDump attacks in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_50861</strong>: information probing in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_52818</strong>: information probing in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_54034</strong>: internal network scanning in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_51228</strong>: high-risk lateral movement tools in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_50870</strong>: reverse shells in Linux</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_50873</strong>: command execution by web shells</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_50873</strong>: command execution via web shells</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_51236</strong>: reverse shells in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_50877</strong>: malicious program communication in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_50884</strong>: suspicious worm script behavior in Linux</li>
@@ -137,7 +146,7 @@ public class OperateCommonOverallConfigRequest extends TeaModel {
      * <li><strong>USER-ENABLE-SWITCH-TYPE_51202</strong>: suspicious ransomware behavior in Linux</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_52827</strong>: ransomware virus in Windows</li>
      * <li><strong>USER-ENABLE-SWITCH-TYPE_52828</strong>: suspicious ransomware behavior in Windows</li>
-     * <li><strong>USER-ENABLE-SWITCH-TYPE_52829</strong>: delete system backups behavior in Windows</li>
+     * <li><strong>USER-ENABLE-SWITCH-TYPE_52829</strong>: delete system backups in Windows</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

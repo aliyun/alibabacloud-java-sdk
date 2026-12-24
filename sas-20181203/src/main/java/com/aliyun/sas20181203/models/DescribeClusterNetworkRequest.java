@@ -18,6 +18,18 @@ public class DescribeClusterNetworkRequest extends TeaModel {
     public Long endTime;
 
     /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The start timestamp. Unit: milliseconds.</p>
      * <blockquote>
      * <p>The difference between the start timestamp and end timestamp cannot exceed <strong>7</strong> days.</p>
@@ -41,6 +53,14 @@ public class DescribeClusterNetworkRequest extends TeaModel {
     }
     public Long getEndTime() {
         return this.endTime;
+    }
+
+    public DescribeClusterNetworkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeClusterNetworkRequest setStartTime(Long startTime) {

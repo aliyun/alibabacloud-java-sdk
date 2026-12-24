@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyClientConfStrategyRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>1766185894104675</p>
      */
@@ -46,7 +51,7 @@ public class ModifyClientConfStrategyRequest extends TeaModel {
     public String tagValue;
 
     /**
-     * <p>The UUID of the asset to query. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.</p>
+     * <p>The UUID of the asset. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.</p>
      * 
      * <strong>example:</strong>
      * <p>4fe8e1cd-3c37-4851-b9de-124da32c****</p>

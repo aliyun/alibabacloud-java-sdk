@@ -32,7 +32,7 @@ public class GetDefenceCountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of handled security alerts in Security Center.</p>
+     * <p>The number of security alerts handled by Security Center.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCheckRuleInstanceRequest extends TeaModel {
     /**
-     * <p>The page number of the current page for a paged query.</p>
+     * <p>The page number of the current page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,13 +14,13 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of instances.</p>
+     * <p>The instance list.</p>
      */
     @NameInMap("InstanceList")
     public java.util.List<ListCheckRuleInstanceRequestInstanceList> instanceList;
 
     /**
-     * <p>The maximum number of entries to return on each page for a paged query. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return on each page for paging in a paged query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,6 +29,11 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -36,7 +41,7 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The ID of the rule.</p>
+     * <p>The rule ID.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">LisCheckRule</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -97,7 +102,7 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
         /**
          * <p>The instance ID of the asset.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
+         * <p>Call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -107,9 +112,9 @@ public class ListCheckRuleInstanceRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The region where the asset resides.</p>
+         * <p>The region where the asset is located.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
+         * <p>Call the <a href="~~ListCheckInstanceResult~~">ListCheckInstanceResult</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -14,6 +14,9 @@ public class DescribeHybridProxyPolicyRequest extends TeaModel {
     @NameInMap("ClusterName")
     public String clusterName;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeHybridProxyPolicyRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeHybridProxyPolicyRequest self = new DescribeHybridProxyPolicyRequest();
         return TeaModel.build(map, self);
@@ -25,6 +28,14 @@ public class DescribeHybridProxyPolicyRequest extends TeaModel {
     }
     public String getClusterName() {
         return this.clusterName;
+    }
+
+    public DescribeHybridProxyPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -31,6 +31,9 @@ public class DescribeHybridProxyListRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeHybridProxyListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeHybridProxyListRequest self = new DescribeHybridProxyListRequest();
         return TeaModel.build(map, self);
@@ -58,6 +61,14 @@ public class DescribeHybridProxyListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeHybridProxyListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

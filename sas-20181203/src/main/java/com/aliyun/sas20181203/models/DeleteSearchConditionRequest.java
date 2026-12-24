@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DeleteSearchConditionRequest extends TeaModel {
     /**
-     * <p>The name of the saved search condition.</p>
+     * <p>The name of the frequently used filter condition.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeSearchCondition~~">DescribeSearchCondition</a> operation to obtain the name.</p>
+     * <p>Call the <a href="~~DescribeSearchCondition~~">DescribeSearchCondition</a> operation to obtain the value.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,19 @@ public class DeleteSearchConditionRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>19.12.XX.XX</p>
@@ -30,7 +42,7 @@ public class DeleteSearchConditionRequest extends TeaModel {
      * <p>The asset type. Default value: ecs. Valid values:</p>
      * <ul>
      * <li><strong>ecs</strong>: host asset</li>
-     * <li><strong>cloud_product</strong>: cloud service.</li>
+     * <li><strong>cloud_product</strong>: cloud service</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,6 +62,14 @@ public class DeleteSearchConditionRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public DeleteSearchConditionRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteSearchConditionRequest setSourceIp(String sourceIp) {

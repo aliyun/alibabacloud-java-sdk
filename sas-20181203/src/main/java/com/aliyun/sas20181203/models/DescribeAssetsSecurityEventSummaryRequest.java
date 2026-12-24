@@ -55,6 +55,9 @@ public class DescribeAssetsSecurityEventSummaryRequest extends TeaModel {
     @NameInMap("ContainerFieldValue")
     public String containerFieldValue;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -94,6 +97,14 @@ public class DescribeAssetsSecurityEventSummaryRequest extends TeaModel {
     }
     public String getContainerFieldValue() {
         return this.containerFieldValue;
+    }
+
+    public DescribeAssetsSecurityEventSummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeAssetsSecurityEventSummaryRequest setResourceOwnerId(Long resourceOwnerId) {

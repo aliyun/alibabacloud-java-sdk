@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateBackupPolicyShrinkRequest extends TeaModel {
     /**
-     * <p>The name of the anti-ransomware policy to create.</p>
+     * <p>The name of the protection policy to create.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +16,7 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><strong>IsDefault</strong>: The type of the anti-ransomware policy to create. Valid values:<ul>
+     * <li><strong>IsDefault</strong>: The type of the protection policy to create. Valid values:<ul>
      * <li><strong>1</strong>: recommended policy</li>
      * <li><strong>0</strong>: custom policy</li>
      * </ul>
@@ -24,14 +24,14 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
      * <li><strong>Include</strong>: The file types to protect. To protect all file types, set this parameter to [].</li>
      * <li><strong>Source</strong>: The server directories to protect. To protect all directories, set this parameter to [].</li>
      * <li><strong>ExcludeSystemPath</strong>: Specifies whether to exclude the specified directories. To exclude the directories, set this parameter to <strong>true</strong>. If you do not want to exclude the directories, you do not need to set this parameter.</li>
-     * <li><strong>Exclude</strong>: The specified directories for protection. If you do not specify directories, set this parameter to [].</li>
+     * <li><strong>Exclude</strong>: The specified protection directory addresses. If you do not specify protection directory addresses, set this parameter to [].</li>
      * <li><strong>Schedule</strong>: The execution time and interval of the data backup task. We recommend that you specify a time during off-peak hours and avoid exact hours. Examples:<ul>
-     * <li>Example 1: I|1583216092|P21D indicates that the data backup starts at 14:14:52 on March 3, 2020, and the execution interval of the backup policy is 3 weeks.</li>
-     * <li>Example 2: I|1583216092|PT24H indicates that the data backup starts at 14:14:52 on March 3, 2020, and the execution interval of the backup policy is 24 hours.</li>
+     * <li>Example 1: I|1583216092|P21D indicates that the data backup starts at 14:14:52 on March 3, 2020, and the backup policy is executed every 3 weeks.</li>
+     * <li>Example 2: I|1583216092|PT24H indicates that the data backup starts at 14:14:52 on March 3, 2020, and the backup policy is executed every 24 hours.</li>
      * </ul>
      * </li>
-     * <li><strong>Retention</strong>: The retention period of the backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</li>
-     * <li><strong>SpeedLimiter</strong>: The bandwidth limit for the backup network. Example: 0:24:30720 indicates that the bandwidth limit for the backup network is 30 MByte/s from 00:00 to 24:00.</li>
+     * <li><strong>Retention</strong>: The retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</li>
+     * <li><strong>SpeedLimiter</strong>: The backup network bandwidth limit. Example: 0:24:30720 indicates that the backup network bandwidth limit is 30 MByte/s from 00:00 to 24:00.</li>
      * <li><strong>UseVss</strong>: Specifies whether to enable the Volume Shadow Copy Service (VSS) feature for Windows. Valid values:<ul>
      * <li><strong>true</strong>: enabled</li>
      * <li><strong>false</strong>: disabled</li>
@@ -39,12 +39,12 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>The VSS feature is available only for Windows. Enabling this feature effectively reduces backup failures caused by file occupation by processes. We recommend that you enable this feature. After you enable this feature, file backup is not supported for disks in exFAT or FAT32 format.</p>
+     * <p>The VSS feature is available only for Windows systems. Enabling this feature effectively reduces backup failures of individual files caused by process occupation. We recommend that you enable this feature. After you enable this feature, file backup for exFAT and FAT32 disk formats is not supported.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;{&quot;IsDefault&quot;:1,&quot;Include&quot;:[],&quot;Source&quot;:[],&quot;Schedule&quot;:&quot;I|1648061040|PT24H&quot;,&quot;Retention&quot;:7,&quot;SpeedLimiter&quot;:&quot;&quot;,&quot;ExcludeSystemPath&quot;:true,&quot;Exclude&quot;:[&quot;/bin/&quot;,&quot;/usr/bin/&quot;,&quot;/sbin/&quot;,&quot;/boot/&quot;,&quot;/proc/&quot;,&quot;/sys/&quot;,&quot;/srv/&quot;,&quot;/lib/&quot;,&quot;/selinux/&quot;,&quot;/usr/sbin/&quot;,&quot;/run/&quot;,&quot;/lib32/&quot;,&quot;/lib64/&quot;,&quot;/lost+found/&quot;,&quot;/var/lib/kubelet/&quot;,&quot;/var/lib/ntp/proc&quot;,&quot;/var/lib/container&quot;,&quot;Windows&quot;,&quot;Python27&quot;,&quot;Program Files (x86)&quot;,&quot;Program Files&quot;,&quot;Boot&quot;,&quot;$RECYCLE.BIN&quot;,&quot;System Volume Information&quot;,&quot;Users\Administrator\NTUSER.DAT*&quot;,&quot;ProgramData&quot;,&quot;pagefile.sys&quot;,&quot;Users\Default\NTUSER.DAT*&quot;,&quot;Users\Administrator\ntuser.*&quot;],&quot;UseVss&quot;:true}&quot;</p>
+     * <p>{&quot;IsDefault&quot;:1,&quot;Include&quot;:[],&quot;Source&quot;:[],&quot;Schedule&quot;:&quot;I|1648061040|PT24H&quot;,&quot;Retention&quot;:7,&quot;SpeedLimiter&quot;:&quot;&quot;,&quot;ExcludeSystemPath&quot;:true,&quot;Exclude&quot;:[&quot;/bin/&quot;,&quot;/usr/bin/&quot;,&quot;/sbin/&quot;,&quot;/boot/&quot;,&quot;/proc/&quot;,&quot;/sys/&quot;,&quot;/srv/&quot;,&quot;/lib/&quot;,&quot;/selinux/&quot;,&quot;/usr/sbin/&quot;,&quot;/run/&quot;,&quot;/lib32/&quot;,&quot;/lib64/&quot;,&quot;/lost+found/&quot;,&quot;/var/lib/kubelet/&quot;,&quot;/var/lib/ntp/proc&quot;,&quot;/var/lib/container&quot;,&quot;Windows&quot;,&quot;Python27&quot;,&quot;Program Files (x86)&quot;,&quot;Program Files&quot;,&quot;Boot&quot;,&quot;$RECYCLE.BIN&quot;,&quot;System Volume Information&quot;,&quot;Users\Administrator\NTUSER.DAT*&quot;,&quot;ProgramData&quot;,&quot;pagefile.sys&quot;,&quot;Users\Default\NTUSER.DAT*&quot;,&quot;Users\Administrator\ntuser.*&quot;],&quot;UseVss&quot;:true}</p>
      */
     @NameInMap("Policy")
     public String policyShrink;
@@ -52,9 +52,9 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The region ID of the server that is not deployed on Alibaba Cloud.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeSupportRegion~~">DescribeSupportRegion</a> operation to query the regions supported by the anti-ransomware feature, and then select a supported region that is closest to the region where your non-Alibaba Cloud server is deployed.</p>
+     * <p>You can call the <a href="~~DescribeSupportRegion~~">DescribeSupportRegion</a> operation to query the regions supported by the anti-ransomware feature. Then, select a supported region that is closest to the region of your server.</p>
      * </blockquote>
-     * <p>This parameter is required when the ServerType parameter is set to OUT_CLOUD.</p>
+     * <p>This parameter is required when ServerType is set to OUT_CLOUD.</p>
      * 
      * <strong>example:</strong>
      * <p>ch-hangzhou</p>
@@ -63,7 +63,7 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
     public String policyRegionId;
 
     /**
-     * <p>The version of the anti-ransomware policy. Set the value to <strong>2.0.0</strong>.</p>
+     * <p>The version of the protection policy. Fixed value: <strong>2.0.0</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -73,6 +73,11 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
     public String policyVersion;
 
     /**
+     * <p>The ID of the member account (Alibaba Cloud account) in the resource directory.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -80,10 +85,10 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The asset selection method. Valid values:</p>
+     * <p>The method to cover assets. Valid values:</p>
      * <ul>
      * <li><strong>ALL_MACHINE</strong>: all assets<blockquote>
-     * <p>If you want to protect all assets of the specified server type, set this parameter to <strong>ALL_MACHINE</strong>. In this case, the <strong>UuidList</strong> parameter does not take effect. You can create only one policy that covers all assets of the same server type.</p>
+     * <p>To cover all assets of this type, set this parameter to <strong>ALL_MACHINE</strong>. In this case, <strong>UuidList</strong> is invalid. Only one policy that covers all assets can exist for the same server type.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -109,7 +114,10 @@ public class CreateBackupPolicyShrinkRequest extends TeaModel {
     public String serverType;
 
     /**
-     * <p>Specifies the UUIDs of the servers to protect.</p>
+     * <p>The UUIDs of the servers to protect.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;

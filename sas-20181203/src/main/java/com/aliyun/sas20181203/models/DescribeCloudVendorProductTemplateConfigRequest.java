@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudVendorProductTemplateConfigRequest extends TeaModel {
     /**
-     * <p>Set the language type for request and response messages, default is <strong>zh</strong>. Values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -17,10 +17,13 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>Cloud asset vendor. Values:</p>
+     * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
-     * <li><strong>CHAITIN</strong>: Chaitin Technology</li>
+     * <li><strong>CHAITIN</strong>: Chaitin</li>
      * <li><strong>FORTINET</strong>: Fortinet</li>
      * <li><strong>THREATBOOK</strong>: ThreatBook</li>
      * </ul>
@@ -42,6 +45,14 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeCloudVendorProductTemplateConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCloudVendorProductTemplateConfigRequest setVendor(String vendor) {

@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeBruteForceSummaryRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -19,6 +22,14 @@ public class DescribeBruteForceSummaryRequest extends TeaModel {
     public static DescribeBruteForceSummaryRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeBruteForceSummaryRequest self = new DescribeBruteForceSummaryRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeBruteForceSummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeBruteForceSummaryRequest setResourceOwnerId(Long resourceOwnerId) {

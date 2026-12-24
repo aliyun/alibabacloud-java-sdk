@@ -17,6 +17,9 @@ public class DeleteMonitorAccountRequest extends TeaModel {
     @NameInMap("AccountId")
     public String accountId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteMonitorAccountRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteMonitorAccountRequest self = new DeleteMonitorAccountRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DeleteMonitorAccountRequest extends TeaModel {
     }
     public String getAccountId() {
         return this.accountId;
+    }
+
+    public DeleteMonitorAccountRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

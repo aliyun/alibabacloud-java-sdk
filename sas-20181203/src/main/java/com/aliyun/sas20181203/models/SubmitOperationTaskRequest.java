@@ -7,7 +7,7 @@ public class SubmitOperationTaskRequest extends TeaModel {
     /**
      * <p>The ID of the check item.</p>
      * <blockquote>
-     * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the check item ID.</p>
+     * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to retrieve the check item ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,11 +18,12 @@ public class SubmitOperationTaskRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The task dimension for the submitted operation task. Valid values:</p>
+     * <p>The dimension of the operation task to submit. Valid values:</p>
      * <ul>
-     * <li>INSTANCE: instance dimension</li>
-     * <li>CHECK_ID: check item dimension</li>
+     * <li>INSTANCE: Instance dimension.</li>
+     * <li>CHECK_ID: Check item dimension.</li>
      * </ul>
+     * <p>This parameter is required. If this parameter is not specified, the service returns CspmParamIllegal (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>CHECK_ID</p>
@@ -31,15 +32,15 @@ public class SubmitOperationTaskRequest extends TeaModel {
     public String dimensionType;
 
     /**
-     * <p>The asset information required to submit instance tasks.</p>
+     * <p>The asset information required to submit the instance task.</p>
      */
     @NameInMap("OperationTaskInstances")
     public java.util.List<SubmitOperationTaskRequestOperationTaskInstances> operationTaskInstances;
 
     /**
-     * <p>The relation key associated with cross-page selection when submitting the operation.</p>
+     * <p>The association key for cross-page selection when submitting the operation.</p>
      * <blockquote>
-     * <p>Call the <a href="~~CreateAssetSelectionConfig~~">CreateAssetSelectionConfig</a> operation and use the BusinessType field to obtain the relation key.</p>
+     * <p>You can call the <a href="~~CreateAssetSelectionConfig~~">CreateAssetSelectionConfig</a> operation and use the BusinessType field to obtain the association key.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -49,12 +50,17 @@ public class SubmitOperationTaskRequest extends TeaModel {
     public String relationKey;
 
     /**
-     * <p>The temporary parameters required for the remediation task.</p>
+     * <p>The temporary parameters required for the repair task.</p>
      */
     @NameInMap("RepairTempParam")
     public java.util.List<SubmitOperationTaskRequestRepairTempParam> repairTempParam;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -62,10 +68,10 @@ public class SubmitOperationTaskRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The task type for the submitted task. Valid values:</p>
+     * <p>The type of the task to submit. Valid values:</p>
      * <ul>
-     * <li>REPAIR: remediation task</li>
-     * <li>ROLLBACK: rollback task</li>
+     * <li>REPAIR: Repair task.</li>
+     * <li>ROLLBACK: Rollback task.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -147,7 +153,7 @@ public class SubmitOperationTaskRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The region ID of the server.</p>
+         * <p>The ID of the region where the server resides.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -156,7 +162,7 @@ public class SubmitOperationTaskRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The task ID to roll back when performing a rollback task.</p>
+         * <p>The ID of the task to roll back.</p>
          * 
          * <strong>example:</strong>
          * <p>7d0b10e35e80c9e5ebac5f1054****</p>
@@ -168,10 +174,10 @@ public class SubmitOperationTaskRequest extends TeaModel {
          * <p>The asset vendor. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Alibaba Cloud asset</li>
-         * <li><strong>1</strong>: asset outside the cloud</li>
+         * <li><strong>1</strong>: Non-cloud asset</li>
          * <li><strong>2</strong>: IDC asset</li>
-         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>: asset from another cloud provider</li>
-         * <li><strong>8</strong>: lightweight asset</li>
+         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>: Assets on other clouds</li>
+         * <li><strong>8</strong>: Lightweight asset</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -221,7 +227,7 @@ public class SubmitOperationTaskRequest extends TeaModel {
 
     public static class SubmitOperationTaskRequestRepairTempParam extends TeaModel {
         /**
-         * <p>The name of the temporary remediation parameter.</p>
+         * <p>The name of the temporary repair parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>IPPort</p>
@@ -230,7 +236,7 @@ public class SubmitOperationTaskRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The value of the temporary remediation parameter.</p>
+         * <p>The value of the temporary repair parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.1XX.1XX</p>

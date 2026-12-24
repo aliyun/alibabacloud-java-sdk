@@ -15,7 +15,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public Long checkId;
 
     /**
-     * <p>The page number of the current page returned for a paging query.</p>
+     * <p>The page number of the current page returned during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -33,7 +33,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public String instanceIdKey;
 
     /**
-     * <p>The instance IDs of the cloud services to query.</p>
+     * <p>The instance ID set of the cloud services to query.</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
@@ -50,8 +50,8 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page for a paging query. Maximum value: 100.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -79,6 +79,8 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public String regionIdKey;
 
     /**
+     * <p>The ID of the member accounts in the folder of the resource directory. A member account is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -86,7 +88,7 @@ public class ListCheckInstanceResultRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The sort types for the check items.</p>
+     * <p>The sort types of the check items.</p>
      */
     @NameInMap("SortTypes")
     public java.util.List<String> sortTypes;

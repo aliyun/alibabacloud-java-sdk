@@ -7,9 +7,9 @@ public class DescribeFrontVulPatchListRequest extends TeaModel {
     /**
      * <p>The information about the Windows system vulnerability to query. The value is a JSON string that contains the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: the vulnerability name.</li>
-     * <li><strong>uuid</strong>: the UUID of the server that has the vulnerability.</li>
-     * <li><strong>tag</strong>: the vulnerability tag. Set this field to <strong>system</strong>, which indicates a system vulnerability.</li>
+     * <li><strong>name</strong>: the name of the vulnerability.</li>
+     * <li><strong>uuid</strong>: the UUID of the server where the vulnerability exists.</li>
+     * <li><strong>tag</strong>: the tag of the vulnerability. Set the value to <strong>system</strong>, which indicates a system vulnerability.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +23,7 @@ public class DescribeFrontVulPatchListRequest extends TeaModel {
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class DescribeFrontVulPatchListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The method to handle the vulnerability. Set this parameter to <strong>vul_fix</strong>, which indicates fixing the vulnerability.</p>
+     * <p>The operation type for the vulnerability. Set the value to <strong>vul_fix</strong>, which indicates fixing the vulnerability.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,19 @@ public class DescribeFrontVulPatchListRequest extends TeaModel {
     public String operateType;
 
     /**
-     * <p>The type of vulnerability to query. Set this parameter to <strong>sys</strong>, which indicates a Windows vulnerability.</p>
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The type of the vulnerability to query. Set the value to <strong>sys</strong>, which indicates a Windows system vulnerability.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,6 +91,14 @@ public class DescribeFrontVulPatchListRequest extends TeaModel {
     }
     public String getOperateType() {
         return this.operateType;
+    }
+
+    public DescribeFrontVulPatchListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeFrontVulPatchListRequest setType(String type) {

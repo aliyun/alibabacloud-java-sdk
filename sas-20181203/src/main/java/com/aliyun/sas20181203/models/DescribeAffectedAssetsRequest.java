@@ -39,6 +39,9 @@ public class DescribeAffectedAssetsRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeAffectedAssetsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeAffectedAssetsRequest self = new DescribeAffectedAssetsRequest();
         return TeaModel.build(map, self);
@@ -66,6 +69,14 @@ public class DescribeAffectedAssetsRequest extends TeaModel {
     }
     public String getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeAffectedAssetsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

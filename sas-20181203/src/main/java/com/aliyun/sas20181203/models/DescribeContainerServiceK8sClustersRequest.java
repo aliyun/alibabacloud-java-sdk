@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeContainerServiceK8sClustersRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -19,6 +22,14 @@ public class DescribeContainerServiceK8sClustersRequest extends TeaModel {
     public static DescribeContainerServiceK8sClustersRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeContainerServiceK8sClustersRequest self = new DescribeContainerServiceK8sClustersRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeContainerServiceK8sClustersRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeContainerServiceK8sClustersRequest setResourceOwnerId(Long resourceOwnerId) {

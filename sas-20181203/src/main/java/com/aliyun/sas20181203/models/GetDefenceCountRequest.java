@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetDefenceCountRequest extends TeaModel {
     /**
+     * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account. You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

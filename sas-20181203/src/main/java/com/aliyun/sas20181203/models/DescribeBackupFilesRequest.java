@@ -33,6 +33,9 @@ public class DescribeBackupFilesRequest extends TeaModel {
     @NameInMap("Path")
     public String path;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The hash value of the backup file version.</p>
      * <blockquote>
@@ -86,6 +89,14 @@ public class DescribeBackupFilesRequest extends TeaModel {
     }
     public String getPath() {
         return this.path;
+    }
+
+    public DescribeBackupFilesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeBackupFilesRequest setSnapshotHash(String snapshotHash) {

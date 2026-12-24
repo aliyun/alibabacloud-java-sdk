@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateHybridProxyClusterRequest extends TeaModel {
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster. This parameter is required. The cluster name must be unique within the same account. If a duplicate name is used, DataExists is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,6 +19,7 @@ public class CreateHybridProxyClusterRequest extends TeaModel {
      * <blockquote>
      * <p>The access IP address or domain name.</p>
      * </blockquote>
+     * <p>This parameter is required. If it is not provided, ILLEGAL_PARAM is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>117.71.xx.xx</p>
@@ -27,7 +28,7 @@ public class CreateHybridProxyClusterRequest extends TeaModel {
     public String ip;
 
     /**
-     * <p>The cluster remark.</p>
+     * <p>The description of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>testRemark</p>
@@ -36,6 +37,11 @@ public class CreateHybridProxyClusterRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

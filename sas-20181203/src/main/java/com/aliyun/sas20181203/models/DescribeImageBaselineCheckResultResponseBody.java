@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeImageBaselineCheckResultResponseBody extends TeaModel {
     /**
-     * <p>The details of the image baseline check results.</p>
+     * <p>The details of the image baseline check list.</p>
      */
     @NameInMap("BaselineResult")
     public java.util.List<DescribeImageBaselineCheckResultResponseBodyBaselineResult> baselineResult;
 
     /**
-     * <p>The paging information for a paged query.</p>
+     * <p>The page information for a paging query.</p>
      */
     @NameInMap("PageInfo")
     public DescribeImageBaselineCheckResultResponseBodyPageInfo pageInfo;
@@ -94,9 +94,9 @@ public class DescribeImageBaselineCheckResultResponseBody extends TeaModel {
         /**
          * <p>The risk level of the baseline. Valid values:</p>
          * <ul>
-         * <li><strong>high</strong>: high risk</li>
-         * <li><strong>medium</strong>: medium risk</li>
-         * <li><strong>low</strong>: low risk</li>
+         * <li><strong>high</strong>: high-risk</li>
+         * <li><strong>medium</strong>: medium-risk</li>
+         * <li><strong>low</strong>: low-risk</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,7 +260,7 @@ public class DescribeImageBaselineCheckResultResponseBody extends TeaModel {
 
     public static class DescribeImageBaselineCheckResultResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page when paging in a paged query.</p>
+         * <p>The number of entries returned on the current page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -269,7 +269,7 @@ public class DescribeImageBaselineCheckResultResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page when paging in a paged query.</p>
+         * <p>The page number of the current page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -278,7 +278,7 @@ public class DescribeImageBaselineCheckResultResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries returned per page when paging in a paged query.</p>
+         * <p>The maximum number of entries to return on each page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

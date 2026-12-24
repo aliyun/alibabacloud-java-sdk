@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeIdcAssetCriteriaRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>Indicates whether the corresponding IP address is valid. Valid values:</p>
      * <ul>
@@ -32,6 +35,14 @@ public class DescribeIdcAssetCriteriaRequest extends TeaModel {
     public static DescribeIdcAssetCriteriaRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeIdcAssetCriteriaRequest self = new DescribeIdcAssetCriteriaRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeIdcAssetCriteriaRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeIdcAssetCriteriaRequest setStatus(Integer status) {

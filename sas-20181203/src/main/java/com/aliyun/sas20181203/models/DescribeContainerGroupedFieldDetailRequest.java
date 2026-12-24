@@ -35,6 +35,9 @@ public class DescribeContainerGroupedFieldDetailRequest extends TeaModel {
     @NameInMap("GroupField")
     public String groupField;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeContainerGroupedFieldDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeContainerGroupedFieldDetailRequest self = new DescribeContainerGroupedFieldDetailRequest();
         return TeaModel.build(map, self);
@@ -54,6 +57,14 @@ public class DescribeContainerGroupedFieldDetailRequest extends TeaModel {
     }
     public String getGroupField() {
         return this.groupField;
+    }
+
+    public DescribeContainerGroupedFieldDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

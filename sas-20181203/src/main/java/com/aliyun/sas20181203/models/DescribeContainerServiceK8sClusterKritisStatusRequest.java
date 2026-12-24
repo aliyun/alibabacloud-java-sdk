@@ -16,6 +16,9 @@ public class DescribeContainerServiceK8sClusterKritisStatusRequest extends TeaMo
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -39,6 +42,14 @@ public class DescribeContainerServiceK8sClusterKritisStatusRequest extends TeaMo
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public DescribeContainerServiceK8sClusterKritisStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeContainerServiceK8sClusterKritisStatusRequest setResourceOwnerId(Long resourceOwnerId) {

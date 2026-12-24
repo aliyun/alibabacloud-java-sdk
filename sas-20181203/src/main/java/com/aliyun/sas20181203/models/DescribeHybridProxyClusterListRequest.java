@@ -14,7 +14,7 @@ public class DescribeHybridProxyClusterListRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The page number of the current page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,13 +23,25 @@ public class DescribeHybridProxyClusterListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query.</p>
+     * <p>The maximum number of entries per page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribeHybridProxyClusterListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeHybridProxyClusterListRequest self = new DescribeHybridProxyClusterListRequest();
@@ -58,6 +70,14 @@ public class DescribeHybridProxyClusterListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeHybridProxyClusterListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

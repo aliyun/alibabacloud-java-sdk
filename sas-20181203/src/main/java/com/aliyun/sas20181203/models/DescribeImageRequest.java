@@ -56,6 +56,9 @@ public class DescribeImageRequest extends TeaModel {
     @NameInMap("ImageTag")
     public String imageTag;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeImageRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeImageRequest self = new DescribeImageRequest();
         return TeaModel.build(map, self);
@@ -91,6 +94,14 @@ public class DescribeImageRequest extends TeaModel {
     }
     public String getImageTag() {
         return this.imageTag;
+    }
+
+    public DescribeImageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

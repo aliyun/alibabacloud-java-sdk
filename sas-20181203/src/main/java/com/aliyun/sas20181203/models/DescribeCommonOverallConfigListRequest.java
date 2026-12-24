@@ -4,8 +4,11 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeCommonOverallConfigListRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>119.136.XX.XX</p>
@@ -14,10 +17,7 @@ public class DescribeCommonOverallConfigListRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The types of the configuration items.</p>
-     * <blockquote>
-     * <p> You can query up to 50 types at a time.</p>
-     * </blockquote>
+     * <p>The list of configuration types. A single query supports a maximum of 50 configuration types.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TypeList")
@@ -26,6 +26,14 @@ public class DescribeCommonOverallConfigListRequest extends TeaModel {
     public static DescribeCommonOverallConfigListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeCommonOverallConfigListRequest self = new DescribeCommonOverallConfigListRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeCommonOverallConfigListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCommonOverallConfigListRequest setSourceIp(String sourceIp) {

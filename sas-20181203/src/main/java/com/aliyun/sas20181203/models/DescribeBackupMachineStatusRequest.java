@@ -30,6 +30,9 @@ public class DescribeBackupMachineStatusRequest extends TeaModel {
     @NameInMap("PolicyVersion")
     public String policyVersion;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The UUID of the server to query.</p>
      * <blockquote>
@@ -62,6 +65,14 @@ public class DescribeBackupMachineStatusRequest extends TeaModel {
     }
     public String getPolicyVersion() {
         return this.policyVersion;
+    }
+
+    public DescribeBackupMachineStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeBackupMachineStatusRequest setUuid(String uuid) {

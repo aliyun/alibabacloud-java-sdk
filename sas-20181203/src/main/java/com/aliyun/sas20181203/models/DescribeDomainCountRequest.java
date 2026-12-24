@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeDomainCountRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address.</p>
      * 
@@ -16,6 +19,14 @@ public class DescribeDomainCountRequest extends TeaModel {
     public static DescribeDomainCountRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeDomainCountRequest self = new DescribeDomainCountRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeDomainCountRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeDomainCountRequest setSourceIp(String sourceIp) {

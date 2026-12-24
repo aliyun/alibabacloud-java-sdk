@@ -5,13 +5,18 @@ import com.aliyun.tea.*;
 
 public class DeleteCheckItemRequest extends TeaModel {
     /**
-     * <p>The IDs of the check items.</p>
+     * <p>The list of check item IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("CheckIds")
     public java.util.List<Long> checkIds;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

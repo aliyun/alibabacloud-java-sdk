@@ -13,6 +13,9 @@ public class DeleteImageEventOperationRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteImageEventOperationRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteImageEventOperationRequest self = new DeleteImageEventOperationRequest();
         return TeaModel.build(map, self);
@@ -24,6 +27,14 @@ public class DeleteImageEventOperationRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public DeleteImageEventOperationRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

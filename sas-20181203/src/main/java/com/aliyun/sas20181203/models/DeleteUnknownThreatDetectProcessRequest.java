@@ -10,6 +10,9 @@ public class DeleteUnknownThreatDetectProcessRequest extends TeaModel {
     @NameInMap("ProcessIdList")
     public java.util.List<String> processIdList;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteUnknownThreatDetectProcessRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteUnknownThreatDetectProcessRequest self = new DeleteUnknownThreatDetectProcessRequest();
         return TeaModel.build(map, self);
@@ -21,6 +24,14 @@ public class DeleteUnknownThreatDetectProcessRequest extends TeaModel {
     }
     public java.util.List<String> getProcessIdList() {
         return this.processIdList;
+    }
+
+    public DeleteUnknownThreatDetectProcessRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

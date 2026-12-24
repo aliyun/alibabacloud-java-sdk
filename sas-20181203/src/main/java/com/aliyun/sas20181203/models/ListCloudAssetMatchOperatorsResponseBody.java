@@ -236,7 +236,7 @@ public class ListCloudAssetMatchOperatorsResponseBody extends TeaModel {
          * <li>LONG_GT: greater than </li>
          * <li>LONG_GTE: greater than or equal to </li>
          * <li>LONG_LT: less than </li>
-         * <li>LONG_LTE: less than or equal to<details></li>
+         * <li>LONG_LTE: less than or equal to</li>
          * </ol>
          * 
          * <strong>example:</strong>

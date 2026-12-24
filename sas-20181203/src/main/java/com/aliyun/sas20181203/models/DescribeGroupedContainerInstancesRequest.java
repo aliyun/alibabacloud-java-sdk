@@ -92,6 +92,9 @@ public class DescribeGroupedContainerInstancesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeGroupedContainerInstancesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeGroupedContainerInstancesRequest self = new DescribeGroupedContainerInstancesRequest();
         return TeaModel.build(map, self);
@@ -151,6 +154,14 @@ public class DescribeGroupedContainerInstancesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeGroupedContainerInstancesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

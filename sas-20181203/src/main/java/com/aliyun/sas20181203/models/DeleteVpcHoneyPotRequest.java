@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DeleteVpcHoneyPotRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The VPC ID of the honeypot instance to be deleted.</p>
      * <blockquote>
@@ -20,6 +23,14 @@ public class DeleteVpcHoneyPotRequest extends TeaModel {
     public static DeleteVpcHoneyPotRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteVpcHoneyPotRequest self = new DeleteVpcHoneyPotRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DeleteVpcHoneyPotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DeleteVpcHoneyPotRequest setVpcId(String vpcId) {

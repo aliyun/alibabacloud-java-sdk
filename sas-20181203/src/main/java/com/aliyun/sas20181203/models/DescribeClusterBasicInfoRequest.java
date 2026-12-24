@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeClusterBasicInfoRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster that you want to query.</p>
+     * <p>The ID of the cluster to query.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -18,9 +18,21 @@ public class DescribeClusterBasicInfoRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The operation dimension of the target switch configuration. Valid values:</p>
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The operation dimension for the target switch configuration. Valid values:</p>
      * <ul>
-     * <li><strong>Cluster</strong>: cluster ID.</li>
+     * <li><strong>Cluster</strong>: cluster ID</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -34,7 +46,7 @@ public class DescribeClusterBasicInfoRequest extends TeaModel {
      * <p>The configuration type. Valid values:</p>
      * <ul>
      * <li><strong>containerNetwork</strong>: container network topology switch</li>
-     * <li><strong>interceptionSwitch</strong>: cluster microsegmentation switch.</li>
+     * <li><strong>interceptionSwitch</strong>: cluster micro-segmentation switch</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -55,6 +67,14 @@ public class DescribeClusterBasicInfoRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public DescribeClusterBasicInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeClusterBasicInfoRequest setTargetType(String targetType) {

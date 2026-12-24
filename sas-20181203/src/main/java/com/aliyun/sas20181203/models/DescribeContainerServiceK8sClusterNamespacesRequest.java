@@ -13,6 +13,9 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends TeaMode
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -36,6 +39,14 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends TeaMode
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public DescribeContainerServiceK8sClusterNamespacesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeContainerServiceK8sClusterNamespacesRequest setResourceOwnerId(Long resourceOwnerId) {

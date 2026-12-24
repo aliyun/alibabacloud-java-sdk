@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAuthSummaryResponseBody extends TeaModel {
     /**
-     * <p>Specifies whether to allow pay-as-you-go authorization when you make a new purchase. Valid values:</p>
+     * <p>Specifies whether pay-as-you-go authorization is allowed for new purchases. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Not allowed.</li>
      * <li><strong>1</strong>: Allowed.</li>
@@ -18,7 +18,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public Integer allowPartialBuy;
 
     /**
-     * <p>Specifies whether to allow upgrading to pay-as-you-go authorization during an upgrade. Valid values:</p>
+     * <p>Specifies whether upgrading to pay-as-you-go authorization is allowed during an upgrade. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Not allowed.</li>
      * <li><strong>1</strong>: Allowed.</li>
@@ -31,7 +31,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public Integer allowUpgradePartialBuy;
 
     /**
-     * <p>Specifies whether to allow immediate unbinding of all bound assets. Valid values:</p>
+     * <p>Specifies whether all bound assets can be immediately unbound. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No.</li>
      * <li><strong>1</strong>: Yes.</li>
@@ -44,7 +44,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public Integer allowUserUnbind;
 
     /**
-     * <p>Specifies whether to automatically bind new assets when you activate the subscription service for Security Center. Valid values:</p>
+     * <p>Specifies whether newly added assets are automatically bound when the subscription Host and Container Security service is activated. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Disabled.</li>
      * <li><strong>1</strong>: Enabled.</li>
@@ -57,7 +57,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public Integer autoBind;
 
     /**
-     * <p>Specifies whether to verify the machine version for cluster nodes. Valid values:</p>
+     * <p>Specifies whether cluster nodes need to verify the machine version. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No.</li>
      * <li><strong>1</strong>: Yes.</li>
@@ -70,7 +70,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public Integer clusterNodeCheck;
 
     /**
-     * <p>Specifies whether to authorize all assets by default. Valid values:</p>
+     * <p>Specifies whether default authorization is applied to all assets. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No.</li>
      * <li><strong>1</strong>: Yes.</li>
@@ -105,7 +105,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public Boolean hasPreBindSetting;
 
     /**
-     * <p>The highest edition of Security Center that you purchased. Valid values:</p>
+     * <p>The highest purchased edition of Security Center. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Free Edition</li>
      * <li><strong>3</strong>: Enterprise Edition</li>
@@ -138,7 +138,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public String invalidBindStatus;
 
     /**
-     * <p>Specifies whether multiple editions are used. Valid values:</p>
+     * <p>Specifies whether multiple versions are used. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No.</li>
      * <li><strong>1</strong>: Yes.</li>
@@ -157,7 +157,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public GetAuthSummaryResponseBodyMachine machine;
 
     /**
-     * <p>The protection edition of the pay-as-you-go service for Security Center. This is the highest protection edition among all bound hosts. Valid values:  </p>
+     * <p>The protection edition of the pay-as-you-go Host and Container Security service. This is the highest protection edition among all bound hosts. Valid values:  </p>
      * <ul>
      * <li><strong>1</strong>: Free Edition </li>
      * <li><strong>3</strong>: Enterprise Edition</li>
@@ -173,7 +173,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public String postPaidHighestVersion;
 
     /**
-     * <p>Specifies whether to automatically bind new hosts for the pay-as-you-go service of Security Center. Valid values:</p>
+     * <p>Specifies whether newly added hosts are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: Disabled.</li>
      * <li><strong>1</strong>: Enabled.</li>
@@ -186,7 +186,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public String postPaidHostAutoBind;
 
     /**
-     * <p>The edition to which new assets are automatically bound for the pay-as-you-go service of Security Center. Valid values:</p>
+     * <p>The edition to which newly added assets are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Free Edition </li>
      * <li><strong>3</strong>: Enterprise Edition</li>
@@ -202,13 +202,13 @@ public class GetAuthSummaryResponseBody extends TeaModel {
     public String postPaidHostAutoBindVersion;
 
     /**
-     * <p>The pay-as-you-go service authorization statistics for Security Center.</p>
+     * <p>The service authorization statistics for the pay-as-you-go Host and Container Security.</p>
      */
     @NameInMap("PostPaidVersionSummary")
     public java.util.List<GetAuthSummaryResponseBodyPostPaidVersionSummary> postPaidVersionSummary;
 
     /**
-     * <p>The ID of the request. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.</p>
+     * <p>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0B48AB3C-***-B9270EF46038</p>
@@ -432,7 +432,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
 
     public static class GetAuthSummaryResponseBodyMachine extends TeaModel {
         /**
-         * <p>The number of cores for assets that are bound to authorizations.</p>
+         * <p>The number of cores for assets bound with authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -441,7 +441,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer bindCoreCount;
 
         /**
-         * <p>The number of assets that are bound to authorizations.</p>
+         * <p>The number of bound assets.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -450,7 +450,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer bindEcsCount;
 
         /**
-         * <p>The number of cores for assets that are bound to pay-as-you-go authorizations.</p>
+         * <p>The number of cores for assets bound with pay-as-you-go authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -459,7 +459,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer postPaidBindCoreCount;
 
         /**
-         * <p>The number of assets that are bound to pay-as-you-go authorizations.</p>
+         * <p>The number of assets bound with pay-as-you-go authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -486,7 +486,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer riskEcsCount;
 
         /**
-         * <p>The total number of cores for assets.</p>
+         * <p>The total number of cores for all assets.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -504,7 +504,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer totalEcsCount;
 
         /**
-         * <p>The number of cores for assets that are not bound to authorizations.</p>
+         * <p>The number of cores for unbound assets.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -513,7 +513,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer unBindCoreCount;
 
         /**
-         * <p>The number of assets that are not bound to authorizations.</p>
+         * <p>The number of unbound assets.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -612,9 +612,9 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         /**
          * <p>The type of authorization consumed during binding. Valid values:</p>
          * <ul>
-         * <li><strong>ASSET</strong>: Consumes the number of authorizations.</li>
-         * <li><strong>CORE</strong>: Consumes the number of authorization cores.</li>
-         * <li><strong>ASSET_AND_CORE</strong>: Consumes both the number of authorizations and the number of authorization cores.</li>
+         * <li><strong>ASSET</strong>: Consumes asset authorizations.</li>
+         * <li><strong>CORE</strong>: Consumes core authorizations.</li>
+         * <li><strong>ASSET_AND_CORE</strong>: Consumes both asset and core authorizations.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -624,7 +624,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public String authBindType;
 
         /**
-         * <p>The number of free authorization cores.</p>
+         * <p>The number of free core authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -633,7 +633,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer freeCoreCount;
 
         /**
-         * <p>The number of free authorizations.</p>
+         * <p>The number of free asset authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -667,7 +667,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer index;
 
         /**
-         * <p>The number of used authorization cores.</p>
+         * <p>The number of used core authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -679,7 +679,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Long usedCoreCount;
 
         /**
-         * <p>The number of used authorizations.</p>
+         * <p>The number of used asset authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -691,7 +691,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Long usedEcsCount;
 
         /**
-         * <p>The pay-as-you-go edition bound to the host asset. Valid values:  </p>
+         * <p>The pay-as-you-go edition bound to the host assets. Valid values:  </p>
          * <ul>
          * <li><strong>1</strong>: Free Edition </li>
          * <li><strong>3</strong>: Enterprise Edition</li>
@@ -781,9 +781,9 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         /**
          * <p>The type of authorization consumed during binding. Valid values:</p>
          * <ul>
-         * <li>ASSET: Consumes the number of authorizations.</li>
-         * <li>CORE: Consumes the number of authorization cores.</li>
-         * <li>ASSET_AND_CORE: Consumes both the number of authorizations and the number of authorization cores.</li>
+         * <li>ASSET: Consumes asset authorizations.</li>
+         * <li>CORE: Consumes core authorizations.</li>
+         * <li>ASSET_AND_CORE: Consumes both asset and core authorizations.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -809,7 +809,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer index;
 
         /**
-         * <p>The total number of authorization cores.</p>
+         * <p>The total number of core authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -821,7 +821,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer totalCoreAuthCount;
 
         /**
-         * <p>The total number of authorizations for the current edition.</p>
+         * <p>The total number of asset authorizations for the current edition.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -833,7 +833,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer totalCount;
 
         /**
-         * <p>The total number of authorizations.</p>
+         * <p>The total number of asset authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -845,7 +845,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer totalEcsAuthCount;
 
         /**
-         * <p>The number of unused authorizations.</p>
+         * <p>The number of unused asset authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -857,7 +857,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer unUsedCount;
 
         /**
-         * <p>The number of unused authorization cores.</p>
+         * <p>The number of unused core authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -869,7 +869,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer unusedCoreAuthCount;
 
         /**
-         * <p>The number of unused authorizations.</p>
+         * <p>The number of unused asset authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -881,7 +881,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer unusedEcsAuthCount;
 
         /**
-         * <p>The number of used authorization cores.</p>
+         * <p>The number of used core authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.</p>
          * </blockquote>
@@ -893,7 +893,7 @@ public class GetAuthSummaryResponseBody extends TeaModel {
         public Integer usedCoreCount;
 
         /**
-         * <p>The number of used authorizations.</p>
+         * <p>The number of used asset authorizations.</p>
          * <blockquote>
          * <p>This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.</p>
          * </blockquote>

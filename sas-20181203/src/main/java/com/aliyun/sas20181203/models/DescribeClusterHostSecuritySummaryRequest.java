@@ -45,6 +45,9 @@ public class DescribeClusterHostSecuritySummaryRequest extends TeaModel {
     @NameInMap("ContainerFieldValue")
     public String containerFieldValue;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -97,6 +100,14 @@ public class DescribeClusterHostSecuritySummaryRequest extends TeaModel {
     }
     public String getContainerFieldValue() {
         return this.containerFieldValue;
+    }
+
+    public DescribeClusterHostSecuritySummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeClusterHostSecuritySummaryRequest setResourceOwnerId(Long resourceOwnerId) {

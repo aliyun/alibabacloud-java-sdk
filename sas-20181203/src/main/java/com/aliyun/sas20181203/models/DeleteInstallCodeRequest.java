@@ -17,6 +17,9 @@ public class DeleteInstallCodeRequest extends TeaModel {
     @NameInMap("CaptchaCode")
     public String captchaCode;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DeleteInstallCodeRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteInstallCodeRequest self = new DeleteInstallCodeRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DeleteInstallCodeRequest extends TeaModel {
     }
     public String getCaptchaCode() {
         return this.captchaCode;
+    }
+
+    public DeleteInstallCodeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

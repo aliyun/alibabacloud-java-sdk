@@ -17,6 +17,18 @@ public class DescribeCheckWarningCountRequest extends TeaModel {
     public Long checkId;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The ID of the risk item.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeCheckWarningSummary~~">DescribeCheckWarningSummary</a> operation to obtain the ID of the risk item.</p>
@@ -54,6 +66,14 @@ public class DescribeCheckWarningCountRequest extends TeaModel {
     }
     public Long getCheckId() {
         return this.checkId;
+    }
+
+    public DescribeCheckWarningCountRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCheckWarningCountRequest setRiskId(Long riskId) {

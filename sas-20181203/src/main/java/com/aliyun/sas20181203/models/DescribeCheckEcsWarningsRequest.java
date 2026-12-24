@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeCheckEcsWarningsRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The IP address of the access source.</p>
      * 
@@ -16,6 +19,14 @@ public class DescribeCheckEcsWarningsRequest extends TeaModel {
     public static DescribeCheckEcsWarningsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeCheckEcsWarningsRequest self = new DescribeCheckEcsWarningsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeCheckEcsWarningsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeCheckEcsWarningsRequest setSourceIp(String sourceIp) {

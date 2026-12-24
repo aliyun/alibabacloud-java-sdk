@@ -218,6 +218,9 @@ public class DescribeAffectedMaliciousFileImagesRequest extends TeaModel {
     @NameInMap("RepoRegionId")
     public String repoRegionId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The collection of scan ranges.</p>
      */
@@ -394,6 +397,14 @@ public class DescribeAffectedMaliciousFileImagesRequest extends TeaModel {
     }
     public String getRepoRegionId() {
         return this.repoRegionId;
+    }
+
+    public DescribeAffectedMaliciousFileImagesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeAffectedMaliciousFileImagesRequest setScanRange(java.util.List<String> scanRange) {

@@ -83,6 +83,9 @@ public class DescribeContainerTagsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeContainerTagsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeContainerTagsRequest self = new DescribeContainerTagsRequest();
         return TeaModel.build(map, self);
@@ -142,6 +145,14 @@ public class DescribeContainerTagsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeContainerTagsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

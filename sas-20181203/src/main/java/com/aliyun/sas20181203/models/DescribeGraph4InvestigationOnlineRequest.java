@@ -47,6 +47,9 @@ public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     @NameInMap("Namespace")
     public String namespace;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The vertex ID. You do not need to specify this parameter.</p>
      * 
@@ -91,6 +94,14 @@ public class DescribeGraph4InvestigationOnlineRequest extends TeaModel {
     }
     public String getNamespace() {
         return this.namespace;
+    }
+
+    public DescribeGraph4InvestigationOnlineRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeGraph4InvestigationOnlineRequest setVertexId(String vertexId) {
