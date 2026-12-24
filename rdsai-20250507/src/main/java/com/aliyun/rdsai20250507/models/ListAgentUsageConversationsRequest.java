@@ -67,6 +67,15 @@ public class ListAgentUsageConversationsRequest extends TeaModel {
     @NameInMap("Sources")
     public String sources;
 
+    /**
+     * <p>Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>postpay</p>
+     */
+    @NameInMap("UsageTypes")
+    public String usageTypes;
+
     public static ListAgentUsageConversationsRequest build(java.util.Map<String, ?> map) throws Exception {
         ListAgentUsageConversationsRequest self = new ListAgentUsageConversationsRequest();
         return TeaModel.build(map, self);
@@ -126,6 +135,14 @@ public class ListAgentUsageConversationsRequest extends TeaModel {
     }
     public String getSources() {
         return this.sources;
+    }
+
+    public ListAgentUsageConversationsRequest setUsageTypes(String usageTypes) {
+        this.usageTypes = usageTypes;
+        return this;
+    }
+    public String getUsageTypes() {
+        return this.usageTypes;
     }
 
 }

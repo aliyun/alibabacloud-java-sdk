@@ -4834,6 +4834,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Sources", request.sources);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.usageTypes)) {
+            query.put("UsageTypes", request.usageTypes);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
