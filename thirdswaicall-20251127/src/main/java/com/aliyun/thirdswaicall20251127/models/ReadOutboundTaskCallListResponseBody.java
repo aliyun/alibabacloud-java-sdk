@@ -4,33 +4,69 @@ package com.aliyun.thirdswaicall20251127.models;
 import com.aliyun.tea.*;
 
 public class ReadOutboundTaskCallListResponseBody extends TeaModel {
+    /**
+     * <strong>example:</strong>
+     * <p>200</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
     @NameInMap("Current")
     public Integer current;
 
+    /**
+     * <strong>example:</strong>
+     * <p>successful</p>
+     */
     @NameInMap("Message")
     public String message;
 
     @NameInMap("Records")
     public java.util.List<ReadOutboundTaskCallListResponseBodyRecords> records;
 
+    /**
+     * <strong>example:</strong>
+     * <p>202BFA44-28D8-571E-B992-BA70F2E92FB0</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("Size")
     public Integer size;
 
+    /**
+     * <strong>example:</strong>
+     * <p>True</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <strong>example:</strong>
+     * <p>1743387963</p>
+     */
     @NameInMap("Timestamp")
     public String timestamp;
 
+    /**
+     * <strong>example:</strong>
+     * <p>3</p>
+     */
     @NameInMap("Total")
     public Long total;
 
+    /**
+     * <strong>example:</strong>
+     * <p>F47D4976-FC5A-5687-A890-B7923D3B429B</p>
+     */
     @NameInMap("TraceId")
     public String traceId;
 
@@ -222,6 +258,10 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
     }
 
     public static class ReadOutboundTaskCallListResponseBodyRecords extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
         @NameInMap("BillingDuration")
         public Long billingDuration;
 
@@ -323,6 +363,10 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         @NameInMap("GmtModified")
         public String gmtModified;
 
+        /**
+         * <strong>example:</strong>
+         * <p>用户</p>
+         */
         @NameInMap("HangupDirection")
         public String hangupDirection;
 
@@ -374,6 +418,20 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
          */
         @NameInMap("RetryCount")
         public Integer retryCount;
+
+        /**
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("Robot")
+        public Boolean robot;
+
+        /**
+         * <strong>example:</strong>
+         * <p>语音通话</p>
+         */
+        @NameInMap("RobotReason")
+        public String robotReason;
 
         /**
          * <strong>example:</strong>
@@ -614,6 +672,22 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         }
         public Integer getRetryCount() {
             return this.retryCount;
+        }
+
+        public ReadOutboundTaskCallListResponseBodyRecords setRobot(Boolean robot) {
+            this.robot = robot;
+            return this;
+        }
+        public Boolean getRobot() {
+            return this.robot;
+        }
+
+        public ReadOutboundTaskCallListResponseBodyRecords setRobotReason(String robotReason) {
+            this.robotReason = robotReason;
+            return this;
+        }
+        public String getRobotReason() {
+            return this.robotReason;
         }
 
         public ReadOutboundTaskCallListResponseBodyRecords setSceneId(String sceneId) {

@@ -72,6 +72,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("EncryptCall", request.encryptCall);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.outBizId)) {
+            body.put("OutBizId", request.outBizId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.promptVariables)) {
             body.put("PromptVariables", request.promptVariables);
         }

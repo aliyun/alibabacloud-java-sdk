@@ -62,6 +62,13 @@ public class CreateCallOutboundInstantRequest extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>dsadas12312</p>
+     */
+    @NameInMap("OutBizId")
+    public String outBizId;
+
+    /**
+     * <strong>example:</strong>
      * <p>{&quot;start&quot;:&quot;2220&quot;}</p>
      */
     @NameInMap("PromptVariables")
@@ -141,6 +148,14 @@ public class CreateCallOutboundInstantRequest extends TeaModel {
     }
     public Boolean getEncryptCall() {
         return this.encryptCall;
+    }
+
+    public CreateCallOutboundInstantRequest setOutBizId(String outBizId) {
+        this.outBizId = outBizId;
+        return this;
+    }
+    public String getOutBizId() {
+        return this.outBizId;
     }
 
     public CreateCallOutboundInstantRequest setPromptVariables(String promptVariables) {
