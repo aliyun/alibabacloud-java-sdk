@@ -342,6 +342,15 @@ public class CreateDistributionResponseBody extends TeaModel {
         public String draftId;
 
         /**
+         * <p>The current website draft version. This value is empty or 0 for old batches.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("DraftVersion")
+        public Long draftVersion;
+
+        /**
          * <p>The ID returned by the platform.</p>
          * 
          * <strong>example:</strong>
@@ -478,6 +487,14 @@ public class CreateDistributionResponseBody extends TeaModel {
         }
         public String getDraftId() {
             return this.draftId;
+        }
+
+        public CreateDistributionResponseBodyModuleDrafts setDraftVersion(Long draftVersion) {
+            this.draftVersion = draftVersion;
+            return this;
+        }
+        public Long getDraftVersion() {
+            return this.draftVersion;
         }
 
         public CreateDistributionResponseBodyModuleDrafts setExternalId(String externalId) {

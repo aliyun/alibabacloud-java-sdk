@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeBase extends TeaModel {
     /**
-     * <p>The creation time, represented as a UNIX timestamp in milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1795658400000</p>
      */
@@ -14,17 +12,13 @@ public class BrandKnowledgeBase extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>The profile of the brand or collection object.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides software services to enterprises</p>
+     * <p>面向企业提供软件服务</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The ID of the brand knowledge base.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkb_example001</p>
      */
@@ -32,38 +26,26 @@ public class BrandKnowledgeBase extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The brand name.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Example Technology</p>
+     * <p>示例科技</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The URL of the official brand website.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/">https://example.com/</a></p>
      */
     @NameInMap("OfficialSiteUrl")
     public String officialSiteUrl;
 
-    /**
-     * <p>The structured brand profile.</p>
-     */
     @NameInMap("Profile")
     public BrandKnowledgeProfile profile;
 
-    /**
-     * <p>The list of suggested questions for GEO monitoring.</p>
-     */
     @NameInMap("Questions")
     public java.util.List<BrandKnowledgeQuestion> questions;
 
     /**
-     * <p>The status of the brand knowledge base.</p>
-     * 
      * <strong>example:</strong>
      * <p>ACTIVE</p>
      */
@@ -71,8 +53,6 @@ public class BrandKnowledgeBase extends TeaModel {
     public String status;
 
     /**
-     * <p>The last update time, represented as a UNIX timestamp in milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1795658460000</p>
      */
@@ -80,8 +60,6 @@ public class BrandKnowledgeBase extends TeaModel {
     public Long updatedAt;
 
     /**
-     * <p>The record version number used to detect concurrent modifications.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */

@@ -5,32 +5,23 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeIntakePreview extends TeaModel {
     /**
-     * <p>The extracted or parsed body text.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Example Technology provides enterprise software services</p>
+     * <p>示例科技提供企业软件服务。</p>
      */
     @NameInMap("Content")
     public String content;
 
     /**
-     * <p>The brand or collection target profile.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides software services to enterprises</p>
+     * <p>面向企业提供软件服务</p>
      */
     @NameInMap("Description")
     public String description;
 
-    /**
-     * <p>The list of web pages discovered or processed.</p>
-     */
     @NameInMap("Pages")
     public java.util.List<BrandKnowledgePageLink> pages;
 
     /**
-     * <p>The source web address of the data.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/about">https://example.com/about</a></p>
      */
@@ -38,10 +29,8 @@ public class BrandKnowledgeIntakePreview extends TeaModel {
     public String sourceUrl;
 
     /**
-     * <p>The web page or content title.</p>
-     * 
      * <strong>example:</strong>
-     * <p>About Example Technology</p>
+     * <p>关于示例科技</p>
      */
     @NameInMap("Title")
     public String title;

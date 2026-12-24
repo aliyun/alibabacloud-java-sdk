@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeChunk extends TeaModel {
     /**
-     * <p>The knowledge base chunk ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>chunk_example001</p>
      */
@@ -14,26 +12,20 @@ public class BrandKnowledgeChunk extends TeaModel {
     public String chunkId;
 
     /**
-     * <p>The extracted or parsed content.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Sample Technology provides enterprise software services</p>
+     * <p>示例科技提供企业软件服务。</p>
      */
     @NameInMap("Content")
     public String content;
 
     /**
-     * <p>The hierarchical title of the chunk in the original document.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Products and services</p>
+     * <p>产品与服务</p>
      */
     @NameInMap("HierarchicalTitle")
     public String hierarchicalTitle;
 
     /**
-     * <p>The page number of the chunk in the source document.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */

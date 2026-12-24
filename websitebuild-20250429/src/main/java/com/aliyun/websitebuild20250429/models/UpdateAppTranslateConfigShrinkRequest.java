@@ -24,7 +24,7 @@ public class UpdateAppTranslateConfigShrinkRequest extends TeaModel {
     public String displayMode;
 
     /**
-     * <p>Specifies whether to enable the translation feature.</p>
+     * <p>Specifies whether the translation feature is enabled.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class UpdateAppTranslateConfigShrinkRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.</p>
+     * <p>Specifies whether to skip real-time translation when a crawler user agent is detected. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -58,7 +58,7 @@ public class UpdateAppTranslateConfigShrinkRequest extends TeaModel {
     public String targetLanguagesShrink;
 
     /**
-     * <p>The target DOM CSS selector when DisplayMode is set to selector.</p>
+     * <p>The target DOM CSS selector when displayMode is set to selector.</p>
      * 
      * <strong>example:</strong>
      * <p>#lang-switch</p>

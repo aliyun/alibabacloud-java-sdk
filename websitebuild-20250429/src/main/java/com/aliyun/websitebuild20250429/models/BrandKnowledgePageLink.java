@@ -5,17 +5,13 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgePageLink extends TeaModel {
     /**
-     * <p>The web page or content title.</p>
-     * 
      * <strong>example:</strong>
-     * <p>About Sample Technology</p>
+     * <p>关于示例科技</p>
      */
     @NameInMap("Title")
     public String title;
 
     /**
-     * <p>The original web address.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/about">https://example.com/about</a></p>
      */

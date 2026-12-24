@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class MarketingContentTodo extends TeaModel {
     /**
-     * <p>The article ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>article_example001</p>
      */
@@ -14,8 +12,6 @@ public class MarketingContentTodo extends TeaModel {
     public String articleId;
 
     /**
-     * <p>The article creation session ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>conversation_example001</p>
      */
@@ -23,8 +19,6 @@ public class MarketingContentTodo extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The content creation plan ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>plan_example001</p>
      */
@@ -32,8 +26,6 @@ public class MarketingContentTodo extends TeaModel {
     public String planId;
 
     /**
-     * <p>The GEO project ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>AW20261126000000000001</p>
      */
@@ -41,8 +33,6 @@ public class MarketingContentTodo extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The reason for adding the entry to the to-do list.</p>
-     * 
      * <strong>example:</strong>
      * <p>WEBSITE_PUBLISH_FAILED</p>
      */
@@ -50,8 +40,6 @@ public class MarketingContentTodo extends TeaModel {
     public String reason;
 
     /**
-     * <p>The scheduled publication date of the entry in yyyy-MM-dd format.</p>
-     * 
      * <strong>example:</strong>
      * <p>2026-11-26</p>
      */
@@ -59,8 +47,6 @@ public class MarketingContentTodo extends TeaModel {
     public String scheduledAt;
 
     /**
-     * <p>The distribution status of the social media channel.</p>
-     * 
      * <strong>example:</strong>
      * <p>PENDING</p>
      */
@@ -68,17 +54,13 @@ public class MarketingContentTodo extends TeaModel {
     public String socialStatus;
 
     /**
-     * <p>The web page or content title.</p>
-     * 
      * <strong>example:</strong>
-     * <p>About Example Technology</p>
+     * <p>关于示例科技</p>
      */
     @NameInMap("Title")
     public String title;
 
     /**
-     * <p>The calendar topic ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>topic_example001</p>
      */
@@ -86,8 +68,6 @@ public class MarketingContentTodo extends TeaModel {
     public String topicId;
 
     /**
-     * <p>The distribution status of the official website channel.</p>
-     * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
      */

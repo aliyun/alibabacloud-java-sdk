@@ -5,32 +5,23 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeMaterial extends TeaModel {
     /**
-     * <p>The document ID of the current available version.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkd_example001</p>
      */
     @NameInMap("CurrentDocumentId")
     public String currentDocumentId;
 
-    /**
-     * <p>Specifies whether the material is enabled for retrieval.</p>
-     */
     @NameInMap("Enabled")
     public Boolean enabled;
 
     /**
-     * <p>The error message displayed when a single page fails to be imported.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Material quota exceeded</p>
+     * <p>资料额度已满</p>
      */
     @NameInMap("ImportErrorMessage")
     public String importErrorMessage;
 
     /**
-     * <p>The import status of the web material.</p>
-     * 
      * <strong>example:</strong>
      * <p>SUCCEEDED</p>
      */
@@ -38,8 +29,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String importStatus;
 
     /**
-     * <p>The ID of the brand knowledge base.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkb_example001</p>
      */
@@ -47,8 +36,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String knowledgeBaseId;
 
     /**
-     * <p>The ID of the brand material.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkm_example001</p>
      */
@@ -56,17 +43,13 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String materialId;
 
     /**
-     * <p>The name of the material.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Official website product introduction</p>
+     * <p>官网产品介绍</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The document ID of the new version being processed.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkd_example002</p>
      */
@@ -74,8 +57,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String pendingDocumentId;
 
     /**
-     * <p>The source type of the material.</p>
-     * 
      * <strong>example:</strong>
      * <p>WEB</p>
      */
@@ -83,8 +64,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The source web address of the material.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/about">https://example.com/about</a></p>
      */
@@ -92,8 +71,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String sourceUrl;
 
     /**
-     * <p>The business status of the material.</p>
-     * 
      * <strong>example:</strong>
      * <p>ACTIVE</p>
      */
@@ -101,8 +78,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public String status;
 
     /**
-     * <p>The version number of the record, which is used to detect concurrent modifications.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -110,8 +85,6 @@ public class BrandKnowledgeMaterial extends TeaModel {
     public Long version;
 
     /**
-     * <p>The ID of the Wanxiaozhi site.</p>
-     * 
      * <strong>example:</strong>
      * <p>WS20261126000000000001</p>
      */

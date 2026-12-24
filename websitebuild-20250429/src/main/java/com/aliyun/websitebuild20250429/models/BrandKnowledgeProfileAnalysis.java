@@ -5,17 +5,13 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeProfileAnalysis extends TeaModel {
     /**
-     * <p>The differentiating advantages of the brand.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides implementation support based on business processes</p>
+     * <p>按业务流程提供实施支持</p>
      */
     @NameInMap("Advantages")
     public String advantages;
 
     /**
-     * <p>The knowledge base version at the start of the analysis.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -23,118 +19,77 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
     public Long baseVersion;
 
     /**
-     * <p>The profile of the brand or collected object.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides software services to enterprises</p>
+     * <p>面向企业提供软件服务</p>
      */
     @NameInMap("Description")
     public String description;
 
-    /**
-     * <p>The list of source evidence used to support the analysis results.</p>
-     */
     @NameInMap("Evidence")
     public java.util.List<BrandKnowledgeProfileEvidence> evidence;
 
-    /**
-     * <p>The materials not read during this analysis and the corresponding reasons.</p>
-     */
     @NameInMap("ExcludedMaterials")
     public java.util.List<String> excludedMaterials;
 
-    /**
-     * <p>The list of brand FAQs with answers.</p>
-     */
     @NameInMap("Faqs")
     public java.util.List<BrandKnowledgeProfileFaq> faqs;
 
-    /**
-     * <p>The independent brand impression, saved after a successful analysis.</p>
-     */
     @NameInMap("Impression")
     public BrandKnowledgeProfile impression;
 
-    /**
-     * <p>The list of core brand keywords.</p>
-     */
     @NameInMap("Keywords")
     public java.util.List<String> keywords;
 
     /**
-     * <p>The brand name.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Sample Technology</p>
+     * <p>示例科技</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The one-sentence positioning statement of the brand.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Software service provider for small and medium-sized enterprises</p>
+     * <p>面向中小企业的软件服务商</p>
      */
     @NameInMap("Positioning")
     public String positioning;
 
     /**
-     * <p>The main products and services of the brand.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Enterprise collaboration software and implementation services</p>
+     * <p>企业协同软件及实施服务</p>
      */
     @NameInMap("Products")
     public String products;
 
-    /**
-     * <p>The list of suggested questions for GEO monitoring.</p>
-     */
     @NameInMap("Questions")
     public java.util.List<BrandKnowledgeQuestion> questions;
 
-    /**
-     * <p>The list of web page IDs successfully read during the analysis.</p>
-     */
     @NameInMap("ReadPageIds")
     public java.util.List<String> readPageIds;
 
-    /**
-     * <p>The list of source document IDs used for the analysis.</p>
-     */
     @NameInMap("SourceDocumentIds")
     public java.util.List<String> sourceDocumentIds;
 
     /**
-     * <p>The target audience of the brand.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Operations teams of small and medium-sized enterprises</p>
+     * <p>中小企业运营团队</p>
      */
     @NameInMap("TargetAudience")
     public String targetAudience;
 
     /**
-     * <p>The brand analysis batch ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>bwb_example001</p>
      */
     @NameInMap("TaskId")
     public String taskId;
 
-    /**
-     * <p>The list of web page IDs from which the main content was not read during the analysis.</p>
-     */
     @NameInMap("UnreadPageIds")
     public java.util.List<String> unreadPageIds;
 
     /**
-     * <p>The writing tone used for content creation.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Pragmatic and clear</p>
+     * <p>务实、清晰</p>
      */
     @NameInMap("WritingTone")
     public String writingTone;

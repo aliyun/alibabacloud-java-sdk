@@ -32,7 +32,16 @@ public class SaveChannelDraftShrinkRequest extends TeaModel {
     public String channelAccountName;
 
     /**
-     * <p>The collection of channel cover images (full overwrite).</p>
+     * <p>Specifies whether to clear all channel cover images. If you set this parameter to true, you cannot specify a non-empty cover image list at the same time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("ClearCoverImages")
+    public Boolean clearCoverImages;
+
+    /**
+     * <p>The collection of channel cover images. This parameter fully overwrites the existing cover images.</p>
      */
     @NameInMap("CoverImages")
     public String coverImagesShrink;
@@ -46,6 +55,24 @@ public class SaveChannelDraftShrinkRequest extends TeaModel {
      */
     @NameInMap("DraftId")
     public String draftId;
+
+    /**
+     * <p>The expected version of the website draft. Set this parameter to 0 for the initial request, and use the most recently retrieved value for subsequent requests.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("ExpectedWebsiteDraftVersion")
+    public Long expectedWebsiteDraftVersion;
+
+    /**
+     * <p>The ID of the target website corresponding to the current website draft.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>WS20261126000000000001</p>
+     */
+    @NameInMap("WebsiteId")
+    public String websiteId;
 
     /**
      * <p>The name of the article column in Wanxiaozhi 1.0. This parameter is required only when the article column is not enabled for the website.</p>
@@ -85,6 +112,14 @@ public class SaveChannelDraftShrinkRequest extends TeaModel {
         return this.channelAccountName;
     }
 
+    public SaveChannelDraftShrinkRequest setClearCoverImages(Boolean clearCoverImages) {
+        this.clearCoverImages = clearCoverImages;
+        return this;
+    }
+    public Boolean getClearCoverImages() {
+        return this.clearCoverImages;
+    }
+
     public SaveChannelDraftShrinkRequest setCoverImagesShrink(String coverImagesShrink) {
         this.coverImagesShrink = coverImagesShrink;
         return this;
@@ -99,6 +134,22 @@ public class SaveChannelDraftShrinkRequest extends TeaModel {
     }
     public String getDraftId() {
         return this.draftId;
+    }
+
+    public SaveChannelDraftShrinkRequest setExpectedWebsiteDraftVersion(Long expectedWebsiteDraftVersion) {
+        this.expectedWebsiteDraftVersion = expectedWebsiteDraftVersion;
+        return this;
+    }
+    public Long getExpectedWebsiteDraftVersion() {
+        return this.expectedWebsiteDraftVersion;
+    }
+
+    public SaveChannelDraftShrinkRequest setWebsiteId(String websiteId) {
+        this.websiteId = websiteId;
+        return this;
+    }
+    public String getWebsiteId() {
+        return this.websiteId;
     }
 
     public SaveChannelDraftShrinkRequest setWebsiteNavName(String websiteNavName) {

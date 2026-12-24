@@ -41,6 +41,15 @@ public class CreateAppChatRequest extends TeaModel {
     public String messages;
 
     /**
+     * <p>The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;knowledgeBaseId&quot;:&quot;bkb_0123456789abcdef0123456789abcdef&quot;}</p>
+     */
+    @NameInMap("MetaData")
+    public String metaData;
+
+    /**
      * <p>The site ID.</p>
      * 
      * <strong>example:</strong>
@@ -84,6 +93,14 @@ public class CreateAppChatRequest extends TeaModel {
     }
     public String getMessages() {
         return this.messages;
+    }
+
+    public CreateAppChatRequest setMetaData(String metaData) {
+        this.metaData = metaData;
+        return this;
+    }
+    public String getMetaData() {
+        return this.metaData;
     }
 
     public CreateAppChatRequest setSiteId(String siteId) {

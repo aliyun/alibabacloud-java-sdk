@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeWebsitePage extends TeaModel {
     /**
-     * <p>The time when the web page was captured.</p>
-     * 
      * <strong>example:</strong>
      * <p>2026-11-26T08:00:00Z</p>
      */
@@ -14,17 +12,13 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String capturedAt;
 
     /**
-     * <p>The description displayed when a failure occurs.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Failed to fetch the web page</p>
+     * <p>网页读取失败</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;
 
     /**
-     * <p>The ID of the existing material with the same URL in the same knowledge base.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkm_example001</p>
      */
@@ -32,8 +26,6 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String existingMaterialId;
 
     /**
-     * <p>The final web page address obtained after following redirects.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/company/about">https://example.com/company/about</a></p>
      */
@@ -41,8 +33,6 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String finalUrl;
 
     /**
-     * <p>The business error code when a single-page import fails.</p>
-     * 
      * <strong>example:</strong>
      * <p>BrandKnowledge.ImportFailed</p>
      */
@@ -50,17 +40,13 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String importErrorCode;
 
     /**
-     * <p>The description displayed when a single-page import fails.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Material quota exceeded</p>
+     * <p>资料额度已满</p>
      */
     @NameInMap("ImportErrorMessage")
     public String importErrorMessage;
 
     /**
-     * <p>The import status of the web page material.</p>
-     * 
      * <strong>example:</strong>
      * <p>SUCCEEDED</p>
      */
@@ -68,8 +54,6 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String importStatus;
 
     /**
-     * <p>The ID of the web page in the collection batch.</p>
-     * 
      * <strong>example:</strong>
      * <p>bwp_example001</p>
      */
@@ -77,8 +61,6 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String pageId;
 
     /**
-     * <p>The fetch result of the web page.</p>
-     * 
      * <strong>example:</strong>
      * <p>READY</p>
      */
@@ -86,17 +68,13 @@ public class BrandKnowledgeWebsitePage extends TeaModel {
     public String status;
 
     /**
-     * <p>The title of the web page or content.</p>
-     * 
      * <strong>example:</strong>
-     * <p>About Sample Technology</p>
+     * <p>关于示例科技</p>
      */
     @NameInMap("Title")
     public String title;
 
     /**
-     * <p>The original web page address.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/about">https://example.com/about</a></p>
      */

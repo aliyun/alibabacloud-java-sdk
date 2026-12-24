@@ -1114,6 +1114,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateAIStaffConversationResponse createAIStaffConversationWithOptions(CreateAIStaffConversationRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.knowledgeBaseId)) {
+            body.put("KnowledgeBaseId", request.knowledgeBaseId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.text)) {
             body.put("Text", request.text);
         }
@@ -1291,6 +1295,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.messages)) {
             body.put("Messages", request.messages);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.metaData)) {
+            body.put("MetaData", request.metaData);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
@@ -1940,6 +1948,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.channelsShrink)) {
             query.put("Channels", request.channelsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedWebsiteDraftVersion)) {
+            query.put("ExpectedWebsiteDraftVersion", request.expectedWebsiteDraftVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.takeOverWebsite)) {
+            query.put("TakeOverWebsite", request.takeOverWebsite);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.websiteId)) {
@@ -10591,6 +10611,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DraftId", request.draftId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedWebsiteDraftVersion)) {
+            query.put("ExpectedWebsiteDraftVersion", request.expectedWebsiteDraftVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.websiteId)) {
+            query.put("WebsiteId", request.websiteId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -10695,8 +10723,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DraftId", request.draftId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedWebsiteDraftVersion)) {
+            query.put("ExpectedWebsiteDraftVersion", request.expectedWebsiteDraftVersion);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.userRequirement)) {
             query.put("UserRequirement", request.userRequirement);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.websiteId)) {
+            query.put("WebsiteId", request.websiteId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -11135,12 +11171,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ChannelAccountName", request.channelAccountName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clearCoverImages)) {
+            query.put("ClearCoverImages", request.clearCoverImages);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.coverImagesShrink)) {
             query.put("CoverImages", request.coverImagesShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.draftId)) {
             query.put("DraftId", request.draftId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedWebsiteDraftVersion)) {
+            query.put("ExpectedWebsiteDraftVersion", request.expectedWebsiteDraftVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.websiteId)) {
+            query.put("WebsiteId", request.websiteId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.websiteNavName)) {
@@ -11813,6 +11861,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.draftId)) {
             query.put("DraftId", request.draftId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedWebsiteDraftVersion)) {
+            query.put("ExpectedWebsiteDraftVersion", request.expectedWebsiteDraftVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.websiteId)) {
+            query.put("WebsiteId", request.websiteId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -12575,7 +12631,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</p>
+     * <p>Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the intelligent translation configuration for an application.</p>
@@ -12640,7 +12696,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.</p>
+     * <p>Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the intelligent translation configuration for an application.</p>

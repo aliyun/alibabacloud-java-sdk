@@ -5,23 +5,16 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeMaterialPage extends TeaModel {
     /**
-     * <p>The current page number, starting from 1.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("CurrentPageNum")
     public Integer currentPageNum;
 
-    /**
-     * <p>The list of records on the current page.</p>
-     */
     @NameInMap("Data")
     public java.util.List<BrandKnowledgeMaterial> data;
 
     /**
-     * <p>The maximum number of records returned per page.</p>
-     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -29,8 +22,6 @@ public class BrandKnowledgeMaterialPage extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The total count of matching records.</p>
-     * 
      * <strong>example:</strong>
      * <p>28</p>
      */
@@ -38,8 +29,6 @@ public class BrandKnowledgeMaterialPage extends TeaModel {
     public Integer totalItemNum;
 
     /**
-     * <p>The total page count for matching records.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */

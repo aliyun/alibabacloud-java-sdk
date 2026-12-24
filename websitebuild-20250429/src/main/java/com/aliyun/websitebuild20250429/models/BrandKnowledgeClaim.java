@@ -5,26 +5,20 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeClaim extends TeaModel {
     /**
-     * <p>The claim in the material.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Standard Edition service starts at 2,000 CNY per month</p>
+     * <p>标准版服务每月 2,000 元起。</p>
      */
     @NameInMap("Claim")
     public String claim;
 
     /**
-     * <p>The source text excerpt.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Standard Edition service starts at 2,000 CNY per month, including basic implementation support</p>
+     * <p>标准版服务每月 2,000 元起，含基础实施支持。</p>
      */
     @NameInMap("Excerpt")
     public String excerpt;
 
     /**
-     * <p>The source material ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkd_example001</p>
      */
@@ -32,10 +26,8 @@ public class BrandKnowledgeClaim extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The source material name.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Standard Edition service manual</p>
+     * <p>标准版服务手册</p>
      */
     @NameInMap("SourceTitle")
     public String sourceTitle;

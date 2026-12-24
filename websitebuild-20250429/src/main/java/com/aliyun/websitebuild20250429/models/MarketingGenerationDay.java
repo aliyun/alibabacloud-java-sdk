@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class MarketingGenerationDay extends TeaModel {
     /**
-     * <p>The number of article generation tasks on the day.</p>
-     * 
      * <strong>example:</strong>
      * <p>5</p>
      */
@@ -14,8 +12,6 @@ public class MarketingGenerationDay extends TeaModel {
     public Long articleTasks;
 
     /**
-     * <p>The statistical date. Format: yyyy-MM-dd.</p>
-     * 
      * <strong>example:</strong>
      * <p>2026-11-26</p>
      */
@@ -23,8 +19,6 @@ public class MarketingGenerationDay extends TeaModel {
     public String date;
 
     /**
-     * <p>The number of image generation tasks on the day.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -32,8 +26,6 @@ public class MarketingGenerationDay extends TeaModel {
     public Long imageTasks;
 
     /**
-     * <p>The number of video generation tasks on the day.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */

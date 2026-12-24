@@ -4,15 +4,10 @@ package com.aliyun.websitebuild20250429.models;
 import com.aliyun.tea.*;
 
 public class MarketingOverview extends TeaModel {
-    /**
-     * <p>The number of articles distributed, aggregated by channel.</p>
-     */
     @NameInMap("ChannelDistribution")
     public java.util.List<MarketingChannelDistribution> channelDistribution;
 
     /**
-     * <p>The number of items for which content generation failed.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -20,8 +15,6 @@ public class MarketingOverview extends TeaModel {
     public Long contentGenerationFailedCount;
 
     /**
-     * <p>The number of content to-do items.</p>
-     * 
      * <strong>example:</strong>
      * <p>3</p>
      */
@@ -29,8 +22,6 @@ public class MarketingOverview extends TeaModel {
     public Long contentTodoCount;
 
     /**
-     * <p>The number of distributed articles.</p>
-     * 
      * <strong>example:</strong>
      * <p>4</p>
      */
@@ -38,23 +29,16 @@ public class MarketingOverview extends TeaModel {
     public Long distributedArticles;
 
     /**
-     * <p>The number of ended creation plans.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("EndedPlanCount")
     public Long endedPlanCount;
 
-    /**
-     * <p>The list of ended creation plans.</p>
-     */
     @NameInMap("EndedPlans")
     public java.util.List<MarketingEndedPlan> endedPlans;
 
     /**
-     * <p>The number of tasks for which articles have been generated.</p>
-     * 
      * <strong>example:</strong>
      * <p>5</p>
      */
@@ -62,8 +46,6 @@ public class MarketingOverview extends TeaModel {
     public Long generatedArticleTasks;
 
     /**
-     * <p>The number of tasks for which images have been generated.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -71,29 +53,19 @@ public class MarketingOverview extends TeaModel {
     public Long generatedImageTasks;
 
     /**
-     * <p>The number of tasks for which videos have been generated.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("GeneratedVideoTasks")
     public Long generatedVideoTasks;
 
-    /**
-     * <p>The daily content generation trend.</p>
-     */
     @NameInMap("GenerationTrend")
     public java.util.List<MarketingGenerationDay> generationTrend;
 
-    /**
-     * <p>The list of recently completed single diagnoses.</p>
-     */
     @NameInMap("LatestSingleDiagnoses")
     public java.util.List<MarketingDiagnosisSummary> latestSingleDiagnoses;
 
     /**
-     * <p>The number of items pending distribution.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -101,8 +73,6 @@ public class MarketingOverview extends TeaModel {
     public Long pendingDistributionCount;
 
     /**
-     * <p>The number of pending plan drafts.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -110,8 +80,6 @@ public class MarketingOverview extends TeaModel {
     public Long pendingPlanDrafts;
 
     /**
-     * <p>The cumulative number of completed single GEO diagnostic nodes, which is not limited by the 30-day window and excludes project monitoring.</p>
-     * 
      * <strong>example:</strong>
      * <p>8</p>
      */
@@ -119,8 +87,6 @@ public class MarketingOverview extends TeaModel {
     public Long singleDiagnosisCount;
 
     /**
-     * <p>The IANA time zone used for the statistical window.</p>
-     * 
      * <strong>example:</strong>
      * <p>Asia/Shanghai</p>
      */
@@ -128,8 +94,6 @@ public class MarketingOverview extends TeaModel {
     public String timezone;
 
     /**
-     * <p>The number of records that are missing an available generation time.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -137,23 +101,16 @@ public class MarketingOverview extends TeaModel {
     public Long unknownGeneratedTimeCount;
 
     /**
-     * <p>The number of records that are missing an available publish time.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("UnknownPublishedTimeCount")
     public Long unknownPublishedTimeCount;
 
-    /**
-     * <p>The list of unread diagnoses.</p>
-     */
     @NameInMap("UnreadDiagnoses")
     public java.util.List<MarketingDiagnosisSummary> unreadDiagnoses;
 
     /**
-     * <p>The number of unread diagnosis records.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -161,8 +118,6 @@ public class MarketingOverview extends TeaModel {
     public Long unreadDiagnosisCount;
 
     /**
-     * <p>The number of items for which publishing to the official website failed.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -170,8 +125,6 @@ public class MarketingOverview extends TeaModel {
     public Long websitePublishFailedCount;
 
     /**
-     * <p>The end time of the statistical window, as a Unix timestamp in milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1795737600000</p>
      */
@@ -179,8 +132,6 @@ public class MarketingOverview extends TeaModel {
     public Long windowEnd;
 
     /**
-     * <p>The start time of the statistical window, as a Unix timestamp in milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1795651200000</p>
      */

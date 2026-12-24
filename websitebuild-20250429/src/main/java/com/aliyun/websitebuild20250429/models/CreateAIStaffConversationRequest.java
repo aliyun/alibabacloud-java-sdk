@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class CreateAIStaffConversationRequest extends TeaModel {
     /**
+     * <p>Optional. If you specify an independent brand knowledge base ID, an empty article session is created after ownership verification, and no site is created. If omitted, the original process applies.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>bkb_0123456789abcdef0123456789abcdef</p>
+     */
+    @NameInMap("KnowledgeBaseId")
+    public String knowledgeBaseId;
+
+    /**
      * <p>The text of the user question. The first 100 characters are truncated and used as the session title.</p>
      * 
      * <strong>example:</strong>
@@ -16,6 +25,14 @@ public class CreateAIStaffConversationRequest extends TeaModel {
     public static CreateAIStaffConversationRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateAIStaffConversationRequest self = new CreateAIStaffConversationRequest();
         return TeaModel.build(map, self);
+    }
+
+    public CreateAIStaffConversationRequest setKnowledgeBaseId(String knowledgeBaseId) {
+        this.knowledgeBaseId = knowledgeBaseId;
+        return this;
+    }
+    public String getKnowledgeBaseId() {
+        return this.knowledgeBaseId;
     }
 
     public CreateAIStaffConversationRequest setText(String text) {

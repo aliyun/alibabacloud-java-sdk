@@ -5,19 +5,15 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeFaq extends TeaModel {
     /**
-     * <p>The answer to the FAQ.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Implementation services can be provided within the agreed scope</p>
+     * <p>可按约定范围提供实施服务。</p>
      */
     @NameInMap("Answer")
     public String answer;
 
     /**
-     * <p>The FAQ text.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Are implementation services provided?</p>
+     * <p>是否提供实施服务？</p>
      */
     @NameInMap("Question")
     public String question;

@@ -341,6 +341,15 @@ public class TranslateChannelDraftResponseBody extends TeaModel {
         public String draftId;
 
         /**
+         * <p>The version of the current website draft. This value is empty or 0 for legacy batches.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("DraftVersion")
+        public Long draftVersion;
+
+        /**
          * <p>The ID returned by the platform.</p>
          * 
          * <strong>example:</strong>
@@ -477,6 +486,14 @@ public class TranslateChannelDraftResponseBody extends TeaModel {
         }
         public String getDraftId() {
             return this.draftId;
+        }
+
+        public TranslateChannelDraftResponseBodyModule setDraftVersion(Long draftVersion) {
+            this.draftVersion = draftVersion;
+            return this;
+        }
+        public Long getDraftVersion() {
+            return this.draftVersion;
         }
 
         public TranslateChannelDraftResponseBodyModule setExternalId(String externalId) {

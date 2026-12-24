@@ -5,17 +5,13 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeSource extends TeaModel {
     /**
-     * <p>The extracted or parsed content.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Example Technology provides enterprise software services</p>
+     * <p>示例科技提供企业软件服务。</p>
      */
     @NameInMap("Content")
     public String content;
 
     /**
-     * <p>The content hash of the material body.</p>
-     * 
      * <strong>example:</strong>
      * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
      */
@@ -23,8 +19,6 @@ public class BrandKnowledgeSource extends TeaModel {
     public String contentHash;
 
     /**
-     * <p>The knowledge base document ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkd_example001</p>
      */
@@ -32,8 +26,6 @@ public class BrandKnowledgeSource extends TeaModel {
     public String documentId;
 
     /**
-     * <p>The source web address of the material.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/about">https://example.com/about</a></p>
      */

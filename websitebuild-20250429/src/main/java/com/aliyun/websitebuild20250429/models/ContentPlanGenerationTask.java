@@ -4,144 +4,51 @@ package com.aliyun.websitebuild20250429.models;
 import com.aliyun.tea.*;
 
 public class ContentPlanGenerationTask extends TeaModel {
-    /**
-     * <p>The analysis conclusions, returned only after the analysis task succeeds.</p>
-     */
     @NameInMap("Analysis")
     public ContentPlanGenerationTaskAnalysis analysis;
 
-    /**
-     * <p>The ID of the analysis task on which the scheduling task is based.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cpt_1a2b3c4d5e6f708192a3b4c5d6e7f809</p>
-     */
     @NameInMap("AnalysisTaskId")
     public String analysisTaskId;
 
-    /**
-     * <p>The current configuration version of the workspace when the analysis is initiated.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>12</p>
-     */
     @NameInMap("ConfigRevision")
     public Long configRevision;
 
-    /**
-     * <p>The ID of the GEO diagnostic task used by the analysis node.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5</p>
-     */
     @NameInMap("DiagnosisTaskId")
     public String diagnosisTaskId;
 
-    /**
-     * <p>The error code for the failure.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>CONTENT_PLAN_AGENT_TIMEOUT</p>
-     */
     @NameInMap("ErrorCode")
     public String errorCode;
 
-    /**
-     * <p>The error message for the failure.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Content plan generation timed out. Please try again later</p>
-     */
     @NameInMap("ErrorMessage")
     public String errorMessage;
 
-    /**
-     * <p>The ID of the content plan generated after the scheduling task succeeds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e</p>
-     */
     @NameInMap("PlanId")
     public String planId;
 
-    /**
-     * <p>The task progress, ranging from 0 to 10000.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10000</p>
-     */
     @NameInMap("Progress")
     public Integer progress;
 
-    /**
-     * <p>The ID of the workspace, which refers to the GEO workspace for brand marketing, namely the appWorkspaceId.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>d4e5f60718293a4b5c6d7e8f90a1b2c3</p>
-     */
     @NameInMap("ProjectId")
     public String projectId;
 
-    /**
-     * <p>The workspace configuration version on which the diagnostic report is based. The analysis, scheduling, and article generation processes always read this version.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>12</p>
-     */
     @NameInMap("ReportConfigRevision")
     public Long reportConfigRevision;
 
-    /**
-     * <p>Indicates whether the diagnostic report is generated based on an outdated configuration. If the value is true, the frontend should prompt the user.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>false</p>
-     */
     @NameInMap("StaleConfig")
     public Boolean staleConfig;
 
-    /**
-     * <p>The task status.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SUCCEEDED</p>
-     */
     @NameInMap("Status")
     public String status;
 
-    /**
-     * <p>The submission time, in milliseconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1735660800000</p>
-     */
     @NameInMap("SubmittedAt")
     public Long submittedAt;
 
-    /**
-     * <p>The ID of the generation task.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e</p>
-     */
     @NameInMap("TaskId")
     public String taskId;
 
-    /**
-     * <p>The task type. Valid values: ANALYSIS and SCHEDULE.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>SCHEDULE</p>
-     */
     @NameInMap("TaskType")
     public String taskType;
 
-    /**
-     * <p>The last update time, in milliseconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1735660900000</p>
-     */
     @NameInMap("UpdatedAt")
     public Long updatedAt;
 
@@ -279,27 +186,12 @@ public class ContentPlanGenerationTask extends TeaModel {
     }
 
     public static class ContentPlanGenerationTaskAnalysisModules extends TeaModel {
-        /**
-         * <p>The module content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The current brand mention rate in the AI website builder category is lower than the industry average, and user perception is mostly focused on pricing</p>
-         */
         @NameInMap("Content")
         public String content;
 
-        /**
-         * <p>The key questions.</p>
-         */
         @NameInMap("KeyQuestions")
         public java.util.List<String> keyQuestions;
 
-        /**
-         * <p>The module title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Current status of brand awareness</p>
-         */
         @NameInMap("Title")
         public String title;
 
@@ -335,24 +227,12 @@ public class ContentPlanGenerationTask extends TeaModel {
     }
 
     public static class ContentPlanGenerationTaskAnalysis extends TeaModel {
-        /**
-         * <p>The analysis modules.</p>
-         */
         @NameInMap("Modules")
         public java.util.List<ContentPlanGenerationTaskAnalysisModules> modules;
 
-        /**
-         * <p>The reference article writing guidelines, which include only structure and perspective, excluding third-party facts.</p>
-         */
         @NameInMap("ReferenceWritingNotes")
         public java.util.List<String> referenceWritingNotes;
 
-        /**
-         * <p>The analysis summary.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Insufficient brand awareness is the current main shortcoming. It is recommended to prioritize adding content related to product capabilities</p>
-         */
         @NameInMap("Summary")
         public String summary;
 

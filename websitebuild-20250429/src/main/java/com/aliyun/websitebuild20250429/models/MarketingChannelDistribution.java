@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class MarketingChannelDistribution extends TeaModel {
     /**
-     * <p>The number of articles in the channel.</p>
-     * 
      * <strong>example:</strong>
      * <p>5</p>
      */
@@ -14,8 +12,6 @@ public class MarketingChannelDistribution extends TeaModel {
     public Long articleCount;
 
     /**
-     * <p>The content distribution channel.</p>
-     * 
      * <strong>example:</strong>
      * <p>WEBSITE</p>
      */

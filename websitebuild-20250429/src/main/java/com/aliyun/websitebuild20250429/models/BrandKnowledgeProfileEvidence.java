@@ -5,17 +5,13 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeProfileEvidence extends TeaModel {
     /**
-     * <p>The excerpt from the original text used to support brand analysis.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides enterprise collaboration software and implementation services</p>
+     * <p>提供企业协同软件与实施服务。</p>
      */
     @NameInMap("Excerpt")
     public String excerpt;
 
     /**
-     * <p>The brand profile field corresponding to the evidence.</p>
-     * 
      * <strong>example:</strong>
      * <p>positioning</p>
      */
@@ -23,8 +19,6 @@ public class BrandKnowledgeProfileEvidence extends TeaModel {
     public String field;
 
     /**
-     * <p>The ID of the web page in the collection batch.</p>
-     * 
      * <strong>example:</strong>
      * <p>bwp_example001</p>
      */
@@ -32,8 +26,6 @@ public class BrandKnowledgeProfileEvidence extends TeaModel {
     public String pageId;
 
     /**
-     * <p>The original web address.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/about">https://example.com/about</a></p>
      */

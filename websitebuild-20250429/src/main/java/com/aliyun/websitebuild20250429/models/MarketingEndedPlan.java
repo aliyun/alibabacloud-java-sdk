@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class MarketingEndedPlan extends TeaModel {
     /**
-     * <p>The end date of the plan, in yyyy-MM-dd format.</p>
-     * 
      * <strong>example:</strong>
      * <p>2026-12-25</p>
      */
@@ -14,8 +12,6 @@ public class MarketingEndedPlan extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The creation plan ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>plan_example001</p>
      */
@@ -23,8 +19,6 @@ public class MarketingEndedPlan extends TeaModel {
     public String planId;
 
     /**
-     * <p>The GEO project ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>AW20261126000000000001</p>
      */

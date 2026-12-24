@@ -4,23 +4,15 @@ package com.aliyun.websitebuild20250429.models;
 import com.aliyun.tea.*;
 
 public class BrandKnowledgeConflict extends TeaModel {
-    /**
-     * <p>The statement in the first material.</p>
-     */
     @NameInMap("A")
     public BrandKnowledgeClaim a;
 
-    /**
-     * <p>The statement in the second material.</p>
-     */
     @NameInMap("B")
     public BrandKnowledgeClaim b;
 
     /**
-     * <p>The conflicting item.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Starting monthly price for the Standard Edition service</p>
+     * <p>标准版服务的每月起价</p>
      */
     @NameInMap("Topic")
     public String topic;

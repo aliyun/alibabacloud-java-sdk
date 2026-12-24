@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeUpload extends TeaModel {
     /**
-     * <p>The knowledge base document ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>bkd_example001</p>
      */
@@ -14,8 +12,6 @@ public class BrandKnowledgeUpload extends TeaModel {
     public String documentId;
 
     /**
-     * <p>The expiration time of the temporary URL, in UNIX milliseconds.</p>
-     * 
      * <strong>example:</strong>
      * <p>1795659000000</p>
      */
@@ -23,8 +19,6 @@ public class BrandKnowledgeUpload extends TeaModel {
     public Long expiresAt;
 
     /**
-     * <p>The fields to be submitted as-is during form upload.</p>
-     * 
      * <strong>example:</strong>
      * <p>{&quot;key&quot;:&quot;example/document.pdf&quot;}</p>
      */
@@ -32,8 +26,6 @@ public class BrandKnowledgeUpload extends TeaModel {
     public java.util.Map<String, String> formFields;
 
     /**
-     * <p>The HTTP request headers included in the upload request.</p>
-     * 
      * <strong>example:</strong>
      * <p>{&quot;Content-Type&quot;:&quot;application/pdf&quot;}</p>
      */
@@ -41,8 +33,6 @@ public class BrandKnowledgeUpload extends TeaModel {
     public java.util.Map<String, String> headers;
 
     /**
-     * <p>The HTTP method used for uploading original documents.</p>
-     * 
      * <strong>example:</strong>
      * <p>POST</p>
      */
@@ -50,8 +40,6 @@ public class BrandKnowledgeUpload extends TeaModel {
     public String method;
 
     /**
-     * <p>The temporary destination URL for uploading original documents.</p>
-     * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/upload">https://example.com/upload</a></p>
      */

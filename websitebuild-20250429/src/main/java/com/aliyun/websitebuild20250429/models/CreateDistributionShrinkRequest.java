@@ -22,6 +22,33 @@ public class CreateDistributionShrinkRequest extends TeaModel {
     public String channelsShrink;
 
     /**
+     * <p>The website selection request token. Keep this value unchanged for retries of the same request. The length must be 1 to 128 characters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>selection-01-f86b72f5</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The expected website draft version. Set this parameter to 0 for the first request, and use the most recently retrieved value for subsequent requests.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("ExpectedWebsiteDraftVersion")
+    public Long expectedWebsiteDraftVersion;
+
+    /**
+     * <p>Specifies whether to explicitly take over the automatic delivery of this website, which requires manual submission.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("TakeOverWebsite")
+    public Boolean takeOverWebsite;
+
+    /**
      * <p>The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.</p>
      * 
      * <strong>example:</strong>
@@ -49,6 +76,30 @@ public class CreateDistributionShrinkRequest extends TeaModel {
     }
     public String getChannelsShrink() {
         return this.channelsShrink;
+    }
+
+    public CreateDistributionShrinkRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    public CreateDistributionShrinkRequest setExpectedWebsiteDraftVersion(Long expectedWebsiteDraftVersion) {
+        this.expectedWebsiteDraftVersion = expectedWebsiteDraftVersion;
+        return this;
+    }
+    public Long getExpectedWebsiteDraftVersion() {
+        return this.expectedWebsiteDraftVersion;
+    }
+
+    public CreateDistributionShrinkRequest setTakeOverWebsite(Boolean takeOverWebsite) {
+        this.takeOverWebsite = takeOverWebsite;
+        return this;
+    }
+    public Boolean getTakeOverWebsite() {
+        return this.takeOverWebsite;
     }
 
     public CreateDistributionShrinkRequest setWebsiteId(String websiteId) {

@@ -5,112 +5,79 @@ import com.aliyun.tea.*;
 
 public class BrandKnowledgeProfile extends TeaModel {
     /**
-     * <p>The differentiated advantages of the brand.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides implementation support based on business processes</p>
+     * <p>按业务流程提供实施支持</p>
      */
     @NameInMap("Advantages")
     public String advantages;
 
-    /**
-     * <p>The confirmed competitors.</p>
-     */
     @NameInMap("Competitors")
     public java.util.List<BrandKnowledgeCompetitor> competitors;
 
     /**
-     * <p>The target customer description.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Primarily serves operations teams of small and medium-sized enterprises that require cross-departmental collaboration</p>
+     * <p>主要服务需要跨部门协作的中小企业运营团队。</p>
      */
     @NameInMap("Customers")
     public String customers;
 
-    /**
-     * <p>The list of brand FAQs with answers.</p>
-     */
     @NameInMap("Faqs")
     public java.util.List<BrandKnowledgeFaq> faqs;
 
-    /**
-     * <p>The profile gaps and obvious conflicts.</p>
-     */
     @NameInMap("Gaps")
     public BrandKnowledgeGaps gaps;
 
-    /**
-     * <p>The confirmed brand aliases.</p>
-     */
     @NameInMap("IdentifierList")
     public java.util.List<String> identifierList;
 
     /**
-     * <p>The brand identity description.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Example Technology is a collaborative software service provider for small and medium-sized enterprises</p>
+     * <p>示例科技是一家面向中小企业的协同软件服务商。</p>
      */
     @NameInMap("Identity")
     public String identity;
 
-    /**
-     * <p>The list of core brand keywords.</p>
-     */
     @NameInMap("Keywords")
     public java.util.List<String> keywords;
 
     /**
-     * <p>The products and services description.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Provides task collaboration, project progress tracking, and online approval features</p>
+     * <p>提供任务协作、项目进度跟踪和线上审批功能。</p>
      */
     @NameInMap("Offerings")
     public String offerings;
 
     /**
-     * <p>The brand perception based on the profile.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Values ease of use and emphasizes team collaboration and operational efficiency</p>
+     * <p>重视易用性，强调团队协作和操作效率。</p>
      */
     @NameInMap("Perception")
     public String perception;
 
     /**
-     * <p>The one-sentence brand positioning.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Software service provider for small and medium-sized enterprises</p>
+     * <p>面向中小企业的软件服务商</p>
      */
     @NameInMap("Positioning")
     public String positioning;
 
     /**
-     * <p>The main brand products and services.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Enterprise collaboration software and implementation services</p>
+     * <p>企业协同软件及实施服务</p>
      */
     @NameInMap("Products")
     public String products;
 
     /**
-     * <p>The target audience of the brand.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Operations teams of small and medium-sized enterprises</p>
+     * <p>中小企业运营团队</p>
      */
     @NameInMap("TargetAudience")
     public String targetAudience;
 
     /**
-     * <p>The writing tone for content creation.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Pragmatic and clear</p>
+     * <p>务实、清晰</p>
      */
     @NameInMap("WritingTone")
     public String writingTone;

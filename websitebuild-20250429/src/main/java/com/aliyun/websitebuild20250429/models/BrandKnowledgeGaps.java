@@ -4,15 +4,9 @@ package com.aliyun.websitebuild20250429.models;
 import com.aliyun.tea.*;
 
 public class BrandKnowledgeGaps extends TeaModel {
-    /**
-     * <p>The material conflicts.</p>
-     */
     @NameInMap("Conflicts")
     public java.util.List<BrandKnowledgeConflict> conflicts;
 
-    /**
-     * <p>The missing materials.</p>
-     */
     @NameInMap("Missing")
     public java.util.List<BrandKnowledgeMissing> missing;
 
