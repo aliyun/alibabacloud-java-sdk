@@ -38,7 +38,7 @@ public class ModifyLangfuseLoginSettingsRequest extends TeaModel {
     public Boolean disableUsernamePassword;
 
     /**
-     * <p>The logon access endpoint type, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:</p>
+     * <p>The type of the logon endpoint. This parameter determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:</p>
      * <ul>
      * <li>public: public network.</li>
      * <li>vpc: VPC internal network.

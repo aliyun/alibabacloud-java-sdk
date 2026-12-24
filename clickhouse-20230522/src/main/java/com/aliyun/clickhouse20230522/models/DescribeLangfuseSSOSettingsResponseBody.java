@@ -51,7 +51,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String authAllowAccountLinking;
 
         /**
-         * <p>The authentication check parameters of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple parameters with commas (,).</p>
+         * <p>The authentication check parameter of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple values with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>pkce,state</p>
@@ -60,7 +60,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String authChecks;
 
         /**
-         * <p>The email domain names that require SSO logon. Separate multiple domain names with commas (,).</p>
+         * <p>The email address domains that require SSO logon. Separate multiple domains with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>company1.com,company2.com</p>
@@ -109,7 +109,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String clientID;
 
         /**
-         * <p>The parameter in the SSO endpoint response used to retrieve the user&quot;s email address.</p>
+         * <p>The parameter in the response from the SSO endpoint used to retrieve the user&quot;s email address.</p>
          * 
          * <strong>example:</strong>
          * <p>email</p>
@@ -127,7 +127,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String enableSSOAuth;
 
         /**
-         * <p>Indicates whether to use the ID token. This parameter must be set to true for OIDC SSO logon.</p>
+         * <p>Indicates whether the ID token is used. This parameter must be set to true for OIDC SSO logon.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -145,7 +145,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String issuer;
 
         /**
-         * <p>The parameter in the SSO endpoint response used to retrieve the username.</p>
+         * <p>The parameter in the response from the SSO endpoint used to retrieve the username.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -154,7 +154,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String nameClaim;
 
         /**
-         * <p>The scope parameter of the SSO configuration. Separate multiple parameters with spaces.</p>
+         * <p>The scope parameter of the SSO configuration. Separate multiple values with spaces.</p>
          * 
          * <strong>example:</strong>
          * <p>openid email profile</p>
@@ -181,7 +181,7 @@ public class DescribeLangfuseSSOSettingsResponseBody extends TeaModel {
         public String ssoConfigName;
 
         /**
-         * <p>The parameter in the SSO endpoint response used to retrieve the unique ID of the user.</p>
+         * <p>The parameter in the response from the SSO endpoint used to retrieve the unique ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>sub</p>

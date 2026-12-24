@@ -581,12 +581,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Creates a Langfuse instance.</p>
      * 
-     * @param request CreateLangfuseInstanceRequest
+     * @param tmpReq CreateLangfuseInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateLangfuseInstanceResponse
      */
-    public CreateLangfuseInstanceResponse createLangfuseInstanceWithOptions(CreateLangfuseInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateLangfuseInstanceResponse createLangfuseInstanceWithOptions(CreateLangfuseInstanceRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateLangfuseInstanceShrinkRequest request = new CreateLangfuseInstanceShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.multiZone)) {
+            request.multiZoneShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.multiZone, "MultiZone", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clickHouseInstanceId)) {
             query.put("ClickHouseInstanceId", request.clickHouseInstanceId);
@@ -598,6 +604,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.multiZoneShrink)) {
+            query.put("MultiZone", request.multiZoneShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
@@ -2385,7 +2395,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SSO logon configuration of a Langfuse instance.</p>
+     * <p>Queries the SSO logon configuration information of a Langfuse instance.</p>
      * 
      * @param request DescribeLangfuseSSOSettingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2421,7 +2431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SSO logon configuration of a Langfuse instance.</p>
+     * <p>Queries the SSO logon configuration information of a Langfuse instance.</p>
      * 
      * @param request DescribeLangfuseSSOSettingsRequest
      * @return DescribeLangfuseSSOSettingsResponse
@@ -3686,7 +3696,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the logon configuration of a Langfuse instance.</p>
+     * <p>Modifies the logon configuration of a Langfuse instance.</p>
      * 
      * @param request ModifyLangfuseLoginSettingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3734,7 +3744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the logon configuration of a Langfuse instance.</p>
+     * <p>Modifies the logon configuration of a Langfuse instance.</p>
      * 
      * @param request ModifyLangfuseLoginSettingsRequest
      * @return ModifyLangfuseLoginSettingsResponse
