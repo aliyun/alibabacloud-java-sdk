@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInstanceGroupInspectReportListRequest extends TeaModel {
     /**
-     * <p>Optional. By default, the default agent is used. You can also specify an agent that is generated after DAS Agent is activated or manually created.</p>
+     * <p>Optional. The default agent is used if this parameter is not specified. You can also specify an agent generated after the DAS agent service is enabled or a manually created agent.</p>
      * 
      * <strong>example:</strong>
      * <p>ag-472T0DxtmjIxxxxx</p>
