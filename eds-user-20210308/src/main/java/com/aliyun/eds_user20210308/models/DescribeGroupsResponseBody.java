@@ -108,9 +108,6 @@ public class DescribeGroupsResponseBody extends TeaModel {
 
         /**
          * <p>The list of allocated resources.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("AuthedResources")
         public java.util.Map<String, String> authedResources;

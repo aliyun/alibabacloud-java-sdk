@@ -185,9 +185,6 @@ public class DescribeUserResponseBody extends TeaModel {
 
         /**
          * <p>The extended information.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         @NameInMap("Extras")
         public java.util.Map<String, String> extras;

@@ -17,7 +17,7 @@ public class ThirdApp extends TeaModel {
      * <p>The application name.</p>
      * 
      * <strong>example:</strong>
-     * <p>示例业务应用</p>
+     * <p>Sample business application</p>
      */
     @NameInMap("Name")
     public String name;
@@ -119,12 +119,18 @@ public class ThirdApp extends TeaModel {
 
         /**
          * <p>The logout endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/login/app-example/oidc/logout">https://example.com/app/login/app-example/oidc/logout</a></p>
          */
         @NameInMap("LogoutEndpoint")
         public String logoutEndpoint;
 
         /**
          * <p>The revocation endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/app/login/app-example/oidc/revoke">https://example.com/app/login/app-example/oidc/revoke</a></p>
          */
         @NameInMap("RevokeEndpoint")
         public String revokeEndpoint;
@@ -246,25 +252,25 @@ public class ThirdApp extends TeaModel {
         public Integer codeEffectiveTime;
 
         /**
-         * <p>Specifies whether to enable authorized logon.</p>
+         * <p>Specifies whether authorization logon is enabled.</p>
          */
         @NameInMap("EnableAuthLogin")
         public Boolean enableAuthLogin;
 
         /**
-         * <p>The endpoints.</p>
+         * <p>The domain name.</p>
          */
         @NameInMap("Endpoints")
         public ThirdAppOidcSsoConfigEndpoints endpoints;
 
         /**
-         * <p>The grant scopes.</p>
+         * <p>The authorization.</p>
          */
         @NameInMap("GrantScopes")
         public java.util.List<String> grantScopes;
 
         /**
-         * <p>The grant types.</p>
+         * <p>The type.</p>
          */
         @NameInMap("GrantTypes")
         public java.util.List<String> grantTypes;
@@ -391,7 +397,7 @@ public class ThirdApp extends TeaModel {
 
     public static class ThirdAppSecrets extends TeaModel {
         /**
-         * <p>Specifies whether it is enabled.</p>
+         * <p>Specifies whether the secret is enabled.</p>
          */
         @NameInMap("Enable")
         public Boolean enable;

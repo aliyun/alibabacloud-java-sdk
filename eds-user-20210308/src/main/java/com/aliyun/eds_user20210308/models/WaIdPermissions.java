@@ -4,42 +4,18 @@ package com.aliyun.eds_user20210308.models;
 import com.aliyun.tea.*;
 
 public class WaIdPermissions extends TeaModel {
-    /**
-     * <p>code</p>
-     * 
-     * <strong>example:</strong>
-     * <p>DESKTOP_LIST</p>
-     */
     @NameInMap("Code")
     public String code;
 
-    /**
-     * <p>basic</p>
-     */
     @NameInMap("IsBasicChild")
     public Boolean isBasicChild;
 
-    /**
-     * <p>name</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Cloud computer list</p>
-     */
     @NameInMap("Name")
     public String name;
 
-    /**
-     * <p>subPermissions</p>
-     */
     @NameInMap("SubPermissions")
     public java.util.List<WaIdPermissions> subPermissions;
 
-    /**
-     * <p>type</p>
-     * 
-     * <strong>example:</strong>
-     * <p>ConsoleAction</p>
-     */
     @NameInMap("Type")
     public String type;
 

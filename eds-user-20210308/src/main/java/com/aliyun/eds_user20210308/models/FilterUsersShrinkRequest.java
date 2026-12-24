@@ -30,9 +30,6 @@ public class FilterUsersShrinkRequest extends TeaModel {
 
     /**
      * <p>The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;nameFilter&quot;:&quot;alice&quot;}</p>
      */
     @NameInMap("FilterMap")
     public String filterMapShrink;
@@ -135,9 +132,6 @@ public class FilterUsersShrinkRequest extends TeaModel {
 
     /**
      * <p>The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;resourcePolicy&quot;:&quot;true&quot;}</p>
      */
     @NameInMap("ShowExtras")
     public java.util.Map<String, String> showExtras;
