@@ -5,21 +5,21 @@ import com.aliyun.tea.*;
 
 public class MedicalModelInferenceRequest extends TeaModel {
     /**
-     * <p>Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.</p>
+     * <p>The correlation ID, session, and application identity information for this request.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("communication")
     public MedicalModelInferenceRequestCommunication communication;
 
     /**
-     * <p>Required. Specify an object that contains messages.</p>
+     * <p>The business data that carries the messages for this request.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
     public MedicalModelInferenceRequestData data;
 
     /**
-     * <p>Required. Specify modelName. We recommend that you explicitly specify the Boolean value for responseStreaming.</p>
+     * <p>The model inference parameters. Optional generation parameters are at the same level as <code>modelName</code>, use lower camel case, and take effect only for the current request. Example: <code>{&quot;modelName&quot;:&quot;med_qwen4-vl-125&quot;,&quot;temperature&quot;:0.1,&quot;topP&quot;:0.9}</code>.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("params")
@@ -56,7 +56,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
 
     public static class MedicalModelInferenceRequestCommunicationUserInfo extends TeaModel {
         /**
-         * <p>Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.</p>
+         * <p>The customer-side device ID.</p>
          * 
          * <strong>example:</strong>
          * <p>device-001</p>
@@ -65,7 +65,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String deviceId;
 
         /**
-         * <p>Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
+         * <p>The business user ID in the customer application.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -74,7 +74,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String userId;
 
         /**
-         * <p>Optional string. If omitted, no default value is added.</p>
+         * <p>The user IP address declared by the customer.</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.2.10</p>
@@ -83,10 +83,10 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String userIp;
 
         /**
-         * <p>Optional string. If omitted, no default value is added.</p>
+         * <p>The customer-side username.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleUser</p>
+         * <p>Sample user</p>
          */
         @NameInMap("userName")
         public String userName;
@@ -132,7 +132,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
 
     public static class MedicalModelInferenceRequestCommunication extends TeaModel {
         /**
-         * <p>Conditionally required. If the credential is bound to a fixed application, you can omit this parameter. If you specify this parameter, the value must be the same as the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can specify a custom name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.</p>
+         * <p>The business application ID, such as my-app, which is required for standard OpenAPI calls. You can omit this parameter only when the service provider has configured a fixed application binding and allows omission. The passed value must comply with the binding and authorization. This value is not issued by the activation API.</p>
          * 
          * <strong>example:</strong>
          * <p>my-app</p>
@@ -141,7 +141,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String appId;
 
         /**
-         * <p>Optional string. If omitted, no default value is added and the parameter is passed as is. This parameter is not used for authentication.</p>
+         * <p>The optional business scenario tag.</p>
          * 
          * <strong>example:</strong>
          * <p>medical-qa</p>
@@ -150,7 +150,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String appScene;
 
         /**
-         * <p>Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. To ensure session persistence, keep the value consistent within the same session.</p>
+         * <p>The conversation history owner. It must remain unchanged when continuing a conversation; switching it returns 409. If set to GATEWAY, except for the optional system message, only the current user message is passed, and the server manages and selects the most recent history based on the configuration. If set to CLIENT, the client submits the most recent complete Q&amp;A pairs up to the current application configuration limit.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,7 +160,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String historyOwner;
 
         /**
-         * <p>Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.</p>
+         * <p>The business request ID. Specify a new ID for each request. The value must match the regular expression [A-Za-z0-9._-]{1,128} and must not start with gw-ingress-. If the X-Request-Id header is also provided, it must match the value in the request body. For troubleshooting purposes, the x-acs-request-id response header is also returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String requestId;
 
         /**
-         * <p>Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.</p>
+         * <p>The session ID. It must match [A-Za-z0-9._-]{1,128}. To continue a conversation, keep the account, application, user ID (communication.userInfo.userId), and session ID consistent. For anonymous calls, assign different session IDs to different end users.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -180,7 +180,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>Optional object. If omitted, the user identity remains anonymous. If explicitly provided, the value is verified based on the credential rules.</p>
+         * <p>The business user and device information provided by the customer.</p>
          */
         @NameInMap("userInfo")
         public MedicalModelInferenceRequestCommunicationUserInfo userInfo;
@@ -242,7 +242,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
 
     public static class MedicalModelInferenceRequestDataMessages extends TeaModel {
         /**
-         * <p>Required. For initial debugging, you can pass non-empty text. Other content types must meet the authorization and format requirements of the selected service.</p>
+         * <p>The text or image-text content block.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,7 +252,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public Object content;
 
         /**
-         * <p>Required. Set this parameter to user for the current message. For historical messages, set this parameter to user or assistant in conversation order.</p>
+         * <p>The message sender. system indicates the system prompt, which is optional. You can pass at most one system message, which must be placed at the beginning and only supports non-empty plain text.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -286,7 +286,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
 
     public static class MedicalModelInferenceRequestData extends TeaModel {
         /**
-         * <p>Required. Provide a non-empty array of messages in conversation order. Each item must contain role and content. The last message must be the user message for the current turn.</p>
+         * <p>The list of messages arranged in conversation order.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("messages")
@@ -309,7 +309,7 @@ public class MedicalModelInferenceRequest extends TeaModel {
 
     public static class MedicalModelInferenceRequestParams extends TeaModel {
         /**
-         * <p>Required. Set this parameter to med_qwen4-vl-125 for Plus or qwen3-vl-32-fec7xzpvec for Flash. Select one activated model for each request. The value is case-sensitive and cannot contain leading or trailing whitespace characters.</p>
+         * <p>Required. Select one activated model for each request. For Plus, specify <code>med_qwen4-vl-125</code>. For Flash, specify <code>qwen3-vl-32-fec7xzpvec</code>. The model name is case-sensitive and cannot contain leading or trailing whitespace. Do not specify <code>params.directAgent</code> at the same time.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -319,19 +319,64 @@ public class MedicalModelInferenceRequest extends TeaModel {
         public String modelName;
 
         /**
-         * <p>Optional. After you enable voice output, set this parameter to the Boolean value true to read the response aloud. If you set this parameter to false or omit it, audio is not requested.</p>
+         * <p>Specifies whether to enable HTTP audio output.</p>
          */
         @NameInMap("outputAudio")
         public Boolean outputAudio;
 
         /**
-         * <p>We recommend that you explicitly specify a JSON Boolean value. A value of false returns a complete JSON object, and a value of true returns an SSE stream. If omitted, the service returns an SSE stream if the received Accept header contains text/event-stream or X-DashScope-SSE is set to enable. Otherwise, the service returns a complete JSON object.</p>
+         * <p>可选，仅对本轮请求生效。对已出现的词元施加固定分值调整，不随出现次数累加；正值鼓励新内容，负值鼓励复用，0 为中性。服务端有效范围为 [-2, 2]，推荐值 0.0，越界值将被服务端忽略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.0</p>
+         */
+        @NameInMap("presencePenalty")
+        public Double presencePenalty;
+
+        /**
+         * <p>可选，仅对本轮请求生效。控制思考强度，可能影响耗时和生成长度；仅在 Flash 开启思考时生效，单独传入不会开启思考。有效值为 low、medium、xhigh，推荐值 medium；high 等无效值将被服务端忽略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>medium</p>
+         */
+        @NameInMap("reasoningEffort")
+        public String reasoningEffort;
+
+        /**
+         * <p>可选，仅对本轮请求生效。按比例调整已出现词元的分数，1 无惩罚，大于 1 抑制重复，过高可能影响医学术语的必要复用。服务端有效范围为 (0, 2]，推荐值 1.02，越界值将被服务端忽略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.02</p>
+         */
+        @NameInMap("repetitionPenalty")
+        public Double repetitionPenalty;
+
+        /**
+         * <p>Specifies whether to return an SSE stream. A value of true selects SSE, and false selects a complete JSON object. Explicit values take precedence. If omitted, you can select SSE by using Accept: text/event-stream. We recommend that you explicitly specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
          */
         @NameInMap("responseStreaming")
         public Boolean responseStreaming;
+
+        /**
+         * <p>可选，仅对本轮请求生效。控制采样随机性，越低越偏向高概率候选，仍可能产生不同回答。服务端有效范围为有限数且 &gt;= 0，推荐值 0.1，越界值将被服务端忽略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.1</p>
+         */
+        @NameInMap("temperature")
+        public Double temperature;
+
+        /**
+         * <p>可选，仅对本轮请求生效。按概率从高到低保留累计概率达到阈值的候选词元，降低阈值会缩小候选范围。服务端有效范围为 (0, 1]，推荐值 0.9，越界值将被服务端忽略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.9</p>
+         */
+        @NameInMap("topP")
+        public Double topP;
 
         public static MedicalModelInferenceRequestParams build(java.util.Map<String, ?> map) throws Exception {
             MedicalModelInferenceRequestParams self = new MedicalModelInferenceRequestParams();
@@ -354,12 +399,52 @@ public class MedicalModelInferenceRequest extends TeaModel {
             return this.outputAudio;
         }
 
+        public MedicalModelInferenceRequestParams setPresencePenalty(Double presencePenalty) {
+            this.presencePenalty = presencePenalty;
+            return this;
+        }
+        public Double getPresencePenalty() {
+            return this.presencePenalty;
+        }
+
+        public MedicalModelInferenceRequestParams setReasoningEffort(String reasoningEffort) {
+            this.reasoningEffort = reasoningEffort;
+            return this;
+        }
+        public String getReasoningEffort() {
+            return this.reasoningEffort;
+        }
+
+        public MedicalModelInferenceRequestParams setRepetitionPenalty(Double repetitionPenalty) {
+            this.repetitionPenalty = repetitionPenalty;
+            return this;
+        }
+        public Double getRepetitionPenalty() {
+            return this.repetitionPenalty;
+        }
+
         public MedicalModelInferenceRequestParams setResponseStreaming(Boolean responseStreaming) {
             this.responseStreaming = responseStreaming;
             return this;
         }
         public Boolean getResponseStreaming() {
             return this.responseStreaming;
+        }
+
+        public MedicalModelInferenceRequestParams setTemperature(Double temperature) {
+            this.temperature = temperature;
+            return this;
+        }
+        public Double getTemperature() {
+            return this.temperature;
+        }
+
+        public MedicalModelInferenceRequestParams setTopP(Double topP) {
+            this.topP = topP;
+            return this;
+        }
+        public Double getTopP() {
+            return this.topP;
         }
 
     }
