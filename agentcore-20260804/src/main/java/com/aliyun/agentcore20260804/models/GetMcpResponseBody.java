@@ -451,7 +451,7 @@ public class GetMcpResponseBody extends TeaModel {
 
     public static class GetMcpResponseBodyDataDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>The AgentCore credential referenced when the mode is set to CREDENTIAL.</p>
+         * <p>The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
@@ -607,7 +607,7 @@ public class GetMcpResponseBody extends TeaModel {
         public String language;
 
         /**
-         * <p>当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本</p>
+         * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided together with ossObjectName and is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.</p>
          * 
          * <strong>example:</strong>
          * <p>agentcore-my-bucket-hz</p>
@@ -616,7 +616,7 @@ public class GetMcpResponseBody extends TeaModel {
         public String ossBucketName;
 
         /**
-         * <p>客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显</p>
+         * <p>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or . This parameter must be provided together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp/releases/server-v1.zip</p>

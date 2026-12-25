@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListKnowledgeBasesRequest extends TeaModel {
     /**
-     * <p>If this parameter is not specified or is set to 0, the default value of 20 is used. Valid values: 0 to 100.</p>
+     * <p>The maximum number of records to return on a single page. If this parameter is not specified or is set to 0, the default value 20 is used. Valid values: 0 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -14,7 +14,7 @@ public class ListKnowledgeBasesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Do not specify this parameter for the first query. For subsequent queries, specify the nextToken value returned in the previous response.</p>
+     * <p>The pagination token for the next page. Do not specify this parameter for the first query. For subsequent queries, pass the nextToken value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjIwfQ==</p>

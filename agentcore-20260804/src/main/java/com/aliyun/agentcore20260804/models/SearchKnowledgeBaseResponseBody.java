@@ -105,6 +105,184 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class SearchKnowledgeBaseResponseBodyDataChunksLocation extends TeaModel {
+        /**
+         * <p>相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[50,80,850,620]</p>
+         */
+        @NameInMap("boxPx")
+        public java.util.List<Integer> boxPx;
+
+        /**
+         * <p>相对原始媒体起点的毫秒数。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>768000</p>
+         */
+        @NameInMap("endMs")
+        public Long endMs;
+
+        /**
+         * <p>图片在对应位置的序号，从 1 开始。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("figure")
+        public Integer figure;
+
+        /**
+         * <p>page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>page</p>
+         */
+        @NameInMap("kind")
+        public String kind;
+
+        /**
+         * <p>视觉检索命中视频画面的毫秒位置。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>754000</p>
+         */
+        @NameInMap("matchedFrameMs")
+        public Long matchedFrameMs;
+
+        /**
+         * <p>从 1 开始，仅在 kind 为 page 时返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("page")
+        public Integer page;
+
+        /**
+         * <p>依次为宽和高，无法定位页面时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1200,1600]</p>
+         */
+        @NameInMap("pageSizePx")
+        public java.util.List<Integer> pageSizePx;
+
+        /**
+         * <p>从 1 开始，仅在 kind 为 paragraph 时返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("paragraph")
+        public Integer paragraph;
+
+        /**
+         * <p>从 1 开始，仅在 kind 为 slide 时返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("slide")
+        public Integer slide;
+
+        /**
+         * <p>相对原始媒体起点的毫秒数。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>750000</p>
+         */
+        @NameInMap("startMs")
+        public Long startMs;
+
+        public static SearchKnowledgeBaseResponseBodyDataChunksLocation build(java.util.Map<String, ?> map) throws Exception {
+            SearchKnowledgeBaseResponseBodyDataChunksLocation self = new SearchKnowledgeBaseResponseBodyDataChunksLocation();
+            return TeaModel.build(map, self);
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setBoxPx(java.util.List<Integer> boxPx) {
+            this.boxPx = boxPx;
+            return this;
+        }
+        public java.util.List<Integer> getBoxPx() {
+            return this.boxPx;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setEndMs(Long endMs) {
+            this.endMs = endMs;
+            return this;
+        }
+        public Long getEndMs() {
+            return this.endMs;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setFigure(Integer figure) {
+            this.figure = figure;
+            return this;
+        }
+        public Integer getFigure() {
+            return this.figure;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setKind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+        public String getKind() {
+            return this.kind;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setMatchedFrameMs(Long matchedFrameMs) {
+            this.matchedFrameMs = matchedFrameMs;
+            return this;
+        }
+        public Long getMatchedFrameMs() {
+            return this.matchedFrameMs;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setPage(Integer page) {
+            this.page = page;
+            return this;
+        }
+        public Integer getPage() {
+            return this.page;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setPageSizePx(java.util.List<Integer> pageSizePx) {
+            this.pageSizePx = pageSizePx;
+            return this;
+        }
+        public java.util.List<Integer> getPageSizePx() {
+            return this.pageSizePx;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setParagraph(Integer paragraph) {
+            this.paragraph = paragraph;
+            return this;
+        }
+        public Integer getParagraph() {
+            return this.paragraph;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setSlide(Integer slide) {
+            this.slide = slide;
+            return this;
+        }
+        public Integer getSlide() {
+            return this.slide;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation setStartMs(Long startMs) {
+            this.startMs = startMs;
+            return this;
+        }
+        public Long getStartMs() {
+            return this.startMs;
+        }
+
+    }
+
     public static class SearchKnowledgeBaseResponseBodyDataChunksScores extends TeaModel {
         /**
          * <p>The normalized score for the fusion stage. It is not returned if this stage is not involved.</p>
@@ -142,6 +320,15 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         @NameInMap("vector")
         public Double vector;
 
+        /**
+         * <p>图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0.85</p>
+         */
+        @NameInMap("visual")
+        public Double visual;
+
         public static SearchKnowledgeBaseResponseBodyDataChunksScores build(java.util.Map<String, ?> map) throws Exception {
             SearchKnowledgeBaseResponseBodyDataChunksScores self = new SearchKnowledgeBaseResponseBodyDataChunksScores();
             return TeaModel.build(map, self);
@@ -177,6 +364,14 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         }
         public Double getVector() {
             return this.vector;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunksScores setVisual(Double visual) {
+            this.visual = visual;
+            return this;
+        }
+        public Double getVisual() {
+            return this.visual;
         }
 
     }
@@ -219,6 +414,15 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String chunkToken;
 
         /**
+         * <p>TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IMAGE</p>
+         */
+        @NameInMap("chunkType")
+        public String chunkType;
+
+        /**
          * <p>The chunk content that has passed permission, enablement status, and published version validations.</p>
          * 
          * <strong>example:</strong>
@@ -228,6 +432,33 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         public String content;
 
         /**
+         * <p>OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OCR</p>
+         */
+        @NameInMap("contentSource")
+        public String contentSource;
+
+        /**
+         * <p>签名地址对应媒体文件的 MIME 类型。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>video/mp4</p>
+         */
+        @NameInMap("contentType")
+        public String contentType;
+
+        /**
+         * <p>媒体签名地址过期的 UTC 时间。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-17T10:00:45Z</p>
+         */
+        @NameInMap("expiresAt")
+        public String expiresAt;
+
+        /**
          * <p>The file name that matches the published original file. It is not affected by changes to the asset display name.</p>
          * 
          * <strong>example:</strong>
@@ -235,6 +466,30 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
          */
         @NameInMap("fileName")
         public String fileName;
+
+        /**
+         * <p>文档页码、段落、整图或音视频起止时间。</p>
+         */
+        @NameInMap("location")
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation location;
+
+        /**
+         * <p>有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-example</p>
+         */
+        @NameInMap("mediaToken")
+        public String mediaToken;
+
+        /**
+         * <p>URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></p>
+         */
+        @NameInMap("mediaUrl")
+        public String mediaUrl;
 
         /**
          * <p>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</p>
@@ -306,6 +561,14 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             return this.chunkToken;
         }
 
+        public SearchKnowledgeBaseResponseBodyDataChunks setChunkType(String chunkType) {
+            this.chunkType = chunkType;
+            return this;
+        }
+        public String getChunkType() {
+            return this.chunkType;
+        }
+
         public SearchKnowledgeBaseResponseBodyDataChunks setContent(String content) {
             this.content = content;
             return this;
@@ -314,12 +577,60 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             return this.content;
         }
 
+        public SearchKnowledgeBaseResponseBodyDataChunks setContentSource(String contentSource) {
+            this.contentSource = contentSource;
+            return this;
+        }
+        public String getContentSource() {
+            return this.contentSource;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunks setContentType(String contentType) {
+            this.contentType = contentType;
+            return this;
+        }
+        public String getContentType() {
+            return this.contentType;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunks setExpiresAt(String expiresAt) {
+            this.expiresAt = expiresAt;
+            return this;
+        }
+        public String getExpiresAt() {
+            return this.expiresAt;
+        }
+
         public SearchKnowledgeBaseResponseBodyDataChunks setFileName(String fileName) {
             this.fileName = fileName;
             return this;
         }
         public String getFileName() {
             return this.fileName;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunks setLocation(SearchKnowledgeBaseResponseBodyDataChunksLocation location) {
+            this.location = location;
+            return this;
+        }
+        public SearchKnowledgeBaseResponseBodyDataChunksLocation getLocation() {
+            return this.location;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunks setMediaToken(String mediaToken) {
+            this.mediaToken = mediaToken;
+            return this;
+        }
+        public String getMediaToken() {
+            return this.mediaToken;
+        }
+
+        public SearchKnowledgeBaseResponseBodyDataChunks setMediaUrl(String mediaUrl) {
+            this.mediaUrl = mediaUrl;
+            return this;
+        }
+        public String getMediaUrl() {
+            return this.mediaUrl;
         }
 
         public SearchKnowledgeBaseResponseBodyDataChunks setScore(Double score) {

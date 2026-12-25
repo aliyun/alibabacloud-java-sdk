@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAssetsRequest extends TeaModel {
     /**
-     * <p>Filters assets by the original file name prefix. The maximum length is 255 characters. If you omit this parameter or leave it empty, no filtering is applied.</p>
+     * <p>Filters assets by the original file name prefix. The prefix can be up to 255 characters in length. If this parameter is omitted or left empty, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>guide</p>
@@ -14,7 +14,7 @@ public class ListAssetsRequest extends TeaModel {
     public String fileNamePrefix;
 
     /**
-     * <p>The maximum number of assets to return per page. The maximum value is 100. If you omit this parameter or set it to 0, the default value 20 is used.</p>
+     * <p>The maximum number of assets to return per page. Maximum value: 100. If this parameter is omitted or set to 0, the default value 20 is used.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListAssetsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The opaque nextToken returned in the previous response. It is a composite cursor based on the upload time and asset ID, and is bound to the resource scope and filter conditions. Do not pass this parameter for the first request. If you change the resource or filter conditions, start from the first page. Do not parse or modify the token. If you use a legacy or cross-scope token, an InvalidParameter error is returned. In this case, clear the token and query again. Overwriting an upload changes its sorting position, and pagination does not guarantee a cross-page snapshot.</p>
+     * <p>The opaque pagination token returned in the previous response. This is a composite cursor based on the upload time and asset ID, and is bound to the resource scope and filter conditions. Do not pass this parameter for the first request. If you change the resource or filter conditions, start from the first page. Do not parse or modify the token. If a legacy or cross-scope token is used, an InvalidParameter error is returned. In this case, clear the token and query again. Overwriting an upload changes the sorting position, and pagination does not guarantee cross-page snapshots.</p>
      * 
      * <strong>example:</strong>
      * <p>opaque-next-token</p>
@@ -32,7 +32,7 @@ public class ListAssetsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Filters assets by their current processing status. If you omit this parameter, no filtering is applied. Deleted assets are not included in the list. If you set the status to DELETED, an empty list is returned.</p>
+     * <p>Filters assets by their current processing status. If this parameter is omitted, no filtering is applied. Deleted assets are not included in the list. If this parameter is set to DELETED, an empty list is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>COMPLETED</p>

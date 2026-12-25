@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAssetShrinkRequest extends TeaModel {
     /**
-     * <p>Provide at least one of the following: name, enabled, metadata, or chunkConfiguration.</p>
+     * <p>At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

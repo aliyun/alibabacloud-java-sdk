@@ -12,7 +12,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
     public CreateKnowledgeBaseRequestBody body;
 
     /**
-     * <p>The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and identical request return the original result, while a different request returns IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.</p>
+     * <p>The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and the same request return the original result, while different requests return IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-create-001</p>
@@ -85,7 +85,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBodyChunkConfiguration extends TeaModel {
         /**
-         * <p>The heading level. This parameter is required when the strategy is BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is verified by the backend according to the strategy.</p>
+         * <p>The heading level. Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend based on the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -94,7 +94,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>The maximum chunk size. Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.</p>
+         * <p>The maximum chunk size. Valid values: 1 to 6000 characters. This follows the character length metric of EB, not the token count. If omitted, the server-side default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -103,7 +103,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer maxChunkSize;
 
         /**
-         * <p>The overlap size. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend according to the strategy.</p>
+         * <p>The overlap size. Takes effect only when the strategy is BY_LENGTH. Unit: characters. Default value: 0. Valid values: greater than or equal to 0 and less than the effective maxChunkSize, ensuring the chunk size does not exceed the maximum limit after overlapping. Ignored for other strategies and validated by the backend based on the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -112,13 +112,13 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer overlapSize;
 
         /**
-         * <p>The text preprocessing rules before chunking.</p>
+         * <p>The text preprocessing rules applied before chunking.</p>
          */
         @NameInMap("preprocessRules")
         public CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.</p>
+         * <p>The separator. Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -127,7 +127,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String separator;
 
         /**
-         * <p>The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
+         * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBodyEncryption extends TeaModel {
         /**
-         * <p>The KMS instance ID. Provide this parameter only when the KMS instance to which the bound key belongs needs to be explicitly located.</p>
+         * <p>The ID of the KMS instance. Provide this parameter only when you need to explicitly locate the KMS instance to which the bound key belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>kst-example</p>
@@ -202,7 +202,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String kmsInstanceRef;
 
         /**
-         * <p>The customer key ID. This parameter is required when you select a customer-managed key. The value must be the ID or ARN of an immutable KMS key in the same account and region.</p>
+         * <p>Key ID of the customer-managed key. This parameter is required when you select a customer-managed key. The value must be key ID or ARN of an immutable KMS key in the same account and region.</p>
          * 
          * <strong>example:</strong>
          * <p>key-example</p>
@@ -211,7 +211,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String kmsKeyId;
 
         /**
-         * <p>NONE indicates that resource-level KMS encryption is not enabled, and the default configurations of the shared OSS bucket are used. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys. You can pass the key parameter only in the customer-managed mode.</p>
+         * <p>The encryption pattern. NONE indicates that resource-level KMS encryption is not enabled, and the default configurations of the shared OSS bucket are used. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys. You can pass the key parameter only in the CUSTOMER_MANAGED pattern.</p>
          * 
          * <strong>example:</strong>
          * <p>NONE</p>
@@ -252,7 +252,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBodyMetadataSchema extends TeaModel {
         /**
-         * <p>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
+         * <p>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system-controlled fields.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -262,7 +262,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.</p>
+         * <p>The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. The string values uploaded and updated are parsed by the backend based on this type. Nested objects are not accepted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -281,7 +281,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String value;
 
         /**
-         * <p>The value mode. CONSTANT indicates a constant value. If the value is not empty, the system uses a fixed value. If you do not configure a value, the system assigns it during upload. SYSTEM_VARIABLE indicates a system-generated value that you cannot overwrite. You cannot modify the schema after creation.</p>
+         * <p>CONSTANT indicates a constant value. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the user. You cannot modify the schema after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -329,9 +329,416 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     }
 
+    public static class CreateKnowledgeBaseRequestBodyMultimodalImage extends TeaModel {
+        /**
+         * <p>The image chunking strategy. AUTO allows the system to chunk images automatically. SINGLE_IMAGE creates one chunk per image. The default value is AUTO in intelligent mode and SINGLE_IMAGE in custom mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SINGLE_IMAGE</p>
+         */
+        @NameInMap("chunkStrategy")
+        public String chunkStrategy;
+
+        /**
+         * <p>The image embedding dimension. If omitted, the system selects the dimension, and the current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("embeddingDimension")
+        public Integer embeddingDimension;
+
+        /**
+         * <p>The embedding model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3-vl-embedding</p>
+         */
+        @NameInMap("embeddingModel")
+        public String embeddingModel;
+
+        public static CreateKnowledgeBaseRequestBodyMultimodalImage build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyMultimodalImage self = new CreateKnowledgeBaseRequestBodyMultimodalImage();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalImage setChunkStrategy(String chunkStrategy) {
+            this.chunkStrategy = chunkStrategy;
+            return this;
+        }
+        public String getChunkStrategy() {
+            return this.chunkStrategy;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalImage setEmbeddingDimension(Integer embeddingDimension) {
+            this.embeddingDimension = embeddingDimension;
+            return this;
+        }
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalImage setEmbeddingModel(String embeddingModel) {
+            this.embeddingModel = embeddingModel;
+            return this;
+        }
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules extends TeaModel {
+        /**
+         * <p>Specifies whether to remove URLs and email addresses during parsing.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("removeUrlsAndEmails")
+        public Boolean removeUrlsAndEmails;
+
+        /**
+         * <p>Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("replaceConsecutiveWhitespace")
+        public Boolean replaceConsecutiveWhitespace;
+
+        public static CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules self = new CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules setRemoveUrlsAndEmails(Boolean removeUrlsAndEmails) {
+            this.removeUrlsAndEmails = removeUrlsAndEmails;
+            return this;
+        }
+        public Boolean getRemoveUrlsAndEmails() {
+            return this.removeUrlsAndEmails;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules setReplaceConsecutiveWhitespace(Boolean replaceConsecutiveWhitespace) {
+            this.replaceConsecutiveWhitespace = replaceConsecutiveWhitespace;
+            return this;
+        }
+        public Boolean getReplaceConsecutiveWhitespace() {
+            return this.replaceConsecutiveWhitespace;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration extends TeaModel {
+        /**
+         * <p>The heading level for chunking. Takes effect only when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("headingLevel")
+        public Integer headingLevel;
+
+        /**
+         * <p>The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("maxChunkSize")
+        public Integer maxChunkSize;
+
+        /**
+         * <p>The overlap size. Takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40</p>
+         */
+        @NameInMap("overlapSize")
+        public Integer overlapSize;
+
+        /**
+         * <p>The text preprocessing rules applied before chunking.</p>
+         */
+        @NameInMap("preprocessRules")
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules preprocessRules;
+
+        /**
+         * <p>The separator. Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>\n\n</p>
+         */
+        @NameInMap("separator")
+        public String separator;
+
+        /**
+         * <p>The chunking strategy. If omitted, the default value is AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO</p>
+         */
+        @NameInMap("strategy")
+        public String strategy;
+
+        public static CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration self = new CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration setHeadingLevel(Integer headingLevel) {
+            this.headingLevel = headingLevel;
+            return this;
+        }
+        public Integer getHeadingLevel() {
+            return this.headingLevel;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration setMaxChunkSize(Integer maxChunkSize) {
+            this.maxChunkSize = maxChunkSize;
+            return this;
+        }
+        public Integer getMaxChunkSize() {
+            return this.maxChunkSize;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration setOverlapSize(Integer overlapSize) {
+            this.overlapSize = overlapSize;
+            return this;
+        }
+        public Integer getOverlapSize() {
+            return this.overlapSize;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration setPreprocessRules(CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules preprocessRules) {
+            this.preprocessRules = preprocessRules;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules getPreprocessRules() {
+            return this.preprocessRules;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration setSeparator(String separator) {
+            this.separator = separator;
+            return this;
+        }
+        public String getSeparator() {
+            return this.separator;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration setStrategy(String strategy) {
+            this.strategy = strategy;
+            return this;
+        }
+        public String getStrategy() {
+            return this.strategy;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseRequestBodyMultimodalText extends TeaModel {
+        /**
+         * <p>The text chunking configuration. Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.</p>
+         */
+        @NameInMap("chunkConfiguration")
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration chunkConfiguration;
+
+        /**
+         * <p>The text embedding dimension. The default value is 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("embeddingDimension")
+        public Integer embeddingDimension;
+
+        /**
+         * <p>The text embedding model. Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>text-embedding-v4</p>
+         */
+        @NameInMap("embeddingModel")
+        public String embeddingModel;
+
+        public static CreateKnowledgeBaseRequestBodyMultimodalText build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyMultimodalText self = new CreateKnowledgeBaseRequestBodyMultimodalText();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalText setChunkConfiguration(CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration chunkConfiguration) {
+            this.chunkConfiguration = chunkConfiguration;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration getChunkConfiguration() {
+            return this.chunkConfiguration;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalText setEmbeddingDimension(Integer embeddingDimension) {
+            this.embeddingDimension = embeddingDimension;
+            return this;
+        }
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalText setEmbeddingModel(String embeddingModel) {
+            this.embeddingModel = embeddingModel;
+            return this;
+        }
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseRequestBodyMultimodalVideo extends TeaModel {
+        /**
+         * <p>The video chunking strategy. The default value is AUTO, which chunks videos automatically based on content. If FIXED_DURATION is explicitly specified, videos are chunked by a fixed duration, and the last chunk retains the remaining duration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO</p>
+         */
+        @NameInMap("chunkStrategy")
+        public String chunkStrategy;
+
+        /**
+         * <p>The image embedding dimension. If omitted, the system selects the dimension, and the current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1024</p>
+         */
+        @NameInMap("embeddingDimension")
+        public Integer embeddingDimension;
+
+        /**
+         * <p>The embedding model used for video chunk frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3-vl-embedding</p>
+         */
+        @NameInMap("embeddingModel")
+        public String embeddingModel;
+
+        /**
+         * <p>The video chunk duration in seconds. Required only when chunkStrategy is set to FIXED_DURATION. Valid values: integers from 1 to 600. Do not pass this parameter when automatic chunking is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6</p>
+         */
+        @NameInMap("segmentSeconds")
+        public Integer segmentSeconds;
+
+        public static CreateKnowledgeBaseRequestBodyMultimodalVideo build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyMultimodalVideo self = new CreateKnowledgeBaseRequestBodyMultimodalVideo();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalVideo setChunkStrategy(String chunkStrategy) {
+            this.chunkStrategy = chunkStrategy;
+            return this;
+        }
+        public String getChunkStrategy() {
+            return this.chunkStrategy;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalVideo setEmbeddingDimension(Integer embeddingDimension) {
+            this.embeddingDimension = embeddingDimension;
+            return this;
+        }
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalVideo setEmbeddingModel(String embeddingModel) {
+            this.embeddingModel = embeddingModel;
+            return this;
+        }
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodalVideo setSegmentSeconds(Integer segmentSeconds) {
+            this.segmentSeconds = segmentSeconds;
+            return this;
+        }
+        public Integer getSegmentSeconds() {
+            return this.segmentSeconds;
+        }
+
+    }
+
+    public static class CreateKnowledgeBaseRequestBodyMultimodal extends TeaModel {
+        /**
+         * <p>The allowed file types for upload. If this parameter is omitted or an empty array is passed during creation, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass [&quot;DOCUMENT&quot;] to allow only documents, or [&quot;IMAGE&quot;] to allow only standalone images. If document upload is allowed, omitting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;IMAGE&quot;,&quot;VIDEO&quot;]</p>
+         */
+        @NameInMap("assetTypes")
+        public java.util.List<String> assetTypes;
+
+        /**
+         * <p>The image processing configuration. Applies to both embedded images in documents and standalone images. Omit the image parameter to use the default configurations.</p>
+         */
+        @NameInMap("image")
+        public CreateKnowledgeBaseRequestBodyMultimodalImage image;
+
+        /**
+         * <p>The text embedding model, dimensions, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.</p>
+         */
+        @NameInMap("text")
+        public CreateKnowledgeBaseRequestBodyMultimodalText text;
+
+        /**
+         * <p>The video processing configuration. Settings can be configured only when VIDEO upload is allowed. Omit the video parameter to use the default configurations.</p>
+         */
+        @NameInMap("video")
+        public CreateKnowledgeBaseRequestBodyMultimodalVideo video;
+
+        public static CreateKnowledgeBaseRequestBodyMultimodal build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyMultimodal self = new CreateKnowledgeBaseRequestBodyMultimodal();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodal setAssetTypes(java.util.List<String> assetTypes) {
+            this.assetTypes = assetTypes;
+            return this;
+        }
+        public java.util.List<String> getAssetTypes() {
+            return this.assetTypes;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodal setImage(CreateKnowledgeBaseRequestBodyMultimodalImage image) {
+            this.image = image;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyMultimodalImage getImage() {
+            return this.image;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodal setText(CreateKnowledgeBaseRequestBodyMultimodalText text) {
+            this.text = text;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyMultimodalText getText() {
+            return this.text;
+        }
+
+        public CreateKnowledgeBaseRequestBodyMultimodal setVideo(CreateKnowledgeBaseRequestBodyMultimodalVideo video) {
+            this.video = video;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyMultimodalVideo getVideo() {
+            return this.video;
+        }
+
+    }
+
     public static class CreateKnowledgeBaseRequestBodySearchConfiguration extends TeaModel {
         /**
-         * <p>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, HYBRID is used.</p>
+         * <p>Specifies how to retrieve data: KEYWORD retrieves by keyword, VECTOR uses AISearch, and HYBRID retrieves by a hybrid method. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
          * 
          * <strong>example:</strong>
          * <p>HYBRID</p>
@@ -340,7 +747,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
+         * <p>The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
          * 
          * <strong>example:</strong>
          * <p>RRF</p>
@@ -349,7 +756,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String rankAlgorithm;
 
         /**
-         * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value specified in the request overrides this configuration. If neither is specified, the default value is false.</p>
+         * <p>Specifies whether reranking is enabled by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -358,7 +765,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Boolean rerankEnabled;
 
         /**
-         * <p>The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.</p>
+         * <p>The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-rerank</p>
@@ -376,7 +783,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer rrfK;
 
         /**
-         * <p>The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</p>
+         * <p>The maximum number of results to return. Up to 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, the default value is 10. The actual number of returned results may be less than this value after filtering by permissions and published versions.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -385,7 +792,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer topK;
 
         /**
-         * <p>The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.</p>
+         * <p>The vector weight for the WEIGHTED algorithm. The default value is 0.7. The keyword weight is calculated by subtracting this value from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0.7</p>
@@ -458,10 +865,20 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBody extends TeaModel {
         /**
-         * <p>The valid configuration with parsed default values. This only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
+         * <p>The default text chunking configuration. This is the effective configuration with parsed default values, which only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
          */
         @NameInMap("chunkConfiguration")
+        @Deprecated
         public CreateKnowledgeBaseRequestBodyChunkConfiguration chunkConfiguration;
+
+        /**
+         * <p>If set to AUTO, the system selects the model, dimensions, chunking, and retrieval strategies, and you can specify the upload type, metadata, and number of returned results. If set to CUSTOM, you can configure each parameter separately. If omitted, CUSTOM is used. The mode cannot be changed after creation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AUTO</p>
+         */
+        @NameInMap("configurationMode")
+        public String configurationMode;
 
         /**
          * <p>The description of the knowledge base.</p>
@@ -476,25 +893,27 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The embedding vector dimensions. If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.</p>
+         * <p>If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
          */
         @NameInMap("embeddingDimension")
+        @Deprecated
         public Integer embeddingDimension;
 
         /**
-         * <p>The embedding model. Only the listed Model Studio Qwen models are supported. If omitted, the default value is text-embedding-v4. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.</p>
+         * <p>Only the listed Model Studio Qwen series models are supported. If omitted, text-embedding-v4 is used by default. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>text-embedding-v4</p>
          */
         @NameInMap("embeddingModel")
+        @Deprecated
         public String embeddingModel;
 
         /**
-         * <p>The data encryption configuration. When creating a knowledge base, you can choose no encryption, platform-managed encryption, or customer-managed keys. If the encryption parameter is omitted, the default value is NONE, which means KMS encryption is not enabled for the knowledge base. The customer-managed key must belong to the same account and region as the workspace.</p>
+         * <p>The data encryption configuration. When creating a knowledge base, you can choose no encryption, platform-managed encryption, or customer-managed keys. If the encryption parameter is omitted, the default value is NONE, and KMS encryption for the knowledge base is not enabled. The customer-managed key must belong to the same account and region as the workspace.</p>
          */
         @NameInMap("encryption")
         public CreateKnowledgeBaseRequestBodyEncryption encryption;
@@ -504,6 +923,12 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
          */
         @NameInMap("metadataSchema")
         public java.util.List<CreateKnowledgeBaseRequestBodyMetadataSchema> metadataSchema;
+
+        /**
+         * <p>The multimodal configuration. Standard platform knowledge bases extract images from documents by default. If multimodal is omitted, uploading documents, images, audio, and videos is supported by default. If assetTypes is omitted or an empty array is passed, all four types are supported. If a non-empty array is passed, only the listed types can be uploaded. In custom mode, text, image, and video are used to configure text, image, and video processing respectively. In intelligent mode, only assetTypes can be configured. Queries for TEXT, IMAGE, AUDIO, and VIDEO are not restricted by assetTypes. The upload types, embedding models, and dimensions cannot be modified after creation. In custom mode, you can modify the chunking configurations for text, images, and videos by calling UpdateKnowledgeBase.</p>
+         */
+        @NameInMap("multimodal")
+        public CreateKnowledgeBaseRequestBodyMultimodal multimodal;
 
         /**
          * <p>The name of the knowledge base within the workspace.</p>
@@ -516,7 +941,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The default search configuration at the knowledge base level. This configuration takes effect when the corresponding parameters are not specified in the search request. You can modify it by calling UpdateKnowledgeBase.</p>
+         * <p>The default search configuration at the knowledge base level. This configuration takes effect when the corresponding parameters are not provided in a search request. You can modify this configuration by calling UpdateKnowledgeBase.</p>
          */
         @NameInMap("searchConfiguration")
         public CreateKnowledgeBaseRequestBodySearchConfiguration searchConfiguration;
@@ -526,12 +951,21 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public CreateKnowledgeBaseRequestBody setChunkConfiguration(CreateKnowledgeBaseRequestBodyChunkConfiguration chunkConfiguration) {
             this.chunkConfiguration = chunkConfiguration;
             return this;
         }
         public CreateKnowledgeBaseRequestBodyChunkConfiguration getChunkConfiguration() {
             return this.chunkConfiguration;
+        }
+
+        public CreateKnowledgeBaseRequestBody setConfigurationMode(String configurationMode) {
+            this.configurationMode = configurationMode;
+            return this;
+        }
+        public String getConfigurationMode() {
+            return this.configurationMode;
         }
 
         public CreateKnowledgeBaseRequestBody setDescription(String description) {
@@ -542,6 +976,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
             return this.description;
         }
 
+        @Deprecated
         public CreateKnowledgeBaseRequestBody setEmbeddingDimension(Integer embeddingDimension) {
             this.embeddingDimension = embeddingDimension;
             return this;
@@ -550,6 +985,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
             return this.embeddingDimension;
         }
 
+        @Deprecated
         public CreateKnowledgeBaseRequestBody setEmbeddingModel(String embeddingModel) {
             this.embeddingModel = embeddingModel;
             return this;
@@ -572,6 +1008,14 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         }
         public java.util.List<CreateKnowledgeBaseRequestBodyMetadataSchema> getMetadataSchema() {
             return this.metadataSchema;
+        }
+
+        public CreateKnowledgeBaseRequestBody setMultimodal(CreateKnowledgeBaseRequestBodyMultimodal multimodal) {
+            this.multimodal = multimodal;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyMultimodal getMultimodal() {
+            return this.multimodal;
         }
 
         public CreateKnowledgeBaseRequestBody setName(String name) {

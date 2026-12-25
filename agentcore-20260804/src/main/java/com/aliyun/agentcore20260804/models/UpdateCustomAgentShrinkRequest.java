@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateCustomAgentShrinkRequest extends TeaModel {
     /**
-     * <p>The update configuration for the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting <code>artifact</code>, specify <code>port</code> and the required fields for the corresponding artifact source. When submitting <code>runtime</code>, specify <code>compute</code> and <code>sessionPolicy</code>, and include the complete <code>hpa</code> that you want to retain. <code>environment.variables</code> and other arrays are replaced as complete lists.</p>
+     * <p>The update configuration of the custom code or image agent. You must provide at least one top-level field. Omitted top-level fields retain their original values. When submitting artifact, specify port and the required fields for the corresponding artifact source. If a complete runtime configuration already exists, you only need to submit the fields to be modified for runtime. environment.variables and other arrays are replaced as complete lists.</p>
      */
     @NameInMap("body")
     public String bodyShrink;
 
     /**
-     * <p>The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or container.type=custom, and is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</p>
+     * <p>The idempotency token passed as a query parameter. This field is required when explicitly submitting customImage or container.type=custom, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token with different parameters will be rejected.</p>
      * 
      * <strong>example:</strong>
      * <p>custom-agent-request-20261010-001</p>

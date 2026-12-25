@@ -43,8 +43,10 @@ public class CreateSkillDraftRequest extends TeaModel {
         public String commitMsg;
 
         /**
+         * <p>The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.</p>
+         * 
          * <strong>example:</strong>
-         * <p>代码审查助手</p>
+         * <p>Code Review Assistant</p>
          */
         @NameInMap("displayName")
         public String displayName;

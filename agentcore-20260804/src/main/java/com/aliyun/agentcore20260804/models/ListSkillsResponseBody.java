@@ -94,8 +94,10 @@ public class ListSkillsResponseBody extends TeaModel {
         public String description;
 
         /**
+         * <p>The display name of the skill. The value is null if not configured.</p>
+         * 
          * <strong>example:</strong>
-         * <p>代码审查助手</p>
+         * <p>Code Review Assistant</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>

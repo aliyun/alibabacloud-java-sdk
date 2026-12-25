@@ -42,6 +42,20 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyAgenticFsMounts extends TeaModel {
         /**
+         * <strong>example:</strong>
+         * <p>ap-0123456789abcdef0</p>
+         */
+        @NameInMap("accessPointId")
+        public String accessPointId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>0123456789</p>
+         */
+        @NameInMap("fileSystemId")
+        public String fileSystemId;
+
+        /**
          * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
@@ -80,6 +94,22 @@ public class CreateManagedAgentRequest extends TeaModel {
         public static CreateManagedAgentRequestBodyAgenticFsMounts build(java.util.Map<String, ?> map) throws Exception {
             CreateManagedAgentRequestBodyAgenticFsMounts self = new CreateManagedAgentRequestBodyAgenticFsMounts();
             return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyAgenticFsMounts setAccessPointId(String accessPointId) {
+            this.accessPointId = accessPointId;
+            return this;
+        }
+        public String getAccessPointId() {
+            return this.accessPointId;
+        }
+
+        public CreateManagedAgentRequestBodyAgenticFsMounts setFileSystemId(String fileSystemId) {
+            this.fileSystemId = fileSystemId;
+            return this;
+        }
+        public String getFileSystemId() {
+            return this.fileSystemId;
         }
 
         public CreateManagedAgentRequestBodyAgenticFsMounts setMountPath(String mountPath) {

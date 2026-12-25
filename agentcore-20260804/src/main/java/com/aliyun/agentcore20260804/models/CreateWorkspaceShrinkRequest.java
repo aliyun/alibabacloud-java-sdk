@@ -20,7 +20,7 @@ public class CreateWorkspaceShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the region where the workspace is located.</p>
+     * <p>The region ID of the workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -29,7 +29,7 @@ public class CreateWorkspaceShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.</p>
+     * <p>Specifies the resource group to which the workspace belongs when you create the workspace. If this parameter is not specified, the default resource group of the account is used.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfm1234567890</p>

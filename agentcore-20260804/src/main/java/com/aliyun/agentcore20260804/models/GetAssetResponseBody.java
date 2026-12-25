@@ -351,6 +351,15 @@ public class GetAssetResponseBody extends TeaModel {
         public String assetId;
 
         /**
+         * <p>当前已发布的音频片段数量。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("audioChunkCount")
+        public Integer audioChunkCount;
+
+        /**
          * <p>The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
          */
         @NameInMap("chunkConfiguration")
@@ -384,6 +393,15 @@ public class GetAssetResponseBody extends TeaModel {
         public String createdAt;
 
         /**
+         * <p>音频或视频总时长，单位为毫秒。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3600000</p>
+         */
+        @NameInMap("durationMs")
+        public Long durationMs;
+
+        /**
          * <p>Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</p>
          * 
          * <strong>example:</strong>
@@ -400,6 +418,15 @@ public class GetAssetResponseBody extends TeaModel {
          */
         @NameInMap("fileName")
         public String fileName;
+
+        /**
+         * <p>当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("imageChunkCount")
+        public Integer imageChunkCount;
 
         /**
          * <p>The knowledge base to which the asset belongs.</p>
@@ -489,6 +516,15 @@ public class GetAssetResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>当前已发布的资产标签，未打标签时为空数组。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;设备维护&quot;]</p>
+         */
+        @NameInMap("tags")
+        public java.util.List<String> tags;
+
+        /**
          * <p>The creation time in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
@@ -496,6 +532,15 @@ public class GetAssetResponseBody extends TeaModel {
          */
         @NameInMap("updatedAt")
         public String updatedAt;
+
+        /**
+         * <p>已发布的视频片段数量，代表帧不单独计数。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>120</p>
+         */
+        @NameInMap("videoChunkCount")
+        public Integer videoChunkCount;
 
         /**
          * <p>The workspace to which the asset belongs.</p>
@@ -517,6 +562,14 @@ public class GetAssetResponseBody extends TeaModel {
         }
         public String getAssetId() {
             return this.assetId;
+        }
+
+        public GetAssetResponseBodyData setAudioChunkCount(Integer audioChunkCount) {
+            this.audioChunkCount = audioChunkCount;
+            return this;
+        }
+        public Integer getAudioChunkCount() {
+            return this.audioChunkCount;
         }
 
         public GetAssetResponseBodyData setChunkConfiguration(GetAssetResponseBodyDataChunkConfiguration chunkConfiguration) {
@@ -551,6 +604,14 @@ public class GetAssetResponseBody extends TeaModel {
             return this.createdAt;
         }
 
+        public GetAssetResponseBodyData setDurationMs(Long durationMs) {
+            this.durationMs = durationMs;
+            return this;
+        }
+        public Long getDurationMs() {
+            return this.durationMs;
+        }
+
         public GetAssetResponseBodyData setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
@@ -565,6 +626,14 @@ public class GetAssetResponseBody extends TeaModel {
         }
         public String getFileName() {
             return this.fileName;
+        }
+
+        public GetAssetResponseBodyData setImageChunkCount(Integer imageChunkCount) {
+            this.imageChunkCount = imageChunkCount;
+            return this;
+        }
+        public Integer getImageChunkCount() {
+            return this.imageChunkCount;
         }
 
         public GetAssetResponseBodyData setKnowledgeBaseId(String knowledgeBaseId) {
@@ -647,12 +716,28 @@ public class GetAssetResponseBody extends TeaModel {
             return this.status;
         }
 
+        public GetAssetResponseBodyData setTags(java.util.List<String> tags) {
+            this.tags = tags;
+            return this;
+        }
+        public java.util.List<String> getTags() {
+            return this.tags;
+        }
+
         public GetAssetResponseBodyData setUpdatedAt(String updatedAt) {
             this.updatedAt = updatedAt;
             return this;
         }
         public String getUpdatedAt() {
             return this.updatedAt;
+        }
+
+        public GetAssetResponseBodyData setVideoChunkCount(Integer videoChunkCount) {
+            this.videoChunkCount = videoChunkCount;
+            return this;
+        }
+        public Integer getVideoChunkCount() {
+            return this.videoChunkCount;
         }
 
         public GetAssetResponseBodyData setWorkspaceId(String workspaceId) {

@@ -200,7 +200,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
 
     public static class CreateWorkspaceResponseBodyDataNetworkConfiguration extends TeaModel {
         /**
-         * <p>The configuration value of the private ingress switch.</p>
+         * <p>The configuration value for the private ingress switch.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -227,7 +227,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         public Boolean publicIngressEnabled;
 
         /**
-         * <p>The VPC network configuration of the user.</p>
+         * <p>The network configuration of the user VPC.</p>
          */
         @NameInMap("vpc")
         public CreateWorkspaceResponseBodyDataNetworkConfigurationVpc vpc;
@@ -317,7 +317,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
 
     public static class CreateWorkspaceResponseBodyData extends TeaModel {
         /**
-         * <p>The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.</p>
+         * <p>The AI Registry namespace ID. This value is returned after related resources are bound and may be empty during initialization.</p>
          * 
          * <strong>example:</strong>
          * <p>namespace-0123456789abcdef</p>
@@ -347,7 +347,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.</p>
+         * <p>The CloudMonitor workspace ID. This value is returned after related resources are bound and may be empty during initialization.</p>
          * 
          * <strong>example:</strong>
          * <p>cms-ws-0123456789abcdef</p>
@@ -359,7 +359,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         public String cmsWorkspaceId;
 
         /**
-         * <p>The time when the workspace was created. The time is in the ISO 8601 format.</p>
+         * <p>The time when the workspace was created, in ISO 8601 format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         public CreateWorkspaceResponseBodyDataNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>The ID of the region where the workspace is located.</p>
+         * <p>The region ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -442,7 +442,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         public java.util.List<CreateWorkspaceResponseBodyDataTags> tags;
 
         /**
-         * <p>The ID of the tenant to which the workspace belongs.</p>
+         * <p>The ID of the tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>tenant-123456</p>

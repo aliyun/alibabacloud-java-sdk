@@ -29,7 +29,7 @@ public class GetChunkResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The description of the desensitization result.</p>
+     * <p>The description of the data masking result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -105,6 +105,184 @@ public class GetChunkResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class GetChunkResponseBodyDataLocation extends TeaModel {
+        /**
+         * <p>The left, top, right, and bottom boundaries relative to the upper-left corner of the page in sequence. This field is omitted when the location cannot be determined.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[50,80,850,620]</p>
+         */
+        @NameInMap("boxPx")
+        public java.util.List<Integer> boxPx;
+
+        /**
+         * <p>The number of milliseconds relative to the start of the original media.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>768000</p>
+         */
+        @NameInMap("endMs")
+        public Long endMs;
+
+        /**
+         * <p>The 1-based sequence number of the image at the corresponding location.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("figure")
+        public Integer figure;
+
+        /**
+         * <p>The location type. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>page</p>
+         */
+        @NameInMap("kind")
+        public String kind;
+
+        /**
+         * <p>The millisecond position of the video frame matched by visual retrieval.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>754000</p>
+         */
+        @NameInMap("matchedFrameMs")
+        public Long matchedFrameMs;
+
+        /**
+         * <p>The 1-based page number. This field is returned only when kind is page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("page")
+        public Integer page;
+
+        /**
+         * <p>The width and height in sequence. This field is omitted when the page cannot be located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[1200,1600]</p>
+         */
+        @NameInMap("pageSizePx")
+        public java.util.List<Integer> pageSizePx;
+
+        /**
+         * <p>The 1-based paragraph number. This field is returned only when kind is paragraph.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("paragraph")
+        public Integer paragraph;
+
+        /**
+         * <p>The 1-based slide number. This field is returned only when kind is slide.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("slide")
+        public Integer slide;
+
+        /**
+         * <p>The number of milliseconds relative to the start of the original media.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>750000</p>
+         */
+        @NameInMap("startMs")
+        public Long startMs;
+
+        public static GetChunkResponseBodyDataLocation build(java.util.Map<String, ?> map) throws Exception {
+            GetChunkResponseBodyDataLocation self = new GetChunkResponseBodyDataLocation();
+            return TeaModel.build(map, self);
+        }
+
+        public GetChunkResponseBodyDataLocation setBoxPx(java.util.List<Integer> boxPx) {
+            this.boxPx = boxPx;
+            return this;
+        }
+        public java.util.List<Integer> getBoxPx() {
+            return this.boxPx;
+        }
+
+        public GetChunkResponseBodyDataLocation setEndMs(Long endMs) {
+            this.endMs = endMs;
+            return this;
+        }
+        public Long getEndMs() {
+            return this.endMs;
+        }
+
+        public GetChunkResponseBodyDataLocation setFigure(Integer figure) {
+            this.figure = figure;
+            return this;
+        }
+        public Integer getFigure() {
+            return this.figure;
+        }
+
+        public GetChunkResponseBodyDataLocation setKind(String kind) {
+            this.kind = kind;
+            return this;
+        }
+        public String getKind() {
+            return this.kind;
+        }
+
+        public GetChunkResponseBodyDataLocation setMatchedFrameMs(Long matchedFrameMs) {
+            this.matchedFrameMs = matchedFrameMs;
+            return this;
+        }
+        public Long getMatchedFrameMs() {
+            return this.matchedFrameMs;
+        }
+
+        public GetChunkResponseBodyDataLocation setPage(Integer page) {
+            this.page = page;
+            return this;
+        }
+        public Integer getPage() {
+            return this.page;
+        }
+
+        public GetChunkResponseBodyDataLocation setPageSizePx(java.util.List<Integer> pageSizePx) {
+            this.pageSizePx = pageSizePx;
+            return this;
+        }
+        public java.util.List<Integer> getPageSizePx() {
+            return this.pageSizePx;
+        }
+
+        public GetChunkResponseBodyDataLocation setParagraph(Integer paragraph) {
+            this.paragraph = paragraph;
+            return this;
+        }
+        public Integer getParagraph() {
+            return this.paragraph;
+        }
+
+        public GetChunkResponseBodyDataLocation setSlide(Integer slide) {
+            this.slide = slide;
+            return this;
+        }
+        public Integer getSlide() {
+            return this.slide;
+        }
+
+        public GetChunkResponseBodyDataLocation setStartMs(Long startMs) {
+            this.startMs = startMs;
+            return this;
+        }
+        public Long getStartMs() {
+            return this.startMs;
+        }
+
+    }
+
     public static class GetChunkResponseBodyData extends TeaModel {
         /**
          * <p>The asset to which the chunk belongs.</p>
@@ -134,13 +312,22 @@ public class GetChunkResponseBody extends TeaModel {
         public Integer chunkSize;
 
         /**
-         * <p>The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. After a simple enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.</p>
+         * <p>The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. It does not follow new results of concurrent publishing after a pure start or stop operation. Do not parse or generate it manually.</p>
          * 
          * <strong>example:</strong>
          * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
          */
         @NameInMap("chunkToken")
         public String chunkToken;
+
+        /**
+         * <p>The chunk type. TEXT indicates text content, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video clips. If omitted, it is processed as TEXT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IMAGE</p>
+         */
+        @NameInMap("chunkType")
+        public String chunkType;
 
         /**
          * <p>The content of the currently published chunk.</p>
@@ -152,6 +339,15 @@ public class GetChunkResponseBody extends TeaModel {
         public String content;
 
         /**
+         * <p>The text source. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OCR</p>
+         */
+        @NameInMap("contentSource")
+        public String contentSource;
+
+        /**
          * <p>The time in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
@@ -161,7 +357,7 @@ public class GetChunkResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</p>
+         * <p>Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&amp;M queries.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -179,7 +375,22 @@ public class GetChunkResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for tables. The old location is not returned if manual editing invalidates the mapping.</p>
+         * <p>The document page number, paragraph, full image, or the start and end time of audio and video.</p>
+         */
+        @NameInMap("location")
+        public GetChunkResponseBodyDataLocation location;
+
+        /**
+         * <p>The media access token. Valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after it expires.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-example</p>
+         */
+        @NameInMap("mediaToken")
+        public String mediaToken;
+
+        /**
+         * <p>Follows the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for a spreadsheet. The previous location is not returned if manual editing invalidates the mapping.</p>
          * 
          * <strong>example:</strong>
          * <p>p.3</p>
@@ -188,7 +399,7 @@ public class GetChunkResponseBody extends TeaModel {
         public String sourceLocation;
 
         /**
-         * <p>The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.</p>
+         * <p>The hierarchical heading path where the chunk is located. This field is not returned if the location cannot be determined.</p>
          * 
          * <strong>example:</strong>
          * <p>Product Guide &gt; Configuration</p>
@@ -242,12 +453,28 @@ public class GetChunkResponseBody extends TeaModel {
             return this.chunkToken;
         }
 
+        public GetChunkResponseBodyData setChunkType(String chunkType) {
+            this.chunkType = chunkType;
+            return this;
+        }
+        public String getChunkType() {
+            return this.chunkType;
+        }
+
         public GetChunkResponseBodyData setContent(String content) {
             this.content = content;
             return this;
         }
         public String getContent() {
             return this.content;
+        }
+
+        public GetChunkResponseBodyData setContentSource(String contentSource) {
+            this.contentSource = contentSource;
+            return this;
+        }
+        public String getContentSource() {
+            return this.contentSource;
         }
 
         public GetChunkResponseBodyData setCreatedAt(String createdAt) {
@@ -272,6 +499,22 @@ public class GetChunkResponseBody extends TeaModel {
         }
         public String getFileName() {
             return this.fileName;
+        }
+
+        public GetChunkResponseBodyData setLocation(GetChunkResponseBodyDataLocation location) {
+            this.location = location;
+            return this;
+        }
+        public GetChunkResponseBodyDataLocation getLocation() {
+            return this.location;
+        }
+
+        public GetChunkResponseBodyData setMediaToken(String mediaToken) {
+            this.mediaToken = mediaToken;
+            return this;
+        }
+        public String getMediaToken() {
+            return this.mediaToken;
         }
 
         public GetChunkResponseBodyData setSourceLocation(String sourceLocation) {
