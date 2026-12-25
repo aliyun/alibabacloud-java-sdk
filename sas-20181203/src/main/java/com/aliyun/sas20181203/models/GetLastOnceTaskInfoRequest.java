@@ -5,7 +5,14 @@ import com.aliyun.tea.*;
 
 public class GetLastOnceTaskInfoRequest extends TeaModel {
     /**
-     * <p>The source from which the task was added.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The source from which the task is added.</p>
      * 
      * <strong>example:</strong>
      * <p>console_batch</p>
@@ -14,18 +21,18 @@ public class GetLastOnceTaskInfoRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The task name. Valid values:</p>
+     * <p>The node name. Valid values:</p>
      * <ul>
-     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client problem troubleshooting task</li>
-     * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M task</li>
-     * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</li>
-     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection task</li>
-     * <li><strong>IMAGE_SCAN</strong>: container image scan task</li>
-     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization task</li>
-     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan task</li>
-     * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface boundary asset scan task</li>
-     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan task</li>
-     * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning task</li>
+     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
+     * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
+     * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
+     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
+     * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
+     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
+     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
+     * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
+     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
+     * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -36,18 +43,18 @@ public class GetLastOnceTaskInfoRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>The task type. Valid values:</p>
+     * <p>The node type. Valid values:</p>
      * <ul>
-     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client problem troubleshooting task</li>
-     * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M task</li>
-     * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</li>
-     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection task</li>
-     * <li><strong>IMAGE_SCAN</strong>: container image scan task</li>
-     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization task</li>
-     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan task</li>
-     * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface boundary asset scan task</li>
-     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan task</li>
-     * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning task</li>
+     * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
+     * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
+     * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
+     * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
+     * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
+     * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
+     * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
+     * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
+     * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
+     * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -60,6 +67,14 @@ public class GetLastOnceTaskInfoRequest extends TeaModel {
     public static GetLastOnceTaskInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         GetLastOnceTaskInfoRequest self = new GetLastOnceTaskInfoRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetLastOnceTaskInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetLastOnceTaskInfoRequest setSource(String source) {

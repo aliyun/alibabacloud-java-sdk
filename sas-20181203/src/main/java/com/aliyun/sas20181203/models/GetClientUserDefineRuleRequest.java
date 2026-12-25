@@ -14,6 +14,9 @@ public class GetClientUserDefineRuleRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetClientUserDefineRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         GetClientUserDefineRuleRequest self = new GetClientUserDefineRuleRequest();
         return TeaModel.build(map, self);
@@ -25,6 +28,14 @@ public class GetClientUserDefineRuleRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public GetClientUserDefineRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

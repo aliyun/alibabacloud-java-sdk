@@ -12,6 +12,9 @@ public class JoinWebLockProcessWhiteListRequest extends TeaModel {
     @NameInMap("ProcessPaths")
     public java.util.List<String> processPaths;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of server UUIDs to be added to the tamper-proofing process whitelist. Separate multiple UUIDs with commas (,).</p>
      * <p>This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message &quot;illegal parameter, param is uuids&quot;.</p>
@@ -34,6 +37,14 @@ public class JoinWebLockProcessWhiteListRequest extends TeaModel {
     }
     public java.util.List<String> getProcessPaths() {
         return this.processPaths;
+    }
+
+    public JoinWebLockProcessWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public JoinWebLockProcessWhiteListRequest setUuids(String uuids) {

@@ -19,6 +19,9 @@ public class HandleUnknownThreatDetectEventRequest extends TeaModel {
     @NameInMap("HandleRemark")
     public String handleRemark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The event handling status. Valid values:</p>
      * <ul>
@@ -52,6 +55,14 @@ public class HandleUnknownThreatDetectEventRequest extends TeaModel {
     }
     public String getHandleRemark() {
         return this.handleRemark;
+    }
+
+    public HandleUnknownThreatDetectEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public HandleUnknownThreatDetectEventRequest setStatus(Integer status) {

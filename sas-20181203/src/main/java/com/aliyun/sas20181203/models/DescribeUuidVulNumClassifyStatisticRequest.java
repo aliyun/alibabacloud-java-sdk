@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class DescribeUuidVulNumClassifyStatisticRequest extends TeaModel {
     /**
-     * <p>Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.</p>
+     * <p>Specifies whether to query the statistics of image vulnerabilities. Valid values:</p>
+     * <ul>
+     * <li>true: The Uuids parameter specifies image IDs.</li>
+     * <li>false: The Uuids parameter specifies server UUIDs.
+     * Default value: false.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +19,14 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends TeaModel {
     public Boolean imageVul;
 
     /**
-     * <p>The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,6 +47,14 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends TeaModel {
     }
     public Boolean getImageVul() {
         return this.imageVul;
+    }
+
+    public DescribeUuidVulNumClassifyStatisticRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeUuidVulNumClassifyStatisticRequest setUuids(String uuids) {

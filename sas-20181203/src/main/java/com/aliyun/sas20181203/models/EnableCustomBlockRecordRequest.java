@@ -28,6 +28,9 @@ public class EnableCustomBlockRecordRequest extends TeaModel {
     @NameInMap("Bound")
     public String bound;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -50,6 +53,14 @@ public class EnableCustomBlockRecordRequest extends TeaModel {
     }
     public String getBound() {
         return this.bound;
+    }
+
+    public EnableCustomBlockRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public EnableCustomBlockRecordRequest setResourceOwnerId(Long resourceOwnerId) {

@@ -10,6 +10,13 @@ public class ListInstanceRiskNumRequest extends TeaModel {
     @NameInMap("InstanceList")
     public java.util.List<ListInstanceRiskNumRequestInstanceList> instanceList;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListInstanceRiskNumRequest build(java.util.Map<String, ?> map) throws Exception {
         ListInstanceRiskNumRequest self = new ListInstanceRiskNumRequest();
         return TeaModel.build(map, self);
@@ -21,6 +28,14 @@ public class ListInstanceRiskNumRequest extends TeaModel {
     }
     public java.util.List<ListInstanceRiskNumRequestInstanceList> getInstanceList() {
         return this.instanceList;
+    }
+
+    public ListInstanceRiskNumRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public static class ListInstanceRiskNumRequestInstanceList extends TeaModel {

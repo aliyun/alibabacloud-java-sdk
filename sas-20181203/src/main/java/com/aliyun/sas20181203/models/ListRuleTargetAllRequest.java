@@ -17,6 +17,9 @@ public class ListRuleTargetAllRequest extends TeaModel {
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListRuleTargetAllRequest build(java.util.Map<String, ?> map) throws Exception {
         ListRuleTargetAllRequest self = new ListRuleTargetAllRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class ListRuleTargetAllRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public ListRuleTargetAllRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

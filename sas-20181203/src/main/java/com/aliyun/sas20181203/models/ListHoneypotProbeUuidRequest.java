@@ -7,7 +7,7 @@ public class ListHoneypotProbeUuidRequest extends TeaModel {
     /**
      * <p>The ID of the management node.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to retrieve this value.</p>
+     * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,8 +19,8 @@ public class ListHoneypotProbeUuidRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,17 +32,25 @@ public class ListHoneypotProbeUuidRequest extends TeaModel {
     /**
      * <p>The probe type. Valid values:</p>
      * <ul>
-     * <li><p><strong>host_probe</strong>: host probe.</p>
+     * <li><p><strong>host_probe</strong>: host probe</p>
      * </li>
-     * <li><p><strong>vpc_black_hole_probe</strong>: VPC blackhole probe.</p>
+     * <li><p><strong>vpc_black_hole_probe</strong>: VPC blackhole probe</p>
      * </li>
      * </ul>
+     * <p>This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>host_probe</p>
      */
     @NameInMap("ProbeType")
     public String probeType;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListHoneypotProbeUuidRequest build(java.util.Map<String, ?> map) throws Exception {
         ListHoneypotProbeUuidRequest self = new ListHoneypotProbeUuidRequest();
@@ -71,6 +79,14 @@ public class ListHoneypotProbeUuidRequest extends TeaModel {
     }
     public String getProbeType() {
         return this.probeType;
+    }
+
+    public ListHoneypotProbeUuidRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

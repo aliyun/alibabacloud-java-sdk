@@ -18,6 +18,9 @@ public class GenerateClusterScannerWebhookYamlRequest extends TeaModel {
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>Specifies whether incremental scanning is enabled. Valid values:</p>
      * <ul>
@@ -42,6 +45,14 @@ public class GenerateClusterScannerWebhookYamlRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public GenerateClusterScannerWebhookYamlRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GenerateClusterScannerWebhookYamlRequest setWebhookOpen(Integer webhookOpen) {

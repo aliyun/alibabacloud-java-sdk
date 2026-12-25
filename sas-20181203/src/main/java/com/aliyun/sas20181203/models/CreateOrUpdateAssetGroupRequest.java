@@ -7,7 +7,7 @@ public class CreateOrUpdateAssetGroupRequest extends TeaModel {
     /**
      * <p>The ID of the server group for which you want to modify the server list.</p>
      * <blockquote>
-     * <p>When you modify the relationship between an asset and an asset group, you must specify the ID of the asset group to be modified. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to retrieve the ID. If you do not specify this parameter, this operation creates a new asset group.</p>
+     * <p>When you modify the relationship between an asset and an asset group, you must specify the ID of the asset group to be modified. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the ID. If you do not specify this parameter, this operation creates an asset group.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class CreateOrUpdateAssetGroupRequest extends TeaModel {
     /**
      * <p>The name of the server group for which you want to create or modify the server list.</p>
      * <blockquote>
-     * <p>When you modify the relationship between a server and a server group, you must specify the name of the server group to be modified. You can invoke the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to retrieve the name. If the GroupId request parameter is not specified, this operation creates a new asset group, and you must specify this parameter.</p>
+     * <p>When you modify the relationship between a server and a server group, you must specify the name of the server group to be modified. You can invoke the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the name. If you do not specify the GroupId request parameter, this operation creates an asset group. In this case, you must specify this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,6 +29,11 @@ public class CreateOrUpdateAssetGroupRequest extends TeaModel {
     public String groupName;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -38,7 +43,7 @@ public class CreateOrUpdateAssetGroupRequest extends TeaModel {
     /**
      * <p>The UUIDs of the servers in the server group to be created or modified. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve the UUIDs of the servers.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of servers.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

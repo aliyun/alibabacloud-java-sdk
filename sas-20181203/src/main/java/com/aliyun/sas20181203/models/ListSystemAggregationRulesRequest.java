@@ -11,7 +11,7 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     public java.util.List<Integer> aggregationIds;
 
     /**
-     * <p>The page number of the current page for a paged query. This parameter is used for paging.</p>
+     * <p>The page number of the current page for a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,10 +21,10 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page for a paged query. This parameter is used for paging.</p>
+     * <p>The maximum number of entries returned per page for a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,8 +43,11 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The name of the rule.</p>
+     * <p>The rule name.</p>
      * 
      * <strong>example:</strong>
      * <p>Rule****</p>
@@ -107,6 +110,14 @@ public class ListSystemAggregationRulesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListSystemAggregationRulesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListSystemAggregationRulesRequest setRuleName(String ruleName) {

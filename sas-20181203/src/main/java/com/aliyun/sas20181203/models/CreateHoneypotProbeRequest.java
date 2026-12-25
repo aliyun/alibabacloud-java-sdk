@@ -103,6 +103,11 @@ public class CreateHoneypotProbeRequest extends TeaModel {
     public String proxyIp;
 
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

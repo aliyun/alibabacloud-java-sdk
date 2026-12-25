@@ -17,6 +17,9 @@ public class InstallPmAgentRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The IP address of the access source.</p>
      * 
@@ -60,6 +63,14 @@ public class InstallPmAgentRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public InstallPmAgentRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public InstallPmAgentRequest setSourceIp(String sourceIp) {

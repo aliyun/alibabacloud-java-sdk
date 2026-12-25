@@ -20,7 +20,7 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
     public DescribeImageEventOperationConditionResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned by the request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -38,10 +38,10 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call is successful.</li>
-     * <li><strong>false</strong>: The call fails.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -119,7 +119,7 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
         public String conditionName;
 
         /**
-         * <p>The match type.</p>
+         * <p>The match types.</p>
          */
         @NameInMap("SupportedMisType")
         public java.util.List<String> supportedMisType;
@@ -234,7 +234,7 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
         public java.util.List<DescribeImageEventOperationConditionResponseBodyDataOperations> operations;
 
         /**
-         * <p>The rule scope.</p>
+         * <p>The rule scopes.</p>
          */
         @NameInMap("Scenarios")
         public java.util.List<String> scenarios;

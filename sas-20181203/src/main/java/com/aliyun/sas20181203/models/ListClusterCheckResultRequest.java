@@ -24,7 +24,7 @@ public class ListClusterCheckResultRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies the page number of the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
+     * <p>Specifies the current page number for paging in a paged query. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,13 +47,22 @@ public class ListClusterCheckResultRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The Settings for paging specify the number of records to return on each page in a paged query. Default value: <strong>20</strong>, which indicates that 20 records are displayed on each page.</p>
+     * <p>The Settings for paging. Specifies the record count to return on each page in a paged query. Default value: <strong>20</strong>, which indicates that 20 records are displayed on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of risk levels.</p>
@@ -123,6 +132,14 @@ public class ListClusterCheckResultRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListClusterCheckResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListClusterCheckResultRequest setRiskLevels(java.util.List<String> riskLevels) {

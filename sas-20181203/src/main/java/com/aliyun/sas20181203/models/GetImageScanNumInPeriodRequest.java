@@ -14,6 +14,9 @@ public class GetImageScanNumInPeriodRequest extends TeaModel {
     @NameInMap("PastDay")
     public String pastDay;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetImageScanNumInPeriodRequest build(java.util.Map<String, ?> map) throws Exception {
         GetImageScanNumInPeriodRequest self = new GetImageScanNumInPeriodRequest();
         return TeaModel.build(map, self);
@@ -25,6 +28,14 @@ public class GetImageScanNumInPeriodRequest extends TeaModel {
     }
     public String getPastDay() {
         return this.pastDay;
+    }
+
+    public GetImageScanNumInPeriodRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

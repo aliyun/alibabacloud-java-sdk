@@ -27,7 +27,7 @@ public class ListGroupsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The pagination token for the next query. If this parameter is empty, no subsequent queries are available. If a value is returned, it is used as the token to start the next query.</p>
+     * <p>The token for the next query. If NextToken is empty, no more results are available. If NextToken is returned, the value is the token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>1426C575705AE8545E8360A6EFA3B***</p>
@@ -36,13 +36,16 @@ public class ListGroupsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The maximum number of entries to return on each page for paging in a paged query. Default value: 20. Maximum value: 2000.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: 20. Maximum value: 2000.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:</p>
@@ -92,6 +95,14 @@ public class ListGroupsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListGroupsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListGroupsRequest setUseNextToken(Boolean useNextToken) {

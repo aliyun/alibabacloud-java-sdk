@@ -5,10 +5,17 @@ import com.aliyun.tea.*;
 
 public class GetSasContainerWebDefenseRuleRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The rule ID.</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.
-     * This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.</p>
+     * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -20,6 +27,14 @@ public class GetSasContainerWebDefenseRuleRequest extends TeaModel {
     public static GetSasContainerWebDefenseRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         GetSasContainerWebDefenseRuleRequest self = new GetSasContainerWebDefenseRuleRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetSasContainerWebDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetSasContainerWebDefenseRuleRequest setRuleId(Long ruleId) {

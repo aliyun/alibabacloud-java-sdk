@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListPrivateRegistryTypeRequest extends TeaModel {
     /**
-     * <p>The language of the request and response messages. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -16,6 +16,13 @@ public class ListPrivateRegistryTypeRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListPrivateRegistryTypeRequest build(java.util.Map<String, ?> map) throws Exception {
         ListPrivateRegistryTypeRequest self = new ListPrivateRegistryTypeRequest();
@@ -28,6 +35,14 @@ public class ListPrivateRegistryTypeRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListPrivateRegistryTypeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

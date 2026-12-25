@@ -124,6 +124,9 @@ public class ListAgentlessMaliciousFilesRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source of the file.</p>
      */
@@ -222,6 +225,14 @@ public class ListAgentlessMaliciousFilesRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ListAgentlessMaliciousFilesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAgentlessMaliciousFilesRequest setScanRange(java.util.List<String> scanRange) {

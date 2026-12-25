@@ -15,7 +15,7 @@ public class ModifyHybridProxyClusterRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The remarks of the proxy cluster.</p>
+     * <p>The remark of the proxy cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +23,18 @@ public class ModifyHybridProxyClusterRequest extends TeaModel {
      */
     @NameInMap("Remark")
     public String remark;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ModifyHybridProxyClusterRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyHybridProxyClusterRequest self = new ModifyHybridProxyClusterRequest();
@@ -43,6 +55,14 @@ public class ModifyHybridProxyClusterRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ModifyHybridProxyClusterRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

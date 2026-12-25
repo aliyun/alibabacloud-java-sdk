@@ -60,6 +60,9 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
      * 
@@ -124,6 +127,14 @@ public class DescribeWhiteListEffectiveAssetsRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public DescribeWhiteListEffectiveAssetsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWhiteListEffectiveAssetsRequest setSourceIp(String sourceIp) {

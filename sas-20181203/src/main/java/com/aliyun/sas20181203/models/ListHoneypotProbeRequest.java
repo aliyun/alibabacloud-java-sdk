@@ -81,6 +81,9 @@ public class ListHoneypotProbeRequest extends TeaModel {
     @NameInMap("ProbeType")
     public String probeType;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListHoneypotProbeRequest build(java.util.Map<String, ?> map) throws Exception {
         ListHoneypotProbeRequest self = new ListHoneypotProbeRequest();
         return TeaModel.build(map, self);
@@ -132,6 +135,14 @@ public class ListHoneypotProbeRequest extends TeaModel {
     }
     public String getProbeType() {
         return this.probeType;
+    }
+
+    public ListHoneypotProbeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

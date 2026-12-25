@@ -13,6 +13,12 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends TeaModel {
     @NameInMap("ConfigId")
     public Long configId;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

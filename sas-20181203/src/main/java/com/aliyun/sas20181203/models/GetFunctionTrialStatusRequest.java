@@ -7,10 +7,8 @@ public class GetFunctionTrialStatusRequest extends TeaModel {
     /**
      * <p>The name of the feature module. Valid values:</p>
      * <ul>
-     * <li><p>trail_file_detect_api_reward: File detection API trial.</p>
-     * </li>
-     * <li><p>trail_honeypot_reward: Honeypot trial.</p>
-     * </li>
+     * <li>trail_file_detect_api_reward: file detection API trial</li>
+     * <li>trail_honeypot_reward: honeypot trial</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is required. If it is not provided, the API returns an HTTP 400 error with the error code -101.</p>
@@ -21,6 +19,9 @@ public class GetFunctionTrialStatusRequest extends TeaModel {
      */
     @NameInMap("FunctionName")
     public String functionName;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetFunctionTrialStatusRequest build(java.util.Map<String, ?> map) throws Exception {
         GetFunctionTrialStatusRequest self = new GetFunctionTrialStatusRequest();
@@ -33,6 +34,14 @@ public class GetFunctionTrialStatusRequest extends TeaModel {
     }
     public String getFunctionName() {
         return this.functionName;
+    }
+
+    public GetFunctionTrialStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

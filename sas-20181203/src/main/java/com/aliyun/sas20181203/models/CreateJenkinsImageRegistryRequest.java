@@ -14,10 +14,10 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The additional parameters for the image repository. Parameters include:</p>
+     * <p>The additional parameters for the image repository. Parameters:</p>
      * <ul>
      * <li><strong>namespace</strong>: The namespace.</li>
-     * <li><strong>authToken</strong>: The authorization token.</li>
+     * <li><strong>authToken</strong>: The authentication token.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>The validity period of the asset in days.</p>
+     * <p>The validity period of the asset, in days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -110,7 +110,7 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String registryType;
 
     /**
-     * <p>The version of the image repository. Default value: <strong>-</strong>. Valid values:</p>
+     * <p>The version of the image repository. Default value: -. Valid values:</p>
      * <ul>
      * <li><strong>-</strong>: Default.</li>
      * <li><strong>V1</strong>: Version 1.0.</li>
@@ -124,6 +124,11 @@ public class CreateJenkinsImageRegistryRequest extends TeaModel {
     public String registryVersion;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

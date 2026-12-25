@@ -16,6 +16,10 @@ public class ListAgentlessRelateMaliciousRequest extends TeaModel {
 
     /**
      * <p>The event ID.</p>
+     * <blockquote>
+     * <p>Note: This parameter is actually required. If it is not provided, the API returns HTTP 400, Code -101, and Message: aliUid or eventId is null.
+     * You can call the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation to obtain this parameter from the List[].Id field in the response.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>80****</p>
@@ -37,7 +41,7 @@ public class ListAgentlessRelateMaliciousRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries per page in a paging query.</p>
+     * <p>The maximum number of entries to return per page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,11 +50,14 @@ public class ListAgentlessRelateMaliciousRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The scenario for batch processing. Valid values:</p>
      * <ul>
-     * <li>same_file_md5: same file MD5.</li>
-     * <li>default (default value): same alerting type.</li>
+     * <li>same_file_md5: Same file MD5.</li>
+     * <li>default: Same alerting type. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -94,6 +101,14 @@ public class ListAgentlessRelateMaliciousRequest extends TeaModel {
     }
     public String getPageSize() {
         return this.pageSize;
+    }
+
+    public ListAgentlessRelateMaliciousRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAgentlessRelateMaliciousRequest setScenario(String scenario) {

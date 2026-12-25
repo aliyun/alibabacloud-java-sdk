@@ -48,6 +48,9 @@ public class ListHoneypotAlarmEventsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of risk levels.</p>
      */
@@ -98,6 +101,14 @@ public class ListHoneypotAlarmEventsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListHoneypotAlarmEventsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListHoneypotAlarmEventsRequest setRiskLevelList(java.util.List<String> riskLevelList) {

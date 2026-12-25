@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFileProtectClientRuleResponseBody extends TeaModel {
     /**
-     * <p>The ID of the rule.</p>
+     * <p>The ID of the policy.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

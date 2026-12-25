@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetInterceptionSummaryRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</p>
+     * <p>Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -17,10 +17,17 @@ public class GetInterceptionSummaryRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The list of cluster types to exclude.</p>
+     * <p>The list of excluded cluster types.</p>
      */
     @NameInMap("ExcludeClusterTypes")
     public java.util.List<String> excludeClusterTypes;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetInterceptionSummaryRequest build(java.util.Map<String, ?> map) throws Exception {
         GetInterceptionSummaryRequest self = new GetInterceptionSummaryRequest();
@@ -41,6 +48,14 @@ public class GetInterceptionSummaryRequest extends TeaModel {
     }
     public java.util.List<String> getExcludeClusterTypes() {
         return this.excludeClusterTypes;
+    }
+
+    public GetInterceptionSummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

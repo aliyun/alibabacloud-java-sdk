@@ -89,6 +89,9 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The SHA-256 hash of the file.</p>
      * 
@@ -191,6 +194,14 @@ public class ListUnknownThreatDetectProcessRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ListUnknownThreatDetectProcessRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListUnknownThreatDetectProcessRequest setSha256(String sha256) {

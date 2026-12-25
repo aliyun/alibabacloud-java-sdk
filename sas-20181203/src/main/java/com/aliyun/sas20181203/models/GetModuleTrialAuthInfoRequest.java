@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetModuleTrialAuthInfoRequest extends TeaModel {
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class GetModuleTrialAuthInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The code of the feature. Valid values:</p>
+     * <p>The module code. Valid values:</p>
      * <ul>
-     * <li><strong>vulFix</strong>: vulnerability fixing.</li>
-     * <li><strong>cloudSiem</strong>: threat analysis and response.</li>
+     * <li><strong>vulFix</strong>: Vulnerability fixing.</li>
+     * <li><strong>cloudSiem</strong>: Threat detection and response.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,6 +29,9 @@ public class GetModuleTrialAuthInfoRequest extends TeaModel {
      */
     @NameInMap("ModuleCode")
     public String moduleCode;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetModuleTrialAuthInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         GetModuleTrialAuthInfoRequest self = new GetModuleTrialAuthInfoRequest();
@@ -49,6 +52,14 @@ public class GetModuleTrialAuthInfoRequest extends TeaModel {
     }
     public String getModuleCode() {
         return this.moduleCode;
+    }
+
+    public GetModuleTrialAuthInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

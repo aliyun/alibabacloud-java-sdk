@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class ListClusterInterceptionConfigRequest extends TeaModel {
     /**
-     * <p>The container firewall status of the cluster. Valid values:</p>
+     * <p>The status of the container firewall for the cluster. Valid values:</p>
      * <ul>
      * <li><strong>-1</strong>: unknown</li>
      * <li><strong>0</strong>: abnormal</li>
      * <li><strong>1</strong>: normal</li>
-     * <li><strong>2</strong>: normal pending confirmation</li>
+     * <li><strong>2</strong>: normal and pending confirmation</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,7 +22,7 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     /**
      * <p>The ID of the container cluster.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to query the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -41,7 +41,7 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The page number of the page to return. Default value: 1, which indicates the first page.</p>
+     * <p>The number of the page to return. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,19 +50,22 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of excluded cluster types.</p>
+     * <p>The cluster types to exclude.</p>
      */
     @NameInMap("ExcludeClusterTypes")
     public java.util.List<String> excludeClusterTypes;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20.</p>
+     * <p>The maximum number of entries to return per page during paging in a paged query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListClusterInterceptionConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         ListClusterInterceptionConfigRequest self = new ListClusterInterceptionConfigRequest();
@@ -115,6 +118,14 @@ public class ListClusterInterceptionConfigRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListClusterInterceptionConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

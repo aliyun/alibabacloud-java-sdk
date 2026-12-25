@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessAssetRequest extends TeaModel {
     /**
-     * <p>The page number of the current page during paging in a paged query.</p>
+     * <p>The page number of the current page during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -53,7 +53,7 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
+     * <p>The maximum number of entries to return per page during paging for a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -71,6 +71,13 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String platform;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
@@ -80,13 +87,14 @@ public class ListAgentlessAssetRequest extends TeaModel {
     public String scanRegionId;
 
     /**
-     * <p>The object type of the detection. Valid values:</p>
+     * <p>The object type. Valid values:</p>
      * <ul>
      * <li><p><strong>3</strong>: user snapshot</p>
      * </li>
      * <li><p><strong>4</strong>: custom image</p>
      * </li>
      * </ul>
+     * <p>This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -153,6 +161,14 @@ public class ListAgentlessAssetRequest extends TeaModel {
     }
     public String getPlatform() {
         return this.platform;
+    }
+
+    public ListAgentlessAssetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAgentlessAssetRequest setScanRegionId(String scanRegionId) {

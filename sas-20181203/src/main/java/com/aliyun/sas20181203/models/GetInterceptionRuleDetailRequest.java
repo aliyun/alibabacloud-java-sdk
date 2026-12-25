@@ -17,6 +17,9 @@ public class GetInterceptionRuleDetailRequest extends TeaModel {
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the rule.</p>
      * <blockquote>
@@ -41,6 +44,14 @@ public class GetInterceptionRuleDetailRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public GetInterceptionRuleDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetInterceptionRuleDetailRequest setRuleId(String ruleId) {

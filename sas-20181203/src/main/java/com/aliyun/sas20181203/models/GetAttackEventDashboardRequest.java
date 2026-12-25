@@ -27,6 +27,18 @@ public class GetAttackEventDashboardRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The timestamp of the start time.</p>
      * 
      * <strong>example:</strong>
@@ -54,6 +66,14 @@ public class GetAttackEventDashboardRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetAttackEventDashboardRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetAttackEventDashboardRequest setStartTime(Long startTime) {

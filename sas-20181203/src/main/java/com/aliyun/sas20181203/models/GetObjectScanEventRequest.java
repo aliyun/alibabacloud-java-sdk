@@ -26,6 +26,9 @@ public class GetObjectScanEventRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetObjectScanEventRequest build(java.util.Map<String, ?> map) throws Exception {
         GetObjectScanEventRequest self = new GetObjectScanEventRequest();
         return TeaModel.build(map, self);
@@ -45,6 +48,14 @@ public class GetObjectScanEventRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetObjectScanEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

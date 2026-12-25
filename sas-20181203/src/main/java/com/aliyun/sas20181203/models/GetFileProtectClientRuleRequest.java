@@ -13,6 +13,9 @@ public class GetFileProtectClientRuleRequest extends TeaModel {
     @NameInMap("Id")
     public Long id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetFileProtectClientRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         GetFileProtectClientRuleRequest self = new GetFileProtectClientRuleRequest();
         return TeaModel.build(map, self);
@@ -24,6 +27,14 @@ public class GetFileProtectClientRuleRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public GetFileProtectClientRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

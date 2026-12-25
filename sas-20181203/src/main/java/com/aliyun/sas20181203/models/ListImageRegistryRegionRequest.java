@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListImageRegistryRegionRequest extends TeaModel {
     /**
-     * <p>The language type for requesting and receiving messages. Default value: zh. Valid values:</p>
+     * <p>The language of the request and response. Default value: zh. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -16,6 +16,9 @@ public class ListImageRegistryRegionRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListImageRegistryRegionRequest build(java.util.Map<String, ?> map) throws Exception {
         ListImageRegistryRegionRequest self = new ListImageRegistryRegionRequest();
@@ -28,6 +31,14 @@ public class ListImageRegistryRegionRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListImageRegistryRegionRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

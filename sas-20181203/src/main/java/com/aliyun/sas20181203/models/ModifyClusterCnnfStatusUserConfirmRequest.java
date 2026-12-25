@@ -5,16 +5,21 @@ import com.aliyun.tea.*;
 
 public class ModifyClusterCnnfStatusUserConfirmRequest extends TeaModel {
     /**
-     * <p>The cluster IDs.</p>
+     * <p>The list of cluster IDs.</p>
      */
     @NameInMap("ClusterIds")
     public java.util.List<String> clusterIds;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>Specifies whether to fix the blocking status of the cluster. Valid values:</p>
+     * <p>Specifies whether to fix the cluster interception status. Valid values:</p>
      * <ul>
-     * <li>true: yes</li>
-     * <li>false: no</li>
+     * <li><p>true: Fix the cluster interception status.</p>
+     * </li>
+     * <li><p>false: Do not fix the cluster interception status.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,6 +39,14 @@ public class ModifyClusterCnnfStatusUserConfirmRequest extends TeaModel {
     }
     public java.util.List<String> getClusterIds() {
         return this.clusterIds;
+    }
+
+    public ModifyClusterCnnfStatusUserConfirmRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyClusterCnnfStatusUserConfirmRequest setUserConfirm(Boolean userConfirm) {

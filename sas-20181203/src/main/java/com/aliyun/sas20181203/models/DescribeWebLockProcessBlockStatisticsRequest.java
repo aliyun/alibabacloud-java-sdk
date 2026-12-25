@@ -25,6 +25,9 @@ public class DescribeWebLockProcessBlockStatisticsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeWebLockProcessBlockStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeWebLockProcessBlockStatisticsRequest self = new DescribeWebLockProcessBlockStatisticsRequest();
         return TeaModel.build(map, self);
@@ -44,6 +47,14 @@ public class DescribeWebLockProcessBlockStatisticsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeWebLockProcessBlockStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

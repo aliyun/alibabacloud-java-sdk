@@ -14,10 +14,10 @@ public class GetImageEventOperationRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The language of the content within the request and response. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -25,6 +25,9 @@ public class GetImageEventOperationRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetImageEventOperationRequest build(java.util.Map<String, ?> map) throws Exception {
         GetImageEventOperationRequest self = new GetImageEventOperationRequest();
@@ -45,6 +48,14 @@ public class GetImageEventOperationRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetImageEventOperationRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

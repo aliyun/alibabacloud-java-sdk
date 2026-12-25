@@ -14,7 +14,7 @@ public class DescribeImageVulWhiteListRequest extends TeaModel {
     public String aliasName;
 
     /**
-     * <p>The page number of the current page in a paged query. Paging is used to display results.</p>
+     * <p>The page number of the current page returned when paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,9 +23,9 @@ public class DescribeImageVulWhiteListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language type for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -36,7 +36,7 @@ public class DescribeImageVulWhiteListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries per page in a paged query. Paging is used to display results. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page when paging in a paged query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -45,10 +45,22 @@ public class DescribeImageVulWhiteListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The source of the whitelist. Valid values:</p>
      * <ul>
-     * <li><strong>image</strong>: image</li>
-     * <li><strong>agentless</strong>: agentless.</li>
+     * <li><strong>image</strong>: Image.</li>
+     * <li><strong>agentless</strong>: Agentless.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,6 +104,14 @@ public class DescribeImageVulWhiteListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageVulWhiteListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageVulWhiteListRequest setSource(String source) {

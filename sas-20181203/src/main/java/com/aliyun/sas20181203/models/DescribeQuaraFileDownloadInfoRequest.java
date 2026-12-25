@@ -22,6 +22,9 @@ public class DescribeQuaraFileDownloadInfoRequest extends TeaModel {
     @NameInMap("QuaraFileId")
     public Integer quaraFileId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeQuaraFileDownloadInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeQuaraFileDownloadInfoRequest self = new DescribeQuaraFileDownloadInfoRequest();
         return TeaModel.build(map, self);
@@ -41,6 +44,14 @@ public class DescribeQuaraFileDownloadInfoRequest extends TeaModel {
     }
     public Integer getQuaraFileId() {
         return this.quaraFileId;
+    }
+
+    public DescribeQuaraFileDownloadInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

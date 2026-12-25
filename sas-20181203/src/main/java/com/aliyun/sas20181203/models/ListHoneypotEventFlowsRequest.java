@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotEventFlowsRequest extends TeaModel {
     /**
-     * <p>The page number of the current page for paging. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the current page in a paging query. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,10 +14,10 @@ public class ListHoneypotEventFlowsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether the event is handled. Valid values:</p>
+     * <p>Specifies whether the event is processed. Valid values:</p>
      * <ul>
-     * <li><strong>y</strong>: Handled. </li>
-     * <li><strong>n</strong>: Unhandled. </li>
+     * <li><strong>y</strong>: Processed. </li>
+     * <li><strong>n</strong>: Unprocessed. </li>
      * <li><strong>a</strong>: All.</li>
      * </ul>
      * 
@@ -41,9 +41,9 @@ public class ListHoneypotEventFlowsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page for paging. Default value: 100. If this parameter is left empty, 100 entries are returned by default.</p>
+     * <p>The maximum number of entries to return on each page in a paging query. Default value: 100. If the PageSize parameter is left empty, 100 entries are returned by default.</p>
      * <blockquote>
-     * <p>Do not leave this parameter empty.</p>
+     * <p>Do not leave the PageSize parameter empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class ListHoneypotEventFlowsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>An invalid parameter.</p>
+     * <p>An invalid request parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>9F4E6157-9600-5588-86B9-38F09067****</p>
@@ -62,9 +62,22 @@ public class ListHoneypotEventFlowsRequest extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The ID of the alert event.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypotEvents~~">ListHoneypotEvents</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="~~ListHoneypotEvents~~">ListHoneypotEvents</a> operation to obtain this parameter.
+     * Note: This parameter is actually required. If it is not provided, the API returns IllegalParam (HTTP 400).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -116,6 +129,14 @@ public class ListHoneypotEventFlowsRequest extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public ListHoneypotEventFlowsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListHoneypotEventFlowsRequest setSecurityEventId(Long securityEventId) {

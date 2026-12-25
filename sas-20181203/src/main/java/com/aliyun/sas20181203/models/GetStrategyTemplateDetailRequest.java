@@ -4,10 +4,13 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetStrategyTemplateDetailRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The rule template ID.</p>
+     * <p>The ID of the rule template.</p>
      * <blockquote>
-     * <p>Call the <a href="~~GetOpaStrategyTemplateSummary~~">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~GetOpaStrategyTemplateSummary~~">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,6 +22,14 @@ public class GetStrategyTemplateDetailRequest extends TeaModel {
     public static GetStrategyTemplateDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         GetStrategyTemplateDetailRequest self = new GetStrategyTemplateDetailRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetStrategyTemplateDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetStrategyTemplateDetailRequest setStrategyId(Long strategyId) {

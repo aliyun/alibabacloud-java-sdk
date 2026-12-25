@@ -22,6 +22,9 @@ public class GetOssScanConfigRequest extends TeaModel {
     @NameInMap("Id")
     public String id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetOssScanConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOssScanConfigRequest self = new GetOssScanConfigRequest();
         return TeaModel.build(map, self);
@@ -41,6 +44,14 @@ public class GetOssScanConfigRequest extends TeaModel {
     }
     public String getId() {
         return this.id;
+    }
+
+    public GetOssScanConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

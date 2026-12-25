@@ -20,12 +20,17 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
     public String handleRemark;
 
     /**
-     * <p>The list of processes.</p>
+     * <p>The process list.</p>
      */
     @NameInMap("ProcessList")
     public java.util.List<AddUnknownThreatDetectProcessRequestProcessList> processList;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -33,7 +38,7 @@ public class AddUnknownThreatDetectProcessRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The list of asset UUIDs to which the processes are to be added.</p>
+     * <p>The list of UUIDs of the assets to which the process is to be added.</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;

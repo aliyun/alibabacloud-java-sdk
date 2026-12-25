@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetImageEventOperationResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code returned by the API request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class GetImageEventOperationResponseBody extends TeaModel {
     public GetImageEventOperationResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The message returned by the API request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class GetImageEventOperationResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5861EE3E-F0B3-48B8-A5DC-A5080BFB****</p>
@@ -38,10 +38,10 @@ public class GetImageEventOperationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>The status of the query result. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: Success.</li>
+     * <li><strong>false</strong>: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,11 +97,11 @@ public class GetImageEventOperationResponseBody extends TeaModel {
 
     public static class GetImageEventOperationResponseBodyData extends TeaModel {
         /**
-         * <p>The rule conditions. The value is in the JSON format. Valid values of keys:</p>
+         * <p>The rule conditions in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>condition</strong>: the matching condition.</li>
-         * <li><strong>type</strong>: the matching type.</li>
-         * <li><strong>value</strong>: the matching value.</li>
+         * <li><strong>condition</strong>: The matching condition.</li>
+         * <li><strong>type</strong>: The matching type.</li>
+         * <li><strong>value</strong>: The matching value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class GetImageEventOperationResponseBody extends TeaModel {
         public String conditions;
 
         /**
-         * <p>The keyword of the alert item.</p>
+         * <p>The keyword of the alert metric.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -120,7 +120,7 @@ public class GetImageEventOperationResponseBody extends TeaModel {
         public String eventKey;
 
         /**
-         * <p>The name of the alert item.</p>
+         * <p>The name of the alert metric.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -129,9 +129,9 @@ public class GetImageEventOperationResponseBody extends TeaModel {
         public String eventName;
 
         /**
-         * <p>The alert type. Valid values:</p>
+         * <p>The alerting type. Valid values:</p>
          * <ul>
-         * <li><strong>sensitiveFile</strong></li>
+         * <li><strong>sensitiveFile</strong>: Sensitive file.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class GetImageEventOperationResponseBody extends TeaModel {
         /**
          * <p>The operation code. Valid values:</p>
          * <ul>
-         * <li><strong>whitelist</strong>: added to the whitelist.</li>
+         * <li><strong>whitelist</strong>: Whitelist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,10 +171,10 @@ public class GetImageEventOperationResponseBody extends TeaModel {
         public String operationCode;
 
         /**
-         * <p>The application scope of the rule. The value is in the JSON format. Valid values of keys:</p>
+         * <p>The rule scope in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>type</strong></li>
-         * <li><strong>value</strong></li>
+         * <li><strong>type</strong>: The scope type.</li>
+         * <li><strong>value</strong>: The scope value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,10 +184,10 @@ public class GetImageEventOperationResponseBody extends TeaModel {
         public String scenarios;
 
         /**
-         * <p>The source of the whitelist. Valid values:</p>
+         * <p>The source of the alert handling rule. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong>: image</li>
-         * <li><strong>agentless</strong>: agentless detection</li>
+         * <li><strong>default</strong>: Image.</li>
+         * <li><strong>agentless</strong>: Agentless detection.</li>
          * </ul>
          * 
          * <strong>example:</strong>

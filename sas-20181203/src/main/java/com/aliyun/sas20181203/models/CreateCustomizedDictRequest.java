@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCustomizedDictRequest extends TeaModel {
     /**
-     * <p>Specifies the language for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -31,6 +31,11 @@ public class CreateCustomizedDictRequest extends TeaModel {
     public Boolean override;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

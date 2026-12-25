@@ -42,7 +42,7 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
     public Long groupingId;
 
     /**
-     * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
+     * <p>The maximum number of entries to return on each page during paging.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -60,7 +60,14 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
     public String quaraTag;
 
     /**
-     * <p>The source IP address.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
      * <p>59.82.XX.XX</p>
@@ -69,7 +76,7 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The status of the quarantined files that you want to query. Valid values:  </p>
+     * <p>The status of the quarantined files to query. Valid values:  </p>
      * <ul>
      * <li><strong>quaraFailed</strong>: Quarantine failed.</li>
      * <li><strong>quaraDone</strong>: Quarantine succeeded.</li>
@@ -137,6 +144,14 @@ public class DescribeSuspEventQuaraFilesRequest extends TeaModel {
     }
     public String getQuaraTag() {
         return this.quaraTag;
+    }
+
+    public DescribeSuspEventQuaraFilesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSuspEventQuaraFilesRequest setSourceIp(String sourceIp) {

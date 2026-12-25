@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListClusterPluginInfoRequest extends TeaModel {
     /**
-     * <p>The cluster IDs.</p>
+     * <p>The list of cluster IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ClusterIds")
@@ -14,8 +14,8 @@ public class ListClusterPluginInfoRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -32,6 +32,18 @@ public class ListClusterPluginInfoRequest extends TeaModel {
      */
     @NameInMap("PluginName")
     public String pluginName;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListClusterPluginInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         ListClusterPluginInfoRequest self = new ListClusterPluginInfoRequest();
@@ -60,6 +72,14 @@ public class ListClusterPluginInfoRequest extends TeaModel {
     }
     public String getPluginName() {
         return this.pluginName;
+    }
+
+    public ListClusterPluginInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

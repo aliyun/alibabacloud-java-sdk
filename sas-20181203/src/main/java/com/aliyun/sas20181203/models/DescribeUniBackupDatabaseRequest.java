@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUniBackupDatabaseRequest extends TeaModel {
     /**
-     * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates the first page.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,11 +14,11 @@ public class DescribeUniBackupDatabaseRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The type of the database. Valid values:</p>
+     * <p>The database type. Valid values:</p>
      * <ul>
      * <li><strong>MYSQL</strong></li>
      * <li><strong>MSSQL</strong></li>
-     * <li><strong>Oracle</strong>.</li>
+     * <li><strong>Oracle</strong></li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,9 +37,9 @@ public class DescribeUniBackupDatabaseRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.</p>
+     * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,10 @@ public class DescribeUniBackupDatabaseRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The query type for the database. Valid values:</p>
+     * <p>The database query type. Valid values:</p>
      * <ul>
-     * <li><strong>create</strong>: create</li>
-     * <li><strong>restore</strong>: restore.</li>
+     * <li><strong>create</strong>: creation</li>
+     * <li><strong>restore</strong>: restoration</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,6 +60,9 @@ public class DescribeUniBackupDatabaseRequest extends TeaModel {
      */
     @NameInMap("QueryType")
     public String queryType;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The region ID of the database server.</p>
@@ -113,6 +116,14 @@ public class DescribeUniBackupDatabaseRequest extends TeaModel {
     }
     public String getQueryType() {
         return this.queryType;
+    }
+
+    public DescribeUniBackupDatabaseRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeUniBackupDatabaseRequest setUniRegionId(String uniRegionId) {

@@ -5,10 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetHoneypotPresetRequest extends TeaModel {
     /**
-     * <p>The unique ID of the honeypot template.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to query the value of this parameter.</p>
-     * </blockquote>
+     * <p>The unique ID of the honeypot template.
+     * You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +16,7 @@ public class GetHoneypotPresetRequest extends TeaModel {
     public String honeypotPresetId;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -29,6 +27,13 @@ public class GetHoneypotPresetRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetHoneypotPresetRequest build(java.util.Map<String, ?> map) throws Exception {
         GetHoneypotPresetRequest self = new GetHoneypotPresetRequest();
@@ -49,6 +54,14 @@ public class GetHoneypotPresetRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetHoneypotPresetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

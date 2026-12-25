@@ -29,7 +29,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time taken to create the repository, in seconds.</p>
+     * <p>The time consumed by the creation, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -94,7 +94,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
         public String domainName;
 
         /**
-         * <p>The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-10-16 18:17:16</p>
@@ -103,7 +103,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The update time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-11-21 10:40:01</p>
@@ -143,7 +143,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
         public String password;
 
         /**
-         * <p>The retention period of the asset in days.</p>
+         * <p>The retention period of the asset, in days.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>

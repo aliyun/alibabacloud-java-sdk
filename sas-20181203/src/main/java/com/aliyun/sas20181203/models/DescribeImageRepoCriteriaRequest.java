@@ -5,9 +5,21 @@ import com.aliyun.tea.*;
 
 public class DescribeImageRepoCriteriaRequest extends TeaModel {
     /**
-     * <p>The search value for image repositories.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
      * <blockquote>
-     * <p>This parameter supports fuzzy match for image IDs, tags, image instance IDs, repository names, repository namespaces, repository IDs, repository regions, digests, and repository types.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The search value for the image repository.</p>
+     * <blockquote>
+     * <p>This parameter supports fuzzy search for image IDs, tags, image instance IDs, image repository names, image repository namespaces, image repository IDs, image repository regions, digests, and image repository types.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -19,6 +31,14 @@ public class DescribeImageRepoCriteriaRequest extends TeaModel {
     public static DescribeImageRepoCriteriaRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeImageRepoCriteriaRequest self = new DescribeImageRepoCriteriaRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeImageRepoCriteriaRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageRepoCriteriaRequest setValue(String value) {

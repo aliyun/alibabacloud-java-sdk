@@ -167,7 +167,7 @@ public class DescribeCheckWarningSummaryResponseBody extends TeaModel {
         public Integer highWarningCount;
 
         /**
-         * <p>The time when the last baseline check was performed. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the last baseline check was performed. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-01-01 12:23:00</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddPublishBatchResponseBody extends TeaModel {
     /**
-     * <p>The ID of the release batch.</p>
+     * <p>The ID of the rollout batch.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

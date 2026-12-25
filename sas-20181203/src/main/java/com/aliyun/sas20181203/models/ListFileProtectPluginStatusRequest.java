@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFileProtectPluginStatusRequest extends TeaModel {
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListFileProtectPluginStatusRequest extends TeaModel {
     public Long currentPage;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -22,8 +22,11 @@ public class ListFileProtectPluginStatusRequest extends TeaModel {
     @NameInMap("PageSize")
     public Long pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The ID of the core file monitoring rule.</p>
+     * <p>The ID of the switch associated with the rule.</p>
      * 
      * <strong>example:</strong>
      * <p>FILE_PROTECT_RULE_SWITCH_TYPE_1693474122927</p>
@@ -50,6 +53,14 @@ public class ListFileProtectPluginStatusRequest extends TeaModel {
     }
     public Long getPageSize() {
         return this.pageSize;
+    }
+
+    public ListFileProtectPluginStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListFileProtectPluginStatusRequest setSwitchId(String switchId) {

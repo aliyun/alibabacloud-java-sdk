@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class FinishGuidTaskRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The name of the task type.</p>
      * <p>This parameter is required.</p>
@@ -17,6 +20,14 @@ public class FinishGuidTaskRequest extends TeaModel {
     public static FinishGuidTaskRequest build(java.util.Map<String, ?> map) throws Exception {
         FinishGuidTaskRequest self = new FinishGuidTaskRequest();
         return TeaModel.build(map, self);
+    }
+
+    public FinishGuidTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public FinishGuidTaskRequest setTaskTypeName(String taskTypeName) {

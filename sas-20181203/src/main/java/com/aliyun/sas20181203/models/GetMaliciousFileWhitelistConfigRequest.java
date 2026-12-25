@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class GetMaliciousFileWhitelistConfigRequest extends TeaModel {
     /**
-     * <p>The ID of the whitelist rule.</p>
+     * <p>The ID of the whitelist rule for sensitive file alerts in agentless detection.</p>
+     * <blockquote>
+     * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter configId should not be null.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("ConfigId")
     public Long configId;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetMaliciousFileWhitelistConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         GetMaliciousFileWhitelistConfigRequest self = new GetMaliciousFileWhitelistConfigRequest();
@@ -24,6 +30,14 @@ public class GetMaliciousFileWhitelistConfigRequest extends TeaModel {
     }
     public Long getConfigId() {
         return this.configId;
+    }
+
+    public GetMaliciousFileWhitelistConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

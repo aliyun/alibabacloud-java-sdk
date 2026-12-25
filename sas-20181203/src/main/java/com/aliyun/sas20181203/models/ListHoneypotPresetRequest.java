@@ -74,6 +74,9 @@ public class ListHoneypotPresetRequest extends TeaModel {
     @NameInMap("PresetName")
     public String presetName;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListHoneypotPresetRequest build(java.util.Map<String, ?> map) throws Exception {
         ListHoneypotPresetRequest self = new ListHoneypotPresetRequest();
         return TeaModel.build(map, self);
@@ -133,6 +136,14 @@ public class ListHoneypotPresetRequest extends TeaModel {
     }
     public String getPresetName() {
         return this.presetName;
+    }
+
+    public ListHoneypotPresetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

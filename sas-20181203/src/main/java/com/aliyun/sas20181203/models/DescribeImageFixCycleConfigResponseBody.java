@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageFixCycleConfigResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public DescribeImageFixCycleConfigResponseBodyData data;
@@ -66,8 +66,8 @@ public class DescribeImageFixCycleConfigResponseBody extends TeaModel {
         /**
          * <p>The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
-         * <li><strong>type</strong>: The target type, which is fixed to repo.</li>
-         * <li><strong>target</strong>: The target content, in the format of namespace/image repository.</li>
+         * <li><strong>type</strong>: The target type, fixed to repo.</li>
+         * <li><strong>target</strong>: The target content. Format: namespace/image repository.</li>
          * </ul>
          * 
          * <strong>example:</strong>

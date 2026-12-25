@@ -15,7 +15,7 @@ public class HandleSimilarMaliciousFilesRequest extends TeaModel {
     public Long eventId;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -30,10 +30,10 @@ public class HandleSimilarMaliciousFilesRequest extends TeaModel {
     /**
      * <p>The handling action. Valid values:</p>
      * <ul>
-     * <li>addWhitelist: Adds the alert to the whitelist.</li>
-     * <li>offWhitelist: Removes the alert from the whitelist.</li>
-     * <li>offline_handled: Marks the alert as handled offline.</li>
-     * <li>mark_mis_info: Submits the alert as a false positive.</li>
+     * <li>addWhitelist: Adds to the whitelist.</li>
+     * <li>offWhitelist: Removes from the whitelist.</li>
+     * <li>offline_handled: Handled offline.</li>
+     * <li>mark_mis_info: Submits as a false positive.</li>
      * <li>ignore: Ignores the alert.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -44,8 +44,11 @@ public class HandleSimilarMaliciousFilesRequest extends TeaModel {
     @NameInMap("Operation")
     public String operation;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The file source. Valid values:</p>
+     * <p>The source of the file. Valid values:</p>
      * <ul>
      * <li>agentless: Host detection.</li>
      * <li>ecs_snapshot: User snapshot detection.</li>
@@ -61,8 +64,8 @@ public class HandleSimilarMaliciousFilesRequest extends TeaModel {
     /**
      * <p>The scenario for batch processing. Valid values:</p>
      * <ul>
-     * <li>same_file_md5: The same file MD5.</li>
-     * <li>default: The same alerting type. This is the default value.</li>
+     * <li>same_file_md5: Same file MD5.</li>
+     * <li>default: Same alerting type. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -98,6 +101,14 @@ public class HandleSimilarMaliciousFilesRequest extends TeaModel {
     }
     public String getOperation() {
         return this.operation;
+    }
+
+    public HandleSimilarMaliciousFilesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public HandleSimilarMaliciousFilesRequest setScanRange(String scanRange) {

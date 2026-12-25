@@ -31,11 +31,20 @@ public class AddContainerPluginRuleRequest extends TeaModel {
     @NameInMap("Mode")
     public Integer mode;
 
+    /**
+     * <p>The ID of the member account (Alibaba Cloud account) in the resource folder.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). Note: The rule name must be unique within the same account.</p>
+     * <p>The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). The rule name must be unique for each user.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

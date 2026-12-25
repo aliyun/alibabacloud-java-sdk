@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class GetBuildRiskDefineRuleConfigRequest extends TeaModel {
     /**
-     * <p>The language type for the request and response messages. Valid values:</p>
+     * <p>The language type of the request and response messages. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -16,6 +16,18 @@ public class GetBuildRiskDefineRuleConfigRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetBuildRiskDefineRuleConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         GetBuildRiskDefineRuleConfigRequest self = new GetBuildRiskDefineRuleConfigRequest();
@@ -28,6 +40,14 @@ public class GetBuildRiskDefineRuleConfigRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetBuildRiskDefineRuleConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

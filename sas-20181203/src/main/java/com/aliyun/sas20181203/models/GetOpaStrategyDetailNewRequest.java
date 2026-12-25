@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetOpaStrategyDetailNewRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The policy ID.</p>
      * <blockquote>
@@ -20,6 +23,14 @@ public class GetOpaStrategyDetailNewRequest extends TeaModel {
     public static GetOpaStrategyDetailNewRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOpaStrategyDetailNewRequest self = new GetOpaStrategyDetailNewRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetOpaStrategyDetailNewRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetOpaStrategyDetailNewRequest setStrategyId(Long strategyId) {

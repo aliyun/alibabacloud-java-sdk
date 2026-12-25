@@ -10,6 +10,9 @@ public class GetOssBucketScanStatisticRequest extends TeaModel {
     @NameInMap("BucketNameList")
     public java.util.List<String> bucketNameList;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The data source. Valid values:</p>
      * <ul>
@@ -34,6 +37,14 @@ public class GetOssBucketScanStatisticRequest extends TeaModel {
     }
     public java.util.List<String> getBucketNameList() {
         return this.bucketNameList;
+    }
+
+    public GetOssBucketScanStatisticRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetOssBucketScanStatisticRequest setSource(String source) {

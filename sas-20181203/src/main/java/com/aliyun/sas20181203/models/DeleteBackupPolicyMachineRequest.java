@@ -7,7 +7,7 @@ public class DeleteBackupPolicyMachineRequest extends TeaModel {
     /**
      * <p>The ID of the anti-ransomware backup policy.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -22,7 +22,7 @@ public class DeleteBackupPolicyMachineRequest extends TeaModel {
      * <ul>
      * <li><strong>1.0.0</strong></li>
      * <li><strong>2.0.0</strong><blockquote>
-     * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -35,6 +35,11 @@ public class DeleteBackupPolicyMachineRequest extends TeaModel {
     public String policyVersion;
 
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -44,7 +49,7 @@ public class DeleteBackupPolicyMachineRequest extends TeaModel {
     /**
      * <p>The UUID of the server protected by the anti-ransomware backup policy.</p>
      * <blockquote>
-     * <p>Either UuidList or UUID must be specified.</p>
+     * <p><code>UuidList</code> and <code>UUID</code> cannot both be empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,9 +59,9 @@ public class DeleteBackupPolicyMachineRequest extends TeaModel {
     public String uuid;
 
     /**
-     * <p>The list of UUIDs of the servers protected by the anti-ransomware backup policy.</p>
+     * <p>The UUIDs of the servers protected by the anti-ransomware backup policy.</p>
      * <blockquote>
-     * <p>Either UuidList or UUID must be specified.</p>
+     * <p><code>UuidList</code> and <code>UUID</code> cannot both be empty.</p>
      * </blockquote>
      */
     @NameInMap("UuidList")

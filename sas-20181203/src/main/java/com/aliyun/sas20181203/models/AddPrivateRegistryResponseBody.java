@@ -42,7 +42,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
 
     public static class AddPrivateRegistryResponseBodyData extends TeaModel {
         /**
-         * <p>The user ID.</p>
+         * <p>The ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>1766185894104***</p>
@@ -124,8 +124,8 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         /**
          * <p>The type of the image repository. Valid values:</p>
          * <ul>
-         * <li><strong>harbor</strong>: harbor environment.</li>
-         * <li><strong>quay</strong>: quay environment.</li>
+         * <li><strong>harbor</strong>: Harbor environment.</li>
+         * <li><strong>quay</strong>: Quay environment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class AddPrivateRegistryResponseBody extends TeaModel {
         public String registryType;
 
         /**
-         * <p>The version of the image repository. Default value: <strong>-</strong>. Valid values:</p>
+         * <p>The version of the image repository. Default value: -. Valid values:</p>
          * <ul>
          * <li><strong>-</strong>: Default.</li>
          * <li><strong>V1</strong>: Version 1.0.</li>

@@ -5,6 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeVulDefendCountStatisticsRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The type of vulnerability to query. Valid values:</p>
      * <ul>
      * <li>app: application vulnerability</li>
@@ -20,6 +27,14 @@ public class DescribeVulDefendCountStatisticsRequest extends TeaModel {
     public static DescribeVulDefendCountStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeVulDefendCountStatisticsRequest self = new DescribeVulDefendCountStatisticsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeVulDefendCountStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeVulDefendCountStatisticsRequest setVulType(String vulType) {

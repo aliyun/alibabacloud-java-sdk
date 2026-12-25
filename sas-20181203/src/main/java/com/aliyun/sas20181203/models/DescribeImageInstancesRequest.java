@@ -7,11 +7,11 @@ public class DescribeImageInstancesRequest extends TeaModel {
     /**
      * <p>Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: The search field.</li>
-     * <li><strong>value</strong>: The value of the search field.</li>
-     * <li><strong>logicalExp</strong>: The logical relationship between multiple values of the search field. Valid values:<ul>
-     * <li><strong>OR</strong>: The logical relationship between multiple values is OR.</li>
-     * <li><strong>AND</strong>: The logical relationship between multiple values is AND.<blockquote>
+     * <li><strong>name</strong>: The search item.</li>
+     * <li><strong>value</strong>: The value of the search item.</li>
+     * <li><strong>logicalExp</strong>: The logical relationship among multiple search item values. Valid values:<ul>
+     * <li><strong>OR</strong>: Indicates an <strong>OR</strong> logical relationship among multiple search item values.</li>
+     * <li><strong>AND</strong>: Indicates an <strong>AND</strong> logical relationship among multiple search item values.<blockquote>
      * <p>You can call the <a href="~~DescribeImageCriteria~~">DescribeImageCriteria</a> operation to query the supported search conditions.</p>
      * </blockquote>
      * </li>
@@ -35,10 +35,10 @@ public class DescribeImageInstancesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Sets the logical relationship between multiple search conditions. Valid values:</p>
+     * <p>Sets the logical relationship among multiple search conditions. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: The logical relationship between multiple search conditions is OR.</li>
-     * <li><strong>AND</strong>: The logical relationship between multiple search conditions is AND.</li>
+     * <li><strong>OR</strong>: Indicates an <strong>OR</strong> logical relationship among multiple search conditions.</li>
+     * <li><strong>AND</strong>: Indicates an <strong>AND</strong> logical relationship among multiple search conditions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,10 @@ public class DescribeImageInstancesRequest extends TeaModel {
     public String logicalExp;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.</p>
+     * <p>The maximum number of entries to return on each page in a paged query. The default paging size is 20 entries. If this parameter is left empty, 20 entries are returned by default.</p>
+     * <blockquote>
+     * <p>Do not leave PageSize empty.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -57,10 +60,22 @@ public class DescribeImageInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>Specifies whether the image has been scanned. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Scanned.</li>
-     * <li><strong>false</strong>: Not scanned.</li>
+     * <li><strong>true</strong>: Processed.</li>
+     * <li><strong>false</strong>: Not processed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,7 +94,7 @@ public class DescribeImageInstancesRequest extends TeaModel {
     public String sortField;
 
     /**
-     * <p>The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.</p>
+     * <p>The sort order. Valid values: ASC and DESC. This parameter must be passed together with SortField. If SortField is specified, the default value is DESC.</p>
      * 
      * <strong>example:</strong>
      * <p>DESC</p>
@@ -122,6 +137,14 @@ public class DescribeImageInstancesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageInstancesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageInstancesRequest setScanned(Boolean scanned) {

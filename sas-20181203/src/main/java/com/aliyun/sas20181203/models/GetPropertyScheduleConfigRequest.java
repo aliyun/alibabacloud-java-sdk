@@ -5,17 +5,24 @@ import com.aliyun.tea.*;
 
 public class GetPropertyScheduleConfigRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</p>
      * <ul>
-     * <li><strong>scheduler_port_period</strong>: listening port</li>
-     * <li><strong>scheduler_process_period</strong>: running process</li>
-     * <li><strong>scheduler_account_period</strong>: account asset</li>
-     * <li><strong>scheduler_software_period</strong>: software asset</li>
-     * <li><strong>scheduler_cron_period</strong>: scheduled node</li>
+     * <li><strong>scheduler_port_period</strong>: listening ports</li>
+     * <li><strong>scheduler_process_period</strong>: running processes</li>
+     * <li><strong>scheduler_account_period</strong>: account assets</li>
+     * <li><strong>scheduler_software_period</strong>: software assets</li>
+     * <li><strong>scheduler_cron_period</strong>: scheduled nodes</li>
      * <li><strong>scheduler_sca_period</strong>: middleware</li>
-     * <li><strong>scheduler_autorun_period</strong>: startup item</li>
-     * <li><strong>scheduler_lkm_period</strong>: kernel module</li>
-     * <li><strong>scheduler_sca_proxy_period</strong>: website</li>
+     * <li><strong>scheduler_autorun_period</strong>: startup items</li>
+     * <li><strong>scheduler_lkm_period</strong>: kernel modules</li>
+     * <li><strong>scheduler_sca_proxy_period</strong>: web sites</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,6 +46,14 @@ public class GetPropertyScheduleConfigRequest extends TeaModel {
     public static GetPropertyScheduleConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         GetPropertyScheduleConfigRequest self = new GetPropertyScheduleConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetPropertyScheduleConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetPropertyScheduleConfigRequest setType(String type) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPodRiskRequest extends TeaModel {
     /**
-     * <p>The application name.</p>
+     * <p>The name of the application.</p>
      * 
      * <strong>example:</strong>
      * <p>nginx1</p>
@@ -26,7 +26,7 @@ public class ListPodRiskRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number of the current page when paging is used.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,7 +35,7 @@ public class ListPodRiskRequest extends TeaModel {
     public Long currentPage;
 
     /**
-     * <p>The Kubernetes cluster namespace.</p>
+     * <p>The namespace of the Kubernetes cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>taas</p>
@@ -44,7 +44,7 @@ public class ListPodRiskRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The number of entries per page when paging is used. Default value: 20.</p>
+     * <p>The number of entries per page in a paging query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -53,13 +53,20 @@ public class ListPodRiskRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The pod name.</p>
+     * <p>The name of the pod.</p>
      * 
      * <strong>example:</strong>
      * <p>abcd-84898334227-p****</p>
      */
     @NameInMap("PodName")
     public String podName;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListPodRiskRequest build(java.util.Map<String, ?> map) throws Exception {
         ListPodRiskRequest self = new ListPodRiskRequest();
@@ -112,6 +119,14 @@ public class ListPodRiskRequest extends TeaModel {
     }
     public String getPodName() {
         return this.podName;
+    }
+
+    public ListPodRiskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

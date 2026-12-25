@@ -26,6 +26,9 @@ public class GetAttackEventDetailRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetAttackEventDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         GetAttackEventDetailRequest self = new GetAttackEventDetailRequest();
         return TeaModel.build(map, self);
@@ -45,6 +48,14 @@ public class GetAttackEventDetailRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetAttackEventDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetClusterScannerYamlRequest extends TeaModel {
     /**
-     * <p>The ID of the container cluster to query.</p>
+     * <p>The ID of the container cluster.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -16,6 +16,13 @@ public class GetClusterScannerYamlRequest extends TeaModel {
      */
     @NameInMap("ClusterId")
     public String clusterId;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetClusterScannerYamlRequest build(java.util.Map<String, ?> map) throws Exception {
         GetClusterScannerYamlRequest self = new GetClusterScannerYamlRequest();
@@ -28,6 +35,14 @@ public class GetClusterScannerYamlRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public GetClusterScannerYamlRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

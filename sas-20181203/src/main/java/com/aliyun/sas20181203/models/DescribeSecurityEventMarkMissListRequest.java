@@ -24,7 +24,7 @@ public class DescribeSecurityEventMarkMissListRequest extends TeaModel {
     public String eventName;
 
     /**
-     * <p>The number of whitelist rules to return on each page during paging. Default value: <strong>20</strong>, which indicates that 20 whitelist rules are returned on each page.</p>
+     * <p>The number of whitelist rules to return on each page in a paging query. Default value: <strong>20</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,13 +34,25 @@ public class DescribeSecurityEventMarkMissListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The asset search criterion. You can specify the IP address, public IP address, private IP address, or name of an asset for fuzzy matching.</p>
+     * <p>The asset search criterion. You can enter the IP address, public IP address, internal IP address, or asset name for fuzzy matching.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX</p>
      */
     @NameInMap("Remark")
     public String remark;
+
+    /**
+     * <p>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter value.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
@@ -89,6 +101,14 @@ public class DescribeSecurityEventMarkMissListRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public DescribeSecurityEventMarkMissListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSecurityEventMarkMissListRequest setResourceOwnerId(Long resourceOwnerId) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSyncAssetTaskListRequest extends TeaModel {
     /**
-     * <p>The page number of the page to return. Default value: 1, which indicates that the first page is returned.</p>
+     * <p>Specifies the page number of the page to return. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end timestamp of the IDC scan task to query. Unit: milliseconds.</p>
+     * <p>The end timestamp of the IDC scan task to query, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1662430077000</p>
@@ -23,10 +23,7 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The maximum number of entries per page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.</p>
-     * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
-     * </blockquote>
+     * <p>Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -35,7 +32,14 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start timestamp of the IDC scan task to query. Unit: milliseconds.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The start timestamp of the IDC scan task to query, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1652063828796</p>
@@ -44,7 +48,7 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The task name.</p>
+     * <p>The name of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>IDC_PROBE_SCAN***</p>
@@ -79,6 +83,14 @@ public class DescribeSyncAssetTaskListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeSyncAssetTaskListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSyncAssetTaskListRequest setStartTime(Long startTime) {

@@ -13,6 +13,9 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
     @NameInMap("Description")
     public String description;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The action specified in the rule. Valid values:</p>
      * <ul>
@@ -102,6 +105,14 @@ public class ModifyContainerDefenseRuleRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public ModifyContainerDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyContainerDefenseRuleRequest setRuleAction(Integer ruleAction) {

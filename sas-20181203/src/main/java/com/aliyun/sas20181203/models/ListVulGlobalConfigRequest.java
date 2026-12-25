@@ -7,7 +7,7 @@ public class ListVulGlobalConfigRequest extends TeaModel {
     /**
      * <p>The key of the configuration item. Valid values:</p>
      * <ul>
-     * <li><strong>vul_scan_ip_list</strong>: the collection of vulnerability scanning IP addresses.</li>
+     * <li><strong>vul_scan_ip_list</strong>: the IP address collection for vulnerability scanning.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -15,6 +15,9 @@ public class ListVulGlobalConfigRequest extends TeaModel {
      */
     @NameInMap("ConfigKey")
     public String configKey;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListVulGlobalConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         ListVulGlobalConfigRequest self = new ListVulGlobalConfigRequest();
@@ -27,6 +30,14 @@ public class ListVulGlobalConfigRequest extends TeaModel {
     }
     public String getConfigKey() {
         return this.configKey;
+    }
+
+    public ListVulGlobalConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

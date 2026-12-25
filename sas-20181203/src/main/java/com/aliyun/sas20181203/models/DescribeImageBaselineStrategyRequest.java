@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageBaselineStrategyRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language of the request and response.</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -18,10 +18,22 @@ public class DescribeImageBaselineStrategyRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The data source. If this parameter is left empty, the image baseline policy is queried by default. Valid values:</p>
      * <ul>
-     * <li><strong>default</strong>: Image</li>
-     * <li><strong>agentless</strong>: Agentless</li>
+     * <li><strong>default</strong>: image</li>
+     * <li><strong>agentless</strong>: agentless</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,6 +62,14 @@ public class DescribeImageBaselineStrategyRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeImageBaselineStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageBaselineStrategyRequest setSource(String source) {

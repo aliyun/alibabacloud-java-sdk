@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:</p>
+     * <p>Specifies whether the anti-brute-force rule is set as the default rule. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
@@ -21,7 +21,7 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     public Boolean defaultRule;
 
     /**
-     * <p>Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.</p>
+     * <p>Specifies the threshold for the number of account logon failures. Unit: times. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     public Integer failCount;
 
     /**
-     * <p>Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:</p>
+     * <p>Specifies the duration for which an account is prohibited from logging on, in minutes. Valid values:</p>
      * <ul>
      * <li><strong>5</strong>: 5 minutes</li>
      * <li><strong>15</strong>: 15 minutes</li>
@@ -53,7 +53,7 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     public Integer forbiddenTime;
 
     /**
-     * <p>The name of the protection rule against brute-force attacks.</p>
+     * <p>The name of the anti-brute-force rule.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,12 +63,17 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The protocol types supported for interception by the protection rule against brute-force attacks.</p>
+     * <p>The protocol types supported for interception by the anti-brute-force rule.</p>
      */
     @NameInMap("ProtocolType")
     public String protocolTypeShrink;
 
     /**
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -88,7 +93,7 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The Settings for the time threshold when account logon failed, in minutes. Valid values:</p>
+     * <p>Specifies the time threshold for failed account logons, in minutes. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: 1 minute</li>
      * <li><strong>2</strong>: 2 minutes</li>
@@ -97,7 +102,7 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
      * <li><strong>15</strong>: 15 minutes</li>
      * </ul>
      * <blockquote>
-     * <p>The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.</p>
+     * <p>The Span, FailCount, and ForbiddenTime parameters combine to form an anti-brute-force rule. This rule specifies that if the number of failed account logons exceeds the specified threshold within the specified time span, the account is prohibited from logging on for the specified duration.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -108,7 +113,7 @@ public class CreateAntiBruteForceRuleShrinkRequest extends TeaModel {
     public Integer span;
 
     /**
-     * <p>The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.</p>
+     * <p>The array of UUIDs of the servers to which the anti-brute-force rule applies.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("UuidList")

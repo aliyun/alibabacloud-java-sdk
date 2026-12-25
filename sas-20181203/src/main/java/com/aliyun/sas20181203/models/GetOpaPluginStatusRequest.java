@@ -5,14 +5,18 @@ import com.aliyun.tea.*;
 
 public class GetOpaPluginStatusRequest extends TeaModel {
     /**
-     * <p>The list of cluster IDs.</p>
-     * <blockquote>
-     * <p>You can query this value by calling the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation.</p>
-     * </blockquote>
+     * <p>The list of cluster IDs. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ClusterIds")
     public java.util.List<String> clusterIds;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetOpaPluginStatusRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOpaPluginStatusRequest self = new GetOpaPluginStatusRequest();
@@ -25,6 +29,14 @@ public class GetOpaPluginStatusRequest extends TeaModel {
     }
     public java.util.List<String> getClusterIds() {
         return this.clusterIds;
+    }
+
+    public GetOpaPluginStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

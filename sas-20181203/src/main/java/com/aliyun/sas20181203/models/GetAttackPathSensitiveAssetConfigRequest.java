@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAttackPathSensitiveAssetConfigRequest extends TeaModel {
     /**
-     * <p>The ID of the sensitive asset setting for the attack path.</p>
+     * <p>The ID of the sensitive asset configuration for the attack path.</p>
      * 
      * <strong>example:</strong>
      * <p>apsac-123</p>
@@ -16,7 +16,7 @@ public class GetAttackPathSensitiveAssetConfigRequest extends TeaModel {
     /**
      * <p>The configuration type. Valid values:</p>
      * <ul>
-     * <li>asset_instance: Asset.</li>
+     * <li>asset_instance: asset.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -25,6 +25,18 @@ public class GetAttackPathSensitiveAssetConfigRequest extends TeaModel {
      */
     @NameInMap("ConfigType")
     public String configType;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetAttackPathSensitiveAssetConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         GetAttackPathSensitiveAssetConfigRequest self = new GetAttackPathSensitiveAssetConfigRequest();
@@ -45,6 +57,14 @@ public class GetAttackPathSensitiveAssetConfigRequest extends TeaModel {
     }
     public String getConfigType() {
         return this.configType;
+    }
+
+    public GetAttackPathSensitiveAssetConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

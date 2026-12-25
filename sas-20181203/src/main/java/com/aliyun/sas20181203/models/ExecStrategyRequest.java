@@ -7,8 +7,8 @@ public class ExecStrategyRequest extends TeaModel {
     /**
      * <p>Specifies the action for this execution. Default value: <strong>exec</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>exec</strong>: Execute.</li>
-     * <li><strong>terminate</strong>: Stop.</li>
+     * <li><strong>exec</strong>: execute</li>
+     * <li><strong>terminate</strong>: stop</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,10 +30,13 @@ public class ExecStrategyRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the baseline check policy.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to obtain the policy ID.</p>
+     * <p>You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query the ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,6 +64,14 @@ public class ExecStrategyRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ExecStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ExecStrategyRequest setStrategyId(Integer strategyId) {

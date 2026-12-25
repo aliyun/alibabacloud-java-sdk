@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageFixTaskRequest extends TeaModel {
     /**
-     * <p>The page number of the results to return. Default value: <strong>1</strong>, which indicates that the results start from page 1.</p>
+     * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeImageFixTaskRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end timestamp of the repair task that you want to query. Unit: milliseconds.</p>
+     * <p>The end timestamp of the repair tasks to query, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1635575219000</p>
@@ -24,7 +24,7 @@ public class DescribeImageFixTaskRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The number of entries per page in a paginated query. Default value: <strong>20</strong>, which indicates that up to 20 entries are returned per page.</p>
+     * <p>The page size Settings in a paged query specify the number of repair nodes to return on each page during paging. Default value: <strong>20</strong>, which indicates that 20 repair nodes are displayed on each page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,8 +33,11 @@ public class DescribeImageFixTaskRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The start timestamp of the repair task that you want to query. Unit: milliseconds.</p>
+     * <p>The start timestamp of the repair tasks to query, in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1634725571000</p>
@@ -43,11 +46,11 @@ public class DescribeImageFixTaskRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The status of the image repair task that you want to query. Valid values:</p>
+     * <p>The status of the image repair tasks to query. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Repairing</li>
-     * <li><strong>2</strong>: Repaired</li>
-     * <li><strong>3</strong>: Repair failed</li>
+     * <li><strong>1</strong>: Repairing.</li>
+     * <li><strong>2</strong>: Succeeded.</li>
+     * <li><strong>3</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,6 +86,14 @@ public class DescribeImageFixTaskRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageFixTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageFixTaskRequest setStartTime(Long startTime) {

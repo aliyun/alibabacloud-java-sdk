@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class GetOpaClusterImageListRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster to which the container belongs.</p>
+     * <p>The ID of the container cluster to query.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class GetOpaClusterImageListRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the current page during paging for a paged query. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +26,7 @@ public class GetOpaClusterImageListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The name of the image.</p>
+     * <p>The image name.</p>
      * 
      * <strong>example:</strong>
      * <p>testImage</p>
@@ -35,13 +35,25 @@ public class GetOpaClusterImageListRequest extends TeaModel {
     public String imageName;
 
     /**
-     * <p>The number of entries per page. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetOpaClusterImageListRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOpaClusterImageListRequest self = new GetOpaClusterImageListRequest();
@@ -78,6 +90,14 @@ public class GetOpaClusterImageListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public GetOpaClusterImageListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

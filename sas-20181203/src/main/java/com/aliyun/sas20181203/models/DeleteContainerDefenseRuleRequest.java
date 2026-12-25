@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteContainerDefenseRuleRequest extends TeaModel {
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -14,7 +19,7 @@ public class DeleteContainerDefenseRuleRequest extends TeaModel {
     /**
      * <p>The IDs of the rules to delete.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to obtain this parameter.</p>
      * </blockquote>
      */
     @NameInMap("RuleIds")

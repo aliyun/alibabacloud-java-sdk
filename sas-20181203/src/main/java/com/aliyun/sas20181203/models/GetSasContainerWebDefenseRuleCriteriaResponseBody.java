@@ -11,7 +11,7 @@ public class GetSasContainerWebDefenseRuleCriteriaResponseBody extends TeaModel 
     public java.util.List<GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList> criteriaList;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>F8B6F758-BCD4-597A-8A2C-DA5A552C****</p>
@@ -42,7 +42,7 @@ public class GetSasContainerWebDefenseRuleCriteriaResponseBody extends TeaModel 
 
     public static class GetSasContainerWebDefenseRuleCriteriaResponseBodyCriteriaList extends TeaModel {
         /**
-         * <p>The name of the query criterion.</p>
+         * <p>The name of the query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -51,10 +51,10 @@ public class GetSasContainerWebDefenseRuleCriteriaResponseBody extends TeaModel 
         public String name;
 
         /**
-         * <p>The type of the query criterion. Valid values:</p>
+         * <p>The type of the query condition. Valid values:</p>
          * <ul>
-         * <li><strong>input</strong>: Input type. You must manually enter the query content when using this query criterion.</li>
-         * <li><strong>select</strong>: Selection type. You must select a value from the options list (the <strong>Values</strong> field) when using this query criterion.</li>
+         * <li><strong>input</strong>: Input type. Indicates that you must manually enter the query content when using this query condition.</li>
+         * <li><strong>select</strong>: Selection type. Indicates that you must select an option from the list of options (the <strong>Values</strong> parameter) when using this query condition.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -64,9 +64,9 @@ public class GetSasContainerWebDefenseRuleCriteriaResponseBody extends TeaModel 
         public String type;
 
         /**
-         * <p>The available options when <strong>Type</strong> (the type of the query criterion) is set to <strong>select</strong> (selection type).</p>
+         * <p>The values of the options when <strong>Type</strong> is set to <strong>select</strong>.</p>
          * <blockquote>
-         * <p>When <strong>Type</strong> (the type of the query criterion) is set to <strong>input</strong> (input type), this parameter returns an empty value.</p>
+         * <p>If <strong>Type</strong> is set to <strong>input</strong>, this parameter is empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

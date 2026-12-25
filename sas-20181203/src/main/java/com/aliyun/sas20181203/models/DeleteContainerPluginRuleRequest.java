@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteContainerPluginRuleRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language type of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,6 +18,11 @@ public class DeleteContainerPluginRuleRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

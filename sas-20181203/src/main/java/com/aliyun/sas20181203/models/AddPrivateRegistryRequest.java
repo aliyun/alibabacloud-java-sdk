@@ -15,7 +15,7 @@ public class AddPrivateRegistryRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The additional parameters of the image repository. This parameter is required when <strong>quay</strong> is used. The parameters include:</p>
+     * <p>The additional parameters for the image repository. This parameter is required when you use <strong>quay</strong>. The parameters include:</p>
      * <ul>
      * <li><strong>namespace</strong>: The namespace.</li>
      * <li><strong>authToken</strong>: The authorization token.</li>
@@ -76,7 +76,7 @@ public class AddPrivateRegistryRequest extends TeaModel {
 
     /**
      * <p>The IP address of the repository.</p>
-     * <p>Enter a valid IPv4 address that can be used to connect to the image repository. If you want to specify a domain name for the image repository, use the DomainName parameter.</p>
+     * <p>Enter a valid IPv4 address that can be used to connect to the image repository. For the domain name of the image repository, specify the DomainName parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -101,8 +101,8 @@ public class AddPrivateRegistryRequest extends TeaModel {
     /**
      * <p>The type of the private image repository. Valid values:</p>
      * <ul>
-     * <li><strong>harbor</strong>: harbor environment.</li>
-     * <li><strong>quay</strong>: quay environment.</li>
+     * <li><strong>harbor</strong>: Harbor environment.</li>
+     * <li><strong>quay</strong>: Quay environment.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -126,6 +126,15 @@ public class AddPrivateRegistryRequest extends TeaModel {
     @NameInMap("RegistryVersion")
     public String registryVersion;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

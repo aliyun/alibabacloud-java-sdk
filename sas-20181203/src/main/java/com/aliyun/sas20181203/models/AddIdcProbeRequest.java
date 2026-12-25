@@ -57,8 +57,8 @@ public class AddIdcProbeRequest extends TeaModel {
     /**
      * <p>The unit of the scan interval. Valid values:</p>
      * <ul>
-     * <li><strong>day</strong>: Day.</li>
-     * <li><strong>hour</strong>: Hour.</li>
+     * <li><strong>day</strong>: days</li>
+     * <li><strong>hour</strong>: hours</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -68,13 +68,22 @@ public class AddIdcProbeRequest extends TeaModel {
     @NameInMap("PeriodUnit")
     public String periodUnit;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
      * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

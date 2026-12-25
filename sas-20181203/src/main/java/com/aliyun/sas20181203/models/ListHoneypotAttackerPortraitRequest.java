@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotAttackerPortraitRequest extends TeaModel {
     /**
-     * <p>The page number. Default value: <strong>1</strong>. Pages start from page 1.</p>
+     * <p>Specifies the page number of the page on which to display the returned results. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListHoneypotAttackerPortraitRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end of the time range to query. The value is a UNIX timestamp.</p>
+     * <p>The end time in timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1672285044000</p>
@@ -23,12 +23,10 @@ public class ListHoneypotAttackerPortraitRequest extends TeaModel {
     public Long endTimeStamp;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,9 +36,9 @@ public class ListHoneypotAttackerPortraitRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.</p>
+     * <p>Specifies the maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>We recommend that you do not leave this parameter empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,6 +46,18 @@ public class ListHoneypotAttackerPortraitRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address of the attack.</p>
@@ -59,7 +69,7 @@ public class ListHoneypotAttackerPortraitRequest extends TeaModel {
     public String srcIp;
 
     /**
-     * <p>The beginning of the time range to query. The value is a UNIX timestamp.</p>
+     * <p>The start time in timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1672249044000</p>
@@ -102,6 +112,14 @@ public class ListHoneypotAttackerPortraitRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListHoneypotAttackerPortraitRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListHoneypotAttackerPortraitRequest setSrcIp(String srcIp) {

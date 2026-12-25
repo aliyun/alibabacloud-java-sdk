@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribePropertyScheduleConfigRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The type of the asset fingerprints. Valid values:</p>
      * <ul>
@@ -28,6 +31,14 @@ public class DescribePropertyScheduleConfigRequest extends TeaModel {
     public static DescribePropertyScheduleConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribePropertyScheduleConfigRequest self = new DescribePropertyScheduleConfigRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribePropertyScheduleConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribePropertyScheduleConfigRequest setType(String type) {

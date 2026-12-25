@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     /**
-     * <p>The conditions for searching assets. This parameter is in JSON format and contains the following fields:</p>
+     * <p>Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: The search item.</li>
-     * <li><strong>value</strong>: The value of the search item.</li>
-     * <li><strong>logicalExp</strong>: The logical relationship among multiple search item values. Valid values:<ul>
-     * <li><strong>OR</strong>: The search item values are evaluated by using the OR operator.</li>
-     * <li><strong>AND</strong>: The search item values are evaluated by using the AND operator.</li>
+     * <li><strong>name</strong>: The search field.</li>
+     * <li><strong>value</strong>: The value of the search field.</li>
+     * <li><strong>logicalExp</strong>: The logical relationship between multiple values of the search field. Valid values:<ul>
+     * <li><strong>OR</strong>: The values have an <strong>OR</strong> relationship.</li>
+     * <li><strong>AND</strong>: The values have an <strong>AND</strong> relationship.</li>
      * </ul>
      * </li>
      * </ul>
@@ -23,7 +23,7 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public String criteria;
 
     /**
-     * <p>The page number of the current page in a paged query. Minimum value: 1. Default value: 1.</p>
+     * <p>The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,10 +32,10 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The logical relationship among multiple search conditions. Valid values:</p>
+     * <p>Sets the logical relationship between multiple search conditions. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: The search conditions are evaluated by using the OR operator.</li>
-     * <li><strong>AND</strong>: The search conditions are evaluated by using the AND operator.</li>
+     * <li><strong>OR</strong>: The search conditions have an <strong>OR</strong> relationship.</li>
+     * <li><strong>AND</strong>: The search conditions have an <strong>AND</strong> relationship.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,13 +45,20 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     public String logicalExp;
 
     /**
-     * <p>The number of entries per page in a paged query. Default value: <strong>20</strong>, which indicates that 20 entries are displayed per page.</p>
+     * <p>Settings for paging in a paged query. The number of assets displayed on each page. Default value: <strong>20</strong>, which indicates that 20 assets are displayed on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListSasContainerWebDefenseRuleRequest build(java.util.Map<String, ?> map) throws Exception {
         ListSasContainerWebDefenseRuleRequest self = new ListSasContainerWebDefenseRuleRequest();
@@ -88,6 +95,14 @@ public class ListSasContainerWebDefenseRuleRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListSasContainerWebDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

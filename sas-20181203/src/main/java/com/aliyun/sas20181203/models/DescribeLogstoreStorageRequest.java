@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeLogstoreStorageRequest extends TeaModel {
     /**
-     * <p>The identifier of the request source. Set this parameter to <strong>sas</strong>.</p>
+     * <p>The source identifier of the request. The value is fixed to <strong>sas</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,10 @@ public class DescribeLogstoreStorageRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The language type of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -26,6 +26,18 @@ public class DescribeLogstoreStorageRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribeLogstoreStorageRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeLogstoreStorageRequest self = new DescribeLogstoreStorageRequest();
@@ -46,6 +58,14 @@ public class DescribeLogstoreStorageRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeLogstoreStorageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

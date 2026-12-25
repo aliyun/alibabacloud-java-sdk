@@ -7,8 +7,8 @@ public class InstallBackupClientRequest extends TeaModel {
     /**
      * <p>The version of the mitigation policies. Valid values:</p>
      * <ul>
-     * <li><strong>1.0.0</strong>: The version of the mitigation policies is 1.0.0.</li>
-     * <li><strong>2.0.0</strong>: The version of the mitigation policies is 2.0.0.</li>
+     * <li><strong>1.0.0</strong>: Version 1.0.0.</li>
+     * <li><strong>2.0.0</strong>: Version 2.0.0.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -19,7 +19,14 @@ public class InstallBackupClientRequest extends TeaModel {
     public String policyVersion;
 
     /**
-     * <p>The UUID of the server on which you want to install the anti-ransomware client.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The UUID of the server on which to install the anti-ransomware client.</p>
      * <blockquote>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this value. UuidList and Uuid cannot both be empty.</p>
@@ -33,9 +40,9 @@ public class InstallBackupClientRequest extends TeaModel {
     public String uuid;
 
     /**
-     * <p>The list of UUIDs of the servers that you want to protect.</p>
+     * <p>The UUIDs of the servers to be protected.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -55,6 +62,14 @@ public class InstallBackupClientRequest extends TeaModel {
     }
     public String getPolicyVersion() {
         return this.policyVersion;
+    }
+
+    public InstallBackupClientRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public InstallBackupClientRequest setUuid(String uuid) {

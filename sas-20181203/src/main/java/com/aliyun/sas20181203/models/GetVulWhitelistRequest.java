@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetVulWhitelistRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the vulnerability whitelist.</p>
      * <blockquote>
@@ -19,6 +22,14 @@ public class GetVulWhitelistRequest extends TeaModel {
     public static GetVulWhitelistRequest build(java.util.Map<String, ?> map) throws Exception {
         GetVulWhitelistRequest self = new GetVulWhitelistRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetVulWhitelistRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetVulWhitelistRequest setVulWhitelistId(Long vulWhitelistId) {

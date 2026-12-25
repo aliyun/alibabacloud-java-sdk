@@ -17,6 +17,13 @@ public class GetHoneyPotUploadPolicyInfoRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetHoneyPotUploadPolicyInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         GetHoneyPotUploadPolicyInfoRequest self = new GetHoneyPotUploadPolicyInfoRequest();
         return TeaModel.build(map, self);
@@ -28,6 +35,14 @@ public class GetHoneyPotUploadPolicyInfoRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetHoneyPotUploadPolicyInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

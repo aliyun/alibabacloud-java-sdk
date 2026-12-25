@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddPublishBatchRequest extends TeaModel {
     /**
-     * <p>The name of the release batch.</p>
+     * <p>The name of the rollout batch.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AddPublishBatchRequest extends TeaModel {
     public String batchName;
 
     /**
-     * <p>The interval between release batches.</p>
+     * <p>The interval between rollout batches.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,9 +25,9 @@ public class AddPublishBatchRequest extends TeaModel {
     public Integer interval;
 
     /**
-     * <p>The asset selection dimension. Valid values:</p>
+     * <p>The dimension for asset selection. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: server instance</li>
+     * <li><strong>0</strong>: instance</li>
      * <li><strong>1</strong>: server group</li>
      * <li><strong>2</strong>: VPC-connected instance ID</li>
      * </ul>
@@ -38,11 +38,20 @@ public class AddPublishBatchRequest extends TeaModel {
     @NameInMap("OperationBase")
     public Integer operationBase;
 
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>Specifies the target upgrade version.</p>
+     * <p>The target version to upgrade to.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

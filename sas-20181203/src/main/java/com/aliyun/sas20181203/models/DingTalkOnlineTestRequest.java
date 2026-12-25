@@ -7,7 +7,7 @@ public class DingTalkOnlineTestRequest extends TeaModel {
     /**
      * <p>The ID of the DingTalk notification configuration.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to obtain the ID.</p>
+     * <p>You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to obtain the ID of the DingTalk notification configuration.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -16,6 +16,18 @@ public class DingTalkOnlineTestRequest extends TeaModel {
      */
     @NameInMap("Id")
     public Long id;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DingTalkOnlineTestRequest build(java.util.Map<String, ?> map) throws Exception {
         DingTalkOnlineTestRequest self = new DingTalkOnlineTestRequest();
@@ -28,6 +40,14 @@ public class DingTalkOnlineTestRequest extends TeaModel {
     }
     public Long getId() {
         return this.id;
+    }
+
+    public DingTalkOnlineTestRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

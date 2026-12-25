@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMaliciousFileWhitelistConfigsRequest extends TeaModel {
     /**
-     * <p>The page number of the current page to return. Minimum value: 1. Default value: 1.</p>
+     * <p>The page number of the returned page. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,9 +14,9 @@ public class ListMaliciousFileWhitelistConfigsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The alerting name. Valid values:</p>
+     * <p>The alert name. Valid values:</p>
      * <ul>
-     * <li>ALL: all Alarm Metric values.</li>
+     * <li>ALL: all alert types</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -26,9 +26,9 @@ public class ListMaliciousFileWhitelistConfigsRequest extends TeaModel {
     public String eventName;
 
     /**
-     * <p>The event ID.</p>
+     * <p>The event IDs.</p>
      * <blockquote>
-     * <p>Notice: This field is deprecated..</p>
+     * <p>Notice: <strong>[Deprecated]</strong></notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends TeaModel {
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,13 +52,20 @@ public class ListMaliciousFileWhitelistConfigsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The business source. This parameter can be left empty. Default value: agentless.</p>
@@ -113,6 +120,14 @@ public class ListMaliciousFileWhitelistConfigsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListMaliciousFileWhitelistConfigsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListMaliciousFileWhitelistConfigsRequest setSource(String source) {

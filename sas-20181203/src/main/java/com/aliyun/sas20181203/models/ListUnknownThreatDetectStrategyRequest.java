@@ -42,6 +42,9 @@ public class ListUnknownThreatDetectStrategyRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The whitelist mode. Valid values:</p>
      * <ul>
@@ -90,6 +93,14 @@ public class ListUnknownThreatDetectStrategyRequest extends TeaModel {
     }
     public String getPageSize() {
         return this.pageSize;
+    }
+
+    public ListUnknownThreatDetectStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListUnknownThreatDetectStrategyRequest setStudyMode(String studyMode) {

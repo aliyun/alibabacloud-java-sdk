@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyClearLogstoreStorageRequest extends TeaModel {
     /**
-     * <p>The identifier of the request source. Set the value to <strong>sas</strong>.</p>
+     * <p>The request source identifier. Set the value to <strong>sas</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>sas</p>
@@ -14,7 +14,7 @@ public class ModifyClearLogstoreStorageRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -25,6 +25,9 @@ public class ModifyClearLogstoreStorageRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The name of the Logstore for user log storage.</p>
@@ -63,6 +66,14 @@ public class ModifyClearLogstoreStorageRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ModifyClearLogstoreStorageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyClearLogstoreStorageRequest setUserLogStore(String userLogStore) {

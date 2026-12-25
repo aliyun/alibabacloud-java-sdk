@@ -22,6 +22,9 @@ public class DescribeSuspEventUserSettingRequest extends TeaModel {
     @NameInMap("Id")
     public Integer id;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The IP address of the request. You do not need to specify this parameter.</p>
      * 
@@ -50,6 +53,14 @@ public class DescribeSuspEventUserSettingRequest extends TeaModel {
     }
     public Integer getId() {
         return this.id;
+    }
+
+    public DescribeSuspEventUserSettingRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSuspEventUserSettingRequest setSourceIp(String sourceIp) {

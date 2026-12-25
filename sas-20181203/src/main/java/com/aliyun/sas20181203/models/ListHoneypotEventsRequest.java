@@ -88,6 +88,9 @@ public class ListHoneypotEventsRequest extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of risk levels.</p>
      */
@@ -178,6 +181,14 @@ public class ListHoneypotEventsRequest extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public ListHoneypotEventsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListHoneypotEventsRequest setRiskLevelList(java.util.List<String> riskLevelList) {

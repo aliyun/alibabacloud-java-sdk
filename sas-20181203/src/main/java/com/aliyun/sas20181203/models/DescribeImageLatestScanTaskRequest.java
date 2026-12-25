@@ -14,6 +14,9 @@ public class DescribeImageLatestScanTaskRequest extends TeaModel {
     @NameInMap("Digest")
     public String digest;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeImageLatestScanTaskRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeImageLatestScanTaskRequest self = new DescribeImageLatestScanTaskRequest();
         return TeaModel.build(map, self);
@@ -25,6 +28,14 @@ public class DescribeImageLatestScanTaskRequest extends TeaModel {
     }
     public String getDigest() {
         return this.digest;
+    }
+
+    public DescribeImageLatestScanTaskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

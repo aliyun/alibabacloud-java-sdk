@@ -129,7 +129,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceCspmCapacity extends TeaModel {
         /**
-         * <p>The number of assigned cloud platform configuration check scans. Unit: scans/month.</p>
+         * <p>The number of allocated Cloud Security Posture Management (CSPM) scans. Unit: scans per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -138,7 +138,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The purchased cloud platform configuration check scan quota. Unit: scans per month.</p>
+         * <p>The purchased number of cloud platform configuration check scans. Unit: scans per month.</p>
          * 
          * <strong>example:</strong>
          * <p>180000</p>
@@ -147,7 +147,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used cloud platform configuration check scan quota. Unit: scans per month.</p>
+         * <p>The used number of cloud platform configuration check scans. Unit: scans per month.</p>
          * 
          * <strong>example:</strong>
          * <p>31569</p>
@@ -188,7 +188,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity extends TeaModel {
         /**
-         * <p>The number of assigned cloud platform configuration check instance authorizations.</p>
+         * <p>The number of allocated Cloud Security Posture Management (CSPM) instance authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -197,7 +197,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The number of purchased cloud platform configuration check instance authorizations.</p>
+         * <p>The number of purchased Cloud Security Posture Management (CSPM) instance authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -206,7 +206,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used number of authorized instances for cloud platform configuration checks.</p>
+         * <p>The number of used authorized instances for cloud platform configuration checks.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -247,7 +247,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity extends TeaModel {
         /**
-         * <p>The number of assigned cloud honeypot authorizations.</p>
+         * <p>The number of allocated honeypot authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -256,7 +256,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The number of purchased cloud honeypot authorizations.</p>
+         * <p>The number of purchased honeypot authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>45</p>
@@ -265,7 +265,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used honeypot authorization quota.</p>
+         * <p>The used number of cloud honeypot authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -306,7 +306,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity extends TeaModel {
         /**
-         * <p>The number of assigned image scan authorizations.</p>
+         * <p>The number of allocated image scan authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -365,7 +365,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity extends TeaModel {
         /**
-         * <p>The allocated application protection quota. Unit: quotas per month.</p>
+         * <p>The allocated number of application protection instances. Unit: instances per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -374,7 +374,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The purchased application protection quota. Unit: quotas per month.</p>
+         * <p>The purchased number of application protection instances. Unit: instances per month.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -383,7 +383,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used application protection quota. Unit: quotas per month.</p>
+         * <p>The used number of application protection instances. Unit: instances per month.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -424,7 +424,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceSdkCapacity extends TeaModel {
         /**
-         * <p>The number of assigned malicious file detection SDK authorizations.</p>
+         * <p>The number of allocated malicious file detection SDK authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -442,7 +442,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used malicious file detection SDK authorization quota.</p>
+         * <p>The used number of malicious file detection SDK authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -542,7 +542,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity extends TeaModel {
         /**
-         * <p>The assigned threat analysis capacity. Unit: GB.</p>
+         * <p>The allocated threat analysis capacity. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -601,7 +601,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow extends TeaModel {
         /**
-         * <p>The assigned Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.</p>
+         * <p>The allocated threat analysis and response log ingestion traffic. Unit: GB per day.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -610,7 +610,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The purchased Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.</p>
+         * <p>The purchased threat analysis and response log ingestion traffic. Unit: GB per day.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -619,7 +619,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used log ingestion traffic for CTDR. Unit: GB/day.</p>
+         * <p>The used log ingestion traffic for CTDR. Unit: GB per day.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -660,7 +660,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount extends TeaModel {
         /**
-         * <p>The assigned authorized core quota.</p>
+         * <p>The allocated number of authorized cores.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -678,7 +678,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used authorized core quota.</p>
+         * <p>The used number of authorized cores.</p>
          * 
          * <strong>example:</strong>
          * <p>68</p>
@@ -719,7 +719,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount extends TeaModel {
         /**
-         * <p>The allocated purchased instance quota.</p>
+         * <p>The allocated number of purchased authorized servers.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -728,7 +728,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The number of purchased instance authorizations.</p>
+         * <p>The number of purchased ECS instance authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -737,7 +737,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The number of used instance authorizations.</p>
+         * <p>The number of used ECS instance authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>14</p>
@@ -798,7 +798,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount coreCount;
 
         /**
-         * <p>The usage and allocation of instance authorizations for the administrator account.</p>
+         * <p>The usage and allocation of ECS instance authorizations for the administrator account.</p>
          */
         @NameInMap("EcsCount")
         public ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount ecsCount;
@@ -862,7 +862,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity extends TeaModel {
         /**
-         * <p>The number of assigned web tamper-proofing authorizations.</p>
+         * <p>The number of allocated tamper-proofing authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -871,7 +871,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The number of purchased web tamper-proofing authorizations.</p>
+         * <p>The number of purchased tamper-proofing authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -880,7 +880,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The number of used web tamper-proofing authorizations.</p>
+         * <p>The number of used tamper-proofing authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -951,7 +951,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity cspmInstanceCapacity;
 
         /**
-         * <p>The usage and allocation of cloud honeypot authorizations for the administrator account.</p>
+         * <p>The usage and allocation of honeypot authorizations for the administrator account.</p>
          */
         @NameInMap("HoneypotCapacity")
         public ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity honeypotCapacity;
@@ -963,7 +963,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity imageScanCapacity;
 
         /**
-         * <p>The Security Center instance ID purchased by the administrator account.</p>
+         * <p>The instance ID of the Security Center purchased by the administrator account.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp1gmm4pnacse343nqal</p>
@@ -1016,13 +1016,13 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The usage and allocation of the threat analysis capacity for the administrator account.</p>
+         * <p>The usage and allocation of threat analysis capacity for the administrator account.</p>
          */
         @NameInMap("ThreatAnalysisCapacity")
         public ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity threatAnalysisCapacity;
 
         /**
-         * <p>The usage and allocation of Cloud Threat Detection and Response log ingestion traffic for the administrator account.</p>
+         * <p>The usage and allocation of threat analysis and response log ingestion traffic for the administrator account.</p>
          */
         @NameInMap("ThreatAnalysisFlow")
         public ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow threatAnalysisFlow;
@@ -1030,8 +1030,8 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         /**
          * <p>The user type. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Administrator.</li>
-         * <li><strong>2</strong>: Regular user.</li>
+         * <li><strong>Administrator user</strong>: 1.</li>
+         * <li><strong>Regular user</strong>: 2.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1065,7 +1065,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public java.util.List<ListMultiUserInstancesResponseBodyDaInstanceVersionSummary> versionSummary;
 
         /**
-         * <p>The usage and allocation of web tamper-proofing authorizations for the administrator account.</p>
+         * <p>The usage and allocation of tamper-proofing authorizations for the administrator account.</p>
          */
         @NameInMap("WebLockCapacity")
         public ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity webLockCapacity;
@@ -1223,7 +1223,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The current page number in a paging query.</p>
+         * <p>The current page number for paged query and paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1241,7 +1241,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The NextToken value returned when the NextToken pagination method is used.</p>
+         * <p>The NextToken value returned for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>B604532DEF982B875E8360A6EFA3B***</p>
@@ -1250,7 +1250,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The maximum number of entries per page in a paging query.</p>
+         * <p>The maximum number of entries per page for paged query and paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -1358,7 +1358,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity extends TeaModel {
         /**
-         * <p>The allocated cloud platform configuration check scan quota. Unit: scans per month.</p>
+         * <p>The allocated number of cloud platform configuration check scans. Unit: scans per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1367,7 +1367,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used cloud platform configuration check scan quota. Unit: scans per month.</p>
+         * <p>The used number of cloud platform configuration check scans. Unit: scans per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1400,7 +1400,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity extends TeaModel {
         /**
-         * <p>The authorized number of instances for cloud platform configuration checks.</p>
+         * <p>The number of authorized instances for cloud platform configuration checks.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1409,7 +1409,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used number of authorized instances for cloud platform configuration checks.</p>
+         * <p>The number of used authorized instances for cloud platform configuration checks.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1442,7 +1442,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity extends TeaModel {
         /**
-         * <p>The allocated honeypot authorization quota.</p>
+         * <p>The allocated number of cloud honeypot authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1451,7 +1451,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used honeypot authorization quota.</p>
+         * <p>The used number of cloud honeypot authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1484,7 +1484,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity extends TeaModel {
         /**
-         * <p>The allocated image scan authorization quota.</p>
+         * <p>The allocated number of image scan authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1493,7 +1493,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used image scan authorization quota.</p>
+         * <p>The used number of image scan authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1526,7 +1526,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity extends TeaModel {
         /**
-         * <p>The allocated application protection quota. Unit: quotas per month.</p>
+         * <p>The allocated number of application protection instances. Unit: instances per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1535,7 +1535,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used application protection quota. Unit: quotas per month.</p>
+         * <p>The used number of application protection instances. Unit: instances per month.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1568,7 +1568,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity extends TeaModel {
         /**
-         * <p>The allocated malicious file detection SDK authorization quota.</p>
+         * <p>The allocated number of malicious file detection SDK authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1577,7 +1577,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used malicious file detection SDK authorization quota.</p>
+         * <p>The used number of malicious file detection SDK authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1694,7 +1694,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow extends TeaModel {
         /**
-         * <p>The allocated log ingestion traffic for CTDR. Unit: GB/day.</p>
+         * <p>The allocated log ingestion traffic for CTDR. Unit: GB per day.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1703,7 +1703,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used log ingestion traffic for CTDR. Unit: GB/day.</p>
+         * <p>The used log ingestion traffic for CTDR. Unit: GB per day.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1736,7 +1736,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount extends TeaModel {
         /**
-         * <p>The assigned authorized core quota.</p>
+         * <p>The allocated number of authorized cores.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1745,7 +1745,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The allocated authorized core quota.</p>
+         * <p>The allocated number of authorized cores.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -1754,7 +1754,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used authorized core quota.</p>
+         * <p>The used number of authorized cores.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1795,7 +1795,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount extends TeaModel {
         /**
-         * <p>The allocated purchased instance quota.</p>
+         * <p>The allocated number of purchased authorized servers.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1804,7 +1804,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long assigned;
 
         /**
-         * <p>The allocated authorized instance quota.</p>
+         * <p>The allocated number of authorized servers.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1813,7 +1813,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used authorized instance quota.</p>
+         * <p>The used number of authorized servers.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1856,9 +1856,9 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         /**
          * <p>The authorization type consumed during binding. Valid values:</p>
          * <ul>
-         * <li><strong>ASSET</strong>: Consumes the authorized instance quota.</li>
+         * <li><strong>ASSET</strong>: Consumes the authorized server quota.</li>
          * <li><strong>CORE</strong>: Consumes the authorized core quota.</li>
-         * <li><strong>ASSET_AND_CORE</strong>: Consumes both the authorized instance quota and the authorized core quota.</li>
+         * <li><strong>ASSET_AND_CORE</strong>: Consumes both the authorized server and core quotas.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1868,26 +1868,26 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public String authBindType;
 
         /**
-         * <p>The usage of the core authorization quota for the member accounts.</p>
+         * <p>The authorization usage of the authorized cores for the member accounts.</p>
          */
         @NameInMap("CoreCount")
         public ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount coreCount;
 
         /**
-         * <p>The usage of the authorization quota for the member accounts.</p>
+         * <p>The authorization usage of the authorized servers for the member accounts.</p>
          */
         @NameInMap("EcsCount")
         public ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount ecsCount;
 
         /**
-         * <p>The Security Center edition of the member accounts. Valid values:  </p>
+         * <p>The Security Center edition of the member accounts. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Free Edition. </li>
+         * <li><strong>1</strong>: Free Edition.</li>
          * <li><strong>3</strong>: Enterprise Edition.</li>
          * <li><strong>5</strong>: Premium Edition.</li>
-         * <li><strong>6</strong>: Anti-virus Edition.    </li>
-         * <li><strong>7</strong>: Ultimate Edition.   </li>
-         * <li><strong>8</strong>: Multi-edition.   </li>
+         * <li><strong>6</strong>: Anti-virus Edition.</li>
+         * <li><strong>7</strong>: Ultimate Edition.</li>
+         * <li><strong>8</strong>: Multi-edition.</li>
          * <li><strong>10</strong>: Value-added services only.</li>
          * </ul>
          * 
@@ -1938,7 +1938,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
 
     public static class ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity extends TeaModel {
         /**
-         * <p>The allocated web tamper-proofing authorization quota.</p>
+         * <p>The allocated number of web tamper proofing authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1947,7 +1947,7 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>The used web tamper-proofing authorization quota.</p>
+         * <p>The used number of web tamper proofing authorizations.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1989,13 +1989,13 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>The usage of the anti-ransomware capacity for the member accounts.</p>
+         * <p>The anti-ransomware capacity usage of the member accounts.</p>
          */
         @NameInMap("AntiRansomwareCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListAntiRansomwareCapacity antiRansomwareCapacity;
 
         /**
-         * <p>The usage of the cloud platform configuration check scan quota for the member accounts.</p>
+         * <p>The cloud platform configuration check scan usage of the member accounts.</p>
          */
         @NameInMap("CspmCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity cspmCapacity;
@@ -2010,19 +2010,19 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity cspmInstanceCapacity;
 
         /**
-         * <p>The usage of the honeypot authorization quota for the member accounts.</p>
+         * <p>The cloud honeypot authorization usage of the member accounts.</p>
          */
         @NameInMap("HoneypotCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity honeypotCapacity;
 
         /**
-         * <p>The usage of the image scan authorization quota for the member accounts.</p>
+         * <p>The image scan authorization usage of the member accounts.</p>
          */
         @NameInMap("ImageScanCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity imageScanCapacity;
 
         /**
-         * <p>The Security Center instance ID purchased by the member accounts.</p>
+         * <p>The instance ID of the Security Center purchased by the member accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>api-service-spec</p>
@@ -2044,19 +2044,19 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Integer instancePurchaseType;
 
         /**
-         * <p>The usage of the application protection quota for the member accounts.</p>
+         * <p>The application protection usage of the member accounts.</p>
          */
         @NameInMap("RaspCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity raspCapacity;
 
         /**
-         * <p>The usage of the malicious file detection SDK authorization quota for the member accounts.</p>
+         * <p>The malicious file detection SDK authorization usage of the member accounts.</p>
          */
         @NameInMap("SdkCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity sdkCapacity;
 
         /**
-         * <p>The usage of the log storage capacity for the member accounts.</p>
+         * <p>The log storage capacity usage of the member accounts.</p>
          */
         @NameInMap("SlsCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListSlsCapacity slsCapacity;
@@ -2075,13 +2075,13 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The usage of the threat analysis capacity for the member accounts.</p>
+         * <p>The threat analysis capacity usage of the member accounts.</p>
          */
         @NameInMap("ThreatAnalysisCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisCapacity threatAnalysisCapacity;
 
         /**
-         * <p>The usage of the log ingestion traffic for Cloud Threat Detection and Response (CTDR) for the member accounts.</p>
+         * <p>The Cloud Threat Detection and Response (CTDR) log ingestion traffic usage of the member accounts.</p>
          */
         @NameInMap("ThreatAnalysisFlow")
         public ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow threatAnalysisFlow;
@@ -2089,8 +2089,8 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         /**
          * <p>The user type. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Administrator.</li>
-         * <li><strong>2</strong>: Regular user.</li>
+         * <li><strong>Administrator user</strong>: 1.</li>
+         * <li><strong>Regular user</strong>: 2.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2100,14 +2100,14 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Integer userType;
 
         /**
-         * <p>The Security Center edition of the member accounts. Valid values:  </p>
+         * <p>The Security Center edition of the member accounts. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Free Edition. </li>
+         * <li><strong>1</strong>: Free Edition.</li>
          * <li><strong>3</strong>: Enterprise Edition.</li>
          * <li><strong>5</strong>: Premium Edition.</li>
-         * <li><strong>6</strong>: Anti-virus Edition.    </li>
-         * <li><strong>7</strong>: Ultimate Edition.   </li>
-         * <li><strong>8</strong>: Multi-edition.   </li>
+         * <li><strong>6</strong>: Anti-virus Edition.</li>
+         * <li><strong>7</strong>: Ultimate Edition.</li>
+         * <li><strong>8</strong>: Multi-edition.</li>
          * <li><strong>10</strong>: Value-added services only.</li>
          * </ul>
          * 
@@ -2118,13 +2118,13 @@ public class ListMultiUserInstancesResponseBody extends TeaModel {
         public Integer version;
 
         /**
-         * <p>The statistics information of authorization usage for the member accounts.</p>
+         * <p>The authorization usage statistics information of the member accounts.</p>
          */
         @NameInMap("VersionSummary")
         public java.util.List<ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary> versionSummary;
 
         /**
-         * <p>The usage of the web tamper-proofing authorization quota for the member accounts.</p>
+         * <p>The web tamper proofing authorization usage of the member accounts.</p>
          */
         @NameInMap("WebLockCapacity")
         public ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity webLockCapacity;

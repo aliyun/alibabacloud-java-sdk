@@ -8,11 +8,20 @@ public class DeleteUnknownThreatDetectStrategyRequest extends TeaModel {
      * <p>The list of policy IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>123</p>
+     * <p>[123]</p>
      */
     @NameInMap("IdList")
     public java.util.List<Long> idList;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

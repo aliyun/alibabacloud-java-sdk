@@ -14,7 +14,7 @@ public class ListVulAutoRepairConfigRequest extends TeaModel {
     public String aliasName;
 
     /**
-     * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
+     * <p>The page number of the returned page. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -25,7 +25,7 @@ public class ListVulAutoRepairConfigRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -36,7 +36,7 @@ public class ListVulAutoRepairConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries per page in a paged query. Default value: <strong>10</strong>, which indicates that 10 auto-fix vulnerability configurations are displayed per page.</p>
+     * <p>The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -45,9 +45,16 @@ public class ListVulAutoRepairConfigRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of the vulnerability. Valid values:</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The vulnerability type. Valid values:</p>
      * <ul>
-     * <li><strong>cve</strong>: Linux software vulnerability</li>
+     * <li><strong>cve</strong>: Linux software vulnerability.</li>
      * <li><strong>sys</strong>: Windows system vulnerability.</li>
      * </ul>
      * 
@@ -92,6 +99,14 @@ public class ListVulAutoRepairConfigRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListVulAutoRepairConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListVulAutoRepairConfigRequest setType(String type) {

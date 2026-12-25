@@ -56,6 +56,9 @@ public class ListK8sAccessInfoRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListK8sAccessInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         ListK8sAccessInfoRequest self = new ListK8sAccessInfoRequest();
         return TeaModel.build(map, self);
@@ -102,6 +105,14 @@ public class ListK8sAccessInfoRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListK8sAccessInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

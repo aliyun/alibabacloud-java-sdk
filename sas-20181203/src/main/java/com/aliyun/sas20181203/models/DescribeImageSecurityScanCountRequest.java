@@ -17,7 +17,7 @@ public class DescribeImageSecurityScanCountRequest extends TeaModel {
      * <p>Specifies whether the event is handled. Valid values:</p>
      * <ul>
      * <li><strong>Y</strong>: Handled. </li>
-     * <li><strong>N</strong>: Not handled. </li>
+     * <li><strong>N</strong>: Unhandled. </li>
      * <li><strong>A</strong>: All.</li>
      * </ul>
      * 
@@ -28,7 +28,7 @@ public class DescribeImageSecurityScanCountRequest extends TeaModel {
     public String dealed;
 
     /**
-     * <p>The SHA256 value of the image digest.</p>
+     * <p>The SHA-256 value of the image digest.</p>
      * 
      * <strong>example:</strong>
      * <p>a7978d51f5eddf7612ab15ae46bd4b4257bf59da77c2aafc9d9d8ab41bb3****</p>
@@ -64,7 +64,7 @@ public class DescribeImageSecurityScanCountRequest extends TeaModel {
     public String repoId;
 
     /**
-     * <p>The instance ID of the container image.</p>
+     * <p>The container image instance ID.</p>
      * <blockquote>
      * <p>Invoke the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -85,7 +85,19 @@ public class DescribeImageSecurityScanCountRequest extends TeaModel {
     public String repoRegionId;
 
     /**
-     * <p>The scan scope.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The scan range.</p>
      */
     @NameInMap("ScanRange")
     public java.util.List<String> scanRange;
@@ -163,6 +175,14 @@ public class DescribeImageSecurityScanCountRequest extends TeaModel {
     }
     public String getRepoRegionId() {
         return this.repoRegionId;
+    }
+
+    public DescribeImageSecurityScanCountRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageSecurityScanCountRequest setScanRange(java.util.List<String> scanRange) {

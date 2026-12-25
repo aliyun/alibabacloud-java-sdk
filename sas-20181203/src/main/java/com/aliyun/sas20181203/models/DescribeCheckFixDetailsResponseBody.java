@@ -261,7 +261,8 @@ public class DescribeCheckFixDetailsResponseBody extends TeaModel {
         public java.util.List<DescribeCheckFixDetailsResponseBodyCheckFixDetailsRulesParamList> paramList;
 
         /**
-         * <p>The description of the rule.</p>
+         * <p>The description of the rule.
+         * <a href="/etc/system-auth">_single.resp.200.props.CheckFixDetails.items.Rules.items.RuleDesc.example</a>Force users not to reuse the number of recently used passwords between 5 and 24</p>
          * 
          * <strong>example:</strong>
          * <p>(/etc/system-auth)Force users not to reuse the number of recently used passwords between 5 and 24</p>

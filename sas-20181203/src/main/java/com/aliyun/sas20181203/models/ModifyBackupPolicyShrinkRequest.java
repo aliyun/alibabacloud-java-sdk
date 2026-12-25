@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the anti-ransomware policy that you want to modify.</p>
+     * <p>The ID of the anti-ransomware policy to modify.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The name of the anti-ransomware policy that you want to modify.</p>
+     * <p>The name of the anti-ransomware policy to modify.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,15 +25,15 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The content of the policy that you want to modify. The value is a JSON string that contains the following fields:</p>
+     * <p>The content of the policy to modify. The value is a JSON string that contains the following fields:</p>
      * <ul>
-     * <li><p><strong>Source</strong>: the server directories to be protected. To protect all directories, set this field to [].</p>
+     * <li><p><strong>Source</strong>: the server directories to protect. To protect all directories, set this field to [].</p>
      * </li>
-     * <li><p><strong>Include</strong>: the types of files to be protected. Examples: &quot;*.jpg&quot; and &quot;*.doc&quot;.</p>
+     * <li><p><strong>Include</strong>: the file types to protect. Examples: &quot;*.jpg&quot; and &quot;*.doc&quot;.</p>
      * </li>
-     * <li><p><strong>Exclude</strong>: the custom directories to be excluded. To exclude the &quot;/home/user&quot; directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directories to be excluded. Example: exclude the &quot;/home/user&quot; directory.</p>
+     * <li><p><strong>Exclude</strong>: the custom directories to exclude. To exclude a directory such as &quot;/home/user&quot;, call the DescribeExcludeSystemPath operation to query all directories and then add the directory to exclude.</p>
      * </li>
-     * <li><p><strong>Schedule</strong>: the start time and interval of the data backup task. Specify a time during off-peak hours and avoid exact hours.</p>
+     * <li><p><strong>Schedule</strong>: the start time and interval for the data backup task. We recommend that you specify a time during off-peak hours and avoid the top of the hour.</p>
      * <ul>
      * <li><p>Example 1: I|1583216092|P21D indicates that the start time is 2020-03-03 14:14:52 and the interval is 3 weeks.</p>
      * </li>
@@ -43,8 +43,8 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
      * </li>
      * <li><p><strong>Retention</strong>: the retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.</p>
      * </li>
-     * <li><p><strong>SpeedLimiter</strong>: the bandwidth limit for the backup network. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
-     * If the cloud server is connected to the internal network, do not limit the backup network bandwidth. To remove the bandwidth limit, set this parameter to an empty string (&quot;&quot;).</p>
+     * <li><p><strong>SpeedLimiter</strong>: the network bandwidth limit for backup. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
+     * If the cloud server is connected to the internal network, we recommend that you do not limit the backup network bandwidth. To remove the network bandwidth limit, set this parameter to an empty string (&quot;&quot;).</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -56,7 +56,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String policyShrink;
 
     /**
-     * <p>The region where the server to which the policy applies resides.</p>
+     * <p>The region where the server protected by the policy resides.</p>
      * <p>You can call the <a href="~~DescribeSupportRegion~~">DescribeSupportRegion</a> operation to query the regions supported by the anti-ransomware feature.</p>
      * 
      * <strong>example:</strong>
@@ -79,10 +79,17 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String policyVersion;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The method to cover assets. Valid values:</p>
      * <ul>
      * <li><strong>ALL_MACHINE</strong>: all assets<blockquote>
-     * <p>To cover all assets of this type, set this parameter to <strong>ALL_MACHINE</strong>. In this case, <strong>UuidList</strong> does not take effect. Only one policy that covers all assets can exist for the same server type.</p>
+     * <p>If you want to cover all assets of this type, set this parameter to <strong>ALL_MACHINE</strong>. In this case, <strong>UuidList</strong> is invalid. Only one policy that covers all assets can exist for the same server type.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -96,9 +103,9 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The server type. Valid values:</p>
      * <ul>
-     * <li><strong>ALIYUN</strong>: Alibaba Cloud server</li>
-     * <li><strong>OUT_CLOUD</strong>: third-party server</li>
-     * <li><strong>TRIPARTITE</strong>: simple application server</li>
+     * <li><strong>ALIYUN</strong>: Alibaba Cloud servers</li>
+     * <li><strong>OUT_CLOUD</strong>: servers outside Alibaba Cloud</li>
+     * <li><strong>TRIPARTITE</strong>: Simple Application Server instances</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -108,7 +115,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String serverType;
 
     /**
-     * <p>The list of UUIDs of the servers protected by the policy.</p>
+     * <p>The UUIDs of the servers protected by the policy.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</p>
@@ -159,6 +166,14 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     }
     public String getPolicyVersion() {
         return this.policyVersion;
+    }
+
+    public ModifyBackupPolicyShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyBackupPolicyShrinkRequest setSelectType(String selectType) {

@@ -14,7 +14,7 @@ public class ModifyAttestorRequest extends TeaModel {
     public String keyId;
 
     /**
-     * <p>The region ID of the Key Management Service (KMS) key.</p>
+     * <p>The region ID of the KMS key.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -23,7 +23,7 @@ public class ModifyAttestorRequest extends TeaModel {
     public String keyRegionId;
 
     /**
-     * <p>The version ID of the KMS key.</p>
+     * <p>The ID of the KMS key version.</p>
      * 
      * <strong>example:</strong>
      * <p>key-****</p>
@@ -32,7 +32,10 @@ public class ModifyAttestorRequest extends TeaModel {
     public String keyVersionId;
 
     /**
-     * <p>The name of the witness.</p>
+     * <p>The name of the attester.</p>
+     * <blockquote>
+     * <p>Note: This parameter is required. If it is not provided, the API returns an InvalidParam error (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>attestor-auto-ad5316</p>
@@ -41,7 +44,7 @@ public class ModifyAttestorRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The description.</p>
+     * <p>The remark.</p>
      * 
      * <strong>example:</strong>
      * <p>remark</p>
@@ -49,11 +52,14 @@ public class ModifyAttestorRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -104,6 +110,14 @@ public class ModifyAttestorRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ModifyAttestorRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyAttestorRequest setResourceOwnerId(Long resourceOwnerId) {

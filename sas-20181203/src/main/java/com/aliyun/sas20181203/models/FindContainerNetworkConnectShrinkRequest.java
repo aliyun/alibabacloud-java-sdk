@@ -65,6 +65,9 @@ public class FindContainerNetworkConnectShrinkRequest extends TeaModel {
     @NameInMap("PageSize")
     public Long pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source node information, which is used to filter source nodes.</p>
      * <blockquote>
@@ -132,6 +135,14 @@ public class FindContainerNetworkConnectShrinkRequest extends TeaModel {
     }
     public Long getPageSize() {
         return this.pageSize;
+    }
+
+    public FindContainerNetworkConnectShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public FindContainerNetworkConnectShrinkRequest setSrcNodeShrink(String srcNodeShrink) {

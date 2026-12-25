@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAssetInfoPublishRequest extends TeaModel {
     /**
-     * <p>An extension field. This parameter is currently not used.</p>
+     * <p>The extended field. This field is currently unused.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -13,8 +13,11 @@ public class ListAssetInfoPublishRequest extends TeaModel {
     @NameInMap("Name")
     public String name;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The list of server UUIDs to query.</p>
+     * <p>The UUIDs of the servers to query.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("UuidList")
@@ -31,6 +34,14 @@ public class ListAssetInfoPublishRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public ListAssetInfoPublishRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAssetInfoPublishRequest setUuidList(java.util.List<String> uuidList) {

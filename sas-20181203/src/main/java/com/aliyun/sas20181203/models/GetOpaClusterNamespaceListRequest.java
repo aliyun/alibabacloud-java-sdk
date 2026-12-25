@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOpaClusterNamespaceListRequest extends TeaModel {
     /**
-     * <p>The ID of the cluster that you want to query.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
-     * </blockquote>
+     * <p>The ID of the cluster to query. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this value.</p>
      * 
      * <strong>example:</strong>
      * <p>ca0faf43e33904ecbb6c695df7906****</p>
@@ -17,7 +14,7 @@ public class GetOpaClusterNamespaceListRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number.</p>
+     * <p>The number of the current page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +23,7 @@ public class GetOpaClusterNamespaceListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The name of the namespace.</p>
+     * <p>The namespace name.</p>
      * 
      * <strong>example:</strong>
      * <p>sit</p>
@@ -35,13 +32,16 @@ public class GetOpaClusterNamespaceListRequest extends TeaModel {
     public String nameSpaceName;
 
     /**
-     * <p>The number of entries per page. Default value: <strong>20</strong>.</p>
+     * <p>The maximum number of entries to return per page in a paging query. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetOpaClusterNamespaceListRequest build(java.util.Map<String, ?> map) throws Exception {
         GetOpaClusterNamespaceListRequest self = new GetOpaClusterNamespaceListRequest();
@@ -78,6 +78,14 @@ public class GetOpaClusterNamespaceListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public GetOpaClusterNamespaceListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetAgentlessTaskCountBatchRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The object type for detection. Valid values:</p>
      * <ul>
@@ -35,6 +38,14 @@ public class GetAgentlessTaskCountBatchRequest extends TeaModel {
     public static GetAgentlessTaskCountBatchRequest build(java.util.Map<String, ?> map) throws Exception {
         GetAgentlessTaskCountBatchRequest self = new GetAgentlessTaskCountBatchRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetAgentlessTaskCountBatchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetAgentlessTaskCountBatchRequest setTargetType(Integer targetType) {

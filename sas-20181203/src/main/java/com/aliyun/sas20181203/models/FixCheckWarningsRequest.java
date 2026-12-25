@@ -5,13 +5,17 @@ import com.aliyun.tea.*;
 
 public class FixCheckWarningsRequest extends TeaModel {
     /**
-     * <p>The parameters of the baseline check items to be fixed. Parameter description:</p>
+     * <p>The parameters of the baseline check items to be fixed. The parameters are described as follows:</p>
      * <ul>
      * <li><strong>checkId</strong>: The ID of the check item.</li>
-     * <li><strong>rules</strong>: The fix rules. This parameter is an array.<ul>
+     * <li><strong>rules</strong>: The fix rules. Format: array.<ul>
      * <li><strong>value</strong>: Specifies whether the fix method is selected. Valid values: <strong>0</strong> (not selected) and <strong>1</strong> (selected).</li>
      * <li><strong>ruleId</strong>: The ID of the fix method.</li>
-     * <li><strong>paramList</strong>: The list of fix methods. This parameter is an array.<br>      • <strong>paramName</strong>: The name of the fix method.<br>      • <strong>value</strong>: The specific value of the fix method.</li>
+     * <li><strong>paramList</strong>: The list of fix methods. Format: array.  <ul>
+     * <li><strong>paramName</strong>: The name of the fix method.  </li>
+     * <li><strong>value</strong>: The specific value of the fix method.</li>
+     * </ul>
+     * </li>
      * </ul>
      * </li>
      * </ul>
@@ -26,8 +30,8 @@ public class FixCheckWarningsRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,6 +39,9 @@ public class FixCheckWarningsRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.</p>
@@ -103,6 +110,14 @@ public class FixCheckWarningsRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public FixCheckWarningsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public FixCheckWarningsRequest setRetentionDays(Integer retentionDays) {

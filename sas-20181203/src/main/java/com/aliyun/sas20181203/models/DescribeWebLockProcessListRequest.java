@@ -34,6 +34,9 @@ public class DescribeWebLockProcessListRequest extends TeaModel {
     @NameInMap("ProcessName")
     public String processName;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>Specifies whether the process is added to the process whitelist. Valid values:</p>
      * <ul>
@@ -74,6 +77,14 @@ public class DescribeWebLockProcessListRequest extends TeaModel {
     }
     public String getProcessName() {
         return this.processName;
+    }
+
+    public DescribeWebLockProcessListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWebLockProcessListRequest setStatus(Integer status) {

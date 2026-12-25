@@ -14,7 +14,7 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The bucket name for fuzzy match.</p>
+     * <p>The bucket name for fuzzy matching.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -33,7 +33,7 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
     public String fuzzBucketName;
 
     /**
-     * <p>The NAS file system name for fuzzy match.</p>
+     * <p>The NAS file system name for fuzzy matching.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -45,7 +45,7 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
      * <p>Specifies whether risky files are detected. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: No risks detected.</li>
-     * <li><strong>1</strong>: Risky files exist.</li>
+     * <li><strong>1</strong>: Risky files detected.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
     public Integer hasRisk;
 
     /**
-     * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -68,7 +68,7 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paged query.</p>
+     * <p>The maximum number of entries to return per page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -76,6 +76,9 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The business source. Valid values:</p>
@@ -164,6 +167,14 @@ public class ListOssBucketScanInfoRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListOssBucketScanInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListOssBucketScanInfoRequest setSource(String source) {

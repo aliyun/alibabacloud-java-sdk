@@ -30,6 +30,9 @@ public class GetCanTrySasRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetCanTrySasRequest build(java.util.Map<String, ?> map) throws Exception {
         GetCanTrySasRequest self = new GetCanTrySasRequest();
         return TeaModel.build(map, self);
@@ -49,6 +52,14 @@ public class GetCanTrySasRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetCanTrySasRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

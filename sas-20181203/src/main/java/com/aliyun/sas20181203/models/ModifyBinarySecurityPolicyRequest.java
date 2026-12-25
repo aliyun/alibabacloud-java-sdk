@@ -15,7 +15,7 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     public String clusters;
 
     /**
-     * <p>The policy name.</p>
+     * <p>The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>test-policy-04-11</p>
@@ -26,8 +26,8 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     /**
      * <p>The policy content in JSON format. Valid keys:</p>
      * <ul>
-     * <li><strong>policyMode</strong>: The policy type. Default value: requireAttestor.</li>
-     * <li><strong>requiredAttestors</strong>: The required attestors.</li>
+     * <li><strong>policyMode</strong>: the policy type. Default value: requireAttestor.</li>
+     * <li><strong>requiredAttestors</strong>: the required attestors.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -38,7 +38,7 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     public String policy;
 
     /**
-     * <p>The remarks.</p>
+     * <p>The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>Remark</p>
@@ -46,11 +46,18 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>115.213.XX.XX</p>
@@ -61,9 +68,10 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     /**
      * <p>Settings to enable or disable the policy. Valid values:</p>
      * <ul>
-     * <li><strong>enabled</strong>: Enables the mitigation policies.</li>
-     * <li><strong>disabled</strong>: Disables the mitigation policies.</li>
+     * <li><strong>enabled</strong>: enables the mitigation policies.</li>
+     * <li><strong>disabled</strong>: disables the mitigation policies.</li>
      * </ul>
+     * <p>This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
      * 
      * <strong>example:</strong>
      * <p>enabled</p>
@@ -106,6 +114,14 @@ public class ModifyBinarySecurityPolicyRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ModifyBinarySecurityPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyBinarySecurityPolicyRequest setResourceOwnerId(Long resourceOwnerId) {

@@ -11,13 +11,13 @@ public class ListFileProtectEventResponseBody extends TeaModel {
     public java.util.List<ListFileProtectEventResponseBodyEventList> eventList;
 
     /**
-     * <p>The pagination information of the query result.</p>
+     * <p>The pagination information of the query results.</p>
      */
     @NameInMap("PageInfo")
     public ListFileProtectEventResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>23AD0BD2-8771-5647-819E-6BA51E212F80</p>
@@ -84,7 +84,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public String cmdLine;
 
         /**
-         * <p>The file path on which the process operated.</p>
+         * <p>The path of the file on which the process performed the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>/etc/pam.d/su</p>
@@ -93,7 +93,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public String filePath;
 
         /**
-         * <p>The time when the event was handled. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the event was handled. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1694576692000</p>
@@ -129,7 +129,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public String internetIp;
 
         /**
-         * <p>The private IP address of the asset.</p>
+         * <p>The private IP address of the current asset.</p>
          * 
          * <strong>example:</strong>
          * <p>172.22.XX.XX</p>
@@ -138,7 +138,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public String intranetIp;
 
         /**
-         * <p>The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the event last occurred. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1694576692000</p>
@@ -178,7 +178,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public String procPath;
 
         /**
-         * <p>The process permission.</p>
+         * <p>The process permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>rwxr-xr-x</p>
@@ -196,7 +196,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public String processId;
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -390,7 +390,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
 
     public static class ListFileProtectEventResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of the page to return in a paged query.</p>
+         * <p>The page number of the current page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -399,7 +399,7 @@ public class ListFileProtectEventResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries returned per page in a paged query.</p>
+         * <p>The maximum number of entries returned on each page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

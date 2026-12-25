@@ -15,7 +15,7 @@ public class ModifyHybridProxyPolicyRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The policy of the proxy cluster.</p>
+     * <p>Specifies the policy information of the proxy cluster. The value must be a JSON string.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,6 +47,18 @@ public class ModifyHybridProxyPolicyRequest extends TeaModel {
     @NameInMap("PolicyInfo")
     public String policyInfo;
 
+    /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ModifyHybridProxyPolicyRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyHybridProxyPolicyRequest self = new ModifyHybridProxyPolicyRequest();
         return TeaModel.build(map, self);
@@ -66,6 +78,14 @@ public class ModifyHybridProxyPolicyRequest extends TeaModel {
     }
     public String getPolicyInfo() {
         return this.policyInfo;
+    }
+
+    public ModifyHybridProxyPolicyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

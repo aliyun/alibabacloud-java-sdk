@@ -13,11 +13,11 @@ public class ListAegisContainerPluginRuleRequest extends TeaModel {
      *   }
      * ]
      * </code></pre>
-     * <p><strong>- name</strong>: the name of the condition. Valid values:</p>
+     * <p><strong>- name</strong>: The condition name. Supported conditions:</p>
      * <ul>
-     * <li><strong>ruleName</strong>: the name of the rule</li>
+     * <li><strong>ruleName</strong>: The rule name.</li>
      * </ul>
-     * <p><strong>- value</strong>: the value of the condition</p>
+     * <p><strong>- value</strong>: The condition value.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;name&quot;: &quot;name&quot;, &quot;value&quot;: &quot;test-1818&quot;}]</p>
@@ -36,7 +36,7 @@ public class ListAegisContainerPluginRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -59,10 +59,17 @@ public class ListAegisContainerPluginRuleRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of the rule. Valid values:</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: custom rule</li>
-     * <li><strong>1</strong>: built-in rule</li>
+     * <li><strong>0</strong>: custom</li>
+     * <li><strong>1</strong>: built-in</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -106,6 +113,14 @@ public class ListAegisContainerPluginRuleRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListAegisContainerPluginRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAegisContainerPluginRuleRequest setRuleType(Integer ruleType) {

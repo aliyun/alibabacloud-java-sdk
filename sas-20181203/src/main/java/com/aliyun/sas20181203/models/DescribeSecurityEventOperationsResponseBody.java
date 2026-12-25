@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The request ID. Alibaba Cloud generates a unique identifier for each request to help troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>B7A2000F-497E-5DA0-B14D-615CD410DD7E</p>
@@ -14,7 +14,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The operations that are performed to handle the alert.</p>
+     * <p>The list of details about the operations for handling the alert event.</p>
      */
     @NameInMap("SecurityEventOperationsResponse")
     public java.util.List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse> securityEventOperationsResponse;
@@ -42,7 +42,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields extends TeaModel {
         /**
-         * <p>The description of the field that is added to the whitelist.</p>
+         * <p>The description of the whitelist configuration for precise defense.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -51,10 +51,10 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the value of the field can be changed.</p>
+         * <p>Specifies whether the value of the current whitelisted field can be modified. Valid values:</p>
          * <ul>
-         * <li><strong>CUSTOM</strong>: The value of the field can be changed.</li>
-         * <li><strong>SYSTEM</strong>: The value of the field cannot be changed.</li>
+         * <li><strong>CUSTOM</strong>: modifiable</li>
+         * <li><strong>SYSTEM</strong>: not modifiable</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String fillType;
 
         /**
-         * <p>The maximum length of the field that is added to the whitelist.</p>
+         * <p>The maximum length of the value for the whitelist configuration of precise defense.</p>
          * 
          * <strong>example:</strong>
          * <p>2048</p>
@@ -73,7 +73,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public Integer maxLength;
 
         /**
-         * <p>The minimum length of the field that is added to the whitelist.</p>
+         * <p>The minimum length of the value for the whitelist configuration of precise defense.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -82,7 +82,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public Integer minLength;
 
         /**
-         * <p>The name of the field that is added to the whitelist.</p>
+         * <p>The name of the field that can be whitelisted for precise defense.</p>
          * 
          * <strong>example:</strong>
          * <p>pid</p>
@@ -91,10 +91,10 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Indicates whether the parameter is required. Valid values:</p>
+         * <p>Specifies whether the parameter is required. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: required</li>
+         * <li><strong>false</strong>: not required</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public Boolean required;
 
         /**
-         * <p>The display name of the field that can be used in the whitelist rule.</p>
+         * <p>The display name of the field to be whitelisted in the whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>pid</p>
@@ -113,7 +113,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String showName;
 
         /**
-         * <p>The display name of the field that is added to the whitelist.</p>
+         * <p>The display name of the field that can be whitelisted for precise defense.</p>
          * 
          * <strong>example:</strong>
          * <p>1791</p>
@@ -122,7 +122,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String showValue;
 
         /**
-         * <p>The value of the field that is added to the whitelist.</p>
+         * <p>The value of the field that can be whitelisted for precise defense.</p>
          * 
          * <strong>example:</strong>
          * <p>1791</p>
@@ -211,7 +211,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField extends TeaModel {
         /**
-         * <p>The alias of the field that is used in the whitelist rule.</p>
+         * <p>The name of the field to be whitelisted in the configured whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>file path</p>
@@ -220,7 +220,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String filedAliasName;
 
         /**
-         * <p>The field that is used in the whitelist rule.</p>
+         * <p>The field to be whitelisted in the configured whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>gmtModified</p>
@@ -229,7 +229,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String filedName;
 
         /**
-         * <p>The operation that is used in the whitelist rule. Valid values:</p>
+         * <p>The wildcard in the configured whitelist rule. Valid values:</p>
          * <ul>
          * <li><strong>contains</strong>: contains</li>
          * <li><strong>notContains</strong>: does not contain</li>
@@ -245,7 +245,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String markMisType;
 
         /**
-         * <p>The value of the field that is used in the whitelist rule.</p>
+         * <p>The rule value of the configured whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-04-25 10:11:04</p>
@@ -254,13 +254,13 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String markMisValue;
 
         /**
-         * <p>An array consisting of the operations that are supported by the method to add the alert event to the whitelist.</p>
+         * <p>The specific operations supported for adding to the whitelist.</p>
          */
         @NameInMap("SupportedMisType")
         public java.util.List<String> supportedMisType;
 
         /**
-         * <p>The UUID of the server on which the alert event is detected.</p>
+         * <p>The UUID of the server where the alert event occurred.</p>
          * 
          * <strong>example:</strong>
          * <p>3d6b4a75-c28f-447b-9142-38f6252c****</p>
@@ -325,7 +325,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource extends TeaModel {
         /**
-         * <p>The alias of the field that can be used in the whitelist rule.</p>
+         * <p>The name of the field to be whitelisted in the whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>file path</p>
@@ -334,7 +334,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String filedAliasName;
 
         /**
-         * <p>The field that can be used in the whitelist rule.</p>
+         * <p>The field to be whitelisted in the whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>gmtModified</p>
@@ -343,7 +343,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String filedName;
 
         /**
-         * <p>The value of the field that can be used in the whitelist rule.</p>
+         * <p>The rule value for configuring the whitelist rule.</p>
          * 
          * <strong>example:</strong>
          * <p>contains</p>
@@ -352,7 +352,7 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String markMisValue;
 
         /**
-         * <p>An array consisting of the operations that are supported by the method to add the alert event to the whitelist.</p>
+         * <p>The specific operations supported for adding to the whitelist.</p>
          */
         @NameInMap("SupportedMisType")
         public java.util.List<String> supportedMisType;
@@ -398,40 +398,40 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse extends TeaModel {
         /**
-         * <p>The objects on which the operations are performed. This parameter is required when you add the alert to the whitelist by configuring precise defense rules.</p>
+         * <p>The list of whitelist configurations for precise defense.</p>
          */
         @NameInMap("MappingMarkFields")
         public java.util.List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields> mappingMarkFields;
 
         /**
-         * <p>The configurations that are used when the value of the OperationCode parameter is <strong>advance_mark_mis_info</strong>.</p>
+         * <p>The list of configurations for the <strong>advance_mark_mis_info</strong> operation.</p>
          */
         @NameInMap("MarkField")
         public java.util.List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField> markField;
 
         /**
-         * <p>The configuration items that can be used when the value of the OperationCode parameter is advance_mark_mis_info.</p>
+         * <p>The list of available configuration types for the whitelist operation.</p>
          */
         @NameInMap("MarkFieldsSource")
         public java.util.List<DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource> markFieldsSource;
 
         /**
-         * <p>The operation that is performed to handle the alert. Valid values:</p>
+         * <p>The operation for handling the alert. Valid values:</p>
          * <ul>
-         * <li><strong>block_ip</strong>: blocks the source IP address.</li>
-         * <li><strong>advance_mark_mis_info</strong>: adds the alert to the whitelist.</li>
-         * <li><strong>ignore</strong>: ignores the alert.</li>
-         * <li><strong>manual_handled</strong>: marks the alert as manually handled.</li>
-         * <li><strong>kill_process</strong>: terminates the malicious process.</li>
-         * <li><strong>cleanup</strong>: performs in-depth virus detection and removal.</li>
-         * <li><strong>kill_and_quara</strong>: terminates the malicious process and quarantines the source file.</li>
-         * <li><strong>disable_malicious_defense</strong>: disables the malicious behavior defense feature.</li>
-         * <li><strong>client_problem_check</strong>: performs troubleshooting.</li>
-         * <li><strong>quara</strong>: quarantines the source file of the malicious process.</li>
-         * <li><strong>defense_mark_mis_info</strong>: enables the precise defense feature but disables the notification feature.</li>
-         * <li><strong>rm_defense_mark_mis_info</strong>: enables the notification feature.</li>
-         * <li><strong>rm_mark_mis_info</strong>: removes the alert from the whitelist.</li>
-         * <li><strong>cancle_manual</strong>: cancels marking the alert as manually handled.</li>
+         * <li><strong>block_ip</strong>: block</li>
+         * <li><strong>advance_mark_mis_info</strong>: add to whitelist</li>
+         * <li><strong>ignore</strong>: ignore</li>
+         * <li><strong>manual_handled</strong>: manually handled</li>
+         * <li><strong>kill_process</strong>: terminate process</li>
+         * <li><strong>cleanup</strong>: deep scan and remove</li>
+         * <li><strong>kill_and_quara</strong>: virus scan and removal</li>
+         * <li><strong>disable_malicious_defense</strong>: disable malicious behavior defense</li>
+         * <li><strong>client_problem_check</strong>: troubleshoot</li>
+         * <li><strong>quara</strong>: quarantine</li>
+         * <li><strong>defense_mark_mis_info</strong>: defend without notification</li>
+         * <li><strong>rm_defense_mark_mis_info</strong>: enable message notification</li>
+         * <li><strong>rm_mark_mis_info</strong>: remove from whitelist</li>
+         * <li><strong>cancle_manual</strong>: cancel manual handling</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -441,9 +441,9 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String operationCode;
 
         /**
-         * <p>The configuration of the operation that is performed to handle the alert.</p>
+         * <p>The configuration of the sub-operation for handling the alert event.</p>
          * <blockquote>
-         * <p> If the value of the <strong>OperationCode</strong> parameter is <strong>kill_and_quara</strong> or <strong>block_ip</strong>, the OperationParams parameter is required. If the value of the <strong>OperationCode</strong> parameter is a different value, the OperationParams parameter can be left empty.</p>
+         * <p>This parameter is required only when the value of <strong>OperationCode</strong> is <strong>kill_and_quara</strong> or <strong>block_ip</strong>. If <strong>OperationCode</strong> is set to other values, this parameter can be left empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -453,10 +453,10 @@ public class DescribeSecurityEventOperationsResponseBody extends TeaModel {
         public String operationParams;
 
         /**
-         * <p>Indicates whether you can handle the alert in the current edition of Security Center. Valid values:</p>
+         * <p>Specifies whether the current edition of Security Center allows you to handle this alert. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: allowed</li>
+         * <li><strong>false</strong>: not allowed</li>
          * </ul>
          * 
          * <strong>example:</strong>

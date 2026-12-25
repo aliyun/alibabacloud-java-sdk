@@ -36,6 +36,9 @@ public class GetServerlessAppAuthDetailRequest extends TeaModel {
     @NameInMap("MachineType")
     public String machineType;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The cloud service to which the application belongs. Valid values:</p>
      * <ul>
@@ -77,6 +80,14 @@ public class GetServerlessAppAuthDetailRequest extends TeaModel {
     }
     public String getMachineType() {
         return this.machineType;
+    }
+
+    public GetServerlessAppAuthDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetServerlessAppAuthDetailRequest setVendorType(String vendorType) {

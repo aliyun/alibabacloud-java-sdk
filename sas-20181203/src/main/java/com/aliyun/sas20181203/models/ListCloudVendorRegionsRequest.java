@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListCloudVendorRegionsRequest extends TeaModel {
     /**
-     * <p>The language of the content in the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,23 @@ public class ListCloudVendorRegionsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The service provider of cloud assets. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The cloud asset provider. Valid values:</p>
      * <ul>
-     * <li><strong>Tencent</strong>, <strong>HUAWEICLOUD</strong>, <strong>Azure</strong>, and <strong>AWS</strong>: other service providers of cloud assets.</li>
+     * <li><strong>Tencent</strong>, <strong>HUAWEICLOUD</strong>, <strong>Azure</strong>, and <strong>AWS</strong>: other cloud assets.</li>
      * </ul>
+     * <p>This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message &quot;illegal parameter, param is vendor&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>Tencent</p>
@@ -40,6 +53,14 @@ public class ListCloudVendorRegionsRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListCloudVendorRegionsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCloudVendorRegionsRequest setVendor(String vendor) {

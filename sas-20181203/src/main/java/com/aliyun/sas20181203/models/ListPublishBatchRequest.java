@@ -24,7 +24,7 @@ public class ListPublishBatchRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,6 +32,9 @@ public class ListPublishBatchRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The target version to upgrade to.</p>
@@ -70,6 +73,14 @@ public class ListPublishBatchRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListPublishBatchRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListPublishBatchRequest setUpgradeVersion(String upgradeVersion) {

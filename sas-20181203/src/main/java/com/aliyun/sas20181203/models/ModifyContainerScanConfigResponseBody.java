@@ -7,8 +7,8 @@ public class ModifyContainerScanConfigResponseBody extends TeaModel {
     /**
      * <p>The processing result.</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.</li>
-     * <li><strong>false</strong>: Failed.</li>
+     * <li><strong>true</strong>: The processing succeeded.</li>
+     * <li><strong>false</strong>: The processing failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

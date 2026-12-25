@@ -18,6 +18,9 @@ public class DescribeScanTaskStatisticsRequest extends TeaModel {
     @NameInMap("Levels")
     public String levels;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeScanTaskStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeScanTaskStatisticsRequest self = new DescribeScanTaskStatisticsRequest();
         return TeaModel.build(map, self);
@@ -29,6 +32,14 @@ public class DescribeScanTaskStatisticsRequest extends TeaModel {
     }
     public String getLevels() {
         return this.levels;
+    }
+
+    public DescribeScanTaskStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

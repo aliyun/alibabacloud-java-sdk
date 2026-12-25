@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListVirusScanMachineRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The current page number for a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListVirusScanMachineRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The number of entries to return on each page in a paging query.</p>
+     * <p>The number of entries per page for a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,13 +25,20 @@ public class ListVirusScanMachineRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The asset information to query. You can set this parameter to an asset name or IP address.</p>
+     * <p>The asset information to query, such as the asset name or IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.1****</p>
      */
     @NameInMap("Remark")
     public String remark;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The UUID of the asset instance.</p>
@@ -69,6 +76,14 @@ public class ListVirusScanMachineRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ListVirusScanMachineRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListVirusScanMachineRequest setUuid(String uuid) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The number of the current page when paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The maximum number of entries per page in a paged query. Default value: 20.</p>
+     * <p>Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,8 +43,11 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     @NameInMap("RelateInfo")
     public Boolean relateInfo;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The request source.</p>
+     * <p>The source of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>console_batch</p>
@@ -62,13 +65,13 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The status list.</p>
+     * <p>The list of statuses.</p>
      */
     @NameInMap("StatusList")
     public java.util.List<String> statusList;
 
     /**
-     * <p>The ID of the task to retrieve.</p>
+     * <p>The ID of the task to query.</p>
      * 
      * <strong>example:</strong>
      * <p>1471d8ebb96795b41ede090b9758****</p>
@@ -79,8 +82,8 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     /**
      * <p>The task type. Valid values:</p>
      * <ul>
-     * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
-     * <li><strong>IMAGE_REGISTRY_PULL</strong>: image asset synchronization.</li>
+     * <li><strong>IMAGE_SCAN</strong>: Image scanning.</li>
+     * <li><strong>IMAGE_REGISTRY_PULL</strong>: Image asset synchronization.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -125,6 +128,14 @@ public class DescribeOnceTaskLeafRecordPageRequest extends TeaModel {
     }
     public Boolean getRelateInfo() {
         return this.relateInfo;
+    }
+
+    public DescribeOnceTaskLeafRecordPageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeOnceTaskLeafRecordPageRequest setSource(String source) {

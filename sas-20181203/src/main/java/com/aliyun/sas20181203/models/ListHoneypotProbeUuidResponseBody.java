@@ -23,7 +23,7 @@ public class ListHoneypotProbeUuidResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of resources associated with the probe.</p>
+     * <p>The list of resources corresponding to the probes.</p>
      */
     @NameInMap("Data")
     public java.util.List<String> data;
@@ -38,7 +38,7 @@ public class ListHoneypotProbeUuidResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned in the response.</p>
+     * <p>The message returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -58,8 +58,8 @@ public class ListHoneypotProbeUuidResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: successful</li>
+     * <li><strong>false</strong>: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>

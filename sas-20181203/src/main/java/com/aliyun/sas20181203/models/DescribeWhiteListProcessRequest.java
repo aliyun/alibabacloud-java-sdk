@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWhiteListProcessRequest extends TeaModel {
     /**
-     * <p>The page number. Default value: <strong>1</strong>. Pages start from page 1.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The sort order. Default value: descending order. Valid values:</p>
+     * <p>The sorting order. Default value: descending order. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: ascending order</li>
      * <li><strong>2</strong>: descending order</li>
@@ -27,7 +27,7 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     public Integer desc;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -40,10 +40,10 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The item based on which you want to sort the returned results. Default value: <strong>process type</strong>. Valid values:</p>
+     * <p>The sorting method of the returned results. By default, the results are sorted by <strong>process type</strong>. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: process type</li>
-     * <li><strong>2</strong>: degree of trustability</li>
+     * <li><strong>2</strong>: trust level</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,9 +53,9 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     public Integer orderBy;
 
     /**
-     * <p>The number of entries per page. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.</p>
+     * <p>The maximum number of entries to return on each page in a paging query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p> We recommend that you do not leave this parameter empty.</p>
+     * <p>Specify a value for the PageSize parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -87,8 +87,11 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     @NameInMap("ProcessType")
     public Integer processType;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
      * 
      * <strong>example:</strong>
      * <p>27.223.XX.XX</p>
@@ -99,7 +102,7 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     /**
      * <p>The ID of the policy.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the ID.</p>
+     * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -168,6 +171,14 @@ public class DescribeWhiteListProcessRequest extends TeaModel {
     }
     public Integer getProcessType() {
         return this.processType;
+    }
+
+    public DescribeWhiteListProcessRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWhiteListProcessRequest setSourceIp(String sourceIp) {

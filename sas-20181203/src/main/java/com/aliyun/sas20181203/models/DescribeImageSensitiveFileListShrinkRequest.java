@@ -185,6 +185,9 @@ public class DescribeImageSensitiveFileListShrinkRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The risk level. Valid values:</p>
      * <ul>
@@ -269,6 +272,14 @@ public class DescribeImageSensitiveFileListShrinkRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageSensitiveFileListShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageSensitiveFileListShrinkRequest setRiskLevel(String riskLevel) {

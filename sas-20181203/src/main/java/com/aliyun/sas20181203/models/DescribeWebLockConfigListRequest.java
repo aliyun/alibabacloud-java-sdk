@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWebLockConfigListRequest extends TeaModel {
     /**
-     * <p>The configuration ID of the protected directory.</p>
+     * <p>The ID of the protected directory configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>1404656</p>
@@ -14,7 +14,7 @@ public class DescribeWebLockConfigListRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The language of the content within the request and response. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -26,19 +26,22 @@ public class DescribeWebLockConfigListRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
-     * <p>1.2.3.4</p>
+     * <p>123.24.XX.XX</p>
      */
     @NameInMap("SourceIp")
     public String sourceIp;
 
     /**
-     * <p>The UUID of the server.</p>
+     * <p>The UUID of the server whose protection settings you want to query.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -67,6 +70,14 @@ public class DescribeWebLockConfigListRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeWebLockConfigListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWebLockConfigListRequest setSourceIp(String sourceIp) {

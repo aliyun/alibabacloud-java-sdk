@@ -13,6 +13,9 @@ public class ListAvailableHoneypotRequest extends TeaModel {
     @NameInMap("NodeId")
     public String nodeId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListAvailableHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         ListAvailableHoneypotRequest self = new ListAvailableHoneypotRequest();
         return TeaModel.build(map, self);
@@ -24,6 +27,14 @@ public class ListAvailableHoneypotRequest extends TeaModel {
     }
     public String getNodeId() {
         return this.nodeId;
+    }
+
+    public ListAvailableHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -38,6 +38,9 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeTotalStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeTotalStatisticsRequest self = new DescribeTotalStatisticsRequest();
         return TeaModel.build(map, self);
@@ -65,6 +68,14 @@ public class DescribeTotalStatisticsRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public DescribeTotalStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

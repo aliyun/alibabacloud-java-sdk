@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeImageInfoListRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
      * <blockquote>
@@ -21,6 +24,14 @@ public class DescribeImageInfoListRequest extends TeaModel {
     public static DescribeImageInfoListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeImageInfoListRequest self = new DescribeImageInfoListRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeImageInfoListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageInfoListRequest setUuids(String uuids) {

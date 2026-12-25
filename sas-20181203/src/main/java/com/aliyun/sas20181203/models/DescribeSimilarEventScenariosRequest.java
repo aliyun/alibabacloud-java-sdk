@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeSimilarEventScenariosRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -32,6 +35,14 @@ public class DescribeSimilarEventScenariosRequest extends TeaModel {
     public static DescribeSimilarEventScenariosRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeSimilarEventScenariosRequest self = new DescribeSimilarEventScenariosRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeSimilarEventScenariosRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeSimilarEventScenariosRequest setResourceOwnerId(Long resourceOwnerId) {

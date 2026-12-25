@@ -17,7 +17,7 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
     public DescribeImageFixTaskResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The request ID, which is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>8AC52BBA-85D3-5F64-9B48-D08437CAF916</p>
@@ -65,7 +65,7 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
         public String buildTaskId;
 
         /**
-         * <p>The timestamp when the repair task started. Unit: milliseconds.</p>
+         * <p>The start timestamp of the repair task, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-10-14 20:34:07</p>
@@ -74,7 +74,7 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The timestamp when the repair task ended. Unit: milliseconds.</p>
+         * <p>The end timestamp of the repair task, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-10-14 20:32:05</p>
@@ -148,9 +148,9 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
         /**
          * <p>The status of the image repair task. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Repairing</li>
-         * <li><strong>2</strong>: Repaired</li>
-         * <li><strong>3</strong>: Repair failed</li>
+         * <li><strong>1</strong>: Repairing.</li>
+         * <li><strong>2</strong>: Succeeded.</li>
+         * <li><strong>3</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
         public String taskType;
 
         /**
-         * <p>The name of the vulnerability that was repaired.</p>
+         * <p>The name of the repaired vulnerability.</p>
          * 
          * <strong>example:</strong>
          * <p>CVE-2007-5686:rpath_linux Information Disclosure</p>
@@ -299,7 +299,7 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the results returned. Default value: <strong>1</strong>, which indicates that the results start from page 1.</p>
+         * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -308,7 +308,7 @@ public class DescribeImageFixTaskResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of entries per page in a paginated query. Default value: <strong>20</strong>, which indicates that up to 20 entries are returned per page.</p>
+         * <p>The number of repair nodes returned on each page in a paged query. Default value: <strong>20</strong>, which indicates that 20 repair nodes are displayed on each page during paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

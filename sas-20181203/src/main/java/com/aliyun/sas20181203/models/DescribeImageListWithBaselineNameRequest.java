@@ -57,7 +57,7 @@ public class DescribeImageListWithBaselineNameRequest extends TeaModel {
      * <p>The query type for the baseline. Valid values:</p>
      * <ul>
      * <li><strong>BaselineNameAlias</strong>: baseline name</li>
-     * <li><strong>BaselineClassAlias</strong>: baseline classification</li>
+     * <li><strong>BaselineClassAlias</strong>: baseline category</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DescribeImageListWithBaselineNameRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 image baseline check result details are displayed on each page during paging.</p>
+     * <p>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 image baseline check result details are displayed on each page for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -160,8 +160,11 @@ public class DescribeImageListWithBaselineNameRequest extends TeaModel {
     @NameInMap("RepoNamespace")
     public String repoNamespace;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The collection of scan ranges.</p>
+     * <p>The scan scopes.</p>
      */
     @NameInMap("ScanRange")
     public java.util.List<String> scanRange;
@@ -297,6 +300,14 @@ public class DescribeImageListWithBaselineNameRequest extends TeaModel {
     }
     public String getRepoNamespace() {
         return this.repoNamespace;
+    }
+
+    public DescribeImageListWithBaselineNameRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageListWithBaselineNameRequest setScanRange(java.util.List<String> scanRange) {

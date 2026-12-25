@@ -17,6 +17,9 @@ public class GetContainerDefenseRuleDetailRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The rule ID.</p>
      * <blockquote>
@@ -41,6 +44,14 @@ public class GetContainerDefenseRuleDetailRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetContainerDefenseRuleDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetContainerDefenseRuleDetailRequest setRuleId(Long ruleId) {

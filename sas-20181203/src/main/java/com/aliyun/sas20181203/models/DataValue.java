@@ -5,51 +5,6 @@ import com.aliyun.tea.*;
 
 public class DataValue extends TeaModel {
     /**
-     * <p>The total number of baseline check items.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
-    @NameInMap("BaselineCheckCount")
-    public Integer baselineCheckCount;
-
-    /**
-     * <p>The total number of system vulnerability records.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
-    @NameInMap("CveVulCount")
-    public Integer cveVulCount;
-
-    /**
-     * <p>The estimated detection size, in GB. This field is not returned by the batch statistics operation.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>10</p>
-     */
-    @NameInMap("EstimateUsedSize")
-    public Long estimateUsedSize;
-
-    /**
-     * <p>The timestamp of the last scan, in milliseconds.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1682577532318</p>
-     */
-    @NameInMap("LastTaskTime")
-    public Long lastTaskTime;
-
-    /**
-     * <p>The total number of malicious sample files.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
-    @NameInMap("MaliciousFile")
-    public Integer maliciousFile;
-
-    /**
      * <p>The number of at-risk servers.</p>
      * 
      * <strong>example:</strong>
@@ -57,15 +12,6 @@ public class DataValue extends TeaModel {
      */
     @NameInMap("RiskMachine")
     public Integer riskMachine;
-
-    /**
-     * <p>The total number of application vulnerabilities.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
-    @NameInMap("ScaVulCount")
-    public Integer scaVulCount;
 
     /**
      * <p>The number of scanned servers.</p>
@@ -77,22 +23,13 @@ public class DataValue extends TeaModel {
     public Integer scanMachine;
 
     /**
-     * <p>The total number of sensitive files.</p>
+     * <p>The total number of malicious sample files.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
      */
-    @NameInMap("SensitiveFileCount")
-    public Integer sensitiveFileCount;
-
-    /**
-     * <p>The total number of Windows system vulnerability records.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1</p>
-     */
-    @NameInMap("SysVulCount")
-    public Integer sysVulCount;
+    @NameInMap("MaliciousFile")
+    public Integer maliciousFile;
 
     /**
      * <p>The number of vulnerabilities.</p>
@@ -104,6 +41,69 @@ public class DataValue extends TeaModel {
     public Integer vulnerability;
 
     /**
+     * <p>The timestamp of the last scan, in milliseconds.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1682577532318</p>
+     */
+    @NameInMap("LastTaskTime")
+    public Long lastTaskTime;
+
+    /**
+     * <p>The total number of baseline check items.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("BaselineCheckCount")
+    public Integer baselineCheckCount;
+
+    /**
+     * <p>The total number of application vulnerabilities.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("ScaVulCount")
+    public Integer scaVulCount;
+
+    /**
+     * <p>The total number of system vulnerability records.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("CveVulCount")
+    public Integer cveVulCount;
+
+    /**
+     * <p>The total number of Windows system vulnerability records.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("SysVulCount")
+    public Integer sysVulCount;
+
+    /**
+     * <p>The total number of sensitive files.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("SensitiveFileCount")
+    public Integer sensitiveFileCount;
+
+    /**
+     * <p>The estimated detection size, in GB. This field is not returned by the batch statistics operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
+    @NameInMap("EstimateUsedSize")
+    public Long estimateUsedSize;
+
+    /**
      * <p>The number of Linux software vulnerabilities.</p>
      * 
      * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class DataValue extends TeaModel {
     public Integer cveNum;
 
     /**
-     * <p>The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.</p>
+     * <p>The number of urgent vulnerabilities. This field is 0 when ImageVul is true.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -122,7 +122,7 @@ public class DataValue extends TeaModel {
     public Integer emgNum;
 
     /**
-     * <p>The Windows system vulnerability count. If ImageVul is set to true, the value of this field is 0.</p>
+     * <p>The number of Windows system vulnerability items. This field is 0 when ImageVul is true.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -131,7 +131,7 @@ public class DataValue extends TeaModel {
     public Integer sysNum;
 
     /**
-     * <p>The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.</p>
+     * <p>The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is true.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -140,7 +140,7 @@ public class DataValue extends TeaModel {
     public Integer cmsNum;
 
     /**
-     * <p>The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.</p>
+     * <p>The number of application vulnerabilities. This field is 0 when ImageVul is true.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -185,7 +185,7 @@ public class DataValue extends TeaModel {
     public Integer vulNntfSum;
 
     /**
-     * <p>The number of high-priority system vulnerability items, including Linux software vulnerabilities and Windows system vulnerabilities.</p>
+     * <p>The number of high-priority vulnerabilities in the system vulnerability category (Linux software vulnerabilities and Windows system vulnerability items).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -198,60 +198,12 @@ public class DataValue extends TeaModel {
         return TeaModel.build(map, self);
     }
 
-    public DataValue setBaselineCheckCount(Integer baselineCheckCount) {
-        this.baselineCheckCount = baselineCheckCount;
-        return this;
-    }
-    public Integer getBaselineCheckCount() {
-        return this.baselineCheckCount;
-    }
-
-    public DataValue setCveVulCount(Integer cveVulCount) {
-        this.cveVulCount = cveVulCount;
-        return this;
-    }
-    public Integer getCveVulCount() {
-        return this.cveVulCount;
-    }
-
-    public DataValue setEstimateUsedSize(Long estimateUsedSize) {
-        this.estimateUsedSize = estimateUsedSize;
-        return this;
-    }
-    public Long getEstimateUsedSize() {
-        return this.estimateUsedSize;
-    }
-
-    public DataValue setLastTaskTime(Long lastTaskTime) {
-        this.lastTaskTime = lastTaskTime;
-        return this;
-    }
-    public Long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public DataValue setMaliciousFile(Integer maliciousFile) {
-        this.maliciousFile = maliciousFile;
-        return this;
-    }
-    public Integer getMaliciousFile() {
-        return this.maliciousFile;
-    }
-
     public DataValue setRiskMachine(Integer riskMachine) {
         this.riskMachine = riskMachine;
         return this;
     }
     public Integer getRiskMachine() {
         return this.riskMachine;
-    }
-
-    public DataValue setScaVulCount(Integer scaVulCount) {
-        this.scaVulCount = scaVulCount;
-        return this;
-    }
-    public Integer getScaVulCount() {
-        return this.scaVulCount;
     }
 
     public DataValue setScanMachine(Integer scanMachine) {
@@ -262,12 +214,52 @@ public class DataValue extends TeaModel {
         return this.scanMachine;
     }
 
-    public DataValue setSensitiveFileCount(Integer sensitiveFileCount) {
-        this.sensitiveFileCount = sensitiveFileCount;
+    public DataValue setMaliciousFile(Integer maliciousFile) {
+        this.maliciousFile = maliciousFile;
         return this;
     }
-    public Integer getSensitiveFileCount() {
-        return this.sensitiveFileCount;
+    public Integer getMaliciousFile() {
+        return this.maliciousFile;
+    }
+
+    public DataValue setVulnerability(Integer vulnerability) {
+        this.vulnerability = vulnerability;
+        return this;
+    }
+    public Integer getVulnerability() {
+        return this.vulnerability;
+    }
+
+    public DataValue setLastTaskTime(Long lastTaskTime) {
+        this.lastTaskTime = lastTaskTime;
+        return this;
+    }
+    public Long getLastTaskTime() {
+        return this.lastTaskTime;
+    }
+
+    public DataValue setBaselineCheckCount(Integer baselineCheckCount) {
+        this.baselineCheckCount = baselineCheckCount;
+        return this;
+    }
+    public Integer getBaselineCheckCount() {
+        return this.baselineCheckCount;
+    }
+
+    public DataValue setScaVulCount(Integer scaVulCount) {
+        this.scaVulCount = scaVulCount;
+        return this;
+    }
+    public Integer getScaVulCount() {
+        return this.scaVulCount;
+    }
+
+    public DataValue setCveVulCount(Integer cveVulCount) {
+        this.cveVulCount = cveVulCount;
+        return this;
+    }
+    public Integer getCveVulCount() {
+        return this.cveVulCount;
     }
 
     public DataValue setSysVulCount(Integer sysVulCount) {
@@ -278,12 +270,20 @@ public class DataValue extends TeaModel {
         return this.sysVulCount;
     }
 
-    public DataValue setVulnerability(Integer vulnerability) {
-        this.vulnerability = vulnerability;
+    public DataValue setSensitiveFileCount(Integer sensitiveFileCount) {
+        this.sensitiveFileCount = sensitiveFileCount;
         return this;
     }
-    public Integer getVulnerability() {
-        return this.vulnerability;
+    public Integer getSensitiveFileCount() {
+        return this.sensitiveFileCount;
+    }
+
+    public DataValue setEstimateUsedSize(Long estimateUsedSize) {
+        this.estimateUsedSize = estimateUsedSize;
+        return this;
+    }
+    public Long getEstimateUsedSize() {
+        return this.estimateUsedSize;
     }
 
     public DataValue setCveNum(Integer cveNum) {

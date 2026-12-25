@@ -63,6 +63,9 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     @NameInMap("Platform")
     public String platform;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The rule action. Valid values:</p>
      * <ul>
@@ -132,6 +135,14 @@ public class ListFileProtectClientRuleRequest extends TeaModel {
     }
     public String getPlatform() {
         return this.platform;
+    }
+
+    public ListFileProtectClientRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListFileProtectClientRuleRequest setRuleAction(String ruleAction) {

@@ -31,6 +31,9 @@ public class GetFileProtectClientEventDashboardRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The start timestamp of the query.</p>
      * 
@@ -67,6 +70,14 @@ public class GetFileProtectClientEventDashboardRequest extends TeaModel {
     }
     public String getPageSize() {
         return this.pageSize;
+    }
+
+    public GetFileProtectClientEventDashboardRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetFileProtectClientEventDashboardRequest setStartTime(Long startTime) {

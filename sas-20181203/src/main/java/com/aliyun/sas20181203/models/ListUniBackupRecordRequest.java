@@ -15,7 +15,7 @@ public class ListUniBackupRecordRequest extends TeaModel {
     public String backupRegionId;
 
     /**
-     * <p>The Settings of the paging page number for the paged query. Default value: <strong>1</strong>.</p>
+     * <p>The Settings for the page number of the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,7 +24,7 @@ public class ListUniBackupRecordRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.</p>
+     * <p>The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.</p>
      * 
      * <strong>example:</strong>
      * <p>1.1.XX.XX</p>
@@ -33,13 +33,16 @@ public class ListUniBackupRecordRequest extends TeaModel {
     public String machineRemark;
 
     /**
-     * <p>The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.</p>
+     * <p>The maximum number of entries to return per page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The backup status. Valid values:</p>
@@ -90,6 +93,14 @@ public class ListUniBackupRecordRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListUniBackupRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListUniBackupRecordRequest setState(String state) {

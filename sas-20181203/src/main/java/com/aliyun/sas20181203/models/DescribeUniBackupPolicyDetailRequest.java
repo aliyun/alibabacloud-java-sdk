@@ -18,6 +18,9 @@ public class DescribeUniBackupPolicyDetailRequest extends TeaModel {
     @NameInMap("PolicyId")
     public String policyId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeUniBackupPolicyDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeUniBackupPolicyDetailRequest self = new DescribeUniBackupPolicyDetailRequest();
         return TeaModel.build(map, self);
@@ -29,6 +32,14 @@ public class DescribeUniBackupPolicyDetailRequest extends TeaModel {
     }
     public String getPolicyId() {
         return this.policyId;
+    }
+
+    public DescribeUniBackupPolicyDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

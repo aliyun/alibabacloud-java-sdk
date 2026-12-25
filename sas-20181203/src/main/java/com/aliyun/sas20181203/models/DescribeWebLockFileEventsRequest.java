@@ -56,6 +56,9 @@ public class DescribeWebLockFileEventsRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The beginning of the time range to query. The value is a UNIX timestamp.</p>
      * 
@@ -117,6 +120,14 @@ public class DescribeWebLockFileEventsRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public DescribeWebLockFileEventsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWebLockFileEventsRequest setTsBegin(Long tsBegin) {

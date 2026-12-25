@@ -31,6 +31,9 @@ public class GenerateDynamicDictRequest extends TeaModel {
     @NameInMap("Names")
     public String names;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address of the request.</p>
      * 
@@ -67,6 +70,14 @@ public class GenerateDynamicDictRequest extends TeaModel {
     }
     public String getNames() {
         return this.names;
+    }
+
+    public GenerateDynamicDictRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GenerateDynamicDictRequest setSourceIp(String sourceIp) {

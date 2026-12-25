@@ -12,6 +12,11 @@ public class CreateBatchUploadUrlRequest extends TeaModel {
     public java.util.List<String> md5List;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -21,7 +26,7 @@ public class CreateBatchUploadUrlRequest extends TeaModel {
     /**
      * <p>The file type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Unknown file type.</li>
+     * <li><strong>0</strong>: unknown file type</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

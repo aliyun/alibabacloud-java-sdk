@@ -18,9 +18,9 @@ public class GetAppNetworkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The timestamp of the end time. Unit: milliseconds.</p>
+     * <p>The end timestamp. Unit: milliseconds.</p>
      * <blockquote>
-     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required. <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
+     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required, and <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,10 +29,13 @@ public class GetAppNetworkRequest extends TeaModel {
     @NameInMap("EndTime")
     public Long endTime;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The timestamp of the start time. Unit: milliseconds.</p>
+     * <p>The start timestamp. Unit: milliseconds.</p>
      * <blockquote>
-     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required. <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
+     * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required, and <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,6 +63,14 @@ public class GetAppNetworkRequest extends TeaModel {
     }
     public Long getEndTime() {
         return this.endTime;
+    }
+
+    public GetAppNetworkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetAppNetworkRequest setStartTime(Long startTime) {

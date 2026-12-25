@@ -23,7 +23,7 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
     public String database;
 
     /**
-     * <p>The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.</p>
+     * <p>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging.</p>
      * <blockquote>
      * <p>Specify a value for PageSize.</p>
      * </blockquote>
@@ -37,7 +37,7 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
     /**
      * <p>The ID of the anti-ransomware backup policy for the database.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -46,6 +46,9 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
      */
     @NameInMap("PolicyId")
     public Long policyId;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribeUniRecoverableListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeUniRecoverableListRequest self = new DescribeUniRecoverableListRequest();
@@ -82,6 +85,14 @@ public class DescribeUniRecoverableListRequest extends TeaModel {
     }
     public Long getPolicyId() {
         return this.policyId;
+    }
+
+    public DescribeUniRecoverableListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

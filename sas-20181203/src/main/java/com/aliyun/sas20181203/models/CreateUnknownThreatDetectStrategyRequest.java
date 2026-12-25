@@ -14,7 +14,7 @@ public class CreateUnknownThreatDetectStrategyRequest extends TeaModel {
     public String assetSelectionType;
 
     /**
-     * <p>The number of days to learn after the model is initially created.</p>
+     * <p>The number of days to continue learning after the model is initially created.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class CreateUnknownThreatDetectStrategyRequest extends TeaModel {
     public Integer durationDaysAfterStop;
 
     /**
-     * <p>The policy name.</p>
+     * <p>The Policy Name.</p>
      * 
      * <strong>example:</strong>
      * <p>strategy****</p>
@@ -41,6 +41,11 @@ public class CreateUnknownThreatDetectStrategyRequest extends TeaModel {
     public String name;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

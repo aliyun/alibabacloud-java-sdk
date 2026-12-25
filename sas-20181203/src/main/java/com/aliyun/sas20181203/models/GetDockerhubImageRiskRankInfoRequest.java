@@ -4,10 +4,13 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetDockerhubImageRiskRankInfoRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The image dimension types to be aggregated.</p>
+     * <p>The types of image dimensions for which to collect statistics.</p>
      * <blockquote>
-     * <p>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 with the error code -101.</p>
+     * <p>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.</p>
      * </blockquote>
      */
     @NameInMap("Types")
@@ -16,6 +19,14 @@ public class GetDockerhubImageRiskRankInfoRequest extends TeaModel {
     public static GetDockerhubImageRiskRankInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         GetDockerhubImageRiskRankInfoRequest self = new GetDockerhubImageRiskRankInfoRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetDockerhubImageRiskRankInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetDockerhubImageRiskRankInfoRequest setTypes(java.util.List<String> types) {

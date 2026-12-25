@@ -11,13 +11,13 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
     public java.util.List<ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList> containerWebDefenseRuleList;
 
     /**
-     * <p>The pagination information of the query result.</p>
+     * <p>The pagination information of the query results.</p>
      */
     @NameInMap("PageInfo")
     public ListSasContainerWebDefenseRuleResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The request ID. It is used to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>8C376***AE74FB4</p>
@@ -65,7 +65,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String backupPath;
 
         /**
-         * <p>The action to take. Valid values:</p>
+         * <p>The action to perform. Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: Block.</li>
          * <li><strong>audit</strong>: Alert.</li>
@@ -87,7 +87,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String defensePath;
 
         /**
-         * <p>The excluded file.</p>
+         * <p>The excluded files.</p>
          * 
          * <strong>example:</strong>
          * <p>php</p>
@@ -96,7 +96,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String excludeFile;
 
         /**
-         * <p>The excluded file path.</p>
+         * <p>The paths of the excluded files.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/tt</p>
@@ -105,7 +105,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String excludeFilePath;
 
         /**
-         * <p>The excluded file type.</p>
+         * <p>The types of the excluded files.</p>
          * 
          * <strong>example:</strong>
          * <p>jsp</p>
@@ -114,10 +114,10 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String excludeFileType;
 
         /**
-         * <p>The defense mode. Valid values:</p>
+         * <p>The Defense mode. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Basic pattern (whitelist).</li>
-         * <li><strong>1</strong>: Advanced pattern (blacklist).</li>
+         * <li><strong>0</strong>: Basic pattern (whitelist). </li>
+         * <li><strong>1</strong>: Complex pattern (blacklist).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public Integer guardType;
 
         /**
-         * <p>The included file.</p>
+         * <p>The included files.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/test</p>
@@ -136,7 +136,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String includeFile;
 
         /**
-         * <p>The type of the included file.</p>
+         * <p>The types of the included files.</p>
          * 
          * <strong>example:</strong>
          * <p>php</p>
@@ -275,7 +275,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public Long gmtModified;
 
         /**
-         * <p>The rule ID.</p>
+         * <p>The ID of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>420336648</p>
@@ -284,13 +284,13 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The list of rule defense paths.</p>
+         * <p>The list of defense paths for the rule.</p>
          */
         @NameInMap("PathConfDTOList")
         public java.util.List<ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleListPathConfDTOList> pathConfDTOList;
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>test2</p>
@@ -299,7 +299,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public String ruleName;
 
         /**
-         * <p>The rule status. Valid values:</p>
+         * <p>The status of the rule. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Enabled.</li>
          * <li><strong>0</strong>: Disabled.</li>
@@ -384,7 +384,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
 
     public static class ListSasContainerWebDefenseRuleResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries on the current page in a paged query.</p>
+         * <p>The number of entries returned on the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -393,7 +393,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -402,7 +402,7 @@ public class ListSasContainerWebDefenseRuleResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The maximum number of entries per page in a paged query.</p>
+         * <p>The maximum number of entries returned per page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

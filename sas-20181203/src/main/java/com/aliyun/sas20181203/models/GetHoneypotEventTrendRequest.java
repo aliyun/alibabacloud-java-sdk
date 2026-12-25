@@ -26,6 +26,9 @@ public class GetHoneypotEventTrendRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of risk levels.</p>
      */
@@ -70,6 +73,14 @@ public class GetHoneypotEventTrendRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetHoneypotEventTrendRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetHoneypotEventTrendRequest setRiskLevelList(java.util.List<String> riskLevelList) {

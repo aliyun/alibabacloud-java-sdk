@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDockerhubImageRequest extends TeaModel {
     /**
-     * <p>The image query condition. The format is <code>[namespace/]repoName[:version]</code>. The query conditions in <code>[]</code> are optional.</p>
+     * <p>The image query condition. Supports queries in the <code>[namespace/]repoName[:version]</code> format. The query conditions in <code>[]</code> are optional.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -13,6 +13,18 @@ public class ListDockerhubImageRequest extends TeaModel {
      */
     @NameInMap("Query")
     public String query;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListDockerhubImageRequest build(java.util.Map<String, ?> map) throws Exception {
         ListDockerhubImageRequest self = new ListDockerhubImageRequest();
@@ -25,6 +37,14 @@ public class ListDockerhubImageRequest extends TeaModel {
     }
     public String getQuery() {
         return this.query;
+    }
+
+    public ListDockerhubImageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -7,8 +7,9 @@ public class ListCriteriaStrategyRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
      * </blockquote>
+     * <p>You must specify at least one of the following parameters: ClusterId, StrategyName, Namespace, ImageName, and Label. If none of these parameters are specified, the service returns HTTP 400 with the error code -101 and the error message &quot;Param Not Null or Empty&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>c4af4fdf38a98496a9b63c2be5dae****</p>
@@ -19,7 +20,7 @@ public class ListCriteriaStrategyRequest extends TeaModel {
     /**
      * <p>The name of the image.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~GetOpaClusterImageList~~">GetOpaClusterImageList</a> operation to query the names of images.</p>
+     * <p>You can call the <a href="~~GetOpaClusterImageList~~">GetOpaClusterImageList</a> operation to query this value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,9 +30,9 @@ public class ListCriteriaStrategyRequest extends TeaModel {
     public String imageName;
 
     /**
-     * <p>The tag that is added to the container.</p>
+     * <p>The container label.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~GetOpaClusterLabelList~~">GetOpaClusterLabelList</a> operation to query the tags that are added to containers.</p>
+     * <p>You can call the <a href="~~GetOpaClusterLabelList~~">GetOpaClusterLabelList</a> operation to query this value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,7 +44,7 @@ public class ListCriteriaStrategyRequest extends TeaModel {
     /**
      * <p>The namespace of the cluster.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~GetOpaClusterNamespaceList~~">GetOpaClusterNamespaceList</a> operation to query the namespaces of clusters.</p>
+     * <p>You can call the <a href="~~GetOpaClusterNamespaceList~~">GetOpaClusterNamespaceList</a> operation to query this value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,7 +54,19 @@ public class ListCriteriaStrategyRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The name of the rule.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The name of the container proactive defense rule.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -96,6 +109,14 @@ public class ListCriteriaStrategyRequest extends TeaModel {
     }
     public String getNamespace() {
         return this.namespace;
+    }
+
+    public ListCriteriaStrategyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCriteriaStrategyRequest setStrategyName(String strategyName) {

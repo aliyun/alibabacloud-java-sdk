@@ -56,7 +56,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
 
     public static class GenerateK8sAccessInfoResponseBodyData extends TeaModel {
         /**
-         * <p>The Alibaba Cloud user ID.</p>
+         * <p>The AliUid of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>1766185894104***</p>
@@ -65,7 +65,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public Long aliUid;
 
         /**
-         * <p>The SLS Logstore for the audit log.</p>
+         * <p>The Simple Log Service Logstore for audit logs.</p>
          * 
          * <strong>example:</strong>
          * <p>audit-cf6baf6afa106eca665296fdf68b65bf</p>
@@ -74,7 +74,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public String auditLogStore;
 
         /**
-         * <p>The SLS project for the audit log.</p>
+         * <p>The Simple Log Service project for audit logs.</p>
          * 
          * <strong>example:</strong>
          * <p>k8s-log-custom-your-project-sd89ehaaa</p>
@@ -83,7 +83,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public String auditProject;
 
         /**
-         * <p>The ID of the region where the server is located.</p>
+         * <p>The region ID of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -110,10 +110,12 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public String clusterName;
 
         /**
-         * <p>The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:</p>
+         * <p>The CPU architecture, which can be ARM or x86 architecture. Examples:</p>
          * <ul>
-         * <li>arm64</li>
-         * <li>x86</li>
+         * <li><p>arm64</p>
+         * </li>
+         * <li><p>x86</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -163,7 +165,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public String groupPolicy;
 
         /**
-         * <p>The key used for server installation.</p>
+         * <p>The installation key for the server.</p>
          * 
          * <strong>example:</strong>
          * <p>BC66185***</p>
@@ -172,7 +174,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public String installKey;
 
         /**
-         * <p>The installation policy version. If omitted, historical records retain the v1 semantics.</p>
+         * <p>The version of the installation policy. If this parameter is omitted, historical records maintain the v1 semantics.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud-k8s-install-v2</p>
@@ -181,7 +183,7 @@ public class GenerateK8sAccessInfoResponseBody extends TeaModel {
         public String installPolicyVersion;
 
         /**
-         * <p>The independent multi-cloud installation record ID. This ID does not replace the ClusterId.</p>
+         * <p>The ID of the independent multi-cloud installation record. This ID does not replace the ClusterId.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

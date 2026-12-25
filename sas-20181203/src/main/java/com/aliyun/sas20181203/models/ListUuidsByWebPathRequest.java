@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUuidsByWebPathRequest extends TeaModel {
     /**
-     * <p>The page number of the current page to display in a paging query.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListUuidsByWebPathRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries to display on each page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,17 @@ public class ListUuidsByWebPathRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The type of the web path. Valid values:</p>
      * <ul>
-     * <li><strong>def</strong>: automatically identified by the system</li>
-     * <li><strong>customize</strong>: manually added.</li>
+     * <li><strong>def</strong>: Automatically identified by the system.</li>
+     * <li><strong>customize</strong>: Manually added.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,6 +72,14 @@ public class ListUuidsByWebPathRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListUuidsByWebPathRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListUuidsByWebPathRequest setType(String type) {

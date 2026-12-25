@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageBuildRiskByKeyRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the current page in a paging query. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,9 +23,9 @@ public class DescribeImageBuildRiskByKeyRequest extends TeaModel {
     public String imageUuid;
 
     /**
-     * <p>The language of the content in the request and response. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -36,9 +36,9 @@ public class DescribeImageBuildRiskByKeyRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+     * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -48,9 +48,21 @@ public class DescribeImageBuildRiskByKeyRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The key of the build risk rule.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeImageBuildRiskList~~">DescribeImageBuildRiskList</a> operation to obtain this parameter.</p>
+     * <p>You can obtain this parameter by calling the <a href="~~DescribeImageBuildRiskList~~">DescribeImageBuildRiskList</a> operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,11 +72,11 @@ public class DescribeImageBuildRiskByKeyRequest extends TeaModel {
     public String riskKey;
 
     /**
-     * <p>The status of the alert event to query. Valid values:</p>
+     * <p>The status of the alert events to query. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: unhandled.</li>
-     * <li><strong>1</strong>: ignored.</li>
-     * <li><strong>2</strong>: false positive.</li>
+     * <li><strong>0</strong>: Unhandled.</li>
+     * <li><strong>1</strong>: Ignored.</li>
+     * <li><strong>2</strong>: False positive.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -108,6 +120,14 @@ public class DescribeImageBuildRiskByKeyRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageBuildRiskByKeyRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageBuildRiskByKeyRequest setRiskKey(String riskKey) {

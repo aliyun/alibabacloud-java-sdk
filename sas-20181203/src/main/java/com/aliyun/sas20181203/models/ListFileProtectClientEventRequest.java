@@ -107,6 +107,9 @@ public class ListFileProtectClientEventRequest extends TeaModel {
     @NameInMap("ProcPath")
     public String procPath;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The name of the configured rule.</p>
      * 
@@ -242,6 +245,14 @@ public class ListFileProtectClientEventRequest extends TeaModel {
     }
     public String getProcPath() {
         return this.procPath;
+    }
+
+    public ListFileProtectClientEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListFileProtectClientEventRequest setRuleName(String ruleName) {

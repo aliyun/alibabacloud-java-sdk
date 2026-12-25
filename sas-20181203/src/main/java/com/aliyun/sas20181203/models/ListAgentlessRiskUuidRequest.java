@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentlessRiskUuidRequest extends TeaModel {
     /**
-     * <p>The page number of the current page for paging in a paged query.</p>
+     * <p>The page number of the current page for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -52,8 +52,8 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     /**
      * <p>The language of the report. Valid values:</p>
      * <ul>
-     * <li><code>zh</code>: Chinese.</li>
-     * <li><code>en</code>: English.</li>
+     * <li><code>zh</code>: Chinese</li>
+     * <li><code>en</code>: English</li>
      * </ul>
      * <p>If this parameter is not specified or is left empty, a Chinese report is returned by default.</p>
      * 
@@ -64,7 +64,7 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the instance.</p>
+     * <p>The instance name.</p>
      * 
      * <strong>example:</strong>
      * <p>oracle-win-001****</p>
@@ -73,13 +73,20 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     public String machineName;
 
     /**
-     * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
+     * <p>The maximum number of entries to return on each page for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>Specifies whether a risk exists. Valid values:</p>
@@ -185,6 +192,14 @@ public class ListAgentlessRiskUuidRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListAgentlessRiskUuidRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAgentlessRiskUuidRequest setRisk(Boolean risk) {

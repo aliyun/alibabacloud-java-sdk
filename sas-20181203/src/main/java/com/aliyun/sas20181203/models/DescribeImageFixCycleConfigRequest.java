@@ -5,6 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeImageFixCycleConfigRequest extends TeaModel {
     /**
+     * <p>The ID of the member accounts in the resource directory (folder) (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

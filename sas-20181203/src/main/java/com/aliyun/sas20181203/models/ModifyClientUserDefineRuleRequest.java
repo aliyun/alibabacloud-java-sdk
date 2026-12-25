@@ -28,7 +28,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     public String cmdline;
 
     /**
-     * <p>The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.</p>
+     * <p>The traffic direction for common IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.</p>
      * 
      * <strong>example:</strong>
      * <p>out</p>
@@ -66,7 +66,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The ID of the custom rule.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve the value of this parameter.</p>
+     * <p>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -88,7 +88,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The rule name.</p>
      * <blockquote>
-     * <p>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The name of the custom rule is too long.&quot;</p>
+     * <p>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) and the error message The user-defined rule name is too long.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p><strong>[Deprecated]</strong> The port number.</p>
+     * <p>The port number. <strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>22</p>
@@ -188,17 +188,29 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     public String registryKey;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Process hash.</li>
-     * <li><strong>2</strong>: Command line.</li>
-     * <li><strong>3</strong>: Process network.</li>
-     * <li><strong>4</strong>: File read and write.</li>
-     * <li><strong>5</strong>: Registry operation.</li>
-     * <li><strong>6</strong>: Dynamic-link library loading.</li>
-     * <li><strong>7</strong>: File renaming.</li>
+     * <li><strong>1</strong>: process hash</li>
+     * <li><strong>2</strong>: command line</li>
+     * <li><strong>3</strong>: process network</li>
+     * <li><strong>4</strong>: file read and write</li>
+     * <li><strong>5</strong>: registry operation</li>
+     * <li><strong>6</strong>: dynamic-link library loading</li>
+     * <li><strong>7</strong>: file renaming</li>
      * </ul>
-     * <p>This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.</p>
+     * <p>This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) and the error message Invalid Type value.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -354,6 +366,14 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     }
     public String getRegistryKey() {
         return this.registryKey;
+    }
+
+    public ModifyClientUserDefineRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyClientUserDefineRuleRequest setType(Integer type) {

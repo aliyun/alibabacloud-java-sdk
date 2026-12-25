@@ -33,6 +33,9 @@ public class ListClientUserDefineRulesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.</p>
      * 
@@ -75,6 +78,14 @@ public class ListClientUserDefineRulesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListClientUserDefineRulesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListClientUserDefineRulesRequest setRuleCategory(String ruleCategory) {

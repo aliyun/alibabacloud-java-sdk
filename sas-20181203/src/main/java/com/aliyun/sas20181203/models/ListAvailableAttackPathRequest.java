@@ -17,6 +17,9 @@ public class ListAvailableAttackPathRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListAvailableAttackPathRequest build(java.util.Map<String, ?> map) throws Exception {
         ListAvailableAttackPathRequest self = new ListAvailableAttackPathRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class ListAvailableAttackPathRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListAvailableAttackPathRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

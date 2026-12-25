@@ -20,7 +20,7 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1EE7B150-D67E-53FD-A52D-3E8E669A****</p>
@@ -110,11 +110,11 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         /**
          * <p>The execution result of the scan task. Valid values:</p>
          * <ul>
-         * <li><strong>SUCCESS</strong>: The scan task is executed successfully.</li>
+         * <li><strong>SUCCESS</strong>: The scan task is successful.</li>
          * <li><strong>TASK_NOT_SUPPORT_REGION</strong>: The image is in a region that does not support scanning.</li>
          * </ul>
          * <blockquote>
-         * <p>For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.</p>
+         * <p>For more information about the regions supported by image security scanning, see the &quot;Regions supported by image security scanning&quot; table after the response parameters table in this topic.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -126,10 +126,10 @@ public class CreateContainerScanTaskByAppNameResponseBody extends TeaModel {
         /**
          * <p>The status of the scan task. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: Initializing</li>
-         * <li><strong>PRE_ANALYZER</strong>: Pre-analyzing</li>
-         * <li><strong>SUCCESS</strong>: Succeeded</li>
-         * <li><strong>FAIL</strong>: Failed</li>
+         * <li><strong>INIT</strong>: Initializing.</li>
+         * <li><strong>PRE_ANALYZER</strong>: Pre-analyzing.</li>
+         * <li><strong>SUCCESS</strong>: Successful.</li>
+         * <li><strong>FAIL</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

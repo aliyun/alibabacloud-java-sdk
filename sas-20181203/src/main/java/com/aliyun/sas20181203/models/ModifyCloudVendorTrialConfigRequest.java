@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ModifyCloudVendorTrialConfigRequest extends TeaModel {
     /**
-     * <p>The ID of the audit log configuration to be modified.</p>
+     * <p>The ID of the ActionTrail configuration to be modified.</p>
      * <blockquote>
-     * <p>The ID can be queried via <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a>.</p>
+     * <p>You can query the ID by calling <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,10 +18,10 @@ public class ModifyCloudVendorTrialConfigRequest extends TeaModel {
     public Long authId;
 
     /**
-     * <p>Enter the multi-cloud configuration information:</p>
+     * <p>The multi-cloud configuration information. Specify the following parameters based on the vendor:</p>
      * <ul>
-     * <li>AWS: parameters sqsQueueName, sqsRegion</li>
-     * <li>Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic</li>
+     * <li>AWS: sqsQueueName and sqsRegion</li>
+     * <li>Tencent: kafkaUserName, kafkaBootstrapServers, and kafkaTopic</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,10 +31,10 @@ public class ModifyCloudVendorTrialConfigRequest extends TeaModel {
     public String authInfo;
 
     /**
-     * <p>Whether to delete this audit log configuration:</p>
+     * <p>Specifies whether to delete the ActionTrail configuration. Valid values:</p>
      * <ul>
-     * <li>true: Delete</li>
-     * <li>false: Do not delete</li>
+     * <li>true: Deletes the configuration.</li>
+     * <li>false: Does not delete the configuration.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,19 @@ public class ModifyCloudVendorTrialConfigRequest extends TeaModel {
     public Boolean deleteTrail;
 
     /**
-     * <p>Cloud asset vendor. Values:</p>
+     * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
      * <li><strong>Tencent</strong>: Tencent Cloud</li>
      * <li><strong>AWS</strong>: AWS</li>
@@ -84,6 +96,14 @@ public class ModifyCloudVendorTrialConfigRequest extends TeaModel {
     }
     public Boolean getDeleteTrail() {
         return this.deleteTrail;
+    }
+
+    public ModifyCloudVendorTrialConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyCloudVendorTrialConfigRequest setVendor(String vendor) {

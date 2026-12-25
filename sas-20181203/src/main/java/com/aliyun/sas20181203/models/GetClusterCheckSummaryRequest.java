@@ -14,6 +14,9 @@ public class GetClusterCheckSummaryRequest extends TeaModel {
     @NameInMap("ClusterId")
     public String clusterId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetClusterCheckSummaryRequest build(java.util.Map<String, ?> map) throws Exception {
         GetClusterCheckSummaryRequest self = new GetClusterCheckSummaryRequest();
         return TeaModel.build(map, self);
@@ -25,6 +28,14 @@ public class GetClusterCheckSummaryRequest extends TeaModel {
     }
     public String getClusterId() {
         return this.clusterId;
+    }
+
+    public GetClusterCheckSummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

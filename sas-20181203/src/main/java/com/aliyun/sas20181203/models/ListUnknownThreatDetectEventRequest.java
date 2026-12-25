@@ -84,6 +84,9 @@ public class ListUnknownThreatDetectEventRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The status of the event. Valid values:</p>
      * <ul>
@@ -174,6 +177,14 @@ public class ListUnknownThreatDetectEventRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ListUnknownThreatDetectEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListUnknownThreatDetectEventRequest setStatus(Integer status) {

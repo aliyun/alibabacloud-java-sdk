@@ -28,11 +28,11 @@ public class CreateHoneypotPresetRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:</p>
+     * <p>The custom parameters of the honeypot template, formatted as a JSON string. The string includes the following fields:</p>
      * <ul>
-     * <li><strong>portrait_option</strong>: social tracing</li>
-     * <li><strong>burp</strong>: Burp countermeasure</li>
-     * <li><strong>trojan_git</strong>: Git countermeasure</li>
+     * <li><strong>portrait_option</strong>: Social tracing</li>
+     * <li><strong>burp</strong>: Burp countermeasures</li>
+     * <li><strong>trojan_git</strong>: Git countermeasures</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -66,6 +66,11 @@ public class CreateHoneypotPresetRequest extends TeaModel {
     public String presetName;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

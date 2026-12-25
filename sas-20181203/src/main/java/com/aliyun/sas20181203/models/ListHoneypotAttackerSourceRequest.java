@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotAttackerSourceRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paging query.</p>
+     * <p>The page number of the current page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListHoneypotAttackerSourceRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end time. The value is a UNIX timestamp.</p>
+     * <p>The end time in timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1676945366221</p>
@@ -36,13 +36,25 @@ public class ListHoneypotAttackerSourceRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page in a paging query.</p>
+     * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The list of risk levels.</p>
@@ -60,7 +72,7 @@ public class ListHoneypotAttackerSourceRequest extends TeaModel {
     public String srcIp;
 
     /**
-     * <p>The start time. The value is a UNIX timestamp.</p>
+     * <p>The start time in timestamp format.</p>
      * 
      * <strong>example:</strong>
      * <p>1674007632124</p>
@@ -103,6 +115,14 @@ public class ListHoneypotAttackerSourceRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListHoneypotAttackerSourceRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListHoneypotAttackerSourceRequest setRiskLevelList(java.util.List<String> riskLevelList) {

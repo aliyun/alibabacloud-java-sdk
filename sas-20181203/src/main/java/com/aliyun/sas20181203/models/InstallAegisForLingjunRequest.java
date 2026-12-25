@@ -5,7 +5,14 @@ import com.aliyun.tea.*;
 
 public class InstallAegisForLingjunRequest extends TeaModel {
     /**
-     * <p>The list of unique UUIDs for Lingjun bare metal servers.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The list of UUIDs that uniquely identify the Lingjun bare metal instances.</p>
      */
     @NameInMap("Uuids")
     public java.util.List<String> uuids;
@@ -13,6 +20,14 @@ public class InstallAegisForLingjunRequest extends TeaModel {
     public static InstallAegisForLingjunRequest build(java.util.Map<String, ?> map) throws Exception {
         InstallAegisForLingjunRequest self = new InstallAegisForLingjunRequest();
         return TeaModel.build(map, self);
+    }
+
+    public InstallAegisForLingjunRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public InstallAegisForLingjunRequest setUuids(java.util.List<String> uuids) {

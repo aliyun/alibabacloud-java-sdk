@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOssBucketRequest extends TeaModel {
     /**
-     * <p>The bucket name.</p>
+     * <p>The name of the bucket.</p>
      * 
      * <strong>example:</strong>
      * <p>iboxpublic****</p>
@@ -14,10 +14,10 @@ public class ListOssBucketRequest extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,10 +27,17 @@ public class ListOssBucketRequest extends TeaModel {
     public String lang;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The business source. Valid values:</p>
      * <ul>
-     * <li><strong>OSS</strong>: OSS</li>
-     * <li><strong>NAS</strong>: NAS</li>
+     * <li><strong>OSS</strong>: OSS.</li>
+     * <li><strong>NAS</strong>: NAS.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,6 +65,14 @@ public class ListOssBucketRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public ListOssBucketRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListOssBucketRequest setSource(String source) {

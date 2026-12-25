@@ -4,8 +4,12 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class ListAegisForLingjunStatusShrinkRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>List of unique UUIDs for Lingjun bare metal.</p>
+     * <p>The list of UUIDs that uniquely identify Lingjun bare metal instances.</p>
+     * <p>This parameter is required. If this parameter is not provided, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuids&quot;.</p>
      */
     @NameInMap("Uuids")
     public String uuidsShrink;
@@ -13,6 +17,14 @@ public class ListAegisForLingjunStatusShrinkRequest extends TeaModel {
     public static ListAegisForLingjunStatusShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         ListAegisForLingjunStatusShrinkRequest self = new ListAegisForLingjunStatusShrinkRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListAegisForLingjunStatusShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAegisForLingjunStatusShrinkRequest setUuidsShrink(String uuidsShrink) {

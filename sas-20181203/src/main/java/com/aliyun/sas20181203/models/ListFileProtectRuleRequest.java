@@ -33,7 +33,7 @@ public class ListFileProtectRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries per page in a paging query.</p>
+     * <p>Specifies the maximum number of entries to return per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -54,12 +54,15 @@ public class ListFileProtectRuleRequest extends TeaModel {
     @NameInMap("Platform")
     public String platform;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The action of the rule on the client. Valid values:</p>
+     * <p>The action that the rule takes on the client. Valid values:</p>
      * <ul>
-     * <li><p>pass: allow</p>
+     * <li><p>pass: Allow.</p>
      * </li>
-     * <li><p>alert: alert</p>
+     * <li><p>alert: Alert.</p>
      * </li>
      * </ul>
      * 
@@ -113,6 +116,14 @@ public class ListFileProtectRuleRequest extends TeaModel {
     }
     public String getPlatform() {
         return this.platform;
+    }
+
+    public ListFileProtectRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListFileProtectRuleRequest setRuleAction(String ruleAction) {

@@ -17,6 +17,9 @@ public class DescribeSuspEventExportInfoRequest extends TeaModel {
     @NameInMap("ExportId")
     public Integer exportId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeSuspEventExportInfoRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeSuspEventExportInfoRequest self = new DescribeSuspEventExportInfoRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DescribeSuspEventExportInfoRequest extends TeaModel {
     }
     public Integer getExportId() {
         return this.exportId;
+    }
+
+    public DescribeSuspEventExportInfoRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

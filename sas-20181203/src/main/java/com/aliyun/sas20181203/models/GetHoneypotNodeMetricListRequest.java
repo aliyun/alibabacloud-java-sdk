@@ -18,9 +18,9 @@ public class GetHoneypotNodeMetricListRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The expression used to perform real-time calculations on the queried results.</p>
+     * <p>The expression used to perform real-time computation on the queried results.</p>
      * <blockquote>
-     * <p>Currently, only groupby (similar to the GROUP BY clause in databases) is supported.</p>
+     * <p>Currently, only groupby (similar to the GROUP BY statement in databases) is supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class GetHoneypotNodeMetricListRequest extends TeaModel {
     public String express;
 
     /**
-     * <p>The number of records to return on each page for paged queries.</p>
+     * <p>The number of records to return on each page for paging in a paged query.</p>
      * <blockquote>
      * <p>The maximum value of Length for a single request is 1440.</p>
      * </blockquote>
@@ -51,7 +51,7 @@ public class GetHoneypotNodeMetricListRequest extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The data namespace of the cloud service. Naming convention: acs_ServiceName.</p>
+     * <p>The data namespace of the cloud service. Naming format: acs_<service_name>.</p>
      * 
      * <strong>example:</strong>
      * <p>acs_ecs_dashboard</p>
@@ -61,6 +61,9 @@ public class GetHoneypotNodeMetricListRequest extends TeaModel {
 
     /**
      * <p>The ID of the management node.</p>
+     * <blockquote>
+     * <p>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to query the honeypot node list, and use the returned <strong>NodeId</strong> as the value of this parameter.</p>
+     * </blockquote>
      * <p>This parameter is required. If you do not specify this parameter, the API returns an IllegalParam error (HTTP 400).</p>
      * 
      * <strong>example:</strong>
@@ -77,6 +80,18 @@ public class GetHoneypotNodeMetricListRequest extends TeaModel {
      */
     @NameInMap("Period")
     public String period;
+
+    /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The start time. Supported formats:</p>
@@ -151,6 +166,14 @@ public class GetHoneypotNodeMetricListRequest extends TeaModel {
     }
     public String getPeriod() {
         return this.period;
+    }
+
+    public GetHoneypotNodeMetricListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetHoneypotNodeMetricListRequest setStartTime(String startTime) {

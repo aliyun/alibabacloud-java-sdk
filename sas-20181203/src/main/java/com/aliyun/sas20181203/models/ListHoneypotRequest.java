@@ -55,6 +55,9 @@ public class ListHoneypotRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListHoneypotRequest build(java.util.Map<String, ?> map) throws Exception {
         ListHoneypotRequest self = new ListHoneypotRequest();
         return TeaModel.build(map, self);
@@ -106,6 +109,14 @@ public class ListHoneypotRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListHoneypotRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -4,13 +4,17 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DeleteAutoTagRulesRequest extends TeaModel {
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The IDs of the rules. Separate multiple IDs with commas (,).</p>
+     * <p>The rule IDs. Separate multiple IDs with commas (,).</p>
      * <blockquote>
-     * <p>Call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

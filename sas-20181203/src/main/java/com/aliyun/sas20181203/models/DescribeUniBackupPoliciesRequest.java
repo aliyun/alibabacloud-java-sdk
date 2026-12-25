@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUniBackupPoliciesRequest extends TeaModel {
     /**
-     * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,9 +14,9 @@ public class DescribeUniBackupPoliciesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+     * <p>The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>Set PageSize to a non-empty value.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,13 +26,25 @@ public class DescribeUniBackupPoliciesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The name of the anti-ransomware backup policy for databases.</p>
+     * <p>The name of the database anti-ransomware backup policy.</p>
      * 
      * <strong>example:</strong>
      * <p>auto_oracle_Hpm</p>
      */
     @NameInMap("PolicyName")
     public String policyName;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribeUniBackupPoliciesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeUniBackupPoliciesRequest self = new DescribeUniBackupPoliciesRequest();
@@ -61,6 +73,14 @@ public class DescribeUniBackupPoliciesRequest extends TeaModel {
     }
     public String getPolicyName() {
         return this.policyName;
+    }
+
+    public DescribeUniBackupPoliciesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

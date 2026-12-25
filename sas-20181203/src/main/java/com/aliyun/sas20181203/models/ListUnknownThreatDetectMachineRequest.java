@@ -50,6 +50,9 @@ public class ListUnknownThreatDetectMachineRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The running status of the server. Valid values:</p>
      * <ul>
@@ -140,6 +143,14 @@ public class ListUnknownThreatDetectMachineRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ListUnknownThreatDetectMachineRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListUnknownThreatDetectMachineRequest setStatus(String status) {

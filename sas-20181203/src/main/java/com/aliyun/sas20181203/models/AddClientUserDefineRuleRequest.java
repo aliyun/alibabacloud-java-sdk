@@ -7,8 +7,8 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The action type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Whitelist</li>
-     * <li><strong>1</strong>: Blacklist</li>
+     * <li><strong>0</strong>: Add to whitelist</li>
+     * <li><strong>1</strong>: Add to blacklist</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public String cmdline;
 
     /**
-     * <p>The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.</p>
+     * <p>The traffic direction for standard IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.</p>
      * 
      * <strong>example:</strong>
      * <p>out</p>
@@ -83,7 +83,7 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The new file path after the file is renamed.</p>
+     * <p>The new file path for file renaming.</p>
      * 
      * <strong>example:</strong>
      * <p>/etc/pam****</p>
@@ -124,7 +124,7 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The port number. <strong>[Deprecated]</strong></p>
+     * <p><strong>[Deprecated]</strong> The port number.</p>
      * 
      * <strong>example:</strong>
      * <p>22</p>
@@ -170,6 +170,11 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public String registryKey;
 
     /**
+     * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -177,7 +182,7 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:</p>
+     * <p>Specifies whether machines are automatically added to the rule. Default value: add. Valid values:</p>
      * <ul>
      * <li><strong>add</strong>: Added by default.</li>
      * <li><strong>del</strong>: Not added by default.</li>
@@ -190,18 +195,18 @@ public class AddClientUserDefineRuleRequest extends TeaModel {
     public String targetDefault;
 
     /**
-     * <p>The type of the rule. Valid values:</p>
+     * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Process hash</li>
-     * <li><strong>2</strong>: Command line</li>
-     * <li><strong>3</strong>: Process network</li>
-     * <li><strong>4</strong>: File read and write</li>
-     * <li><strong>5</strong>: Registry operation</li>
-     * <li><strong>6</strong>: Dynamic-link library loading</li>
-     * <li><strong>7</strong>: File renaming</li>
-     * <li><strong>8</strong>: Network domain name</li>
-     * <li><strong>9</strong>: Network IP address</li>
-     * <li><strong>10</strong>: File path</li>
+     * <li><strong>1</strong>: Process hash.</li>
+     * <li><strong>2</strong>: Command line.</li>
+     * <li><strong>3</strong>: Process network.</li>
+     * <li><strong>4</strong>: File read and write.</li>
+     * <li><strong>5</strong>: Registry operation.</li>
+     * <li><strong>6</strong>: Dynamic-link library loading.</li>
+     * <li><strong>7</strong>: File renaming.</li>
+     * <li><strong>8</strong>: Network domain name.</li>
+     * <li><strong>9</strong>: Network IP address.</li>
+     * <li><strong>10</strong>: File path.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

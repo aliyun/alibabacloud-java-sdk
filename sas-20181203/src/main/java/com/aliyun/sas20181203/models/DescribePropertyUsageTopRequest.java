@@ -5,13 +5,20 @@ import com.aliyun.tea.*;
 
 public class DescribePropertyUsageTopRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The Asset Fingerprints type. Valid values:</p>
      * <ul>
      * <li><strong>port</strong>: port</li>
      * <li><strong>process</strong>: process</li>
      * <li><strong>software</strong>: software</li>
      * <li><strong>user</strong>: account</li>
-     * <li><strong>sca</strong>: middleware.</li>
+     * <li><strong>sca</strong>: middleware</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -24,6 +31,14 @@ public class DescribePropertyUsageTopRequest extends TeaModel {
     public static DescribePropertyUsageTopRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribePropertyUsageTopRequest self = new DescribePropertyUsageTopRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribePropertyUsageTopRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribePropertyUsageTopRequest setType(String type) {

@@ -13,6 +13,9 @@ public class DescribeImageCriteriaRequest extends TeaModel {
     @NameInMap("CriteriaScene")
     public String criteriaScene;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The fuzzy match value entered when querying images.</p>
      * <blockquote>
@@ -36,6 +39,14 @@ public class DescribeImageCriteriaRequest extends TeaModel {
     }
     public String getCriteriaScene() {
         return this.criteriaScene;
+    }
+
+    public DescribeImageCriteriaRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageCriteriaRequest setValue(String value) {

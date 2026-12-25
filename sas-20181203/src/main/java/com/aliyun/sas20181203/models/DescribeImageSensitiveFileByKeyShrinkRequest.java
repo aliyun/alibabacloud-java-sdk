@@ -49,6 +49,9 @@ public class DescribeImageSensitiveFileByKeyShrinkRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The scan scope. Valid values:</p>
      * <ul>
@@ -217,6 +220,14 @@ public class DescribeImageSensitiveFileByKeyShrinkRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageSensitiveFileByKeyShrinkRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeImageSensitiveFileByKeyShrinkRequest setScanRangeShrink(String scanRangeShrink) {

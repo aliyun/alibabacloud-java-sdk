@@ -17,6 +17,10 @@ public class DeleteGroupRequest extends TeaModel {
     @NameInMap("GroupId")
     public Long groupId;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

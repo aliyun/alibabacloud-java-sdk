@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetInterceptionTargetDetailRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the network object.</p>
      * <blockquote>
@@ -20,6 +23,14 @@ public class GetInterceptionTargetDetailRequest extends TeaModel {
     public static GetInterceptionTargetDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         GetInterceptionTargetDetailRequest self = new GetInterceptionTargetDetailRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetInterceptionTargetDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetInterceptionTargetDetailRequest setTargetId(Long targetId) {

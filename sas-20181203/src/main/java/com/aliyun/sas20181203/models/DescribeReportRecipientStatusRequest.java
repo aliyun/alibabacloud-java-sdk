@@ -28,6 +28,13 @@ public class DescribeReportRecipientStatusRequest extends TeaModel {
     public String recipients;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The IP address of the access source.</p>
      * 
      * <strong>example:</strong>
@@ -55,6 +62,14 @@ public class DescribeReportRecipientStatusRequest extends TeaModel {
     }
     public String getRecipients() {
         return this.recipients;
+    }
+
+    public DescribeReportRecipientStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeReportRecipientStatusRequest setSourceIp(String sourceIp) {

@@ -9,7 +9,7 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
-     * <p>This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.</p>
+     * <p>The value of this parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster. Then, call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,9 +52,9 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     /**
      * <p>The interception mode. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Block mode.</li>
-     * <li><strong>2</strong>: Alert mode.</li>
-     * <li><strong>3</strong>: Allow mode.</li>
+     * <li><strong>1</strong>: block mode</li>
+     * <li><strong>2</strong>: alert mode</li>
+     * <li><strong>3</strong>: allow mode</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -75,6 +75,11 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     public Long orderIndex;
 
     /**
+     * <p>The ID of the Resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -92,10 +97,10 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>Specifies whether to enable the rule. Valid values:</p>
+     * <p>Specifies whether the rule is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Disabled.</li>
-     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>0</strong>: disabled</li>
+     * <li><strong>1</strong>: enabled</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -106,9 +111,9 @@ public class CreateInterceptionRuleShrinkRequest extends TeaModel {
     public Integer ruleSwitch;
 
     /**
-     * <p>The type of the rule. Valid values:</p>
+     * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li>customize: custom rule.</li>
+     * <li>customize: custom rule</li>
      * </ul>
      * 
      * <strong>example:</strong>

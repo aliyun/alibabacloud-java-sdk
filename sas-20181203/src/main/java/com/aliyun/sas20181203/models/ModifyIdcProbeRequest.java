@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyIdcProbeRequest extends TeaModel {
     /**
-     * <p>The name of the data center.</p>
+     * <p>The name of the IDC data center.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,7 +14,7 @@ public class ModifyIdcProbeRequest extends TeaModel {
     public String idcName;
 
     /**
-     * <p>The region ID of the data center.</p>
+     * <p>The region.</p>
      * 
      * <strong>example:</strong>
      * <p>Hangzhou</p>
@@ -32,7 +32,7 @@ public class ModifyIdcProbeRequest extends TeaModel {
     public Integer intervalPeriod;
 
     /**
-     * <p>The settings of the CIDR block.</p>
+     * <p>The CIDR block settings.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.XX.XX/24</p>
@@ -52,10 +52,8 @@ public class ModifyIdcProbeRequest extends TeaModel {
     /**
      * <p>The unit of the scan interval. Valid values:</p>
      * <ul>
-     * <li><p><strong>day</strong></p>
-     * </li>
-     * <li><p><strong>hour</strong></p>
-     * </li>
+     * <li><strong>day</strong>: days.</li>
+     * <li><strong>hour</strong>: hours.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -65,12 +63,17 @@ public class ModifyIdcProbeRequest extends TeaModel {
     public String periodUnit;
 
     /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The usage status. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: enabled.</p>
-     * </li>
-     * <li><p><strong>1</strong>: disabled.</p>
-     * </li>
+     * <li><strong>0</strong>: enabled.</li>
+     * <li><strong>1</strong>: disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,9 +83,9 @@ public class ModifyIdcProbeRequest extends TeaModel {
     public Integer status;
 
     /**
-     * <p>The UUID of the server. Separate multiple UUIDs with commas (,).</p>
+     * <p>The UUIDs of the servers. Separate multiple UUIDs with commas.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</p>
+     * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -152,6 +155,14 @@ public class ModifyIdcProbeRequest extends TeaModel {
     }
     public String getPeriodUnit() {
         return this.periodUnit;
+    }
+
+    public ModifyIdcProbeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyIdcProbeRequest setStatus(Integer status) {

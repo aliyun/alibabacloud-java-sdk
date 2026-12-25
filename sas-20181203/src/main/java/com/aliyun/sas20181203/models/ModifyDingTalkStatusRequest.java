@@ -17,6 +17,9 @@ public class ModifyDingTalkStatusRequest extends TeaModel {
     @NameInMap("Ids")
     public String ids;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The notification status of a DingTalk chatbot. Valid values:</p>
      * <ul>
@@ -42,6 +45,14 @@ public class ModifyDingTalkStatusRequest extends TeaModel {
     }
     public String getIds() {
         return this.ids;
+    }
+
+    public ModifyDingTalkStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyDingTalkStatusRequest setStatus(Integer status) {

@@ -4,8 +4,11 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeInstanceVulStatisticsRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The vulnerability types for serverless assets. Valid values:</p>
+     * <p>The vulnerability types of serverless assets. Valid values:</p>
      * <ul>
      * <li><p><strong>sca</strong>: middleware vulnerabilities</p>
      * </li>
@@ -13,7 +16,7 @@ public class DescribeInstanceVulStatisticsRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>Serverless assets currently support only application vulnerability scanning.</p>
+     * <p>Serverless assets support only application vulnerability scanning.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -23,7 +26,7 @@ public class DescribeInstanceVulStatisticsRequest extends TeaModel {
     public String types;
 
     /**
-     * <p>The UUID of the asset instance to query.</p>
+     * <p>The UUID of the asset instance that you want to query.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -38,6 +41,14 @@ public class DescribeInstanceVulStatisticsRequest extends TeaModel {
     public static DescribeInstanceVulStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeInstanceVulStatisticsRequest self = new DescribeInstanceVulStatisticsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeInstanceVulStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeInstanceVulStatisticsRequest setTypes(String types) {

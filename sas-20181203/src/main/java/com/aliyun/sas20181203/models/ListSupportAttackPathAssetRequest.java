@@ -41,6 +41,9 @@ public class ListSupportAttackPathAssetRequest extends TeaModel {
     @NameInMap("PathType")
     public String pathType;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The support type. Valid values:</p>
      * <ul>
@@ -83,6 +86,14 @@ public class ListSupportAttackPathAssetRequest extends TeaModel {
     }
     public String getPathType() {
         return this.pathType;
+    }
+
+    public ListSupportAttackPathAssetRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListSupportAttackPathAssetRequest setSupportType(String supportType) {

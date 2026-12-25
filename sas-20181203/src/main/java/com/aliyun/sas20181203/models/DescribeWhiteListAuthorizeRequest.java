@@ -17,6 +17,9 @@ public class DescribeWhiteListAuthorizeRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains this value.</p>
      * 
@@ -37,6 +40,14 @@ public class DescribeWhiteListAuthorizeRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeWhiteListAuthorizeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWhiteListAuthorizeRequest setSourceIp(String sourceIp) {

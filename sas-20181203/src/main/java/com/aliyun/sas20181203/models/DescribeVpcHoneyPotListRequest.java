@@ -38,6 +38,9 @@ public class DescribeVpcHoneyPotListRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the VPC where the honeypot instance resides.</p>
      * <blockquote>
@@ -101,6 +104,14 @@ public class DescribeVpcHoneyPotListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeVpcHoneyPotListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeVpcHoneyPotListRequest setVpcId(String vpcId) {

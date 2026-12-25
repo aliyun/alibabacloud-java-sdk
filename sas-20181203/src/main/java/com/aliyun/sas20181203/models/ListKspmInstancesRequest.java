@@ -71,6 +71,9 @@ public class ListKspmInstancesRequest extends TeaModel {
     @NameInMap("RegionId")
     public String regionId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListKspmInstancesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListKspmInstancesRequest self = new ListKspmInstancesRequest();
         return TeaModel.build(map, self);
@@ -122,6 +125,14 @@ public class ListKspmInstancesRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public ListKspmInstancesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public static class ListKspmInstancesRequestCloudAssetTypes extends TeaModel {

@@ -16,8 +16,8 @@ public class HandleMaliciousFilesRequest extends TeaModel {
     /**
      * <p>The type of the operation. Valid values:</p>
      * <ul>
-     * <li>addWhitelist: Adds the security alerts to the whitelist.</li>
-     * <li>offWhitelist: Removes the security alerts from the whitelist.</li>
+     * <li>addWhitelist: Adds the alerts to the whitelist.</li>
+     * <li>offWhitelist: Removes the alerts from the whitelist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -25,6 +25,9 @@ public class HandleMaliciousFilesRequest extends TeaModel {
      */
     @NameInMap("Operation")
     public String operation;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static HandleMaliciousFilesRequest build(java.util.Map<String, ?> map) throws Exception {
         HandleMaliciousFilesRequest self = new HandleMaliciousFilesRequest();
@@ -45,6 +48,14 @@ public class HandleMaliciousFilesRequest extends TeaModel {
     }
     public String getOperation() {
         return this.operation;
+    }
+
+    public HandleMaliciousFilesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

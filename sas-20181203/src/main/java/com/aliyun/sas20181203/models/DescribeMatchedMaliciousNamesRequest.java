@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeMatchedMaliciousNamesRequest extends TeaModel {
     /**
-     * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
@@ -18,11 +18,11 @@ public class DescribeMatchedMaliciousNamesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The risk levels of the malicious samples in images to query. You can specify multiple values. Separate multiple values with commas (,). Valid values:</p>
+     * <p>The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:</p>
      * <ul>
-     * <li><strong>serious</strong>: urgent</li>
-     * <li><strong>suspicious</strong>: suspicious</li>
-     * <li><strong>remind</strong>: reminder.</li>
+     * <li><strong>serious</strong>: Urgent.</li>
+     * <li><strong>suspicious</strong>: Suspicious.</li>
+     * <li><strong>remind</strong>: Reminder.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,6 +30,18 @@ public class DescribeMatchedMaliciousNamesRequest extends TeaModel {
      */
     @NameInMap("Levels")
     public String levels;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribeMatchedMaliciousNamesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeMatchedMaliciousNamesRequest self = new DescribeMatchedMaliciousNamesRequest();
@@ -50,6 +62,14 @@ public class DescribeMatchedMaliciousNamesRequest extends TeaModel {
     }
     public String getLevels() {
         return this.levels;
+    }
+
+    public DescribeMatchedMaliciousNamesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

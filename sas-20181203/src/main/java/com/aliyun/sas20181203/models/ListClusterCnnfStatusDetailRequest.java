@@ -10,6 +10,18 @@ public class ListClusterCnnfStatusDetailRequest extends TeaModel {
     @NameInMap("ClusterIds")
     public java.util.List<String> clusterIds;
 
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListClusterCnnfStatusDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         ListClusterCnnfStatusDetailRequest self = new ListClusterCnnfStatusDetailRequest();
         return TeaModel.build(map, self);
@@ -21,6 +33,14 @@ public class ListClusterCnnfStatusDetailRequest extends TeaModel {
     }
     public java.util.List<String> getClusterIds() {
         return this.clusterIds;
+    }
+
+    public ListClusterCnnfStatusDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

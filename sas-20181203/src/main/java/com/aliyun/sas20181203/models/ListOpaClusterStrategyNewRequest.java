@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOpaClusterStrategyNewRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query.</p>
+     * <p>The page number during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +26,7 @@ public class ListOpaClusterStrategyNewRequest extends TeaModel {
     public java.util.List<String> label;
 
     /**
-     * <p>The number of entries per page in a paged query.</p>
+     * <p>The number of entries to display on the current page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -35,7 +35,19 @@ public class ListOpaClusterStrategyNewRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The policy name.</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The Policy Name.</p>
      */
     @NameInMap("StrategyName")
     public java.util.List<String> strategyName;
@@ -75,6 +87,14 @@ public class ListOpaClusterStrategyNewRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListOpaClusterStrategyNewRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListOpaClusterStrategyNewRequest setStrategyName(java.util.List<String> strategyName) {

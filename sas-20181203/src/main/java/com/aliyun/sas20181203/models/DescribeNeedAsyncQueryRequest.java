@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeNeedAsyncQueryRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The type of the query. Valid values:</p>
      * <ul>
@@ -20,6 +23,14 @@ public class DescribeNeedAsyncQueryRequest extends TeaModel {
     public static DescribeNeedAsyncQueryRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeNeedAsyncQueryRequest self = new DescribeNeedAsyncQueryRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeNeedAsyncQueryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeNeedAsyncQueryRequest setType(String type) {

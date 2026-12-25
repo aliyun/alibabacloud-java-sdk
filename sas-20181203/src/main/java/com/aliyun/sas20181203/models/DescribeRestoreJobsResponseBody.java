@@ -11,7 +11,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
     public DescribeRestoreJobsResponseBodyPageInfo pageInfo;
 
     /**
-     * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0ED92280-4363-57D3-A4D3-4D3FBC99B29F</p>
@@ -20,7 +20,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The details about the restoration tasks.</p>
+     * <p>The details of the restoration tasks.</p>
      */
     @NameInMap("RestoreJobs")
     public java.util.List<DescribeRestoreJobsResponseBodyRestoreJobs> restoreJobs;
@@ -65,7 +65,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -74,7 +74,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of entries returned per page. Default value: <strong>10</strong>.</p>
+         * <p>The number of restoration tasks displayed on each page. Default value: <strong>10</strong>, which indicates that 10 restoration tasks are displayed per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -132,7 +132,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
 
     public static class DescribeRestoreJobsResponseBodyRestoreJobs extends TeaModel {
         /**
-         * <p>The size of backup data. Unit: bytes.</p>
+         * <p>The size of the backup file. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -141,7 +141,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long actualBytes;
 
         /**
-         * <p>The total size of data that is restored. Unit: bytes.</p>
+         * <p>The total amount of data that is successfully restored. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -150,7 +150,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long bytesDone;
 
         /**
-         * <p>The total size of data that you want to restore. Unit: bytes.</p>
+         * <p>The total amount of data to be restored. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -159,7 +159,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long bytesTotal;
 
         /**
-         * <p>The ID of the anti-ransomware agent that is used to perform the restoration task.</p>
+         * <p>The ID of the client for the restoration task.</p>
          * 
          * <strong>example:</strong>
          * <p>c-000frxwusjauhp9ajpu6</p>
@@ -168,7 +168,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String clientId;
 
         /**
-         * <p>The timestamp when the restoration task is complete. Unit: milliseconds.</p>
+         * <p>The timestamp when the restoration task was completed. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1583289054000</p>
@@ -177,7 +177,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long completeTime;
 
         /**
-         * <p>The timestamp when the restoration task is created. Unit: milliseconds.</p>
+         * <p>The timestamp when the restoration task was created. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1583289052000</p>
@@ -195,7 +195,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long duration;
 
         /**
-         * <p>The number of the restoration tasks on which errors occur.</p>
+         * <p>The number of restoration tasks that reported errors.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -204,7 +204,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long errorCount;
 
         /**
-         * <p>The name of the CSV file. The CSV file contains the files that fail to be restored.</p>
+         * <p>The name of the CSV file that contains the list of files that failed to be restored.</p>
          * 
          * <strong>example:</strong>
          * <p>s-000f4wxm8f7gur6g2otm.csv</p>
@@ -213,7 +213,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String errorFile;
 
         /**
-         * <p>The URL to download the CSV file. The CSV file contains the files that fail to be restored.</p>
+         * <p>The URL used to download the CSV file that contains the failed restoration tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/home/user&quot;]</p>
@@ -222,7 +222,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String errorFileUrl;
 
         /**
-         * <p>The error code that is returned for the restoration task.</p>
+         * <p>The error code of the restoration task.</p>
          * 
          * <strong>example:</strong>
          * <p>NONE</p>
@@ -231,7 +231,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String errorType;
 
         /**
-         * <p>The timestamp when the in-progress restoration task is expected to be complete. Unit: seconds.</p>
+         * <p>The estimated completion timestamp of the ongoing restoration task. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1583299054</p>
@@ -240,7 +240,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long eta;
 
         /**
-         * <p>The directory excluded from the anti-ransomware policy. The value is the directory that you specify to skip protection when you create the anti-ransomware policy.</p>
+         * <p>The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/home/user&quot;]</p>
@@ -249,7 +249,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String excludes;
 
         /**
-         * <p>The return value of the restoration task.</p>
+         * <p>The exit code of the restoration task.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -258,7 +258,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String exitCode;
 
         /**
-         * <p>The time when the restoration task is created.</p>
+         * <p>The time when the restoration task was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-04-25T19:11Z</p>
@@ -267,7 +267,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the restoration task is updated.</p>
+         * <p>The time when the restoration task was updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-04-25T19:11Z</p>
@@ -276,7 +276,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The directory in which the restored file is stored. The value is the directory that you specify for protection when you create the anti-ransomware policy</p>
+         * <p>The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/root/disk-uuid-test&quot;,&quot;/root/install.sh&quot;]</p>
@@ -285,7 +285,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String includes;
 
         /**
-         * <p>The ID of the server whose data you want to restore.</p>
+         * <p>The instance ID of the server whose data needs to be restored.</p>
          * 
          * <strong>example:</strong>
          * <p>i-bp12xnvdax6307gw****</p>
@@ -294,7 +294,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The name of the server whose data you want to restore.</p>
+         * <p>The name of the server whose data needs to be restored.</p>
          * 
          * <strong>example:</strong>
          * <p>win2012-01</p>
@@ -303,7 +303,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String instanceName;
 
         /**
-         * <p>The public IP address of the server whose data you want to restore.</p>
+         * <p>The public IP address of the server whose data is restored.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.XX.XX</p>
@@ -312,7 +312,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String internetIp;
 
         /**
-         * <p>The internal IP address of the server whose data you want to restore.</p>
+         * <p>The internal IP address of the server whose data needs to be restored.</p>
          * 
          * <strong>example:</strong>
          * <p>2.1.XX.XX</p>
@@ -321,7 +321,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String intranetIp;
 
         /**
-         * <p>The number of files that are restored.</p>
+         * <p>The number of files that are successfully restored.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -330,7 +330,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long itemsDone;
 
         /**
-         * <p>The total number of files that need to be restored.</p>
+         * <p>The total number of files to be restored.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -348,7 +348,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The progress of the restoration task in percentage.</p>
+         * <p>The progress percentage of the restoration task.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -357,7 +357,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Integer percentage;
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0ED92280-4363-57D3-A4D3-4D3FBC99B29F</p>
@@ -384,10 +384,12 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String restoreName;
 
         /**
-         * <p>The type of the file that is restored. Valid values:</p>
+         * <p>The type of the files to be restored. Valid values:</p>
          * <ul>
-         * <li><strong>ECS_FILE</strong>: files on Elastic Compute Service (ECS) instances</li>
-         * <li><strong>FILE</strong>: files on servers in data centers</li>
+         * <li><p><strong>ECS_FILE</strong>: files from Elastic Compute Service (ECS) servers.</p>
+         * </li>
+         * <li><p><strong>FILE</strong>: files from on-premises servers.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -397,7 +399,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String restoreType;
 
         /**
-         * <p>The hash value of the snapshot that stores backup data when the data is backed up.</p>
+         * <p>The hash value of the snapshot that stores the backup data when the server data is backed up.</p>
          * 
          * <strong>example:</strong>
          * <p>a3992de83f529b844135fe795d949181735a7d20e0ac8539485c61b7983e618f</p>
@@ -406,7 +408,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String snapshotHash;
 
         /**
-         * <p>The hash value ID of the snapshot that stores backup data when the data is backed up.</p>
+         * <p>The ID of the snapshot hash value that stores the backup data when the server data is backed up.</p>
          * 
          * <strong>example:</strong>
          * <p>s-000gmcypy5dy54e39yny</p>
@@ -415,7 +417,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String snapshotId;
 
         /**
-         * <p>The version of the backup data.</p>
+         * <p>The restoration version of the server data, which is the backup version.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-03-03 18:00</p>
@@ -433,7 +435,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The ID of the anti-ransomware agent that is used to back up data.</p>
+         * <p>The ID of the anti-ransomware client that generates the backup data.</p>
          * 
          * <strong>example:</strong>
          * <p>c-000gmcypy5dyf9ey3uv7</p>
@@ -442,7 +444,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String sourceClientId;
 
         /**
-         * <p>The speed at which data is restored. Unit: byte/s.</p>
+         * <p>The data restoration speed. Unit: bytes/s.</p>
          * 
          * <strong>example:</strong>
          * <p>25766558</p>
@@ -451,18 +453,28 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long speed;
 
         /**
-         * <p>The status of the restoration task. Valid values:</p>
+         * <p>The status of the data backup. Valid values:</p>
          * <ul>
-         * <li><strong>RUNNING</strong>: The task is running.</li>
-         * <li><strong>COMPLETE</strong>: The task is complete.</li>
-         * <li><strong>FAILED</strong>: The task fails.</li>
-         * <li><strong>CANCELING</strong>: The task is being canceled.</li>
-         * <li><strong>CANCELED</strong>: The task is canceled.</li>
-         * <li><strong>PARTIAL_COMPLETE</strong>: The task is partially successful.</li>
-         * <li><strong>CREATED</strong>: The task was created but is not run.</li>
-         * <li><strong>EXPIRED</strong>: The task is not updated.</li>
-         * <li><strong>QUEUED</strong>: The task is waiting to be run.</li>
-         * <li><strong>CLIENT_DELETED</strong>: The task fails because the anti-ransomware agent is uninstalled.</li>
+         * <li><p><strong>RUNNING</strong>: The restoration task is running.</p>
+         * </li>
+         * <li><p><strong>COMPLETE</strong>: The restoration task is completed.</p>
+         * </li>
+         * <li><p><strong>FAILED</strong>: The restoration task failed.</p>
+         * </li>
+         * <li><p><strong>CANCELING</strong>: The restoration task is being canceled.</p>
+         * </li>
+         * <li><p><strong>CANCELED</strong>: The restoration task is canceled.</p>
+         * </li>
+         * <li><p><strong>PARTIAL_COMPLETE</strong>: The restoration task is partially completed.</p>
+         * </li>
+         * <li><p><strong>CREATED</strong>: The restoration task is created but has not started.</p>
+         * </li>
+         * <li><p><strong>EXPIRED</strong>: The restoration task is not updated.</p>
+         * </li>
+         * <li><p><strong>QUEUED</strong>: The restoration task is queued.</p>
+         * </li>
+         * <li><p><strong>CLIENT_DELETED</strong>: The anti-ransomware client is deleted, and the task failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -472,7 +484,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The folder to which the backup data is restored. After you create the restoration task, the backup data is restored to the specified folder.</p>
+         * <p>The destination folder where the backup data is stored. After the restoration task is created, the backup data is restored to this folder.</p>
          * 
          * <strong>example:</strong>
          * <p>/home</p>
@@ -481,7 +493,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String target;
 
         /**
-         * <p>The timestamp when the restoration task was last updated. Unit: milliseconds.</p>
+         * <p>The timestamp when the backup task was last updated. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1583289054000</p>
@@ -490,7 +502,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public Long updatedTime;
 
         /**
-         * <p>The UUID of the server whose data you want to restore.</p>
+         * <p>The UUID of the server whose backup data needs to be restored.</p>
          * 
          * <strong>example:</strong>
          * <p>6E3DABB6-3F6A-40DB-9492-2C8B59C****</p>
@@ -499,7 +511,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String uuid;
 
         /**
-         * <p>The ID of the backup vault in which the backup data is stored.</p>
+         * <p>The ID of the vault where the backup data is stored.</p>
          * 
          * <strong>example:</strong>
          * <p>v-000b0v0jqzmse2yz06zw</p>
@@ -508,7 +520,7 @@ public class DescribeRestoreJobsResponseBody extends TeaModel {
         public String vaultId;
 
         /**
-         * <p>The ID of the region where the backup vault resides.</p>
+         * <p>The region ID of the backup vault.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

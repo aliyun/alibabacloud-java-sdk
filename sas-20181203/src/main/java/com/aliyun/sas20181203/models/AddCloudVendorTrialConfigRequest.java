@@ -5,6 +5,10 @@ import com.aliyun.tea.*;
 
 public class AddCloudVendorTrialConfigRequest extends TeaModel {
     /**
+     * <p>The unique ID of the AccessKey.</p>
+     * <blockquote>
+     * <h2>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain the AuthId.</h2>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +18,11 @@ public class AddCloudVendorTrialConfigRequest extends TeaModel {
     public Long authId;
 
     /**
+     * <p>The multi-cloud configuration information:</p>
+     * <ul>
+     * <li><em>AWS</em>: Specify the sqsQueueName and sqsRegion parameters.</li>
+     * <li><em>Tencent Cloud</em>: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +32,11 @@ public class AddCloudVendorTrialConfigRequest extends TeaModel {
     public String authInfo;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -30,6 +44,18 @@ public class AddCloudVendorTrialConfigRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
+     * <p>The cloud asset vendor. Valid values:</p>
+     * <ul>
+     * <li><strong>Tencent</strong>: Tencent Cloud</li>
+     * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD</li>
+     * <li><strong>Azure</strong>: Azure</li>
+     * <li><strong>AWS</strong>: AWS</li>
+     * <li><strong>VOLCENGINE</strong>: Volcengine</li>
+     * <li><strong>google</strong>: Google Cloud</li>
+     * <li><strong>CHAITIN</strong>: Chaitin Tech</li>
+     * <li><strong>FORTINET</strong>: Fortinet</li>
+     * <li><strong>THREATBOOK</strong>: ThreatBook</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

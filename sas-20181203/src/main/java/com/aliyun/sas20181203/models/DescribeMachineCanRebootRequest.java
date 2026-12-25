@@ -5,11 +5,24 @@ import com.aliyun.tea.*;
 
 public class DescribeMachineCanRebootRequest extends TeaModel {
     /**
-     * <p>The type of vulnerability that requires a restart to fix. Valid values:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The type of vulnerability that requires a restart to take effect. Valid values:</p>
      * <ul>
-     * <li>cve: Linux software vulnerability</li>
-     * <li>sys: Windows system vulnerability.</li>
+     * <li>cve: Linux system vulnerability</li>
+     * <li>sys: Windows system vulnerability</li>
      * </ul>
+     * <p>This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is type&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>sys</p>
@@ -18,7 +31,8 @@ public class DescribeMachineCanRebootRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The UUID of the server to restart.</p>
+     * <p>The UUID of the machine to be restarted.</p>
+     * <p>This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuid&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>5b268326-273e-44fc-a0e3-9482435c****</p>
@@ -29,6 +43,14 @@ public class DescribeMachineCanRebootRequest extends TeaModel {
     public static DescribeMachineCanRebootRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeMachineCanRebootRequest self = new DescribeMachineCanRebootRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeMachineCanRebootRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeMachineCanRebootRequest setType(String type) {

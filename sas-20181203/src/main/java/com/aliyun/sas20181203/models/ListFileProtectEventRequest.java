@@ -11,7 +11,7 @@ public class ListFileProtectEventRequest extends TeaModel {
     public java.util.List<Integer> alertLevels;
 
     /**
-     * <p>The number of the page to return in a paged query.</p>
+     * <p>The page number of the current page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class ListFileProtectEventRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The timestamp of the end time.</p>
+     * <p>The end timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1683257937775</p>
@@ -67,11 +67,11 @@ public class ListFileProtectEventRequest extends TeaModel {
     /**
      * <p>The type of operation performed on the file. Valid values:</p>
      * <ul>
-     * <li><strong>DELETE</strong>: Delete the file.</li>
-     * <li><strong>WRITE</strong>: Write to the file.</li>
-     * <li><strong>READ</strong>: Read the file.</li>
-     * <li><strong>RENAME</strong>: Rename the file.</li>
-     * <li><strong>CHOWN</strong>: Change the file owner and associated group.</li>
+     * <li><strong>DELETE</strong>: Deletes a file.</li>
+     * <li><strong>WRITE</strong>: Writes to a file.</li>
+     * <li><strong>READ</strong>: Reads a file.</li>
+     * <li><strong>RENAME</strong>: Renames a file.</li>
+     * <li><strong>CHOWN</strong>: Changes the owner and group of a file.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -89,6 +89,9 @@ public class ListFileProtectEventRequest extends TeaModel {
     @NameInMap("PageSize")
     public String pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The rule name.</p>
      * 
@@ -99,7 +102,7 @@ public class ListFileProtectEventRequest extends TeaModel {
     public String ruleName;
 
     /**
-     * <p>The timestamp of the start time.</p>
+     * <p>The start timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1656038740435</p>
@@ -209,6 +212,14 @@ public class ListFileProtectEventRequest extends TeaModel {
     }
     public String getPageSize() {
         return this.pageSize;
+    }
+
+    public ListFileProtectEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListFileProtectEventRequest setRuleName(String ruleName) {

@@ -5,11 +5,14 @@ import com.aliyun.tea.*;
 
 public class GetFileDetectResultRequest extends TeaModel {
     /**
-     * <p>The list of file identifiers. A maximum of 200 elements can be specified.</p>
+     * <p>The list of file identifiers. You can specify up to 200 elements.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("HashKeyList")
     public java.util.List<String> hashKeyList;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address of the request.</p>
@@ -21,9 +24,9 @@ public class GetFileDetectResultRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The type of file to detect. Valid values:</p>
+     * <p>The type of file to be detected. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: malicious file detection</li>
+     * <li><strong>0</strong>: Malicious file detection.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -44,6 +47,14 @@ public class GetFileDetectResultRequest extends TeaModel {
     }
     public java.util.List<String> getHashKeyList() {
         return this.hashKeyList;
+    }
+
+    public GetFileDetectResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetFileDetectResultRequest setSourceIp(String sourceIp) {

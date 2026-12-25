@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateOpaClusterPluginRequest extends TeaModel {
     /**
-     * <p>The IDs of the container clusters.</p>
+     * <p>The list of container cluster IDs.</p>
      * <blockquote>
      * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
      * </blockquote>
@@ -15,6 +15,11 @@ public class CreateOpaClusterPluginRequest extends TeaModel {
     public java.util.List<String> clusterIds;
 
     /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyBackupPolicyStatusRequest extends TeaModel {
     /**
-     * <p>The ID of the anti-ransomware policy that you want to enable or shutdown.</p>
+     * <p>The ID of the protection policy to start or shutdown.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifyBackupPolicyStatusRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The version of the policy that you want to enable or disable. Set the value to <strong>2.0.0</strong>.</p>
+     * <p>The version of the policy to enable or disable. Set the value to <strong>2.0.0</strong>, which indicates that the version of the policy to enable or disable is 2.0.0.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0.0</p>
@@ -25,13 +25,20 @@ public class ModifyBackupPolicyStatusRequest extends TeaModel {
     public String policyVersion;
 
     /**
-     * <p>Specifies whether to enable or disable the anti-ransomware policy. Valid values:</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>Specifies whether to enable or disable the protection policy. Valid values:</p>
      * <ul>
-     * <li><strong>enabled</strong>: Enables the anti-ransomware policy. After the policy is enabled, anti-ransomware can protect your server data by backing up data on specified servers based on your anti-ransomware policy.</li>
-     * <li><strong>disabled</strong>: Disables the anti-ransomware policy. After the policy is disabled, running backup tasks are stopped.</li>
+     * <li><strong>enabled</strong>: enables the protection policy. After the policy is enabled, the anti-ransomware feature protects your server data by backing up data on specified servers based on the protection policy.</li>
+     * <li><strong>disabled</strong>: disables the protection policy. After the policy is disabled, running backup nodes are stopped.</li>
      * </ul>
      * <blockquote>
-     * <p>Backup tasks consume network bandwidth. Enable the policy during off-peak hours to execute data backup tasks.</p>
+     * <p>Backup nodes consume network bandwidth when you execute them. We recommend that you enable the policy and execute data backup nodes during off-peak hours.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -61,6 +68,14 @@ public class ModifyBackupPolicyStatusRequest extends TeaModel {
     }
     public String getPolicyVersion() {
         return this.policyVersion;
+    }
+
+    public ModifyBackupPolicyStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyBackupPolicyStatusRequest setStatus(String status) {

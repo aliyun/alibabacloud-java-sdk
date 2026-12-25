@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeStrategyExecDetailRequest extends TeaModel {
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,10 +14,7 @@ public class DescribeStrategyExecDetailRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 10. If you leave this parameter empty, 10 entries are returned on each page.</p>
-     * <blockquote>
-     * <p> We recommend that you do not leave this parameter empty.</p>
-     * </blockquote>
+     * <p>Specifies the number of baseline check results to return on each page when you configure the Settings for a paged query. Default value: <strong>10</strong>, which indicates that 10 baseline check results are returned on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -25,8 +22,11 @@ public class DescribeStrategyExecDetailRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -37,7 +37,7 @@ public class DescribeStrategyExecDetailRequest extends TeaModel {
     /**
      * <p>The ID of the baseline check policy.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query the IDs of baseline check policies.</p>
+     * <p>Call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -66,6 +66,14 @@ public class DescribeStrategyExecDetailRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeStrategyExecDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeStrategyExecDetailRequest setSourceIp(String sourceIp) {

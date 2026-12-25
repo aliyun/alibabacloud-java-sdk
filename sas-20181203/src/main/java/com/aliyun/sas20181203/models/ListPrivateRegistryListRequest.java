@@ -23,6 +23,9 @@ public class ListPrivateRegistryListRequest extends TeaModel {
     @NameInMap("RegistryType")
     public String registryType;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListPrivateRegistryListRequest build(java.util.Map<String, ?> map) throws Exception {
         ListPrivateRegistryListRequest self = new ListPrivateRegistryListRequest();
         return TeaModel.build(map, self);
@@ -34,6 +37,14 @@ public class ListPrivateRegistryListRequest extends TeaModel {
     }
     public String getRegistryType() {
         return this.registryType;
+    }
+
+    public ListPrivateRegistryListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

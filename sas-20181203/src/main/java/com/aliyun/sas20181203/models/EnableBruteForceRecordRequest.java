@@ -48,6 +48,9 @@ public class EnableBruteForceRecordRequest extends TeaModel {
     @NameInMap("Port")
     public String port;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
@@ -96,6 +99,14 @@ public class EnableBruteForceRecordRequest extends TeaModel {
     }
     public String getPort() {
         return this.port;
+    }
+
+    public EnableBruteForceRecordRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public EnableBruteForceRecordRequest setResourceOwnerId(Long resourceOwnerId) {

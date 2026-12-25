@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHoneypotNodeRequest extends TeaModel {
     /**
-     * <p>The page number for the paging query.</p>
+     * <p>The page number for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListHoneypotNodeRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The ID of the node.</p>
+     * <p>The node ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7d110ca6-05ee-4149-8042-13ad1a41fd****</p>
@@ -32,13 +32,22 @@ public class ListHoneypotNodeRequest extends TeaModel {
     public String nodeName;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query.</p>
+     * <p>The maximum number of entries per page for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account). You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListHoneypotNodeRequest build(java.util.Map<String, ?> map) throws Exception {
         ListHoneypotNodeRequest self = new ListHoneypotNodeRequest();
@@ -75,6 +84,14 @@ public class ListHoneypotNodeRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListHoneypotNodeRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

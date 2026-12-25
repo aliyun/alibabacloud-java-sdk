@@ -5,9 +5,16 @@ import com.aliyun.tea.*;
 
 public class DescribeScanTaskProgressRequest extends TeaModel {
     /**
-     * <p>The ID of the virus scan task that you want to query.</p>
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The ID of the virus scan task to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~StartVirusScanTask~~">StartVirusScanTask</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~StartVirusScanTask~~">StartVirusScanTask</a> operation to retrieve this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -20,6 +27,14 @@ public class DescribeScanTaskProgressRequest extends TeaModel {
     public static DescribeScanTaskProgressRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeScanTaskProgressRequest self = new DescribeScanTaskProgressRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeScanTaskProgressRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeScanTaskProgressRequest setTaskId(Long taskId) {

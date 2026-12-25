@@ -7,7 +7,7 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     /**
      * <p>The event ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListAttackPathEvent~~">ListAttackPathEvent</a> operation to query the event ID.
+     * <p>You can call <a href="~~ListAttackPathEvent~~">ListAttackPathEvent</a> to query the event ID.
      * Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message &quot;The parameter EventId should not be null&quot;.</p>
      * </blockquote>
      * 
@@ -20,8 +20,8 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     /**
      * <p>The data source. Default value: <strong>default</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>caasm</strong>: Attack surface</li>
-     * <li><strong>default</strong>: Attack path</li>
+     * <li><strong>caasm</strong>: Attack surface.</li>
+     * <li><strong>default</strong>: Attack path.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,10 +31,10 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     public String eventSource;
 
     /**
-     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,6 +42,9 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
      */
     @NameInMap("Lang")
     public String lang;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetAttackPathEventDetailRequest build(java.util.Map<String, ?> map) throws Exception {
         GetAttackPathEventDetailRequest self = new GetAttackPathEventDetailRequest();
@@ -70,6 +73,14 @@ public class GetAttackPathEventDetailRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetAttackPathEventDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

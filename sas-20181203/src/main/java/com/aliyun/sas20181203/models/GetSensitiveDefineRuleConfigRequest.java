@@ -17,6 +17,9 @@ public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source of the sensitive file check items. Valid values:</p>
      * <ul>
@@ -42,6 +45,14 @@ public class GetSensitiveDefineRuleConfigRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetSensitiveDefineRuleConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetSensitiveDefineRuleConfigRequest setSource(String source) {

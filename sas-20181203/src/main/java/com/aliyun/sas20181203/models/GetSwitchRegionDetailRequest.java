@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetSwitchRegionDetailRequest extends TeaModel {
     /**
-     * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -17,11 +17,14 @@ public class GetSwitchRegionDetailRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The service switchover type. Valid values:</p>
      * <ul>
-     * <li><strong>sg_switch</strong>: The server connection is migrated from China to Singapore.</li>
-     * <li><strong>sls_meta_version_switch_stage_1</strong>: The log analysis delivery field upgrade switchover.</li>
+     * <li><strong>sg_switch</strong>: Migrates server connections from China to Singapore.</li>
+     * <li><strong>sls_meta_version_switch_stage_1</strong>: Upgrades and switches the delivery fields for log analysis.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,6 +44,14 @@ public class GetSwitchRegionDetailRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetSwitchRegionDetailRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetSwitchRegionDetailRequest setType(String type) {

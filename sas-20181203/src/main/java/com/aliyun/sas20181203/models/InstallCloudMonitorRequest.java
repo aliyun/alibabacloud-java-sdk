@@ -44,6 +44,9 @@ public class InstallCloudMonitorRequest extends TeaModel {
     @NameInMap("InstanceIdList")
     public java.util.List<String> instanceIdList;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).</p>
      */
@@ -85,6 +88,14 @@ public class InstallCloudMonitorRequest extends TeaModel {
     }
     public java.util.List<String> getInstanceIdList() {
         return this.instanceIdList;
+    }
+
+    public InstallCloudMonitorRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public InstallCloudMonitorRequest setUuidList(java.util.List<String> uuidList) {

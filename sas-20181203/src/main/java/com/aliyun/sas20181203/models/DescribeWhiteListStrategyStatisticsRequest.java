@@ -38,6 +38,9 @@ public class DescribeWhiteListStrategyStatisticsRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
      * 
@@ -86,6 +89,14 @@ public class DescribeWhiteListStrategyStatisticsRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeWhiteListStrategyStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWhiteListStrategyStatisticsRequest setSourceIp(String sourceIp) {

@@ -56,7 +56,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventMarkMissListResponseBodyList extends TeaModel {
         /**
-         * <p>The ID of the user.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>176618589410****</p>
@@ -83,7 +83,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
         public String eventNameOriginal;
 
         /**
-         * <p>The alerting event type (child class).</p>
+         * <p>The alert event type (subtype).</p>
          * 
          * <strong>example:</strong>
          * <p>Unusual Logon</p>
@@ -92,7 +92,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
         public String eventType;
 
         /**
-         * <p>The alerting event type (parent type).</p>
+         * <p>The alert event type (parent type).</p>
          * 
          * <strong>example:</strong>
          * <p>login_common_location</p>
@@ -175,8 +175,8 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
         /**
          * <p>The operator. Valid values:</p>
          * <ul>
-         * <li><strong>contains</strong>: includes</li>
-         * <li><strong>notContains</strong>: does not include</li>
+         * <li><strong>contains</strong>: contains</li>
+         * <li><strong>notContains</strong>: does not contain</li>
          * <li><strong>strEqual</strong>: equals</li>
          * <li><strong>strNotEqual</strong>: does not equal</li>
          * <li><strong>regex</strong>: regular expression</li>
@@ -326,7 +326,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
 
     public static class DescribeSecurityEventMarkMissListResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of whitelist rules on the current page.</p>
+         * <p>The number of whitelist rules returned on the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -335,7 +335,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page during paging.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -344,7 +344,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of whitelist rules to return on each page during paging. Default value: <strong>20</strong>, which indicates that 20 whitelist rules are returned on each page.</p>
+         * <p>The number of whitelist rules to return on each page in a paging query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -353,7 +353,7 @@ public class DescribeSecurityEventMarkMissListResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of whitelist rules returned.</p>
+         * <p>The total number of returned whitelist rules.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

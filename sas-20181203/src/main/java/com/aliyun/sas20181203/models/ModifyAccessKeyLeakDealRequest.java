@@ -31,6 +31,9 @@ public class ModifyAccessKeyLeakDealRequest extends TeaModel {
     @NameInMap("Remark")
     public String remark;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The method used to process AccessKey leak information. Valid values:</p>
      * <ul>
@@ -73,6 +76,14 @@ public class ModifyAccessKeyLeakDealRequest extends TeaModel {
     }
     public String getRemark() {
         return this.remark;
+    }
+
+    public ModifyAccessKeyLeakDealRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ModifyAccessKeyLeakDealRequest setType(String type) {

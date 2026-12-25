@@ -14,6 +14,9 @@ public class ListUserVpcRequest extends TeaModel {
     @NameInMap("K8sRegionId")
     public String k8sRegionId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListUserVpcRequest build(java.util.Map<String, ?> map) throws Exception {
         ListUserVpcRequest self = new ListUserVpcRequest();
         return TeaModel.build(map, self);
@@ -25,6 +28,14 @@ public class ListUserVpcRequest extends TeaModel {
     }
     public String getK8sRegionId() {
         return this.k8sRegionId;
+    }
+
+    public ListUserVpcRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

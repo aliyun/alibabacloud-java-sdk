@@ -143,7 +143,7 @@ public class DescribeImageBaselineStrategyResponseBody extends TeaModel {
         public Long strategyId;
 
         /**
-         * <p>The policy name.</p>
+         * <p>The Policy Name.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -163,9 +163,9 @@ public class DescribeImageBaselineStrategyResponseBody extends TeaModel {
         /**
          * <p>The type of the baseline check policy. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong>: Default policy</li>
-         * <li><strong>full</strong>: Full baseline item policy</li>
-         * <li><strong>normal</strong>: Standard baseline item policy</li>
+         * <li><strong>default</strong>: default policy</li>
+         * <li><strong>full</strong>: full baseline item policy</li>
+         * <li><strong>normal</strong>: standard baseline item policy</li>
          * </ul>
          * 
          * <strong>example:</strong>

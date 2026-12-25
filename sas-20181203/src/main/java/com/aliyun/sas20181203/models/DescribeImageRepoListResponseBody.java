@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeImageRepoListResponseBody extends TeaModel {
     /**
-     * <p>The number of added image repositories.</p>
+     * <p>The number of onboarded image repositories.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -187,7 +187,7 @@ public class DescribeImageRepoListResponseBody extends TeaModel {
 
     public static class DescribeImageRepoListResponseBodyPageInfo extends TeaModel {
         /**
-         * <p>The number of entries returned on the current page in a paging query.</p>
+         * <p>The number of entries returned on the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -196,7 +196,7 @@ public class DescribeImageRepoListResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -205,7 +205,7 @@ public class DescribeImageRepoListResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>The number of statistics entries returned on each page in a paging query.</p>
+         * <p>The number of statistics information entries returned on each page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

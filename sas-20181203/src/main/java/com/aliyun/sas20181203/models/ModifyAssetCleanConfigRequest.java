@@ -10,6 +10,18 @@ public class ModifyAssetCleanConfigRequest extends TeaModel {
     @NameInMap("AssetCleanConfigs")
     public java.util.List<ModifyAssetCleanConfigRequestAssetCleanConfigs> assetCleanConfigs;
 
+    /**
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ModifyAssetCleanConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         ModifyAssetCleanConfigRequest self = new ModifyAssetCleanConfigRequest();
         return TeaModel.build(map, self);
@@ -23,9 +35,17 @@ public class ModifyAssetCleanConfigRequest extends TeaModel {
         return this.assetCleanConfigs;
     }
 
+    public ModifyAssetCleanConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static class ModifyAssetCleanConfigRequestAssetCleanConfigs extends TeaModel {
         /**
-         * <p>The number of offline days after which non-Alibaba Cloud hosts are automatically cleaned up. Valid values: integers from 1 to 30.</p>
+         * <p>The number of offline days after which servers outside Alibaba Cloud are automatically cleaned up. Valid values: integers from 1 to 30.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -34,10 +54,10 @@ public class ModifyAssetCleanConfigRequest extends TeaModel {
         public Integer cleanDays;
 
         /**
-         * <p>Specifies whether to enable automatic cleanup of offline non-Alibaba Cloud hosts. Valid values:</p>
+         * <p>Specifies whether to enable automatic cleanup of offline servers outside Alibaba Cloud. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Disabled.</li>
-         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: no</li>
+         * <li><strong>1</strong>: yes</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -47,10 +67,8 @@ public class ModifyAssetCleanConfigRequest extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The type of host to clean up. Valid values:</p>
-         * <ul>
-         * <li><strong>1</strong>: non-Alibaba Cloud host.</li>
-         * </ul>
+         * <p>The type of server to clean up. Valid values:</p>
+         * <p>· <strong>1</strong>: servers outside Alibaba Cloud</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

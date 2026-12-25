@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePropertyProcItemRequest extends TeaModel {
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The current page number for a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribePropertyProcItemRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether to forcefully refresh the data that you want to query.</p>
+     * <p>Specifies whether to forcibly refresh the data to be queried.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class DescribePropertyProcItemRequest extends TeaModel {
     public Boolean forceFlush;
 
     /**
-     * <p>The name of the process.</p>
+     * <p>The process name.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -32,13 +32,16 @@ public class DescribePropertyProcItemRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The maximum number of entries to return per page for a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribePropertyProcItemRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribePropertyProcItemRequest self = new DescribePropertyProcItemRequest();
@@ -75,6 +78,14 @@ public class DescribePropertyProcItemRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribePropertyProcItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

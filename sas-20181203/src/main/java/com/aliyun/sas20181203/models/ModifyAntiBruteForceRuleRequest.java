@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyAntiBruteForceRuleRequest extends TeaModel {
     /**
-     * <p>Specifies whether the defense rule against brute-force attacks is set as the default policy in Settings. Valid values:</p>
+     * <p>Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The rule is set as the default policy.</p>
+     * <li><p><strong>true</strong>: Sets the rule as the default policy.</p>
      * </li>
-     * <li><p><strong>false</strong>: The rule is not set as the default policy.</p>
+     * <li><p><strong>false</strong>: Does not set the rule as the default policy.</p>
      * </li>
      * </ul>
      * 
@@ -20,16 +20,16 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
     public Boolean defaultRule;
 
     /**
-     * <p>The threshold for the number of logon failures. Valid values:</p>
+     * <p>The threshold for the number of account logon failures. Valid values:</p>
      * <ul>
-     * <li><strong>2</strong>: 2 times</li>
-     * <li><strong>3</strong>: 3 times</li>
-     * <li><strong>4</strong>: 4 times</li>
-     * <li><strong>5</strong>: 5 times</li>
-     * <li><strong>10</strong>: 10 times</li>
-     * <li><strong>50</strong>: 50 times</li>
-     * <li><strong>80</strong>: 80 times</li>
-     * <li><strong>100</strong>: 100 times.</li>
+     * <li><strong>2</strong>: 2</li>
+     * <li><strong>3</strong>: 3</li>
+     * <li><strong>4</strong>: 4</li>
+     * <li><strong>5</strong>: 5</li>
+     * <li><strong>10</strong>: 10</li>
+     * <li><strong>50</strong>: 50</li>
+     * <li><strong>80</strong>: 80</li>
+     * <li><strong>100</strong>: 100</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
     public Integer failCount;
 
     /**
-     * <p>The duration for which logon is prohibited, in minutes. Valid values:</p>
+     * <p>The duration for which account logon is prohibited, in minutes. Valid values:</p>
      * <ul>
      * <li><strong>5</strong>: 5 minutes</li>
      * <li><strong>15</strong>: 15 minutes</li>
@@ -50,7 +50,7 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
      * <li><strong>720</strong>: 12 hours</li>
      * <li><strong>1440</strong>: 24 hours</li>
      * <li><strong>10080</strong>: 7 days</li>
-     * <li><strong>52560000</strong>: permanent (100 years).</li>
+     * <li><strong>52560000</strong>: Permanent (100 years)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,16 +79,19 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The protocol types that the defense rule against brute-force attacks supports for interception.</p>
+     * <p>The protocol types supported for interception by the defense rule against brute-force attacks.</p>
      */
     @NameInMap("ProtocolType")
     public ModifyAntiBruteForceRuleRequestProtocolType protocolType;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
     /**
-     * <p>The IP address of the access source.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.XX.XX</p>
@@ -97,13 +100,13 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The threshold for the period of time during which logon failures are counted, in minutes. Valid values:</p>
+     * <p>The time threshold for account logon failures, in minutes. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: 1 minute</li>
      * <li><strong>2</strong>: 2 minutes</li>
      * <li><strong>5</strong>: 5 minutes</li>
      * <li><strong>10</strong>: 10 minutes</li>
-     * <li><strong>15</strong>: 15 minutes.</li>
+     * <li><strong>15</strong>: 15 minutes</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -114,9 +117,6 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
 
     /**
      * <p>The list of servers to which the defense rule against brute-force attacks applies.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>uuid-13213-dasda</p>
      */
     @NameInMap("UuidList")
     public java.util.List<String> uuidList;
@@ -174,6 +174,14 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
         return this.protocolType;
     }
 
+    public ModifyAntiBruteForceRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public ModifyAntiBruteForceRuleRequest setResourceOwnerId(Long resourceOwnerId) {
         this.resourceOwnerId = resourceOwnerId;
         return this;
@@ -208,10 +216,10 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
 
     public static class ModifyAntiBruteForceRuleRequestProtocolType extends TeaModel {
         /**
-         * <p>Specifies whether to enable RDP interception. This is enabled by default. Valid values:</p>
+         * <p>Specifies whether to modify the Remote Desktop Protocol (RDP) interception method. Default value: on. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: enabled</li>
-         * <li><strong>off</strong>: disabled.</li>
+         * <li><strong>on</strong>: Enable</li>
+         * <li><strong>off</strong>: Disable</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -221,10 +229,10 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
         public String rdp;
 
         /**
-         * <p>Specifies whether to enable SqlServer interception. This is disabled by default. Valid values:</p>
+         * <p>Specifies whether to modify the SQL Server interception method. Default value: off. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: enabled</li>
-         * <li><strong>off</strong>: disabled.</li>
+         * <li><strong>on</strong>: Enable</li>
+         * <li><strong>off</strong>: Disable</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,10 +242,10 @@ public class ModifyAntiBruteForceRuleRequest extends TeaModel {
         public String sqlServer;
 
         /**
-         * <p>Specifies whether to enable SSH interception. This is enabled by default. Valid values:</p>
+         * <p>Specifies whether to modify the SSH interception method. Default value: on. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: enabled</li>
-         * <li><strong>off</strong>: disabled.</li>
+         * <li><strong>on</strong>: Enable</li>
+         * <li><strong>off</strong>: Disable</li>
          * </ul>
          * 
          * <strong>example:</strong>

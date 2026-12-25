@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class ListInterceptionRulePageRequest extends TeaModel {
     /**
      * <p>The ID of the container cluster to query.</p>
-     * <p>This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. Call DescribeClusterInfoList with Type set to interceptionSwitch, or call ListClusterInterceptionConfig to query available clusters.</p>
+     * <p>This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. You can call the DescribeClusterInfoList operation with Type set to interceptionSwitch, or call the ListClusterInterceptionConfig operation to query available clusters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +16,7 @@ public class ListInterceptionRulePageRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The query condition.</p>
+     * <p>The search criteria.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>
@@ -43,7 +43,7 @@ public class ListInterceptionRulePageRequest extends TeaModel {
     public String criteriaType;
 
     /**
-     * <p>The page number of the current page when using paging.</p>
+     * <p>The number of the current page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class ListInterceptionRulePageRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The number of entries per page when using paging.</p>
+     * <p>The number of entries to return on each page for paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,6 +61,9 @@ public class ListInterceptionRulePageRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListInterceptionRulePageRequest build(java.util.Map<String, ?> map) throws Exception {
         ListInterceptionRulePageRequest self = new ListInterceptionRulePageRequest();
@@ -105,6 +108,14 @@ public class ListInterceptionRulePageRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListInterceptionRulePageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

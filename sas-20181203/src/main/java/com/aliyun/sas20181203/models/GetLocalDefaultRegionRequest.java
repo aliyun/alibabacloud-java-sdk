@@ -4,6 +4,9 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class GetLocalDefaultRegionRequest extends TeaModel {
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The cloud asset vendor. Valid values:</p>
      * <ul>
@@ -23,6 +26,14 @@ public class GetLocalDefaultRegionRequest extends TeaModel {
     public static GetLocalDefaultRegionRequest build(java.util.Map<String, ?> map) throws Exception {
         GetLocalDefaultRegionRequest self = new GetLocalDefaultRegionRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetLocalDefaultRegionRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetLocalDefaultRegionRequest setVendor(String vendor) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCompressFileDetectResultRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paging query. Default value: 1.</p>
+     * <p>The page number of the current page returned for a paging query. Default value: 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ListCompressFileDetectResultRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The unique identifier of the file. This parameter is required in practice. If this parameter is not specified, the API returns ServerError (500). The value must be the MD5 or SHA-256 hash of the file.</p>
+     * <p>The unique identifier of the file. This parameter is actually required. If it is not provided, the API returns a ServerError (500) error. The value must be the MD5 or SHA-256 hash of the file.</p>
      * 
      * <strong>example:</strong>
      * <p>0a212417e65c26ff133cfff28f6c****</p>
@@ -24,7 +24,7 @@ public class ListCompressFileDetectResultRequest extends TeaModel {
     public String hashKey;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20.</p>
+     * <p>The maximum number of entries returned per page for a paging query. Default value: 20.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,6 +32,9 @@ public class ListCompressFileDetectResultRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     /**
      * <p>The source IP address of the request.</p>
@@ -69,6 +72,14 @@ public class ListCompressFileDetectResultRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListCompressFileDetectResultRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCompressFileDetectResultRequest setSourceIp(String sourceIp) {

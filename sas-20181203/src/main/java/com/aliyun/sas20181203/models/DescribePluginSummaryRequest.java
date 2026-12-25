@@ -41,6 +41,9 @@ public class DescribePluginSummaryRequest extends TeaModel {
     @NameInMap("PluginName")
     public String pluginName;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribePluginSummaryRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribePluginSummaryRequest self = new DescribePluginSummaryRequest();
         return TeaModel.build(map, self);
@@ -60,6 +63,14 @@ public class DescribePluginSummaryRequest extends TeaModel {
     }
     public String getPluginName() {
         return this.pluginName;
+    }
+
+    public DescribePluginSummaryRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListImageRiskRequest extends TeaModel {
     /**
-     * <p>The application name.</p>
+     * <p>The name of the application.</p>
      * 
      * <strong>example:</strong>
      * <p>e****</p>
@@ -14,10 +14,7 @@ public class ListImageRiskRequest extends TeaModel {
     public String appName;
 
     /**
-     * <p>The ID of the container cluster to query.</p>
-     * <blockquote>
-     * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The ID of the container cluster to query. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>c80f79959fd724a888e1187779b13****</p>
@@ -35,7 +32,7 @@ public class ListImageRiskRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The image name.</p>
+     * <p>The name of the image.</p>
      * 
      * <strong>example:</strong>
      * <p>container-<em><strong>:</strong></em>*</p>
@@ -44,7 +41,7 @@ public class ListImageRiskRequest extends TeaModel {
     public String imageName;
 
     /**
-     * <p>The image namespace.</p>
+     * <p>The namespace of the image.</p>
      * 
      * <strong>example:</strong>
      * <p>kube-sy****</p>
@@ -53,13 +50,20 @@ public class ListImageRiskRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The maximum number of entries per page in a paging query. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListImageRiskRequest build(java.util.Map<String, ?> map) throws Exception {
         ListImageRiskRequest self = new ListImageRiskRequest();
@@ -112,6 +116,14 @@ public class ListImageRiskRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListImageRiskRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

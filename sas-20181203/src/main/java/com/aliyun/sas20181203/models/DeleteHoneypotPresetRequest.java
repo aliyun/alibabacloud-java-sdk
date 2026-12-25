@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteHoneypotPresetRequest extends TeaModel {
     /**
-     * <p>The unique ID of the honeypot template.</p>
+     * <p>The unique ID of the honeypot preset.</p>
      * <blockquote>
      * <p>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</p>
      * </blockquote>
@@ -31,6 +31,11 @@ public class DeleteHoneypotPresetRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */

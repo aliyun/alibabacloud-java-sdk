@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetAssetSelectionConfigRequest extends TeaModel {
     /**
-     * <p>The business type of the asset selection. Valid values:</p>
+     * <p>The business type for asset selection. Valid values:</p>
      * <ul>
-     * <li><strong>VIRUS_SCAN_CYCLE_CONFIG</strong>: trojan scan configuration</li>
-     * <li><strong>VIRUS_SCAN_ONCE_TASK</strong>: trojan scan one-time scan</li>
-     * <li><strong>AGENTLESS_MALICIOUS_WHITE_LIST_[ID]</strong>: agentless detection alert whitelisting rule</li>
-     * <li><strong>AGENTLESS_VUL_WHITE_LIST_[ID]</strong>: agentless detection vulnerability whitelisting rule</li>
-     * <li><strong>FILE_PROTECT_RULE_SWITCH_TYPE_[ID]</strong>: core file protection.</li>
+     * <li><strong>VIRUS_SCAN_CYCLE_CONFIG</strong>: Virus scan configuration.</li>
+     * <li><strong>VIRUS_SCAN_ONCE_TASK</strong>: One-time virus scan task.</li>
+     * <li><strong>AGENTLESS_MALICIOUS_WHITE_LIST_[ID]</strong>: Alert whitelist rule for agentless detection.</li>
+     * <li><strong>AGENTLESS_VUL_WHITE_LIST_[ID]</strong>: Vulnerability whitelist rule for agentless detection.</li>
+     * <li><strong>FILE_PROTECT_RULE_SWITCH_TYPE_[ID]</strong>: Core file protection.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,6 +20,18 @@ public class GetAssetSelectionConfigRequest extends TeaModel {
      */
     @NameInMap("BusinessType")
     public String businessType;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static GetAssetSelectionConfigRequest build(java.util.Map<String, ?> map) throws Exception {
         GetAssetSelectionConfigRequest self = new GetAssetSelectionConfigRequest();
@@ -32,6 +44,14 @@ public class GetAssetSelectionConfigRequest extends TeaModel {
     }
     public String getBusinessType() {
         return this.businessType;
+    }
+
+    public GetAssetSelectionConfigRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

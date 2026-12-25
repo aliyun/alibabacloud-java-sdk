@@ -74,6 +74,9 @@ public class ListAttackPathEventRequest extends TeaModel {
     @NameInMap("PathType")
     public String pathType;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The list of risk levels.</p>
      */
@@ -148,6 +151,14 @@ public class ListAttackPathEventRequest extends TeaModel {
     }
     public String getPathType() {
         return this.pathType;
+    }
+
+    public ListAttackPathEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListAttackPathEventRequest setRiskLevelList(java.util.List<String> riskLevelList) {

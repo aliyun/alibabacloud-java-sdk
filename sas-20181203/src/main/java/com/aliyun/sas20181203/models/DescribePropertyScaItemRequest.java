@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class DescribePropertyScaItemRequest extends TeaModel {
     /**
-     * <p>The type of the asset fingerprint that you want to query. Default value: <strong>sca</strong>. Valid values:</p>
+     * <p>The type of Asset Fingerprints to query. Default value: <strong>sca</strong>. Valid values:</p>
      * <ul>
      * <li><strong>sca</strong>: middleware</li>
      * <li><strong>sca_database</strong>: database</li>
      * <li><strong>sca_web</strong>: web service</li>
      * </ul>
      * <blockquote>
-     * <p>If you do not specify this parameter, the default value <strong>sca</strong> is used, which indicates that middleware fingerprints are queried.</p>
+     * <p>If you do not specify the Settings for this parameter, the default value <strong>sca</strong> is used, which indicates that middleware Asset Fingerprints information is queried.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -31,10 +31,10 @@ public class DescribePropertyScaItemRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether to forcefully refresh the data that you want to query. Valid values:</p>
+     * <p>Specifies whether to forcibly refresh the data to be queried. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes</li>
-     * <li><strong>false</strong>: no</li>
+     * <li><strong>true</strong>: Forcibly refreshes the data.</li>
+     * <li><strong>false</strong>: Does not forcibly refresh the data.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class DescribePropertyScaItemRequest extends TeaModel {
     public Boolean forceFlush;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -57,9 +57,9 @@ public class DescribePropertyScaItemRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
      * <blockquote>
-     * <p>We recommend that you do not leave this parameter empty.</p>
+     * <p>Do not leave PageSize empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -68,13 +68,14 @@ public class DescribePropertyScaItemRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The search keyword. You must specify this parameter based on the value of the <strong>SearchItem</strong> parameter.</p>
+     * <p>The content to query. The content you need to enter varies based on the value of <strong>SearchItem</strong>:</p>
      * <ul>
-     * <li><p>If the <strong>SearchItem</strong> parameter is set to <strong>name</strong>, you must enter the name of an asset fingerprint.</p>
-     * </li>
-     * <li><p>If the <strong>SearchItem</strong> parameter is set to <strong>type</strong>, you must enter the type of an asset fingerprint. Valid values:</p>
-     * <ul>
+     * <li>If <strong>SearchItem</strong> is set to <strong>name</strong>, enter the name of the asset fingerprint.</li>
+     * <li>If <strong>SearchItem</strong> is set to <strong>type</strong>, select the type of the asset fingerprint to query. Valid values:   <ul>
      * <li><strong>system_service</strong>: system service</li>
      * <li><strong>software_library</strong>: software library</li>
      * <li><strong>docker_component</strong>: container component</li>
@@ -86,7 +87,7 @@ public class DescribePropertyScaItemRequest extends TeaModel {
      * </li>
      * </ul>
      * <blockquote>
-     * <p>You must specify both the <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters before you can query the asset fingerprints based on the specified name or type.</p>
+     * <p>The <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -98,11 +99,11 @@ public class DescribePropertyScaItemRequest extends TeaModel {
     /**
      * <p>The type of the search condition. Valid values:</p>
      * <ul>
-     * <li><strong>name</strong>: the name of a database, middleware, or web service</li>
-     * <li><strong>type</strong>: the type of a database, middleware, or web service</li>
+     * <li><strong>name</strong>: the name of the middleware, database, or web service.</li>
+     * <li><strong>type</strong>: the type of the middleware, database, or web service.</li>
      * </ul>
      * <blockquote>
-     * <p>You must specify both the <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters before you can query the asset fingerprints based on the specified name or type.</p>
+     * <p>The <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -154,6 +155,14 @@ public class DescribePropertyScaItemRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribePropertyScaItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribePropertyScaItemRequest setSearchInfo(String searchInfo) {

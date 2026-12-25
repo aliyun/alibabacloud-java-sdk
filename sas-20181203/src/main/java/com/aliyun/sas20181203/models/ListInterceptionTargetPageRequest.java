@@ -14,7 +14,7 @@ public class ListInterceptionTargetPageRequest extends TeaModel {
     public String appName;
 
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>Specifies the page number from which to display the query results. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,13 +23,13 @@ public class ListInterceptionTargetPageRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of images included in the network object.</p>
+     * <p>The list of images contained in the network object.</p>
      */
     @NameInMap("ImageList")
     public java.util.List<String> imageList;
 
     /**
-     * <p>The namespace to which the network object belongs.</p>
+     * <p>The namespace of the network object.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -38,7 +38,7 @@ public class ListInterceptionTargetPageRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+     * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
      * <p>Do not leave this parameter empty.</p>
      * </blockquote>
@@ -49,8 +49,11 @@ public class ListInterceptionTargetPageRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The list of tags included in the network object.</p>
+     * <p>The list of tags contained in the network object.</p>
      */
     @NameInMap("TagList")
     public java.util.List<String> tagList;
@@ -119,6 +122,14 @@ public class ListInterceptionTargetPageRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListInterceptionTargetPageRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListInterceptionTargetPageRequest setTagList(java.util.List<String> tagList) {

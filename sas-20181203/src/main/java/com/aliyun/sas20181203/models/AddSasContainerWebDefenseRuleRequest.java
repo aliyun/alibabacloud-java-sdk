@@ -11,6 +11,11 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
     public java.util.List<AddSasContainerWebDefenseRuleRequestPathConfDTOList> pathConfDTOList;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -89,7 +94,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String defensePath;
 
         /**
-         * <p>The excluded files.</p>
+         * <p>The excluded file.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/test/aa</p>
@@ -116,7 +121,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public String excludeFileType;
 
         /**
-         * <p>Defense mode. Valid values:</p>
+         * <p>The Defense mode. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Basic pattern (whitelist).</li>
          * <li><strong>1</strong>: Complex pattern (blacklist).</li>
@@ -130,7 +135,7 @@ public class AddSasContainerWebDefenseRuleRequest extends TeaModel {
         public Integer guardType;
 
         /**
-         * <p>The included files.</p>
+         * <p>The included file.</p>
          * 
          * <strong>example:</strong>
          * <p>/usr/test/t1</p>

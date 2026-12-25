@@ -19,12 +19,12 @@ public class ConfirmVirusEventsRequest extends TeaModel {
     public Integer operationAll;
 
     /**
-     * <p>The method to handle the alert event. Valid values:</p>
+     * <p>The handling method for the alert event. Valid values:</p>
      * <ul>
-     * <li><strong>default</strong>: deep scan and removal</li>
-     * <li><strong>ignore</strong>: ignore</li>
-     * <li><strong>advance_mark_mis_info</strong>: add to whitelist</li>
-     * <li><strong>manual_handled</strong>: manually handled</li>
+     * <li><strong>default</strong>: Deep scan and removal.</li>
+     * <li><strong>ignore</strong>: Ignore.</li>
+     * <li><strong>advance_mark_mis_info</strong>: Add to the whitelist.</li>
+     * <li><strong>manual_handled</strong>: Manually handled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -35,7 +35,7 @@ public class ConfirmVirusEventsRequest extends TeaModel {
     public String operationCode;
 
     /**
-     * <p>The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.</p>
+     * <p>The handling scope of virus defense alerts. This parameter is required when OperationAll is set to 0 and ignored when OperationAll is set to 1.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;type&quot;:&quot;machine&quot;,&quot;list&quot;:[&quot;3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx&quot;]}]</p>
@@ -43,6 +43,15 @@ public class ConfirmVirusEventsRequest extends TeaModel {
     @NameInMap("OperationRange")
     public String operationRange;
 
+    /**
+     * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
     @NameInMap("ResourceDirectoryAccountId")
     public Long resourceDirectoryAccountId;
 

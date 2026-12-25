@@ -44,6 +44,9 @@ public class IgnoreCheckItemsRequest extends TeaModel {
     @NameInMap("Reason")
     public String reason;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The data source. Valid values:</p>
      * <ul>
@@ -123,6 +126,14 @@ public class IgnoreCheckItemsRequest extends TeaModel {
     }
     public String getReason() {
         return this.reason;
+    }
+
+    public IgnoreCheckItemsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public IgnoreCheckItemsRequest setSource(String source) {

@@ -11,7 +11,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public java.util.List<ListContainerDefenseRuleRequestConditions> conditions;
 
     /**
-     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>Specifies the page number of the returned results. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,7 +20,7 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether the rule is a default system rule. &gt;Notice: This parameter is deprecated.</p>
+     * <p>Specifies whether the rule is a default system rule. <notice><strong>[Deprecated]</strong></notice></p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,8 +32,8 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese</li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,10 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.</p>
+     * <p>Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.</p>
+     * <blockquote>
+     * <p>Specify a value for PageSize.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -52,10 +55,22 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
      * <p>The rule type. Valid values:</p>
      * <ul>
-     * <li>1: system rule</li>
-     * <li>2: user rule</li>
+     * <li>1: System rule.</li>
+     * <li>2: User rule.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,6 +125,14 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
         return this.pageSize;
     }
 
+    public ListContainerDefenseRuleRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public ListContainerDefenseRuleRequest setRuleType(Integer ruleType) {
         this.ruleType = ruleType;
         return this;
@@ -120,9 +143,9 @@ public class ListContainerDefenseRuleRequest extends TeaModel {
 
     public static class ListContainerDefenseRuleRequestConditions extends TeaModel {
         /**
-         * <p>The condition type. The following types are supported:</p>
+         * <p>The condition type. Valid values:</p>
          * <ul>
-         * <li><strong>ruleName</strong>: rule name</li>
+         * <li><strong>ruleName</strong>: The rule name.</li>
          * </ul>
          * 
          * <strong>example:</strong>

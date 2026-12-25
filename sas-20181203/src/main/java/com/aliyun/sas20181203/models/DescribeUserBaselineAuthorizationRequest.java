@@ -4,28 +4,15 @@ package com.aliyun.sas20181203.models;
 import com.aliyun.tea.*;
 
 public class DescribeUserBaselineAuthorizationRequest extends TeaModel {
-    /**
-     * <p>The language type for requests and responses. Valid values:</p>
-     * <ul>
-     * <li><strong>zh</strong>: Chinese.</li>
-     * <li><strong>en</strong>: English.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>zh</p>
-     */
     @NameInMap("Lang")
     public String lang;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     @NameInMap("ResourceOwnerId")
     public Long resourceOwnerId;
 
-    /**
-     * <p>The IP address of the access source.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>1.2.3.4</p>
-     */
     @NameInMap("SourceIp")
     public String sourceIp;
 
@@ -40,6 +27,14 @@ public class DescribeUserBaselineAuthorizationRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeUserBaselineAuthorizationRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeUserBaselineAuthorizationRequest setResourceOwnerId(Long resourceOwnerId) {

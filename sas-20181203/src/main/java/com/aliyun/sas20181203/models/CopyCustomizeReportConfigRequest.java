@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CopyCustomizeReportConfigRequest extends TeaModel {
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -18,9 +18,9 @@ public class CopyCustomizeReportConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the report.</p>
+     * <p>The report ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> operation to query the ID.</p>
+     * <p>You can call the <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -31,6 +31,11 @@ public class CopyCustomizeReportConfigRequest extends TeaModel {
     public Long reportId;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
@@ -38,7 +43,7 @@ public class CopyCustomizeReportConfigRequest extends TeaModel {
     public Long resourceDirectoryAccountId;
 
     /**
-     * <p>The source IP address of the request.</p>
+     * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>59.46.XXX.XXX</p>

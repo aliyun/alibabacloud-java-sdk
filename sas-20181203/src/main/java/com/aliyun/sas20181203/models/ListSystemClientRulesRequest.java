@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListSystemClientRulesRequest extends TeaModel {
     /**
-     * <p>The IDs of the aggregation types for rules.</p>
+     * <p>The rule aggregation ID.</p>
      */
     @NameInMap("AggregationIds")
     public java.util.List<Integer> aggregationIds;
 
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The page number of the current page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,10 +23,8 @@ public class ListSystemClientRulesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query only container images. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: no</p>
-     * </li>
-     * <li><p><strong>1</strong>: yes</p>
-     * </li>
+     * <li><strong>0</strong>: No.</li>
+     * <li><strong>1</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,12 +34,10 @@ public class ListSystemClientRulesRequest extends TeaModel {
     public Integer isContainer;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,7 +47,7 @@ public class ListSystemClientRulesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The maximum number of entries per page in a paging query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,30 +56,30 @@ public class ListSystemClientRulesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The name of the system defense rule.</p>
+     * <p>The name of the system rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>规则****</p>
+     * <p>Rule****</p>
      */
     @NameInMap("RuleName")
     public String ruleName;
 
     /**
-     * <p>The types of the system defense rules.</p>
+     * <p>The type of the system rule.</p>
      */
     @NameInMap("RuleTypes")
     public java.util.List<Integer> ruleTypes;
 
     /**
-     * <p>The type of the OS. Valid values:</p>
+     * <p>The type of the operating system. Valid values:</p>
      * <ul>
-     * <li><p><strong>2</strong>: Windows</p>
-     * </li>
-     * <li><p><strong>1</strong>: Linux</p>
-     * </li>
-     * <li><p><strong>0</strong>: all types</p>
-     * </li>
+     * <li><strong>2</strong>: Windows.</li>
+     * <li><strong>1</strong>: Linux.</li>
+     * <li><strong>0</strong>: All.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -135,6 +131,14 @@ public class ListSystemClientRulesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListSystemClientRulesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListSystemClientRulesRequest setRuleName(String ruleName) {

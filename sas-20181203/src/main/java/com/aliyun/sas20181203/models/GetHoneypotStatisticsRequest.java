@@ -17,6 +17,9 @@ public class GetHoneypotStatisticsRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetHoneypotStatisticsRequest build(java.util.Map<String, ?> map) throws Exception {
         GetHoneypotStatisticsRequest self = new GetHoneypotStatisticsRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class GetHoneypotStatisticsRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public GetHoneypotStatisticsRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

@@ -17,6 +17,9 @@ public class DescribeTaskErrorLogRequest extends TeaModel {
     @NameInMap("BuildTaskId")
     public String buildTaskId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static DescribeTaskErrorLogRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeTaskErrorLogRequest self = new DescribeTaskErrorLogRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class DescribeTaskErrorLogRequest extends TeaModel {
     }
     public String getBuildTaskId() {
         return this.buildTaskId;
+    }
+
+    public DescribeTaskErrorLogRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

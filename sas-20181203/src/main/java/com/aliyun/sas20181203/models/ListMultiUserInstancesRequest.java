@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMultiUserInstancesRequest extends TeaModel {
     /**
-     * <p>The number of rows per page for paging. The maximum value is 100. Valid values: 10 to 100. Default value: 10.</p>
+     * <p>The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -14,13 +14,16 @@ public class ListMultiUserInstancesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Used for paging. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</p>
+     * <p>The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAB4SwmEAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM0NzY3YTZjNjI3NjZmNmU3MjcxNjk3NDY5MzY3MjY4****</p>
      */
     @NameInMap("NextToken")
     public String nextToken;
+
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static ListMultiUserInstancesRequest build(java.util.Map<String, ?> map) throws Exception {
         ListMultiUserInstancesRequest self = new ListMultiUserInstancesRequest();
@@ -41,6 +44,14 @@ public class ListMultiUserInstancesRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListMultiUserInstancesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

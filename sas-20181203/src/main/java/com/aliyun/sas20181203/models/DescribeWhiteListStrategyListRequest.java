@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWhiteListStrategyListRequest extends TeaModel {
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -17,8 +17,11 @@ public class DescribeWhiteListStrategyListRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains it.</p>
      * 
      * <strong>example:</strong>
      * <p>116.88.XX.XX</p>
@@ -27,7 +30,7 @@ public class DescribeWhiteListStrategyListRequest extends TeaModel {
     public String sourceIp;
 
     /**
-     * <p>The ID of the policy. Separate multiple IDs with commas (,).</p>
+     * <p>The policy IDs. Separate multiple policy IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>1,2</p>
@@ -46,6 +49,14 @@ public class DescribeWhiteListStrategyListRequest extends TeaModel {
     }
     public String getLang() {
         return this.lang;
+    }
+
+    public DescribeWhiteListStrategyListRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeWhiteListStrategyListRequest setSourceIp(String sourceIp) {

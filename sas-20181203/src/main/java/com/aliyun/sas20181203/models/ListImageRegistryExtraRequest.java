@@ -17,6 +17,9 @@ public class ListImageRegistryExtraRequest extends TeaModel {
     @NameInMap("RegistryId")
     public Long registryId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static ListImageRegistryExtraRequest build(java.util.Map<String, ?> map) throws Exception {
         ListImageRegistryExtraRequest self = new ListImageRegistryExtraRequest();
         return TeaModel.build(map, self);
@@ -28,6 +31,14 @@ public class ListImageRegistryExtraRequest extends TeaModel {
     }
     public Long getRegistryId() {
         return this.registryId;
+    }
+
+    public ListImageRegistryExtraRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

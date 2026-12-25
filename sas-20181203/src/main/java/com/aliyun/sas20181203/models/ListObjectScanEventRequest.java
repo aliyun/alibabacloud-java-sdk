@@ -130,6 +130,9 @@ public class ListObjectScanEventRequest extends TeaModel {
     @NameInMap("ParentEventId")
     public Long parentEventId;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The risk level. Valid values:</p>
      * <ul>
@@ -293,6 +296,14 @@ public class ListObjectScanEventRequest extends TeaModel {
     }
     public Long getParentEventId() {
         return this.parentEventId;
+    }
+
+    public ListObjectScanEventRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListObjectScanEventRequest setRiskLevel(String riskLevel) {

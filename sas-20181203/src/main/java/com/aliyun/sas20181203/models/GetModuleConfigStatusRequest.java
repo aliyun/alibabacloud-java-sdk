@@ -11,6 +11,13 @@ public class GetModuleConfigStatusRequest extends TeaModel {
     @NameInMap("ModuleNames")
     public java.util.List<String> moduleNames;
 
+    /**
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     public static GetModuleConfigStatusRequest build(java.util.Map<String, ?> map) throws Exception {
         GetModuleConfigStatusRequest self = new GetModuleConfigStatusRequest();
         return TeaModel.build(map, self);
@@ -22,6 +29,14 @@ public class GetModuleConfigStatusRequest extends TeaModel {
     }
     public java.util.List<String> getModuleNames() {
         return this.moduleNames;
+    }
+
+    public GetModuleConfigStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

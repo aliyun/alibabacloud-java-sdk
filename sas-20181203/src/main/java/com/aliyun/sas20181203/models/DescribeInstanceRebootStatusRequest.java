@@ -5,7 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceRebootStatusRequest extends TeaModel {
     /**
-     * <p>The UUIDs of the servers to query for restart status. Separate multiple UUIDs with commas (,).</p>
+     * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The UUIDs of the servers whose reboot status you want to query. Separate multiple UUIDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,6 +29,14 @@ public class DescribeInstanceRebootStatusRequest extends TeaModel {
     public static DescribeInstanceRebootStatusRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeInstanceRebootStatusRequest self = new DescribeInstanceRebootStatusRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeInstanceRebootStatusRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public DescribeInstanceRebootStatusRequest setUuids(String uuids) {

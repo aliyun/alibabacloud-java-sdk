@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCheckTypesRequest extends TeaModel {
     /**
-     * <p>The page number. Default value: <strong>1</strong>.</p>
+     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListCheckTypesRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese</li>
      * <li><strong>en</strong>: English</li>
@@ -27,9 +27,9 @@ public class ListCheckTypesRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+     * <p>The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.</p>
      * <blockquote>
-     * <p> We recommend that you do not leave this parameter empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,10 +38,13 @@ public class ListCheckTypesRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
     /**
      * <p>The ID of the baseline.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to query the IDs of baselines.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the baseline ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -51,23 +54,23 @@ public class ListCheckTypesRequest extends TeaModel {
     public Long riskId;
 
     /**
-     * <p>Whether to query the check item list. The default value is false. Valid values:</p>
+     * <p>Specifies whether to query the list of check items. Default value: false. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: Not Query</li>
-     * <li><strong>true</strong>: Query</li>
+     * <li><strong>false</strong>: no</li>
+     * <li><strong>true</strong>: yes</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>false</p>
+     * <p>true</p>
      */
     @NameInMap("ShowChecks")
     public Boolean showChecks;
 
     /**
-     * <p>The data source. Default value: <strong>default</strong>. Valid values:</p>
+     * <p>The source of the data. Valid values:</p>
      * <ul>
-     * <li><strong>agentless</strong>: The check items of baselines for agentless detection.</li>
-     * <li><strong>default</strong>: The check items of baselines for hosts.</li>
+     * <li><strong>default</strong>: host baseline</li>
+     * <li><strong>agentless</strong>: agentless baseline</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -79,7 +82,7 @@ public class ListCheckTypesRequest extends TeaModel {
     /**
      * <p>The UUID of the server.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
+     * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -115,6 +118,14 @@ public class ListCheckTypesRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public ListCheckTypesRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public ListCheckTypesRequest setRiskId(Long riskId) {
