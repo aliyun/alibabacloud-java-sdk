@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecipeSpec extends TeaModel {
     /**
-     * <p>The CPU specification of a single pod, represented as a Kubernetes quantity string such as &quot;4&quot;.</p>
+     * <p>单个 Pod 的 CPU 规格，Kubernetes quantity 字符串（如 &quot;4&quot;）</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -14,7 +14,7 @@ public class RecipeSpec extends TeaModel {
     public String CPU;
 
     /**
-     * <p>The name of the ECS instance specification. This field is not supported when starting an RLJob. Omit this field. A non-empty value returns Recipe.InvalidParameter. The example only illustrates the name format.</p>
+     * <p>ECS 实例规格名称。当前启动 RLJob 时不支持此字段，请省略；非空值会返回 Recipe.InvalidParameter。示例仅说明名称格式。</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.gn7i-c8g1.2xlarge</p>
@@ -23,7 +23,7 @@ public class RecipeSpec extends TeaModel {
     public String ecsSpec;
 
     /**
-     * <p>The number of GPUs for a single pod, such as &quot;1&quot;.</p>
+     * <p>单个 Pod 的 GPU 数量（如 &quot;1&quot;）</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class RecipeSpec extends TeaModel {
     public String GPU;
 
     /**
-     * <p>The GPU type, such as &quot;A100&quot;. You can obtain the supported values from the existing quota or specification API.</p>
+     * <p>显卡类型（如 &quot;A100&quot;），支持值从既有配额 / 规格 API 获取</p>
      * 
      * <strong>example:</strong>
      * <p>A100</p>
@@ -41,7 +41,7 @@ public class RecipeSpec extends TeaModel {
     public String GPUType;
 
     /**
-     * <p>The memory specification of a single pod, represented as a Kubernetes quantity string such as &quot;8Gi&quot;. This refers to the host memory rather than the GPU memory.</p>
+     * <p>单个 Pod 的内存规格，Kubernetes quantity 字符串（如 &quot;8Gi&quot;），指主机内存而非 GPU 显存</p>
      * 
      * <strong>example:</strong>
      * <p>8Gi</p>
@@ -50,7 +50,7 @@ public class RecipeSpec extends TeaModel {
     public String memory;
 
     /**
-     * <p>The number of pods for the entry. The default value is 1. This parameter takes effect only when the value is greater than 0. Otherwise, the downstream RLJob uses the default value of 1.</p>
+     * <p>该条目的 Pod 数量，缺省 1；仅当大于 0 时生效，否则由下游 RLJob 采用默认值 1</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,7 +59,7 @@ public class RecipeSpec extends TeaModel {
     public Integer podCount;
 
     /**
-     * <p>The quota ID. The current RLJob startup path requires a single quota. Multiple quotas are not supported.</p>
+     * <p>配额 ID；当前 RLJob 启动路径要求单一配额，多配额尚不支持</p>
      * 
      * <strong>example:</strong>
      * <p>quotag2uo09dyp40</p>
@@ -68,7 +68,7 @@ public class RecipeSpec extends TeaModel {
     public String quotaId;
 
     /**
-     * <p>The shared memory specification of a single pod, represented as a Kubernetes quantity string such as &quot;4Gi&quot;.</p>
+     * <p>单个 Pod 的共享内存规格，Kubernetes quantity 字符串（如 &quot;4Gi&quot;）</p>
      * 
      * <strong>example:</strong>
      * <p>4Gi</p>

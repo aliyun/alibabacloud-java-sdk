@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecipeEvalDetailView extends TeaModel {
     /**
-     * <p>The startup command for evaluation.</p>
+     * <p>评测启动命令</p>
      * 
      * <strong>example:</strong>
      * <p>python -m verl.trainer.main_ppo val_only=true</p>
@@ -14,7 +14,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public String command;
 
     /**
-     * <p>The ID of the evaluation child table row, which always represents a specifically parsed row.</p>
+     * <p>评测子表行 ID，恒为具体解析出的行</p>
      * 
      * <strong>example:</strong>
      * <p>3001</p>
@@ -23,7 +23,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public Long detailId;
 
     /**
-     * <p>The template environment variables of the evaluation child table. The data type is map&lt;string,string&gt;. The values are fully returned without masking. Therefore, do not store credentials in the template. Jobs with Mode=Eval use the values from this child table, which are independent of the training child table.</p>
+     * <p>评测子表的模板环境变量，map&lt;string,string&gt;，含值全量回显（不脱敏）；因此模板内不得存放凭据。Mode=Eval 的作业取本子表的值，与训练子表各自独立</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;PYTHONPATH&quot;:&quot;/opt/eval/verl&quot;}</p>
@@ -32,7 +32,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public java.util.Map<String, String> envs;
 
     /**
-     * <p>The evaluation image with a fixed digest.</p>
+     * <p>评测镜像，digest 固定</p>
      * 
      * <strong>example:</strong>
      * <p>registry.example.com/rls/verl@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -41,7 +41,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public String image;
 
     /**
-     * <p>Specifies whether the child table is explicitly published by the platform as a shared default evaluation child table. The parsing process first queries the default of the current workspace, and then falls back to the public default officially preset and published. A value of false indicates a private detail. Details in other empty workspaces are not automatically used as the public default. Inheritance still requires Resource Access Management (RAM) permissions for the current workspace.</p>
+     * <p>是否由平台显式发布为共享默认评测子表。解析先查当前工作空间默认，再回退官方预置发布的公共默认。false 为私有明细；其他空空间明细不会自动作为公共默认。继承仍需当前操作工作空间 RAM 权限。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -50,7 +50,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public Boolean isDefaultDetail;
 
     /**
-     * <p>The name of the model to which the child table belongs.</p>
+     * <p>子表所属模型名</p>
      * 
      * <strong>example:</strong>
      * <p>qwen</p>
@@ -59,7 +59,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public String model;
 
     /**
-     * <p>The default parameter layer of the framework, which returns the original JSON object.</p>
+     * <p>框架默认参数层，原始 JSON 对象回显</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;data.val_files&quot;:[&quot;/mnt/input/gsm8k/test.parquet&quot;]}</p>
@@ -68,7 +68,7 @@ public class RecipeEvalDetailView extends TeaModel {
     public java.util.Map<String, ?> paramsJson;
 
     /**
-     * <p>The configuration renderer. Valid value: hydra.</p>
+     * <p>配置渲染器，取值：hydra</p>
      * 
      * <strong>example:</strong>
      * <p>hydra</p>
@@ -77,13 +77,13 @@ public class RecipeEvalDetailView extends TeaModel {
     public String renderer;
 
     /**
-     * <p>The parsed evaluation resource pool.</p>
+     * <p>已解析的评测资源池</p>
      */
     @NameInMap("Resource")
     public RecipeResourceView resource;
 
     /**
-     * <p>The estimated runtime in minutes. A value of 0 indicates that the template does not specify a limit, and no upper limit is set for the job runtime.</p>
+     * <p>预计运行时长（分钟）；0 表示模板不表态，作业不设运行时长上限</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>

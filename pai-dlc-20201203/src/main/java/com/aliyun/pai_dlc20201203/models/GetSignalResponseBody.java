@@ -14,7 +14,7 @@ public class GetSignalResponseBody extends TeaModel {
     public String gmtCreated;
 
     /**
-     * <p>The modification time.</p>
+     * <p>The update time.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-03-18T10:02:04+08:00</p>
@@ -32,7 +32,7 @@ public class GetSignalResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The <strong>status description</strong>, which includes a summary for each Pod (such as the number of successful deliveries and the names of failed or pending Pods).</p>
+     * <p>The <strong>status description</strong>, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.</p>
      * 
      * <strong>example:</strong>
      * <p>signal delivered to 1 pods</p>
@@ -41,7 +41,7 @@ public class GetSignalResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The list of Pod names.</p>
+     * <p>The list of pod names.</p>
      */
     @NameInMap("PodNames")
     public java.util.List<String> podNames;

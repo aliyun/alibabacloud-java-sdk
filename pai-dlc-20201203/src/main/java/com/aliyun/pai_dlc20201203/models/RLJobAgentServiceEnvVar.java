@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RLJobAgentServiceEnvVar extends TeaModel {
     /**
-     * <p>The name of the environment variable, which must be non-empty and unique within the list.</p>
+     * <p>环境变量名，非空且在列表内唯一</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RLJobAgentServiceEnvVar extends TeaModel {
     public String name;
 
     /**
-     * <p>The value of the environment variable.</p>
+     * <p>环境变量值</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>

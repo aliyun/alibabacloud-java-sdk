@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class PaiDashboardImportMount extends TeaModel {
     /**
-     * <p>The dataset ID of the current workspace.</p>
-     * 
      * <strong>example:</strong>
      * <p>d-example</p>
      */
@@ -14,8 +12,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>The storage type.</p>
-     * 
      * <strong>example:</strong>
      * <p>nas</p>
      */
@@ -23,8 +19,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String dataSourceType;
 
     /**
-     * <p>The dataset version.</p>
-     * 
      * <strong>example:</strong>
      * <p>v2</p>
      */
@@ -32,8 +26,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String dataSourceVersion;
 
     /**
-     * <p>The container mount identifier.</p>
-     * 
      * <strong>example:</strong>
      * <p>a1b2c3d4e5f6</p>
      */
@@ -41,8 +33,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String id;
 
     /**
-     * <p>The read-only container path assigned by the platform.</p>
-     * 
      * <strong>example:</strong>
      * <p>/mnt/imports/a1b2c3d4e5f6</p>
      */
@@ -50,8 +40,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String mountPath;
 
     /**
-     * <p>The RAM role ARN used for OSS mounting.</p>
-     * 
      * <strong>example:</strong>
      * <p>acs:ram::1234567890123456:role/oss-readonly</p>
      */
@@ -59,8 +47,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String roleArn;
 
     /**
-     * <p>The subdirectory relative to the dataset root directory.</p>
-     * 
      * <strong>example:</strong>
      * <p>experiments/2026</p>
      */
@@ -68,8 +54,6 @@ public class PaiDashboardImportMount extends TeaModel {
     public String sourceSubPath;
 
     /**
-     * <p>The direct mount URI of the read-only import directory.</p>
-     * 
      * <strong>example:</strong>
      * <p>oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/</p>
      */

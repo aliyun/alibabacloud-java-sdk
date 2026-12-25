@@ -18,9 +18,6 @@ public class SignalTarget extends TeaModel {
 
     /**
      * <p>The send scope.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>pods</p>
      */
     @NameInMap("Scope")
     public String scope;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecipeSummary extends TeaModel {
     /**
-     * <p>The list of algorithm labels.</p>
+     * <p>算法标签列表</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;grpo&quot;]</p>
@@ -14,7 +14,7 @@ public class RecipeSummary extends TeaModel {
     public java.util.List<String> algorithmLabel;
 
     /**
-     * <p>The ID of the creator. This ID is used for auditing and Owner=mine filtering, and is not used as a basis for permissions.</p>
+     * <p>创建者用户 ID，用于审计及 Owner=mine 过滤，不作为权限依据。</p>
      * 
      * <strong>example:</strong>
      * <p>123456789</p>
@@ -23,7 +23,7 @@ public class RecipeSummary extends TeaModel {
     public String creator;
 
     /**
-     * <p>The recipe description.</p>
+     * <p>Recipe 描述</p>
      * 
      * <strong>example:</strong>
      * <p>GRPO training recipe for Qwen2.5-7B-Instruct</p>
@@ -32,7 +32,7 @@ public class RecipeSummary extends TeaModel {
     public String description;
 
     /**
-     * <p>The creation time in UTC RFC 3339 format.</p>
+     * <p>创建时间（UTC RFC 3339）</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T07:00:00Z</p>
@@ -41,7 +41,7 @@ public class RecipeSummary extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The update time in UTC RFC 3339 format.</p>
+     * <p>修改时间（UTC RFC 3339）</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-08T09:30:00Z</p>
@@ -50,7 +50,7 @@ public class RecipeSummary extends TeaModel {
     public String gmtModifyTime;
 
     /**
-     * <p>The default recipe indicator. The list can return both the default recipe for the current workspace and the public official default recipe. Job parsing prioritizes the default recipe of the current workspace and falls back to the public official default if no match is found. All read operations still require RAM authentication in the current workspace. Other empty workspace records are not made public due to the default flag.</p>
+     * <p>模型默认标记；列表可同时返回当前工作空间默认和公共官方默认。作业解析先使用当前工作空间默认，无匹配项再回退公共官方默认；所有读取仍须通过当前操作空间的 RAM 鉴权，其他空空间记录不因默认标记而公开。</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -59,7 +59,7 @@ public class RecipeSummary extends TeaModel {
     public Boolean isDefaultRecipe;
 
     /**
-     * <p>The name of the associated model.</p>
+     * <p>所属模型名</p>
      * 
      * <strong>example:</strong>
      * <p>qwen</p>
@@ -68,7 +68,7 @@ public class RecipeSummary extends TeaModel {
     public String model;
 
     /**
-     * <p>The recipe name.</p>
+     * <p>Recipe 名称</p>
      * 
      * <strong>example:</strong>
      * <p>qwen-grpo</p>
@@ -77,7 +77,7 @@ public class RecipeSummary extends TeaModel {
     public String name;
 
     /**
-     * <p>The owner type derived from the source. Valid values: platform and user. A recipe is considered a public official preset only when Source is preset, OwnerType is platform, and the persistent WorkspaceId is empty. The presence of OwnerType or an empty workspace alone is not sufficient to make the record public.</p>
+     * <p>由 Source 推导（preset→platform，custom→user）。只有 Source=preset、OwnerType=platform 且持久化 WorkspaceId 为空共同满足时才是公共官方预置；OwnerType 或空空间单独出现都不足以公开记录。</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -86,7 +86,7 @@ public class RecipeSummary extends TeaModel {
     public String ownerType;
 
     /**
-     * <p>The recipe ID. This field is always returned.</p>
+     * <p>Recipe ID（恒返回）</p>
      * 
      * <strong>example:</strong>
      * <p>recipe-20260908-qwen-grpo</p>
@@ -95,7 +95,7 @@ public class RecipeSummary extends TeaModel {
     public String recipeId;
 
     /**
-     * <p>The list of recipe types. Valid values: train and eval. [&quot;train&quot;] indicates training, [&quot;eval&quot;] indicates independent evaluation, and [&quot;train&quot;,&quot;eval&quot;] indicates both.</p>
+     * <p>Recipe 类型元素列表，取值 train / eval；[&quot;train&quot;] 训练、[&quot;eval&quot;] 独立评测、[&quot;train&quot;,&quot;eval&quot;] 两者兼具</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;train&quot;]</p>
@@ -104,7 +104,7 @@ public class RecipeSummary extends TeaModel {
     public java.util.List<String> recipeType;
 
     /**
-     * <p>The source. Valid values: preset (platform preset) and custom (user-created).</p>
+     * <p>来源，取值：preset（平台预置）/ custom（用户创建）</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -113,7 +113,7 @@ public class RecipeSummary extends TeaModel {
     public String source;
 
     /**
-     * <p>The persistent workspace. For custom recipes, the actual workspace ID is returned. For public official preset recipes, an empty string is returned. Public official preset recipes must meet the following conditions simultaneously: Source is preset, OwnerType is platform, and WorkspaceId is empty. Other empty workspace records are not made public. When accessing official items, the RAM permissions of the current request workspace are used.</p>
+     * <p>持久化归属空间：custom 返回实际工作空间，公共官方预置返回空字符串。公共官方预置须同时满足 Source=preset、OwnerType=platform、WorkspaceId 为空；其他空空间记录不会公开。访问官方项时使用当前请求空间的 RAM 权限。</p>
      * 
      * <strong>example:</strong>
      * <p>ws-20210126170216-mtl37ge7gkvdz</p>

@@ -14,7 +14,7 @@ public class CreateSignalRequest extends TeaModel {
     public String signal;
 
     /**
-     * <p>The target scope for sending the signal.</p>
+     * <p>The signal delivery scope.</p>
      */
     @NameInMap("Target")
     public SignalTarget target;

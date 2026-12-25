@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RLJobModelConfig extends TeaModel {
     /**
-     * <p>The model name, which must be unique within the Models list.</p>
+     * <p>模型名称，在 Models 列表内唯一</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RLJobModelConfig extends TeaModel {
     public String name;
 
     /**
-     * <p>The absolute path of the model in the working container. It can be located in a DataSources mount directory or preset in the image.</p>
+     * <p>工作容器内的模型绝对路径；可位于 DataSources 挂载目录内，也可由镜像预置</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

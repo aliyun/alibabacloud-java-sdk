@@ -365,6 +365,15 @@ public class JobItem extends TeaModel {
     public Integer retryCount;
 
     /**
+     * <p>按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>473.5</p>
+     */
+    @NameInMap("RunningDuration")
+    public Double runningDuration;
+
+    /**
      * <p>The scheduling strategy for the job.</p>
      * 
      * <strong>example:</strong>
@@ -889,6 +898,14 @@ public class JobItem extends TeaModel {
     }
     public Integer getRetryCount() {
         return this.retryCount;
+    }
+
+    public JobItem setRunningDuration(Double runningDuration) {
+        this.runningDuration = runningDuration;
+        return this;
+    }
+    public Double getRunningDuration() {
+        return this.runningDuration;
     }
 
     public JobItem setSchedulingStrategy(String schedulingStrategy) {

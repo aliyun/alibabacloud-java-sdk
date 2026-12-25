@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class AccessDeniedDetail extends TeaModel {
     /**
-     * <p>The denied RAM action.</p>
-     * 
      * <strong>example:</strong>
      * <p>paidlc:GetPaiDashboard</p>
      */
@@ -14,8 +12,6 @@ public class AccessDeniedDetail extends TeaModel {
     public String authAction;
 
     /**
-     * <p>The display name of the authentication principal.</p>
-     * 
      * <strong>example:</strong>
      * <p>201432896739125508</p>
      */
@@ -23,8 +19,6 @@ public class AccessDeniedDetail extends TeaModel {
     public String authPrincipalDisplayName;
 
     /**
-     * <p>The Alibaba Cloud account ID of the authentication principal.</p>
-     * 
      * <strong>example:</strong>
      * <p>1204093482560110</p>
      */
@@ -32,8 +26,6 @@ public class AccessDeniedDetail extends TeaModel {
     public String authPrincipalOwnerId;
 
     /**
-     * <p>The authentication principal type.</p>
-     * 
      * <strong>example:</strong>
      * <p>SubUser</p>
      */
@@ -41,8 +33,6 @@ public class AccessDeniedDetail extends TeaModel {
     public String authPrincipalType;
 
     /**
-     * <p>The encoded diagnostic message.</p>
-     * 
      * <strong>example:</strong>
      * <p>AQIBIAAA</p>
      */
@@ -50,8 +40,6 @@ public class AccessDeniedDetail extends TeaModel {
     public String encodedDiagnosticMessage;
 
     /**
-     * <p>The permission denial type.</p>
-     * 
      * <strong>example:</strong>
      * <p>ImplicitDeny</p>
      */
@@ -59,8 +47,6 @@ public class AccessDeniedDetail extends TeaModel {
     public String noPermissionType;
 
     /**
-     * <p>The hit policy type.</p>
-     * 
      * <strong>example:</strong>
      * <p>AccountLevelIdentityBasedPolicy</p>
      */

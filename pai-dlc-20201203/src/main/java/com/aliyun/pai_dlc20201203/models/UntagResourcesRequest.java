@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the instance. Valid values:</p>
+     * <p>Specifies whether to disassociate all tags from the instance. Valid values:</p>
      * <ul>
-     * <li><p>true: Removes all tags from the instance.</p>
+     * <li><p>true: Disassociates all tags from the instance.</p>
      * </li>
-     * <li><p>false: Does not remove all tags from the instance.</p>
+     * <li><p>false: Does not disassociate all tags from the instance.</p>
      * </li>
      * </ul>
      * <p>Default value: false.</p>
@@ -21,7 +21,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String all;
 
     /**
-     * <p>The IDs of the resources. You can specify up to 50 IDs.</p>
+     * <p>The resource IDs. A maximum of 50 items are supported.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ResourceId")
@@ -38,7 +38,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys. You can specify up to 20 tag keys.</p>
+     * <p>The tag keys. A maximum of 20 items are supported.</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

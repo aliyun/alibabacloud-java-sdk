@@ -390,8 +390,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation sends a specific signal to one or more pods of a specified job.</li>
-     * <li>After the signal is sent, the API operation immediately returns a <code>SignalId</code>. The actual signal delivery is handled by background workers.</li>
-     * <li>You can query the status of the signal by calling the <code>GetSignal</code> or <code>ListSignals</code> API operation.</li>
+     * <li>After the signal is sent, the API immediately returns a <code>SignalId</code>. The actual signal delivery is processed by a background worker.</li>
+     * <li>You can query the signal status by calling the <code>GetSignal</code> or <code>ListSignals</code> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -436,8 +436,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation sends a specific signal to one or more pods of a specified job.</li>
-     * <li>After the signal is sent, the API operation immediately returns a <code>SignalId</code>. The actual signal delivery is handled by background workers.</li>
-     * <li>You can query the status of the signal by calling the <code>GetSignal</code> or <code>ListSignals</code> API operation.</li>
+     * <li>After the signal is sent, the API immediately returns a <code>SignalId</code>. The actual signal delivery is processed by a background worker.</li>
+     * <li>You can query the signal status by calling the <code>GetSignal</code> or <code>ListSignals</code> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -614,7 +614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes unused task templates. A template cannot be deleted if it is already used by a task.</p>
+     * <p>Deletes an unused task template. You cannot delete a template that is already used by a task.</p>
      * 
      * @param request DeleteJobTemplateRequest
      * @param headers map
@@ -642,7 +642,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes unused task templates. A template cannot be deleted if it is already used by a task.</p>
+     * <p>Deletes an unused task template. You cannot delete a template that is already used by a task.</p>
      * 
      * @param request DeleteJobTemplateRequest
      * @return DeleteJobTemplateResponse
@@ -655,9 +655,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -689,9 +689,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -708,7 +708,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a stopped TensorBoard.</p>
+     * <p>Deletes a stopped Tensorboard.</p>
      * 
      * @param request DeleteTensorboardRequest
      * @param headers map
@@ -742,7 +742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a stopped TensorBoard.</p>
+     * <p>Deletes a stopped Tensorboard.</p>
      * 
      * @param request DeleteTensorboardRequest
      * @return DeleteTensorboardResponse
@@ -2180,7 +2180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to retrieve the details of a signal corresponding to a specified <code>JobId</code> and <code>SignalId</code>, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the <code>Status</code>, <code>Reason</code>, and <code>Message</code> fields.</p>
+     * <p>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specific signal under a specified job.</p>
@@ -2218,7 +2218,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API allows you to retrieve the details of a signal corresponding to a specified <code>JobId</code> and <code>SignalId</code>, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the <code>Status</code>, <code>Reason</code>, and <code>Message</code> fields.</p>
+     * <p>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specific signal under a specified job.</p>
@@ -3477,13 +3477,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Stops the Ray History Server.</p>
+     * <p>Stops a Ray History Server.</p>
      * 
      * @param request StopRayHistoryServerRequest
      * @param headers map
@@ -3511,13 +3511,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Stops the Ray History Server.</p>
+     * <p>Stops a Ray History Server.</p>
      * 
      * @param request StopRayHistoryServerRequest
      * @return StopRayHistoryServerResponse
@@ -3642,7 +3642,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from the specified resources.</p>
+     * <p>Disassociates tags from the specified resources.</p>
      * 
      * @param tmpReq UntagResourcesRequest
      * @param headers map
@@ -3698,7 +3698,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from the specified resources.</p>
+     * <p>Disassociates tags from the specified resources.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse

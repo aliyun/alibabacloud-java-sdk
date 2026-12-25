@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class PaiDashboardImportMountSummary extends TeaModel {
     /**
-     * <p>The read-only mount count.</p>
-     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -14,8 +12,6 @@ public class PaiDashboardImportMountSummary extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The publish status of the import configuration.</p>
-     * 
      * <strong>example:</strong>
      * <p>Published</p>
      */
@@ -23,8 +19,6 @@ public class PaiDashboardImportMountSummary extends TeaModel {
     public String status;
 
     /**
-     * <p>The mounted storage types.</p>
-     * 
      * <strong>example:</strong>
      * <p>[&quot;nas&quot;]</p>
      */
