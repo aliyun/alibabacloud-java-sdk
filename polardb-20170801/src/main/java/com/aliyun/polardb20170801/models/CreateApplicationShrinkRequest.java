@@ -14,7 +14,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String AIDBClusterId;
 
     /**
-     * <p>The AgenticDB branch specifications.</p>
+     * <p>The specifications of the AgenticDB branch.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;DBClusterId&quot;:&quot;pagc-2zea920mcvd5o87&quot;,&quot;TenantId&quot;:&quot;t-cfc2d7df0e59439681f0087f51&quot;,&quot;ProjectId&quot;:&quot;proj-d7849d0050664c758af795d468&quot;,&quot;BranchId&quot;:&quot;br-9054b3b7649e4c0d977bd0df37&quot;,&quot;ForkFromBranch&quot;:true,&quot;ForkFromApplicationId&quot;:&quot;pa-source&quot;}</p>
@@ -23,7 +23,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String agenticDBBranchSpecShrink;
 
     /**
-     * <p>The AgenticDB cluster ID.</p>
+     * <p>The ID of the AgenticDB cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>pagc-xxx</p>
@@ -32,12 +32,12 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String agenticDBClusterId;
 
     /**
-     * <p>The application type. Valid values:</p>
+     * <p>The type of the application. Valid values:</p>
      * <ul>
-     * <li>supabase: Create a managed Supabase application.</li>
-     * <li>raycluster: Create a managed Ray Cluster application.</li>
-     * <li>polarclaw: Create a managed PolarClaw application.</li>
-     * <li>mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.</li>
+     * <li>supabase: Specify this value to create a managed Supabase application.</li>
+     * <li>raycluster: Specify this value to create a managed Ray Cluster application.</li>
+     * <li>polarclaw: Specify this value to create a managed PolarClaw application.</li>
+     * <li>mem0: Creates a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this application, you must also configure the VPC, security group, and model or instance parameters as required.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -79,16 +79,16 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String authProviderConfig;
 
     /**
-     * <p>Specifies whether an EIP is automatically created and attached.</p>
+     * <p>Specifies whether an elastic IP address (EIP) is automatically created and attached.</p>
      */
     @NameInMap("AutoAllocatePublicEip")
     public Boolean autoAllocatePublicEip;
 
     /**
-     * <p>Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:</p>
+     * <p>Specifies whether to enable automatic creation of a Polarlakebase Cold Storage Edition instance. Valid values:</p>
      * <ul>
-     * <li>false (default): Do not automatically create.</li>
-     * <li>true: Automatically create.</li>
+     * <li>false: The instance is not automatically created. This is the default value.</li>
+     * <li>true: The instance is automatically created.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,10 +107,10 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>Specifies whether to automatically use a coupon. Valid values:</p>
+     * <p>Specifies whether to automatically use coupons. Valid values:</p>
      * <ul>
-     * <li>true (default): Use a coupon.</li>
-     * <li>false: Do not use a coupon.</li>
+     * <li>true: Uses coupons. This is the default value.</li>
+     * <li>false: Does not use coupons.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String componentsShrink;
 
     /**
-     * <p>The ID of the PolarDB instance that the application depends on.</p>
+     * <p>The ID of the PolarDB instance on which the application depends.</p>
      * 
      * <strong>example:</strong>
      * <p>pc-**************</p>
@@ -144,13 +144,13 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.</p>
+     * <p>The expected list of DNAT entries for NAT mapping. This parameter must be specified together with VpcNatGatewayId. It can be left empty, which indicates that no DNAT entries are created.</p>
      */
     @NameInMap("DnatEntries")
     public String dnatEntriesShrink;
 
     /**
-     * <p>The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.</p>
+     * <p>The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.</p>
      * 
      * <strong>example:</strong>
      * <p>10.64.0.10</p>
@@ -159,7 +159,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String dnatIpAddress;
 
     /**
-     * <p>Specifies whether to perform a dry run. Default value: <code>false</code>. If you set this parameter to <code>true</code>, only parameter and resource validation is performed, and no resources are actually created.</p>
+     * <p>Specifies whether to perform a dry run. Default value: <code>false</code>. If you set this parameter to <code>true</code>, the system only checks the parameters and resources without actually creating the resources.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -174,19 +174,19 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String endpointsShrink;
 
     /**
-     * <p>The required parameters for the knowledge application.</p>
+     * <p>The specification for knowledge applications. This parameter is required.</p>
      */
     @NameInMap("KnowledgeApplicationSpec")
     public String knowledgeApplicationSpecShrink;
 
     /**
-     * <p>The required parameters for the mem0 application.</p>
+     * <p>The specification for mem0 applications. This parameter is required.</p>
      */
     @NameInMap("MemApplicationSpec")
     public String memApplicationSpecShrink;
 
     /**
-     * <p>The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
+     * <p>The model API. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
      * 
      * <strong>example:</strong>
      * <p>openai-completions</p>
@@ -195,7 +195,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String modelApi;
 
     /**
-     * <p>The API key of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
+     * <p>The model API key. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
      * 
      * <strong>example:</strong>
      * <p>sk-xxxxxx</p>
@@ -204,7 +204,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String modelApiKey;
 
     /**
-     * <p>The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
+     * <p>The model endpoint. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>
@@ -213,11 +213,11 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String modelBaseUrl;
 
     /**
-     * <p>The source of the model. Valid values:</p>
+     * <p>The model source. Valid values:</p>
      * <ul>
      * <li>bailian: Model Studio models.</li>
      * <li>custom: Custom models.</li>
-     * <li>maas: PolarDB model operator.</li>
+     * <li>maas: PolarDB model operators.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -227,7 +227,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String modelFrom;
 
     /**
-     * <p>The name of the model. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
+     * <p>The model name. This parameter takes effect only when ApplicationType is set to polarclaw.</p>
      * 
      * <strong>example:</strong>
      * <p>qwen3-max</p>
@@ -260,8 +260,8 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.</p>
-     * <p>This parameter is supported only for the following applications:</p>
+     * <p>The instance ID of the Polarlakebase Cold Storage Edition or High-performance Edition. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.</p>
+     * <p>Currently, this parameter is supported only for the following applications:</p>
      * <ul>
      * <li>supabase</li>
      * <li>raycluster</li>
@@ -292,7 +292,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-********************</p>
@@ -301,7 +301,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The ID of the security group.</p>
+     * <p>The security group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>sg-********************</p>
@@ -337,7 +337,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String securityIPType;
 
     /**
-     * <p>Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.</p>
+     * <p>Specifies whether to apply for access to the model space. This parameter currently takes effect only for Mem0. The final admission is determined by the server.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -346,7 +346,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public Boolean shouldUseModelSpace;
 
     /**
-     * <p>The skill template ID.</p>
+     * <p>The ID of the skill template.</p>
      * 
      * <strong>example:</strong>
      * <p>pst-123456</p>
@@ -355,7 +355,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String skillTemplateId;
 
     /**
-     * <p>The list of application storages.</p>
+     * <p>The list of storage resources for the application.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;StorageType&quot;:&quot;oss&quot;,&quot;StorageInstanceId&quot;:&quot;pfs-xxxx&quot;,&quot;EndpointId&quot;:&quot;pe-xxxx&quot;}]</p>
@@ -379,7 +379,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String targetVersion;
 
     /**
-     * <p>The subscription period.</p>
+     * <p>The subscription duration.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -388,7 +388,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String usedTime;
 
     /**
-     * <p>The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.</p>
+     * <p>The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-*********************</p>
@@ -397,7 +397,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The VPC ID.</p>
+     * <p>The ID of the virtual private cloud (VPC).</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-********************</p>
@@ -406,7 +406,7 @@ public class CreateApplicationShrinkRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.</p>
+     * <p>The VPC NAT gateway ID of the customer-managed NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The gateway must be in the same VPC as the application, use the private network type, and be active.</p>
      * 
      * <strong>example:</strong>
      * <p>ngw-xxx</p>

@@ -1,3 +1,7 @@
+2026-12-25 Version: 9.7.5
+- Update API CreateApplication: add response parameters Body.ModelSpaceName.
+
+
 2026-12-24 Version: 9.7.4
 - Update API CreateKnowledgeBase: add request parameters Administrators.
 - Update API CreateKnowledgeBase: add request parameters EmbeddingDimension.

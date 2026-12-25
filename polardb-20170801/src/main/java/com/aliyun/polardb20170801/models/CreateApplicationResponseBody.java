@@ -29,6 +29,15 @@ public class CreateApplicationResponseBody extends TeaModel {
     public String description;
 
     /**
+     * <p>The name of the model space. This parameter is returned when the model space is formally created and used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pms-app01a2b3c4d5e6f7</p>
+     */
+    @NameInMap("ModelSpaceName")
+    public String modelSpaceName;
+
+    /**
      * <p>The generated order ID.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +56,7 @@ public class CreateApplicationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the resources are sufficient. This parameter is returned only when <code>DryRun</code> is set to <code>true</code>.</p>
+     * <p>Indicates whether the resources are sufficient. This parameter is returned only when DryRun is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -56,7 +65,7 @@ public class CreateApplicationResponseBody extends TeaModel {
     public Boolean resourceAvailable;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-********************</p>
@@ -65,7 +74,7 @@ public class CreateApplicationResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Indicates whether the model space is used. This parameter is returned when DryRun is set to true.</p>
+     * <p>Indicates whether the model space is used. This parameter is returned during a dry run.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -100,6 +109,14 @@ public class CreateApplicationResponseBody extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public CreateApplicationResponseBody setModelSpaceName(String modelSpaceName) {
+        this.modelSpaceName = modelSpaceName;
+        return this;
+    }
+    public String getModelSpaceName() {
+        return this.modelSpaceName;
     }
 
     public CreateApplicationResponseBody setOrderId(String orderId) {
