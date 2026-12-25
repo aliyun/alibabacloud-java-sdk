@@ -59,7 +59,7 @@ public class DescribeImageListRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The maximum number of entries to return per page during paging in a paged query. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The maximum number of entries to return on each page in a paged query. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -71,7 +71,7 @@ public class DescribeImageListRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that specifies the starting position for the query. If this parameter is empty, the query starts from the beginning.</p>
+     * <p>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6kw9dGL5jves2FS9RLq****</p>

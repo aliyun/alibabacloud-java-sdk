@@ -178,7 +178,10 @@ public class DescribeImageListResponseBody extends TeaModel {
         public String imageName;
 
         /**
-         * <p>The image distribution information by region. The key is the region, and the value is the distribution information.</p>
+         * <p>The image distribution region information. The key is the region and the value is the distribution information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;cn-hangzhou&quot;:{&quot;DistributeStatus&quot;:&quot;AVAILABLE&quot;,&quot;Progress&quot;:&quot;100%&quot;}}</p>
          */
         @NameInMap("ImageRegionDistributeMap")
         public java.util.Map<String, DataImageRegionDistributeMapValue> imageRegionDistributeMap;
@@ -188,6 +191,15 @@ public class DescribeImageListResponseBody extends TeaModel {
          */
         @NameInMap("ImageRegionList")
         public java.util.List<String> imageRegionList;
+
+        /**
+         * <p>The image source: user creation, import, or push.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>User creation</p>
+         */
+        @NameInMap("ImageSource")
+        public String imageSource;
 
         /**
          * <p>The image type.</p>
@@ -233,6 +245,33 @@ public class DescribeImageListResponseBody extends TeaModel {
          */
         @NameInMap("RenderingType")
         public String renderingType;
+
+        /**
+         * <p>Indicates whether an available data cloud disk snapshot is associated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("SnapshotAssociated")
+        public Boolean snapshotAssociated;
+
+        /**
+         * <p>The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>s-bp1iw2kvmy0u63yaqq10</p>
+         */
+        @NameInMap("SnapshotId")
+        public String snapshotId;
+
+        /**
+         * <p>The snapshot size (GB).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        @NameInMap("SnapshotSizeGb")
+        public Integer snapshotSizeGb;
 
         /**
          * <p>The image status.</p>
@@ -329,6 +368,14 @@ public class DescribeImageListResponseBody extends TeaModel {
             return this.imageRegionList;
         }
 
+        public DescribeImageListResponseBodyData setImageSource(String imageSource) {
+            this.imageSource = imageSource;
+            return this;
+        }
+        public String getImageSource() {
+            return this.imageSource;
+        }
+
         public DescribeImageListResponseBodyData setImageType(String imageType) {
             this.imageType = imageType;
             return this;
@@ -367,6 +414,30 @@ public class DescribeImageListResponseBody extends TeaModel {
         }
         public String getRenderingType() {
             return this.renderingType;
+        }
+
+        public DescribeImageListResponseBodyData setSnapshotAssociated(Boolean snapshotAssociated) {
+            this.snapshotAssociated = snapshotAssociated;
+            return this;
+        }
+        public Boolean getSnapshotAssociated() {
+            return this.snapshotAssociated;
+        }
+
+        public DescribeImageListResponseBodyData setSnapshotId(String snapshotId) {
+            this.snapshotId = snapshotId;
+            return this;
+        }
+        public String getSnapshotId() {
+            return this.snapshotId;
+        }
+
+        public DescribeImageListResponseBodyData setSnapshotSizeGb(Integer snapshotSizeGb) {
+            this.snapshotSizeGb = snapshotSizeGb;
+            return this;
+        }
+        public Integer getSnapshotSizeGb() {
+            return this.snapshotSizeGb;
         }
 
         public DescribeImageListResponseBodyData setStatus(String status) {

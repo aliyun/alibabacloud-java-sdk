@@ -3775,7 +3775,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries images.</p>
+     * <p>Queries the list of images.</p>
      * 
      * @param request DescribeImageListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3845,7 +3845,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries images.</p>
+     * <p>Queries the list of images.</p>
      * 
      * @param request DescribeImageListRequest
      * @return DescribeImageListResponse
