@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class PutExporterOutputRequest extends TeaModel {
     /**
-     * <p>The data export configuration. It is a JSON object string that must contain the following fields:</p>
+     * <p>The data export configuration. The value is a JSON object string and must contain the following fields:</p>
      * <ul>
-     * <li>endpoint: the domain name for Simple Log Service (SLS) data.</li>
+     * <li>endpoint: the domain name corresponding to the Simple Log Service (SLS) data.</li>
      * <li>project: the project.</li>
      * <li>logstore: the Logstore.</li>
      * <li>ak: the AccessKey ID.</li>
@@ -41,7 +41,7 @@ public class PutExporterOutputRequest extends TeaModel {
     public String destName;
 
     /**
-     * <p>The destination service for the export.</p>
+     * <p>The destination service for data export.</p>
      * 
      * <strong>example:</strong>
      * <p>sls</p>

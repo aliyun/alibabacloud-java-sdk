@@ -1605,6 +1605,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>用户在云监控注册其他云的AK信息</p>
+     * 
+     * @param request CreateUserCloudAccessRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateUserCloudAccessResponse
+     */
+    public CreateUserCloudAccessResponse createUserCloudAccessWithOptions(CreateUserCloudAccessRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccessDesc)) {
+            query.put("CloudAccessDesc", request.cloudAccessDesc);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccessKey)) {
+            query.put("CloudAccessKey", request.cloudAccessKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccessSecret)) {
+            query.put("CloudAccessSecret", request.cloudAccessSecret);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudType)) {
+            query.put("CloudType", request.cloudType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudUserId)) {
+            query.put("CloudUserId", request.cloudUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.kmsKeyRegion)) {
+            query.put("KmsKeyRegion", request.kmsKeyRegion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.kmsMainKeyId)) {
+            query.put("KmsMainKeyId", request.kmsMainKeyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateUserCloudAccess"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateUserCloudAccessResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>用户在云监控注册其他云的AK信息</p>
+     * 
+     * @param request CreateUserCloudAccessRequest
+     * @return CreateUserCloudAccessResponse
+     */
+    public CreateUserCloudAccessResponse createUserCloudAccess(CreateUserCloudAccessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createUserCloudAccessWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
      * <p>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
@@ -2028,7 +2096,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DeleteExporterRule API operation to delete export rules.</p>
+     * <p>Invokes the DeleteExporterRule operation to delete data export rules.</p>
      * 
      * @deprecated OpenAPI DeleteExporterRule is deprecated
      * 
@@ -2064,7 +2132,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DeleteExporterRule API operation to delete export rules.</p>
+     * <p>Invokes the DeleteExporterRule operation to delete data export rules.</p>
      * 
      * @deprecated OpenAPI DeleteExporterRule is deprecated
      * 
@@ -2881,6 +2949,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</p>
+     * 
+     * @param request DeleteResourceReportTaskRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteResourceReportTaskResponse
+     */
+    public DeleteResourceReportTaskResponse deleteResourceReportTaskWithOptions(DeleteResourceReportTaskRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.reportTaskUuid)) {
+            query.put("ReportTaskUuid", request.reportTaskUuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteResourceReportTask"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteResourceReportTaskResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.</p>
+     * 
+     * @param request DeleteResourceReportTaskRequest
+     * @return DeleteResourceReportTaskResponse
+     */
+    public DeleteResourceReportTaskResponse deleteResourceReportTask(DeleteResourceReportTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteResourceReportTaskWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <code>TaskId</code>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <code>ResourceQuota.SiteMonitorTask</code> and the <code>SuitInfo</code> plan information. If the available quota is insufficient, adjust the plan or quota first.</p>
      * 
@@ -2932,6 +3044,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteSiteMonitorsResponse deleteSiteMonitors(DeleteSiteMonitorsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteSiteMonitorsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.</p>
+     * 
+     * @param request DeleteUserCloudAccessRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteUserCloudAccessResponse
+     */
+    public DeleteUserCloudAccessResponse deleteUserCloudAccessWithOptions(DeleteUserCloudAccessRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cloudAccessId)) {
+            query.put("CloudAccessId", request.cloudAccessId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteUserCloudAccess"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteUserCloudAccessResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.</p>
+     * 
+     * @param request DeleteUserCloudAccessRequest
+     * @return DeleteUserCloudAccessResponse
+     */
+    public DeleteUserCloudAccessResponse deleteUserCloudAccess(DeleteUserCloudAccessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteUserCloudAccessWithOptions(request, runtime);
     }
 
     /**
@@ -6720,6 +6876,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the packet capture data generated during the execution of a site monitoring task.</p>
+     * 
+     * @param request DescribeSiteMonitorExecutionPackageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSiteMonitorExecutionPackageResponse
+     */
+    public DescribeSiteMonitorExecutionPackageResponse describeSiteMonitorExecutionPackageWithOptions(DescribeSiteMonitorExecutionPackageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.probeIp)) {
+            query.put("ProbeIp", request.probeIp);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transactionId)) {
+            query.put("TransactionId", request.transactionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSiteMonitorExecutionPackage"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSiteMonitorExecutionPackageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the packet capture data generated during the execution of a site monitoring task.</p>
+     * 
+     * @param request DescribeSiteMonitorExecutionPackageRequest
+     * @return DescribeSiteMonitorExecutionPackageResponse
+     */
+    public DescribeSiteMonitorExecutionPackageResponse describeSiteMonitorExecutionPackage(DescribeSiteMonitorExecutionPackageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeSiteMonitorExecutionPackageWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>This topic provides an example of how to query the details about the detection points of the carrier “Unicom” in the city of “Guiyang”.</p>
      * 
@@ -8090,6 +8306,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>获取拨测使用的文件的上传URL</p>
+     * 
+     * @param request GetSyntheticFileUploadURLRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSyntheticFileUploadURLResponse
+     */
+    public GetSyntheticFileUploadURLResponse getSyntheticFileUploadURLWithOptions(GetSyntheticFileUploadURLRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fileName)) {
+            query.put("FileName", request.fileName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fileType)) {
+            query.put("FileType", request.fileType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSyntheticFileUploadURL"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSyntheticFileUploadURLResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>获取拨测使用的文件的上传URL</p>
+     * 
+     * @param request GetSyntheticFileUploadURLRequest
+     * @return GetSyntheticFileUploadURLResponse
+     */
+    public GetSyntheticFileUploadURLResponse getSyntheticFileUploadURL(GetSyntheticFileUploadURLRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getSyntheticFileUploadURLWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
      * <p>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</p>
@@ -8883,6 +9147,51 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.</p>
+     * 
+     * @deprecated OpenAPI OpenCmsService is deprecated
+     * 
+     * @param request OpenCmsServiceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return OpenCmsServiceResponse
+     */
+    @Deprecated
+    // Deprecated
+    public OpenCmsServiceResponse openCmsServiceWithOptions(OpenCmsServiceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "OpenCmsService"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new OpenCmsServiceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.</p>
+     * 
+     * @deprecated OpenAPI OpenCmsService is deprecated
+     * 
+     * @param request OpenCmsServiceRequest
+     * @return OpenCmsServiceResponse
+     */
+    @Deprecated
+    // Deprecated
+    public OpenCmsServiceResponse openCmsService(OpenCmsServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.openCmsServiceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Creates or modifies an alert contact.</p>
      * 
      * @param request PutContactRequest
@@ -9446,7 +9755,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</p>
+     * <p>Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -9499,7 +9808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.</p>
+     * <p>Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -10319,6 +10628,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public RemoveTagsResponse removeTags(RemoveTagsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.removeTagsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</p>
+     * 
+     * @param request ReportSyntheticFileUploadedRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ReportSyntheticFileUploadedResponse
+     */
+    public ReportSyntheticFileUploadedResponse reportSyntheticFileUploadedWithOptions(ReportSyntheticFileUploadedRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fileName)) {
+            query.put("FileName", request.fileName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fileType)) {
+            query.put("FileType", request.fileType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ReportSyntheticFileUploaded"),
+            new TeaPair("version", "2019-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ReportSyntheticFileUploadedResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.</p>
+     * 
+     * @param request ReportSyntheticFileUploadedRequest
+     * @return ReportSyntheticFileUploadedResponse
+     */
+    public ReportSyntheticFileUploadedResponse reportSyntheticFileUploaded(ReportSyntheticFileUploadedRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.reportSyntheticFileUploadedWithOptions(request, runtime);
     }
 
     /**
