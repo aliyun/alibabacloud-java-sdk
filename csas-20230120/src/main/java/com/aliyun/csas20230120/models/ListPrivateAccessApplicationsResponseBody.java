@@ -172,10 +172,10 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public String applicationId;
 
         /**
-         * <p>Specifies whether the application is automatically created. Valid values:</p>
+         * <p>Specifies whether the application is created by automatic creation. Valid values:</p>
          * <ul>
-         * <li>0: Manual creation.</li>
-         * <li>1: Automatic creation.</li>
+         * <li>0: The application is manually created.</li>
+         * <li>1: The application is automatically created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -187,8 +187,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The browser access mode. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled.</li>
-         * <li><strong>Disabled</strong>: disabled.</li>
+         * <li><strong>Enabled</strong>: Enabled.</li>
+         * <li><strong>Disabled</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -200,8 +200,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The configuration mode. Valid values:</p>
          * <ul>
-         * <li>Empty string: default mode.</li>
-         * <li>Precise: precise mode.</li>
+         * <li>Empty string: The default mode.</li>
+         * <li>Precise: The precise mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +235,13 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.</p>
+         * <p>The list of download control policy IDs associated with the application.</p>
+         */
+        @NameInMap("DownloadControlPolicyIds")
+        public java.util.List<String> downloadControlPolicyIds;
+
+        /**
+         * <p>The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.</p>
          */
         @NameInMap("HealthCheckConfig")
         public HealthCheckConfig healthCheckConfig;
@@ -243,8 +249,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The health check mode. Valid values:</p>
          * <ul>
-         * <li>OnAccess: check upon access.</li>
-         * <li>Continuous: continuous check.</li>
+         * <li>OnAccess: checks upon access.</li>
+         * <li>Continuous: continuous checks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,7 +293,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public java.util.List<String> policyIds;
 
         /**
-         * <p>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</p>
+         * <p>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicates.</p>
          */
         @NameInMap("PortRanges")
         public java.util.List<ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges> portRanges;
@@ -315,8 +321,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The status of the private access application. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled</li>
-         * <li><strong>Disabled</strong>: disabled</li>
+         * <li><strong>Enabled</strong>: Enabled.</li>
+         * <li><strong>Disabled</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -406,6 +412,14 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public ListPrivateAccessApplicationsResponseBodyApplications setDownloadControlPolicyIds(java.util.List<String> downloadControlPolicyIds) {
+            this.downloadControlPolicyIds = downloadControlPolicyIds;
+            return this;
+        }
+        public java.util.List<String> getDownloadControlPolicyIds() {
+            return this.downloadControlPolicyIds;
         }
 
         public ListPrivateAccessApplicationsResponseBodyApplications setHealthCheckConfig(HealthCheckConfig healthCheckConfig) {

@@ -5586,7 +5586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a private access application under the current Alibaba Cloud account.</p>
+     * <p>Queries the details of a private access application within the current Alibaba Cloud account.</p>
      * 
      * @param request GetPrivateAccessApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5614,7 +5614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a private access application under the current Alibaba Cloud account.</p>
+     * <p>Queries the details of a private access application within the current Alibaba Cloud account.</p>
      * 
      * @param request GetPrivateAccessApplicationRequest
      * @return GetPrivateAccessApplicationResponse
@@ -5836,7 +5836,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of user terminal devices in the current Alibaba Cloud account.</p>
+     * <p>Queries the details of user terminal devices under the current Alibaba Cloud account.</p>
      * 
      * @param request GetUserDeviceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5864,7 +5864,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of user terminal devices in the current Alibaba Cloud account.</p>
+     * <p>Queries the details of user terminal devices under the current Alibaba Cloud account.</p>
      * 
      * @param request GetUserDeviceRequest
      * @return GetUserDeviceResponse
@@ -7988,7 +7988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of all private access applications within the current Alibaba Cloud account.</p>
+     * <p>Queries the details of all private access applications in the current Alibaba Cloud account.</p>
      * 
      * @param request ListPrivateAccessApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8060,7 +8060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of all private access applications within the current Alibaba Cloud account.</p>
+     * <p>Queries the details of all private access applications in the current Alibaba Cloud account.</p>
      * 
      * @param request ListPrivateAccessApplicationsRequest
      * @return ListPrivateAccessApplicationsResponse
@@ -8152,7 +8152,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about all internal access tags within the current Alibaba Cloud account.</p>
+     * <p>Queries the information about all private access tags under the current Alibaba Cloud account.</p>
      * 
      * @param request ListPrivateAccessTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8180,7 +8180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about all internal access tags within the current Alibaba Cloud account.</p>
+     * <p>Queries the information about all private access tags under the current Alibaba Cloud account.</p>
      * 
      * @param request ListPrivateAccessTagsRequest
      * @return ListPrivateAccessTagsResponse
@@ -8924,7 +8924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of user terminal devices under the current Alibaba Cloud account.</p>
+     * <p>Queries the list of user endpoint devices under the current Alibaba Cloud account.</p>
      * 
      * @param request ListUserDevicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9056,7 +9056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of user terminal devices under the current Alibaba Cloud account.</p>
+     * <p>Queries the list of user endpoint devices under the current Alibaba Cloud account.</p>
      * 
      * @param request ListUserDevicesRequest
      * @return ListUserDevicesResponse

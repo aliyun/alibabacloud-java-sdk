@@ -20,7 +20,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of terminal devices.</p>
+     * <p>The total number of endpoints.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,7 +59,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
 
     public static class ListUserDevicesResponseBodyDevicesNetInterfaceInfo extends TeaModel {
         /**
-         * <p>The MAC address of the network interface.</p>
+         * <p>The MAC address of the NIC.</p>
          * 
          * <strong>example:</strong>
          * <p>00:16:XX:XX:7c:46</p>
@@ -68,7 +68,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String mac;
 
         /**
-         * <p>The name of the network interface.</p>
+         * <p>The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.</p>
          * 
          * <strong>example:</strong>
          * <p>eth0</p>
@@ -240,7 +240,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String department;
 
         /**
-         * <p>The ownership of the terminal device. Valid values:</p>
+         * <p>The ownership of the endpoint device. Valid values:</p>
          * <ul>
          * <li><strong>Personal</strong>: Personal device.</li>
          * <li><strong>Company</strong>: Corporate device.</li>
@@ -288,14 +288,14 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String deviceTag;
 
         /**
-         * <p>The terminal device operating system type. Valid values:</p>
+         * <p>The operating system type of the endpoint device. Valid values:</p>
          * <ul>
          * <li><strong>Windows</strong>: Windows.</li>
          * <li><strong>macOS</strong>: macOS.</li>
          * <li><strong>Linux</strong>: Linux.</li>
          * <li><strong>Android</strong>: Android.</li>
          * <li><strong>iOS</strong>: iOS.</li>
-         * <li><strong>Windows_Wuying</strong>: Wuying cloud desktop.</li>
+         * <li><strong>Windows_Wuying</strong>: WUYING Workspace.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -323,7 +323,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String disk;
 
         /**
-         * <p>The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.</p>
+         * <p>The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Unsupported</p>
@@ -335,7 +335,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
          * <p>The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>The current operating system version does not support BitLocker.</p>
+         * <p>The current operating system version does not support BitLocker</p>
          */
         @NameInMap("DiskEncryptStatusReason")
         public String diskEncryptStatusReason;
@@ -398,7 +398,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String iaStatus;
 
         /**
-         * <p>The internal IP address of the terminal device.</p>
+         * <p>The internal IP address of the endpoint device.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -407,7 +407,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String innerIP;
 
         /**
-         * <p>Indicates whether the device is joined to an AD domain.</p>
+         * <p>Indicates whether the device is added to an Active Directory (AD) domain.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -416,7 +416,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public Boolean joinAdDomain;
 
         /**
-         * <p>The MAC address of the terminal device.</p>
+         * <p>The MAC address of the endpoint device.</p>
          * 
          * <strong>example:</strong>
          * <p>00:16:XX:XX:7c:46</p>
@@ -454,7 +454,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String nacStatus;
 
         /**
-         * <p>The list of network interfaces.</p>
+         * <p>The list of network interface cards (NICs) on the endpoint.</p>
          */
         @NameInMap("NetInterfaceInfo")
         public java.util.List<ListUserDevicesResponseBodyDevicesNetInterfaceInfo> netInterfaceInfo;
@@ -512,8 +512,8 @@ public class ListUserDevicesResponseBody extends TeaModel {
         /**
          * <p>Specifies whether sharing is enabled for the device. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Sharing is enabled.</li>
-         * <li><strong>false</strong>: Sharing is disabled.</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -568,7 +568,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String snSystem;
 
         /**
-         * <p>The logon IP address of the terminal device.</p>
+         * <p>The logon IP address of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>11.49.XX.XX</p>
@@ -577,7 +577,7 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String srcIP;
 
         /**
-         * <p>The last online time of the terminal device, in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-08-24 19:04:42</p>
@@ -595,10 +595,10 @@ public class ListUserDevicesResponseBody extends TeaModel {
         public String username;
 
         /**
-         * <p>The name of the office area.</p>
+         * <p>The name of the office zone.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test office area</p>
+         * <p>Test Office Zone</p>
          */
         @NameInMap("Workshop")
         public String workshop;

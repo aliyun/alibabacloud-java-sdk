@@ -40,18 +40,12 @@ public class AddressGroup extends TeaModel {
     public static class AddressGroupPorts extends TeaModel {
         /**
          * <p>Start port. Must be less than or equal to the end port.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123</p>
          */
         @NameInMap("Begin")
         public Integer begin;
 
         /**
          * <p>End port. Must be greater than or equal to the start port.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1234</p>
          */
         @NameInMap("End")
         public Integer end;

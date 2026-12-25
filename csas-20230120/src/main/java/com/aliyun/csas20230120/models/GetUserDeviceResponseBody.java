@@ -84,7 +84,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
 
     public static class GetUserDeviceResponseBodyDeviceNetInterfaceInfo extends TeaModel {
         /**
-         * <p>The MAC address of the NIC.</p>
+         * <p>The MAC address of the network interface.</p>
          * 
          * <strong>example:</strong>
          * <p>00:16:XX:XX:7c:46</p>
@@ -93,7 +93,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String mac;
 
         /**
-         * <p>The name of the NIC.</p>
+         * <p>The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.</p>
          * 
          * <strong>example:</strong>
          * <p>eth0</p>
@@ -126,7 +126,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
 
     public static class GetUserDeviceResponseBodyDeviceProcesses extends TeaModel {
         /**
-         * <p>The percentage of CPU usage by the process.</p>
+         * <p>The CPU usage percentage of the process.</p>
          * 
          * <strong>example:</strong>
          * <p>0.05</p>
@@ -204,8 +204,8 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The client status. Valid values:</p>
          * <ul>
-         * <li><strong>Online</strong>: online</li>
-         * <li><strong>Offline</strong>: offline</li>
+         * <li><strong>Online</strong>: Online.</li>
+         * <li><strong>Offline</strong>: Offline.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -224,11 +224,11 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String appVersion;
 
         /**
-         * <p>The passwordless login status of the device. Valid values:</p>
+         * <p>The passwordless logon status of the device. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled</li>
-         * <li><strong>Disabled</strong>: disabled</li>
-         * <li><strong>Unprovisioned</strong>: unprovisioned</li>
+         * <li>Enabled: Active.</li>
+         * <li>Disabled: Inactive.</li>
+         * <li>Unprovisioned: Not enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,7 +238,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String autoLoginStatus;
 
         /**
-         * <p>The battery health.</p>
+         * <p>The battery health percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -346,7 +346,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String countryZh;
 
         /**
-         * <p>The registration time of the endpoint device. The format is YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The registration time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-16 17:18:46</p>
@@ -366,8 +366,8 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The ownership of the endpoint device. Valid values:</p>
          * <ul>
-         * <li><strong>Personal</strong>: personal device</li>
-         * <li><strong>Company</strong>: company device</li>
+         * <li><strong>Personal</strong>: Personal device.</li>
+         * <li><strong>Company</strong>: Corporate device.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -388,12 +388,12 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The status of the endpoint device. Valid values:</p>
          * <ul>
-         * <li><strong>Online</strong>: online</li>
-         * <li><strong>Offline</strong>: offline</li>
-         * <li><strong>LongTermOffline</strong>: long-term offline</li>
-         * <li><strong>Locked</strong>: locked</li>
-         * <li><strong>Lost</strong>: lost</li>
-         * <li><strong>Unbound</strong>: unbound</li>
+         * <li><strong>Online</strong>: Online.</li>
+         * <li><strong>Offline</strong>: Offline.</li>
+         * <li><strong>LongTermOffline</strong>: Long-term offline.</li>
+         * <li><strong>Locked</strong>: Locked.</li>
+         * <li><strong>Lost</strong>: Reported as lost.</li>
+         * <li><strong>Unbound</strong>: Unbound.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -414,12 +414,12 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The operating system type of the endpoint device. Valid values:</p>
          * <ul>
-         * <li><strong>Windows</strong>: Windows</li>
-         * <li><strong>macOS</strong>: macOS</li>
-         * <li><strong>Linux</strong>: Linux</li>
-         * <li><strong>Android</strong>: Android</li>
-         * <li><strong>iOS</strong>: iOS</li>
-         * <li><strong>Windows_Wuying</strong>: WUYING Workspace</li>
+         * <li><strong>Windows</strong>: Windows.</li>
+         * <li><strong>macOS</strong>: macOS.</li>
+         * <li><strong>Linux</strong>: Linux.</li>
+         * <li><strong>Android</strong>: Android.</li>
+         * <li><strong>iOS</strong>: iOS.</li>
+         * <li><strong>Windows_Wuying</strong>: WUYING Workspace.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -456,7 +456,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public Integer diskAvailable;
 
         /**
-         * <p>The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.</p>
+         * <p>The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Unsupported</p>
@@ -465,7 +465,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String diskEncryptStatus;
 
         /**
-         * <p>The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.</p>
+         * <p>The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>The current operating system version does not support BitLocker</p>
@@ -485,10 +485,10 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The office data protection status. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled</li>
-         * <li><strong>Disabled</strong>: disabled</li>
-         * <li><strong>Unprovisioned</strong>: unprovisioned</li>
-         * <li><strong>Unauthorized</strong>: unauthorized</li>
+         * <li><strong>Enabled</strong>: Enabled.</li>
+         * <li><strong>Disabled</strong>: Shutdown.</li>
+         * <li><strong>Unprovisioned</strong>: Unprovisioned.</li>
+         * <li><strong>Unauthorized</strong>: No authorization.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -500,8 +500,8 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The anti-intrusion status. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled</li>
-         * <li><strong>Disabled</strong>: disabled</li>
+         * <li><strong>Enabled</strong>: Enabled.</li>
+         * <li><strong>Disabled</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -517,7 +517,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public java.util.List<GetUserDeviceResponseBodyDeviceHistoryUsers> historyUsers;
 
         /**
-         * <p>The name of the endpoint device.</p>
+         * <p>The hostname of the endpoint device.</p>
          * 
          * <strong>example:</strong>
          * <p>win10-64bit</p>
@@ -528,9 +528,9 @@ public class GetUserDeviceResponseBody extends TeaModel {
         /**
          * <p>The Internet access status. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled</li>
-         * <li><strong>Disabled</strong>: disabled</li>
-         * <li><strong>Unprovisioned</strong>: unprovisioned</li>
+         * <li><strong>Enabled</strong>: Enabled.</li>
+         * <li><strong>Disabled</strong>: Disabled.</li>
+         * <li><strong>Unprovisioned</strong>: Unprovisioned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -549,7 +549,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String innerIP;
 
         /**
-         * <p>Indicates whether the endpoint has joined an Active Directory (AD) domain.</p>
+         * <p>Specifies whether the endpoint is joined to an Active Directory (AD) domain.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -573,7 +573,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public java.util.List<String> matchDeviceGroupIds;
 
         /**
-         * <p>The memory capacity of the terminal device. Unit: GB.</p>
+         * <p>The memory capacity of the endpoint. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>16</p>
@@ -596,7 +596,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String nacStatus;
 
         /**
-         * <p>The list of network interface controllers (NICs) of the terminal device.</p>
+         * <p>The list of network interfaces on the endpoint.</p>
          */
         @NameInMap("NetInterfaceInfo")
         public java.util.List<GetUserDeviceResponseBodyDeviceNetInterfaceInfo> netInterfaceInfo;
@@ -616,7 +616,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String paStatus;
 
         /**
-         * <p>The list of running processes on the terminal device.</p>
+         * <p>The list of running processes on the endpoint.</p>
          */
         @NameInMap("Processes")
         public java.util.List<GetUserDeviceResponseBodyDeviceProcesses> processes;
@@ -658,7 +658,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String saseUserId;
 
         /**
-         * <p>Indicates whether sharing is enabled for the device. Valid values:</p>
+         * <p>Specifies whether sharing is enabled for the device. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Sharing is enabled.</li>
          * <li><strong>false</strong>: Sharing is disabled.</li>
@@ -716,7 +716,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String snSystem;
 
         /**
-         * <p>The logon IP address of the terminal device.</p>
+         * <p>The logon IP address of the endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>106.14.XX.XX</p>
@@ -725,7 +725,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public String srcIP;
 
         /**
-         * <p>The timestamp when the terminal process information was collected.</p>
+         * <p>The timestamp when the endpoint process information was collected.</p>
          * 
          * <strong>example:</strong>
          * <p>1775096714</p>
@@ -734,7 +734,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
         public Long terminalInfoCollectTime;
 
         /**
-         * <p>The last online time of the terminal device. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-08-24 19:04:42</p>

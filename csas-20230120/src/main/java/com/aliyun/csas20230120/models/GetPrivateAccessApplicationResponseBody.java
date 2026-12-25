@@ -96,7 +96,7 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public Boolean mobile;
 
         /**
-         * <p>Specifies whether to display the application on the web portal.</p>
+         * <p>Specifies whether to display the application on the portal website.</p>
          */
         @NameInMap("Web")
         public Boolean web;
@@ -155,10 +155,10 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public String applicationId;
 
         /**
-         * <p>Specifies whether the application is automatically created. Valid values:</p>
+         * <p>Specifies whether the application is an automatic creation. Valid values:</p>
          * <ul>
-         * <li>0: Manually created.</li>
-         * <li>1: Automatically created.</li>
+         * <li>0: Manual creation.</li>
+         * <li>1: Automatic creation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,8 +183,8 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         /**
          * <p>The configuration mode. Valid values:</p>
          * <ul>
-         * <li>Empty string: default mode.</li>
-         * <li>Precise: precise mode.</li>
+         * <li>Empty string: Default mode.</li>
+         * <li>Precise: Precise mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,7 +218,13 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The health check configuration. This parameter contains a valid configuration only when the health check mode is set to Continuous.</p>
+         * <p>The list of download control policy IDs associated with the application.</p>
+         */
+        @NameInMap("DownloadControlPolicyIds")
+        public java.util.List<String> downloadControlPolicyIds;
+
+        /**
+         * <p>The health check configuration. This parameter contains a valid configuration only when the health check mode is Continuous.</p>
          */
         @NameInMap("HealthCheckConfig")
         public HealthCheckConfig healthCheckConfig;
@@ -226,8 +232,8 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         /**
          * <p>The health check mode. Valid values:</p>
          * <ul>
-         * <li>OnAccess: Check on access.</li>
-         * <li>Continuous: Continuous check.</li>
+         * <li>OnAccess: Checks upon access.</li>
+         * <li>Continuous: Checks continuously.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -237,13 +243,13 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public String healthCheckMode;
 
         /**
-         * <p>The application configuration for the browser access mode.</p>
+         * <p>The application configuration in browser access mode.</p>
          */
         @NameInMap("L7Config")
         public PAL7Config l7Config;
 
         /**
-         * <p>The mapped proxy domain name for the browser access mode.</p>
+         * <p>The mapped proxy domain name in browser access mode.</p>
          * 
          * <strong>example:</strong>
          * <p>app.example.com</p>
@@ -252,7 +258,7 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public String l7ProxyDomainAutomatic;
 
         /**
-         * <p>The custom proxy domain name for the browser access mode.</p>
+         * <p>The custom proxy domain name in browser access mode.</p>
          * 
          * <strong>example:</strong>
          * <p>app.example.com</p>
@@ -276,7 +282,7 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public java.util.List<String> policyIds;
 
         /**
-         * <p>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.</p>
+         * <p>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</p>
          */
         @NameInMap("PortRanges")
         public java.util.List<GetPrivateAccessApplicationResponseBodyApplicationPortRanges> portRanges;
@@ -291,8 +297,8 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
          * <p>The protocol of the private access application. Valid values:</p>
          * <ul>
          * <li><strong>All</strong>: All protocols.</li>
-         * <li><strong>TCP</strong>.</li>
-         * <li><strong>UDP</strong>.</li>
+         * <li><strong>TCP</strong>: TCP.</li>
+         * <li><strong>UDP</strong>: UDP.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -321,7 +327,7 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public java.util.List<String> tagIds;
 
         /**
-         * <p>The unauthorized application access request configuration.</p>
+         * <p>The configuration for unauthorized application access requests.</p>
          */
         @NameInMap("UnauthorizedAccessConfig")
         public PAApplicationUnauthorizedAccessConfig unauthorizedAccessConfig;
@@ -401,6 +407,14 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public GetPrivateAccessApplicationResponseBodyApplication setDownloadControlPolicyIds(java.util.List<String> downloadControlPolicyIds) {
+            this.downloadControlPolicyIds = downloadControlPolicyIds;
+            return this;
+        }
+        public java.util.List<String> getDownloadControlPolicyIds() {
+            return this.downloadControlPolicyIds;
         }
 
         public GetPrivateAccessApplicationResponseBodyApplication setHealthCheckConfig(HealthCheckConfig healthCheckConfig) {

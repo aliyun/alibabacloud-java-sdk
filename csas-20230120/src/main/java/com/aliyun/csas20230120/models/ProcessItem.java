@@ -4,44 +4,15 @@ package com.aliyun.csas20230120.models;
 import com.aliyun.tea.*;
 
 public class ProcessItem extends TeaModel {
-    /**
-     * <p>The bundle identifier of the application to which the process belongs. For example, com.apple.Terminal is the bundle identifier of the macOS Terminal application.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>com.apple.Terminal</p>
-     */
     @NameInMap("BundleId")
     public String bundleId;
 
-    /**
-     * <p>The operating system type of the user terminal device to which the process belongs. Valid values:</p>
-     * <ul>
-     * <li>windows: Windows.</li>
-     * <li>macOS: macOS.</li>
-     * <li>linux: Linux.</li>
-     * </ul>
-     * 
-     * <strong>example:</strong>
-     * <p>macOS</p>
-     */
     @NameInMap("DevType")
     public String devType;
 
-    /**
-     * <p>The process directory path.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>/System/Applications/Utilities/Terminal.app/Contents/MacOS</p>
-     */
     @NameInMap("Directory")
     public String directory;
 
-    /**
-     * <p>The process name.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>Terminal</p>
-     */
     @NameInMap("Process")
     public String process;
 

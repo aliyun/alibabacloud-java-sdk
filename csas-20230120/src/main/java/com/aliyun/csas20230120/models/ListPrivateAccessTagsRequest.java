@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListPrivateAccessTagsRequest extends TeaModel {
     /**
-     * <p>The ID of the internal access application. You can obtain the application ID by calling the following operations:</p>
+     * <p>The ID of the private access application. You can obtain the value from the following operations:</p>
      * <ul>
-     * <li><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: queries all internal access applications.</li>
-     * <li><a href="~~CreatePrivateAccessApplication~~">CreatePrivateAccessApplication</a>: creates an internal access application.</li>
+     * <li><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: List private access applications.</li>
+     * <li><a href="~~CreatePrivateAccessApplication~~">CreatePrivateAccessApplication</a>: Create a private access application.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ListPrivateAccessTagsRequest extends TeaModel {
     public String applicationId;
 
     /**
-     * <p>The page number. Valid values: 1 to 10000.</p>
+     * <p>The page number for paging in a paged query. Valid values: 1 to 10000.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class ListPrivateAccessTagsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The name of the internal access tag. The name must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).</p>
+     * <p>The name of the private access tag. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>tag_name</p>
@@ -37,7 +37,7 @@ public class ListPrivateAccessTagsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 1000.</p>
+     * <p>The page size Settings for paging in a paged query. Valid values: 1 to 1000.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,10 +47,10 @@ public class ListPrivateAccessTagsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the internal access policy. You can obtain the policy ID by calling the following operations:</p>
+     * <p>The ID of the private access policy. You can obtain the value from the following operations:</p>
      * <ul>
-     * <li><a href="~~ListPrivateAccessPolices~~">ListPrivateAccessPolices</a>: queries all internal access policies.</li>
-     * <li><a href="~~CreatePrivateAccessPolicy~~">CreatePrivateAccessPolicy</a>: creates an internal access policy.</li>
+     * <li><a href="~~ListPrivateAccessPolices~~">ListPrivateAccessPolices</a>: List private access policies.</li>
+     * <li><a href="~~CreatePrivateAccessPolicy~~">CreatePrivateAccessPolicy</a>: Create a private access policy.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class ListPrivateAccessTagsRequest extends TeaModel {
     public String policyId;
 
     /**
-     * <p>Specifies whether to enable the simple query mode. A value of true specifies that policy IDs are not queried.</p>
+     * <p>Specifies whether to enable the simple query mode. A value of true indicates that the PolicyId field is not queried.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -69,7 +69,7 @@ public class ListPrivateAccessTagsRequest extends TeaModel {
     public Boolean simpleMode;
 
     /**
-     * <p>The IDs of internal access tags. You can specify up to 100 tag IDs.</p>
+     * <p>The IDs of the private access tags. You can specify up to 100 private access tag IDs.</p>
      */
     @NameInMap("TagIds")
     public java.util.List<String> tagIds;

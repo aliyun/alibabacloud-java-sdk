@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPrivateAccessTagsResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>54C1D236-CDB9-586C-B44D-AFDCEA195545</p>
@@ -14,13 +14,13 @@ public class ListPrivateAccessTagsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The internal access tags.</p>
+     * <p>The list of private access tags.</p>
      */
     @NameInMap("Tags")
     public java.util.List<ListPrivateAccessTagsResponseBodyTags> tags;
 
     /**
-     * <p>The total number of internal access tags.</p>
+     * <p>The total number of private access tags.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,13 +59,13 @@ public class ListPrivateAccessTagsResponseBody extends TeaModel {
 
     public static class ListPrivateAccessTagsResponseBodyTags extends TeaModel {
         /**
-         * <p>The IDs of the internal access applications.</p>
+         * <p>The IDs of the private access applications.</p>
          */
         @NameInMap("ApplicationIds")
         public java.util.List<String> applicationIds;
 
         /**
-         * <p>The time when the internal access tag was created.</p>
+         * <p>The time when the private access tag was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-10-10 11:39:34</p>
@@ -74,16 +74,22 @@ public class ListPrivateAccessTagsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the internal access tag.</p>
+         * <p>The description of the private access tag.</p>
          * 
          * <strong>example:</strong>
-         * <p>这是一条内网访问标签</p>
+         * <p>This is a private access tag</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The name of the internal access tag.</p>
+         * <p>The list of download control policy IDs associated with the label.</p>
+         */
+        @NameInMap("DownloadControlPolicyIds")
+        public java.util.List<String> downloadControlPolicyIds;
+
+        /**
+         * <p>The name of the private access tag.</p>
          * 
          * <strong>example:</strong>
          * <p>tag_name</p>
@@ -92,13 +98,13 @@ public class ListPrivateAccessTagsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The IDs of the internal access policies.</p>
+         * <p>The IDs of the private access policies.</p>
          */
         @NameInMap("PolicyIds")
         public java.util.List<String> policyIds;
 
         /**
-         * <p>The ID of the internal access tag.</p>
+         * <p>The ID of the private access tag.</p>
          * 
          * <strong>example:</strong>
          * <p>tag-d3f64e8bdd4a****</p>
@@ -107,10 +113,10 @@ public class ListPrivateAccessTagsResponseBody extends TeaModel {
         public String tagId;
 
         /**
-         * <p>The type of the internal access tag. Valid values:</p>
+         * <p>The type of the private access tag. Valid values:</p>
          * <ul>
-         * <li><strong>Default</strong></li>
-         * <li><strong>Custom</strong></li>
+         * <li><strong>Default</strong>: Default.</li>
+         * <li><strong>Custom</strong>: Custom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -146,6 +152,14 @@ public class ListPrivateAccessTagsResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public ListPrivateAccessTagsResponseBodyTags setDownloadControlPolicyIds(java.util.List<String> downloadControlPolicyIds) {
+            this.downloadControlPolicyIds = downloadControlPolicyIds;
+            return this;
+        }
+        public java.util.List<String> getDownloadControlPolicyIds() {
+            return this.downloadControlPolicyIds;
         }
 
         public ListPrivateAccessTagsResponseBodyTags setName(String name) {
