@@ -5,13 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListResponseRuleFieldsRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
-     * <li><strong>en</strong>: English.<blockquote>
-     * <p>This parameter is required. If you do not specify this parameter, the API returns a 400 error.</p>
-     * </blockquote>
-     * </li>
+     * <li><strong>en</strong>: English.
+     * Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -21,7 +19,7 @@ public class ListResponseRuleFieldsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return in this request.</p>
+     * <p>The maximum number of entries to return for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -30,7 +28,7 @@ public class ListResponseRuleFieldsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that marks the current position for reading. Leave this parameter empty to read from the beginning.</p>
+     * <p>The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -39,10 +37,10 @@ public class ListResponseRuleFieldsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Your assets reside in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Your assets reside outside China.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,7 +50,22 @@ public class ListResponseRuleFieldsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the member to which the administrator switches the view.</p>
+     * <p>The trigger type of the response rule. If this parameter is not specified, common fields are returned.</p>
+     * <ul>
+     * <li><strong>alert</strong>: An alert is triggered.</li>
+     * <li><strong>event</strong>: An event occurs.</li>
+     * <li><strong>event_update</strong>: An alert is associated when an event is updated.</li>
+     * <li><strong>incident_info_changed</strong>: Event information is changed. The event fields and the change fields of the event severity, status, and AI analysis conclusion are returned.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>incident_info_changed</p>
+     */
+    @NameInMap("ResponseTriggerType")
+    public String responseTriggerType;
+
+    /**
+     * <p>The ID of the user whose view the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -108,6 +121,14 @@ public class ListResponseRuleFieldsRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public ListResponseRuleFieldsRequest setResponseTriggerType(String responseTriggerType) {
+        this.responseTriggerType = responseTriggerType;
+        return this;
+    }
+    public String getResponseTriggerType() {
+        return this.responseTriggerType;
     }
 
     public ListResponseRuleFieldsRequest setRoleFor(Long roleFor) {

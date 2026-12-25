@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTagsResponseBody extends TeaModel {
     /**
-     * <p>The reserved field for the number of entries per page. Pagination is not required for tag updates, so this field may be empty.</p>
+     * <p>The reserved field for the number of entries per page. Pagination is not required for updating tags, so this field may be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class UpdateTagsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The reserved token for the next page. Pagination is not required for tag updates, so this field may be empty.</p>
+     * <p>The reserved token for the next page. Pagination is not required for updating tags, so this field may be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</p>
@@ -32,7 +32,7 @@ public class UpdateTagsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The response object for the tag update. This operation does not return the updated tag list. Call ListTags to query the tags.</p>
+     * <p>The response object for the tag update. The current API operation does not return the updated tag list. Use ListTags to query the tags.</p>
      */
     @NameInMap("Tag")
     public UpdateTagsResponseBodyTag tag;
@@ -76,7 +76,7 @@ public class UpdateTagsResponseBody extends TeaModel {
 
     public static class UpdateTagsResponseBodyTag extends TeaModel {
         /**
-         * <p>The reserved field for the tag name. This field may be empty if the update is successful.</p>
+         * <p>The reserved field for the tag name. This field may be empty if the current update is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Reviewed</p>

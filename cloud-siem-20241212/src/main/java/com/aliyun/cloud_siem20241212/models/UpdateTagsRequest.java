@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTagsRequest extends TeaModel {
     /**
-     * <p>The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.</p>
+     * <p>The language of the returned message. Valid values: zh: Chinese. en: English. Specify this parameter explicitly.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -14,7 +14,7 @@ public class UpdateTagsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -32,7 +32,7 @@ public class UpdateTagsRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The UID of the member accounts specified when the administrator switches to the member accounts perspective.</p>
+     * <p>The UID of the member accounts specified when an administrator switches to the member accounts perspective.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -41,7 +41,7 @@ public class UpdateTagsRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The operation perspective. A value of 0 indicates the current account, and a value of 1 indicates all accounts in the enterprise.</p>
+     * <p>The operation perspective. Valid values: 0: the current account. 1: all accounts in the enterprise.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -65,7 +65,7 @@ public class UpdateTagsRequest extends TeaModel {
     public String targetRelation;
 
     /**
-     * <p>The object type associated with the label. alert indicates alerting, incident indicates an event, and entity indicates an entity.</p>
+     * <p>The object type associated with the label. Valid values: alert: alerting. incident: event. entity: entity.</p>
      * 
      * <strong>example:</strong>
      * <p>entity</p>
@@ -74,7 +74,7 @@ public class UpdateTagsRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>The UUID of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.</p>
+     * <p>The unique identifier of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.</p>
      * 
      * <strong>example:</strong>
      * <p>a2d7c854df624c2aa5ec7f34a1b3****</p>

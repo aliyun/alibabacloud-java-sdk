@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIncidentInvestigationsRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the incident. You can obtain the value from the response of ListIncidents.</p>
+     * <p>The unique identifier of the incident. You can obtain this value from the response of the ListIncidents operation.</p>
      * 
      * <strong>example:</strong>
      * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
@@ -14,7 +14,7 @@ public class ListIncidentInvestigationsRequest extends TeaModel {
     public String incidentUuid;
 
     /**
-     * <p>The language of the response message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.</p>
+     * <p>The language of the returned message. Valid values: zh: Chinese. en: English. Explicitly specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -23,7 +23,7 @@ public class ListIncidentInvestigationsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The reserved maximum number of entries to return for a single query. The current query returns a maximum of 100 entries. You can omit this parameter.</p>
+     * <p>The reserved maximum number of records to return in a single query. The current query returns a maximum of 100 records. You can omit this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -53,7 +53,7 @@ public class ListIncidentInvestigationsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The reserved number of entries per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned entries based on this parameter. You can omit this parameter.</p>
+     * <p>The reserved number of records per page. Default value: 100. Maximum value: 100. The current query does not adjust the number of returned records based on this parameter. You can omit this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -71,7 +71,7 @@ public class ListIncidentInvestigationsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The UID of the member accounts specified when the administrator switches to the member accounts perspective.</p>
+     * <p>The UID of the member accounts specified when the administrator switches to the member accounts view.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

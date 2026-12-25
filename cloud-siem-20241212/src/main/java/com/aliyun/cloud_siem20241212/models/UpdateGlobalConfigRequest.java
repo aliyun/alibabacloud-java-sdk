@@ -15,7 +15,7 @@ public class UpdateGlobalConfigRequest extends TeaModel {
     public String globalConfigName;
 
     /**
-     * <p>The configuration value corresponding to the configuration item. When you update observability_config, pass a complete JSON object string that includes the global switch observabilityEnabled, the health observability switch healthObservabilityEnabled, the metering observability switch meteringObservabilityEnabled, the retention period observabilityTtl, and the storage region observabilityRegionId. The retention period must be at least 7 days. You can use observabilityLang to specify the data language.</p>
+     * <p>The configuration value that corresponds to the configuration item. When you update observability_config, pass a complete JSON object string that includes the master switch observabilityEnabled, the health observability switch healthObservabilityEnabled, the metering observability switch meteringObservabilityEnabled, the retention period observabilityTtl, and the storage region observabilityRegionId. The retention period must be at least 7 days. You can use observabilityLang to specify the data language.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;observabilityEnabled&quot;:true,&quot;healthObservabilityEnabled&quot;:true,&quot;meteringObservabilityEnabled&quot;:false,&quot;observabilityTtl&quot;:30,&quot;observabilityLang&quot;:&quot;zh&quot;,&quot;observabilityRegionId&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -24,7 +24,7 @@ public class UpdateGlobalConfigRequest extends TeaModel {
     public String globalConfigValue;
 
     /**
-     * <p>The language of the returned messages. Set the value to zh for Chinese or en for English. Explicitly specifying this parameter is recommended.</p>
+     * <p>The language of the returned message. Set this parameter to zh for Chinese or en for English. Explicitly specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -33,7 +33,7 @@ public class UpdateGlobalConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the data management center of Cloud Threat Detection and Response is located. Set the value to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside the Chinese mainland.</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Set this parameter to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside China.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

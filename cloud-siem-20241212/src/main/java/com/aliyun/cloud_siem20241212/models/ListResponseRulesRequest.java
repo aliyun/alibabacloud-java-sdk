@@ -79,14 +79,15 @@ public class ListResponseRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The action type of the automatic response rule. Valid values:</p>
+     * <p>The action type of the automated response rule. Valid values:</p>
      * <ul>
-     * <li>doPlaybook: Execute a playbook.</li>
-     * <li>changeEventStatus: Update the event status.</li>
-     * <li>changeThreatLevel: Update the event threat level.</li>
-     * <li>addEventTag: Add an event tag.</li>
-     * <li>deleteEventTag: Delete an event tag.</li>
-     * <li>alertWhitelist: Add an alert to the whitelist.</li>
+     * <li>doPlaybook: Executes a playbook.</li>
+     * <li>changeEventStatus: Updates the event status.</li>
+     * <li>changeThreatLevel: Updates the threat level of the event.</li>
+     * <li>addEventTag: Adds an event tag.</li>
+     * <li>deleteEventTag: Deletes an event tag.</li>
+     * <li>alertWhitelist: Adds an alert to the whitelist.</li>
+     * <li>changeOwner: Changes the event owner.</li>
      * </ul>
      * 
      * <strong>example:</strong>

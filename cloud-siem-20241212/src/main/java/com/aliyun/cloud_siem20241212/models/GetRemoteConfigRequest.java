@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRemoteConfigRequest extends TeaModel {
     /**
-     * <p>The language of the response message. Set the value to zh for Chinese or en for English. Explicitly specifying this parameter is recommended.</p>
+     * <p>The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -14,7 +14,7 @@ public class GetRemoteConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -23,7 +23,7 @@ public class GetRemoteConfigRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource query conditions in the format of a JSON object string. When querying oss_buckets, use regionId to specify the OSS region. This parameter can be omitted when querying oss_regions. When querying kafka_topics or s3_buckets, use secretId to specify the ID of the configured credential.</p>
+     * <p>The resource query conditions in the format of a JSON object string. When you query oss_buckets, use regionId to specify the OSS region. You can omit this parameter when you query oss_regions. When you query kafka_topics or s3_buckets, use secretId to specify the ID of the configured credential.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;regionId&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -32,7 +32,7 @@ public class GetRemoteConfigRequest extends TeaModel {
     public String remoteConfigParameter;
 
     /**
-     * <p>The type of resource to query. For example, set the value to oss_regions to query OSS regions, oss_buckets to query OSS buckets, kafka_topics to query Kafka topics, or s3_buckets to query Amazon S3 buckets.</p>
+     * <p>The type of resource to query. For example, oss_regions queries OSS regions, oss_buckets queries OSS buckets, kafka_topics queries Kafka topics, and s3_buckets queries Amazon S3 buckets.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

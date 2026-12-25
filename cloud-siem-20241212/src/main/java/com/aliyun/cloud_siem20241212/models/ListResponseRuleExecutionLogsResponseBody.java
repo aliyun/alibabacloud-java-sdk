@@ -56,13 +56,13 @@ public class ListResponseRuleExecutionLogsResponseBody extends TeaModel {
     public java.util.List<ListResponseRuleExecutionLogsResponseBodyResponseRuleExecutionLogs> responseRuleExecutionLogs;
 
     /**
-     * <p>The statistics of all records that meet the query conditions, including all pages.</p>
+     * <p>The statistics of all entries that meet the query conditions, including all pages.</p>
      */
     @NameInMap("Summary")
     public ListResponseRuleExecutionLogsResponseBodySummary summary;
 
     /**
-     * <p>The total number of records that meet the query conditions.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -390,7 +390,7 @@ public class ListResponseRuleExecutionLogsResponseBody extends TeaModel {
         public String executionMode;
 
         /**
-         * <p>The summary of action configurations planned to be executed when matched, with a maximum of 10 items. This list is empty when not matched.</p>
+         * <p>The summary of action configurations planned to be executed when matched. A maximum of 10 items are included. This list is empty when not matched.</p>
          */
         @NameInMap("IntendedActionDetails")
         public java.util.List<?> intendedActionDetails;
@@ -588,7 +588,7 @@ public class ListResponseRuleExecutionLogsResponseBody extends TeaModel {
         public Long matched;
 
         /**
-         * <p>The number of mismatches, excluding records with evaluation errors and unknown results.</p>
+         * <p>The number of mismatches, excluding records with evaluation errors or unknown results.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -606,7 +606,7 @@ public class ListResponseRuleExecutionLogsResponseBody extends TeaModel {
         public Long total;
 
         /**
-         * <p>The number of evaluations in the observation pattern.</p>
+         * <p>The number of evaluations in the monitor pattern.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

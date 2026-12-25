@@ -51,7 +51,7 @@ public class GetGlobalConfigResponseBody extends TeaModel {
         public String globalConfigName;
 
         /**
-         * <p>The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item has no corresponding value.</p>
+         * <p>The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item does not have a corresponding value.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;observabilityEnabled&quot;:true,&quot;healthObservabilityEnabled&quot;:true,&quot;meteringObservabilityEnabled&quot;:false,&quot;observabilityTtl&quot;:30,&quot;observabilityLang&quot;:&quot;zh&quot;,&quot;observabilityRegionId&quot;:&quot;cn-hangzhou&quot;}</p>

@@ -42,7 +42,7 @@ public class ListResponseRulesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -146,7 +146,7 @@ public class ListResponseRulesResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The action configuration of the automatic response rule.</p>
+         * <p>The configuration of the action executed by the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;actionType&quot;:&quot;doPlaybook&quot;,&quot;playbookName&quot;:&quot;block waf IP&quot;,&quot;playbookUuid&quot;:&quot;system_aliyun_waf_whole_process_book&quot;,&quot;disposeParam&quot;:{&quot;period&quot;:&quot;7d&quot;}}]</p>
@@ -155,14 +155,15 @@ public class ListResponseRulesResponseBody extends TeaModel {
         public String responseActionConfig;
 
         /**
-         * <p>The action type of the automatic response rule. Valid values:</p>
+         * <p>The action type of the automated response rule. Valid values:</p>
          * <ul>
-         * <li>doPlaybook: Execute a playbook.</li>
-         * <li>changeEventStatus: Update the event status.</li>
-         * <li>changeThreatLevel: Update the event threat level.</li>
-         * <li>addEventTag: Add an event tag.</li>
-         * <li>deleteEventTag: Delete an event tag.</li>
-         * <li>alertWhitelist: Add an alert to the whitelist.</li>
+         * <li>doPlaybook: Executes a playbook.</li>
+         * <li>changeEventStatus: Updates the event status.</li>
+         * <li>changeThreatLevel: Updates the threat level of the event.</li>
+         * <li>addEventTag: Adds an event tag.</li>
+         * <li>deleteEventTag: Deletes an event tag.</li>
+         * <li>alertWhitelist: Adds an alert to the whitelist.</li>
+         * <li>changeOwner: Changes the event owner.</li>
          * </ul>
          * 
          * <strong>example:</strong>

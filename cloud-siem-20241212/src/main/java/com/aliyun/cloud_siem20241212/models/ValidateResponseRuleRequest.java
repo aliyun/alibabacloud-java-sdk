@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ValidateResponseRuleRequest extends TeaModel {
     /**
-     * <p>The sample input mode. The two modes cannot be used at the same time.</p>
+     * <p>The sample input mode. You cannot use both modes at the same time.</p>
      * <ul>
      * <li><strong>NORMALIZED</strong>: Use the normalized samples in SamplesJson (default).</li>
-     * <li><strong>SOURCE_IDS</strong>: Read the current snapshot based on SourceType and SourceIdsJson, and retrieve up to 100 samples.</li>
+     * <li><strong>SOURCE_IDS</strong>: Read the current snapshot based on SourceType and SourceIdsJson to retrieve up to 100 samples.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The JSON array string of the action configuration. When adding an alert tag, the value of eventTag is the JSON string of the tag array.</p>
+     * <p>The JSON array string of the action configuration. When you add an alert tag, the value of eventTag is a JSON string of the tag array.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;actionType&quot;:&quot;addAlertTag&quot;,&quot;eventTag&quot;:&quot;[&quot;needs-review&quot;]&quot;}]</p>
@@ -53,7 +53,7 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public String responseActionConfig;
 
     /**
-     * <p>The action type. Separate multiple values with commas (,). If the action type is missing, the simulation result is UNKNOWN.</p>
+     * <p>The action type. Separate multiple values with commas. If no action type is specified, the simulation result is UNKNOWN.</p>
      * <ul>
      * <li><strong>doPlaybook</strong>: Run a playbook.</li>
      * <li><strong>changeEventStatus</strong>: Change the event status.</li>
@@ -73,8 +73,8 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public String responseActionType;
 
     /**
-     * <p>The JSON string of the matching condition. This parameter is required when simulating a new rule. The maximum size is 64 KiB, and the maximum number of nodes is 100. The depth of the root node is 0, and the maximum depth is 12.</p>
-     * <p>The logic parameter specifies how sub-conditions are combined.</p>
+     * <p>The JSON string of the matching condition. This parameter is required when you simulate a new rule. The maximum size is 64 KiB. The expression can contain up to 100 nodes. The depth of the root node is 0, and the maximum depth is 12.</p>
+     * <p>The logic parameter specifies how subconditions are combined.</p>
      * <ul>
      * <li><strong>&amp;</strong>: All conditions are met.</li>
      * <li><strong>|</strong>: At least one condition is met.</li>
@@ -87,10 +87,10 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public String responseExecutionCondition;
 
     /**
-     * <p>The rule execution mode. During simulation, neither mode executes actions.</p>
+     * <p>The rule execution mode. In simulation, neither mode executes actions.</p>
      * <ul>
-     * <li><strong>EXECUTE</strong>: Execute.</li>
-     * <li><strong>WATCH</strong>: Record only evaluation results without executing actions.</li>
+     * <li><strong>EXECUTE</strong>: Formal execution.</li>
+     * <li><strong>WATCH</strong>: Records only the evaluation results and does not execute actions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,7 +100,7 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public String responseExecutionMode;
 
     /**
-     * <p>The ID of the saved rule. This parameter is not required when simulating a new rule.</p>
+     * <p>The ID of the saved rule. This parameter is not required when you simulate a new rule.</p>
      * 
      * <strong>example:</strong>
      * <p>100001</p>
@@ -109,12 +109,12 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public Long responseRuleId;
 
     /**
-     * <p>The trigger type. This parameter is required when simulating a new rule.</p>
+     * <p>The trigger type. This parameter is required when you simulate a new rule.</p>
      * <ul>
-     * <li><strong>alert</strong>: An alert is triggered.</li>
-     * <li><strong>event</strong>: An event is triggered.</li>
-     * <li><strong>event_update</strong>: An event is updated.</li>
-     * <li><strong>event_modify</strong>: A compatible value for event update.</li>
+     * <li><strong>alert</strong>: Alert generated.</li>
+     * <li><strong>event</strong>: Event generated.</li>
+     * <li><strong>event_update</strong>: Event updated.</li>
+     * <li><strong>event_modify</strong>: Compatible value for event update.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -126,8 +126,8 @@ public class ValidateResponseRuleRequest extends TeaModel {
     /**
      * <p>Specifies whether to return the simulated samples.</p>
      * <ul>
-     * <li><strong>true</strong>: Return the samples. The total size of the samples and source information does not exceed 50 KiB.</li>
-     * <li><strong>false</strong>: Do not return the samples (default).</li>
+     * <li><strong>true</strong>: Returns the samples. The total size of the samples and source information does not exceed 50 KiB.</li>
+     * <li><strong>false</strong>: Does not return the samples (default).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public Integer roleType;
 
     /**
-     * <p>The JSON array string of normalized samples. This parameter is required in NORMALIZED mode. It must contain 1 to 100 objects, and the maximum size is 256 KiB. The samples must contain the fields referenced by the conditions. For the event type, the data_type field must also be provided.</p>
+     * <p>The JSON array string of normalized samples. This parameter is required in NORMALIZED mode. The array must contain 1 to 100 objects, and the maximum size is 256 KiB. Samples must contain the fields referenced in the condition. For the event type, the data_type field must also be provided.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;alert_type&quot;:&quot;malware&quot;},{&quot;alert_type&quot;:&quot;other&quot;}]</p>
@@ -168,7 +168,7 @@ public class ValidateResponseRuleRequest extends TeaModel {
     public String samplesJson;
 
     /**
-     * <p>The JSON array string of source IDs. This parameter is required in SOURCE_IDS mode. It must contain 1 to 20 IDs, and the maximum size is 4,096 bytes. Each ID must be 1 to 128 characters in length, start with a letter or a digit, and can contain letters, digits, underscores (_), periods (.), colons (:), and hyphens (-). For duplicate IDs, only the first occurrence is retained.</p>
+     * <p>The JSON array string of source IDs. This parameter is required in SOURCE_IDS mode. The array must contain 1 to 20 IDs, and the maximum size is 4,096 bytes. Each ID must be 1 to 128 characters in length, start with a letter or a digit, and can contain letters, digits, underscores (_), periods (.), colons (:), and hyphens (-). If duplicate IDs exist, only the first occurrence is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;siem_0123456789abcdef0123456789abcdef&quot;]</p>

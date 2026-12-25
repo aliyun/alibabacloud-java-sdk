@@ -15,7 +15,7 @@ public class GetGlobalConfigRequest extends TeaModel {
     public String globalConfigName;
 
     /**
-     * <p>The language of the returned message. Set this parameter to zh for Chinese or en for English. Explicitly specify this parameter.</p>
+     * <p>The language of the returned message. Set the value to zh for Chinese and en for English. Explicitly specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -24,7 +24,7 @@ public class GetGlobalConfigRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Set this parameter to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside the Chinese mainland.</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -33,7 +33,7 @@ public class GetGlobalConfigRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The UID of the member accounts specified when the administrator switches to the member accounts perspective.</p>
+     * <p>The UID of the member accounts specified when the administrator switches to the member accounts view.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

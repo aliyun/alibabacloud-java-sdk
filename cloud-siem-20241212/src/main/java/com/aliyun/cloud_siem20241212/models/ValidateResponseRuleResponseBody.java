@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ValidateResponseRuleResponseBody extends TeaModel {
     /**
-     * <p>The simulation statistics and itemized results.</p>
+     * <p>The simulation statistics and individual results.</p>
      */
     @NameInMap("Data")
     public ValidateResponseRuleResponseBodyData data;
@@ -122,8 +122,8 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
          * <ul>
          * <li><strong>DRAFT_NOT_SAVED</strong>: The rule is not saved.</li>
          * <li><strong>RULE_DISABLED</strong>: The rule is disabled.</li>
-         * <li><strong>WATCH_ONLY</strong>: The rule is in monitor mode.</li>
-         * <li><strong>EXECUTION_NOT_VERIFIED</strong>: The rule is matched, but the action execution is not verified.</li>
+         * <li><strong>WATCH_ONLY</strong>: The rule is in the monitor pattern.</li>
+         * <li><strong>EXECUTION_NOT_VERIFIED</strong>: Matched, but the action execution is not authenticated.</li>
          * <li><strong>CONDITION_NOT_MATCHED</strong>: The condition is not matched.</li>
          * <li><strong>CONDITION_UNKNOWN</strong>: It cannot be determined whether the condition is met.</li>
          * </ul>
@@ -135,7 +135,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public String eligibility;
 
         /**
-         * <p>The list of action types configured for the rule. This field may also be returned when the condition is not matched.</p>
+         * <p>The list of action types configured in the rule. This parameter may also be returned when the rule is not matched.</p>
          */
         @NameInMap("IntendedActions")
         public java.util.List<String> intendedActions;
@@ -183,7 +183,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public Long sampleIndex;
 
         /**
-         * <p>The source index in Sources, starting from 0. This field is returned only when simulating by source ID.</p>
+         * <p>The source index in Sources, starting from 0. This parameter is returned only when you simulate by source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -258,7 +258,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         /**
          * <p>The reason code for sample retrieval.</p>
          * <ul>
-         * <li><strong>PRODUCTION_INPUT_PREPARATION</strong>: The sample is prepared in the same way as during rule execution.</li>
+         * <li><strong>PRODUCTION_INPUT_PREPARATION</strong>: Prepares samples in the same way as during rule execution.</li>
          * <li><strong>BOUNDED_SAMPLE_LIMIT</strong>: The maximum number of samples is reached.</li>
          * <li><strong>SOURCE_UNAVAILABLE</strong>: The source is unavailable.</li>
          * </ul>
@@ -270,7 +270,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public String reasonCode;
 
         /**
-         * <p>The number of samples provided by this source.</p>
+         * <p>The number of samples provided by the source.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -342,7 +342,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
 
     public static class ValidateResponseRuleResponseBodyData extends TeaModel {
         /**
-         * <p>The hash of the rule configuration before temporary adjustments. This field can be empty when simulating a new rule.</p>
+         * <p>The hash of the rule configuration before temporary adjustments. This parameter can be empty when you simulate a new rule.</p>
          * 
          * <strong>example:</strong>
          * <p>67cccd8f5393d70e534061284e053768da9fd87b8d4cd8797a518695e449096f</p>
@@ -351,7 +351,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public String baseContentHash;
 
         /**
-         * <p>The time when the source snapshot was read. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the source snapshot is read. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1767225600000</p>
@@ -360,7 +360,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public Long capturedAt;
 
         /**
-         * <p>The hash of the rule configuration used for this simulation.</p>
+         * <p>The hash of the rule configuration used in this simulation.</p>
          * 
          * <strong>example:</strong>
          * <p>79d1105872aee994c65b5a14498ce0d3888f8d5bd038ceac253788aa7413ec65</p>
@@ -391,7 +391,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>Specifies whether any samples were excluded from the simulation due to quantity limits.</p>
+         * <p>Specifies whether any samples are excluded from the simulation due to quantity limits.</p>
          * <ul>
          * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
@@ -406,8 +406,8 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         /**
          * <p>The sample field parsing mode.</p>
          * <ul>
-         * <li><strong>PRESERVE_EXPLICIT_KEYS</strong>: Retain the original field names.</li>
-         * <li><strong>LEGACY_JSONPATH</strong>: Parse fields by using JSONPath.</li>
+         * <li><strong>PRESERVE_EXPLICIT_KEYS</strong>: Retains the original field names.</li>
+         * <li><strong>LEGACY_JSONPATH</strong>: Parses fields by using JSONPath.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -444,13 +444,13 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public Long notMatchedCount;
 
         /**
-         * <p>The itemized simulation results. An UNKNOWN record is also returned for sources with no available samples.</p>
+         * <p>The individual simulation results. An UNKNOWN record is also returned for sources without available samples.</p>
          */
         @NameInMap("Results")
         public java.util.List<ValidateResponseRuleResponseBodyDataResults> results;
 
         /**
-         * <p>The ID of the saved rule. This field can be empty when simulating a new rule.</p>
+         * <p>The ID of the saved rule. This parameter can be empty when you simulate a new rule.</p>
          * 
          * <strong>example:</strong>
          * <p>100001</p>
@@ -468,7 +468,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public Long sampleCount;
 
         /**
-         * <p>The list of normalized samples. This field is returned only when ReturnSamples is set to true.</p>
+         * <p>The list of normalized samples. This parameter is returned only when ReturnSamples is set to true.</p>
          */
         @NameInMap("Samples")
         public java.util.List<?> samples;
@@ -493,7 +493,7 @@ public class ValidateResponseRuleResponseBody extends TeaModel {
         public java.util.List<ValidateResponseRuleResponseBodyDataSources> sources;
 
         /**
-         * <p>The number of unknown results, including sources that failed to provide samples.</p>
+         * <p>The number of results that cannot be determined, including sources that failed to provide samples.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
