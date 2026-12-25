@@ -4,25 +4,48 @@ package com.aliyun.cms20240330.models;
 import com.aliyun.tea.*;
 
 public class NotifyStrategyForSNSModify extends TeaModel {
+    /**
+     * <p>The notification channel templates.</p>
+     */
     @NameInMap("customTemplateEntries")
     public java.util.List<NotifyStrategyForSNSModifyCustomTemplateEntries> customTemplateEntries;
 
+    /**
+     * <p>The description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("description")
     public String description;
 
+    /**
+     * <p>Specifies whether to enable incident management.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("enableIncidentManagement")
     public Boolean enableIncidentManagement;
 
     /**
+     * <p>The grouping settings.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("groupingSetting")
     public NotifyStrategyForSNSModifyGroupingSetting groupingSetting;
 
+    /**
+     * <p>Specifies whether to send a notification when the alert is restored.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("ignoreRestoredNotification")
     public Boolean ignoreRestoredNotification;
 
     /**
+     * <p>The notification channel routing settings.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("routes")
@@ -82,9 +105,21 @@ public class NotifyStrategyForSNSModify extends TeaModel {
     }
 
     public static class NotifyStrategyForSNSModifyCustomTemplateEntries extends TeaModel {
+        /**
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not take effect. The actual purpose of the template is determined by the type of the template object referenced by templateUuid.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DING</p>
+         */
         @NameInMap("targetType")
         public String targetType;
 
+        /**
+         * <p>The UUID of the template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>adef12efca3f-8728-1928-eeaac12ef9ad92</p>
+         */
         @NameInMap("templateUuid")
         public String templateUuid;
 
@@ -112,15 +147,36 @@ public class NotifyStrategyForSNSModify extends TeaModel {
     }
 
     public static class NotifyStrategyForSNSModifyGroupingSetting extends TeaModel {
+        /**
+         * <p>The grouping keys.</p>
+         */
         @NameInMap("groupingKeys")
         public java.util.List<String> groupingKeys;
 
+        /**
+         * <p>The check period in minutes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
         @NameInMap("periodMin")
         public Integer periodMin;
 
+        /**
+         * <p>The silence duration in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
+         */
         @NameInMap("silenceSec")
         public Integer silenceSec;
 
+        /**
+         * <p>The number of times the condition is triggered.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
         @NameInMap("times")
         public Integer times;
 
@@ -165,17 +221,17 @@ public class NotifyStrategyForSNSModify extends TeaModel {
 
     public static class NotifyStrategyForSNSModifyRoutesChannels extends TeaModel {
         /**
-         * <p>通知渠道类型，必须为以下大写枚举值之一：DING（钉钉机器人）、WEIXIN（企业微信机器人）、FEISHU（飞书机器人）、SLACK、TEAMS、WEBHOOK（自定义 Webhook）、CONTACT（联系人，需配合 enabledSubChannels 指定子渠道）、GROUP（联系人组）、DUTY（值班表）、DING_COOL_APP（钉钉酷应用）。注意：不支持 EMAIL/SMS 等小写值，邮件/短信/电话通知请使用 channelType=CONTACT 并在 enabledSubChannels 中指定 EMAIL/SMS/VOICE。</p>
+         * <p>The channel type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>WEBHOOK</p>
+         * <p>DING</p>
          */
         @NameInMap("channelType")
         public String channelType;
 
         /**
-         * <p>仅当 channelType 为 CONTACT/GROUP/DUTY 时必填。可选值：EMAIL（邮件）、SMS（短信）、VOICE（电话）、DING（钉钉工作通知）、WEIXIN（企微消息）、FEISHU（飞书消息）、WEBHOOK。例如要邮件+短信通知联系人，设 channelType=CONTACT, enabledSubChannels=[&quot;EMAIL&quot;,&quot;SMS&quot;]。其他 channelType（如 WEBHOOK/DING）无需设置此字段。</p>
+         * <p>The enabled notification types.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;EMAIL&quot;,&quot;SMS&quot;]</p>
@@ -184,7 +240,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         public java.util.List<String> enabledSubChannels;
 
         /**
-         * <p>接收方标识列表。WEBHOOK 类型填 webhook uuid；DING/WEIXIN/FEISHU 填机器人 uuid；CONTACT 填联系人 ID；GROUP 填联系人组 ID；DUTY 填排班 uuid。至少一个元素。</p>
+         * <p>The channel receivers.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -226,7 +282,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
 
     public static class NotifyStrategyForSNSModifyRoutesEffectTimeRange extends TeaModel {
         /**
-         * <p>一周中哪几天生效，数组元素取值范围 0-6（0=周日，1=周一，2=周二...6=周六）。注意：不支持 7，最大值为 6。全周生效示例：[0,1,2,3,4,5,6]；仅工作日：[1,2,3,4,5]</p>
+         * <p>The effective days of the week (Monday through Sunday).</p>
          * 
          * <strong>example:</strong>
          * <p>[0,1,2,3,4,5,6]</p>
@@ -235,25 +291,25 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         public java.util.List<Integer> dayInWeek;
 
         /**
-         * <p>当天结束时间，从00:00起的分钟数，范围 0-1439（23*60+59=1439 表示 23:59）</p>
+         * <p>The end time in minutes.</p>
          * 
          * <strong>example:</strong>
-         * <p>1439</p>
+         * <p>1</p>
          */
         @NameInMap("endTimeInMinute")
         public Integer endTimeInMinute;
 
         /**
-         * <p>当天开始时间，从00:00起的分钟数，范围 0-1439（0 表示 00:00）</p>
+         * <p>The start time in minutes.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>59</p>
          */
         @NameInMap("startTimeInMinute")
         public Integer startTimeInMinute;
 
         /**
-         * <p>IANA 时区标识，如 Asia/Shanghai、America/Los_Angeles</p>
+         * <p>The time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
@@ -301,12 +357,30 @@ public class NotifyStrategyForSNSModify extends TeaModel {
     }
 
     public static class NotifyStrategyForSNSModifyRoutesFilterSettingConditions extends TeaModel {
+        /**
+         * <p>The JSON path of the field, such as labels._cms_rule_name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>subject</p>
+         */
         @NameInMap("field")
         public String field;
 
+        /**
+         * <p>The comparison operator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EQ</p>
+         */
         @NameInMap("op")
         public String op;
 
+        /**
+         * <p>The value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Pod OOM</p>
+         */
         @NameInMap("value")
         public String value;
 
@@ -342,12 +416,27 @@ public class NotifyStrategyForSNSModify extends TeaModel {
     }
 
     public static class NotifyStrategyForSNSModifyRoutesFilterSetting extends TeaModel {
+        /**
+         * <p>The subscription conditions.</p>
+         */
         @NameInMap("conditions")
         public java.util.List<NotifyStrategyForSNSModifyRoutesFilterSettingConditions> conditions;
 
+        /**
+         * <p>If expression is not empty, it takes precedence and relation is ignored. If expression is empty or not specified, the relation (AND or OR) is used to perform a simple AND/OR operation on all conditions. Condition numbers correspond to the indexes of the conditions array (starting from 1). Each condition evaluates whether a single event field matches by using field (the event field path, which supports dot-separated nesting such as resource.tags.pod), op (the operator, such as CONTAIN, EQ, or IN), and value (the match value).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>(1 AND 2 )OR 3</p>
+         */
         @NameInMap("expression")
         public String expression;
 
+        /**
+         * <p>The relationship between conditions. If an expression is configured, the expression takes higher precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AND</p>
+         */
         @NameInMap("relation")
         public String relation;
 
@@ -383,24 +472,42 @@ public class NotifyStrategyForSNSModify extends TeaModel {
     }
 
     public static class NotifyStrategyForSNSModifyRoutes extends TeaModel {
+        /**
+         * <p>The notification channels.</p>
+         */
         @NameInMap("channels")
         public java.util.List<NotifyStrategyForSNSModifyRoutesChannels> channels;
 
+        /**
+         * <p>The digital employee name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apsara-ops</p>
+         */
         @NameInMap("digitalEmployeeName")
         public String digitalEmployeeName;
 
         /**
-         * <p>通知生效时间段设置，定义在哪些天的哪个时间范围内发送通知</p>
+         * <p>The effective time range.</p>
          */
         @NameInMap("effectTimeRange")
         public NotifyStrategyForSNSModifyRoutesEffectTimeRange effectTimeRange;
 
+        /**
+         * <p>Specifies whether to enable Root Cause Analysis (RCA).</p>
+         */
         @NameInMap("enableRca")
         public Boolean enableRca;
 
+        /**
+         * <p>The route-level filter. This is at a different level from the top-level subscription.filterSetting.</p>
+         */
         @NameInMap("filterSetting")
         public NotifyStrategyForSNSModifyRoutesFilterSetting filterSetting;
 
+        /**
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not take effect. Route matching only checks filterSetting and effectTimeRange.</p>
+         */
         @NameInMap("severities")
         public java.util.List<String> severities;
 

@@ -5,61 +5,88 @@ import com.aliyun.tea.*;
 
 public class IncidentTimelineForView extends TeaModel {
     /**
-     * <p>The type of status change.</p>
+     * <p>The status change type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;Open -&gt; In Progress&quot;</p>
      */
     @NameInMap("changeType")
     public String changeType;
 
     /**
-     * <p>The content of the timeline event.</p>
+     * <p>The timeline content.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;{&quot;action&quot;:&quot;restart&quot;,&quot;resourceId&quot;:&quot;i-bp123456&quot;}&quot;</p>
      */
     @NameInMap("content")
     public Object content;
 
     /**
-     * <p>The unique identifier of the incident.</p>
+     * <p>The unique identifier of the associated incident.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;a1b2c3d4-e5f6-7890-1234-567890abcdef&quot;</p>
      */
     @NameInMap("incidentUuid")
     public String incidentUuid;
 
     /**
-     * <p>Information about the operator.</p>
+     * <p>The operator information.</p>
      */
     @NameInMap("operator")
     public ContactForIncidentView operator;
 
     /**
-     * <p>The UNIX timestamp when the timeline event occurred.</p>
+     * <p>The timestamp when the timeline event occurred.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1743876000000</p>
      */
     @NameInMap("time")
     public Long time;
 
     /**
      * <p>The unique identifier of the timeline record.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;x1y2z3a4-b5c6-d7e8-f9g0-h1i2j3k4l5m6&quot;</p>
      */
     @NameInMap("timelineUuid")
     public String timelineUuid;
 
     /**
-     * <p>The title of the timeline event.</p>
+     * <p>The timeline title.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;The incident has been escalated to the on-call supervisor.&quot;</p>
      */
     @NameInMap("title")
     public String title;
 
     /**
-     * <p>The type of the timeline event.</p>
+     * <p>The timeline event type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;Comment&quot;</p>
      */
     @NameInMap("type")
     public String type;
 
     /**
      * <p>The user ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;user-abc123&quot;</p>
      */
     @NameInMap("userId")
     public String userId;
 
     /**
-     * <p>The workspace.</p>
+     * <p>The associated workspace.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;ws-xyz789&quot;</p>
      */
     @NameInMap("workspace")
     public String workspace;
