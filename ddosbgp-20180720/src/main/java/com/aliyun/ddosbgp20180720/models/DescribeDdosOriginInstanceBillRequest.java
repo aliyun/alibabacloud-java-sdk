@@ -14,10 +14,10 @@ public class DescribeDdosOriginInstanceBillRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Specifies whether to display billing details. Valid values:</p>
+     * <p>Specifies whether to display the bill details. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Displays billing information.</li>
-     * <li><strong>false</strong>: Displays only global instance information without billing details.</li>
+     * <li><strong>true</strong>: displays the billing information.</li>
+     * <li><strong>false</strong>: displays only the global instance information and does not display the bill details.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,13 +38,13 @@ public class DescribeDdosOriginInstanceBillRequest extends TeaModel {
     /**
      * <p>The bill type. Valid values:</p>
      * <ul>
-     * <li><strong>flow_cn</strong>: clean traffic bill for EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.</li>
-     * <li><strong>flow_ov</strong>: clean traffic bill for EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.</li>
-     * <li><strong>standard_assets_flow_cn</strong>: clean traffic bill for Regular Alibaba Cloud services in the Chinese mainland.</li>
-     * <li><strong>standard_assets_flow_ov</strong>: clean traffic bill for Regular Alibaba Cloud services outside the Chinese mainland.</li>
-     * <li><strong>function</strong>: feature activation bill.</li>
-     * <li><strong>ip_count</strong>: protected IP address count bill.</li>
-     * <li><strong>monthly_summary</strong>: monthly summary bill.</li>
+     * <li><strong>flow_cn</strong>: bills for clean traffic of EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.</li>
+     * <li><strong>flow_ov</strong>: bills for clean traffic of EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.</li>
+     * <li><strong>standard_assets_flow_cn</strong>: bills for clean traffic of regular Alibaba Cloud services in the Chinese mainland.</li>
+     * <li><strong>standard_assets_flow_ov</strong>: bills for clean traffic of regular Alibaba Cloud services outside the Chinese mainland.</li>
+     * <li><strong>function</strong>: bills for feature activation.</li>
+     * <li><strong>ip_count</strong>: bills for the number of protected IP addresses.</li>
+     * <li><strong>monthly_summary</strong>: monthly summary bills.</li>
      * </ul>
      * 
      * <strong>example:</strong>

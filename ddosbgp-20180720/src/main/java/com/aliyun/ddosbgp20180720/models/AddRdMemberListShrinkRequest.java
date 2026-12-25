@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddRdMemberListShrinkRequest extends TeaModel {
     /**
-     * <p>The list of the members.</p>
+     * <p>The list of member accounts.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("MemberList")

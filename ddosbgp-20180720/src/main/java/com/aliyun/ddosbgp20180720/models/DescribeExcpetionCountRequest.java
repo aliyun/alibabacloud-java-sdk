@@ -9,6 +9,7 @@ public class DescribeExcpetionCountRequest extends TeaModel {
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</p>
      * </blockquote>
+     * <p>Note: This parameter is actually required. If it is not provided, the service returns the <code>DDosBgp.CheckError.InvalidRegion</code> (HTTP 400) error.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class AttachAssetGroupToInstanceRequest extends TeaModel {
     /**
-     * <p>The information about the asset to be associated.</p>
+     * <p>The information about the asset groups to associate.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("AssetGroupList")
     public java.util.List<AttachAssetGroupToInstanceRequestAssetGroupList> assetGroupList;
 
     /**
-     * <p>The ID of the instance to query.</p>
+     * <p>The ID of the purchased Anti-DDoS Origin instance with which you want to associate the asset group. The ID is prefixed with ddosbgp-cn-.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances of paid editions.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of existing instances. If no available instance is found, purchase an instance on the Anti-DDoS Origin 2.0 buy page first.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -25,9 +25,9 @@ public class AttachAssetGroupToInstanceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the region in which the instance resides.</p>
+     * <p>The region ID of the Anti-DDoS Origin instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class AttachAssetGroupToInstanceRequest extends TeaModel {
 
     public static class AttachAssetGroupToInstanceRequestAssetGroupList extends TeaModel {
         /**
-         * <p>The UID of the member to which the asset belongs.</p>
+         * <p>The UID of the member accounts to which the asset group belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>1743970208320***</p>
@@ -76,7 +76,7 @@ public class AttachAssetGroupToInstanceRequest extends TeaModel {
         public String memberUid;
 
         /**
-         * <p>The ID of the asset that you want to add. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.</p>
+         * <p>The ID of the asset instance to add. For WAF, this parameter specifies the WAF instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -86,7 +86,7 @@ public class AttachAssetGroupToInstanceRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The region ID of the asset.</p>
+         * <p>The region ID of the asset instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -96,7 +96,7 @@ public class AttachAssetGroupToInstanceRequest extends TeaModel {
         public String region;
 
         /**
-         * <p>The type of the asset.</p>
+         * <p>The type of the asset group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

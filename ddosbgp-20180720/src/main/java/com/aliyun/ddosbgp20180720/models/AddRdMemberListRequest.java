@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddRdMemberListRequest extends TeaModel {
     /**
-     * <p>The list of the members.</p>
+     * <p>The list of member accounts.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("MemberList")
@@ -26,7 +26,7 @@ public class AddRdMemberListRequest extends TeaModel {
 
     public static class AddRdMemberListRequestMemberList extends TeaModel {
         /**
-         * <p>The Alibaba Cloud account ID of the member.</p>
+         * <p>The ID of the member account. The account must have been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>19510843762****</p>

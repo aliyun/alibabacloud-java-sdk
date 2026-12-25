@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeInstanceListRequest extends TeaModel {
     /**
-     * <p>The IDs of the Anti-DDoS Origin instances to query. Specify the value in the <code>[&quot;&lt;Instance ID 1&gt;&quot;,&quot;&lt;Instance ID 2&gt;&quot;,……]</code> format.</p>
+     * <p>The IDs of the Anti-DDoS Origin instances to query. Specify the IDs in the <code>[&quot;&lt;Instance ID 1&gt;&quot;,&quot;&lt;Instance ID 2&gt;&quot;,...]</code> format.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;ddosbgp-cn-oew1pjrk****&quot;]</p>
@@ -14,10 +14,10 @@ public class DescribeInstanceListRequest extends TeaModel {
     public String instanceIdList;
 
     /**
-     * <p>The mitigation plan type of the Anti-DDoS Origin instance to query. Valid values:</p>
+     * <p>The protection plan type of the Anti-DDoS Origin instances to query. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Professional.</li>
-     * <li><strong>1</strong>: Enterprise.</li>
+     * <li><strong>0</strong>: Professional Edition.</li>
+     * <li><strong>1</strong>: Enterprise Edition.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,13 +27,13 @@ public class DescribeInstanceListRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The mitigation plan types of the Anti-DDoS Origin instances to query.</p>
+     * <p>The protection plan types of the Anti-DDoS Origin instances to query.</p>
      */
     @NameInMap("InstanceTypeList")
     public java.util.List<String> instanceTypeList;
 
     /**
-     * <p>The protected IP address of the Anti-DDoS Origin instance to query.</p>
+     * <p>The IP address of the protected object of the Anti-DDoS Origin instances to query.</p>
      * 
      * <strong>example:</strong>
      * <p>47.89.XX.XX</p>
@@ -42,10 +42,10 @@ public class DescribeInstanceListRequest extends TeaModel {
     public String ip;
 
     /**
-     * <p>The protocol type of the IP assets protected by the Anti-DDoS Origin instance to query. Valid values:</p>
+     * <p>The protocol type of the IP assets protected by the Anti-DDoS Origin instances to query. Valid values:</p>
      * <ul>
-     * <li><strong>IPv4</strong>: IPv4 protocol.</li>
-     * <li><strong>IPv6</strong>: IPv6 protocol.</li>
+     * <li><strong>IPv4</strong>: IPv4.</li>
+     * <li><strong>IPv6</strong>: IPv6.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class DescribeInstanceListRequest extends TeaModel {
     public String ipVersion;
 
     /**
-     * <p>The sort field for the Anti-DDoS Origin instance list. The value is fixed as <strong>expireTime</strong>, which indicates sorting by instance expiration time.</p>
+     * <p>The field by which to sort the Anti-DDoS Origin instances. Set the value to <strong>expireTime</strong>, which indicates that the instances are sorted by expiration time.</p>
      * <p>You can use the <strong>Orderdire</strong> parameter to specify the sort order.</p>
      * 
      * <strong>example:</strong>
@@ -67,8 +67,8 @@ public class DescribeInstanceListRequest extends TeaModel {
     /**
      * <p>The sort order. Valid values:</p>
      * <ul>
-     * <li><strong>desc</strong> (default): descending order by expiration time.</li>
-     * <li><strong>asc</strong>: ascending order by expiration time.</li>
+     * <li><strong>desc</strong> (default): descending order based on expiration time.</li>
+     * <li><strong>asc</strong>: ascending order based on expiration time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,7 +78,7 @@ public class DescribeInstanceListRequest extends TeaModel {
     public String orderdire;
 
     /**
-     * <p>The page number of the current page in a paging query. Settings the current page number.</p>
+     * <p>The Settings for the page number of the current page during paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DescribeInstanceListRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of instances on each page in a paging query. Settings the number of instances per page.</p>
+     * <p>The Settings for the number of instances on each page during paging in a paged query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -98,10 +98,10 @@ public class DescribeInstanceListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID of the Anti-DDoS Origin instance to query.</p>
+     * <p>The region ID of the Anti-DDoS Origin instances to query.</p>
      * <blockquote>
-     * <h2>You can call <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> to query all region IDs supported by Anti-DDoS Origin.</h2>
-     * <p>Notice: This parameter is required. If it is not specified, the API returns DDosBgp.CheckError.InvalidRegion(400).</notice></p>
+     * <h2>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</h2>
+     * <p>Notice: This parameter is required. If you do not specify this parameter, the API returns the DDosBgp.CheckError.InvalidRegion(400) error.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class DescribeInstanceListRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The remark of the Anti-DDoS Origin instance to query. Fuzzy match is supported.</p>
+     * <p>The remark of the Anti-DDoS Origin instances to query. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -246,7 +246,7 @@ public class DescribeInstanceListRequest extends TeaModel {
 
     public static class DescribeInstanceListRequestTag extends TeaModel {
         /**
-         * <p>The key of the tag bound to the Anti-DDoS Origin instance to query.</p>
+         * <p>The key of the tag bound to the Anti-DDoS Origin instances to query.</p>
          * 
          * <strong>example:</strong>
          * <p>test-key</p>
@@ -255,7 +255,7 @@ public class DescribeInstanceListRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the tag bound to the Anti-DDoS Origin instance to query.</p>
+         * <p>The value of the tag bound to the Anti-DDoS Origin instances to query.</p>
          * 
          * <strong>example:</strong>
          * <p>test-value</p>

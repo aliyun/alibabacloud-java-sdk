@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the instance to query.</p>
+     * <p>The ID of the Anti-DDoS Origin instance to query.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances of paid editions.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> to query the IDs of all Anti-DDoS Origin instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The UID of the member to which the asset belongs.</p>
+     * <p>The UID of the member accounts to which the asset group belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>170858869679****</p>
@@ -26,7 +26,7 @@ public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     public String memberUid;
 
     /**
-     * <p>The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.</p>
+     * <p>The name of the asset group. For WAF, this refers to the WAF instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>waf_v2_public_cn-lbj382l****</p>
@@ -35,7 +35,25 @@ public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The region ID of the asset.</p>
+     * <p>The page number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("PageNo")
+    public Integer pageNo;
+
+    /**
+     * <p>The number of records per page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
+    @NameInMap("PageSize")
+    public Integer pageSize;
+
+    /**
+     * <p>The region ID of the asset instance.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -44,9 +62,9 @@ public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The ID of the region in which the instance resides.</p>
+     * <p>The region ID of the Anti-DDoS Origin instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> to query all region IDs supported by Anti-DDoS Origin.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -56,12 +74,10 @@ public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The type of the asset. Valid values:</p>
+     * <p>The type of the asset group. Valid values:</p>
      * <ul>
-     * <li><p><strong>waf</strong>: WAF instance</p>
-     * </li>
-     * <li><p><strong>ga</strong>: Global Accelerator (GA) instance</p>
-     * </li>
+     * <li><strong>waf</strong>: WAF assets</li>
+     * <li><strong>ga</strong>: GA assets</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,6 +113,22 @@ public class DescribeAssetGroupToInstanceRequest extends TeaModel {
     }
     public String getName() {
         return this.name;
+    }
+
+    public DescribeAssetGroupToInstanceRequest setPageNo(Integer pageNo) {
+        this.pageNo = pageNo;
+        return this;
+    }
+    public Integer getPageNo() {
+        return this.pageNo;
+    }
+
+    public DescribeAssetGroupToInstanceRequest setPageSize(Integer pageSize) {
+        this.pageSize = pageSize;
+        return this;
+    }
+    public Integer getPageSize() {
+        return this.pageSize;
     }
 
     public DescribeAssetGroupToInstanceRequest setRegion(String region) {

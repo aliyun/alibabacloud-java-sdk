@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class AttachAssetGroupToInstanceShrinkRequest extends TeaModel {
     /**
-     * <p>The information about the asset to be associated.</p>
+     * <p>The information about the asset groups to associate.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("AssetGroupList")
     public String assetGroupListShrink;
 
     /**
-     * <p>The ID of the instance to query.</p>
+     * <p>The ID of the purchased Anti-DDoS Origin instance with which you want to associate the asset group. The ID is prefixed with ddosbgp-cn-.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances of paid editions.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of existing instances. If no available instance is found, purchase an instance on the Anti-DDoS Origin 2.0 buy page first.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -25,9 +25,9 @@ public class AttachAssetGroupToInstanceShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the region in which the instance resides.</p>
+     * <p>The region ID of the Anti-DDoS Origin instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

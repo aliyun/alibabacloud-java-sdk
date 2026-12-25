@@ -23,7 +23,7 @@ public class DescribeNetworkLayerInterceptsRequest extends TeaModel {
     public Long destinationPort;
 
     /**
-     * <p>The end time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The end time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class DescribeNetworkLayerInterceptsRequest extends TeaModel {
     public String networkProtocol;
 
     /**
-     * <p>The page number.</p>
+     * <p>The pagination information.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -70,7 +70,7 @@ public class DescribeNetworkLayerInterceptsRequest extends TeaModel {
     public Long page;
 
     /**
-     * <p>The number of interception log entries per page in a paged query.</p>
+     * <p>Settings for the number of interception logs to return on each page during a paged query. This parameter is used for paging.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -79,7 +79,7 @@ public class DescribeNetworkLayerInterceptsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The network protocol number. This is a standard network protocol number.</p>
+     * <p>The standard network protocol number.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -106,7 +106,7 @@ public class DescribeNetworkLayerInterceptsRequest extends TeaModel {
     public String srcIp;
 
     /**
-     * <p>The start time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The start time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

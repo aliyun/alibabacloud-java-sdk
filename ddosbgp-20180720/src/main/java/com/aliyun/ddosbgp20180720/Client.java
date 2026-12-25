@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ddosbgp";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-qingdao", "ddosbgp.aliyuncs.com"),
@@ -141,10 +144,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only a delegated administrator account or the management account of a resource directory can be used to add members to the resource directory.</p>
+     * <p>Only a delegated administrator account or a management account can add member accounts.
+     * Before you begin: The Uid in MemberList must be an account that has been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds members to a resource directory.</p>
+     * <p>Adds member accounts.</p>
      * 
      * @param tmpReq AddRdMemberListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -182,10 +186,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only a delegated administrator account or the management account of a resource directory can be used to add members to the resource directory.</p>
+     * <p>Only a delegated administrator account or a management account can add member accounts.
+     * Before you begin: The Uid in MemberList must be an account that has been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds members to a resource directory.</p>
+     * <p>Adds member accounts.</p>
      * 
      * @param request AddRdMemberListRequest
      * @return AddRdMemberListResponse
@@ -197,7 +202,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Associates an asset with an Anti-DDoS Origin instance of a paid edition.</p>
+     * <p>Associates an asset group with an Anti-DDoS Origin instance.</p>
      * 
      * @param tmpReq AttachAssetGroupToInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -243,7 +248,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Associates an asset with an Anti-DDoS Origin instance of a paid edition.</p>
+     * <p>Associates an asset group with an Anti-DDoS Origin instance.</p>
      * 
      * @param request AttachAssetGroupToInstanceRequest
      * @return AttachAssetGroupToInstanceResponse
@@ -705,7 +710,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.</p>
+     * <p>Queries the association between asset groups and Anti-DDoS Origin instances.</p>
      * 
      * @param request DescribeAssetGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -716,6 +721,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNo)) {
+            query.put("PageNo", request.pageNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.region)) {
@@ -749,7 +762,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.</p>
+     * <p>Queries the association between asset groups and Anti-DDoS Origin instances.</p>
      * 
      * @param request DescribeAssetGroupRequest
      * @return DescribeAssetGroupResponse
@@ -761,7 +774,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.</p>
+     * <p>Queries the association between asset groups and Anti-DDoS Origin instances.</p>
      * 
      * @param request DescribeAssetGroupToInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -780,6 +793,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNo)) {
+            query.put("PageNo", request.pageNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.region)) {
@@ -813,7 +834,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the association between an asset and an Anti-DDoS Origin instance of a paid edition.</p>
+     * <p>Queries the association between asset groups and Anti-DDoS Origin instances.</p>
      * 
      * @param request DescribeAssetGroupToInstanceRequest
      * @return DescribeAssetGroupToInstanceResponse
@@ -825,9 +846,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging result includes the start and end time of the attack, the attacked IP address, and the event status.</p>
-     * <h3>QPS limits</h3>
-     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
+     * <p>You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging feature returns details such as the start and end time of the attack, the attacked IP address, and the event status.</p>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance.</p>
@@ -890,9 +911,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging result includes the start and end time of the attack, the attacked IP address, and the event status.</p>
-     * <h3>QPS limits</h3>
-     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
+     * <p>You can invoke this operation to perform a paged query for the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance. The paging feature returns details such as the start and end time of the attack, the attacked IP address, and the event status.</p>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of DDoS attack events that occurred on a single Anti-DDoS Origin instance.</p>
@@ -907,10 +928,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to perform a paged query of the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. The billing details include instance IDs, validity periods, and statuses. Paging is supported for this query.</p>
+     * <p>Queries the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging, such as the instance IDs, validity periods, and statuses.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the pay-as-you-go billing information of an Anti-DDoS Origin instance.</p>
+     * <p>Queries the pay-as-you-go billing information of Anti-DDoS Origin instances.</p>
      * 
      * @param request DescribeDdosOriginInstanceBillRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -954,10 +975,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to perform a paged query of the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. The billing details include instance IDs, validity periods, and statuses. Paging is supported for this query.</p>
+     * <p>Queries the billing details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging, such as the instance IDs, validity periods, and statuses.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the pay-as-you-go billing information of an Anti-DDoS Origin instance.</p>
+     * <p>Queries the pay-as-you-go billing information of Anti-DDoS Origin instances.</p>
      * 
      * @param request DescribeDdosOriginInstanceBillRequest
      * @return DescribeDdosOriginInstanceBillResponse
@@ -969,12 +990,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)) and the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days) in a specified region.</p>
+     * <p>This operation queries the number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances) in a specified region, as well as the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days).</p>
      * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit for a single user is 10 calls per second. If you invoke the API and exceed the limit, your requests are throttled, which may affect your services. Invoke the API at a reasonable rate.</p>
+     * <p>The queries per second (QPS) limit on this operation is 10 invocations per second per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of assets that are assigned public IP addresses in abnormal states and the number of Anti-DDoS Origin instances that are about to expire in a specified region.</p>
+     * <p>Queries the number of assets that are assigned public IP addresses with abnormal status and the number of Anti-DDoS Origin instances that are about to expire in a specified region.</p>
      * 
      * @param request DescribeExcpetionCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1010,12 +1031,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)) and the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days) in a specified region.</p>
+     * <p>This operation queries the number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances) in a specified region, as well as the number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 calendar days).</p>
      * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit for a single user is 10 calls per second. If you invoke the API and exceed the limit, your requests are throttled, which may affect your services. Invoke the API at a reasonable rate.</p>
+     * <p>The queries per second (QPS) limit on this operation is 10 invocations per second per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of assets that are assigned public IP addresses in abnormal states and the number of Anti-DDoS Origin instances that are about to expire in a specified region.</p>
+     * <p>Queries the number of assets that are assigned public IP addresses with abnormal status and the number of Anti-DDoS Origin instances that are about to expire in a specified region.</p>
      * 
      * @param request DescribeExcpetionCountRequest
      * @return DescribeExcpetionCountResponse
@@ -1027,9 +1048,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by paging, such as instance IDs, validity periods, and statuses.</p>
-     * <h3>QPS limit</h3>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.</p>
+     * <p>This operation performs a paged query to retrieve the details of all Anti-DDoS Origin instances within the current Alibaba Cloud account. During paging, you can retrieve details such as the instance ID, expiration time, and status.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API requests are throttled, which may affect your services. Invoke the API at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of Anti-DDoS Origin instances.</p>
@@ -1112,9 +1133,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the details of all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by paging, such as instance IDs, validity periods, and statuses.</p>
-     * <h3>QPS limit</h3>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API call is throttled, which may affect your business. Invoke this operation as needed.</p>
+     * <p>This operation performs a paged query to retrieve the details of all Anti-DDoS Origin instances within the current Alibaba Cloud account. During paging, you can retrieve details such as the instance ID, expiration time, and status.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API requests are throttled, which may affect your services. Invoke the API at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of Anti-DDoS Origin instances.</p>
@@ -1181,12 +1202,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging.</p>
-     * <h3>QPS limit</h3>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation at an appropriate frequency.</p>
+     * <p>This operation performs a paged query to retrieve the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. This operation supports paging.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, the system throttles your requests when you invoke the API, which may affect your services. Invoke this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the network-layer interception records of Anti-DDoS Origin instances.</p>
+     * <p>Queries the network-layer interception records of Anti-DDoS Origin.</p>
      * 
      * @param request DescribeNetworkLayerInterceptsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1262,12 +1283,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is used to query the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account by using paging.</p>
-     * <h3>QPS limit</h3>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation at an appropriate frequency.</p>
+     * <p>This operation performs a paged query to retrieve the details of Layer 3 and Layer 4 packet interception records for all Anti-DDoS Origin instances owned by the current Alibaba Cloud account. This operation supports paging.</p>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, the system throttles your requests when you invoke the API, which may affect your services. Invoke this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the network-layer interception records of Anti-DDoS Origin instances.</p>
+     * <p>Queries the network-layer interception records of Anti-DDoS Origin.</p>
      * 
      * @param request DescribeNetworkLayerInterceptsRequest
      * @return DescribeNetworkLayerInterceptsResponse
@@ -2361,8 +2382,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call this operation, make sure that you have purchased an Anti-DDoS Origin instance.
+     * If no instance is found when you call <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a>, go to the <a href="https://common-buy.aliyun.com/?commodityCode=ddos_originpre_public_cn">Anti-DDoS Origin 2.0 buy page</a> to purchase an instance.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Migrates protected IP addresses from an Anti-DDoS Origin instance.</p>
+     * <p>Migrates the IP addresses of protected objects from an Anti-DDoS Origin instance.</p>
      * 
      * @param request MoveIpRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2405,8 +2431,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call this operation, make sure that you have purchased an Anti-DDoS Origin instance.
+     * If no instance is found when you call <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a>, go to the <a href="https://common-buy.aliyun.com/?commodityCode=ddos_originpre_public_cn">Anti-DDoS Origin 2.0 buy page</a> to purchase an instance.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Migrates protected IP addresses from an Anti-DDoS Origin instance.</p>
+     * <p>Migrates the IP addresses of protected objects from an Anti-DDoS Origin instance.</p>
      * 
      * @param request MoveIpRequest
      * @return MoveIpResponse
@@ -2518,12 +2549,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the TagResources operation to add tags to instances.</p>
-     * <h3>Limit</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation attaches tags to one or more Anti-DDoS Origin instances.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Add tags to Anti-DDoS Origin instances.</p>
+     * <p>Attaches tags to specified Anti-DDoS Origin instances.</p>
      * 
      * @param request TagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2571,12 +2602,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the TagResources operation to add tags to instances.</p>
-     * <h3>Limit</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation attaches tags to one or more Anti-DDoS Origin instances.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Add tags to Anti-DDoS Origin instances.</p>
+     * <p>Attaches tags to specified Anti-DDoS Origin instances.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -2588,7 +2619,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from Anti-DDoS Origin instances.</p>
+     * <p>Removes tags from specified resources (Anti-DDoS Origin instances). Before you call this operation, make sure that the target instance is in the normal state (the value of the Status field is not 3). You can still query the tags of released instances (Status=3) by calling ListTagResources, but you cannot modify the tags by calling UntagResources or TagResources. You can call DescribeInstanceList or DescribeDdosOriginInstanceBill to view the Status field and confirm the instance status.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2640,7 +2671,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from Anti-DDoS Origin instances.</p>
+     * <p>Removes tags from specified resources (Anti-DDoS Origin instances). Before you call this operation, make sure that the target instance is in the normal state (the value of the Status field is not 3). You can still query the tags of released instances (Status=3) by calling ListTagResources, but you cannot modify the tags by calling UntagResources or TagResources. You can call DescribeInstanceList or DescribeDdosOriginInstanceBill to view the Status field and confirm the instance status.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse

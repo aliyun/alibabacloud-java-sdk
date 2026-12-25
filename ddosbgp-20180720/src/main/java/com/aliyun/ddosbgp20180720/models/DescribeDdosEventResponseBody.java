@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDdosEventResponseBody extends TeaModel {
     /**
-     * <p>The details of the DDoS attack events.</p>
+     * <p>The list of DDoS attack event details.</p>
      */
     @NameInMap("Events")
     public java.util.List<DescribeDdosEventResponseBodyEvents> events;
@@ -59,7 +59,7 @@ public class DescribeDdosEventResponseBody extends TeaModel {
 
     public static class DescribeDdosEventResponseBodyEvents extends TeaModel {
         /**
-         * <p>The end time of the attack. The time is a UNIX timestamp in seconds.</p>
+         * <p>The end time of the attack. The value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1637554335</p>
@@ -77,7 +77,7 @@ public class DescribeDdosEventResponseBody extends TeaModel {
         public String ip;
 
         /**
-         * <p>The traffic volume at the start of the attack. Unit: Mbit/s.</p>
+         * <p>The size of the request traffic at the start of the attack. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -86,7 +86,7 @@ public class DescribeDdosEventResponseBody extends TeaModel {
         public Integer mbps;
 
         /**
-         * <p>The packet rate at the start of the attack. Unit: pps.</p>
+         * <p>The number of packets at the start of the attack. Unit: pps.</p>
          * 
          * <strong>example:</strong>
          * <p>456</p>
@@ -95,7 +95,7 @@ public class DescribeDdosEventResponseBody extends TeaModel {
         public Integer pps;
 
         /**
-         * <p>The end time of the attack. The time is a UNIX timestamp in seconds.</p>
+         * <p>The start time of the attack. The value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1637554034</p>
@@ -107,9 +107,9 @@ public class DescribeDdosEventResponseBody extends TeaModel {
          * <p>The current status of the attack event. Valid values:</p>
          * <ul>
          * <li><strong>hole_begin</strong>: Indicates that the attacked IP address is in the blackhole filtering status.</li>
-         * <li><strong>hole_end</strong>: Indicates that the attacked IP address is removed from the blackhole filtering status.</li>
-         * <li><strong>defense_begin</strong>: Indicates that the system scrubs traffic.</li>
-         * <li><strong>defense_end</strong>: Indicates that the attack ends and the system scrubs traffic no more.</li>
+         * <li><strong>hole_end</strong>: Indicates that the attacked IP address is released from the blackhole filtering status.</li>
+         * <li><strong>defense_begin</strong>: Indicates that the system scrubs attack traffic.</li>
+         * <li><strong>defense_end</strong>: Indicates that the system has finished scrubbing attack traffic.</li>
          * </ul>
          * 
          * <strong>example:</strong>

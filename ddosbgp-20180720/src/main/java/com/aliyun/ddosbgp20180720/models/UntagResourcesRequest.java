@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the instances. Default value: No.</p>
+     * <p>Specifies whether to remove all tags from the instances. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The ID of the region in which the instances reside.</p>
+     * <p>The region ID of the Anti-DDoS Origin instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,17 +33,17 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The IDs of the instances. Valid values of N: 0 to 49. You can specify up to 50 instances at a time. Example: ResourceId.0, ResourceId.1, ... , ResourceId.49.</p>
+     * <p>The instance ID of the Anti-DDoS Origin instance. The value of N ranges from 1 to 50. You can specify up to 50 instances. Example: ResourceId.1, ResourceId.2, ..., ResourceId.50.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ddosbgp-cn-v0h1fmwbc024</p>
+     * <p>[&quot;ddosbgp-cn-v0h1fmwbc024&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The resource type. Set the value to <strong>INSTANCE</strong>.</p>
+     * <p>The resource type. Valid values: <strong>INSTANCE</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,10 +53,10 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The keys of the tag that you want to remove. Valid values of N: 0 to 19. You can specify up to 20 tag keys at a time. Example: Tag.0.Key, Tag.1.Key, ... , Tag.19.Key.</p>
+     * <p>The keys of the tags to be removed. The value of N ranges from 0 to 19. You can specify up to 20 tag keys. Example: Tag.0.Key, Tag.1.Key, ..., Tag.19.Key.</p>
      * 
      * <strong>example:</strong>
-     * <p>testKey1</p>
+     * <p>[&quot;testKey1&quot;]</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;
