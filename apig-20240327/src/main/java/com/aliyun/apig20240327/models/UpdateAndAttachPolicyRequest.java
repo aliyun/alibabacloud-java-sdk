@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class UpdateAndAttachPolicyRequest extends TeaModel {
     /**
-     * <p>The IDs of the attachment points.</p>
+     * <p>The list of mount point IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("attachResourceIds")
     public java.util.List<String> attachResourceIds;
 
     /**
-     * <p>The types of attachment points supported by the policy. Valid values:</p>
+     * <p>The types of mount points supported by the policy. Valid values:</p>
      * <ul>
      * <li>HttpApi: HTTP API.</li>
      * <li>Operation: Operation of an HTTP API.</li>
@@ -31,7 +31,7 @@ public class UpdateAndAttachPolicyRequest extends TeaModel {
     public String attachResourceType;
 
     /**
-     * <p>The configuration information. The value is a JSON string.</p>
+     * <p>The configuration information in JSON string format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class UpdateAndAttachPolicyRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the environment to which the attachment point belongs.</p>
+     * <p>The ID of the environment to which the mount point belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>env-cq2avtllhtgja4dk5djg</p>
@@ -60,7 +60,7 @@ public class UpdateAndAttachPolicyRequest extends TeaModel {
     public String environmentId;
 
     /**
-     * <p>The ID of the gateway to which the attachment point belongs.</p>
+     * <p>The ID of the gateway to which the mount point belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cq2avtllhtgja4dk5djg</p>

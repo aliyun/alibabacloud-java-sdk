@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The response code. A value of Ok indicates that the request is successful.</p>
+     * <p>The response code. Ok is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,13 +14,13 @@ public class ListPoliciesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data that includes pagination information and the list of policies.</p>
+     * <p>The response data, which includes pagination information and the policy list.</p>
      */
     @NameInMap("data")
     public ListPoliciesResponseBodyData data;
 
     /**
-     * <p>The response message that describes the result of the request.</p>
+     * <p>The response message, which describes the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class ListPoliciesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID used to trace the API call chain.</p>
+     * <p>The request ID, which is used to trace the API call chain.</p>
      * 
      * <strong>example:</strong>
      * <p>393E2630-DBE7-5221-AB35-9E740675491A</p>
@@ -82,7 +82,7 @@ public class ListPoliciesResponseBody extends TeaModel {
         public java.util.List<PolicyInfo> items;
 
         /**
-         * <p>The current page number. Pages start from 1.</p>
+         * <p>The current page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -100,7 +100,7 @@ public class ListPoliciesResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The total number of policies that meet the specified conditions.</p>
+         * <p>The total number of policies that meet the filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>18</p>

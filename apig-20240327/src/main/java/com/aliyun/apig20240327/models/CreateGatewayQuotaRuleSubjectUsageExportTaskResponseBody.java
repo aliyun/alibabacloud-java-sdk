@@ -82,14 +82,14 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskResponseBody extends Te
 
     public static class CreateGatewayQuotaRuleSubjectUsageExportTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The current status of create task.</p>
+         * <p>The current status of create task. Valid values:</p>
          * <ul>
          * <li>Pending: Create task is submitted and waiting to be processed.</li>
          * <li>Running: The system is querying details, generating the file, or uploading the file.</li>
-         * <li>Success: The export is successful. Call the query operation to obtain the file information.</li>
-         * <li>Failed: The export fails. Call the query operation to view the errorMessage.</li>
+         * <li>Success: The export succeeded. Call the query operation to obtain the file information.</li>
+         * <li>Failed: The export failed. Call the query operation to view the errorMessage.</li>
          * </ul>
-         * <p>A newly created task returns Pending. When an existing task is reused through clientToken, the status of create task at that time is returned, which is not guaranteed to be Pending.</p>
+         * <p>A newly created task returns Pending. When an existing task is reused through clientToken, the current status of create task is returned, which is not guaranteed to be Pending.</p>
          * 
          * <strong>example:</strong>
          * <p>Pending</p>
@@ -98,7 +98,7 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskResponseBody extends Te
         public String status;
 
         /**
-         * <p>The ID of the export task. When you call GetGatewayQuotaRuleSubjectUsageExportTask, pass this value along with the gatewayId, ruleId, and subjectId from this request.</p>
+         * <p>The export task ID. When you call GetGatewayQuotaRuleSubjectUsageExportTask, pass this value along with the gatewayId, ruleId, and subjectId from this request.</p>
          * 
          * <strong>example:</strong>
          * <p>finops-export-abcdef1234567890</p>

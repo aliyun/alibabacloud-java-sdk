@@ -444,7 +444,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
         public java.util.List<ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes> successRoutes;
 
         /**
-         * <p>The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.</p>
+         * <p>The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.</p>
          */
         @NameInMap("warningMessages")
         public java.util.List<String> warningMessages;

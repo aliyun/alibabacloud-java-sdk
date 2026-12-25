@@ -149,7 +149,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public java.util.List<ListModelCardsResponseBodyDataAvailablePaths> availablePaths;
 
         /**
-         * <p>The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.</p>
+         * <p>The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;functionCall&quot;:true}</p>
@@ -173,7 +173,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.</p>
+         * <p>The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</p>
@@ -183,7 +183,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public java.util.Map<String, ?> pricing;
 
         /**
-         * <p>The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.</p>
+         * <p>The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.</p>
          */
         @NameInMap("pricingPerMillionTokens")
         public java.util.Map<String, DataPricingPerMillionTokensValue> pricingPerMillionTokens;
@@ -198,7 +198,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         public String provider;
 
         /**
-         * <p>The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</p>
+         * <p>The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</p>
          */
         @NameInMap("snapshots")
         public java.util.List<java.util.Map<String, ?>> snapshots;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAndAttachPolicyResponseBody extends TeaModel {
     /**
-     * <p>The response code. Ok is returned if the request succeeds.</p>
+     * <p>The response code. A value of Ok indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -14,7 +14,7 @@ public class UpdateAndAttachPolicyResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response message, which describes the request processing result.</p>
+     * <p>The response message. It describes the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -23,7 +23,7 @@ public class UpdateAndAttachPolicyResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID used to trace the API call chain.</p>
+     * <p>The request ID. It is used to trace the API call chain.</p>
      * 
      * <strong>example:</strong>
      * <p>585657D2-1C20-5B8A-AF17-D727C6490BE4</p>

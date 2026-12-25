@@ -14,7 +14,7 @@ public class UpdateNetworkAccessResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the summary status is Succeeded to confirm completion. The original response is retained for common gateways.</p>
+     * <p>The change result of the multi-tenant gateway. A successful request only indicates that the request is accepted or the original operation is returned. Check whether the status in the summary is Succeeded to confirm completion. The original response is retained for common gateways.</p>
      */
     @NameInMap("data")
     public UpdateNetworkAccessResponseBodyData data;

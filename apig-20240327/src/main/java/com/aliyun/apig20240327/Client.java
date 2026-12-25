@@ -2061,21 +2061,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Call procedure</h2>
-     * <p>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.</p>
+     * <h2>Procedure</h2>
+     * <p>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.</p>
      * <ol>
-     * <li>Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.</li>
-     * <li>Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.</li>
+     * <li>Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.</li>
+     * <li>Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.</li>
      * <li>When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.</li>
      * </ol>
-     * <h2>Prerequisites and limits</h2>
+     * <h2>Limits</h2>
      * <ul>
-     * <li>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.</li>
+     * <li>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.</li>
      * <li>The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.</li>
-     * <li>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.</li>
-     * <li>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.</li>
-     * <li>The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.</li>
-     * <li>The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.</li>
+     * <li>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.</li>
+     * <li>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.</li>
+     * <li>The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.</li>
+     * <li>The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2129,21 +2129,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Call procedure</h2>
-     * <p>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported content is derived from gateway access logs.</p>
+     * <h2>Procedure</h2>
+     * <p>This operation creates an export task for the consumption details of a consumer or consumer group under a specified gateway quota rule. The exported data is sourced from gateway access logs.</p>
      * <ol>
-     * <li>Call this operation to obtain the taskId. A new task returns Pending, indicating that the task is submitted and the file is not yet generated.</li>
-     * <li>Use the same gatewayId, ruleId, subjectId, and the returned taskId to call GetGatewayQuotaRuleSubjectUsageExportTask and poll the task status.</li>
+     * <li>Call this operation to obtain the taskId. A new task returns Pending, which indicates that the task is submitted and the file is not yet generated.</li>
+     * <li>Call GetGatewayQuotaRuleSubjectUsageExportTask with the same gatewayId, ruleId, subjectId, and the returned taskId to poll the task status.</li>
      * <li>When the polled status is Success and the file has not expired, download the csv.gz file by using GetGatewayQuotaRuleSubjectUsageExportTask. If the status is Failed, troubleshoot the issue based on the errorMessage and recreate the task.</li>
      * </ol>
-     * <h2>Prerequisites and limits</h2>
+     * <h2>Limits</h2>
      * <ul>
-     * <li>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use the consumer ID for consumer rules and the consumer group ID for consumer group rules.</li>
+     * <li>When you create a task, the quota rule must exist, and the target subject must be bound to the rule. Use a consumer ID for a consumer rule and a consumer group ID for a consumer group rule.</li>
      * <li>The details within the valid export time range depend on the delivery of gateway access logs. Enable log delivery first and ensure that the logs for the required time period are queryable.</li>
-     * <li>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed the limit, the task fails. Narrow the time range and try again.</li>
-     * <li>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches 3. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and identical parameters can reuse existing tasks.</li>
-     * <li>The processing timeout for a task is 10 minutes from the time of creation. After the timeout, the task is processed as Failed. This is not a guarantee that the task will definitely complete successfully within this time limit.</li>
-     * <li>The export time range, metering dimension, and subject name are determined at creation time, and subsequent queries do not recalculate these conditions. After the file is successfully generated, the download link can be obtained within 24 hours. The signed link generated for each query is valid for 10 minutes, subject to the actual query result.</li>
+     * <li>The time span for a single export cannot exceed one rule period. A single export can contain up to 100,000 details. If the background statistics exceed this limit, the task fails. Narrow the time range and try again.</li>
+     * <li>If the same user already has a Pending or Running task for the same gateway, rule, and subject in the current region within the last 10 minutes, repeated creation is rejected. Creation is also rejected if the total number of export tasks created within the last 10 minutes that are still Pending or Running reaches three. Wait for the existing tasks to complete. Idempotent retries with the same clientToken and parameters can reuse existing tasks.</li>
+     * <li>The processing timeout for a task is 10 minutes from creation. If the task times out, it is processed as Failed. This is not a guarantee that the task will successfully complete within the time limit.</li>
+     * <li>The export time range, metering dimension, and subject name are determined at creation. Subsequent queries do not recalculate these conditions. After a file is successfully generated, you can obtain the download link within 24 hours. The signed link generated for each query is valid for 10 minutes. The exact validity period is subject to the query result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6015,7 +6015,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</p>
+     * <p>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a consumer authorization rule.</p>
@@ -6048,7 +6048,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>[Deprecated]</em>* This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.</p>
+     * <p>This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a consumer authorization rule.</p>
@@ -6408,7 +6408,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</p>
+     * <p>Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6434,7 +6434,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.</p>
+     * <p>Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway endpoint.</p>
      * @return GetGatewayResponse
      */
     public GetGatewayResponse getGateway(String gatewayId) throws Exception {
@@ -6672,19 +6672,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Call flow</h2>
      * <p>First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.</p>
      * <ul>
-     * <li>Pending or Running: The task is not completed. You can query the task again after a period of time.</li>
-     * <li>Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.</li>
-     * <li>Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.</li>
+     * <li>Pending or Running: The task is not yet complete. You can query again after a period of time.</li>
+     * <li>Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.</li>
+     * <li>Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.</li>
      * </ul>
      * <h2>Download link and file validity period</h2>
-     * <p>For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
-     * After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.</p>
+     * <p>Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
+     * After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.</p>
      * <h2>Query scope and task progress</h2>
-     * <p>This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
-     * If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.</p>
+     * <p>This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+     * If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.</p>
+     * <p>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.</p>
      * 
      * @param request GetGatewayQuotaRuleSubjectUsageExportTaskRequest
      * @param headers map
@@ -6715,19 +6715,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Call flow</h2>
      * <p>First, call CreateGatewayQuotaRuleSubjectUsageExportTask to create a task. Then, use the returned taskId along with the same gatewayId, ruleId, and subjectId to call this operation in the same region.</p>
      * <ul>
-     * <li>Pending or Running: The task is not completed. You can query the task again after a period of time.</li>
-     * <li>Success: Check result.fileExpired and result.downloadUrl. If the file is not expired and a link is returned, you can download the file.</li>
-     * <li>Failed: Troubleshoot the issue based on errorMessage. To export the data again, call the create operation with a new clientToken.</li>
+     * <li>Pending or Running: The task is not yet complete. You can query again after a period of time.</li>
+     * <li>Success: Check result.fileExpired and result.downloadUrl. If the file has not expired and a link is returned, you can download the file.</li>
+     * <li>Failed: Troubleshoot the issue based on errorMessage. To re-export, call the create operation with a new clientToken.</li>
      * </ul>
      * <h2>Download link and file validity period</h2>
-     * <p>For each successful query where the file is not expired, a signed link with a validity period of 10 minutes is generated. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query the task again to obtain a new link. Querying the task again does not regenerate the file or extend the 24-hour validity period of the file.
-     * After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export the data again, create a new task.</p>
+     * <p>Each successful query for a task whose file has not expired generates a signed link valid for 10 minutes. Download the file promptly based on downloadUrlExpiredAt. If the link expires but the file has not reached fileExpiredAt, you can query again to obtain a new link. Re-querying does not regenerate the file or extend its 24-hour validity period.
+     * After the file reaches fileExpiredAt, this operation no longer issues new links. It returns fileExpired=true and omits downloadUrl and downloadUrlExpiredAt. The task status remains Success. To export again, create a new task.</p>
      * <h2>Query scope and task progress</h2>
-     * <p>This operation returns only the export tasks of the current user in the current region that match the gateway, rule, and subject paths. If the paths do not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
-     * If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine whether the task is completed based on the status, not only on totalCount or processedCount.</p>
+     * <p>This operation returns only export tasks that match the current user, region, gateway, rule, and subject path. If the path does not match or the task does not exist, a not found error is returned. Existing tasks are queried based on the information recorded at creation. The export conditions are not recalculated due to subsequent rule resets or subject name changes.
+     * If a task remains in the Pending or Running state for more than 10 minutes after creation, the query treats it as a timeout failure. Determine completion based on the status field, not just totalCount or processedCount.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject consumption details.</p>
+     * <p>Queries the status, processing progress, failure cause, and file download information of an export task for quota rule subject usage details.</p>
      * 
      * @param request GetGatewayQuotaRuleSubjectUsageExportTaskRequest
      * @return GetGatewayQuotaRuleSubjectUsageExportTaskResponse
@@ -6919,7 +6919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a specified HTTP API, including basic information and configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the HTTP API information.</p>
+     * <p>Retrieves HTTP API information.</p>
      * 
      * @param request GetHttpApiRequest
      * @param headers map
@@ -6956,7 +6956,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of a specified HTTP API, including basic information and configurations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the HTTP API information.</p>
+     * <p>Retrieves HTTP API information.</p>
      * 
      * @param request GetHttpApiRequest
      * @return GetHttpApiResponse
@@ -6969,7 +6969,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the API operation information.</p>
+     * <p>Retrieves API operation information.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6995,7 +6995,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the API operation information.</p>
+     * <p>Retrieves API operation information.</p>
      * @return GetHttpApiOperationResponse
      */
     public GetHttpApiOperationResponse getHttpApiOperation(String httpApiId, String operationId) throws Exception {
@@ -7250,10 +7250,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</p>
+     * <p>During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.</p>
      * 
      * <b>summary</b> : 
-     * <p>Query Model API Details</p>
+     * <p>Queries the details of a model API.</p>
      * 
      * @param request GetModelApiRequest
      * @param headers map
@@ -7281,10 +7281,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</p>
+     * <p>During deletion, check the deleteStatus for Deleting or DeleteFailed and review the deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission errors, or storage errors do not indicate that the deletion is complete.</p>
      * 
      * <b>summary</b> : 
-     * <p>Query Model API Details</p>
+     * <p>Queries the details of a model API.</p>
      * 
      * @param request GetModelApiRequest
      * @return GetModelApiResponse
@@ -9389,6 +9389,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListConsumersResponse listConsumersWithOptions(ListConsumersRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.descriptionLike)) {
+            query.put("descriptionLike", request.descriptionLike);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.expireStatus)) {
             query.put("expireStatus", request.expireStatus);
         }
@@ -10489,7 +10493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</p>
+     * <p>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of API operations.</p>
@@ -10574,7 +10578,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</p>
+     * <p>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of API operations.</p>
@@ -11215,6 +11219,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListModelCardsResponse listModelCardsWithOptions(ListModelCardsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.gatewayId)) {
+            query.put("gatewayId", request.gatewayId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.provider)) {
             query.put("provider", request.provider);
         }
@@ -11352,7 +11360,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of plugin mounts.</p>
+     * <p>Retrieves the plugin mount list.</p>
      * 
      * @param request ListPluginAttachmentsRequest
      * @param headers map
@@ -11418,7 +11426,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of plugin mounts.</p>
+     * <p>Retrieves the plugin mount list.</p>
      * 
      * @param request ListPluginAttachmentsRequest
      * @return ListPluginAttachmentsResponse
@@ -11701,7 +11709,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</p>
+     * <p>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a list of policies.</p>
@@ -11766,7 +11774,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.</p>
+     * <p>Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. Pagination information is returned.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries a list of policies.</p>
@@ -13096,7 +13104,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of consumer authorization rules.</p>
+     * <p>Queries consumer authorization rules.</p>
      * 
      * @param request QueryConsumerAuthorizationRulesRequest
      * @param headers map
@@ -13186,7 +13194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of consumer authorization rules.</p>
+     * <p>Queries consumer authorization rules.</p>
      * 
      * @param request QueryConsumerAuthorizationRulesRequest
      * @return QueryConsumerAuthorizationRulesResponse
@@ -14329,10 +14337,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</p>
+     * <p>Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates and attaches a policy.</p>
+     * <p>Updates and mounts a policy.</p>
      * 
      * @param request UpdateAndAttachPolicyRequest
      * @param headers map
@@ -14390,10 +14398,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.</p>
+     * <p>Updates the name, description, and configuration of a specified policy, and mounts the policy to specified resources.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates and attaches a policy.</p>
+     * <p>Updates and mounts a policy.</p>
      * 
      * @param request UpdateAndAttachPolicyRequest
      * @return UpdateAndAttachPolicyResponse
@@ -16186,7 +16194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the network access type of a gateway.</p>
+     * <p>Changes the network access type of a gateway.</p>
      * 
      * @param request UpdateNetworkAccessRequest
      * @param headers map
@@ -16228,7 +16236,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the network access type of a gateway.</p>
+     * <p>Changes the network access type of a gateway.</p>
      * 
      * @param request UpdateNetworkAccessRequest
      * @return UpdateNetworkAccessResponse

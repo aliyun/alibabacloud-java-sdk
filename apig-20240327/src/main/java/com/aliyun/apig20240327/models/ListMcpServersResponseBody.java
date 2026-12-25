@@ -85,7 +85,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String mcpServerId;
 
         /**
-         * <p>The MCP server name.</p>
+         * <p>The name of the MCP server.</p>
          * 
          * <strong>example:</strong>
          * <p>test-mcp</p>
@@ -212,12 +212,14 @@ public class ListMcpServersResponseBody extends TeaModel {
         public Backend backend;
 
         /**
-         * <p>The creation source type.</p>
-         * <p>ApiGatewayHttpToMCP: HTTP-to-MCP hosted by the gateway
-         * ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway
-         * ApiGatewayAssembly: MCP assembly by the gateway
-         * NacosHttpToMCP: HTTP-to-MCP synchronized from Nacos and hosted by the gateway
-         * NacosMcpHosting: Direct MCP proxy synchronized from Nacos and hosted by the gateway</p>
+         * <p>The creation source type. Valid values:</p>
+         * <ul>
+         * <li>ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.</li>
+         * <li>ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.</li>
+         * <li>ApiGatewayAssembly: Gateway MCP assembly.</li>
+         * <li>NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.</li>
+         * <li>NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>ApiGatewayHttpToMCP</p>
@@ -226,7 +228,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String createFromType;
 
         /**
-         * <p>The deployment status of the API in the current environment.</p>
+         * <p>The publish status of the API in the current environment.</p>
          * 
          * <strong>example:</strong>
          * <p>Deployed</p>
@@ -286,7 +288,7 @@ public class ListMcpServersResponseBody extends TeaModel {
          * <p>The MCP service instructions.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to query the order status. An order number is required for the query</p>
+         * <p>Used to query the order status. The order number is required for the query</p>
          */
         @NameInMap("instructions")
         public String instructions;
@@ -301,7 +303,7 @@ public class ListMcpServersResponseBody extends TeaModel {
          * <p>The HTTP-to-MCP configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>The Base64-encoded value of the HTTP-to-MCP configuration</p>
+         * <p>Base64-encoded value of the HTTP-to-MCP configuration</p>
          */
         @NameInMap("mcpServerConfig")
         public String mcpServerConfig;
@@ -316,7 +318,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String mcpServerId;
 
         /**
-         * <p>The MCP server access path provided by the gateway.</p>
+         * <p>The access path of the MCP server provided by the gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>/mcp-servers/test-mcp</p>
@@ -325,7 +327,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String mcpServerPath;
 
         /**
-         * <p>Specifies whether MCP observability is enabled. Default value: false.</p>
+         * <p>Specifies whether to enable MCP observability. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -334,13 +336,13 @@ public class ListMcpServersResponseBody extends TeaModel {
         public Boolean mcpStatisticsEnable;
 
         /**
-         * <p>The Nacos-synchronized and hosted MCP information.</p>
+         * <p>The Nacos-synchronized hosted MCP information.</p>
          */
         @NameInMap("nacosMcpSyncInfo")
         public ListMcpServersResponseBodyDataItemsNacosMcpSyncInfo nacosMcpSyncInfo;
 
         /**
-         * <p>The MCP server name.</p>
+         * <p>The name of the MCP server.</p>
          * 
          * <strong>example:</strong>
          * <p>itemcenter-dev-cluster</p>
@@ -349,7 +351,7 @@ public class ListMcpServersResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The protocol.</p>
+         * <p>The service protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -370,7 +372,7 @@ public class ListMcpServersResponseBody extends TeaModel {
          * <p>The MCP server type.</p>
          * 
          * <strong>example:</strong>
-         * <p>Valid values: RealMCP, AssemblyMCP</p>
+         * <p>Valid values: RealMCP and AssemblyMCP</p>
          */
         @NameInMap("type")
         public String type;
@@ -560,7 +562,7 @@ public class ListMcpServersResponseBody extends TeaModel {
 
     public static class ListMcpServersResponseBodyData extends TeaModel {
         /**
-         * <p>The list of MCP servers.</p>
+         * <p>The MCP server list information.</p>
          */
         @NameInMap("items")
         public java.util.List<ListMcpServersResponseBodyDataItems> items;

@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListConsumersRequest extends TeaModel {
     /**
-     * <p>The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.</p>
+     * <p>Searches for continuous text in the consumer description. Leading and trailing spaces and letter cases are ignored. If this parameter is not specified or is empty, the description is not filtered. This condition is intersected with the name, display status, and expiration status filters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order service</p>
+     */
+    @NameInMap("descriptionLike")
+    public String descriptionLike;
+
+    /**
+     * <p>The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If you do not specify this parameter, all consumers are queried. This condition is intersected with the name, description, and display status filters.</p>
      * 
      * <strong>example:</strong>
      * <p>Expired,AboutToExpire</p>
@@ -14,7 +23,7 @@ public class ListConsumersRequest extends TeaModel {
     public String expireStatus;
 
     /**
-     * <p>The gateway type filter. Currently, <strong>AI</strong> and <strong>API</strong> gateway types are supported.</p>
+     * <p>The gateway type filter. Valid values: <strong>AI</strong> and <strong>API</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>AI</p>
@@ -23,7 +32,7 @@ public class ListConsumersRequest extends TeaModel {
     public String gatewayType;
 
     /**
-     * <p>Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.</p>
+     * <p>Specifies whether to return the total count of expiration reminders. Default value: false. The statistics scope is limited only by the current account and the gatewayType parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +41,7 @@ public class ListConsumersRequest extends TeaModel {
     public Boolean includeExpirationSummary;
 
     /**
-     * <p>The keyword used to perform a fuzzy search by API name.</p>
+     * <p>Performs a fuzzy search by name.</p>
      * 
      * <strong>example:</strong>
      * <p>UI-test</p>
@@ -62,9 +71,9 @@ public class ListConsumersRequest extends TeaModel {
      * <p>The display status filter. Valid values:</p>
      * <ul>
      * <li>Enabled: Enabled and not expired.</li>
-     * <li>Disabled: Disabled, regardless of whether it has expired.</li>
+     * <li>Disabled: Disabled regardless of expiration.</li>
      * <li>Expired: Enabled and expired.
-     * If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.</li>
+     * If you do not specify this parameter, all consumers are queried. This condition is intersected with other filter conditions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,6 +85,14 @@ public class ListConsumersRequest extends TeaModel {
     public static ListConsumersRequest build(java.util.Map<String, ?> map) throws Exception {
         ListConsumersRequest self = new ListConsumersRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ListConsumersRequest setDescriptionLike(String descriptionLike) {
+        this.descriptionLike = descriptionLike;
+        return this;
+    }
+    public String getDescriptionLike() {
+        return this.descriptionLike;
     }
 
     public ListConsumersRequest setExpireStatus(String expireStatus) {

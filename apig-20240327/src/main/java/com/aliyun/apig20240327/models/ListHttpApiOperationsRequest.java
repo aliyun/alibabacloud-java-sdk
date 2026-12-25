@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHttpApiOperationsRequest extends TeaModel {
     /**
-     * <p>The ID of the consumer authorization rule used to filter the API operation list. The response only includes authorized API operations.</p>
+     * <p>Filters the API operations by a specific consumer authorization rule ID. The API operations in the response include only authorized API operations.</p>
      * 
      * <strong>example:</strong>
      * <p>cas-xxx</p>
@@ -32,7 +32,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public Boolean forDeploy;
 
     /**
-     * <p>The ID of the gateway used as a filter.</p>
+     * <p>The gateway ID used for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-001</p>
@@ -41,7 +41,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The HTTP method used to filter API operations.</p>
+     * <p>The request method used to filter API operations.</p>
      * 
      * <strong>example:</strong>
      * <p>GET</p>
@@ -50,7 +50,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String method;
 
     /**
-     * <p>The exact name used to search for API operations.</p>
+     * <p>The exact name of the API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>getUserInfo</p>
@@ -59,7 +59,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The API operation name prefix used to search for API operations.</p>
+     * <p>The name prefix used to search for API operations.</p>
      * 
      * <strong>example:</strong>
      * <p>GetUser</p>
@@ -95,7 +95,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String pathLike;
 
     /**
-     * <p>The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInfoById field.</p>
+     * <p>Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInfoById field.</p>
      * 
      * <strong>example:</strong>
      * <p>env-xxx</p>
@@ -105,7 +105,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String withConsumerInEnvironmentId;
 
     /**
-     * <p>The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.</p>
+     * <p>Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.</p>
      * 
      * <strong>example:</strong>
      * <p>cs-xxx</p>
@@ -114,7 +114,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String withConsumerInfoById;
 
     /**
-     * <p>The ID of the plugin used to retrieve the plugin release information.</p>
+     * <p>The plug-in ID used to retrieve the plug-in release information.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-xxx</p>

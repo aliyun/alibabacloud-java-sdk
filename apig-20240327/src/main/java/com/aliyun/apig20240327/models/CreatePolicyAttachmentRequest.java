@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePolicyAttachmentRequest extends TeaModel {
     /**
-     * <p>The attached resource ID.</p>
+     * <p>The ID of the attached resource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

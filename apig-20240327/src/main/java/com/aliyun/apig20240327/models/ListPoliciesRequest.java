@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPoliciesRequest extends TeaModel {
     /**
-     * <p>The ID of the mount point. This parameter filters policies by the mounted resource.</p>
+     * <p>The ID of the mount point. Filters policies by the mounted resource.</p>
      * 
      * <strong>example:</strong>
      * <p>api-cq7l5s5lhtgi6qasrdc0</p>
@@ -14,10 +14,10 @@ public class ListPoliciesRequest extends TeaModel {
     public String attachResourceId;
 
     /**
-     * <p>The type of the mount point supported by the policy. Valid values:</p>
+     * <p>The type of mount point supported by the policy. Valid values:</p>
      * <ul>
-     * <li>HttpApi: HttpApi.</li>
-     * <li>Operation: The operation of the HTTP API.</li>
+     * <li>HttpApi: HTTP API.</li>
+     * <li>Operation: Operation of an HTTP API.</li>
      * <li>GatewayRoute: Gateway route.</li>
      * <li>GatewayService: Gateway service.</li>
      * <li>GatewayServicePort: Gateway service port.</li>
@@ -32,7 +32,7 @@ public class ListPoliciesRequest extends TeaModel {
     public String attachResourceType;
 
     /**
-     * <p>The ID of the environment. This parameter filters policies by environment.</p>
+     * <p>The ID of the environment. Filters policies by the environment to which they belong.</p>
      * 
      * <strong>example:</strong>
      * <p>env-cq7l5s5lhtgi6qasrdc0</p>
@@ -42,7 +42,7 @@ public class ListPoliciesRequest extends TeaModel {
     public String environmentId;
 
     /**
-     * <p>The ID of the gateway. This parameter filters policies by gateway.</p>
+     * <p>The ID of the gateway. Filters policies by the gateway to which they belong.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cq2fm65lhtgm9nrrl7ag</p>
@@ -51,7 +51,7 @@ public class ListPoliciesRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The page number. Pages start from 1.</p>
+     * <p>The page number, starting from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

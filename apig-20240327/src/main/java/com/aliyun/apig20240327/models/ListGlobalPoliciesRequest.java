@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGlobalPoliciesRequest extends TeaModel {
     /**
-     * <p>Filters by mounted resource type. This parameter takes effect only for the BlackOrWhite policy type. By default, the Gateway, Domain, and Route types are queried.</p>
+     * <p>Filters by attached resource type. This parameter takes effect only for BlackOrWhite policies. By default, Gateway, Domain, and Route resources are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>Gateway</p>
@@ -14,7 +14,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String attachResourceType;
 
     /**
-     * <p>The policy class name. You can specify multiple values separated by commas.</p>
+     * <p>The policy class name. Multiple values separated by commas are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>JWTAuth,OIDCAuth,ExternalZAuth</p>
@@ -23,7 +23,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String className;
 
     /**
-     * <p>Filters by enabling status.</p>
+     * <p>Filters by enabled status.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public Boolean enable;
 
     /**
-     * <p>Filters by environment ID.</p>
+     * <p>Filters by environment.</p>
      * 
      * <strong>example:</strong>
      * <p>env-xxxx</p>
@@ -42,7 +42,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String environmentId;
 
     /**
-     * <p>Filters by gateway ID at the attachment level.</p>
+     * <p>Filters by gateway at the attachment level.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-xxxx</p>
@@ -60,7 +60,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String globalPolicyType;
 
     /**
-     * <p>Filters by IP content by performing a LIKE query on the configuration.</p>
+     * <p>Filters by IP content. A LIKE query is performed on the configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>1.2.3.4</p>
@@ -69,7 +69,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String ipAccessControlContent;
 
     /**
-     * <p>Filters by protocol layer. If you specify L4, configurations containing L4 are queried. If you specify L7, configurations that do not contain L4 are queried.</p>
+     * <p>Filters by protocol layer. If L4 is specified, configurations containing L4 are queried. If L7 is specified, configurations not containing L4 are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>L7</p>
@@ -78,7 +78,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String ipAccessControlProtocolLayer;
 
     /**
-     * <p>Filters by resource name by performing a LIKE query on the configuration.</p>
+     * <p>Filters by resource name. A LIKE query is performed on the configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>my-route</p>
@@ -87,7 +87,7 @@ public class ListGlobalPoliciesRequest extends TeaModel {
     public String ipAccessControlResourceName;
 
     /**
-     * <p>Filters by IP access control type by performing a LIKE query on the configuration.</p>
+     * <p>Filters by IP access control type. A LIKE query is performed on the configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>White / Black</p>

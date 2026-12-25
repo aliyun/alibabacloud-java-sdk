@@ -76,7 +76,7 @@ public class CreateAndAttachPolicyResponseBody extends TeaModel {
 
     public static class CreateAndAttachPolicyResponseBodyData extends TeaModel {
         /**
-         * <p>The attachment information.</p>
+         * <p>The attachment relationship information.</p>
          */
         @NameInMap("attachment")
         public Attachment attachment;
