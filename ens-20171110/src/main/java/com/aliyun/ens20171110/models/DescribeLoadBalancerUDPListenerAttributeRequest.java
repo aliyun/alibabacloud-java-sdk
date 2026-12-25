@@ -15,7 +15,7 @@ public class DescribeLoadBalancerUDPListenerAttributeRequest extends TeaModel {
     public Integer listenerPort;
 
     /**
-     * <p>The ID of the load balancer.</p>
+     * <p>The ID of the load balancing instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

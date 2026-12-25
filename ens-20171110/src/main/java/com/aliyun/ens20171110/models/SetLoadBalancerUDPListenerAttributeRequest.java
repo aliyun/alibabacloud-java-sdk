@@ -5,6 +5,33 @@ import com.aliyun.tea.*;
 
 public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
     /**
+     * <p>The list of access control policy group IDs to associate. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. You must specify 1 to 3 different policy group IDs. The specified list completely replaces the original associations instead of appending to them.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+     */
+    @NameInMap("AclIds")
+    public java.util.List<String> aclIds;
+
+    /**
+     * <p>The access control status. Valid values: <code>on</code>: Enables or updates access control. You must also specify <code>AclType</code> and <code>AclIds</code>. <code>off</code>: Disables access control and disassociates all policy groups. Do not specify <code>AclType</code> or <code>AclIds</code>. If none of the three parameters are specified, the original access control configuration remains unchanged.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>on</p>
+     */
+    @NameInMap("AclStatus")
+    public String aclStatus;
+
+    /**
+     * <p>The access control type. Valid values: <code>white</code>: Whitelist. Only access from sources that match the policy group entries is allowed. <code>black</code>: Blacklist. Access from sources that match the policy group entries is denied. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. This parameter is required when <code>AclStatus</code> is set to <code>on</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>white</p>
+     */
+    @NameInMap("AclType")
+    public String aclType;
+
+    /**
      * <p>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</p>
      * 
      * <strong>example:</strong>
@@ -159,6 +186,30 @@ public class SetLoadBalancerUDPListenerAttributeRequest extends TeaModel {
     public static SetLoadBalancerUDPListenerAttributeRequest build(java.util.Map<String, ?> map) throws Exception {
         SetLoadBalancerUDPListenerAttributeRequest self = new SetLoadBalancerUDPListenerAttributeRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SetLoadBalancerUDPListenerAttributeRequest setAclIds(java.util.List<String> aclIds) {
+        this.aclIds = aclIds;
+        return this;
+    }
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    public SetLoadBalancerUDPListenerAttributeRequest setAclStatus(String aclStatus) {
+        this.aclStatus = aclStatus;
+        return this;
+    }
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    public SetLoadBalancerUDPListenerAttributeRequest setAclType(String aclType) {
+        this.aclType = aclType;
+        return this;
+    }
+    public String getAclType() {
+        return this.aclType;
     }
 
     public SetLoadBalancerUDPListenerAttributeRequest setBackendServerPort(Integer backendServerPort) {

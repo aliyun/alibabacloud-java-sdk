@@ -2827,20 +2827,38 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>up to 100 times per second per account.</li>
-     * <li>up to 10 times per second per user.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>API call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
      * <p>Creates an HTTP listener.</p>
      * 
-     * @param request CreateLoadBalancerHTTPListenerRequest
+     * @param tmpReq CreateLoadBalancerHTTPListenerRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateLoadBalancerHTTPListenerResponse
      */
-    public CreateLoadBalancerHTTPListenerResponse createLoadBalancerHTTPListenerWithOptions(CreateLoadBalancerHTTPListenerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateLoadBalancerHTTPListenerResponse createLoadBalancerHTTPListenerWithOptions(CreateLoadBalancerHTTPListenerRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateLoadBalancerHTTPListenerShrinkRequest request = new CreateLoadBalancerHTTPListenerShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
             query.put("BackendServerPort", request.backendServerPort);
         }
@@ -2941,8 +2959,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>up to 100 times per second per account.</li>
-     * <li>up to 10 times per second per user.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>API call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2959,20 +2977,38 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>up to 100 times per second per account.</li>
-     * <li>up to 10 times per second per user.</li>
+     * <li>API call frequency: 100 calls per second.</li>
+     * <li>Call frequency per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
      * <p>Creates an HTTPS listener.</p>
      * 
-     * @param request CreateLoadBalancerHTTPSListenerRequest
+     * @param tmpReq CreateLoadBalancerHTTPSListenerRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateLoadBalancerHTTPSListenerResponse
      */
-    public CreateLoadBalancerHTTPSListenerResponse createLoadBalancerHTTPSListenerWithOptions(CreateLoadBalancerHTTPSListenerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateLoadBalancerHTTPSListenerResponse createLoadBalancerHTTPSListenerWithOptions(CreateLoadBalancerHTTPSListenerRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateLoadBalancerHTTPSListenerShrinkRequest request = new CreateLoadBalancerHTTPSListenerShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
             query.put("BackendServerPort", request.backendServerPort);
         }
@@ -3085,8 +3121,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>up to 100 times per second per account.</li>
-     * <li>up to 10 times per second per user.</li>
+     * <li>API call frequency: 100 calls per second.</li>
+     * <li>Call frequency per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3103,20 +3139,38 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 requests per second.</li>
-     * <li>Per-user call rate: 10 requests per second.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>To create a TCP listener, call <code>CreateLoadBalancerTCPListener</code>.</p>
+     * <p>Creates a TCP listener.</p>
      * 
-     * @param request CreateLoadBalancerTCPListenerRequest
+     * @param tmpReq CreateLoadBalancerTCPListenerRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateLoadBalancerTCPListenerResponse
      */
-    public CreateLoadBalancerTCPListenerResponse createLoadBalancerTCPListenerWithOptions(CreateLoadBalancerTCPListenerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateLoadBalancerTCPListenerResponse createLoadBalancerTCPListenerWithOptions(CreateLoadBalancerTCPListenerRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateLoadBalancerTCPListenerShrinkRequest request = new CreateLoadBalancerTCPListenerShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
             query.put("BackendServerPort", request.backendServerPort);
         }
@@ -3205,12 +3259,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API call rate: 100 requests per second.</li>
-     * <li>Per-user call rate: 10 requests per second.</li>
+     * <li>API call rate: 100 calls per second.</li>
+     * <li>Call rate per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>To create a TCP listener, call <code>CreateLoadBalancerTCPListener</code>.</p>
+     * <p>Creates a TCP listener.</p>
      * 
      * @param request CreateLoadBalancerTCPListenerRequest
      * @return CreateLoadBalancerTCPListenerResponse
@@ -3230,13 +3284,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>To create a UDP listener, call <code>CreateLoadBalancerUDPListener</code>.</p>
      * 
-     * @param request CreateLoadBalancerUDPListenerRequest
+     * @param tmpReq CreateLoadBalancerUDPListenerRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateLoadBalancerUDPListenerResponse
      */
-    public CreateLoadBalancerUDPListenerResponse createLoadBalancerUDPListenerWithOptions(CreateLoadBalancerUDPListenerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateLoadBalancerUDPListenerResponse createLoadBalancerUDPListenerWithOptions(CreateLoadBalancerUDPListenerRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateLoadBalancerUDPListenerShrinkRequest request = new CreateLoadBalancerUDPListenerShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
             query.put("BackendServerPort", request.backendServerPort);
         }
@@ -10288,12 +10360,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API rate limit: 100 requests per second (RPS).</li>
-     * <li>Per-user rate limit: 10 RPS.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Call <code>DescribeLoadBalancerUDPListenerAttribute</code> to get a UDP listener\&quot;s configuration.</p>
+     * <p>Queries the configuration of a UDP listener.</p>
      * 
      * @param request DescribeLoadBalancerUDPListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10330,12 +10402,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>API rate limit: 100 requests per second (RPS).</li>
-     * <li>Per-user rate limit: 10 RPS.</li>
+     * <li>API call rate limit: 100 calls per second.</li>
+     * <li>Rate limit per user: 10 calls per second.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Call <code>DescribeLoadBalancerUDPListenerAttribute</code> to get a UDP listener\&quot;s configuration.</p>
+     * <p>Queries the configuration of a UDP listener.</p>
      * 
      * @param request DescribeLoadBalancerUDPListenerAttributeRequest
      * @return DescribeLoadBalancerUDPListenerAttributeResponse
@@ -18400,13 +18472,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Modifies the configuration of an HTTP listener.</p>
      * 
-     * @param request SetLoadBalancerHTTPListenerAttributeRequest
+     * @param tmpReq SetLoadBalancerHTTPListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return SetLoadBalancerHTTPListenerAttributeResponse
      */
-    public SetLoadBalancerHTTPListenerAttributeResponse setLoadBalancerHTTPListenerAttributeWithOptions(SetLoadBalancerHTTPListenerAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public SetLoadBalancerHTTPListenerAttributeResponse setLoadBalancerHTTPListenerAttributeWithOptions(SetLoadBalancerHTTPListenerAttributeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SetLoadBalancerHTTPListenerAttributeShrinkRequest request = new SetLoadBalancerHTTPListenerAttributeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
         }
@@ -18520,13 +18610,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Modifies the configurations of an HTTPS listener.</p>
      * 
-     * @param request SetLoadBalancerHTTPSListenerAttributeRequest
+     * @param tmpReq SetLoadBalancerHTTPSListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return SetLoadBalancerHTTPSListenerAttributeResponse
      */
-    public SetLoadBalancerHTTPSListenerAttributeResponse setLoadBalancerHTTPSListenerAttributeWithOptions(SetLoadBalancerHTTPSListenerAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public SetLoadBalancerHTTPSListenerAttributeResponse setLoadBalancerHTTPSListenerAttributeWithOptions(SetLoadBalancerHTTPSListenerAttributeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SetLoadBalancerHTTPSListenerAttributeShrinkRequest request = new SetLoadBalancerHTTPSListenerAttributeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             query.put("Description", request.description);
         }
@@ -18700,13 +18808,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Modifies the configurations of a TCP listener.</p>
      * 
-     * @param request SetLoadBalancerTCPListenerAttributeRequest
+     * @param tmpReq SetLoadBalancerTCPListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return SetLoadBalancerTCPListenerAttributeResponse
      */
-    public SetLoadBalancerTCPListenerAttributeResponse setLoadBalancerTCPListenerAttributeWithOptions(SetLoadBalancerTCPListenerAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public SetLoadBalancerTCPListenerAttributeResponse setLoadBalancerTCPListenerAttributeWithOptions(SetLoadBalancerTCPListenerAttributeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SetLoadBalancerTCPListenerAttributeShrinkRequest request = new SetLoadBalancerTCPListenerAttributeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
             query.put("BackendServerPort", request.backendServerPort);
         }
@@ -18820,13 +18946,31 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Modifies the configuration of a UDP listener.</p>
      * 
-     * @param request SetLoadBalancerUDPListenerAttributeRequest
+     * @param tmpReq SetLoadBalancerUDPListenerAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return SetLoadBalancerUDPListenerAttributeResponse
      */
-    public SetLoadBalancerUDPListenerAttributeResponse setLoadBalancerUDPListenerAttributeWithOptions(SetLoadBalancerUDPListenerAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public SetLoadBalancerUDPListenerAttributeResponse setLoadBalancerUDPListenerAttributeWithOptions(SetLoadBalancerUDPListenerAttributeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SetLoadBalancerUDPListenerAttributeShrinkRequest request = new SetLoadBalancerUDPListenerAttributeShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.aclIds)) {
+            request.aclIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.aclIds, "AclIds", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.aclIdsShrink)) {
+            query.put("AclIds", request.aclIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclStatus)) {
+            query.put("AclStatus", request.aclStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.aclType)) {
+            query.put("AclType", request.aclType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.backendServerPort)) {
             query.put("BackendServerPort", request.backendServerPort);
         }

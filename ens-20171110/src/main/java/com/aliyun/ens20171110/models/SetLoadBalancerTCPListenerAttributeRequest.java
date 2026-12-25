@@ -5,6 +5,43 @@ import com.aliyun.tea.*;
 
 public class SetLoadBalancerTCPListenerAttributeRequest extends TeaModel {
     /**
+     * <p>The complete list of access control policy group IDs to associate. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. You must specify 1 to 3 different policy group IDs. This list replaces the original associations entirely instead of appending to them.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+     */
+    @NameInMap("AclIds")
+    public java.util.List<String> aclIds;
+
+    /**
+     * <p>The access control switch. Valid values:</p>
+     * <ul>
+     * <li><code>on</code>: enables or updates access control. You must also specify <code>AclType</code> and <code>AclIds</code>.</li>
+     * <li><code>off</code>: disables access control and dissociates all policy groups. Do not specify <code>AclType</code> or <code>AclIds</code>.
+     * If none of the three parameters are specified, the original access control configuration remains unchanged.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>on</p>
+     */
+    @NameInMap("AclStatus")
+    public String aclStatus;
+
+    /**
+     * <p>The access control type. Valid values:</p>
+     * <ul>
+     * <li><code>white</code>: whitelist. Only access from sources that match the policy group entries is allowed.</li>
+     * <li><code>black</code>: blacklist. Access from sources that match the policy group entries is denied.
+     * Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. This parameter is required when <code>AclStatus</code> is set to <code>on</code>.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>white</p>
+     */
+    @NameInMap("AclType")
+    public String aclType;
+
+    /**
      * <p>The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.</p>
      * 
      * <strong>example:</strong>
@@ -202,6 +239,30 @@ public class SetLoadBalancerTCPListenerAttributeRequest extends TeaModel {
     public static SetLoadBalancerTCPListenerAttributeRequest build(java.util.Map<String, ?> map) throws Exception {
         SetLoadBalancerTCPListenerAttributeRequest self = new SetLoadBalancerTCPListenerAttributeRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SetLoadBalancerTCPListenerAttributeRequest setAclIds(java.util.List<String> aclIds) {
+        this.aclIds = aclIds;
+        return this;
+    }
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    public SetLoadBalancerTCPListenerAttributeRequest setAclStatus(String aclStatus) {
+        this.aclStatus = aclStatus;
+        return this;
+    }
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    public SetLoadBalancerTCPListenerAttributeRequest setAclType(String aclType) {
+        this.aclType = aclType;
+        return this;
+    }
+    public String getAclType() {
+        return this.aclType;
     }
 
     public SetLoadBalancerTCPListenerAttributeRequest setBackendServerPort(Integer backendServerPort) {

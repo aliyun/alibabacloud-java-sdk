@@ -88,7 +88,54 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
         return this.totalCount;
     }
 
+    public static class DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds extends TeaModel {
+        @NameInMap("AclId")
+        public java.util.List<String> aclId;
+
+        public static DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds build(java.util.Map<String, ?> map) throws Exception {
+            DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds self = new DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds setAclId(java.util.List<String> aclId) {
+            this.aclId = aclId;
+            return this;
+        }
+        public java.util.List<String> getAclId() {
+            return this.aclId;
+        }
+
+    }
+
     public static class DescribeLoadBalancerListenersResponseBodyListenersListener extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+         */
+        @NameInMap("AclIds")
+        public DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds aclIds;
+
+        /**
+         * <strong>example:</strong>
+         * <p>success</p>
+         */
+        @NameInMap("AclOpStatus")
+        public String aclOpStatus;
+
+        /**
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        @NameInMap("AclStatus")
+        public String aclStatus;
+
+        /**
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        @NameInMap("AclType")
+        public String aclType;
+
         @NameInMap("BackendServerPort")
         public Integer backendServerPort;
 
@@ -119,6 +166,38 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
         public static DescribeLoadBalancerListenersResponseBodyListenersListener build(java.util.Map<String, ?> map) throws Exception {
             DescribeLoadBalancerListenersResponseBodyListenersListener self = new DescribeLoadBalancerListenersResponseBodyListenersListener();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeLoadBalancerListenersResponseBodyListenersListener setAclIds(DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds aclIds) {
+            this.aclIds = aclIds;
+            return this;
+        }
+        public DescribeLoadBalancerListenersResponseBodyListenersListenerAclIds getAclIds() {
+            return this.aclIds;
+        }
+
+        public DescribeLoadBalancerListenersResponseBodyListenersListener setAclOpStatus(String aclOpStatus) {
+            this.aclOpStatus = aclOpStatus;
+            return this;
+        }
+        public String getAclOpStatus() {
+            return this.aclOpStatus;
+        }
+
+        public DescribeLoadBalancerListenersResponseBodyListenersListener setAclStatus(String aclStatus) {
+            this.aclStatus = aclStatus;
+            return this;
+        }
+        public String getAclStatus() {
+            return this.aclStatus;
+        }
+
+        public DescribeLoadBalancerListenersResponseBodyListenersListener setAclType(String aclType) {
+            this.aclType = aclType;
+            return this;
+        }
+        public String getAclType() {
+            return this.aclType;
         }
 
         public DescribeLoadBalancerListenersResponseBodyListenersListener setBackendServerPort(Integer backendServerPort) {

@@ -5,6 +5,33 @@ import com.aliyun.tea.*;
 
 public class SetLoadBalancerHTTPListenerAttributeRequest extends TeaModel {
     /**
+     * <p>The complete list of access control policy group IDs to associate. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. You must specify 1 to 3 different policy group IDs. This list replaces the original associations instead of appending to them.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+     */
+    @NameInMap("AclIds")
+    public java.util.List<String> aclIds;
+
+    /**
+     * <p>The access control status. <code>on</code>: enables or updates access control. You must specify both <code>AclType</code> and <code>AclIds</code>. <code>off</code>: disables access control and dissociates all policy groups. Do not specify <code>AclType</code> or <code>AclIds</code>. If none of the three parameters are specified, the original access control configuration remains unchanged.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>on</p>
+     */
+    @NameInMap("AclStatus")
+    public String aclStatus;
+
+    /**
+     * <p>The access control type. <code>white</code>: whitelist, which allows only access from sources that match the policy group entries. <code>black</code>: blacklist, which denies access from sources that match the policy group entries. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. This parameter is required when <code>AclStatus</code> is set to <code>on</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>white</p>
+     */
+    @NameInMap("AclType")
+    public String aclType;
+
+    /**
      * <p>The listener name. The name must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
      * <blockquote>
      * <p>The name cannot start with <code>http://</code> or <code>https://</code>.</p>
@@ -235,6 +262,30 @@ public class SetLoadBalancerHTTPListenerAttributeRequest extends TeaModel {
     public static SetLoadBalancerHTTPListenerAttributeRequest build(java.util.Map<String, ?> map) throws Exception {
         SetLoadBalancerHTTPListenerAttributeRequest self = new SetLoadBalancerHTTPListenerAttributeRequest();
         return TeaModel.build(map, self);
+    }
+
+    public SetLoadBalancerHTTPListenerAttributeRequest setAclIds(java.util.List<String> aclIds) {
+        this.aclIds = aclIds;
+        return this;
+    }
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    public SetLoadBalancerHTTPListenerAttributeRequest setAclStatus(String aclStatus) {
+        this.aclStatus = aclStatus;
+        return this;
+    }
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    public SetLoadBalancerHTTPListenerAttributeRequest setAclType(String aclType) {
+        this.aclType = aclType;
+        return this;
+    }
+    public String getAclType() {
+        return this.aclType;
     }
 
     public SetLoadBalancerHTTPListenerAttributeRequest setDescription(String description) {

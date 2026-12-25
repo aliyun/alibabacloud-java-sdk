@@ -5,7 +5,34 @@ import com.aliyun.tea.*;
 
 public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     /**
-     * <p>The port used by the backend server of the ELB instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <p>The list of access control policy group IDs to be associated. This parameter is required when <code>AclStatus</code> is set to <code>on</code>. You must specify 1 to 3 different policy group IDs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+     */
+    @NameInMap("AclIds")
+    public java.util.List<String> aclIds;
+
+    /**
+     * <p>Specifies whether to enable access control. <code>on</code>: enables access control. You must also specify <code>AclType</code> and <code>AclIds</code>. <code>off</code> (default): disables access control.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>on</p>
+     */
+    @NameInMap("AclStatus")
+    public String aclStatus;
+
+    /**
+     * <p>The access control type. <code>white</code>: whitelist. Only requests from sources that match the entries in the specified ACLs are allowed. <code>black</code>: blacklist. Requests from sources that match the entries in the specified ACLs are denied. This parameter is required when <code>AclStatus</code> is set to <code>on</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>white</p>
+     */
+    @NameInMap("AclType")
+    public String aclType;
+
+    /**
+     * <p>The port used by the backend server of the load balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>8080</p>
@@ -14,9 +41,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer backendServerPort;
 
     /**
-     * <p>The name of the listener. The value must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
+     * <p>The name of the listener. The name must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
      * <blockquote>
-     * <p>The value cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name cannot start with <code>http://</code> or <code>https://</code>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +53,7 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The listener port that is used to redirect HTTP requests to HTTPS.</p>
+     * <p>The forwarding port for HTTP-to-HTTPS listeners.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -35,12 +62,10 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer forwardPort;
 
     /**
-     * <p>Specifies whether to enable the health check feature. Valid values:</p>
+     * <p>Specifies whether to enable health checks. Valid values:</p>
      * <ul>
-     * <li><p><strong>on</strong></p>
-     * </li>
-     * <li><p><strong>off</strong> (default)</p>
-     * </li>
+     * <li><strong>on</strong>: enables health checks.</li>
+     * <li><strong>off</strong>: disables health checks.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -51,9 +76,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String healthCheck;
 
     /**
-     * <p>The backend port that is used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <p>The port of the backend server used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * <blockquote>
-     * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -63,9 +88,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer healthCheckConnectPort;
 
     /**
-     * <p>The domain name that you want to use for health checks.</p>
+     * <p>The domain name used for health checks.</p>
      * <blockquote>
-     * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -75,19 +100,15 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String healthCheckDomain;
 
     /**
-     * <p>The HTTP status code for a successful health check. Valid values:</p>
+     * <p>The HTTP status codes that indicate a successful health check. Valid values:</p>
      * <ul>
-     * <li><p><strong>http_2xx</strong> (default)</p>
-     * </li>
-     * <li><p><strong>http_3xx</strong></p>
-     * </li>
-     * <li><p><strong>http_4xx</strong></p>
-     * </li>
-     * <li><p><strong>http_5xx</strong></p>
-     * </li>
+     * <li><strong>http_2xx</strong> (default).</li>
+     * <li><strong>http_3xx</strong>.</li>
+     * <li><strong>http_4xx</strong>.</li>
+     * <li><strong>http_5xx</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -97,9 +118,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String healthCheckHttpCode;
 
     /**
-     * <p>The interval at which health checks are performed. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>2</strong>. Unit: seconds.</p>
+     * <p>The interval between two consecutive health checks. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>2</strong>. Unit: seconds.</p>
      * <blockquote>
-     * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -109,15 +130,13 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer healthCheckInterval;
 
     /**
-     * <p>The HTTP request method for health checks. Valid values:</p>
+     * <p>The health check method for HTTP listeners. Valid values:</p>
      * <ul>
-     * <li><p><strong>head</strong> (default)</p>
-     * </li>
-     * <li><p><strong>get</strong></p>
-     * </li>
+     * <li><strong>head</strong> (default).</li>
+     * <li><strong>get</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only if the HealthCheck parameter is set to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -127,21 +146,16 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String healthCheckMethod;
 
     /**
-     * <p>The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the server fails the health check.</p>
+     * <p>The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.</p>
      * <ul>
-     * <li><p>Default value: 5.</p>
-     * </li>
-     * <li><p>Valid values: <strong>1</strong> to <strong>300</strong>.</p>
-     * </li>
-     * <li><p>Unit: seconds.</p>
-     * </li>
+     * <li>Default value: 5.</li>
+     * <li>Valid values: <strong>1</strong> to <strong>300</strong>.</li>
+     * <li>Unit: seconds.<blockquote>
+     * <ul>
+     * <li>This parameter takes effect only when HealthCheck is set to on.</li>
+     * <li>If the value of HealthCheckTimeout is less than the value of HealthCheckInterval, HealthCheckTimeout is invalid and the timeout period is the value of HealthCheckInterval.</li>
      * </ul>
-     * <blockquote>
      * </blockquote>
-     * <ul>
-     * <li><p>This parameter takes effect only if the HealthCheck parameter is set to on.</p>
-     * </li>
-     * <li><p>If the value of HealthCheckTimeout is smaller than the value of HealthCheckInterval, the timeout period specified by HealthCheckTimeout becomes invalid, and the value of HealthCheckInterval is used as the timeout period.</p>
      * </li>
      * </ul>
      * 
@@ -154,13 +168,11 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     /**
      * <p>The URI used for health checks. The URI must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>A URL must start with a forward slash (<code>/</code>) but cannot contain only forward slashes (<code>/</code>).</p>
-     * </li>
-     * <li><p>This parameter takes effect only if the HealthCheck parameter is set to on.</p>
-     * </li>
+     * <li>The URI cannot be only <code>/</code>, but must start with <code>/</code>.</li>
+     * <li>This parameter takes effect only when HealthCheck is set to on.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>/checkpreload.htm</p>
@@ -169,9 +181,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String healthCheckURI;
 
     /**
-     * <p>The number of consecutive successful health checks that must occur before an unhealthy and inaccessible backend server is declared healthy and accessible. Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
+     * <p>The number of consecutive successful health checks required to change the health check status of a backend server from fail (unreachable) to success (reachable). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
      * <blockquote>
-     * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -181,9 +193,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer healthyThreshold;
 
     /**
-     * <p>The timeout period for idle connections. Default value: 15. Valid values: <strong>1</strong> to <strong>60</strong>. Unit: seconds.</p>
+     * <p>The idle connection timeout period. Default value: 15. Valid values: <strong>1</strong> to <strong>60</strong>. Unit: seconds.</p>
      * <blockquote>
-     * <p>If no request is received within the specified timeout period, ELB closes the connection. When a request is received, ELB creates a new connection.</p>
+     * <p>If no access request is received within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -193,12 +205,10 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer idleTimeout;
 
     /**
-     * <p>Specifies whether to enable redirection from HTTP to HTTPS. Valid values:</p>
+     * <p>Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values:</p>
      * <ul>
-     * <li><p><strong>on</strong></p>
-     * </li>
-     * <li><p><strong>off</strong> (default)</p>
-     * </li>
+     * <li><strong>on</strong>: enables HTTP-to-HTTPS forwarding.</li>
+     * <li><strong>off</strong> (default): disables HTTP-to-HTTPS forwarding.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -208,9 +218,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String listenerForward;
 
     /**
-     * <p>The listener port that is used by Edge Load Balancer (ELB) to receive requests and forward the requests to backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+     * <p>The listening port that receives requests and forwards them to backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * <blockquote>
-     * <p>We recommend that you use port 80 for HTTP.</p>
+     * <p>Port 80 is recommended for HTTP.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -221,7 +231,7 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer listenerPort;
 
     /**
-     * <p>The ID of the Edge Load Balancer (ELB) instance.</p>
+     * <p>The ID of the load balancing instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -231,9 +241,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String loadBalancerId;
 
     /**
-     * <p>The timeout period of a request. Default value: 60. Valid values: <strong>1</strong> to <strong>180</strong>. Unit: seconds.</p>
+     * <p>The request timeout period. Default value: 60. Valid values: <strong>1</strong> to <strong>180</strong>. Unit: seconds.</p>
      * <blockquote>
-     * <p>If no response is received from the backend server within the specified timeout period, ALB returns an HTTP 504 error code to the client.</p>
+     * <p>If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -245,18 +255,12 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     /**
      * <p>The scheduling algorithm. Valid values:</p>
      * <ul>
-     * <li><p><strong>wrr</strong> (default): Backend servers with higher weights receive more requests than backend servers with lower weights.</p>
-     * </li>
-     * <li><p><strong>wlc</strong>: Requests are distributed based on the weights and number of connections to backend servers. If two backend servers have the same weight, the backend server that has fewer connections receives more requests.</p>
-     * </li>
-     * <li><p><strong>rr</strong>: Requests are distributed to backend servers in sequence.</p>
-     * </li>
-     * <li><p><strong>sch</strong>: consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</p>
-     * </li>
-     * <li><p><strong>qch</strong>: consistent hashing based on QUIC connection IDs (CIDs). Requests that contain the same QUIC CID are distributed to the same backend server.</p>
-     * </li>
-     * <li><p><strong>iqch</strong>: consistent hashing based on three specific bytes of iQUIC CIDs. Requests with the same second, third, and fourth bytes are distributed to the same backend server.</p>
-     * </li>
+     * <li><strong>wrr</strong> (default): Backend servers with higher weights receive more requests.</li>
+     * <li><strong>wlc</strong>: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.</li>
+     * <li><strong>rr</strong>: Requests are evenly distributed to backend servers in sequence.</li>
+     * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</li>
+     * <li><strong>qch</strong>: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.</li>
+     * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same 2nd to 4th bytes are distributed to the same backend server.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -266,9 +270,9 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public String scheduler;
 
     /**
-     * <p>The number of consecutive failed health checks that must occur before a healthy and accessible backend server is declared unhealthy and inaccessible. Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
+     * <p>The number of consecutive failed health checks required to change the health check status of a backend server from success (reachable) to fail (unreachable). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
      * <blockquote>
-     * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+     * <p>This parameter takes effect only when HealthCheck is set to on.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -278,12 +282,10 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public Integer unhealthyThreshold;
 
     /**
-     * <p>Specifies whether to use the X-Forwarded-For header to obtain the real IP address of the client. Valid values:</p>
+     * <p>Specifies whether to use the X-Forwarded-For header to retrieve the originating IP address of the client. Valid values:</p>
      * <ul>
-     * <li><p><strong>on</strong></p>
-     * </li>
-     * <li><p><strong>off</strong> (default)</p>
-     * </li>
+     * <li><strong>on</strong>: enables the feature.</li>
+     * <li><strong>off</strong> (default): disables the feature.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -295,6 +297,30 @@ public class CreateLoadBalancerHTTPListenerRequest extends TeaModel {
     public static CreateLoadBalancerHTTPListenerRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateLoadBalancerHTTPListenerRequest self = new CreateLoadBalancerHTTPListenerRequest();
         return TeaModel.build(map, self);
+    }
+
+    public CreateLoadBalancerHTTPListenerRequest setAclIds(java.util.List<String> aclIds) {
+        this.aclIds = aclIds;
+        return this;
+    }
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    public CreateLoadBalancerHTTPListenerRequest setAclStatus(String aclStatus) {
+        this.aclStatus = aclStatus;
+        return this;
+    }
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    public CreateLoadBalancerHTTPListenerRequest setAclType(String aclType) {
+        this.aclType = aclType;
+        return this;
+    }
+    public String getAclType() {
+        return this.aclType;
     }
 
     public CreateLoadBalancerHTTPListenerRequest setBackendServerPort(Integer backendServerPort) {

@@ -5,6 +5,42 @@ import com.aliyun.tea.*;
 
 public class DescribeLoadBalancerTCPListenerAttributeResponseBody extends TeaModel {
     /**
+     * <p>The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with <code>lbacl-</code>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+     */
+    @NameInMap("AclIds")
+    public java.util.List<String> aclIds;
+
+    /**
+     * <p>The synchronization status of the ACL entries associated with the listener. Valid values: <code>success</code>: synchronized; <code>pending</code>: pending synchronization; <code>failed</code>: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>success</p>
+     */
+    @NameInMap("AclOpStatus")
+    public String aclOpStatus;
+
+    /**
+     * <p>Specifies whether access control is enabled for the listener. Valid values: <code>on</code>: enabled; <code>off</code>: disabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>on</p>
+     */
+    @NameInMap("AclStatus")
+    public String aclStatus;
+
+    /**
+     * <p>The access control type. Valid values: <code>white</code>: whitelist, which allows only access from sources that match the policy group entries; <code>black</code>: blacklist, which denies access from sources that match the policy group entries. This field is empty if not configured.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>white</p>
+     */
+    @NameInMap("AclType")
+    public String aclType;
+
+    /**
      * <p>The port used by the backend server of the load balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -256,6 +292,38 @@ public class DescribeLoadBalancerTCPListenerAttributeResponseBody extends TeaMod
     public static DescribeLoadBalancerTCPListenerAttributeResponseBody build(java.util.Map<String, ?> map) throws Exception {
         DescribeLoadBalancerTCPListenerAttributeResponseBody self = new DescribeLoadBalancerTCPListenerAttributeResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeLoadBalancerTCPListenerAttributeResponseBody setAclIds(java.util.List<String> aclIds) {
+        this.aclIds = aclIds;
+        return this;
+    }
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    public DescribeLoadBalancerTCPListenerAttributeResponseBody setAclOpStatus(String aclOpStatus) {
+        this.aclOpStatus = aclOpStatus;
+        return this;
+    }
+    public String getAclOpStatus() {
+        return this.aclOpStatus;
+    }
+
+    public DescribeLoadBalancerTCPListenerAttributeResponseBody setAclStatus(String aclStatus) {
+        this.aclStatus = aclStatus;
+        return this;
+    }
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    public DescribeLoadBalancerTCPListenerAttributeResponseBody setAclType(String aclType) {
+        this.aclType = aclType;
+        return this;
+    }
+    public String getAclType() {
+        return this.aclType;
     }
 
     public DescribeLoadBalancerTCPListenerAttributeResponseBody setBackendServerPort(Integer backendServerPort) {

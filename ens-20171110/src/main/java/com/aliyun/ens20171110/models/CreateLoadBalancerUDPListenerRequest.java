@@ -5,6 +5,27 @@ import com.aliyun.tea.*;
 
 public class CreateLoadBalancerUDPListenerRequest extends TeaModel {
     /**
+     * <strong>example:</strong>
+     * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+     */
+    @NameInMap("AclIds")
+    public java.util.List<String> aclIds;
+
+    /**
+     * <strong>example:</strong>
+     * <p>on</p>
+     */
+    @NameInMap("AclStatus")
+    public String aclStatus;
+
+    /**
+     * <strong>example:</strong>
+     * <p>white</p>
+     */
+    @NameInMap("AclType")
+    public String aclType;
+
+    /**
      * <p>The port used by the backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
      * 
      * <strong>example:</strong>
@@ -174,6 +195,30 @@ public class CreateLoadBalancerUDPListenerRequest extends TeaModel {
     public static CreateLoadBalancerUDPListenerRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateLoadBalancerUDPListenerRequest self = new CreateLoadBalancerUDPListenerRequest();
         return TeaModel.build(map, self);
+    }
+
+    public CreateLoadBalancerUDPListenerRequest setAclIds(java.util.List<String> aclIds) {
+        this.aclIds = aclIds;
+        return this;
+    }
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    public CreateLoadBalancerUDPListenerRequest setAclStatus(String aclStatus) {
+        this.aclStatus = aclStatus;
+        return this;
+    }
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    public CreateLoadBalancerUDPListenerRequest setAclType(String aclType) {
+        this.aclType = aclType;
+        return this;
+    }
+    public String getAclType() {
+        return this.aclType;
     }
 
     public CreateLoadBalancerUDPListenerRequest setBackendServerPort(Integer backendServerPort) {
