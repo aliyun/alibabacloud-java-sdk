@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class GeneralImageGenerationShrinkRequest extends TeaModel {
     /**
-     * <p>The task type. Select the generation method. Valid values:   </p>
-     * <ul>
-     * <li>text_to_image: Generates an image using only text descriptions.   </li>
-     * <li>image_to_image: Generates or edits an image based on an existing image.</li>
-     * </ul>
+     * <p>The task type. Select the generation method.<br>text_to_image: Generate images using only text descriptions.<br>image_to_image: Generate or edit images based on existing images.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,7 +15,7 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public String jobType;
 
     /**
-     * <p>The generation mode. The lite mode is faster and more cost-effective. The plus mode produces finer image effects and supports more reference images.</p>
+     * <p>The generation mode. The lite mode is faster and more cost-effective. The plus mode provides finer image effects and supports more reference images.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,7 +25,7 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The number of images generated per call. Valid values: 1 to 4. Default value: 1.</p>
+     * <p>The number of images generated per request. Valid values: 1 to 4. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,29 +34,35 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public Integer n;
 
     /**
-     * <p>The specific operation for image generation or editing. Only one operation can be selected. Valid values:</p>
+     * <p>The specific operation for image generation or editing. Only one operation can be selected. Valid values:<br>[general] scenario</p>
      * <ul>
-     * <li>For the general scenario:<ul>
-     * <li>general_generate: General generation.</li>
-     * <li>outpaint: AI outpainting.</li>
-     * </ul>
+     * <li><p>general_generate (General generation)</p>
      * </li>
-     * <li>For the product_ecommerce scenario:<ul>
-     * <li>scene_generate: Scene image generation.</li>
-     * <li>product_replace: Product replacement.</li>
-     * </ul>
+     * <li><p>outpaint (AI outpainting)</p>
      * </li>
-     * <li>For the cloth_ecommerce scenario:<ul>
-     * <li>model_generate: Model image generation.</li>
      * </ul>
+     * <p>[product_ecommerce] scenario</p>
+     * <ul>
+     * <li><p>scene_generate (Scene image generation)</p>
      * </li>
-     * <li>For both the product_ecommerce and cloth_ecommerce scenarios:<ul>
-     * <li>detail_generate: Detail image generation.</li>
-     * <li>selling_point_generate: Selling point image generation.</li>
-     * <li>scene_variation: Scene variation.</li>
-     * <li>subject_extract: Subject extraction.</li>
-     * <li>recolor: Recolor.</li>
+     * <li><p>product_replace (Product replacement)</p>
+     * </li>
      * </ul>
+     * <p>[cloth_ecommerce] scenario</p>
+     * <ul>
+     * <li>model_generate (Model image generation)</li>
+     * </ul>
+     * <p>[product_ecommerce] and [cloth_ecommerce] scenarios</p>
+     * <ul>
+     * <li><p>detail_generate (Detail image generation)</p>
+     * </li>
+     * <li><p>selling_point_generate (Selling point image generation)</p>
+     * </li>
+     * <li><p>scene_variation (Scene variation)</p>
+     * </li>
+     * <li><p>subject_extract (Subject extraction)</p>
+     * </li>
+     * <li><p>recolor (Recolor)</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -72,7 +74,7 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public String operation;
 
     /**
-     * <p>The content of the image you want to generate. Enter only one prompt, up to 5,000 characters in length.</p>
+     * <p>The content of the image you want to generate. Enter only one prompt, up to 5,000 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -82,7 +84,7 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public String prompt;
 
     /**
-     * <p>Specifies whether automatic optimization is enabled for the entered prompt. When enabled, image details are completed to make the generation effect closer to the description. Default value: true.</p>
+     * <p>Specifies whether automatic optimization is applied to the entered prompt. When enabled, image details are completed to make the generated effect closer to the description. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -100,9 +102,9 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public String ratio;
 
     /**
-     * <p>The URLs of the reference images. Enter publicly accessible URLs.
-     * This parameter is used only when generating images from images. It is not supported for generating images from text.
-     * The number of images that can be uploaded varies by mode: up to 3 images in lite mode, and up to 9 images in plus mode.</p>
+     * <p>The URLs of the reference images. Enter publicly accessible links.
+     * Used only for image-to-image generation. Not supported for text-to-image generation.
+     * The number of images that can be uploaded varies by mode: up to 3 images in lite mode and up to 9 images in plus mode.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;<a href="https://example.com/referece.jpg%22%5D">https://example.com/referece.jpg&quot;]</a></p>
@@ -120,14 +122,12 @@ public class GeneralImageGenerationShrinkRequest extends TeaModel {
     public String resolution;
 
     /**
-     * <p>The scenario. Valid values:</p>
+     * <p>The scenario. Scenarios are divided into general (general scenario), product_ecommerce (general product scenario), and cloth_ecommerce (apparel and accessories scenario). Only one scenario can be selected.</p>
      * <ul>
-     * <li>general: General scenario.</li>
-     * <li>product_ecommerce: General product scenario.</li>
-     * <li>cloth_ecommerce: Apparel and accessories scenario.
-     * Only one scenario can be selected.</li>
-     * <li>If the task type is text_to_image, only general is supported.</li>
-     * <li>If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.</li>
+     * <li><p>If the task type is text_to_image, only general is supported.</p>
+     * </li>
+     * <li><p>If the task type is image_to_image, general, product_ecommerce, and cloth_ecommerce are supported.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

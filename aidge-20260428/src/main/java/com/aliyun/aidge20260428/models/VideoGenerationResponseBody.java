@@ -102,7 +102,7 @@ public class VideoGenerationResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.</p>
+         * <p>The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single route is successfully generated, and 10 seconds when both routes are successfully generated. It is not calculated based on the value of Output.Duration in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ProcessedVideoDurationSeconds&quot;:10}</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ImageRemovalProAsyncResponseBody extends TeaModel {
     /**
-     * <p>The error code. This parameter is not returned for successful calls.</p>
+     * <p>The error code. This parameter is not returned for normal calls.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -20,7 +20,7 @@ public class ImageRemovalProAsyncResponseBody extends TeaModel {
     public ImageRemovalProAsyncResponseBodyData data;
 
     /**
-     * <p>The error message. This parameter is not returned for successful calls. Example: &quot;The parameters contain sensitive information. Try other inputs.&quot;</p>
+     * <p>The error message. This parameter is not returned for normal calls. Example: &quot;The parameters contain sensitive information. Try another input.&quot;</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -29,7 +29,7 @@ public class ImageRemovalProAsyncResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, which is used to identify a unique request call.</p>
+     * <p>The request ID. It is used to identify a unique request.</p>
      * 
      * <strong>example:</strong>
      * <p>E1AD60F1-BAC7-546B-9533-E7AD02B16E3F</p>

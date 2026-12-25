@@ -17,7 +17,14 @@ public class GeneralImageGenerationResponseBody extends TeaModel {
      * <p>The submission result of the asynchronous task.</p>
      * 
      * <strong>example:</strong>
-     * <p>[]</p>
+     * <p>&quot;Data&quot;: {
+     *     &quot;Status&quot;: &quot;COMPLETED&quot;,
+     *     &quot;UsageMap&quot;: {
+     *       &quot;OutputProcessedImageCount&quot;: 1,
+     *       &quot;InputProcessedImageCount&quot;: 1,
+     *       &quot;Mode&quot;: &quot;lite&quot;,
+     *       &quot;Resolution&quot;: &quot;1K&quot;
+     *     },</p>
      */
     @NameInMap("Data")
     public GeneralImageGenerationResponseBodyData data;

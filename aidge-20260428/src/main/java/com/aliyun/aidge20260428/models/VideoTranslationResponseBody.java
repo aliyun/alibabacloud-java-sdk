@@ -14,7 +14,7 @@ public class VideoTranslationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The submission result of the asynchronous task.</p>
+     * <p>The result of the asynchronous task submission.</p>
      */
     @NameInMap("Data")
     public VideoTranslationResponseBodyData data;
@@ -40,8 +40,8 @@ public class VideoTranslationResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the call is successful. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: The call is successful.</li>
-     * <li><code>false</code>: The call fails.</li>
+     * <li>true: The call is successful.</li>
+     * <li>false: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

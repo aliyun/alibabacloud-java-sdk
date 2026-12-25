@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AiTryOnResponseBody extends TeaModel {
     /**
-     * <p>The error code. This parameter is not returned when the call is successful.</p>
+     * <p>The error code. This parameter is not returned if the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -15,15 +15,26 @@ public class AiTryOnResponseBody extends TeaModel {
 
     /**
      * <p>The returned result struct.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;Data&quot;: {
+     *     &quot;ImageUrl&quot;: &quot;<a href="https://dashscope-a717.oss-accelerate.aliyuncs.com/1d/7a/20261109/2f0f/06ca433e-c997-9332-bfe1-2153b49dbca6_qwen_image3_serving_output_0.png?Expires=17942978&OSSAccessKeyId=LTAI5tPxpi****jmWrFXrym1&Signature=J2iuXQNt5dA0PR***%2FSTJyo3fEK58%3D">https://dashscope-a717.oss-accelerate.aliyuncs.com/1d/7a/20261109/2f0f/06ca433e-c997-9332-bfe1-2153b49dbca6_qwen_image3_serving_output_0.png?Expires=17942978&amp;OSSAccessKeyId=LTAI5tPxpi****jmWrFXrym1&amp;Signature=J2iuXQNt5dA0PR***%2FSTJyo3fEK58%3D</a>&quot;,
+     *     &quot;UsageMap&quot;: {
+     *       &quot;ProcessedImageCount&quot;: 1,
+     *       &quot;Resolution&quot;: &quot;1K&quot;
+     *     },
+     *     &quot;ImageHeight&quot;: &quot;1536&quot;,
+     *     &quot;ImageWidth&quot;: &quot;1024&quot;
+     *   },</p>
      */
     @NameInMap("Data")
     public AiTryOnResponseBodyData data;
 
     /**
-     * <p>The error message. This parameter is not returned when the call is successful.</p>
+     * <p>The status message. If the call is successful, success is returned. If the call fails, the error message is returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>OK</p>
+     * <p>success</p>
      */
     @NameInMap("Message")
     public String message;
@@ -102,7 +113,7 @@ public class AiTryOnResponseBody extends TeaModel {
         public Long processedImageCount;
 
         /**
-         * <p>The image resolution.</p>
+         * <p>The resolution of the processed image.</p>
          * 
          * <strong>example:</strong>
          * <p>1K</p>
@@ -135,7 +146,7 @@ public class AiTryOnResponseBody extends TeaModel {
 
     public static class AiTryOnResponseBodyData extends TeaModel {
         /**
-         * <p>The actual height of the generated image.</p>
+         * <p>The actual height of the generated image in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>1360</p>
@@ -144,7 +155,7 @@ public class AiTryOnResponseBody extends TeaModel {
         public String imageHeight;
 
         /**
-         * <p>The recognition result of a single image.</p>
+         * <p>The URL of the generated result image.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/virtual-try-on-result.png">https://example.com/virtual-try-on-result.png</a></p>
@@ -153,7 +164,7 @@ public class AiTryOnResponseBody extends TeaModel {
         public String imageUrl;
 
         /**
-         * <p>The actual width of the generated image.</p>
+         * <p>The actual width of the generated image in pixels.</p>
          * 
          * <strong>example:</strong>
          * <p>768</p>

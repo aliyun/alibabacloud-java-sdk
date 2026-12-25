@@ -21,7 +21,7 @@ public class ProductHotspotDetectionShrinkRequest extends TeaModel {
     public String reqId;
 
     /**
-     * <p>The HTTPS OSS or CDN URL of the target image to be annotated with bounding boxes.</p>
+     * <p>The HTTPS OSS or CDN URL of the target image for bounding box detection.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

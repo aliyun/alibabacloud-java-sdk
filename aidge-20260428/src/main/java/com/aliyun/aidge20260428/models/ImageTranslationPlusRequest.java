@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class ImageTranslationPlusRequest extends TeaModel {
     /**
-     * <p>The ID of the intervention glossary. This parameter is optional.</p>
+     * <p>The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. The prompt must not exceed 200 words.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DomainHint</p>
+     */
+    @NameInMap("DomainHint")
+    public String domainHint;
+
+    /**
+     * <p>The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.</p>
      * 
      * <strong>example:</strong>
      * <p>glossary-001</p>
@@ -14,7 +23,12 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public String glossary;
 
     /**
-     * <p>The URL of the original image. This parameter is required.</p>
+     * <ul>
+     * <li>Image URL: The image must be accessible over the Internet.   </li>
+     * <li>Format: PNG, JPEG, JPG, BMP, or WebP.   </li>
+     * <li>Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.   </li>
+     * <li>File size: The original file size must be less than or equal to 10 MB.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +38,7 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public String imageUrl;
 
     /**
-     * <p>Specifies whether to translate the text on the product subject. This parameter is optional. Default value: false.</p>
+     * <p>Specifies whether to translate the text on the image subject. Default value: false. If you set this parameter to false, the subject information such as the product name is not translated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -33,7 +47,7 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public Boolean includingProductArea;
 
     /**
-     * <p>The source language. This parameter is required.</p>
+     * <p>The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the following sections.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +57,7 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The target language. This parameter is required.</p>
+     * <p>The target language code. For supported language pairs, see the following section.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +67,7 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>Specifies whether to translate the text on the brand. This parameter is optional. Default value: false.</p>
+     * <p>Specifies whether to translate brand names in the image. Default value: false, which indicates that brand names are not translated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -62,10 +76,10 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public Boolean translatingBrandInTheProduct;
 
     /**
-     * <p>Specifies whether to use the image translation editor protocol. This parameter is optional.</p>
+     * <p>Specifies whether to return layout information such as the position, font, and color of the text.<br>If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false.<br>If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the original image SrcImage, editor details EditInfo, and translation results ResultList. For complete field descriptions, see the image translation editor protocol.</p>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>false</p>
      */
     @NameInMap("UseImageEditor")
     public Boolean useImageEditor;
@@ -73,6 +87,14 @@ public class ImageTranslationPlusRequest extends TeaModel {
     public static ImageTranslationPlusRequest build(java.util.Map<String, ?> map) throws Exception {
         ImageTranslationPlusRequest self = new ImageTranslationPlusRequest();
         return TeaModel.build(map, self);
+    }
+
+    public ImageTranslationPlusRequest setDomainHint(String domainHint) {
+        this.domainHint = domainHint;
+        return this;
+    }
+    public String getDomainHint() {
+        return this.domainHint;
     }
 
     public ImageTranslationPlusRequest setGlossary(String glossary) {

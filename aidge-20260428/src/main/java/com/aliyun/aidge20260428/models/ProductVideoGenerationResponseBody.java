@@ -5,23 +5,16 @@ import com.aliyun.tea.*;
 
 public class ProductVideoGenerationResponseBody extends TeaModel {
     /**
-     * <p>The error code.</p>
-     * 
      * <strong>example:</strong>
      * <p>success</p>
      */
     @NameInMap("Code")
     public String code;
 
-    /**
-     * <p>The task acceptance result.</p>
-     */
     @NameInMap("Data")
     public ProductVideoGenerationResponseBodyData data;
 
     /**
-     * <p>The returned message or failure description.</p>
-     * 
      * <strong>example:</strong>
      * <p>Task submitted</p>
      */
@@ -29,8 +22,6 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Id of the request</p>
-     * 
      * <strong>example:</strong>
      * <p>70CBEFDF-BB17-1EB3-8A21-569F3124738F</p>
      */
@@ -38,8 +29,6 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful.</p>
-     * 
      * <strong>example:</strong>
      * <p>True</p>
      */
@@ -93,8 +82,6 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
 
     public static class ProductVideoGenerationResponseBodyData extends TeaModel {
         /**
-         * <p>The planning path written upon acceptance. Valid values: DIRECT (with script) and AUTO_PLAN (automatic planning).</p>
-         * 
          * <strong>example:</strong>
          * <p>AUTO_PLAN</p>
          */
@@ -102,8 +89,6 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         public String route;
 
         /**
-         * <p>The current status.</p>
-         * 
          * <strong>example:</strong>
          * <p>PENDING</p>
          */
@@ -111,8 +96,6 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The task ID of this service.</p>
-         * 
          * <strong>example:</strong>
          * <p>task_778fa8bd21804828a5d147050e30edac</p>
          */

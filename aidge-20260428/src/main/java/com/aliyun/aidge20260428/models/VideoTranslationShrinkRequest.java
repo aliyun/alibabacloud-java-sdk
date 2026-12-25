@@ -5,14 +5,32 @@ import com.aliyun.tea.*;
 
 public class VideoTranslationShrinkRequest extends TeaModel {
     /**
-     * <p>The list of translation features. Valid values: <code>speech</code> and <code>visual</code>. You can select both. At least one feature must be specified. Duplicate values are not accepted.</p>
+     * <p>The font business code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BizCode</p>
+     */
+    @NameInMap("BizCode")
+    public String bizCode;
+
+    /**
+     * <p>The list of translation capabilities. Valid values: speech and visual. You can select both. At least one capability must be specified. Duplicate values are not accepted.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Capabilities")
     public String capabilitiesShrink;
 
     /**
-     * <p>Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when <code>visual</code> is included and explicitly set to <code>true</code>. If only <code>speech</code> is selected, this parameter is ignored, no quality check is performed, no quality check fields are returned, and no error is reported due to this parameter. Enabling the quality check may increase the processing time. Do not enable it unless necessary. Default value: <code>false</code>.</p>
+     * <p>Specifies whether to enable lip sync. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("EnableLipSync")
+    public Boolean enableLipSync;
+
+    /**
+     * <p>Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when the Capabilities parameter includes visual and is explicitly set to true. If only speech is selected, this parameter is ignored. The system does not perform quality checks, return quality check fields, or report errors due to this parameter. Enabling the quality check may increase the waiting time. Do not enable it unless necessary. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -21,11 +39,17 @@ public class VideoTranslationShrinkRequest extends TeaModel {
     public Boolean enableQualityCheck;
 
     /**
-     * <p>Specifies whether to only erase on-screen text without translation. This parameter is valid only when <code>visual</code> is included. Valid values:</p>
+     * <p>Specifies whether to enable speech clarity enhancement. Default value: false. This parameter takes effect only when Capabilities includes speech.</p>
+     */
+    @NameInMap("EnhanceSpeechClarity")
+    public Boolean enhanceSpeechClarity;
+
+    /**
+     * <p>Specifies whether to only erase on-screen text without translation. This parameter is valid only when the Capabilities parameter includes visual. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: Erases the on-screen text without translation.</li>
-     * <li><code>false</code>: Translates the on-screen text.
-     * Default value: <code>false</code>.</li>
+     * <li>true: Erases only the on-screen text without translation.</li>
+     * <li>false: Translates the on-screen text.
+     * Default value: false.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,11 +59,11 @@ public class VideoTranslationShrinkRequest extends TeaModel {
     public Boolean eraseOnly;
 
     /**
-     * <p>Specifies whether to erase brand logos. This parameter is valid only when <code>visual</code> is included. Valid values:</p>
+     * <p>Specifies whether to erase brand logos. This parameter is valid only when the Capabilities parameter includes visual. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: Erases brand logos.</li>
-     * <li><code>false</code>: Retains brand logos.
-     * Default value: <code>false</code>. This parameter is independent of <code>EraseOnly</code>.</li>
+     * <li>true: Erases brand logos.</li>
+     * <li>false: Retains brand logos.
+     * Default value: false. This parameter is independent of the EraseOnly parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,7 +73,7 @@ public class VideoTranslationShrinkRequest extends TeaModel {
     public Boolean removeLogo;
 
     /**
-     * <p>The original language of the video (source language). For supported languages, see Language support.</p>
+     * <p>The language of the original video (source language). For supported languages, see Language support.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -58,11 +82,11 @@ public class VideoTranslationShrinkRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The subtitle processing mode. This parameter is valid only when <code>speech</code> is included. Valid values:</p>
+     * <p>Specifies the subtitle processing mode. This parameter is valid only when the Capabilities parameter includes speech. Valid values:</p>
      * <ul>
-     * <li><code>erase</code>: Erases only the original subtitles.</li>
-     * <li><code>replace</code>: Replaces the original subtitles with translated subtitles. This erases the original subtitles and adds subtitles synchronized with the translated speech.</li>
-     * <li>If this parameter is not specified, the original subtitles are not processed. This means the original subtitles are not erased and no new subtitles are added.</li>
+     * <li>erase: Erases only the original subtitles.</li>
+     * <li>replace: Replaces the original subtitles with translated subtitles. The original subtitles are erased and subtitles synchronized with the translated speech are added.</li>
+     * <li>If this parameter is not specified, the original subtitles are not processed. The original subtitles are not erased and no new subtitles are added.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,7 +96,7 @@ public class VideoTranslationShrinkRequest extends TeaModel {
     public String subtitleMode;
 
     /**
-     * <p>The target language. This parameter is required when <code>speech</code> is included. If only <code>visual</code> is included and <code>EraseOnly</code> is set to true, this parameter is optional and will be ignored if provided. In other cases, this parameter is required.</p>
+     * <p>Required when the Capabilities parameter includes speech. If only visual is included and EraseOnly is set to true, this parameter is optional and is ignored if provided. Required in all other cases.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -81,7 +105,7 @@ public class VideoTranslationShrinkRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The URL of the video. Supported formats: MP4 and MOV. Maximum size: 200 MB.</p>
+     * <p>The URL of the video (MP4/MOV, ≤ 200 MB).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -95,6 +119,14 @@ public class VideoTranslationShrinkRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public VideoTranslationShrinkRequest setBizCode(String bizCode) {
+        this.bizCode = bizCode;
+        return this;
+    }
+    public String getBizCode() {
+        return this.bizCode;
+    }
+
     public VideoTranslationShrinkRequest setCapabilitiesShrink(String capabilitiesShrink) {
         this.capabilitiesShrink = capabilitiesShrink;
         return this;
@@ -103,12 +135,28 @@ public class VideoTranslationShrinkRequest extends TeaModel {
         return this.capabilitiesShrink;
     }
 
+    public VideoTranslationShrinkRequest setEnableLipSync(Boolean enableLipSync) {
+        this.enableLipSync = enableLipSync;
+        return this;
+    }
+    public Boolean getEnableLipSync() {
+        return this.enableLipSync;
+    }
+
     public VideoTranslationShrinkRequest setEnableQualityCheck(Boolean enableQualityCheck) {
         this.enableQualityCheck = enableQualityCheck;
         return this;
     }
     public Boolean getEnableQualityCheck() {
         return this.enableQualityCheck;
+    }
+
+    public VideoTranslationShrinkRequest setEnhanceSpeechClarity(Boolean enhanceSpeechClarity) {
+        this.enhanceSpeechClarity = enhanceSpeechClarity;
+        return this;
+    }
+    public Boolean getEnhanceSpeechClarity() {
+        return this.enhanceSpeechClarity;
     }
 
     public VideoTranslationShrinkRequest setEraseOnly(Boolean eraseOnly) {

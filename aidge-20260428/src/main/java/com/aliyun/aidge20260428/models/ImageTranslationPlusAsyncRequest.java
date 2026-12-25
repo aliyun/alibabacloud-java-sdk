@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ImageTranslationPlusAsyncRequest extends TeaModel {
     /**
-     * <p>The business order number of the caller. This number is recorded when the request is accepted and returned as-is when you query the asynchronous task results.</p>
+     * <p>The business order ID of the caller. This ID is recorded when the task is accepted and returned as is when you query the asynchronous task results.</p>
      * 
      * <strong>example:</strong>
      * <p>order-20260928-001</p>
@@ -14,7 +14,16 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The ID of the intervention glossary. You must create the intervention glossary separately and provide its ID in the input parameters. If the provided intervention glossary ID is empty, the translation results are not modified.</p>
+     * <p>The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. This parameter is optional. The prompt must be in English and contain no more than 200 words.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DomainHint</p>
+     */
+    @NameInMap("DomainHint")
+    public String domainHint;
+
+    /**
+     * <p>The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.</p>
      * 
      * <strong>example:</strong>
      * <p>glossary_1</p>
@@ -23,12 +32,7 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public String glossary;
 
     /**
-     * <ul>
-     * <li>Image URL: The URL must be publicly accessible.    </li>
-     * <li>Format: PNG, JPEG, JPG, BMP, or WebP.    </li>
-     * <li>Resolution: The width and height do not exceed 4,000 pixels.   </li>
-     * <li>File size: The size of the original file is less than or equal to 10 MB.</li>
-     * </ul>
+     * <p>• Image URL: The URL must be publicly accessible.<br>• Format: PNG, JPEG, JPG, BMP, or WebP.<br>• Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.<br>• File size: The original file size must be less than or equal to 10 MB.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +42,7 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public String imageUrl;
 
     /**
-     * <p>Specifies whether to translate the text on the product subject in the image. This helps you protect information and prevents embedded information such as product names from being translated. In the sample image, the text in the red box represents the text on the subject, and the text in the blue box represents the text not on the subject.</p>
+     * <p>Specifies whether to translate the text on the subject of the image. Default value: false. If you set this parameter to false, subject information such as the product name is protected from being translated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -47,7 +51,7 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public Boolean includingProductArea;
 
     /**
-     * <p>The source language code. The value auto is supported for automatic detection.</p>
+     * <p>The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the sections below.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +61,7 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The target language code. We recommend that you use the 12 minor language pairs listed above.</p>
+     * <p>The target language code. For supported language pairs, see the section below.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,7 +71,7 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>Specifies whether to translate the brand names in the image. This helps you protect the brand name information from being translated. Default value: false, which indicates that brand names are not translated. In the sample image, &quot;Lazy Corner&quot; represents the brand name.</p>
+     * <p>Specifies whether to translate the brand names in the image. Default value: false, which indicates that brand names are not translated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -76,7 +80,7 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     public Boolean translatingBrandInTheProduct;
 
     /**
-     * <p>Specifies whether to return layout information such as the position, font, and color of the text. This information can be used to obtain data when you integrate the image editor for secondary editing. You can call the API operation for querying image translation results to obtain the complete parameter information.</p>
+     * <p>Specifies whether to return layout information such as the position, font, and color of the text. If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false. If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the source image SrcImage, editor details EditInfo, and translation results ResultList. For complete fields, refer to the image translation editor protocol.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -95,6 +99,14 @@ public class ImageTranslationPlusAsyncRequest extends TeaModel {
     }
     public String getBizId() {
         return this.bizId;
+    }
+
+    public ImageTranslationPlusAsyncRequest setDomainHint(String domainHint) {
+        this.domainHint = domainHint;
+        return this;
+    }
+    public String getDomainHint() {
+        return this.domainHint;
     }
 
     public ImageTranslationPlusAsyncRequest setGlossary(String glossary) {

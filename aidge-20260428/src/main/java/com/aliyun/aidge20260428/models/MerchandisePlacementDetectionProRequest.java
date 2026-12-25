@@ -15,6 +15,13 @@ public class MerchandisePlacementDetectionProRequest extends TeaModel {
     public String imageUrl;
 
     /**
+     * <strong>example:</strong>
+     * <p>kb-202609120001</p>
+     */
+    @NameInMap("RagId")
+    public String ragId;
+
+    /**
      * <p>The detection rule. If this parameter is not empty, it takes precedence as the model prompt.</p>
      * 
      * <strong>example:</strong>
@@ -22,6 +29,13 @@ public class MerchandisePlacementDetectionProRequest extends TeaModel {
      */
     @NameInMap("Rule")
     public String rule;
+
+    /**
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
+    @NameInMap("TopK")
+    public Integer topK;
 
     /**
      * <p>The product type. If the Rule parameter is empty, you must set this parameter to Genki Forest.</p>
@@ -45,12 +59,28 @@ public class MerchandisePlacementDetectionProRequest extends TeaModel {
         return this.imageUrl;
     }
 
+    public MerchandisePlacementDetectionProRequest setRagId(String ragId) {
+        this.ragId = ragId;
+        return this;
+    }
+    public String getRagId() {
+        return this.ragId;
+    }
+
     public MerchandisePlacementDetectionProRequest setRule(String rule) {
         this.rule = rule;
         return this;
     }
     public String getRule() {
         return this.rule;
+    }
+
+    public MerchandisePlacementDetectionProRequest setTopK(Integer topK) {
+        this.topK = topK;
+        return this;
+    }
+    public Integer getTopK() {
+        return this.topK;
     }
 
     public MerchandisePlacementDetectionProRequest setType(String type) {

@@ -14,7 +14,7 @@ public class ProductHotspotDetectionResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The product hot zone recognition results.</p>
+     * <p>The product hot zone recognition result.</p>
      */
     @NameInMap("Data")
     public ProductHotspotDetectionResponseBodyData data;
@@ -38,7 +38,7 @@ public class ProductHotspotDetectionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -169,7 +169,7 @@ public class ProductHotspotDetectionResponseBody extends TeaModel {
 
     public static class ProductHotspotDetectionResponseBodyDataProducts extends TeaModel {
         /**
-         * <p>The detection boxes for product instances.</p>
+         * <p>The detection boxes of product instances.</p>
          */
         @NameInMap("Boxes")
         public java.util.List<ProductHotspotDetectionResponseBodyDataProductsBoxes> boxes;
