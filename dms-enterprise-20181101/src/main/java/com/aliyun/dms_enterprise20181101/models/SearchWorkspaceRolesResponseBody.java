@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class SearchWorkspaceRolesResponseBody extends TeaModel {
+    /**
+     * <p>Indicates whether the workspace was deleted successfully.</p>
+     */
     @NameInMap("Data")
     public java.util.List<SearchWorkspaceRolesResponseBodyData> data;
 
     /**
+     * <p>The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -15,6 +20,8 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The next token.</p>
+     * 
      * <strong>example:</strong>
      * <p>NesLoKLEdIZrKhDT7I2gS****</p>
      */
@@ -31,6 +38,8 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -38,6 +47,8 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>The total number of entries returned for the request. This parameter is optional and is not returned by default.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -99,6 +110,11 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
 
     public static class SearchWorkspaceRolesResponseBodyData extends TeaModel {
         /**
+         * <p>The role ID.</p>
+         * <blockquote>
+         * <p>Required when the IdentityType parameter is set to ROLE.</p>
+         * </blockquote>
+         * 
          * <strong>example:</strong>
          * <p>MANAGER</p>
          */
@@ -106,6 +122,8 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         public Long roleId;
 
         /**
+         * <p>The role name.</p>
+         * 
          * <strong>example:</strong>
          * <p>SLBLogDefaultRole</p>
          */
@@ -113,6 +131,8 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         public String roleName;
 
         /**
+         * <p>The source of the role.</p>
+         * 
          * <strong>example:</strong>
          * <p>INNER</p>
          */
@@ -120,6 +140,8 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         public String roleSource;
 
         /**
+         * <p>The name of the source.</p>
+         * 
          * <strong>example:</strong>
          * <p>inner</p>
          */

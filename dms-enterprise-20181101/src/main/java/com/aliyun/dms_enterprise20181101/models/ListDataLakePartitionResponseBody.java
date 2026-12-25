@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataLakePartitionResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code returned when a request exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDataLakePartitionResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ListDataLakePartitionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListDataLakePartitionResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The information about the token.</p>
+     * <p>The token information.</p>
      * 
      * <strong>example:</strong>
      * <p>NesLoKLEdIZrKhDT7I2gS****</p>
@@ -41,13 +41,13 @@ public class ListDataLakePartitionResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The queried partitions.</p>
+     * <p>The list of partitions.</p>
      */
     @NameInMap("PartitionList")
     public java.util.List<DLPartition> partitionList;
 
     /**
-     * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
@@ -56,10 +56,10 @@ public class ListDataLakePartitionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the query was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The query was successful.</li>
+     * <li><strong>false</strong>: The query failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

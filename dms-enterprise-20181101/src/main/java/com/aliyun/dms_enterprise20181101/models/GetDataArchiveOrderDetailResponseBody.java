@@ -852,6 +852,9 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
 
         /**
          * <p>The usernames of the database owners.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Jane</p>
          */
         @NameInMap("OwnerNames")
         public java.util.List<String> ownerNames;
@@ -1607,7 +1610,7 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
          * <p>The filter condition.</p>
          * 
          * <strong>example:</strong>
-         * <p>id&lt;1000 or gmt_create&lt;\&quot;2023-05-14 16:00:57\&quot;</p>
+         * <p>id&lt;1000 or gmt_create&lt;&quot;2023-05-14 16:00:57&quot;</p>
          */
         @NameInMap("TableWhere")
         public String tableWhere;
@@ -1915,7 +1918,7 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
          * <p>The status description of the ticket.</p>
          * 
          * <strong>example:</strong>
-         * <p>a ticket task is being executed.</p>
+         * <p>Executing ticket task.</p>
          */
         @NameInMap("StatusDesc")
         public String statusDesc;
@@ -1933,7 +1936,7 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
          * <p>The description of the approval process.</p>
          * 
          * <strong>example:</strong>
-         * <p>approved</p>
+         * <p>Approved</p>
          */
         @NameInMap("WorkflowStatusDesc")
         public String workflowStatusDesc;

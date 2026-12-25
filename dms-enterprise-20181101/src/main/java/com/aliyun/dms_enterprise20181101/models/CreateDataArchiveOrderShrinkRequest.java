@@ -9,7 +9,7 @@ public class CreateDataArchiveOrderShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>Business test</p>
      */
     @NameInMap("Comment")
     public String comment;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MetaCategory extends TeaModel {
     /**
-     * <p>The category ID.</p>
+     * <p>The ID of the category.</p>
      * 
      * <strong>example:</strong>
      * <p>30000181325</p>
@@ -23,7 +23,7 @@ public class MetaCategory extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The level of the category. This parameter is set to 1 for a root category.</p>
+     * <p>The category level. The root category is 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -31,11 +31,17 @@ public class MetaCategory extends TeaModel {
     @NameInMap("Depth")
     public Integer depth;
 
+    /**
+     * <p>The description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The name of the category.</p>
+     * <p>The category name.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -43,14 +49,23 @@ public class MetaCategory extends TeaModel {
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>The user IDs of the owners. Multiple user IDs are separated by commas. You can obtain the UserId value by calling the <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> or <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation.</p>
+     * <blockquote>
+     * <p>The parameter name for the user ID is UserId.</p>
+     * </blockquote>
+     */
     @NameInMap("OwnerIds")
     public java.util.List<Long> ownerIds;
 
+    /**
+     * <p>The nickname of the owner.</p>
+     */
     @NameInMap("OwnerNickNames")
     public java.util.List<String> ownerNickNames;
 
     /**
-     * <p>The ID of the parent category. This parameter is left empty for a root category.</p>
+     * <p>The parent category ID. This value is empty for the root category.</p>
      * 
      * <strong>example:</strong>
      * <p>30000322682</p>
@@ -58,6 +73,12 @@ public class MetaCategory extends TeaModel {
     @NameInMap("ParentCategoryId")
     public Long parentCategoryId;
 
+    /**
+     * <p>The remarks.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>asdasdasda</p>
+     */
     @NameInMap("Remark")
     public String remark;
 

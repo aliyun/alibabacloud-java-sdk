@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddDesensitizationRuleResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class AddDesensitizationRuleResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -32,7 +32,7 @@ public class AddDesensitizationRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID generated for the data masking rule.</p>
+     * <p>The ID of the generated data masking rule.</p>
      * 
      * <strong>example:</strong>
      * <p>35***</p>
@@ -41,10 +41,12 @@ public class AddDesensitizationRuleResponseBody extends TeaModel {
     public Integer ruleId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Specifies whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><p><strong>true</strong>: The request is successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request fails.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

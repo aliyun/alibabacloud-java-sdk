@@ -18,7 +18,7 @@ public class CreateDatabaseExportOrderRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>document_test</p>
+     * <p>Document test</p>
      */
     @NameInMap("Comment")
     public String comment;
@@ -242,7 +242,7 @@ public class CreateDatabaseExportOrderRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>document_test</p>
+         * <p>Document test</p>
          */
         @NameInMap("Classify")
         public String classify;
@@ -283,7 +283,7 @@ public class CreateDatabaseExportOrderRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>false</p>
          */
         @NameInMap("Logic")
         public Boolean logic;

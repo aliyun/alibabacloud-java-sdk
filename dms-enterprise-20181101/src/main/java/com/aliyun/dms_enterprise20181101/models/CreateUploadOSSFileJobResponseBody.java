@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateUploadOSSFileJobResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class CreateUploadOSSFileJobResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class CreateUploadOSSFileJobResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The key of the file upload task. You can query the upload progress and task details. For more information, see <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a>.</p>
+     * <p>The key of the attachment upload task. You can use the key to query the upload progress and task details. For more information, see <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>65254a4c1614235217749100e</p>
@@ -32,7 +32,7 @@ public class CreateUploadOSSFileJobResponseBody extends TeaModel {
     public String jobKey;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4E1D2B4D-3E53-4ABC-999D-1D2520B3471A</p>
@@ -41,7 +41,7 @@ public class CreateUploadOSSFileJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

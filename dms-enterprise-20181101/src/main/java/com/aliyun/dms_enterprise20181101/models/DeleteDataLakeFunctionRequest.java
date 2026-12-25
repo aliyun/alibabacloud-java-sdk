@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDataLakeFunctionRequest extends TeaModel {
     /**
-     * <p>The name of the data directory.</p>
+     * <p>The name of the data catalog.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DeleteDataLakeFunctionRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class DeleteDataLakeFunctionRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The function name.</p>
+     * <p>The name of the function.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,10 +45,7 @@ public class DeleteDataLakeFunctionRequest extends TeaModel {
     public String functionName;
 
     /**
-     * <p>The ID of the tenant.</p>
-     * <blockquote>
-     * <p> To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
-     * </blockquote>
+     * <p>The tenant ID. Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

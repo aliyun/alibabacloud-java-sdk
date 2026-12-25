@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDatabaseUserPermssionsRequest extends TeaModel {
     /**
-     * <p>The ID of the database.</p>
+     * <p>The database ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListDatabaseUserPermssionsRequest extends TeaModel {
     public Boolean logic;
 
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -33,7 +33,7 @@ public class ListDatabaseUserPermssionsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -42,11 +42,11 @@ public class ListDatabaseUserPermssionsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of the permission. Valid values:</p>
+     * <p>The permission type. Valid values:</p>
      * <ul>
-     * <li>DATABASE: permissions on databases</li>
-     * <li>TABLE: permissions on tables</li>
-     * <li>COLUMN: permissions on fields</li>
+     * <li>DATABASE: database permissions.</li>
+     * <li>TABLE: table permissions.</li>
+     * <li>COLUMN: column permissions.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -57,9 +57,9 @@ public class ListDatabaseUserPermssionsRequest extends TeaModel {
     public String permType;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>: To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a>.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

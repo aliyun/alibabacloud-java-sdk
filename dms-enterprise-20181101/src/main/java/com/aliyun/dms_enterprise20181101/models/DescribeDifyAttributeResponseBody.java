@@ -138,6 +138,13 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>vsw-abcdefg123</p>
+         */
+        @NameInMap("BackupVSwitchId")
+        public String backupVSwitchId;
+
+        /**
+         * <strong>example:</strong>
          * <p>ABCD</p>
          */
         @NameInMap("BillingInstanceId")
@@ -149,6 +156,34 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
          */
         @NameInMap("ChargeType")
         public String chargeType;
+
+        /**
+         * <strong>example:</strong>
+         * <p>Host</p>
+         */
+        @NameInMap("DbManageType")
+        public String dbManageType;
+
+        /**
+         * <strong>example:</strong>
+         * <p>3212</p>
+         */
+        @NameInMap("DbResourceId")
+        public Integer dbResourceId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>dbAlias</p>
+         */
+        @NameInMap("DbResourceName")
+        public String dbResourceName;
+
+        /**
+         * <strong>example:</strong>
+         * <p>PostgreSQL</p>
+         */
+        @NameInMap("DbResourceSpec")
+        public String dbResourceSpec;
 
         /**
          * <strong>example:</strong>
@@ -166,10 +201,45 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>Community</p>
+         */
+        @NameInMap("Edition")
+        public String edition;
+
+        /**
+         * <strong>example:</strong>
          * <p>20251201</p>
          */
         @NameInMap("ExpireTime")
         public Long expireTime;
+
+        /**
+         * <strong>example:</strong>
+         * <p>3213</p>
+         */
+        @NameInMap("KvStoreResourceId")
+        public Integer kvStoreResourceId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>kvAlias</p>
+         */
+        @NameInMap("KvStoreResourceName")
+        public String kvStoreResourceName;
+
+        /**
+         * <strong>example:</strong>
+         * <p>REDIS</p>
+         */
+        @NameInMap("KvStoreResourceSpec")
+        public String kvStoreResourceSpec;
+
+        /**
+         * <strong>example:</strong>
+         * <p>1.13.x</p>
+         */
+        @NameInMap("MajorVersion")
+        public String majorVersion;
 
         /**
          * <strong>example:</strong>
@@ -187,14 +257,14 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
-         * <p>4CU</p>
+         * <p>12CU</p>
          */
         @NameInMap("ResourceQuota")
         public String resourceQuota;
 
         /**
          * <strong>example:</strong>
-         * <p>sg-bp1ik7t5d5f24b****</p>
+         * <p>sg-abcdefg123</p>
          */
         @NameInMap("SecurityGroupId")
         public String securityGroupId;
@@ -215,28 +285,49 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
-         * <p>vsw-bp1tzpv5jfsuoqy****</p>
+         * <p>vsw-abcdefg123</p>
          */
         @NameInMap("VSwitchId")
         public String vSwitchId;
 
         /**
          * <strong>example:</strong>
-         * <p>vpc-bp1n16nsg8z1kn6****</p>
+         * <p>3214</p>
+         */
+        @NameInMap("VectordbResourceId")
+        public Integer vectordbResourceId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>vectorAlias</p>
+         */
+        @NameInMap("VectordbResourceName")
+        public String vectordbResourceName;
+
+        /**
+         * <strong>example:</strong>
+         * <p>ADB-PG</p>
+         */
+        @NameInMap("VectordbResourceSpec")
+        public String vectordbResourceSpec;
+
+        /**
+         * <strong>example:</strong>
+         * <p>vpc-abcdefg123</p>
          */
         @NameInMap("VpcId")
         public String vpcId;
 
         /**
          * <strong>example:</strong>
-         * <p>339170706****</p>
+         * <p>123456789</p>
          */
         @NameInMap("WorkspaceId")
         public String workspaceId;
 
         /**
          * <strong>example:</strong>
-         * <p>cn-hangzhou-j</p>
+         * <p>cn-beijing-h</p>
          */
         @NameInMap("ZoneId")
         public String zoneId;
@@ -262,6 +353,14 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             return this.appUuid;
         }
 
+        public DescribeDifyAttributeResponseBodyRoot setBackupVSwitchId(String backupVSwitchId) {
+            this.backupVSwitchId = backupVSwitchId;
+            return this;
+        }
+        public String getBackupVSwitchId() {
+            return this.backupVSwitchId;
+        }
+
         public DescribeDifyAttributeResponseBodyRoot setBillingInstanceId(String billingInstanceId) {
             this.billingInstanceId = billingInstanceId;
             return this;
@@ -276,6 +375,38 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         }
         public String getChargeType() {
             return this.chargeType;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setDbManageType(String dbManageType) {
+            this.dbManageType = dbManageType;
+            return this;
+        }
+        public String getDbManageType() {
+            return this.dbManageType;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setDbResourceId(Integer dbResourceId) {
+            this.dbResourceId = dbResourceId;
+            return this;
+        }
+        public Integer getDbResourceId() {
+            return this.dbResourceId;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setDbResourceName(String dbResourceName) {
+            this.dbResourceName = dbResourceName;
+            return this;
+        }
+        public String getDbResourceName() {
+            return this.dbResourceName;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setDbResourceSpec(String dbResourceSpec) {
+            this.dbResourceSpec = dbResourceSpec;
+            return this;
+        }
+        public String getDbResourceSpec() {
+            return this.dbResourceSpec;
         }
 
         public DescribeDifyAttributeResponseBodyRoot setDifyInstanceId(String difyInstanceId) {
@@ -294,12 +425,52 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             return this.difyInstanceName;
         }
 
+        public DescribeDifyAttributeResponseBodyRoot setEdition(String edition) {
+            this.edition = edition;
+            return this;
+        }
+        public String getEdition() {
+            return this.edition;
+        }
+
         public DescribeDifyAttributeResponseBodyRoot setExpireTime(Long expireTime) {
             this.expireTime = expireTime;
             return this;
         }
         public Long getExpireTime() {
             return this.expireTime;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setKvStoreResourceId(Integer kvStoreResourceId) {
+            this.kvStoreResourceId = kvStoreResourceId;
+            return this;
+        }
+        public Integer getKvStoreResourceId() {
+            return this.kvStoreResourceId;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setKvStoreResourceName(String kvStoreResourceName) {
+            this.kvStoreResourceName = kvStoreResourceName;
+            return this;
+        }
+        public String getKvStoreResourceName() {
+            return this.kvStoreResourceName;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setKvStoreResourceSpec(String kvStoreResourceSpec) {
+            this.kvStoreResourceSpec = kvStoreResourceSpec;
+            return this;
+        }
+        public String getKvStoreResourceSpec() {
+            return this.kvStoreResourceSpec;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setMajorVersion(String majorVersion) {
+            this.majorVersion = majorVersion;
+            return this;
+        }
+        public String getMajorVersion() {
+            return this.majorVersion;
         }
 
         public DescribeDifyAttributeResponseBodyRoot setRegionId(String regionId) {
@@ -356,6 +527,30 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         }
         public String getVSwitchId() {
             return this.vSwitchId;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setVectordbResourceId(Integer vectordbResourceId) {
+            this.vectordbResourceId = vectordbResourceId;
+            return this;
+        }
+        public Integer getVectordbResourceId() {
+            return this.vectordbResourceId;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setVectordbResourceName(String vectordbResourceName) {
+            this.vectordbResourceName = vectordbResourceName;
+            return this;
+        }
+        public String getVectordbResourceName() {
+            return this.vectordbResourceName;
+        }
+
+        public DescribeDifyAttributeResponseBodyRoot setVectordbResourceSpec(String vectordbResourceSpec) {
+            this.vectordbResourceSpec = vectordbResourceSpec;
+            return this;
+        }
+        public String getVectordbResourceSpec() {
+            return this.vectordbResourceSpec;
         }
 
         public DescribeDifyAttributeResponseBodyRoot setVpcId(String vpcId) {

@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchInventoryAssetRequest extends TeaModel {
     /**
+     * <p>The ID of the inventory task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class SearchInventoryAssetRequest extends TeaModel {
     public Long jobId;
 
     /**
+     * <p>The pagination offset. Default value: 0.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -21,6 +24,8 @@ public class SearchInventoryAssetRequest extends TeaModel {
     public Integer offset;
 
     /**
+     * <p>The search keyword used for fuzzy matching of asset information such as table names.</p>
+     * 
      * <strong>example:</strong>
      * <p>order</p>
      */
@@ -28,6 +33,8 @@ public class SearchInventoryAssetRequest extends TeaModel {
     public String query;
 
     /**
+     * <p>The number of entries to return on each page. Default value: 20. Maximum value: 100.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -35,6 +42,8 @@ public class SearchInventoryAssetRequest extends TeaModel {
     public Integer size;
 
     /**
+     * <p>The field by which to sort the results. Valid values: confidence and entityId. Default value: confidence.</p>
+     * 
      * <strong>example:</strong>
      * <p>confidence</p>
      */
@@ -42,6 +51,8 @@ public class SearchInventoryAssetRequest extends TeaModel {
     public String sortBy;
 
     /**
+     * <p>The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.</p>
+     * 
      * <strong>example:</strong>
      * <p>desc</p>
      */

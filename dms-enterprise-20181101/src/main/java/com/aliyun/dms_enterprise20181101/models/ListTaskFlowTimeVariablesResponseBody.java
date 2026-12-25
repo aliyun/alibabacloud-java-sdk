@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EC12A3BE-149F-5365-AF33-12CC8C963923</p>
@@ -34,8 +34,10 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The request was successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request failed.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,6 +46,9 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The collection of time variables.</p>
+     */
     @NameInMap("TimeVariables")
     public ListTaskFlowTimeVariablesResponseBodyTimeVariables timeVariables;
 

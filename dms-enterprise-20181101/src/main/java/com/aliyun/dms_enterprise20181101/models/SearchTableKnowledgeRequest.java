@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchTableKnowledgeRequest extends TeaModel {
     /**
+     * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class SearchTableKnowledgeRequest extends TeaModel {
     public String dbId;
 
     /**
+     * <p>The name of the selected model. Only Qwen series models are supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>qwen-plus</p>
      */
@@ -21,8 +24,10 @@ public class SearchTableKnowledgeRequest extends TeaModel {
     public String model;
 
     /**
+     * <p>The user query information.</p>
+     * 
      * <strong>example:</strong>
-     * <p>查看当前的灰度情况</p>
+     * <p>Check the current canary release status</p>
      */
     @NameInMap("Query")
     public String query;

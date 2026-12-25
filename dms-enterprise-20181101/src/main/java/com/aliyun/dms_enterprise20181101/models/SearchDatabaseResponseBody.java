@@ -23,7 +23,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>E0D21075-CD3E-4D98-8264-FD8AD04A63B6</p>
@@ -48,7 +48,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries that meet the specified conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

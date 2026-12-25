@@ -14,7 +14,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>C51420E3-144A-4A94-B473-8662FCF4****</p>
@@ -23,10 +23,10 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataLakePartitionByFilterResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code returned when a request exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDataLakePartitionByFilterResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ListDataLakePartitionByFilterResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListDataLakePartitionByFilterResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The information about the token.</p>
+     * <p>The token information.</p>
      * 
      * <strong>example:</strong>
      * <p>NesLoKLEdIZrKhDT7I2gS****</p>
@@ -41,13 +41,13 @@ public class ListDataLakePartitionByFilterResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The queried partitions.</p>
+     * <p>The list of partitions.</p>
      */
     @NameInMap("PartitionList")
     public java.util.List<DLPartition> partitionList;
 
     /**
-     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D</p>
@@ -56,10 +56,10 @@ public class ListDataLakePartitionByFilterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Specifies whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request succeeded.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

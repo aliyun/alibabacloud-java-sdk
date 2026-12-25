@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchInventoryKnowledgeRequest extends TeaModel {
     /**
+     * <p>The ID of the inventory task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class SearchInventoryKnowledgeRequest extends TeaModel {
     public Long jobId;
 
     /**
+     * <p>The pagination offset. Default value: 0.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -21,13 +24,17 @@ public class SearchInventoryKnowledgeRequest extends TeaModel {
     public Integer offset;
 
     /**
+     * <p>The search keyword used for fuzzy matching of knowledge content.</p>
+     * 
      * <strong>example:</strong>
-     * <p>订单</p>
+     * <p>Order</p>
      */
     @NameInMap("Query")
     public String query;
 
     /**
+     * <p>The knowledge display type used for filtering, such as TABLE, COLUMN, SQL, SEG, LINEAGE, and TERM.</p>
+     * 
      * <strong>example:</strong>
      * <p>TABLE</p>
      */
@@ -35,6 +42,8 @@ public class SearchInventoryKnowledgeRequest extends TeaModel {
     public String showType;
 
     /**
+     * <p>The number of entries to return on each page. Default value: 20. Maximum value: 100.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -42,6 +51,8 @@ public class SearchInventoryKnowledgeRequest extends TeaModel {
     public Integer size;
 
     /**
+     * <p>The field used for sorting. Valid values: confidence and entityId. Default value: confidence.</p>
+     * 
      * <strong>example:</strong>
      * <p>confidence</p>
      */
@@ -49,6 +60,13 @@ public class SearchInventoryKnowledgeRequest extends TeaModel {
     public String sortBy;
 
     /**
+     * <p>The sort order. Valid values:</p>
+     * <ul>
+     * <li>asc: ascending order</li>
+     * <li>desc: descending order
+     * Default value: desc.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>desc</p>
      */

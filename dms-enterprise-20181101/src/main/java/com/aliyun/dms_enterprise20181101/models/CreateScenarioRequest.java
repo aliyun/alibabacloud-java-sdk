@@ -18,7 +18,7 @@ public class CreateScenarioRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Business scenario - test</p>
+     * <p>Business scenario-test</p>
      */
     @NameInMap("ScenarioName")
     public String scenarioName;

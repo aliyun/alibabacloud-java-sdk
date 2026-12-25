@@ -11,7 +11,7 @@ public class ListDataLakeDatabaseResponseBody extends TeaModel {
     public java.util.List<DLDatabase> databaseList;
 
     /**
-     * <p>The error code returned if the call failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>400</p>
@@ -20,7 +20,7 @@ public class ListDataLakeDatabaseResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,7 +29,7 @@ public class ListDataLakeDatabaseResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The maximum number of entries to be returned in a request. You can use this parameter and NextToken to implement paging.</p>
+     * <p>The maximum number of entries to return per page. You can use this parameter together with NextToken to paginate results.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListDataLakeDatabaseResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists. Set this parameter to the value of NextToken obtained from the previous query.</p>
+     * <p>The token for the next query. For the first query or when no next query is available, this parameter is not required. If a next query is available, the value is the NextToken value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>NesLoKLEdIZrKhDT7I2gSw==</p>
@@ -47,7 +47,7 @@ public class ListDataLakeDatabaseResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4E1D2B4D-3E53-4ABC-999D-1D2520B3471A</p>
@@ -56,10 +56,12 @@ public class ListDataLakeDatabaseResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The request is successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request fails.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

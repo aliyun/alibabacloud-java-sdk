@@ -5,40 +5,64 @@ import com.aliyun.tea.*;
 
 public class ColumnKnowledgeInfo extends TeaModel {
     /**
-     * <p>User-edited business knowledge content, which can be modified via the EditMetaKnowledgeAsset API.</p>
+     * <p>The business knowledge content of the field, which can be edited by calling EditMetaKnowledgeAsset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Uniquely identifies an order</p>
      */
     @NameInMap("AssetDescription")
     public String assetDescription;
 
     /**
-     * <p>The last modified time of the field.</p>
+     * <p>The time when the business knowledge was last modified, in the yyyy-MM-dd HH:mm:ss format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-10-22 10:30:00</p>
      */
     @NameInMap("AssetModifiedGmt")
     public String assetModifiedGmt;
 
     /**
      * <p>The name of the field.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>order_id</p>
      */
     @NameInMap("ColumnName")
     public String columnName;
 
     /**
-     * <p>The data type of the field.</p>
+     * <p>The data type of the field, including its length or precision.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>bigint</p>
      */
     @NameInMap("ColumnType")
     public String columnType;
 
     /**
-     * <p>Field description in the CREATE TABLE statement.</p>
+     * <p>The field description in the table creation statement.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order ID</p>
      */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The knowledge level, which is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("Level")
     public Integer level;
 
     /**
-     * <p>The field order in the CREATE TABLE statement.</p>
+     * <p>The ordinal position of the field in the table definition.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("Position")
     public Integer position;

@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTableColumnListRequest extends TeaModel {
     /**
+     * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class GetTableColumnListRequest extends TeaModel {
     public Integer dbId;
 
     /**
+     * <p>The name of the table.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

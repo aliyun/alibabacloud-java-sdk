@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateStandardGroupResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request fails.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>403</p>
@@ -14,7 +14,7 @@ public class CreateStandardGroupResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>xxx</p>
@@ -23,7 +23,7 @@ public class CreateStandardGroupResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</p>
@@ -32,16 +32,16 @@ public class CreateStandardGroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The information about the created security rule set.</p>
+     * <p>The newly created security rule set.</p>
      */
     @NameInMap("StandardGroup")
     public CreateStandardGroupResponseBodyStandardGroup standardGroup;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class CreateStandardGroupResponseBody extends TeaModel {
 
     public static class CreateStandardGroupResponseBodyStandardGroup extends TeaModel {
         /**
-         * <p>The type of the database engine. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+         * <p>The database engine type of the instance. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql</p>
@@ -109,13 +109,13 @@ public class CreateStandardGroupResponseBody extends TeaModel {
          * <p>The description of the security rule set.</p>
          * 
          * <strong>example:</strong>
-         * <p>test_rule</p>
+         * <p>Finance production environment instance rule</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The security rule set ID.</p>
+         * <p>The ID of the security rule set.</p>
          * 
          * <strong>example:</strong>
          * <p>41****</p>
@@ -126,9 +126,9 @@ public class CreateStandardGroupResponseBody extends TeaModel {
         /**
          * <p>The control mode. Valid values:</p>
          * <ul>
-         * <li><strong>NONE_CONTROL</strong>: Flexible Management</li>
-         * <li><strong>STABLE</strong>: Stable Change</li>
-         * <li><strong>COMMON</strong>: Security Collaboration</li>
+         * <li><strong>NONE_CONTROL</strong>: Free operation.</li>
+         * <li><strong>STABLE</strong>: Stable change.</li>
+         * <li><strong>COMMON</strong>: Security collaboration.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -141,13 +141,13 @@ public class CreateStandardGroupResponseBody extends TeaModel {
          * <p>The name of the security rule set.</p>
          * 
          * <strong>example:</strong>
-         * <p>test_group</p>
+         * <p>Finance-production</p>
          */
         @NameInMap("GroupName")
         public String groupName;
 
         /**
-         * <p>The ID of the user who creates the security rule set.</p>
+         * <p>The ID of the user who last modified the security rule set.</p>
          * 
          * <strong>example:</strong>
          * <p>51****</p>

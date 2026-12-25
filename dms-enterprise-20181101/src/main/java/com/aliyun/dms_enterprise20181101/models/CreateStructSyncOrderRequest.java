@@ -43,7 +43,7 @@ public class CreateStructSyncOrderRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>3***</p>
      */
     @NameInMap("Tid")
     public Long tid;
@@ -99,7 +99,7 @@ public class CreateStructSyncOrderRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>4324532</p>
+         * <p>432****</p>
          */
         @NameInMap("DbId")
         public Long dbId;
@@ -223,7 +223,7 @@ public class CreateStructSyncOrderRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>432432</p>
+         * <p>432***</p>
          */
         @NameInMap("DbId")
         public Long dbId;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWorkspaceRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>Ensures the idempotence of the request and prevents duplicate requests.</p>
      * 
      * <strong>example:</strong>
      * <p>token-xxx</p>
@@ -24,7 +24,7 @@ public class CreateWorkspaceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The VPC ID.</p>
+     * <p>The ID of the VPC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,6 +44,7 @@ public class CreateWorkspaceRequest extends TeaModel {
     public String workspaceName;
 
     /**
+     * <p>region, cn-hangzhou</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

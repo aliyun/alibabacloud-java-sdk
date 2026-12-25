@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GenerateSqlFromNLRequest extends TeaModel {
     /**
+     * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain this ID.</p>
+     * <p>The API operation uses the schema from this database to generate the SQL statement.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +16,8 @@ public class GenerateSqlFromNLRequest extends TeaModel {
     public String dbId;
 
     /**
+     * <p>The SQL dialect. If unspecified, the system defaults to <code>MySQL</code> and generates a standard SQL statement.</p>
+     * 
      * <strong>example:</strong>
      * <p>MySQL</p>
      */
@@ -21,13 +25,17 @@ public class GenerateSqlFromNLRequest extends TeaModel {
     public String dialect;
 
     /**
+     * <p>Supplementary business information to help the model better understand the question.</p>
+     * 
      * <strong>example:</strong>
-     * <p>state&gt;0代表成功</p>
+     * <p>state&gt;0 indicates success</p>
      */
     @NameInMap("Knowledge")
     public String knowledge;
 
     /**
+     * <p>The processing level. The default value is <code>base</code>.</p>
+     * 
      * <strong>example:</strong>
      * <p>base</p>
      */
@@ -35,6 +43,8 @@ public class GenerateSqlFromNLRequest extends TeaModel {
     public String level;
 
     /**
+     * <p>The Qwen series model to use.</p>
+     * 
      * <strong>example:</strong>
      * <p>qwen-plus</p>
      */
@@ -42,15 +52,27 @@ public class GenerateSqlFromNLRequest extends TeaModel {
     public String model;
 
     /**
+     * <p>The natural language question to convert into an SQL statement.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Query the number of user visits today</p>
      */
     @NameInMap("Question")
     public String question;
 
+    /**
+     * <p>The Alibaba Cloud account ID of the user who calls the operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
     /**
+     * <p>A comma-separated list of table names. If specified, the model uses only these tables to generate the SQL statement.</p>
+     * 
      * <strong>example:</strong>
      * <p>users,orders</p>
      */

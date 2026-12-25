@@ -18,7 +18,7 @@ public class CreateDatabaseExportOrderShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>document_test</p>
+     * <p>Document test</p>
      */
     @NameInMap("Comment")
     public String comment;

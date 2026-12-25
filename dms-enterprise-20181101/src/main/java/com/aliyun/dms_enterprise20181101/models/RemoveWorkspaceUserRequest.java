@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveWorkspaceUserRequest extends TeaModel {
     /**
+     * <p>The IDs of the DMS users.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class RemoveWorkspaceUserRequest extends TeaModel {
     public String dmsUserIds;
 
     /**
+     * <p>The ID of the workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -11,7 +11,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
     public GetAuthorityTemplateResponseBodyAuthorityTemplateView authorityTemplateView;
 
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -52,6 +52,9 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
 
     /**
      * <p>The ID of the tenant.</p>
+     * <blockquote>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>3***</p>
@@ -241,7 +244,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The ID of the user who created the permission template.</p>
+         * <p>The ID of the creator of the permission template.</p>
          * 
          * <strong>example:</strong>
          * <p>12***</p>
@@ -250,7 +253,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
         public Long creatorId;
 
         /**
-         * <p>The description of the permission template.</p>
+         * <p>The description of the template.</p>
          * 
          * <strong>example:</strong>
          * <p>This template is used for business testing.</p>
@@ -262,7 +265,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
          * <p>The name of the permission template.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestTemplate</p>
+         * <p>Test template.</p>
          */
         @NameInMap("Name")
         public String name;

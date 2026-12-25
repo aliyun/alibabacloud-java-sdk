@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateStandardGroupRequest extends TeaModel {
     /**
-     * <p>The type of the database engine. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+     * <p>The database engine type of the instance. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class CreateStandardGroupRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test_rule</p>
+     * <p>Finance production environment instance rule</p>
      */
     @NameInMap("Description")
     public String description;
@@ -29,13 +29,13 @@ public class CreateStandardGroupRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test_group</p>
+     * <p>Finance-production</p>
      */
     @NameInMap("GroupName")
     public String groupName;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>3000</p>

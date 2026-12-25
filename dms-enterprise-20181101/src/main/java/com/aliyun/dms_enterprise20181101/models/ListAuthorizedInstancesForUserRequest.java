@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAuthorizedInstancesForUserRequest extends TeaModel {
     /**
-     * <p>The type of databases. Valid values:</p>
+     * <p>The database type. Valid values:</p>
      * <ul>
      * <li><strong>MySQL</strong></li>
      * <li><strong>SQLServer</strong></li>
@@ -24,16 +24,16 @@ public class ListAuthorizedInstancesForUserRequest extends TeaModel {
     public String dbType;
 
     /**
-     * <p>The type of the environment in which the database instance is deployed. Valid values:</p>
+     * <p>The environment type. Valid values:</p>
      * <ul>
-     * <li><strong>product</strong>: production environment.</li>
-     * <li><strong>dev</strong>: development environment.</li>
-     * <li><strong>pre</strong>: pre-release environment.</li>
-     * <li><strong>test</strong>: test environment.</li>
-     * <li><strong>sit</strong>: system integration testing (SIT) environment.</li>
-     * <li><strong>uat</strong>: user acceptance testing (UAT) environment.</li>
-     * <li><strong>pet</strong>: stress testing environment.</li>
-     * <li><strong>stag</strong>: staging environment.</li>
+     * <li><strong>product</strong>: Production environment.</li>
+     * <li><strong>dev</strong>: Development environment.</li>
+     * <li><strong>pre</strong>: Staging environment.</li>
+     * <li><strong>test</strong>: Test environment.</li>
+     * <li><strong>sit</strong>: SIT environment.</li>
+     * <li><strong>uat</strong>: UAT environment.</li>
+     * <li><strong>pet</strong>: Stress testing environment.</li>
+     * <li><strong>stag</strong>: STAG environment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class ListAuthorizedInstancesForUserRequest extends TeaModel {
     public String pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -70,9 +70,9 @@ public class ListAuthorizedInstancesForUserRequest extends TeaModel {
     public String searchKey;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -82,9 +82,9 @@ public class ListAuthorizedInstancesForUserRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The ID of the user. You can call the <a href="https://help.aliyun.com/document_detail/465816.html">GetUser</a> operation to query the user ID.</p>
+     * <p>The user ID. You can call the <a href="https://help.aliyun.com/document_detail/465816.html">GetUser</a> operation to obtain the value of this parameter.</p>
      * <blockquote>
-     * <p>If IdentityType is set to USER, this parameter is required.</p>
+     * <p>Required when the IdentityType parameter is set to USER.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

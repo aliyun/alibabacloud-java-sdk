@@ -6,28 +6,28 @@ import com.aliyun.tea.*;
 public class DescribeDifyAttributeRequest extends TeaModel {
     /**
      * <strong>example:</strong>
-     * <p>92748163-af62-4ca4-ad85-1****</p>
+     * <p>abc1-def2-ghi3-jkl4</p>
      */
     @NameInMap("AppUuid")
     public String appUuid;
 
     /**
      * <strong>example:</strong>
-     * <p>ETnLKlblzczshOTUbOCzxxxx</p>
+     * <p>abc</p>
      */
     @NameInMap("ClientToken")
     public String clientToken;
 
     /**
      * <strong>example:</strong>
-     * <p>cn-hangzhou</p>
+     * <p>cn-beijing</p>
      */
     @NameInMap("DataRegion")
     public String dataRegion;
 
     /**
      * <strong>example:</strong>
-     * <p>339170706****</p>
+     * <p>12345678</p>
      */
     @NameInMap("WorkspaceId")
     public String workspaceId;

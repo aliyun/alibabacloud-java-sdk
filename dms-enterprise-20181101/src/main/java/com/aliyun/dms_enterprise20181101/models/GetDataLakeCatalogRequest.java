@@ -18,7 +18,7 @@ public class GetDataLakeCatalogRequest extends TeaModel {
     public String catalogName;
 
     /**
-     * <p>The region where the data lake resides.</p>
+     * <p>The region of the data lake.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class GetDataLakeCatalogRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>

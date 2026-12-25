@@ -50,7 +50,7 @@ public class OpenStructDLTableInput extends TeaModel {
     public String location;
 
     /**
-     * <p>The ID of the user who last modified the table.</p>
+     * <p>The user who last modified the table.</p>
      * 
      * <strong>example:</strong>
      * <p>1410769</p>
@@ -59,7 +59,7 @@ public class OpenStructDLTableInput extends TeaModel {
     public Long modifierId;
 
     /**
-     * <p>The table name.</p>
+     * <p>The name of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>100g_customer</p>
@@ -86,13 +86,18 @@ public class OpenStructDLTableInput extends TeaModel {
     public String ownerType;
 
     /**
-     * <p>The key-value pairs.</p>
+     * <p>The key-value pair parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *       &quot;EXTERNAL&quot;: &quot;TRUE&quot;,
+     *       &quot;delta.minReaderVersion&quot;: &quot;1&quot;}</p>
      */
     @NameInMap("Parameters")
     public java.util.Map<String, String> parameters;
 
     /**
-     * <p>The column attributes of the table.</p>
+     * <p>The list of column properties of the table.</p>
      */
     @NameInMap("PartitionKeys")
     public java.util.List<DLColumn> partitionKeys;
@@ -107,13 +112,13 @@ public class OpenStructDLTableInput extends TeaModel {
     public Integer retention;
 
     /**
-     * <p>The description of data storage, including the storage characteristics and format of the table.</p>
+     * <p>The storage descriptor, which contains the storage characteristics and format details of the table.</p>
      */
     @NameInMap("StorageDescriptor")
     public DLStorageDescriptor storageDescriptor;
 
     /**
-     * <p>The type of the metadata table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.</p>
+     * <p>The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.</p>
      * 
      * <strong>example:</strong>
      * <p>EXTERNAL_TABLE</p>
@@ -122,7 +127,7 @@ public class OpenStructDLTableInput extends TeaModel {
     public String tableType;
 
     /**
-     * <p>The expanded text of the view if the table type is view.</p>
+     * <p>The expanded text of the view if the table is a view.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -131,7 +136,7 @@ public class OpenStructDLTableInput extends TeaModel {
     public String viewExpandedText;
 
     /**
-     * <p>The original text of the view if the table type is view.</p>
+     * <p>The original text of the view if the table is a view.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

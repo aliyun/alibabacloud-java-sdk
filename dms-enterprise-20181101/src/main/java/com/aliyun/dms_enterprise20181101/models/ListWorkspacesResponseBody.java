@@ -17,7 +17,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -26,7 +26,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The total number of workspaces that meet the condition, which is the same as the TotalCount parameter.</p>
+     * <p>The total number of workspaces that meet the conditions. This parameter is the same as TotalCount.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>NextToken does not take effect.</p>
+     * <p>The NextToken parameter is not used at this time.</p>
      * 
      * <strong>example:</strong>
      * <p>token-xxx</p>
@@ -53,10 +53,10 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request succeeded.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

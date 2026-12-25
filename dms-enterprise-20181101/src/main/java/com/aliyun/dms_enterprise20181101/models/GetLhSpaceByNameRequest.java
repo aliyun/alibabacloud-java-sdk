@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLhSpaceByNameRequest extends TeaModel {
     /**
-     * <p>The name of the workspace.</p>
+     * <p>The name of the project workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetLhSpaceByNameRequest extends TeaModel {
     public String spaceName;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3000</p>

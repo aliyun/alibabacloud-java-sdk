@@ -5,23 +5,23 @@ import com.aliyun.tea.*;
 
 public class DeleteUserRequest extends TeaModel {
     /**
-     * <p>The ID of the tenant. </p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p> To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see the &quot;View information about the current tenant&quot; section of the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/manage-dms-tenants">Manage DMS tenants</a> topic.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>-1</p>
+     * <p>23****</p>
      */
     @NameInMap("Tid")
     public Long tid;
 
     /**
-     * <p>The unique ID (UID) of Alibaba Cloud account to delete.</p>
+     * <p>The UID of the Alibaba Cloud account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>12345</p>
+     * <p>16488219****</p>
      */
     @NameInMap("Uid")
     public String uid;

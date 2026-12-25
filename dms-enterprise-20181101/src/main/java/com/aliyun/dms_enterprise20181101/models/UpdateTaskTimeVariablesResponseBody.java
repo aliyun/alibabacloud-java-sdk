@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskTimeVariablesResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class UpdateTaskTimeVariablesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the call failed.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class UpdateTaskTimeVariablesResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>39557312-28D5-528F-9554-80C0700EB489</p>

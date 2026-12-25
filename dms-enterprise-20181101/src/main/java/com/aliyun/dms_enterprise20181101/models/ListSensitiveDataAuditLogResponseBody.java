@@ -269,7 +269,7 @@ public class ListSensitiveDataAuditLogResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Ticket - 1\<em>\</em>\<em>\</em></p>
+         * <p>Ticket-1****</p>
          */
         @NameInMap("TargetName")
         public String targetName;

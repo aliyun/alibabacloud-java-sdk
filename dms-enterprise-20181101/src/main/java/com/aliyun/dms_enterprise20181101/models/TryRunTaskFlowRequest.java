@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TryRunTaskFlowRequest extends TeaModel {
     /**
-     * <p>The task flow ID. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the ID of the task flow.</p>
+     * <p>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>11****</p>

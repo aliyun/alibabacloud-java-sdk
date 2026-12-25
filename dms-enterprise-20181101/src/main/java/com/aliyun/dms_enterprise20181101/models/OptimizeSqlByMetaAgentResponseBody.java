@@ -100,7 +100,7 @@ public class OptimizeSqlByMetaAgentResponseBody extends TeaModel {
          * <p>The answer.</p>
          * 
          * <strong>example:</strong>
-         * <p>SQL优化结果...</p>
+         * <p>SQL optimization result...</p>
          */
         @NameInMap("Content")
         public String content;

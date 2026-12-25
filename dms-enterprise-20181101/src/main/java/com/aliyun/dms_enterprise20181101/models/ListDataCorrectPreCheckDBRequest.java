@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataCorrectPreCheckDBRequest extends TeaModel {
     /**
-     * <p>The ID of the ticket for the data change.</p>
+     * <p>The ID of the data change ticket.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class ListDataCorrectPreCheckDBRequest extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The number of the page to return.</p>
-     * <p>Valid values: an integer that is greater than 0.</p>
-     * <p>Default value: 1.</p>
+     * <p>The current page number.
+     * Valid values: integers greater than 0
+     * Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,7 +35,7 @@ public class ListDataCorrectPreCheckDBRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the ID of the tenant.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>4321****</p>

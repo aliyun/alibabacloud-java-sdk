@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class GenerateSqlFromNLResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public GenerateSqlFromNLResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -15,6 +20,8 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -22,6 +29,8 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+     * 
      * <strong>example:</strong>
      * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
      */
@@ -29,6 +38,14 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful.</p>
+     * <ul>
+     * <li><p><strong>true</strong>: The request was successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request failed.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,13 +99,17 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
 
     public static class GenerateSqlFromNLResponseBodyDataKnowledgeReferences extends TeaModel {
         /**
+         * <p>The content of the knowledge item.</p>
+         * 
          * <strong>example:</strong>
-         * <p>{\&quot;Status\&quot;: \&quot;OK\&quot;}</p>
+         * <p>{&quot;Status&quot;: &quot;OK&quot;}</p>
          */
         @NameInMap("Content")
         public String content;
 
         /**
+         * <p>The status of the knowledge item. Valid values include <code>to_complete</code>, <code>to_review</code>, <code>to_verify</code>, and <code>verified</code>.</p>
+         * 
          * <strong>example:</strong>
          * <p>verified</p>
          */
@@ -96,6 +117,8 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         public String level;
 
         /**
+         * <p>The name of the knowledge item.</p>
+         * 
          * <strong>example:</strong>
          * <p>sample_tbl</p>
          */
@@ -134,10 +157,18 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
     }
 
     public static class GenerateSqlFromNLResponseBodyDataSimilarSql extends TeaModel {
+        /**
+         * <p>The natural language question.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>How many visits does instance xxx have?</p>
+         */
         @NameInMap("Question")
         public String question;
 
         /**
+         * <p>The confidence score for the generated SQL statement, ranging from 0 to 1. A higher score indicates greater confidence.</p>
+         * 
          * <strong>example:</strong>
          * <p>0.52</p>
          */
@@ -145,12 +176,20 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         public String score;
 
         /**
+         * <p>A similar SQL statement.</p>
+         * 
          * <strong>example:</strong>
-         * <p>SELECT * WHERE ResourceType = \&quot;ACS::ECS::Instance\&quot; AND ResourceGroupId != \&quot;rg-xxx\&quot;</p>
+         * <p>SELECT * WHERE ResourceType = &quot;ACS::ECS::Instance&quot; AND ResourceGroupId != &quot;rg-xxx&quot;</p>
          */
         @NameInMap("Sql")
         public String sql;
 
+        /**
+         * <p>The thought process used to generate the SQL statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Metric: The user asked about the xx metric. Based on the context, xxx needs to be calculated. Dimension (filter condition): The user&quot;s question mentions the xx condition. Based on the context, the core dimension is xxx. In conclusion, the xxx table and the xxx columns are required. Among the columns, xxx is selected as the projection, xxx is used as the filter condition, and xxx is used as the grouping condition.</p>
+         */
         @NameInMap("Thought")
         public String thought;
 
@@ -195,6 +234,8 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
 
     public static class GenerateSqlFromNLResponseBodyDataTables extends TeaModel {
         /**
+         * <p>The name of the table.</p>
+         * 
          * <strong>example:</strong>
          * <p>ins_1.db1.table1</p>
          */
@@ -217,28 +258,47 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
     }
 
     public static class GenerateSqlFromNLResponseBodyData extends TeaModel {
+        /**
+         * <p>A list of knowledge items referenced during SQL generation.</p>
+         */
         @NameInMap("KnowledgeReferences")
         public java.util.List<GenerateSqlFromNLResponseBodyDataKnowledgeReferences> knowledgeReferences;
 
+        /**
+         * <p>The natural language question provided as input.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Query the number of user visits today</p>
+         */
         @NameInMap("Question")
         public String question;
 
+        /**
+         * <p>A list of similar SQL statements.</p>
+         */
         @NameInMap("SimilarSql")
         public java.util.List<GenerateSqlFromNLResponseBodyDataSimilarSql> similarSql;
 
         /**
+         * <p>The generated SQL statement.</p>
+         * 
          * <strong>example:</strong>
          * <p>SELECT * FROM table WHERE condition;</p>
          */
         @NameInMap("Sql")
         public String sql;
 
+        /**
+         * <p>A list of tables used to generate the SQL statement.</p>
+         */
         @NameInMap("Tables")
         public java.util.List<GenerateSqlFromNLResponseBodyDataTables> tables;
 
         /**
+         * <p>The thought process used to generate the SQL statement.</p>
+         * 
          * <strong>example:</strong>
-         * <p>通过分析用户的问题和提供的知识，生成了相应的SQL语句。</p>
+         * <p>The SQL statement was generated based on the analysis of the user’s question and the provided knowledge.</p>
          */
         @NameInMap("Thought")
         public String thought;

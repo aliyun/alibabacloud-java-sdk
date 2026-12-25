@@ -8,7 +8,7 @@ public class GetOpLogRequest extends TeaModel {
      * <p>DatabaseName.</p>
      * 
      * <strong>example:</strong>
-     * <p>dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306[poc_dev]</p>
+     * <p>dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306【poc_dev】</p>
      */
     @NameInMap("DatabaseName")
     public String databaseName;

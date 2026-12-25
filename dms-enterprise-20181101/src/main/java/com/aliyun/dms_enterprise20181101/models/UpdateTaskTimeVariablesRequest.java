@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskTimeVariablesRequest extends TeaModel {
     /**
-     * <p>The ID of the task node. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to query the node ID.</p>
+     * <p>The node ID. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to query this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class UpdateTaskTimeVariablesRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>:To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+     * <p>You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class UpdateTaskTimeVariablesRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The time variables configured for the node. The value of this parameter must be a JSON string.</p>
+     * <p>The node variables and time variable configurations. The value is a JSON-formatted string.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

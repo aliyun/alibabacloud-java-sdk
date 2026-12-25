@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class SearchInventoryKnowledgeResponseBody extends TeaModel {
+    /**
+     * <p>The paginated knowledge results.</p>
+     */
     @NameInMap("Data")
     public SearchInventoryKnowledgeResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -15,6 +20,8 @@ public class SearchInventoryKnowledgeResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -31,6 +38,12 @@ public class SearchInventoryKnowledgeResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -83,10 +96,15 @@ public class SearchInventoryKnowledgeResponseBody extends TeaModel {
     }
 
     public static class SearchInventoryKnowledgeResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of knowledge items.</p>
+         */
         @NameInMap("Items")
         public java.util.List<KnowledgeBaseVO> items;
 
         /**
+         * <p>The total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */

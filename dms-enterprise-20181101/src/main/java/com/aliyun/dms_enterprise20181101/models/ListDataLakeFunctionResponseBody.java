@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataLakeFunctionResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code that is returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDataLakeFunctionResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message that is returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,13 +23,13 @@ public class ListDataLakeFunctionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The information about functions.</p>
+     * <p>A list of functions.</p>
      */
     @NameInMap("FunctionList")
     public java.util.List<DLFunction> functionList;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListDataLakeFunctionResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that determines the start point of the next query.</p>
+     * <p>The token to use to retrieve the next page of results. This parameter is not returned if no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>f056501ada12c1cc</p>
@@ -47,7 +47,7 @@ public class ListDataLakeFunctionResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. Use it to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</p>
@@ -58,8 +58,10 @@ public class ListDataLakeFunctionResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The request was successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request failed.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ListWorkspaceUsersRequest extends TeaModel {
     /**
+     * <p>The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -12,6 +14,8 @@ public class ListWorkspaceUsersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The next token. This parameter is currently not used.</p>
+     * 
      * <strong>example:</strong>
      * <p>f056501ada12c1cc</p>
      */
@@ -19,6 +23,8 @@ public class ListWorkspaceUsersRequest extends TeaModel {
     public String nextToken;
 
     /**
+     * <p>The page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -26,6 +32,7 @@ public class ListWorkspaceUsersRequest extends TeaModel {
     public String pageNum;
 
     /**
+     * <p>The workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

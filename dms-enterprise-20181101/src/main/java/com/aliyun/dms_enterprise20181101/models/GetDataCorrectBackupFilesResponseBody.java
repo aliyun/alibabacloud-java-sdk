@@ -26,7 +26,7 @@ public class GetDataCorrectBackupFilesResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4AFF4109-FEFB-44E8-96A3-923B1FA8C46E</p>

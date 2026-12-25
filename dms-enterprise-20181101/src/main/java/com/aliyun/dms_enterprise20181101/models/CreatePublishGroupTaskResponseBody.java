@@ -26,7 +26,7 @@ public class CreatePublishGroupTaskResponseBody extends TeaModel {
      * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D</p>
+     * <p>28A1B16E-8CC7-51C3-A298-B8FC79AEB0A0</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -44,7 +44,7 @@ public class CreatePublishGroupTaskResponseBody extends TeaModel {
      * <p>The ID of the job.</p>
      * 
      * <strong>example:</strong>
-     * <p>413452</p>
+     * <p>522***</p>
      */
     @NameInMap("TaskId")
     public Long taskId;

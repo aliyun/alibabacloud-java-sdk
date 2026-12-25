@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateOrderRequest extends TeaModel {
     /**
-     * <p>The key of an attachment that is returned after the attachment is uploaded. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to query the key of the attachment.</p>
+     * <p>The key of the attachment returned after the attachment is uploaded. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>test_AttachmentKey</p>
@@ -14,7 +14,7 @@ public class CreateOrderRequest extends TeaModel {
     public String attachmentKey;
 
     /**
-     * <p>The description of the ticket to be created.</p>
+     * <p>The description of the ticket.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,16 @@ public class CreateOrderRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The ticket creation parameter. The value is a JSON string. The value of this parameter differs based on the type of the ticket. For more information, see the <strong>PluginParam parameter</strong> section in this topic.</p>
+     * <p>The ID of the associated parent ticket.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>12***</p>
+     */
+    @NameInMap("ParentId")
+    public Long parentId;
+
+    /**
+     * <p>The parameters for creating the ticket, in JSON format. The parameter settings vary by ticket type. For more information, see <strong>Supplementary description of PluginParam</strong> below the table.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +43,7 @@ public class CreateOrderRequest extends TeaModel {
     public java.util.Map<String, ?> pluginParam;
 
     /**
-     * <p>The type of the ticket. For more information, see <a href="https://help.aliyun.com/document_detail/429109.html">PluginType parameter</a>.</p>
+     * <p>The ticket type. For valid values, see <a href="https://help.aliyun.com/document_detail/429109.html">PluginType parameter description</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,11 +52,17 @@ public class CreateOrderRequest extends TeaModel {
     @NameInMap("PluginType")
     public String pluginType;
 
+    /**
+     * <p>The UID of the Alibaba Cloud account of the user who actually calls the API operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
     /**
-     * <p>The IDs of the stakeholders that are involved in the ticket. Separate multiple IDs with commas (,).</p>
+     * <p>The list of user IDs of the stakeholders for the ticket. Separate multiple user IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>user1,user2</p>
@@ -56,7 +71,7 @@ public class CreateOrderRequest extends TeaModel {
     public String relatedUserList;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>
@@ -83,6 +98,14 @@ public class CreateOrderRequest extends TeaModel {
     }
     public String getComment() {
         return this.comment;
+    }
+
+    public CreateOrderRequest setParentId(Long parentId) {
+        this.parentId = parentId;
+        return this;
+    }
+    public Long getParentId() {
+        return this.parentId;
     }
 
     public CreateOrderRequest setPluginParam(java.util.Map<String, ?> pluginParam) {

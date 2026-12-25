@@ -155,7 +155,7 @@ public class GetSQLReviewOptimizeDetailResponseBody extends TeaModel {
          * <p>The comment that is specified when you create the SQL review rule. For more information, see <a href="https://help.aliyun.com/document_detail/194114.html">SQL review optimization</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx business rule: the query must have a where condition.</p>
+         * <p>XXX business rules: Queries must include where conditions.</p>
          */
         @NameInMap("Comments")
         public String comments;

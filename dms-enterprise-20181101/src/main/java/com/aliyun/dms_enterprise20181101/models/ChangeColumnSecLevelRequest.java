@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ChangeColumnSecLevelRequest extends TeaModel {
     /**
-     * <p>The name of the field. You can call the <a href="https://help.aliyun.com/document_detail/188103.html">ListSensitiveColumns</a> operation to obtain the name of the field.</p>
+     * <p>The column name. You can call the <a href="https://help.aliyun.com/document_detail/188103.html">ListSensitiveColumns</a> operation to obtain the value of this parameter.</p>
      * <blockquote>
-     * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141870.html">ListColumns</a> operation to obtain the name of the field.</p>
+     * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141870.html">ListColumns</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,9 +18,9 @@ public class ChangeColumnSecLevelRequest extends TeaModel {
     public String columnName;
 
     /**
-     * <p>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the ID of the database.</p>
+     * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</p>
      * <blockquote>
-     * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID of a physical database and the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the ID of a logical database.</p>
+     * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the DatabaseId value of a physical database, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the DatabaseId value of a logical database.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -33,8 +33,8 @@ public class ChangeColumnSecLevelRequest extends TeaModel {
     /**
      * <p>Specifies whether the database is a logical database. Valid values:</p>
      * <ul>
-     * <li>true: The database is a physical database.</li>
-     * <li>false: The database is a logical database.</li>
+     * <li>true: physical database</li>
+     * <li>false: logical database</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -45,11 +45,11 @@ public class ChangeColumnSecLevelRequest extends TeaModel {
     public Boolean isLogic;
 
     /**
-     * <p>The new sensitivity level of the field that you want to specify. Valid values:</p>
+     * <p>The new sensitivity level of the column. Valid values:</p>
      * <ul>
-     * <li>INNER: low sensitivity level</li>
-     * <li>SENSITIVE: medium sensitivity level</li>
-     * <li>CONFIDENTIAL: high sensitivity level</li>
+     * <li>INNER: low sensitivity</li>
+     * <li>SENSITIVE: medium sensitivity</li>
+     * <li>CONFIDENTIAL: high sensitivity</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -60,10 +60,10 @@ public class ChangeColumnSecLevelRequest extends TeaModel {
     public String newLevel;
 
     /**
-     * <p>The name of the database. You can call the <a href="https://help.aliyun.com/document_detail/188103.html">ListSensitiveColumns</a> operation to obtain the name of the database.</p>
+     * <p>The database name. You can call the <a href="https://help.aliyun.com/document_detail/188103.html">ListSensitiveColumns</a> operation to obtain the value of this parameter.</p>
      * <ul>
-     * <li>You can also call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the name of the database.</li>
-     * <li>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the name of a physical database and the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the name of a logical database.</li>
+     * <li>You can also call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</li>
+     * <li>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the SchemaName value of a physical database, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the SchemaName value of a logical database.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -74,9 +74,9 @@ public class ChangeColumnSecLevelRequest extends TeaModel {
     public String schemaName;
 
     /**
-     * <p>The name of the table. You can call the <a href="https://help.aliyun.com/document_detail/188103.html">ListSensitiveColumns</a> operation to obtain the name of the table.</p>
+     * <p>The table name. You can call the <a href="https://help.aliyun.com/document_detail/188103.html">ListSensitiveColumns</a> operation to obtain the value of this parameter.</p>
      * <blockquote>
-     * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to obtain the name of the table.</p>
+     * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -87,9 +87,9 @@ public class ChangeColumnSecLevelRequest extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+     * <p>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

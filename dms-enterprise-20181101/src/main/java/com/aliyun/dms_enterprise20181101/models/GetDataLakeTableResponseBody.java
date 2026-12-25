@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataLakeTableResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>400</p>
@@ -14,7 +14,7 @@ public class GetDataLakeTableResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>Unknown server error</p>
@@ -23,7 +23,7 @@ public class GetDataLakeTableResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4E1D2B4D-3E53-4ABC-999D-1D2520B3471A</p>
@@ -34,8 +34,10 @@ public class GetDataLakeTableResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The request was successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request failed.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +47,7 @@ public class GetDataLakeTableResponseBody extends TeaModel {
     public String success;
 
     /**
-     * <p>The information of the table.</p>
+     * <p>The table information.</p>
      */
     @NameInMap("Table")
     public DLTable table;

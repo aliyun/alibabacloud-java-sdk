@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the call failed.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,13 +23,13 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The precheck information of SQL statements.</p>
+     * <p>The list of pre-check SQL details.</p>
      */
     @NameInMap("PreCheckSQLDetailList")
     public java.util.List<ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList> preCheckSQLDetailList;
 
     /**
-     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>31853A2B-DC9D-5B39-8492-D2AC8BCF550E</p>
@@ -40,8 +40,8 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The number of SQL statements.</p>
+     * <p>The total number of SQL statements.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -114,10 +114,10 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
 
     public static class ListDataImportSQLPreCheckDetailResponseBodyPreCheckSQLDetailList extends TeaModel {
         /**
-         * <p>Indicates whether the precheck of the SQL statement was skipped. Valid values:</p>
+         * <p>Indicates whether any pre-check SQL statements were skipped. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
         public Boolean skip;
 
         /**
-         * <p>The SQL ID, which indicates the sequence number of the SQL statement. The number starts with 1.</p>
+         * <p>The SQL ID, which indicates the sequence number of the SQL statement. The value starts from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -136,7 +136,7 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
         public Long sqlId;
 
         /**
-         * <p>The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.</p>
+         * <p>The SQL type. Examples: DELETE, UPDATE, and ALTER_TABLE.</p>
          * 
          * <strong>example:</strong>
          * <p>INSERT</p>
@@ -145,13 +145,13 @@ public class ListDataImportSQLPreCheckDetailResponseBody extends TeaModel {
         public String sqlType;
 
         /**
-         * <p>The state of the ticket. Valid values:</p>
+         * <p>The ticket status. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: The ticket was being initialized.</li>
-         * <li><strong>RUNNING</strong>: The ticket was in progress.</li>
-         * <li><strong>SUCCESS</strong>: The ticket was complete.</li>
-         * <li><strong>TIMEOUT</strong>: The ticket was skipped due to timeout.</li>
-         * <li><strong>FAIL</strong>: The ticket failed.</li>
+         * <li><strong>INIT</strong>: Initialized.</li>
+         * <li><strong>RUNNING</strong>: Running.</li>
+         * <li><strong>SUCCESS</strong>: Completed.</li>
+         * <li><strong>TIMEOUT</strong>: Timed out and skipped.</li>
+         * <li><strong>FAIL</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

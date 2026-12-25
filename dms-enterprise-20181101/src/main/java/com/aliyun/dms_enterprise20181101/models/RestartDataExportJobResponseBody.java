@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RestartDataExportJobResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class RestartDataExportJobResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class RestartDataExportJobResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request. You can use the request ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</p>

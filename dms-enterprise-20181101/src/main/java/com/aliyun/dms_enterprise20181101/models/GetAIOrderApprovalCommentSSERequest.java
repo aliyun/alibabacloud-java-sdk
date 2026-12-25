@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetAIOrderApprovalCommentSSERequest extends TeaModel {
     /**
+     * <p>The ticket ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>420****</p>
      */
@@ -12,6 +14,8 @@ public class GetAIOrderApprovalCommentSSERequest extends TeaModel {
     public Long orderId;
 
     /**
+     * <p>The session ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>48363552-225c-4c93-aeab-ea9b9d064b96</p>
      */

@@ -23,7 +23,7 @@ public class SubmitStructSyncOrderApprovalResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4E1D2B4D-3E53-4ABC-999D-1D2520B3471D</p>
@@ -32,7 +32,7 @@ public class SubmitStructSyncOrderApprovalResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class SubmitStructSyncOrderApprovalResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the approval process.</p>
+     * <p>The approval workflow ID.</p>
      * 
      * <strong>example:</strong>
      * <p>432523</p>

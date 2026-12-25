@@ -5,40 +5,61 @@ import com.aliyun.tea.*;
 
 public class TableKnowledgeInfo extends TeaModel {
     /**
-     * <p>Table usage instructions, which are not editable in OpenAPI.</p>
+     * <p>The usage instructions for the table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Use order_id to locate orders when querying orders</p>
      */
     @NameInMap("AssetDescription")
     public String assetDescription;
 
     /**
-     * <p>Last modified time.</p>
+     * <p>The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-10-22 10:30:00</p>
      */
     @NameInMap("AssetModifiedGmt")
     public String assetModifiedGmt;
 
     /**
-     * <p>The columns of the table.</p>
+     * <p>The column list information.</p>
      */
     @NameInMap("ColumnList")
     public java.util.List<ColumnKnowledgeInfo> columnList;
 
     /**
-     * <p>Table description in the CREAT TABLE statement.</p>
+     * <p>The table description in the table creation statement.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order table</p>
      */
     @NameInMap("Description")
     public String description;
 
+    /**
+     * <p>The knowledge level. It is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("Level")
     public Integer level;
 
     /**
-     * <p>Table business description, which can be edited via EditMetaKnowledgeAsset.</p>
+     * <p>The business description of the table, which can be edited by calling EditMetaKnowledgeAsset.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Stores order business data</p>
      */
     @NameInMap("Summary")
     public String summary;
 
     /**
      * <p>The table name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>orders</p>
      */
     @NameInMap("TableName")
     public String tableName;

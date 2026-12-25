@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListInstancesResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListInstancesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -35,10 +35,10 @@ public class ListInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class ListInstancesResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of database instances that are returned.</p>
+     * <p>The total number of instances that meet the specified conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -255,6 +255,13 @@ public class ListInstancesResponseBody extends TeaModel {
 
         @NameInMap("UseDsql")
         public Integer useDsql;
+
+        /**
+         * <strong>if can be null:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("UseSsl")
+        public Integer useSsl;
 
         @NameInMap("VpcId")
         public String vpcId;
@@ -470,6 +477,14 @@ public class ListInstancesResponseBody extends TeaModel {
         }
         public Integer getUseDsql() {
             return this.useDsql;
+        }
+
+        public ListInstancesResponseBodyInstanceListInstance setUseSsl(Integer useSsl) {
+            this.useSsl = useSsl;
+            return this;
+        }
+        public Integer getUseSsl() {
+            return this.useSsl;
         }
 
         public ListInstancesResponseBodyInstanceListInstance setVpcId(String vpcId) {

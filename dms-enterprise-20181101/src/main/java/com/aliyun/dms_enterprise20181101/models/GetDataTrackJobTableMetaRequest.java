@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataTrackJobTableMetaRequest extends TeaModel {
     /**
-     * <p>The ID of the ticket. You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to query the ID of the ticket.</p>
+     * <p>The ID of the ticket. You can call the <a href="https://help.aliyun.com/document_detail/465867.html">ListOrders</a> operation to obtain the value of this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDataTrackJobTableMetaRequest extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the ID of the tenant.</p>
+     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/465817.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

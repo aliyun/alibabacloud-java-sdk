@@ -41,7 +41,7 @@ public class ListTaskFlowsByPageShrinkRequest extends TeaModel {
      * <p>The keyword that is used to search for task flow names.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test node</p>
+     * <p>test node</p>
      */
     @NameInMap("SearchKey")
     public String searchKey;

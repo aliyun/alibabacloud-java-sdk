@@ -139,6 +139,9 @@ public class GetTableDesignProjectFlowResponseBody extends TeaModel {
 
         /**
          * <p>The title of the node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Design phase</p>
          */
         @NameInMap("NodeTitle")
         public String nodeTitle;
@@ -250,7 +253,7 @@ public class GetTableDesignProjectFlowResponseBody extends TeaModel {
          * <p>The description of the security rule set that is applied to the schema design ticket.</p>
          * 
          * <strong>example:</strong>
-         * <p>mysq_test</p>
+         * <p>MySQL default rule set</p>
          */
         @NameInMap("RuleComment")
         public String ruleComment;

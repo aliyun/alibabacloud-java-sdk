@@ -15,7 +15,7 @@ public class ListDataLakeTablebaseInfoRequest extends TeaModel {
     public String catalogName;
 
     /**
-     * <p>The region where the data lake resides.</p>
+     * <p>The region of the data lake.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ListDataLakeTablebaseInfoRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The name of the database to which the table belongs.</p>
+     * <p>The name of the database where the table resides.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class ListDataLakeTablebaseInfoRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The page number.</p>
+     * <p>The page number of the list for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,7 +44,7 @@ public class ListDataLakeTablebaseInfoRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of rows per page for paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -53,7 +53,7 @@ public class ListDataLakeTablebaseInfoRequest extends TeaModel {
     public Integer rows;
 
     /**
-     * <p>The keyword that is used to search for tables.</p>
+     * <p>The keyword used to search for table names.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -62,7 +62,7 @@ public class ListDataLakeTablebaseInfoRequest extends TeaModel {
     public String searchKey;
 
     /**
-     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

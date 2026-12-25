@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GrantTemplateAuthorityRequest extends TeaModel {
     /**
-     * <p>The reason why you want to grant permissions on resources to the users by using the permission template.</p>
+     * <p>The reason for granting the permission template to the users.</p>
      * 
      * <strong>example:</strong>
      * <p>Business test.</p>
@@ -14,7 +14,7 @@ public class GrantTemplateAuthorityRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The time when the permission expires. Specify the time in the yyyy-MM-DD HH:mm:ss format.</p>
+     * <p>The expiration time of the permissions. Specify the time in the yyyy-MM-DD HH:mm:ss format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class GrantTemplateAuthorityRequest extends TeaModel {
     public Long templateId;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>
@@ -43,7 +43,7 @@ public class GrantTemplateAuthorityRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The IDs of users to which you want to grant permissions on resources by using the permission template.</p>
+     * <p>The IDs of the users to whom you want to grant the template permissions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

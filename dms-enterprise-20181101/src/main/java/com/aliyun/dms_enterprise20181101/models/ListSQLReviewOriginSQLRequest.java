@@ -5,26 +5,26 @@ import com.aliyun.tea.*;
 
 public class ListSQLReviewOriginSQLRequest extends TeaModel {
     /**
-     * <p>The parameters that are used to filter SQL statements involved in the ticket.</p>
+     * <p>The ticket parameters (filter conditions).</p>
      */
     @NameInMap("OrderActionDetail")
     public ListSQLReviewOriginSQLRequestOrderActionDetail orderActionDetail;
 
     /**
-     * <p>The ID of the SQL review ticket. You can call the <a href="https://help.aliyun.com/document_detail/257777.html">CreateSQLReviewOrder</a> operation to query the ticket ID.</p>
+     * <p>The ID of the SQL review ticket. You can call the <a href="https://help.aliyun.com/document_detail/257777.html">CreateSQLReviewOrder</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>123321</p>
+     * <p>903****</p>
      */
     @NameInMap("OrderId")
     public Long orderId;
 
     /**
-     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>233***</p>
      */
     @NameInMap("Tid")
     public Long tid;
@@ -60,7 +60,7 @@ public class ListSQLReviewOriginSQLRequest extends TeaModel {
 
     public static class ListSQLReviewOriginSQLRequestOrderActionDetailPage extends TeaModel {
         /**
-         * <p>The page number.</p>
+         * <p>The number of the page to return.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -69,7 +69,7 @@ public class ListSQLReviewOriginSQLRequest extends TeaModel {
         public Integer pageNumber;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries to return on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -102,14 +102,14 @@ public class ListSQLReviewOriginSQLRequest extends TeaModel {
 
     public static class ListSQLReviewOriginSQLRequestOrderActionDetail extends TeaModel {
         /**
-         * <p>The review status of the SQL statement. Valid values:</p>
+         * <p>The check result. Valid values:</p>
          * <ul>
-         * <li><strong>new</strong>: The SQL statement was waiting to be reviewed.</li>
-         * <li><strong>unknown</strong>: The SQL statement cannot be parsed.</li>
-         * <li><strong>check_not_pass</strong>: The SQL statement failed to pass the review.</li>
-         * <li><strong>check_pass</strong>: The SQL statement passed the review.</li>
-         * <li><strong>force_pass</strong>: The SQL statement passed the manual review.</li>
-         * <li><strong>force_not_pass</strong>: The SQL statement failed to pass the manual review.</li>
+         * <li><strong>new</strong>: waiting for analysis</li>
+         * <li><strong>unknown</strong>: parsing exception</li>
+         * <li><strong>check_not_pass</strong>: check failed</li>
+         * <li><strong>check_pass</strong>: check passed</li>
+         * <li><strong>force_pass</strong>: manually approved</li>
+         * <li><strong>force_not_pass</strong>: manually rejected</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,29 +119,29 @@ public class ListSQLReviewOriginSQLRequest extends TeaModel {
         public String checkStatusResult;
 
         /**
-         * <p>The ID of the file that contains the SQL statements to be reviewed.</p>
+         * <p>The ID of the reviewed file.</p>
          * 
          * <strong>example:</strong>
-         * <p>123345</p>
+         * <p>85****</p>
          */
         @NameInMap("FileId")
         public Long fileId;
 
         /**
-         * <p>The pagination information.</p>
+         * <p>The pagination parameters.</p>
          */
         @NameInMap("Page")
         public ListSQLReviewOriginSQLRequestOrderActionDetailPage page;
 
         /**
-         * <p>The optimization suggestion for the SQL statement. Valid values:</p>
+         * <p>The SQL review optimization suggestions. Valid values:</p>
          * <ul>
-         * <li><strong>MUST_IMPROVE</strong>: The SQL statement must be optimized.</li>
-         * <li><strong>POTENTIAL_ISSUE</strong>: The SQL statement contains potential issues.</li>
-         * <li><strong>SUGGEST_IMPROVE</strong>: We recommend that you optimize the SQL statement.</li>
-         * <li><strong>USE_DMS_TOOLKIT</strong>: We recommend that you change schemas without locking tables.</li>
-         * <li><strong>USE_DMS_DML_UNLOCK</strong>: We recommend that you change data without locking tables.</li>
-         * <li><strong>TABLE_INDEX_SUGGEST</strong>: We recommend that you optimize indexes for the SQL statement.</li>
+         * <li><strong>MUST_IMPROVE</strong>: must be improved</li>
+         * <li><strong>POTENTIAL_ISSUE</strong>: potential issue</li>
+         * <li><strong>SUGGEST_IMPROVE</strong>: suggested improvement</li>
+         * <li><strong>USE_DMS_TOOLKIT</strong>: use lock-free structure change</li>
+         * <li><strong>USE_DMS_DML_UNLOCK</strong>: use lock-free data change</li>
+         * <li><strong>TABLE_INDEX_SUGGEST</strong>: index recommendation</li>
          * </ul>
          * 
          * <strong>example:</strong>

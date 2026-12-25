@@ -332,7 +332,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
          * <p>The business background information of the database export ticket.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>Test</p>
          */
         @NameInMap("Comment")
         public String comment;
@@ -402,7 +402,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
          * <p>The status description of the workflow.</p>
          * 
          * <strong>example:</strong>
-         * <p>ticket approval</p>
+         * <p>Ticket approval in progress.</p>
          */
         @NameInMap("WorkflowStatusDesc")
         public String workflowStatusDesc;

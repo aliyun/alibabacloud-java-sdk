@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskOutputRequest extends TeaModel {
     /**
-     * <p>The ID of the node. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to query the node ID.</p>
+     * <p>The node ID. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,18 +15,18 @@ public class UpdateTaskOutputRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The output variables for the task.</p>
+     * <p>The node output variable.</p>
      * 
      * <strong>example:</strong>
-     * <p>{“outputs”:[{&quot;row&quot;:0, &quot;column&quot;:-1,&quot;combiner&quot;:&quot;,&quot;}&quot;extractMethod&quot;:&quot;{\&quot;row\&quot;:0,\&quot;column\&quot;:-1,\&quot;combiner\&quot;:\&quot;,\&quot;}&quot;,   &quot;variableName&quot;:&quot;var&quot;, &quot;description&quot;:&quot;For demo&quot; }]}</p>
+     * <p>{&quot;outputs&quot;:[{&quot;row&quot;:0, &quot;column&quot;:-1,&quot;combiner&quot;:&quot;,&quot;}&quot;extractMethod&quot;:&quot;{&quot;row&quot;:0,&quot;column&quot;:-1,&quot;combiner&quot;:&quot;,&quot;}&quot;,   &quot;variableName&quot;:&quot;var&quot;, // variable  &quot;description&quot;:&quot;For demo&quot; // variable description}]}</p>
      */
     @NameInMap("NodeOutput")
     public String nodeOutput;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p> To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+     * <p>You can move the pointer over the profile picture in the upper-right corner of the console and view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

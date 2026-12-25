@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataImportOrderRequest extends TeaModel {
     /**
-     * <p>The key of the attachment that provides more instructions for the ticket. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the attachment key from the value of the AttachmentKey parameter.</p>
+     * <p>The attachment key of the ticket, which is used to supplement the ticket information. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>order_attachment.txt</p>
@@ -14,7 +14,7 @@ public class CreateDataImportOrderRequest extends TeaModel {
     public String attachmentKey;
 
     /**
-     * <p>The purpose or objective of the data import. This parameter is used to help reduce unnecessary communication.</p>
+     * <p>The business background of the data import, which helps reduce communication costs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,23 +24,29 @@ public class CreateDataImportOrderRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The parameters of the ticket.</p>
+     * <p>The ticket parameters.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Param")
     public CreateDataImportOrderRequestParam param;
 
+    /**
+     * <p>The UID of the Alibaba Cloud account that actually calls the API operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
     /**
-     * <p>The stakeholders of the data import. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.</p>
+     * <p>The list of relevant users.</p>
      */
     @NameInMap("RelatedUserList")
     public java.util.List<Long> relatedUserList;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>
@@ -103,10 +109,10 @@ public class CreateDataImportOrderRequest extends TeaModel {
 
     public static class CreateDataImportOrderRequestParamDbItemList extends TeaModel {
         /**
-         * <p>The ID of the database. The database can be a physical database or a logical database.</p>
+         * <p>The ID of the database. Databases are classified into physical databases and logical databases:</p>
          * <ul>
-         * <li>To obtain the ID of a physical database, call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</li>
-         * <li>To obtain the ID of a logical database, call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</li>
+         * <li>Physical database ID: You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</li>
+         * <li>Logical database ID: You can call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -123,7 +129,7 @@ public class CreateDataImportOrderRequest extends TeaModel {
          * <li><strong>false</strong>: The database is a physical database.</li>
          * </ul>
          * <blockquote>
-         * <p> If you set this parameter to <strong>true</strong>, the database that you specify must be a logical database.</p>
+         * <p>If you set this parameter to <strong>true</strong>, the destination database must be a logical database.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -158,11 +164,11 @@ public class CreateDataImportOrderRequest extends TeaModel {
 
     public static class CreateDataImportOrderRequestParam extends TeaModel {
         /**
-         * <p>The key of the attachment that contains the SQL statements used to import data. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to the attachment key from the value of the AttachmentKey parameter.</p>
+         * <p>The attachment key of the imported data. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>order_text</p>
+         * <p>upload_big_file_test_orders</p>
          */
         @NameInMap("AttachmentName")
         public String attachmentName;
@@ -177,13 +183,13 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String classify;
 
         /**
-         * <p>The type of the CSV file. Valid values:</p>
+         * <p>Specifies whether the first row of the CSV file contains column names. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The first row in the CSV file contains field names.</li>
-         * <li><strong>false</strong>: The first row in the CSV file contains data.</li>
+         * <li><strong>true</strong>: The first row of the CSV file contains column names.</li>
+         * <li><strong>false</strong>: The first row of the CSV file contains data.</li>
          * </ul>
          * <blockquote>
-         * <p> This parameter is required if you set the <strong>FileType</strong> parameter to <strong>CSV</strong>.</p>
+         * <p>If <strong>FileType</strong> is set to <strong>CSV</strong>, this parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -193,22 +199,33 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public Boolean csvFirstRowIsColumnDef;
 
         /**
-         * <p>The database to which you want to import data. You can specify only one database.</p>
+         * <p>The list of databases to which data is to be imported. Currently, you can import data to only one database at a time.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("DbItemList")
         public java.util.List<CreateDataImportOrderRequestParamDbItemList> dbItemList;
 
+        /**
+         * <p>The execution method of the ticket. Valid values:</p>
+         * <ul>
+         * <li><strong>COMMITOR</strong>: The submitter executes the ticket after the ticket is approved.</li>
+         * <li><strong>AUTO</strong>: The ticket is automatically executed after it is approved.</li>
+         * <li><strong>LAST_AUDITOR</strong>: The last approver executes the ticket after the ticket is approved.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>COMMITOR</p>
+         */
         @NameInMap("ExecMode")
         public String execMode;
 
         /**
-         * <p>The encoding algorithm to be used by the destination database. Valid values:</p>
+         * <p>The encoding format of the file. Valid values:</p>
          * <ul>
-         * <li><strong>AUTO</strong>: automatic identification</li>
-         * <li><strong>UTF-8</strong>: UTF-8 encoding</li>
-         * <li><strong>GBK</strong>: GBK encoding</li>
-         * <li><strong>ISO-8859-1</strong>: ISO-8859-1 encoding</li>
+         * <li><strong>AUTO</strong>: Automatic recognition.</li>
+         * <li><strong>UTF-8</strong>: UTF-8 encoding.</li>
+         * <li><strong>GBK</strong>: GBK encoding.</li>
+         * <li><strong>ISO-8859-1</strong>: ISO-8859-1 encoding.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -218,10 +235,12 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String fileEncoding;
 
         /**
-         * <p>The format of the file for the data import. Valid values:</p>
+         * <p>The type of the file. Valid values:</p>
          * <ul>
-         * <li><strong>SQL</strong>: an SQL file</li>
-         * <li><strong>CSV</strong>: a CSV file</li>
+         * <li><strong>SQL</strong>: SQL file.</li>
+         * <li><strong>CSV</strong>: CSV file.</li>
+         * <li><strong>EXCEL</strong>: Excel file.</li>
+         * <li><strong>JSON</strong>: JSON file. Only specific databases, such as MongoDB, support JSON files.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -232,10 +251,10 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String fileType;
 
         /**
-         * <p>Specifies whether to skip an error that occurs. Valid values:</p>
+         * <p>Specifies whether to ignore errors. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: skips the error and continues to execute SQL statements.</li>
-         * <li><strong>false</strong>: stops executing SQL statements.</li>
+         * <li><strong>true</strong>: Ignores errors. If an error occurs, the failed SQL script is skipped and the execution continues.</li>
+         * <li><strong>false</strong>: Does not ignore errors. If an error occurs, the subsequent SQL scripts are interrupted and no longer executed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -247,8 +266,8 @@ public class CreateDataImportOrderRequest extends TeaModel {
         /**
          * <p>The import mode. Valid values:</p>
          * <ul>
-         * <li><strong>FAST_MODE</strong>: In the Execute step, the uploaded file is read and SQL statements are executed to import data to the specified destination database. Compared with the security mode, this mode can be used to import data in a less secure but more efficient manner.</li>
-         * <li><strong>SAFE_MODE</strong>: In the Precheck step, the uploaded file is parsed, and SQL statements or CSV file data is cached. In the Execute step, the cached SQL statements are read and executed to import data, or the cached CSV file data is read and imported to the specified destination database. This mode can be used to import data in a more secure but less efficient manner.</li>
+         * <li><strong>FAST_MODE</strong>: Fast mode. The file is read during the execution phase, and the SQL statements are directly executed in the specified destination database. This mode has lower security than the safe mode but higher execution efficiency.</li>
+         * <li><strong>SAFE_MODE</strong>: Safe mode. The file is parsed during the precheck phase, and the SQL or CSV data is cached in the database. During the execution phase, the data is read from the cache and executed in the specified destination database. This mode has higher security but lower execution efficiency than the fast mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,14 +277,14 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String importMode;
 
         /**
-         * <p>The mode in which the data in the CSV format is to be written to the destination table. Valid values:</p>
+         * <p>The insert type. Valid values:</p>
          * <ul>
-         * <li><strong>INSERT</strong>: The database checks the primary key when data is written. If a duplicate primary key value exists, an error message is returned.</li>
-         * <li><strong>INSERT_IGNORE</strong>: If the imported data contains data records that are the same as those in the destination table, the new data records are ignored.</li>
-         * <li><strong>REPLACE_INTO</strong>: If the imported data contains a row that has the same value for the primary key or unique index as one row in the destination table, the database deletes the existing row and inserts the new row into the destination table.</li>
+         * <li><strong>INSERT</strong>: The database checks the primary key when data is inserted. If a duplicate primary key exists, an error is reported.</li>
+         * <li><strong>INSERT_IGNORE</strong>: If an identical record already exists in the table, the new data is ignored.</li>
+         * <li><strong>REPLACE_INTO</strong>: If a row of data already exists in the table based on the primary key or unique index, the existing row is deleted before the new data is inserted.</li>
          * </ul>
          * <blockquote>
-         * <p> This parameter is required if you set the <strong>FileType</strong> parameter to <strong>CSV</strong>.</p>
+         * <p>If <strong>FileType</strong> is set to <strong>CSV</strong>, this parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -275,9 +294,9 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String insertType;
 
         /**
-         * <p>The key of the attachment that contains the SQL statements used to roll back the data import. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the attachment key from the value of the AttachmentKey parameter.</p>
+         * <p>The attachment key of the rollback SQL statement. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the value of this parameter.</p>
          * <blockquote>
-         * <p> This parameter is required if you set the <strong>RollbackSqlType</strong> parameter to <strong>ATTACHMENT</strong>.</p>
+         * <p>If <strong>RollbackSqlType</strong> is set to <strong>ATTACHMENT</strong>, this parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -287,9 +306,9 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String rollbackAttachmentName;
 
         /**
-         * <p>The SQL statements used to roll back the data import.</p>
+         * <p>The rollback SQL statement.</p>
          * <blockquote>
-         * <p> This parameter is required if you set the <strong>RollbackSqlType</strong> parameter to <strong>TEXT</strong>.</p>
+         * <p>If <strong>RollbackSqlType</strong> is set to <strong>TEXT</strong>, this parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -299,10 +318,10 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String rollbackSQL;
 
         /**
-         * <p>The format of the SQL statements used to roll back the data import. Valid values:</p>
+         * <p>The submission method of the rollback SQL statement. Valid values:</p>
          * <ul>
-         * <li><strong>TEXT</strong>: text</li>
-         * <li><strong>ATTACHMENT</strong>: attachment</li>
+         * <li><strong>TEXT</strong>: Text.</li>
+         * <li><strong>ATTACHMENT</strong>: Attachment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,9 +331,9 @@ public class CreateDataImportOrderRequest extends TeaModel {
         public String rollbackSqlType;
 
         /**
-         * <p>The destination table to which you want to import the data in the CSV format.</p>
+         * <p>The name of the destination table to which data in the CSV file is imported.</p>
          * <blockquote>
-         * <p> This parameter is required if you set the <strong>FileType</strong> parameter to <strong>CSV</strong>.</p>
+         * <p>If <strong>FileType</strong> is set to <strong>CSV</strong>, this parameter is required.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

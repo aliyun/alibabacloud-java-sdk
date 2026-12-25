@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class SearchTableKnowledgeResponseBody extends TeaModel {
+    /**
+     * <p>The returned data information.</p>
+     */
     @NameInMap("Data")
     public SearchTableKnowledgeResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -15,6 +20,8 @@ public class SearchTableKnowledgeResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -31,6 +38,12 @@ public class SearchTableKnowledgeResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -84,13 +97,17 @@ public class SearchTableKnowledgeResponseBody extends TeaModel {
 
     public static class SearchTableKnowledgeResponseBodyData extends TeaModel {
         /**
+         * <p>The answer content.</p>
+         * 
          * <strong>example:</strong>
-         * <p>SQL修复结果...</p>
+         * <p>SQL repair result..</p>
          */
         @NameInMap("Content")
         public String content;
 
         /**
+         * <p>The session ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>f63a6eed-0e3c-4564-8533-b1295db8d6ff</p>
          */

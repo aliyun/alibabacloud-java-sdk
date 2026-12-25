@@ -3,18 +3,9 @@ package com.aliyun.dms_enterprise20181101.models;
 
 import com.aliyun.tea.*;
 
-public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
+public class TagMetaAssetResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>true</p>
-     */
-    @NameInMap("Data")
-    public String data;
-
-    /**
-     * <p>The error code.</p>
+     * <p>The error code returned when a request exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +14,7 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -32,19 +23,19 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>283C461F-11D8-48AA-B695-DF092DA32AF3</p>
+     * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,20 +44,12 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
     @NameInMap("Success")
     public Boolean success;
 
-    public static ChatWithDesensitizeSSEResponseBody build(java.util.Map<String, ?> map) throws Exception {
-        ChatWithDesensitizeSSEResponseBody self = new ChatWithDesensitizeSSEResponseBody();
+    public static TagMetaAssetResponseBody build(java.util.Map<String, ?> map) throws Exception {
+        TagMetaAssetResponseBody self = new TagMetaAssetResponseBody();
         return TeaModel.build(map, self);
     }
 
-    public ChatWithDesensitizeSSEResponseBody setData(String data) {
-        this.data = data;
-        return this;
-    }
-    public String getData() {
-        return this.data;
-    }
-
-    public ChatWithDesensitizeSSEResponseBody setErrorCode(String errorCode) {
+    public TagMetaAssetResponseBody setErrorCode(String errorCode) {
         this.errorCode = errorCode;
         return this;
     }
@@ -74,7 +57,7 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         return this.errorCode;
     }
 
-    public ChatWithDesensitizeSSEResponseBody setErrorMessage(String errorMessage) {
+    public TagMetaAssetResponseBody setErrorMessage(String errorMessage) {
         this.errorMessage = errorMessage;
         return this;
     }
@@ -82,7 +65,7 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         return this.errorMessage;
     }
 
-    public ChatWithDesensitizeSSEResponseBody setRequestId(String requestId) {
+    public TagMetaAssetResponseBody setRequestId(String requestId) {
         this.requestId = requestId;
         return this;
     }
@@ -90,7 +73,7 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         return this.requestId;
     }
 
-    public ChatWithDesensitizeSSEResponseBody setSuccess(Boolean success) {
+    public TagMetaAssetResponseBody setSuccess(Boolean success) {
         this.success = success;
         return this;
     }

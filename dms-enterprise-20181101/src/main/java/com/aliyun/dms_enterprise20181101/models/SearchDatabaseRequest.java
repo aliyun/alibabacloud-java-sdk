@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchDatabaseRequest extends TeaModel {
     /**
-     * <p>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+     * <p>The type of the database. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>MYSQL</p>
@@ -14,7 +14,7 @@ public class SearchDatabaseRequest extends TeaModel {
     public String dbType;
 
     /**
-     * <p>The environment type of the database. For more information, see <a href="https://help.aliyun.com/document_detail/163309.html">Change the environment type of an instance</a>.</p>
+     * <p>The environment type of the database. For more information, see <a href="https://help.aliyun.com/document_detail/163309.html">Instance environments</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -23,7 +23,7 @@ public class SearchDatabaseRequest extends TeaModel {
     public String envType;
 
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class SearchDatabaseRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -40,11 +40,17 @@ public class SearchDatabaseRequest extends TeaModel {
     @NameInMap("PageSize")
     public Integer pageSize;
 
+    /**
+     * <p>The Alibaba Cloud account UID of the user who actually calls the API operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
     /**
-     * <p>The keyword that is used to search for databases.</p>
+     * <p>The keyword used to search for database names.</p>
      * 
      * <strong>example:</strong>
      * <p>testdb</p>
@@ -53,12 +59,12 @@ public class SearchDatabaseRequest extends TeaModel {
     public String searchKey;
 
     /**
-     * <p>The query range based on permissions. Valid values:</p>
+     * <p>The permission scope. Valid values:</p>
      * <ul>
-     * <li><strong>HAS_PERMSSION</strong>: searches for databases on which the current user has permissions.</li>
-     * <li><strong>OWNER</strong>: searches for databases owned by the current user.</li>
-     * <li><strong>MY_FOCUS</strong>: searches for databases that the current user follows.</li>
-     * <li><strong>UNKNOWN</strong>: searches for all databases.</li>
+     * <li><strong>HAS_PERMSSION</strong>: Databases on which you have permissions.</li>
+     * <li><strong>OWNER</strong>: Databases that you own.</li>
+     * <li><strong>MY_FOCUS</strong>: Databases that you follow.</li>
+     * <li><strong>UNKNOWN</strong>: No limit.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,11 +74,11 @@ public class SearchDatabaseRequest extends TeaModel {
     public String searchRange;
 
     /**
-     * <p>The category of the database. Valid values:</p>
+     * <p>The search target. Valid values:</p>
      * <ul>
-     * <li><strong>DB</strong>: single database or logical database.</li>
-     * <li><strong>SINGLE_DB</strong>: single database.</li>
-     * <li><strong>LOGIC_DB</strong>: logical database.</li>
+     * <li><strong>DB</strong>: No limit. Physical and logical databases are not distinguished.</li>
+     * <li><strong>SINGLE_DB</strong>: Physical databases.</li>
+     * <li><strong>LOGIC_DB</strong>: Logical databases.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,7 +88,7 @@ public class SearchDatabaseRequest extends TeaModel {
     public String searchTarget;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

@@ -4,24 +4,66 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class TableInstructionsVO extends TeaModel {
+    /**
+     * <p>The creation time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-10-22 10:00:00</p>
+     */
     @NameInMap("AssetCreatedGmt")
     public String assetCreatedGmt;
 
+    /**
+     * <p>The usage instructions for the table, derived from the instructions content in the table knowledge parsing result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Use order_id to locate orders when querying orders</p>
+     */
     @NameInMap("AssetDescription")
     public String assetDescription;
 
+    /**
+     * <p>The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-10-22 10:30:00</p>
+     */
     @NameInMap("AssetModifiedGmt")
     public String assetModifiedGmt;
 
+    /**
+     * <p>The database ID in DMS.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>101</p>
+     */
     @NameInMap("DbId")
     public Integer dbId;
 
+    /**
+     * <p>The database type, such as mysql for MySQL.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>mysql</p>
+     */
     @NameInMap("DbType")
     public String dbType;
 
+    /**
+     * <p>The summary of the business knowledge for the table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order business data</p>
+     */
     @NameInMap("Summary")
     public String summary;
 
+    /**
+     * <p>The table name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>orders</p>
+     */
     @NameInMap("TableName")
     public String tableName;
 

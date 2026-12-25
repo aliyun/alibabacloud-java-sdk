@@ -25,7 +25,7 @@ public class CreateDataLakePartitionRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class CreateDataLakePartitionRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>Specifies whether to ignore the exception if the name of the created partition is the same as the name of an existing partition.</p>
+     * <p>Specifies whether to ignore the exception when the name of the new partition is the same as an existing partition name.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,10 +44,12 @@ public class CreateDataLakePartitionRequest extends TeaModel {
     public Boolean ifNotExists;
 
     /**
-     * <p>Specifies whether to return information about the created partition. If the value is true, the Partition parameter is returned. Valid values:</p>
+     * <p>Specifies whether to return the information about the new partition. If this parameter is set to true, the Partition parameter is returned in the response. Valid values:</p>
      * <ul>
-     * <li>true: returns information about the created partition.</li>
-     * <li>false: does not return information about the created partition.</li>
+     * <li><p>true: returns the information about the new partition.</p>
+     * </li>
+     * <li><p>false: does not return the information about the new partition.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,14 +59,14 @@ public class CreateDataLakePartitionRequest extends TeaModel {
     public Boolean needResult;
 
     /**
-     * <p>The information about the created partition.</p>
+     * <p>The information about the new partition.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("PartitionInput")
     public DLPartitionInput partitionInput;
 
     /**
-     * <p>The name of the table</p>
+     * <p>The name of the table.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -74,9 +76,9 @@ public class CreateDataLakePartitionRequest extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

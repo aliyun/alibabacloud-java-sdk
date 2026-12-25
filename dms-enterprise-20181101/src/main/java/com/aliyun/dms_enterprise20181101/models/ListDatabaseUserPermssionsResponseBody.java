@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>68075D06-7406-4887-83A7-F558A4D28C13</p>
@@ -41,7 +41,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries that meet the conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

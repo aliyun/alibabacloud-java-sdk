@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -45,7 +45,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The metadata of tables.</p>
+     * <p>The list of table metadata.</p>
      */
     @NameInMap("TableMetaList")
     public java.util.List<GetDataTrackJobTableMetaResponseBodyTableMetaList> tableMetaList;
@@ -194,7 +194,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
 
     public static class GetDataTrackJobTableMetaResponseBodyTableMetaList extends TeaModel {
         /**
-         * <p>The information about columns.</p>
+         * <p>The list of columns.</p>
          */
         @NameInMap("Columns")
         public java.util.List<GetDataTrackJobTableMetaResponseBodyTableMetaListColumns> columns;

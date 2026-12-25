@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class ListSQLExecAuditLogRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query.</p>
+     * <p>The end time of the operation.</p>
      * <blockquote>
-     * <p> The end time supports fuzzy match. Specify the time in the YYYY-MM-DD hh:mm:ss format. We recommend that you use the StartTime and EndTime parameters to specify a time range that does not exceed one day. The returned entries can be displayed by page to improve query efficiency.</p>
+     * <p>You can enter a fuzzy end time. The time format is YYYY-MM-DD hh:mm:ss. Keep the interval between the start time and the end time within one day to facilitate paginated retrieval and improve efficiency.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,23 +18,23 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The execution status of the SQL statement. Valid values:</p>
+     * <p>The execution status. Valid values:</p>
      * <ul>
-     * <li><strong>FAIL</strong>: The SQL statement fails to be executed.</li>
-     * <li><strong>NOEXE</strong>: The SQL statement has not been executed.</li>
-     * <li><strong>RUNNING</strong>: The SQL statement is being executed.</li>
-     * <li><strong>CANCEL</strong>: The execution of the SQL statement is canceled.</li>
-     * <li><strong>SUCCESS</strong>: The SQL statement is executed.</li>
+     * <li><strong>-1</strong>: Execution failed.</li>
+     * <li><strong>0</strong>: Not executed.</li>
+     * <li><strong>2</strong>: Executing.</li>
+     * <li><strong>-2</strong>: Canceled.</li>
+     * <li><strong>1</strong>: Execution succeeded.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>SUCCESS</p>
+     * <p>1</p>
      */
     @NameInMap("ExecState")
     public String execState;
 
     /**
-     * <p>The nickname of the user who wrote the SQL statement.</p>
+     * <p>The nickname of the operator.</p>
      * 
      * <strong>example:</strong>
      * <p>test_OpUserName</p>
@@ -43,7 +43,7 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public String opUserName;
 
     /**
-     * <p>The number of the page to return.</p>
+     * <p>The starting page number. Enter a valid page number. If the page number exceeds the total number of pages, the total number of records may not be 0, but the operation audit log list may be empty.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -52,7 +52,7 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. The value cannot exceed 100.</p>
+     * <p>The number of entries per page. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -61,9 +61,9 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The name of the database or instance based on which you want to query SQL statements.</p>
+     * <p>The search name.</p>
      * <blockquote>
-     * <p> If the SQL statements to be queried are at the instance level, you can set this parameter to an instance name. If the SQL statements to be queried are at the database level, you can set this parameter to a database name.</p>
+     * <p>You can enter a database name as the search name. For instance-level SQL operations, you can enter an instance name.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -73,15 +73,15 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public String searchName;
 
     /**
-     * <p>The type of the SQL statement. Valid values:</p>
+     * <p>The SQL type. Valid values for common SQL types:</p>
      * <ul>
-     * <li><strong>SELECT</strong>: the SQL statement that is used to query data.</li>
-     * <li><strong>INSERT</strong>: the SQL statement that is used to insert data.</li>
-     * <li><strong>DELETE</strong>: the SQL statement that is used to delete data.</li>
-     * <li><strong>CREATE_TABLE</strong>: the SQL statement that is used to create tables.</li>
+     * <li><strong>SELECT</strong>: Query.</li>
+     * <li><strong>INSERT</strong>: Insert.</li>
+     * <li><strong>DELETE</strong>: Delete.</li>
+     * <li><strong>CREATE_TABLE</strong>: Create a table.</li>
      * </ul>
      * <blockquote>
-     * <p> To view more types of SQL statements, log on to the DMS console and click Security and Specifications. In the left-side navigation pane, click <strong>Operation Audit</strong>. Then, you can view all supported types of SQL statements from the <strong>SQL type</strong> drop-down list.</p>
+     * <p>You can view more SQL type values in <strong>Operation Audit</strong> &gt; <strong>SQL Type</strong> at the top of the console page.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -91,9 +91,9 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public String sqlType;
 
     /**
-     * <p>The beginning of the time range to query.</p>
+     * <p>The start time of the operation.</p>
      * <blockquote>
-     * <p> The start time supports fuzzy match. Specify the time in the YYYY-MM-DD hh:mm:ss format.</p>
+     * <p>You can enter a fuzzy start time. The time format is YYYY-MM-DD hh:mm:ss.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -104,7 +104,7 @@ public class ListSQLExecAuditLogRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

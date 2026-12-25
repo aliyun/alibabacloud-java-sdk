@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataLakePartitionShrinkRequest extends TeaModel {
     /**
-     * <p>The name of the data catalog.</p>
+     * <p>Data catalog name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDataLakePartitionShrinkRequest extends TeaModel {
     public String catalogName;
 
     /**
-     * <p>The region where the data lake resides.</p>
+     * <p>Region where the data lake resides.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetDataLakePartitionShrinkRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The database name.</p>
+     * <p>Database name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,14 +35,14 @@ public class GetDataLakePartitionShrinkRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The values in a partition key column.</p>
+     * <p>List of partition values.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("PartitionValues")
     public String partitionValuesShrink;
 
     /**
-     * <p>The table name.</p>
+     * <p>Table name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,9 +52,9 @@ public class GetDataLakePartitionShrinkRequest extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>Tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>Get the tenant ID from your profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class GetDataLakePartitionShrinkRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The workspace ID.</p>
+     * <p>Workspace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>12****</p>

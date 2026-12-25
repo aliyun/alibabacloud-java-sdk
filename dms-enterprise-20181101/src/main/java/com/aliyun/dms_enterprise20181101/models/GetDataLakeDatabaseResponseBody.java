@@ -11,7 +11,7 @@ public class GetDataLakeDatabaseResponseBody extends TeaModel {
     public DLDatabase database;
 
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>404</p>
@@ -20,7 +20,7 @@ public class GetDataLakeDatabaseResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>code: 404, can not find catalog, name : hive1 request id: FF737753-9641-1F51-AFDA-7DF541114B29</p>

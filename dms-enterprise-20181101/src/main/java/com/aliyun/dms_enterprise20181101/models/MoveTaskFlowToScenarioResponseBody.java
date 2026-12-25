@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MoveTaskFlowToScenarioResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class MoveTaskFlowToScenarioResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>D85FD18C-4322-5D49-8C14-5A10E668F86C</p>

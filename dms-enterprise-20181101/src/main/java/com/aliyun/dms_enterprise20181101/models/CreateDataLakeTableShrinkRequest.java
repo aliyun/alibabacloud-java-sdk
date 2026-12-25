@@ -15,7 +15,7 @@ public class CreateDataLakeTableShrinkRequest extends TeaModel {
     public String catalogName;
 
     /**
-     * <p>The region where the data lake resides.</p>
+     * <p>The region of the data lake.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class CreateDataLakeTableShrinkRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,16 +35,16 @@ public class CreateDataLakeTableShrinkRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The information about the table.</p>
+     * <p>The table information.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TableInput")
     public String tableInputShrink;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class AnswerSqlSyntaxByMetaAgentResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The data returned in the response.</p>
      */
     @NameInMap("Data")
     public AnswerSqlSyntaxByMetaAgentResponseBodyData data;
 
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class AnswerSqlSyntaxByMetaAgentResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -38,10 +38,10 @@ public class AnswerSqlSyntaxByMetaAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,10 +97,10 @@ public class AnswerSqlSyntaxByMetaAgentResponseBody extends TeaModel {
 
     public static class AnswerSqlSyntaxByMetaAgentResponseBodyData extends TeaModel {
         /**
-         * <p>The answer to the question.</p>
+         * <p>The content of the answer.</p>
          * 
          * <strong>example:</strong>
-         * <p>mysql数据库类型下...</p>
+         * <p>For the MySQL database type..</p>
          */
         @NameInMap("Content")
         public String content;

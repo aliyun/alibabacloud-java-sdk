@@ -5,6 +5,12 @@ import com.aliyun.tea.*;
 
 public class SimplyAddInstanceResponseBody extends TeaModel {
     /**
+     * <p>The error code. Take note of the following items:</p>
+     * <ul>
+     * <li>If the request is successful, the <strong>ErrorCode</strong> parameter is not returned.</li>
+     * <li>If the request fails, the <strong>ErrorCode</strong> parameter is returned. For more information, see <strong>Error codes</strong> below the sample response.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>403</p>
      */
@@ -12,16 +18,23 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;
 
+    /**
+     * <p>The instance details.</p>
+     */
     @NameInMap("Instance")
     public SimplyAddInstanceResponseBodyInstance instance;
 
     /**
+     * <p>The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.</p>
+     * 
      * <strong>example:</strong>
      * <p>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</p>
      */
@@ -29,6 +42,14 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: The request was successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request failed.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +103,8 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
 
     public static class SimplyAddInstanceResponseBodyInstance extends TeaModel {
         /**
+         * <p>The connection endpoint of the instance.</p>
+         * 
          * <strong>example:</strong>
          * <p>192.168.XXX.XXX</p>
          */
@@ -89,6 +112,8 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         public String host;
 
         /**
+         * <p>The instance ID in DMS.</p>
+         * 
          * <strong>example:</strong>
          * <p>188****</p>
          */
@@ -96,6 +121,8 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         public String instanceId;
 
         /**
+         * <p>The connection port of the instance.</p>
+         * 
          * <strong>example:</strong>
          * <p>5432</p>
          */

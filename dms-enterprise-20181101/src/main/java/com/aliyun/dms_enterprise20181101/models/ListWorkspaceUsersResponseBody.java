@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class ListWorkspaceUsersResponseBody extends TeaModel {
+    /**
+     * <p>Indicates whether the call is successful.</p>
+     */
     @NameInMap("Data")
     public java.util.List<ListWorkspaceUsersResponseBodyData> data;
 
     /**
+     * <p>The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -15,6 +20,8 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The next token. This parameter is currently not used.</p>
+     * 
      * <strong>example:</strong>
      * <p>NesLoKLEdIZrKhDT7I2gS****</p>
      */
@@ -31,6 +38,8 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -38,6 +47,8 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>The total number of records.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -108,6 +119,8 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         public Long dmsUserId;
 
         /**
+         * <p>The logon name of the user.</p>
+         * 
          * <strong>example:</strong>
          * <p>li</p>
          */
@@ -115,6 +128,8 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         public String loginName;
 
         /**
+         * <p>The nickname of the user.</p>
+         * 
          * <strong>example:</strong>
          * <p>dynamic_320514_20250429102514</p>
          */

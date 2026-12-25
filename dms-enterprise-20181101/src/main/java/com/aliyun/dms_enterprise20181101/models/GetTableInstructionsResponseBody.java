@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTableInstructionsResponseBody extends TeaModel {
     /**
+     * <p>The returned data.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class GetTableInstructionsResponseBody extends TeaModel {
     public TableInstructionsVO data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -21,6 +24,8 @@ public class GetTableInstructionsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -37,6 +42,12 @@ public class GetTableInstructionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Specifies whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

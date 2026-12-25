@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataLakeTableResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code returned when a request exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDataLakeTableResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ListDataLakeTableResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListDataLakeTableResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The information about the token.</p>
+     * <p>The token information.</p>
      * 
      * <strong>example:</strong>
      * <p>NesLoKLEdIZrKhDT7I2gS****</p>
@@ -41,7 +41,7 @@ public class ListDataLakeTableResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>3D3FB827-E667-50DB-AD59-C83F8237FECB</p>
@@ -50,10 +50,10 @@ public class ListDataLakeTableResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class ListDataLakeTableResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The details of the tables.</p>
+     * <p>The list of table details.</p>
      */
     @NameInMap("TableList")
     public java.util.List<DLTable> tableList;

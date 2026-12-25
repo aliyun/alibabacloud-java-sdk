@@ -14,7 +14,7 @@ public class GetUserResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>Unknown server error</p>
@@ -23,7 +23,7 @@ public class GetUserResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>804BB128-CAFA-5DD0-BA1E-43DDE488****</p>
@@ -32,9 +32,9 @@ public class GetUserResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Specifies whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
      * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
@@ -45,7 +45,7 @@ public class GetUserResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The information about the user.</p>
+     * <p>The user information.</p>
      */
     @NameInMap("User")
     public GetUserResponseBodyUser user;
@@ -135,7 +135,7 @@ public class GetUserResponseBody extends TeaModel {
 
     public static class GetUserResponseBodyUser extends TeaModel {
         /**
-         * <p>The number of queries that are performed on the current day.</p>
+         * <p>The number of queries on the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -144,7 +144,7 @@ public class GetUserResponseBody extends TeaModel {
         public Long curExecuteCount;
 
         /**
-         * <p>The number of rows that are queried on the current day.</p>
+         * <p>The number of queried rows on the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>28</p>
@@ -153,15 +153,13 @@ public class GetUserResponseBody extends TeaModel {
         public Long curResultCount;
 
         /**
-         * <p>The DingTalk chatbot URL that is used to receive notifications.</p>
+         * <p>The DingTalk chatbot used to receive message notifications.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>The system returns this parameter if the user has set a DingTalk chatbot URL in the console. To set a DingTalk chatbot URL in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <strong>Notice</strong>.</p>
-         * </li>
-         * <li><p>The system does not return this parameter if the user has not set a DingTalk chatbot URL.</p>
-         * </li>
+         * <li>If you have configured a DingTalk chatbot in the <strong>Notification</strong> settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.</li>
+         * <li>If you have not configured a DingTalk chatbot, this parameter is not returned.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p><a href="https://XXX.dingtalk.com/robot/send?access_token=">https://XXX.dingtalk.com/robot/send?access_token=</a>***</p>
@@ -170,15 +168,13 @@ public class GetUserResponseBody extends TeaModel {
         public String dingRobot;
 
         /**
-         * <p>The email address that is used to receive notifications.</p>
+         * <p>The email address used to receive message notifications.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>The system returns this parameter if the user has set an email address in the console. To set an email address in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <strong>Notice</strong>.</p>
-         * </li>
-         * <li><p>The system does not return this parameter if the user has not set an email address.</p>
-         * </li>
+         * <li>If you have configured an email address in the <strong>Notification</strong> settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.</li>
+         * <li>If you have not configured an email address, this parameter is not returned.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>Uesr_email</p>
@@ -187,7 +183,7 @@ public class GetUserResponseBody extends TeaModel {
         public String email;
 
         /**
-         * <p>The last point in time when the user logged on to the console.</p>
+         * <p>The time when the user last logged on to the console.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-08 11:26:21</p>
@@ -196,7 +192,7 @@ public class GetUserResponseBody extends TeaModel {
         public String lastLoginTime;
 
         /**
-         * <p>The maximum number of queries that can be performed on the current day.</p>
+         * <p>The maximum number of queries on the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -205,7 +201,7 @@ public class GetUserResponseBody extends TeaModel {
         public Long maxExecuteCount;
 
         /**
-         * <p>The maximum number of rows that can be queried on the current day.</p>
+         * <p>The maximum number of queried rows on the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -214,15 +210,13 @@ public class GetUserResponseBody extends TeaModel {
         public Long maxResultCount;
 
         /**
-         * <p>The mobile number of the user.</p>
+         * <p>The mobile phone number of the user.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>The system returns this parameter if the user has set a mobile phone number in the console. To set a mobile phone number in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <strong>Notice</strong>.</p>
-         * </li>
-         * <li><p>The system does not return this parameter if the user has not set a mobile phone number.</p>
-         * </li>
+         * <li>If you have configured a mobile phone number in the <strong>Notification</strong> settings by clicking the profile picture in the upper-right corner of the console, this parameter is returned.</li>
+         * <li>If you have not configured a mobile phone number, this parameter is not returned.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>1389223****</p>
@@ -240,13 +234,13 @@ public class GetUserResponseBody extends TeaModel {
         public String nickName;
 
         /**
-         * <p>The notification method. The system returns one or more values. Valid values:</p>
+         * <p>The notification methods. Multiple values may be returned. Valid values:</p>
          * <ul>
          * <li><strong>SMS</strong>: text message</li>
-         * <li><strong>EMAIL</strong>: email.</li>
-         * <li><strong>DINGDING</strong>: DingTalk.</li>
-         * <li><strong>DINGROBOT</strong>: DingTalk chatbot.</li>
-         * <li><strong>WEBHOOK</strong>: webhook.</li>
+         * <li><strong>EMAIL</strong>: email</li>
+         * <li><strong>DINGDING</strong>: DingTalk</li>
+         * <li><strong>DINGROBOT</strong>: DingTalk chatbot</li>
+         * <li><strong>WEBHOOK</strong>: webhook</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,9 +250,9 @@ public class GetUserResponseBody extends TeaModel {
         public String notificationMode;
 
         /**
-         * <p>The UID of the Alibaba Cloud account of the user.</p>
+         * <p>The UID of the Alibaba Cloud account.</p>
          * <blockquote>
-         * <p>An Alibaba Cloud account can contain one or more RAM users.</p>
+         * <p>A single Alibaba Cloud account UID can contain multiple RAM user UIDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -274,10 +268,10 @@ public class GetUserResponseBody extends TeaModel {
         public GetUserResponseBodyUserRoleNameList roleNameList;
 
         /**
-         * <p>The signature method that is used to secure connections when a webhook URL is used. Valid values:</p>
+         * <p>The signature method for the webhook. Valid values:</p>
          * <ul>
-         * <li><strong>NONE</strong>: no signature.</li>
-         * <li><strong>HMAC_SHA1</strong>: HMAC_SHA1.</li>
+         * <li><strong>NONE</strong>: no signature</li>
+         * <li><strong>HMAC_SHA1</strong>: HMAC_SHA1</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -287,11 +281,11 @@ public class GetUserResponseBody extends TeaModel {
         public String signatureMethod;
 
         /**
-         * <p>The status of the user. Valid values:</p>
+         * <p>The user state. Valid values:</p>
          * <ul>
-         * <li><strong>NORMAL</strong>: The user is normal.</li>
-         * <li><strong>DISABLE</strong>: The user is disabled.</li>
-         * <li><strong>DELETE</strong>: The user is deleted.</li>
+         * <li><strong>NORMAL</strong>: normal</li>
+         * <li><strong>DISABLE</strong>: disabled</li>
+         * <li><strong>DELETE</strong>: deleted</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -301,7 +295,7 @@ public class GetUserResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The UID of the user.</p>
+         * <p>The UID of the target user.</p>
          * 
          * <strong>example:</strong>
          * <p>22275482072787****</p>
@@ -310,7 +304,7 @@ public class GetUserResponseBody extends TeaModel {
         public String uid;
 
         /**
-         * <p>The ID of the user.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>51****</p>
@@ -319,15 +313,13 @@ public class GetUserResponseBody extends TeaModel {
         public String userId;
 
         /**
-         * <p>The webhook URL that is used to receive notifications.</p>
+         * <p>The webhook used to receive message notifications.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>If the user has set a webhook URL, DMS sends notifications to the specified URL.</p>
-         * </li>
-         * <li><p>The system does not return this parameter if the user has not set a webhook URL.</p>
-         * </li>
+         * <li>If you have configured a webhook, the system sends message notifications to the specified URL when notifications are generated in DMS.</li>
+         * <li>If you have not configured a webhook, this parameter is not returned.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p><a href="http://dms-XXX.aliyun.com:8">http://dms-XXX.aliyun.com:8</a>***</p>

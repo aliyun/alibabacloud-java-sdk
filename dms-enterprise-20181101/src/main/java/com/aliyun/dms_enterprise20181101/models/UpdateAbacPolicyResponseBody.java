@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAbacPolicyResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class UpdateAbacPolicyResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class UpdateAbacPolicyResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>CE43759B-5A72-560A-BF3D-862F38B36B9E</p>
@@ -32,10 +32,10 @@ public class UpdateAbacPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class UpdateAbacPolicyResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>Indicates whether the policy is updated.</p>
+     * <p>Indicates whether the access policy information is successfully updated.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -14,7 +14,7 @@ public class ExecuteScriptResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message about the gateway.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ExecuteScriptResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>FE8EE2F1-4880-46BC-A704-5CF63EAF9A04</p>
@@ -32,13 +32,13 @@ public class ExecuteScriptResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The results of the SQL statements that are executed, in the format of an array. Each entry in the array indicates the result of an SQL statement.</p>
+     * <p>The list of script execution results. Each item in the list corresponds to a script execution result.</p>
      */
     @NameInMap("Results")
     public java.util.List<ExecuteScriptResponseBodyResults> results;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,13 +93,13 @@ public class ExecuteScriptResponseBody extends TeaModel {
 
     public static class ExecuteScriptResponseBodyResults extends TeaModel {
         /**
-         * <p>The fields that are queried after the SQL statement is executed.</p>
+         * <p>The list of fields in the result set returned when a query script is executed.</p>
          */
         @NameInMap("ColumnNames")
         public java.util.List<String> columnNames;
 
         /**
-         * <p>The error message that is returned if the SQL statement fails to be executed. For example, an error message is returned because the SQL statement is invalid.</p>
+         * <p>The error message returned when the execution fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -108,7 +108,7 @@ public class ExecuteScriptResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The total number of entries that are returned.</p>
+         * <p>The number of records returned in the result.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,13 +117,13 @@ public class ExecuteScriptResponseBody extends TeaModel {
         public Long rowCount;
 
         /**
-         * <p>The rows that are queried after the SQL statement is executed.</p>
+         * <p>The data rows in the result returned when a query script is executed.</p>
          */
         @NameInMap("Rows")
         public java.util.List<java.util.Map<String, ?>> rows;
 
         /**
-         * <p>Indicates whether the SQL statement is executed.</p>
+         * <p>Indicates whether the individual script execution was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

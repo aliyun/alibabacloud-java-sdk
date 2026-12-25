@@ -140,7 +140,7 @@ public class GetProxyAccessResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Authorization by the Alibaba Cloud account (29490401597700\<em>\</em>\<em>\</em>)</p>
+         * <p>Owner authorization (29490401597700****)</p>
          */
         @NameInMap("OriginInfo")
         public String originInfo;

@@ -23,7 +23,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7D162AAE-6501-5691-BF14-D7018F662895</p>
@@ -45,7 +45,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of returned entries.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -229,12 +229,18 @@ public class PreviewWorkflowResponseBody extends TeaModel {
     public static class PreviewWorkflowResponseBodyWorkflowDetail extends TeaModel {
         /**
          * <p>The remarks of the approval template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>System-defined approval line: the data owner approves first, and then the DBA approves.</p>
          */
         @NameInMap("Comment")
         public String comment;
 
         /**
          * <p>The name of the approval template.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Owner and DBA</p>
          */
         @NameInMap("WfCateName")
         public String wfCateName;

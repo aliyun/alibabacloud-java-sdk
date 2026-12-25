@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class SearchWorkspaceRolesRequest extends TeaModel {
     /**
+     * <p>The idempotency token.</p>
+     * 
      * <strong>example:</strong>
      * <p>123</p>
      */
@@ -12,6 +14,8 @@ public class SearchWorkspaceRolesRequest extends TeaModel {
     public String clientToken;
 
     /**
+     * <p>The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.</p>
+     * 
      * <strong>example:</strong>
      * <p>20</p>
      */
@@ -19,6 +23,8 @@ public class SearchWorkspaceRolesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The next token.</p>
+     * 
      * <strong>example:</strong>
      * <p>f056501ada12c1cc</p>
      */
@@ -26,6 +32,8 @@ public class SearchWorkspaceRolesRequest extends TeaModel {
     public String nextToken;
 
     /**
+     * <p>The search keyword. Fuzzy match is supported.</p>
+     * 
      * <strong>example:</strong>
      * <p>test</p>
      */
@@ -33,6 +41,7 @@ public class SearchWorkspaceRolesRequest extends TeaModel {
     public String searchKey;
 
     /**
+     * <p>The workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

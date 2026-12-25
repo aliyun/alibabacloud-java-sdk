@@ -5,14 +5,11 @@ import com.aliyun.tea.*;
 
 public class CheckBatchTableAccessPermissionRequest extends TeaModel {
     /**
-     * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to query the ID of a physical database and the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to query the ID of a logical database.</p>
-     * <blockquote>
-     * <p> The value of DatabaseId is that of DbId.</p>
-     * </blockquote>
+     * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the physical database ID, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the logical database ID. &gt; The value of DatabaseId is the same as the value of DbId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>43153</p>
+     * <p>43XXX</p>
      */
     @NameInMap("DbId")
     public Long dbId;
@@ -31,15 +28,7 @@ public class CheckBatchTableAccessPermissionRequest extends TeaModel {
     public Boolean logic;
 
     /**
-     * <p>The type of the permission to be verified.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>QUERY</li>
-     * <li>EXPORT</li>
-     * <li>CORRECT</li>
-     * <li>LOGIN</li>
-     * <li>PERF</li>
-     * </ul>
+     * <p>The type of permission to be checked.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,17 +38,14 @@ public class CheckBatchTableAccessPermissionRequest extends TeaModel {
     public String permissionType;
 
     /**
-     * <p>The name of the table.</p>
+     * <p>The table names.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TableNameList")
     public java.util.List<String> tableNameList;
 
     /**
-     * <p>The ID of the tenant.</p>
-     * <blockquote>
-     * <p> View Tenant ID by hovering over your profile icon in the DMS console. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
-     * </blockquote>
+     * <p>The tenant ID. &gt; You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

@@ -8,7 +8,7 @@ public class ListDatabasesResponseBody extends TeaModel {
     public ListDatabasesResponseBodyDatabaseList databaseList;
 
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -17,7 +17,7 @@ public class ListDatabasesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -26,7 +26,7 @@ public class ListDatabasesResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5541CDA6-F674-435C-81BD-40C2FB926CE3</p>
@@ -44,7 +44,7 @@ public class ListDatabasesResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The number of databases that belong to an instance.</p>
+     * <p>The total number of databases in the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

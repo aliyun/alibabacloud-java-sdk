@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddWorkspaceUserRequest extends TeaModel {
     /**
+     * <p>The DMS user IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class AddWorkspaceUserRequest extends TeaModel {
     public String dmsUserIds;
 
     /**
+     * <p>The role ID. You can obtain this information from the SearchWorkspaceRoles operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +25,7 @@ public class AddWorkspaceUserRequest extends TeaModel {
     public String roleId;
 
     /**
+     * <p>The role source. You can obtain this information from the SearchWorkspaceRoles operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,6 +35,7 @@ public class AddWorkspaceUserRequest extends TeaModel {
     public String roleSource;
 
     /**
+     * <p>The name of the workspace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

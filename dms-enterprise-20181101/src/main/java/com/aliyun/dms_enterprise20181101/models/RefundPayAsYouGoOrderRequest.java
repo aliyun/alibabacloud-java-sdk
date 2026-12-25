@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class RefundPayAsYouGoOrderRequest extends TeaModel {
     /**
-     * <p>The instance ID in the sales order.</p>
+     * <p>The instance ID of the sales order.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>dms_pre_public_intl-sg-vf****</p>
+     * <p>27****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;
 
     /**
-     * <p>The order ID of the order for the pay-as-you-go resource. You can call the ListEffectiveOrders operation to query the order ID.</p>
+     * <p>The ID of the order for the purchased pay-as-you-go service. You can call the ListEffectiveOrders operation to obtain the value of this parameter. Only pay-as-you-go order IDs are supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,7 @@ public class RefundPayAsYouGoOrderRequest extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The ID of the tenant.</p>
-     * <blockquote>
-     * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
-     * </blockquote>
+     * <p>The tenant ID. You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

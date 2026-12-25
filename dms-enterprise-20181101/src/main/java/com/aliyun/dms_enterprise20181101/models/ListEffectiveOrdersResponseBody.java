@@ -214,7 +214,7 @@ public class ListEffectiveOrdersResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>dms_pre_public_cn</p>
+         * <p>Subscription</p>
          */
         @NameInMap("CommodityCode")
         public String commodityCode;

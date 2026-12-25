@@ -37,7 +37,7 @@ public class ListDataLakeFunctionRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The regular expression that is used to filter the returned function names.</p>
+     * <p>A regular expression used to filter function names.</p>
      * 
      * <strong>example:</strong>
      * <p>.*</p>
@@ -46,7 +46,7 @@ public class ListDataLakeFunctionRequest extends TeaModel {
     public String functionNamePattern;
 
     /**
-     * <p>The number of records per page. Valid values: 1 to 100.</p>
+     * <p>The number of entries to return on each page. The maximum value is 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -55,10 +55,12 @@ public class ListDataLakeFunctionRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+     * <p>The token that is used to retrieve the next page of results. If the response to a previous request is truncated, you can use this token to retrieve the next page of results.</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, there is no next page.</li>
-     * <li>If a value of <strong>NextToken</strong> is returned, it indicates the token that is used for the next query.</li>
+     * <li><p>If <strong>NextToken</strong> is empty, there is no next query.</p>
+     * </li>
+     * <li><p>If a value is returned for <strong>NextToken</strong>, that value is the token for the next query.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,9 +70,9 @@ public class ListDataLakeFunctionRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>To view the tenant ID, hover over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

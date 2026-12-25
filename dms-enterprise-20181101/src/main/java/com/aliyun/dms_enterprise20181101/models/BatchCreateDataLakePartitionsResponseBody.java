@@ -14,7 +14,7 @@ public class BatchCreateDataLakePartitionsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,13 +23,13 @@ public class BatchCreateDataLakePartitionsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The details about the new partitions. This parameter is returned when the NeedResult parameter is set to true.</p>
+     * <p>The list of created partitions. This field is returned when the NeedResult parameter is set to true.</p>
      */
     @NameInMap("Partitions")
     public java.util.List<DLPartition> partitions;
 
     /**
-     * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
@@ -38,10 +38,12 @@ public class BatchCreateDataLakePartitionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request succeeded.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The request is successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request fails.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -26,7 +26,7 @@ public class ListIndexesResponseBody extends TeaModel {
     public ListIndexesResponseBodyIndexList indexList;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1F4DE2F1-5B47-462A-A973-E02EB7AF386B</p>

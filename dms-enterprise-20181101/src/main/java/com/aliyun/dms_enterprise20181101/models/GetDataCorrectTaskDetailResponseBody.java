@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetDataCorrectTaskDetailResponseBody extends TeaModel {
     /**
-     * <p>The details of the data change task.</p>
+     * <p>The execution details of the change task.</p>
      */
     @NameInMap("DataCorrectTaskDetail")
     public GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail dataCorrectTaskDetail;
 
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class GetDataCorrectTaskDetailResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,7 +29,7 @@ public class GetDataCorrectTaskDetailResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>B5FD0BC8-2D90-4478-B8EC-A0E92E0B1773</p>
@@ -93,7 +93,7 @@ public class GetDataCorrectTaskDetailResponseBody extends TeaModel {
 
     public static class GetDataCorrectTaskDetailResponseBodyDataCorrectTaskDetail extends TeaModel {
         /**
-         * <p>The number of rows affected by the SQL statement.</p>
+         * <p>The number of affected rows.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -120,16 +120,16 @@ public class GetDataCorrectTaskDetailResponseBody extends TeaModel {
         public Long DBTaskGroupId;
 
         /**
-         * <p>The state of the SQL task. Valid values:</p>
+         * <p>The status of the SQL task. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: The SQL task was initialized.</li>
-         * <li><strong>PENDING</strong>: The SQL task waited to be run.</li>
-         * <li><strong>BE_SCHEDULED</strong>: The SQL task waited to be scheduled.</li>
-         * <li><strong>FAIL</strong>: The SQL task failed.</li>
-         * <li><strong>SUCCESS</strong>: The SQL task was successful.</li>
-         * <li><strong>PAUSE</strong>: The SQL task was paused.</li>
-         * <li><strong>DELETE</strong>: The SQL task was deleted.</li>
-         * <li><strong>RUNNING</strong>: The SQL task was being run.</li>
+         * <li><strong>INIT</strong>: The task is initialized.</li>
+         * <li><strong>PENDING</strong>: The task is waiting to be fetched.</li>
+         * <li><strong>BE_SCHEDULED</strong>: The task is waiting to be scheduled.</li>
+         * <li><strong>FAIL</strong>: The task failed.</li>
+         * <li><strong>SUCCESS</strong>: The task succeeded.</li>
+         * <li><strong>PAUSE</strong>: The task is paused.</li>
+         * <li><strong>DELETE</strong>: The task is deleted.</li>
+         * <li><strong>RUNNING</strong>: The task is running.</li>
          * </ul>
          * 
          * <strong>example:</strong>

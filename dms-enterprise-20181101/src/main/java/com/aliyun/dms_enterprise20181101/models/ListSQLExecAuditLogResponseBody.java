@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSQLExecAuditLogResponseBody extends TeaModel {
     /**
-     * <p>The error code returned.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>MissingStartTime</p>
@@ -14,7 +14,7 @@ public class ListSQLExecAuditLogResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>StartTime is mandatory for this action.</p>
@@ -23,7 +23,7 @@ public class ListSQLExecAuditLogResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>39BC9C86-95AE-58F2-9862-A7C3D896****</p>
@@ -48,7 +48,7 @@ public class ListSQLExecAuditLogResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The number of entries returned.</p>
+     * <p>The total number of operation records.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

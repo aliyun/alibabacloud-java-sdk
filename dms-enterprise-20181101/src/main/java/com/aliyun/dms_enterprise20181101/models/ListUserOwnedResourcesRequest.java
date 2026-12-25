@@ -14,25 +14,25 @@ public class ListUserOwnedResourcesRequest extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The type of the database instance. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+     * <p>The database type. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
      * 
      * <strong>example:</strong>
-     * <p>MYSQL</p>
+     * <p>MySQL</p>
      */
     @NameInMap("DbType")
     public String dbType;
 
     /**
-     * <p>The type of the environment in which the database instance is deployed. Valid values:</p>
+     * <p>The environment type. Valid values:</p>
      * <ul>
-     * <li><strong>product</strong>: production environment.</li>
-     * <li><strong>dev</strong>: development environment.</li>
-     * <li><strong>pre</strong>: pre-release environment.</li>
-     * <li><strong>test</strong>: test environment.</li>
-     * <li><strong>sit</strong>: system integration testing (SIT) environment.</li>
-     * <li><strong>uat</strong>: user acceptance testing (UAT) environment.</li>
-     * <li><strong>pet</strong>: stress testing environment.</li>
-     * <li><strong>stag</strong>: staging environment.</li>
+     * <li><strong>product</strong>: production environment</li>
+     * <li><strong>dev</strong>: development environment</li>
+     * <li><strong>pre</strong>: staging environment</li>
+     * <li><strong>test</strong>: test environment</li>
+     * <li><strong>sit</strong>: SIT environment</li>
+     * <li><strong>uat</strong>: UAT environment</li>
+     * <li><strong>pet</strong>: stress testing environment</li>
+     * <li><strong>stag</strong>: STAG environment</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,8 +44,8 @@ public class ListUserOwnedResourcesRequest extends TeaModel {
     /**
      * <p>Specifies whether the database is a logical database. Valid values:</p>
      * <ul>
-     * <li><strong>true.</strong>: The database is a logical database</li>
-     * <li><strong>false</strong>: The database is a physical database.</li>
+     * <li><strong>true</strong>: logical database</li>
+     * <li><strong>false</strong>: physical database</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,11 +55,11 @@ public class ListUserOwnedResourcesRequest extends TeaModel {
     public Boolean logic;
 
     /**
-     * <p>The type of the owner. Valid values:</p>
+     * <p>The owner type. Valid values:</p>
      * <ul>
-     * <li>INSTANCE: an owner of an instance.</li>
-     * <li>DATABASE: an owner of a physical database.</li>
-     * <li>TABLE: an owner of a physical table.</li>
+     * <li>INSTANCE: instance owner</li>
+     * <li>DATABASE: physical database owner</li>
+     * <li>TABLE: physical table owner</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -79,7 +79,7 @@ public class ListUserOwnedResourcesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -88,9 +88,9 @@ public class ListUserOwnedResourcesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -100,7 +100,7 @@ public class ListUserOwnedResourcesRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The ID of the user.</p>
+     * <p>The user ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

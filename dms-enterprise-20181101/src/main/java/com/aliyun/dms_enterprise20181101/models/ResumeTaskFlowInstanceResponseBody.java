@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResumeTaskFlowInstanceResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ResumeTaskFlowInstanceResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>7FF2E325-763F-5E27-9157-C3CFA02F4CBF</p>

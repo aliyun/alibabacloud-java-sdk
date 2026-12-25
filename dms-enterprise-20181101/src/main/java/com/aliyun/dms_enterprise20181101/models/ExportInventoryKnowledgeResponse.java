@@ -3,7 +3,7 @@ package com.aliyun.dms_enterprise20181101.models;
 
 import com.aliyun.tea.*;
 
-public class ChatWithDesensitizeSSEResponse extends TeaModel {
+public class ExportInventoryKnowledgeResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class ChatWithDesensitizeSSEResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public ChatWithDesensitizeSSEResponseBody body;
+    public ExportInventoryKnowledgeResponseBody body;
 
-    public static ChatWithDesensitizeSSEResponse build(java.util.Map<String, ?> map) throws Exception {
-        ChatWithDesensitizeSSEResponse self = new ChatWithDesensitizeSSEResponse();
+    public static ExportInventoryKnowledgeResponse build(java.util.Map<String, ?> map) throws Exception {
+        ExportInventoryKnowledgeResponse self = new ExportInventoryKnowledgeResponse();
         return TeaModel.build(map, self);
     }
 
-    public ChatWithDesensitizeSSEResponse setHeaders(java.util.Map<String, String> headers) {
+    public ExportInventoryKnowledgeResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class ChatWithDesensitizeSSEResponse extends TeaModel {
         return this.headers;
     }
 
-    public ChatWithDesensitizeSSEResponse setStatusCode(Integer statusCode) {
+    public ExportInventoryKnowledgeResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class ChatWithDesensitizeSSEResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public ChatWithDesensitizeSSEResponse setBody(ChatWithDesensitizeSSEResponseBody body) {
+    public ExportInventoryKnowledgeResponse setBody(ExportInventoryKnowledgeResponseBody body) {
         this.body = body;
         return this;
     }
-    public ChatWithDesensitizeSSEResponseBody getBody() {
+    public ExportInventoryKnowledgeResponseBody getBody() {
         return this.body;
     }
 

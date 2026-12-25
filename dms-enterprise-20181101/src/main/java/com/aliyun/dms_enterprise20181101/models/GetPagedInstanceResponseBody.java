@@ -193,7 +193,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
          * <p>The unique ID of the task flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>33753</p>
+         * <p>33***</p>
          */
         @NameInMap("DagId")
         public Long dagId;
@@ -242,7 +242,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
          * <p>The ID of the historical task flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>6851</p>
+         * <p>68***</p>
          */
         @NameInMap("HistoryDagId")
         public Long historyDagId;
@@ -251,7 +251,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
          * <p>The task flow ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>24271</p>
+         * <p>24****</p>
          */
         @NameInMap("Id")
         public Long id;
@@ -260,13 +260,16 @@ public class GetPagedInstanceResponseBody extends TeaModel {
          * <p>The context of the last execution of the task flow.</p>
          * 
          * <strong>example:</strong>
-         * <p>{”nodes&quot;:[11694,11695]&quot;}</p>
+         * <p>{”nodes&quot;:[11***,11***]&quot;}</p>
          */
         @NameInMap("LastRunningContext")
         public String lastRunningContext;
 
         /**
          * <p>The details of the current task execution.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>”Archive task log: xxxx“</p>
          */
         @NameInMap("Msg")
         public String msg;
@@ -305,7 +308,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
          * <p>The ID of the tenant.</p>
          * 
          * <strong>example:</strong>
-         * <p>3406</p>
+         * <p>34***</p>
          */
         @NameInMap("TenantId")
         public String tenantId;
@@ -327,7 +330,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
          * <p>The version number.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>13***</p>
          */
         @NameInMap("Version")
         public String version;

@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class ListTagMetaAssetResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public java.util.List<ListTagMetaAssetResponseBodyData> data;
 
     /**
+     * <p>The error code. This parameter is returned when an error occurs.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -15,6 +20,8 @@ public class ListTagMetaAssetResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message returned when the request fails.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -22,6 +29,8 @@ public class ListTagMetaAssetResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
      */
@@ -29,6 +38,12 @@ public class ListTagMetaAssetResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -36,6 +51,8 @@ public class ListTagMetaAssetResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>The total number of records that meet the specified conditions.</p>
+     * 
      * <strong>example:</strong>
      * <p>100</p>
      */
@@ -97,6 +114,25 @@ public class ListTagMetaAssetResponseBody extends TeaModel {
 
     public static class ListTagMetaAssetResponseBodyData extends TeaModel {
         /**
+         * <p>The metadata entity attributes.
+         * When <strong>MetaType</strong> is set to <strong>META_DATABASE</strong>, the following information is included:</p>
+         * <ul>
+         * <li>schemaName: the database name. For PostgreSQL databases, this is the schema name.</li>
+         * <li>catalogName: the catalog name. For PostgreSQL databases, this is the database name.</li>
+         * <li>dbId: the DMS database ID.</li>
+         * <li>instanceResourceId: the instance resource ID. If the database is an ApsaraDB RDS instance, this value is the RDS instance ID.</li>
+         * <li>dbType: the DMS database type.</li>
+         * </ul>
+         * <p>When <strong>MetaType</strong> is set to <strong>META_TABLE</strong>, the following information is included:</p>
+         * <ul>
+         * <li>schemaName: the database name. For PostgreSQL databases, this is the schema name.</li>
+         * <li>catalogName: the catalog name. For PostgreSQL databases, this is the database name.</li>
+         * <li>dbId: the DMS database ID.</li>
+         * <li>dbType: the DMS database type.</li>
+         * <li>tableName: the table name.</li>
+         * <li>tableSchemaName: the table schema name. This parameter is valid only for SQL Server databases.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>{&quot;schemaName&quot;: &quot;test&quot;}</p>
          */
@@ -104,6 +140,12 @@ public class ListTagMetaAssetResponseBody extends TeaModel {
         public java.util.Map<String, ?> metaEntityAttrs;
 
         /**
+         * <p>The metadata type. Valid values:</p>
+         * <ul>
+         * <li>META_DATABASE: database information.</li>
+         * <li>META_TABLE: table information.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>META_DATABASE</p>
          */

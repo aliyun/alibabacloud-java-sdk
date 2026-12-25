@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
     /**
-     * <p>The list of instances on which the user has permissions.</p>
+     * <p>The list of instances that the user has permissions to access.</p>
      */
     @NameInMap("Instances")
     public java.util.List<ListAuthorizedInstancesForUserResponseBodyInstances> instances;
 
     /**
-     * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>B7DB89CC-017D-5503-8953-38FFE241A618</p>
@@ -42,7 +42,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
 
     public static class ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail extends TeaModel {
         /**
-         * <p>The type of object on which the operation is performed.</p>
+         * <p>The object type of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>DATABASE</p>
@@ -51,7 +51,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String dsType;
 
         /**
-         * <p>The time when the permission expires.</p>
+         * <p>The expiration time of the permission.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-06 10:00:00</p>
@@ -60,17 +60,20 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String expireDate;
 
         /**
-         * <p>If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.</p>
+         * <p>If the permission source is a access policy, this field includes the name of the access policy and the operations that the user is allowed to perform.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Access policy approved. Policy name: INSTANCE_OWNER. Allowed operations: instance:InstanceQuery</p>
          */
         @NameInMap("Message")
         public String message;
 
         /**
-         * <p>The type of the permission. Valid values:</p>
+         * <p>The permission type. Valid values:</p>
          * <ul>
-         * <li><strong>QUERY</strong>: the query permission</li>
-         * <li><strong>EXPORT</strong>: the data export permission</li>
-         * <li><strong>CORRECT</strong>: the data change permission</li>
+         * <li><strong>QUERY</strong>: Query.</li>
+         * <li><strong>EXPORT</strong>: Export.</li>
+         * <li><strong>CORRECT</strong>: Change.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,7 +123,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
 
     public static class ListAuthorizedInstancesForUserResponseBodyInstances extends TeaModel {
         /**
-         * <p>The database engine that the instance runs.</p>
+         * <p>The database type.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -129,7 +132,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String dbType;
 
         /**
-         * <p>The type of the environment to which the database instance belongs.</p>
+         * <p>The environment type of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>product</p>
@@ -138,7 +141,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String envType;
 
         /**
-         * <p>The endpoint that is used to connect to the instance.</p>
+         * <p>The endpoint of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>rm-2zex9lrc0gz0****.mysql.rds.aliyuncs.com</p>
@@ -156,7 +159,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String instanceAlias;
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>21****</p>
@@ -165,13 +168,13 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The details of permissions. The format of the permission details varies with the permission source. For example, if the permission source is a normal permission, the following parameters are returned.</p>
+         * <p>The permission details. The format of the permission details varies based on the permission source. The following example shows the permission details when the permission source is a regular permission.</p>
          */
         @NameInMap("PermissionDetail")
         public ListAuthorizedInstancesForUserResponseBodyInstancesPermissionDetail permissionDetail;
 
         /**
-         * <p>The port number that is used to connect to the instance.</p>
+         * <p>The connection port of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>3306</p>
@@ -180,7 +183,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String port;
 
         /**
-         * <p>The user IDs.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>51****</p>
@@ -189,7 +192,7 @@ public class ListAuthorizedInstancesForUserResponseBody extends TeaModel {
         public String userId;
 
         /**
-         * <p>The user name.</p>
+         * <p>The username.</p>
          * 
          * <strong>example:</strong>
          * <p>user_test</p>

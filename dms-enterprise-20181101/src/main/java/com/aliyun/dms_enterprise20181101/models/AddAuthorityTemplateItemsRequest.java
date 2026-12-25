@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddAuthorityTemplateItemsRequest extends TeaModel {
     /**
-     * <p>The resources that you want to add to the permission template.</p>
+     * <p>The list of resources to be added to the permission template.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Items")
@@ -24,7 +24,7 @@ public class AddAuthorityTemplateItemsRequest extends TeaModel {
     /**
      * <p>The ID of the tenant.</p>
      * <blockquote>
-     * <p>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -64,13 +64,15 @@ public class AddAuthorityTemplateItemsRequest extends TeaModel {
 
     public static class AddAuthorityTemplateItemsRequestItems extends TeaModel {
         /**
-         * <p>The database ID. Databases are divided into physical databases and logical databases.</p>
+         * <p>The ID of the database. Databases are classified into physical databases and logical databases:</p>
          * <ul>
-         * <li>To query the ID of a physical database, call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</li>
-         * <li>To query the ID of a logical database, call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</li>
+         * <li><p>Physical database ID: You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</p>
+         * </li>
+         * <li><p>Logical database ID: You can call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</p>
+         * </li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is required if the ResourceType parameter is set to META_DB, LOGIC_DB, META_TABLE, or LOGIC_TABLE.</p>
+         * <p>This parameter is required when the ResourceType parameter is set to META_DB, LOGIC_DB, META_TABLE, or LOGIC_TABLE.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -80,9 +82,9 @@ public class AddAuthorityTemplateItemsRequest extends TeaModel {
         public Integer dbId;
 
         /**
-         * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the instance ID.</p>
+         * <p>The instance ID. You can invoke the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
          * <blockquote>
-         * <p>This parameter is required if the ResourceType parameter is set to INSTANCE.</p>
+         * <p>This parameter is required when the ResourceType parameter is set to INSTANCE.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -92,19 +94,24 @@ public class AddAuthorityTemplateItemsRequest extends TeaModel {
         public Integer instanceId;
 
         /**
-         * <p>The permission types.</p>
+         * <p>The list of permission types.</p>
          */
         @NameInMap("PermissionTypes")
         public java.util.List<String> permissionTypes;
 
         /**
-         * <p>The type of the resource from which you want to remove tags. Valid values:</p>
+         * <p>The type of the resource. Valid values:</p>
          * <ul>
-         * <li><strong>INSTANCE</strong>: instance</li>
-         * <li><strong>LOGIC_DB</strong>: logical database</li>
-         * <li><strong>META_DB</strong>: physical database</li>
-         * <li><strong>LOGIC_TABLE</strong>: logical table</li>
-         * <li><strong>LOGIC_TABLE</strong>: physical table</li>
+         * <li><p><strong>INSTANCE</strong>: instance.</p>
+         * </li>
+         * <li><p><strong>LOGIC_DB</strong>: logical database.</p>
+         * </li>
+         * <li><p><strong>META_DB</strong>: physical database.</p>
+         * </li>
+         * <li><p><strong>LOGIC_TABLE</strong>: logical table.</p>
+         * </li>
+         * <li><p><strong>LOGIC_TABLE</strong>: physical table.</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -115,9 +122,9 @@ public class AddAuthorityTemplateItemsRequest extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The table name. You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to query the name of the table.</p>
+         * <p>The name of the table. You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to obtain the value of this parameter.</p>
          * <blockquote>
-         * <p>This parameter is required if the ResourceType parameter is set to META_TABLE or LOGIC_TABLE.</p>
+         * <p>This parameter is required when the ResourceType parameter is set to META_TABLE or LOGIC_TABLE.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

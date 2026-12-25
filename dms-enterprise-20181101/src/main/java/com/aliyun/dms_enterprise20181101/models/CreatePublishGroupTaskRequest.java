@@ -9,7 +9,7 @@ public class CreatePublishGroupTaskRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>12345</p>
+     * <p>1860****</p>
      */
     @NameInMap("DbId")
     public Integer dbId;
@@ -32,7 +32,7 @@ public class CreatePublishGroupTaskRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>142435</p>
+     * <p>34****</p>
      */
     @NameInMap("OrderId")
     public Long orderId;
@@ -41,7 +41,7 @@ public class CreatePublishGroupTaskRequest extends TeaModel {
      * <p>The time to execute the schema design ticket.</p>
      * 
      * <strong>example:</strong>
-     * <p>2019-10-10 00:00:00</p>
+     * <p>2023-10-09 15:24:11</p>
      */
     @NameInMap("PlanTime")
     public String planTime;
@@ -67,7 +67,7 @@ public class CreatePublishGroupTaskRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>-1</p>
+     * <p>10****</p>
      */
     @NameInMap("Tid")
     public Long tid;

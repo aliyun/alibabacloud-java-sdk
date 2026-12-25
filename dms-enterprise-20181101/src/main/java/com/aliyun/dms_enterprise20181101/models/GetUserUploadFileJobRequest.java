@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUserUploadFileJobRequest extends TeaModel {
     /**
-     * <p>The key of the file upload task. The key is returned when you call the <a href="https://help.aliyun.com/document_detail/206059.html">CreateUploadFileJob</a> or <a href="https://help.aliyun.com/document_detail/206060.html">CreateUploadOSSFileJob</a> operation.</p>
+     * <p>The JobKey of the attachment upload task. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/206059.html">CreateUploadFileJob</a> or <a href="https://help.aliyun.com/document_detail/206060.html">CreateUploadOSSFileJob</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class GetUserUploadFileJobRequest extends TeaModel {
     /**
      * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a>.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the system. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

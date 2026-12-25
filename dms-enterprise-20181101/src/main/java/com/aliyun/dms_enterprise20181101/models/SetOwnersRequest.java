@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class SetOwnersRequest extends TeaModel {
     /**
-     * <p>The ID of the user whom you want to specify as an owner. Separate multiple IDs with commas (,). You can call the <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> or <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation to query the ID of the user.</p>
+     * <p>The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> or <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation to obtain the value of UserId.</p>
      * <blockquote>
-     * <p> The value of the OwnerIds parameter is that of the UserId parameter.</p>
+     * <p>The parameter name for the user ID is UserId.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,13 +18,13 @@ public class SetOwnersRequest extends TeaModel {
     public String ownerIds;
 
     /**
-     * <p>The type of the owner. Valid values:</p>
+     * <p>The owner type. Valid values:</p>
      * <ul>
-     * <li>INSTANCE: an owner of an instance.</li>
-     * <li>DATABASE: an owner of a physical database.</li>
-     * <li>LOGIC_DATABASE: an owner of a logical database.</li>
-     * <li>TABLE: an owner of a physical table.</li>
-     * <li>LOGIC_TABLE: an owner of a logical table.</li>
+     * <li>INSTANCE: the owner of an instance.</li>
+     * <li>DATABASE: the owner of a physical database.</li>
+     * <li>LOGIC_DATABASE: the owner of a logical database.</li>
+     * <li>TABLE: the owner of a physical table.</li>
+     * <li>LOGIC_TABLE: the owner of a logical table.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -35,13 +35,13 @@ public class SetOwnersRequest extends TeaModel {
     public String ownerType;
 
     /**
-     * <p>The ID of the resource. The ID of the resource varies with the owner type. The owner types and resource IDs have the following mappings:</p>
+     * <p>The resource ID. The resource ID varies based on the owner type. The mappings between owner types and resource IDs are as follows:</p>
      * <ul>
-     * <li>INSTANCE: the ID of an instance. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> operation to query the ID of the instance.</li>
-     * <li>DATABASE: the ID of a physical database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to query the ID of the physical database.</li>
-     * <li>LOGIC_DATABASE: the ID of a logical database. You can call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to query the ID of the logical database.</li>
-     * <li>TABLE: the ID of a physical table. You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to query the ID of the physical table.</li>
-     * <li>LOGIC_DATABASE: the ID of a logical table. You can call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation to query the ID of the logical table.</li>
+     * <li>INSTANCE: the InstanceId of the instance. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> operation to obtain the value of this parameter.</li>
+     * <li>DATABASE: the DatabaseId of the physical database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the value of this parameter.</li>
+     * <li>LOGIC_DATABASE: the DatabaseId of the logical database. You can call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the value of this parameter.</li>
+     * <li>TABLE: the TableId of the physical table. You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to obtain the value of this parameter.</li>
+     * <li>LOGIC_TABLE: the TableId of the logical table. You can call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation to obtain the value of this parameter.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -52,9 +52,9 @@ public class SetOwnersRequest extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p> To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the &quot;View information about the current tenant&quot; section of the <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a> topic.</p>
+     * <p>Move the pointer over the profile picture in the upper-right corner of the page to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

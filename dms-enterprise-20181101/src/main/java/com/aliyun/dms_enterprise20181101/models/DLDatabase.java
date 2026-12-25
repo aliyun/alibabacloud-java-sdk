@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DLDatabase extends TeaModel {
     /**
-     * <p>The name of the catalog.</p>
+     * <p>The data catalog name.</p>
      * 
      * <strong>example:</strong>
      * <p>hive</p>
@@ -23,7 +23,7 @@ public class DLDatabase extends TeaModel {
     public Long dbId;
 
     /**
-     * <p>The description of the database.</p>
+     * <p>The database description.</p>
      * 
      * <strong>example:</strong>
      * <p>Default database for catalog hive</p>
@@ -32,7 +32,7 @@ public class DLDatabase extends TeaModel {
     public String description;
 
     /**
-     * <p>The storage path of the database.</p>
+     * <p>The database storage path.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://xxx</p>
@@ -41,7 +41,7 @@ public class DLDatabase extends TeaModel {
     public String location;
 
     /**
-     * <p>The name of the database.</p>
+     * <p>The database name.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -50,10 +50,10 @@ public class DLDatabase extends TeaModel {
     public String name;
 
     /**
-     * <p>The parameters related to the database.</p>
+     * <p>The database-related parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>key/value</p>
+     * <p>{&quot;EXTERNAL&quot;:&quot;TRUE&quot;}</p>
      */
     @NameInMap("Parameters")
     public java.util.Map<String, ?> parameters;

@@ -120,6 +120,20 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
 
         /**
          * <strong>example:</strong>
+         * <p>Host</p>
+         */
+        @NameInMap("DbManageType")
+        public String dbManageType;
+
+        /**
+         * <strong>example:</strong>
+         * <p>8CU</p>
+         */
+        @NameInMap("DbResourceQuota")
+        public String dbResourceQuota;
+
+        /**
+         * <strong>example:</strong>
          * <p>abc1-def2-ghi3-jkl4</p>
          */
         @NameInMap("DifyInstanceId")
@@ -213,6 +227,22 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
         }
         public String getAppUuid() {
             return this.appUuid;
+        }
+
+        public CreateDifyInstanceResponseBodyData setDbManageType(String dbManageType) {
+            this.dbManageType = dbManageType;
+            return this;
+        }
+        public String getDbManageType() {
+            return this.dbManageType;
+        }
+
+        public CreateDifyInstanceResponseBodyData setDbResourceQuota(String dbResourceQuota) {
+            this.dbResourceQuota = dbResourceQuota;
+            return this;
+        }
+        public String getDbResourceQuota() {
+            return this.dbResourceQuota;
         }
 
         public CreateDifyInstanceResponseBodyData setDifyInstanceId(String difyInstanceId) {

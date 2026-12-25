@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTableKnowledgeInfoResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class GetTableKnowledgeInfoResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class GetTableKnowledgeInfoResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The request ID. You can use the request ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
@@ -45,7 +45,7 @@ public class GetTableKnowledgeInfoResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The information about the table.</p>
+     * <p>The details of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>bill_orders</p>

@@ -8,7 +8,30 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "dms-enterprise";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
+        this._endpointMap = TeaConverter.buildMap(
+            new TeaPair("cn-beijing", "dms-enterprise.cn-beijing.aliyuncs.com"),
+            new TeaPair("cn-qingdao", "dms-enterprise.cn-qingdao.aliyuncs.com"),
+            new TeaPair("cn-shanghai", "dms-enterprise.cn-shanghai.aliyuncs.com"),
+            new TeaPair("cn-hongkong", "dms-enterprise.cn-hongkong.aliyuncs.com"),
+            new TeaPair("cn-zhangjiakou", "dms-enterprise.cn-zhangjiakou.aliyuncs.com"),
+            new TeaPair("cn-shenzhen", "dms-enterprise.cn-shenzhen.aliyuncs.com"),
+            new TeaPair("ap-northeast-2", "dms-enterprise.ap-northeast-2.aliyuncs.com"),
+            new TeaPair("ap-northeast-1", "dms-enterprise.ap-northeast-1.aliyuncs.com"),
+            new TeaPair("cn-chengdu", "dms-enterprise.cn-chengdu.aliyuncs.com"),
+            new TeaPair("ap-southeast-1", "dms-enterprise.ap-southeast-1.aliyuncs.com"),
+            new TeaPair("ap-southeast-3", "dms-enterprise.ap-southeast-3.aliyuncs.com"),
+            new TeaPair("cn-huhehaote", "dms-enterprise.cn-huhehaote.aliyuncs.com"),
+            new TeaPair("ap-southeast-5", "dms-enterprise.ap-southeast-5.aliyuncs.com"),
+            new TeaPair("cn-hangzhou", "dms-enterprise.cn-hangzhou.aliyuncs.com"),
+            new TeaPair("us-east-1", "dms-enterprise.us-east-1.aliyuncs.com"),
+            new TeaPair("us-west-1", "dms-enterprise.us-west-1.aliyuncs.com"),
+            new TeaPair("eu-central-1", "dms-enterprise.eu-central-1.aliyuncs.com"),
+            new TeaPair("na-south-1", "dms-enterprise.na-south-1.aliyuncs.com")
+        );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("dms-enterprise", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -28,7 +51,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds instances, databases, and tables to the specified permission template.</p>
+     * <p>Adds instances, databases, and tables to a specified permission template.</p>
      * 
      * @param tmpReq AddAuthorityTemplateItemsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -74,7 +97,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds instances, databases, and tables to the specified permission template.</p>
+     * <p>Adds instances, databases, and tables to a specified permission template.</p>
      * 
      * @param request AddAuthorityTemplateItemsRequest
      * @return AddAuthorityTemplateItemsResponse
@@ -86,7 +109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a masking rule.</p>
+     * <p>Adds a data masking rule.</p>
      * 
      * @param request AddDesensitizationRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -145,7 +168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a masking rule.</p>
+     * <p>Adds a data masking rule.</p>
      * 
      * @param request AddDesensitizationRuleRequest
      * @return AddDesensitizationRuleResponse
@@ -157,10 +180,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a database instance to Data Management (DMS) and enable security hosting for the instance.</p>
+     * <p>Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.</p>
      * 
      * @param request AddInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -237,6 +260,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("InstanceType", request.instanceType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.loginType)) {
+            query.put("LoginType", request.loginType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.networkType)) {
             query.put("NetworkType", request.networkType);
         }
@@ -308,10 +335,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a database instance to Data Management (DMS) and enable security hosting for the instance.</p>
+     * <p>Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.</p>
      * 
      * @param request AddInstanceRequest
      * @return AddInstanceResponse
@@ -323,16 +350,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * Usage notes:</p>
+     * <p>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</p>
      * <ul>
-     * <li>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</li>
-     * <li>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</li>
-     * <li>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</li>
+     * <li>Before adding a node flow developer, first add the user as a workspace member. </li>
+     * <li>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</li>
+     * <li>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).</p>
+     * <p>Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.</p>
      * 
      * @param tmpReq AddLhMembersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -382,16 +408,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * Usage notes:</p>
+     * <p>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</p>
      * <ul>
-     * <li>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</li>
-     * <li>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</li>
-     * <li>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</li>
+     * <li>Before adding a node flow developer, first add the user as a workspace member. </li>
+     * <li>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</li>
+     * <li>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).</p>
+     * <p>Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.</p>
      * 
      * @param request AddLhMembersRequest
      * @return AddLhMembersResponse
@@ -403,7 +428,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a routing algorithm to a logical table.</p>
+     * <p>Adds a routing algorithm configuration to a logical table.</p>
      * 
      * @param request AddLogicTableRouteConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -447,7 +472,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a routing algorithm to a logical table.</p>
+     * <p>Adds a routing algorithm configuration to a logical table.</p>
      * 
      * @param request AddLogicTableRouteConfigRequest
      * @return AddLogicTableRouteConfigResponse
@@ -459,7 +484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Add a table to an asset category.</p>
+     * <p>Adds a table to an asset category.</p>
      * 
      * @param request AddTableToCategoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -507,7 +532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Add a table to an asset category.</p>
+     * <p>Adds a table to an asset category.</p>
      * 
      * @param request AddTableToCategoryRequest
      * @return AddTableToCategoryResponse
@@ -519,14 +544,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you add directed edges for a task node, take note of the following limits:</p>
+     * <h3>Before you begin</h3>
+     * <p>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</p>
      * <ol>
-     * <li>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</li>
-     * <li>After a backward edge is added, the DAG does not contain loops.</li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>After the directed edges are added, the DAG does not contain cycles.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Creates directed edges for the existing task nodes of a task flow.</p>
+     * <p>Creates directed edges for existing nodes in a task flow.</p>
      * 
      * @param tmpReq AddTaskFlowEdgesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -572,14 +598,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you add directed edges for a task node, take note of the following limits:</p>
+     * <h3>Before you begin</h3>
+     * <p>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</p>
      * <ol>
-     * <li>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</li>
-     * <li>After a backward edge is added, the DAG does not contain loops.</li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>After the directed edges are added, the DAG does not contain cycles.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Creates directed edges for the existing task nodes of a task flow.</p>
+     * <p>Creates directed edges for existing nodes in a task flow.</p>
      * 
      * @param request AddTaskFlowEdgesRequest
      * @return AddTaskFlowEdgesResponse
@@ -590,8 +617,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A virtual private cloud (VPC) is created.</li>
+     * <li>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>工作空间添加用户</p>
+     * <p>Adds a user to a workspace.</p>
      * 
      * @param request AddWorkspaceUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -634,8 +668,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A virtual private cloud (VPC) is created.</li>
+     * <li>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>工作空间添加用户</p>
+     * <p>Adds a user to a workspace.</p>
      * 
      * @param request AddWorkspaceUserRequest
      * @return AddWorkspaceUserResponse
@@ -647,14 +688,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The following conditions must be met before you call this API operation.</p>
+     * <p>You must meet the following requirements before you can call this API operation:</p>
      * <ul>
-     * <li>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</li>
-     * <li>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</li>
+     * <li>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</li>
+     * <li>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.</p>
+     * <p>Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.</p>
      * 
      * @param request AnalyzeSQLLineageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -694,14 +735,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The following conditions must be met before you call this API operation.</p>
+     * <p>You must meet the following requirements before you can call this API operation:</p>
      * <ul>
-     * <li>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</li>
-     * <li>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</li>
+     * <li>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</li>
+     * <li>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.</p>
+     * <p>Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.</p>
      * 
      * @param request AnalyzeSQLLineageRequest
      * @return AnalyzeSQLLineageResponse
@@ -713,10 +754,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</p>
+     * <p>Answers syntax questions for the corresponding database engine based on a specified database ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Answers the syntax questions of the corresponding engine according to the specified database ID.</p>
+     * <p>Answers syntax questions for the corresponding database engine based on a specified database ID.</p>
      * 
      * @param request AnswerSqlSyntaxByMetaAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -756,10 +797,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</p>
+     * <p>Answers syntax questions for the corresponding database engine based on a specified database ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Answers the syntax questions of the corresponding engine according to the specified database ID.</p>
+     * <p>Answers syntax questions for the corresponding database engine based on a specified database ID.</p>
      * 
      * @param request AnswerSqlSyntaxByMetaAgentRequest
      * @return AnswerSqlSyntaxByMetaAgentResponse
@@ -771,7 +812,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reviews a ticket.</p>
+     * <p>Approves a ticket.</p>
      * 
      * @param request ApproveOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -839,7 +880,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reviews a ticket.</p>
+     * <p>Approves a ticket.</p>
      * 
      * @param request ApproveOrderRequest
      * @return ApproveOrderResponse
@@ -851,10 +892,204 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</p>
+     * <p>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</p>
      * 
      * <b>summary</b> : 
-     * <p>Backfills data for a task flow.</p>
+     * <p>Streams MetaAgent asset Q&amp;A results over Server-Sent Events (SSE).</p>
+     * 
+     * @param request AssetAnswerSSERequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AssetAnswerSSEResponse
+     */
+    public AssetAnswerSSEResponse assetAnswerSSEWithOptions(AssetAnswerSSERequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dbId)) {
+            query.put("DbId", request.dbId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
+            query.put("Model", request.model);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.queryId)) {
+            query.put("QueryId", request.queryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
+            query.put("SessionId", request.sessionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AssetAnswerSSE"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AssetAnswerSSEResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Streams MetaAgent asset Q&amp;A results over Server-Sent Events (SSE).</p>
+     * 
+     * @param request AssetAnswerSSERequest
+     * @return AssetAnswerSSEResponse
+     */
+    public AssetAnswerSSEResponse assetAnswerSSE(AssetAnswerSSERequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.assetAnswerSSEWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an asynchronous task to export all inventory table assets.</p>
+     * 
+     * @param request AsyncExportInventoryAssetRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AsyncExportInventoryAssetResponse
+     */
+    public AsyncExportInventoryAssetResponse asyncExportInventoryAssetWithOptions(AsyncExportInventoryAssetRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AsyncExportInventoryAsset"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AsyncExportInventoryAssetResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an asynchronous task to export all inventory table assets.</p>
+     * 
+     * @param request AsyncExportInventoryAssetRequest
+     * @return AsyncExportInventoryAssetResponse
+     */
+    public AsyncExportInventoryAssetResponse asyncExportInventoryAsset(AsyncExportInventoryAssetRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.asyncExportInventoryAssetWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Asynchronously commits the full export task for inventory knowledge.</p>
+     * 
+     * @param request AsyncExportInventoryKnowledgeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AsyncExportInventoryKnowledgeResponse
+     */
+    public AsyncExportInventoryKnowledgeResponse asyncExportInventoryKnowledgeWithOptions(AsyncExportInventoryKnowledgeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.showType)) {
+            query.put("ShowType", request.showType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AsyncExportInventoryKnowledge"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AsyncExportInventoryKnowledgeResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Asynchronously commits the full export task for inventory knowledge.</p>
+     * 
+     * @param request AsyncExportInventoryKnowledgeRequest
+     * @return AsyncExportInventoryKnowledgeResponse
+     */
+    public AsyncExportInventoryKnowledgeResponse asyncExportInventoryKnowledge(AsyncExportInventoryKnowledgeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.asyncExportInventoryKnowledgeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Calls the BackFill operation to backfill data for a task flow.</p>
      * 
      * @param tmpReq BackFillRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -936,10 +1171,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</p>
+     * <p>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</p>
      * 
      * <b>summary</b> : 
-     * <p>Backfills data for a task flow.</p>
+     * <p>Calls the BackFill operation to backfill data for a task flow.</p>
      * 
      * @param request BackFillRequest
      * @return BackFillResponse
@@ -951,7 +1186,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates multiple partitions for a table in a data lakehouse at a time.</p>
+     * <p>Creates multiple partitions for a data lakehouse table.</p>
      * 
      * @param tmpReq BatchCreateDataLakePartitionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1023,7 +1258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates multiple partitions for a table in a data lakehouse at a time.</p>
+     * <p>Creates multiple partitions for a data lakehouse table.</p>
      * 
      * @param request BatchCreateDataLakePartitionsRequest
      * @return BatchCreateDataLakePartitionsResponse
@@ -1035,7 +1270,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes multiple partitions of a table in a data lakehouse at a time.</p>
+     * <p>Deletes partitions of a lakehouse table in batches.</p>
      * 
      * @param request BatchDeleteDataLakePartitionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1095,7 +1330,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes multiple partitions of a table in a data lakehouse at a time.</p>
+     * <p>Deletes partitions of a lakehouse table in batches.</p>
      * 
      * @param request BatchDeleteDataLakePartitionsRequest
      * @return BatchDeleteDataLakePartitionsResponse
@@ -1107,7 +1342,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates multiple partitions of a table in a data lakehouse at a time.</p>
+     * <p>Updates the partition information of a lakehouse table in batches.</p>
      * 
      * @param tmpReq BatchUpdateDataLakePartitionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1171,7 +1406,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates multiple partitions of a table in a data lakehouse at a time.</p>
+     * <p>Updates the partition information of a lakehouse table in batches.</p>
      * 
      * @param request BatchUpdateDataLakePartitionsRequest
      * @return BatchUpdateDataLakePartitionsResponse
@@ -1183,7 +1418,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Purchases a pay-as-you-go Data Management (DMS) resource.</p>
+     * <p>Purchases a pay-as-you-go Data Management (DMS) product.</p>
      * 
      * @param request BuyPayAsYouGoOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1227,7 +1462,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Purchases a pay-as-you-go Data Management (DMS) resource.</p>
+     * <p>Purchases a pay-as-you-go Data Management (DMS) product.</p>
      * 
      * @param request BuyPayAsYouGoOrderRequest
      * @return BuyPayAsYouGoOrderResponse
@@ -1238,8 +1473,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Adjusts the sensitivity level of fields.</p>
+     * <p>Modifies the sensitivity level of a column.</p>
      * 
      * @param request ChangeColumnSecLevelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1294,8 +1532,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Adjusts the sensitivity level of fields.</p>
+     * <p>Modifies the sensitivity level of a column.</p>
      * 
      * @param request ChangeColumnSecLevelRequest
      * @return ChangeColumnSecLevelResponse
@@ -1375,14 +1616,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Usage notes:</p>
+     * <p>Additional information:</p>
      * <ul>
-     * <li>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</li>
-     * <li>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</li>
+     * <li>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Transfers the ownership of a task flow in a workspace of Data Management (DMS).</p>
+     * <p>Transfers the owner of a task flow in a DMS data warehouse development workspace.</p>
      * 
      * @param request ChangeLhDagOwnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1422,14 +1663,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Usage notes:</p>
+     * <p>Additional information:</p>
      * <ul>
-     * <li>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</li>
-     * <li>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</li>
+     * <li>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Transfers the ownership of a task flow in a workspace of Data Management (DMS).</p>
+     * <p>Transfers the owner of a task flow in a DMS data warehouse development workspace.</p>
      * 
      * @param request ChangeLhDagOwnerRequest
      * @return ChangeLhDagOwnerResponse
@@ -1440,363 +1681,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>Chat API with DMS Data Masking capabilities.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Chat API with DMS Data Masking capabilities.</p>
-     * 
-     * @param tmpReq ChatWithDesensitizeRequest
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ChatWithDesensitizeResponse
-     */
-    public ChatWithDesensitizeResponse chatWithDesensitizeWithOptions(ChatWithDesensitizeRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(tmpReq);
-        ChatWithDesensitizeShrinkRequest request = new ChatWithDesensitizeShrinkRequest();
-        com.aliyun.openapiutil.Client.convert(tmpReq, request);
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.messages)) {
-            request.messagesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.messages, "Messages", "json");
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.modalitiesList)) {
-            request.modalitiesListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.modalitiesList, "ModalitiesList", "json");
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.searchOptions)) {
-            request.searchOptionsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.searchOptions, "SearchOptions", "json");
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.stop)) {
-            request.stopShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.stop, "Stop", "json");
-        }
-
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.audioJson)) {
-            query.put("AudioJson", request.audioJson);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.desensitizationRule)) {
-            query.put("DesensitizationRule", request.desensitizationRule);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.enableCodeInterpreter)) {
-            query.put("EnableCodeInterpreter", request.enableCodeInterpreter);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.enableSearch)) {
-            query.put("EnableSearch", request.enableSearch);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.enableThinking)) {
-            query.put("EnableThinking", request.enableThinking);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
-            query.put("InstanceId", request.instanceId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.logprobs)) {
-            query.put("Logprobs", request.logprobs);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.maxTokens)) {
-            query.put("MaxTokens", request.maxTokens);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.modalitiesListShrink)) {
-            query.put("ModalitiesList", request.modalitiesListShrink);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
-            query.put("Model", request.model);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.needDesensitization)) {
-            query.put("NeedDesensitization", request.needDesensitization);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.presencePenalty)) {
-            query.put("PresencePenalty", request.presencePenalty);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.responseFormat)) {
-            query.put("ResponseFormat", request.responseFormat);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.searchOptionsShrink)) {
-            query.put("SearchOptions", request.searchOptionsShrink);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.seed)) {
-            query.put("Seed", request.seed);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.stopShrink)) {
-            query.put("Stop", request.stopShrink);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.temperature)) {
-            query.put("Temperature", request.temperature);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.thinkingBudget)) {
-            query.put("ThinkingBudget", request.thinkingBudget);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.topK)) {
-            query.put("TopK", request.topK);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.topLogprobs)) {
-            query.put("TopLogprobs", request.topLogprobs);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.topP)) {
-            query.put("TopP", request.topP);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.vlHighResolutionImages)) {
-            query.put("VlHighResolutionImages", request.vlHighResolutionImages);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.XDashScopeDataInspection)) {
-            query.put("XDashScopeDataInspection", request.XDashScopeDataInspection);
-        }
-
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.messagesShrink)) {
-            body.put("Messages", request.messagesShrink);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ChatWithDesensitize"),
-            new TeaPair("version", "2018-11-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "RPC"),
-            new TeaPair("reqBodyType", "formData"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ChatWithDesensitizeResponse());
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Chat API with DMS Data Masking capabilities.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Chat API with DMS Data Masking capabilities.</p>
-     * 
-     * @param request ChatWithDesensitizeRequest
-     * @return ChatWithDesensitizeResponse
-     */
-    public ChatWithDesensitizeResponse chatWithDesensitize(ChatWithDesensitizeRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.chatWithDesensitizeWithOptions(request, runtime);
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Chat SSE API with DMS Data Masking capability.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Chat SSE API with DMS Data Masking capability.</p>
-     * 
-     * @param tmpReq ChatWithDesensitizeSSERequest
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ChatWithDesensitizeSSEResponse
-     */
-    public ChatWithDesensitizeSSEResponse chatWithDesensitizeSSEWithOptions(ChatWithDesensitizeSSERequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(tmpReq);
-        ChatWithDesensitizeSSEShrinkRequest request = new ChatWithDesensitizeSSEShrinkRequest();
-        com.aliyun.openapiutil.Client.convert(tmpReq, request);
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.messages)) {
-            request.messagesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.messages, "Messages", "json");
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.modalitiesList)) {
-            request.modalitiesListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.modalitiesList, "ModalitiesList", "json");
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.searchOptions)) {
-            request.searchOptionsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.searchOptions, "SearchOptions", "json");
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.stop)) {
-            request.stopShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.stop, "Stop", "json");
-        }
-
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.audioJson)) {
-            query.put("AudioJson", request.audioJson);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.desensitizationRule)) {
-            query.put("DesensitizationRule", request.desensitizationRule);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.dimensions)) {
-            query.put("Dimensions", request.dimensions);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.enableCodeInterpreter)) {
-            query.put("EnableCodeInterpreter", request.enableCodeInterpreter);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.enableSearch)) {
-            query.put("EnableSearch", request.enableSearch);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.enableThinking)) {
-            query.put("EnableThinking", request.enableThinking);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.includeUsage)) {
-            query.put("IncludeUsage", request.includeUsage);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.input)) {
-            query.put("Input", request.input);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
-            query.put("InstanceId", request.instanceId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.logprobs)) {
-            query.put("Logprobs", request.logprobs);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.maxTokens)) {
-            query.put("MaxTokens", request.maxTokens);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.modalitiesListShrink)) {
-            query.put("ModalitiesList", request.modalitiesListShrink);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
-            query.put("Model", request.model);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.needDesensitization)) {
-            query.put("NeedDesensitization", request.needDesensitization);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.parameters)) {
-            query.put("Parameters", request.parameters);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.presencePenalty)) {
-            query.put("PresencePenalty", request.presencePenalty);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.responseFormat)) {
-            query.put("ResponseFormat", request.responseFormat);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.searchOptionsShrink)) {
-            query.put("SearchOptions", request.searchOptionsShrink);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.seed)) {
-            query.put("Seed", request.seed);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.stopShrink)) {
-            query.put("Stop", request.stopShrink);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.stream)) {
-            query.put("Stream", request.stream);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.temperature)) {
-            query.put("Temperature", request.temperature);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.thinkingBudget)) {
-            query.put("ThinkingBudget", request.thinkingBudget);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.toolChoice)) {
-            query.put("ToolChoice", request.toolChoice);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.tools)) {
-            query.put("Tools", request.tools);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.topK)) {
-            query.put("TopK", request.topK);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.topLogprobs)) {
-            query.put("TopLogprobs", request.topLogprobs);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.topP)) {
-            query.put("TopP", request.topP);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.vlHighResolutionImages)) {
-            query.put("VlHighResolutionImages", request.vlHighResolutionImages);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.XDashScopeDataInspection)) {
-            query.put("XDashScopeDataInspection", request.XDashScopeDataInspection);
-        }
-
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.messagesShrink)) {
-            body.put("Messages", request.messagesShrink);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ChatWithDesensitizeSSE"),
-            new TeaPair("version", "2018-11-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "RPC"),
-            new TeaPair("reqBodyType", "formData"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ChatWithDesensitizeSSEResponse());
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Chat SSE API with DMS Data Masking capability.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Chat SSE API with DMS Data Masking capability.</p>
-     * 
-     * @param request ChatWithDesensitizeSSERequest
-     * @return ChatWithDesensitizeSSEResponse
-     */
-    public ChatWithDesensitizeSSEResponse chatWithDesensitizeSSE(ChatWithDesensitizeSSERequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        return this.chatWithDesensitizeSSEWithOptions(request, runtime);
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Verify the permissions on multiple tables at a time.</p>
-     * 
-     * <b>summary</b> : 
-     * <p>Batch verify table permissions.</p>
+     * <p>Checks the permissions of data tables in batches.</p>
      * 
      * @param tmpReq CheckBatchTableAccessPermissionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1849,11 +1735,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>Verify the permissions on multiple tables at a time.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Batch verify table permissions.</p>
+     * <p>Checks the permissions of data tables in batches.</p>
      * 
      * @param request CheckBatchTableAccessPermissionRequest
      * @return CheckBatchTableAccessPermissionResponse
@@ -1865,10 +1748,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</p>
+     * <p>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询资产盘点任务的执行状态与进度信息</p>
+     * <p>Queries the execution status and progress information of an asset inventory task.</p>
      * 
      * @param request CheckInventoryJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1900,10 +1783,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</p>
+     * <p>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询资产盘点任务的执行状态与进度信息</p>
+     * <p>Queries the execution status and progress information of an asset inventory task.</p>
      * 
      * @param request CheckInventoryJobRequest
      * @return CheckInventoryJobResponse
@@ -1911,6 +1794,112 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CheckInventoryJobResponse checkInventoryJob(CheckInventoryJobRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.checkInventoryJobWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Clears all tables mounted under a specified level-1 business category.</p>
+     * 
+     * @param request ClearCategoryMountedTablesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ClearCategoryMountedTablesResponse
+     */
+    public ClearCategoryMountedTablesResponse clearCategoryMountedTablesWithOptions(ClearCategoryMountedTablesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.categoryId)) {
+            query.put("CategoryId", request.categoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ClearCategoryMountedTables"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ClearCategoryMountedTablesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Clears all tables mounted under a specified level-1 business category.</p>
+     * 
+     * @param request ClearCategoryMountedTablesRequest
+     * @return ClearCategoryMountedTablesResponse
+     */
+    public ClearCategoryMountedTablesResponse clearCategoryMountedTables(ClearCategoryMountedTablesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.clearCategoryMountedTablesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Clones a security rule set.</p>
+     * 
+     * @param request CloneStandardGroupRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CloneStandardGroupResponse
+     */
+    public CloneStandardGroupResponse cloneStandardGroupWithOptions(CloneStandardGroupRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupName)) {
+            query.put("GroupName", request.groupName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceGroupId)) {
+            query.put("SourceGroupId", request.sourceGroupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CloneStandardGroup"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CloneStandardGroupResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Clones a security rule set.</p>
+     * 
+     * @param request CloneStandardGroupRequest
+     * @return CloneStandardGroupResponse
+     */
+    public CloneStandardGroupResponse cloneStandardGroup(CloneStandardGroupRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.cloneStandardGroupWithOptions(request, runtime);
     }
 
     /**
@@ -1967,10 +1956,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</p>
+     * <p>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</p>
      * 
      * <b>summary</b> : 
-     * <p>确认盘点任务中的单条知识，将其标记为已认证</p>
+     * <p>Confirms a single knowledge entry in an inventory task and marks it as certified.</p>
      * 
      * @param request ConfirmInventoryKnowledgeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2010,10 +1999,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</p>
+     * <p>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</p>
      * 
      * <b>summary</b> : 
-     * <p>确认盘点任务中的单条知识，将其标记为已认证</p>
+     * <p>Confirms a single knowledge entry in an inventory task and marks it as certified.</p>
      * 
      * @param request ConfirmInventoryKnowledgeRequest
      * @return ConfirmInventoryKnowledgeResponse
@@ -2365,11 +2354,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-     * This operation can be used only for MySQL databases.</p>
+     * <p>This API currently supports only MySQL instances under Security Collaboration control mode.
+     * For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a ticket for clearing historical data.</p>
+     * <p>Create a Historical Data Cleanup ticket.</p>
      * 
      * @param tmpReq CreateDataCronClearOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2427,11 +2416,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-     * This operation can be used only for MySQL databases.</p>
+     * <p>This API currently supports only MySQL instances under Security Collaboration control mode.
+     * For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a ticket for clearing historical data.</p>
+     * <p>Create a Historical Data Cleanup ticket.</p>
      * 
      * @param request CreateDataCronClearOrderRequest
      * @return CreateDataCronClearOrderResponse
@@ -2442,6 +2431,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a ticket to export an SQL result set.</p>
      * 
@@ -2508,6 +2500,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a ticket to export an SQL result set.</p>
      * 
@@ -2521,10 +2516,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</p>
+     * <p>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+     * For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a ticket for importing data to Data Management (DMS).</p>
+     * <p>Creates a data import ticket.</p>
      * 
      * @param tmpReq CreateDataImportOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2586,10 +2582,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</p>
+     * <p>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+     * For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a ticket for importing data to Data Management (DMS).</p>
+     * <p>Creates a data import ticket.</p>
      * 
      * @param request CreateDataImportOrderRequest
      * @return CreateDataImportOrderResponse
@@ -2601,7 +2598,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a database in a data lakehouse.</p>
+     * <p>Creates a data lakehouse database.</p>
      * 
      * @param tmpReq CreateDataLakeDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2667,7 +2664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a database in a data lakehouse.</p>
+     * <p>Creates a data lakehouse database.</p>
      * 
      * @param request CreateDataLakeDatabaseRequest
      * @return CreateDataLakeDatabaseResponse
@@ -2679,7 +2676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom function in a data lakehouse.</p>
+     * <p>Creates a custom function for the data lakehouse.</p>
      * 
      * @param tmpReq CreateDataLakeFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2739,7 +2736,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a custom function in a data lakehouse.</p>
+     * <p>Creates a custom function for the data lakehouse.</p>
      * 
      * @param request CreateDataLakeFunctionRequest
      * @return CreateDataLakeFunctionResponse
@@ -2751,7 +2748,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a partition for a table in a data lakehouse.</p>
+     * <p>Creates a partition for a data lakehouse table.</p>
      * 
      * @param tmpReq CreateDataLakePartitionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2823,7 +2820,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a partition for a table in a data lakehouse.</p>
+     * <p>Creates a partition for a data lakehouse table.</p>
      * 
      * @param request CreateDataLakePartitionRequest
      * @return CreateDataLakePartitionResponse
@@ -2835,7 +2832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a table in a data lakehouse.</p>
+     * <p>Creates a lakehouse table.</p>
      * 
      * @param tmpReq CreateDataLakeTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2895,7 +2892,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a table in a data lakehouse.</p>
+     * <p>Creates a lakehouse table.</p>
      * 
      * @param request CreateDataLakeTableRequest
      * @return CreateDataLakeTableResponse
@@ -2978,6 +2975,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a database export ticket.</p>
      * 
@@ -3040,6 +3040,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a database export ticket.</p>
      * 
@@ -3122,8 +3125,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DbInstancePassword", request.dbInstancePassword);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.dbManageType)) {
+            query.put("DbManageType", request.dbManageType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.dbResourceId)) {
             query.put("DbResourceId", request.dbResourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dbResourceQuota)) {
+            query.put("DbResourceQuota", request.dbResourceQuota);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.dbStorageSize)) {
@@ -3365,11 +3376,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-     * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</p>
+     * <p>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a lock-free change ticket.</p>
+     * <p>Creates a forecast agent instance.</p>
+     * 
+     * @param request CreateForecastAgentRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateForecastAgentResponse
+     */
+    public CreateForecastAgentResponse createForecastAgentWithOptions(CreateForecastAgentRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataRegion)) {
+            query.put("DataRegion", request.dataRegion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateForecastAgent"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateForecastAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a forecast agent instance.</p>
+     * 
+     * @param request CreateForecastAgentRequest
+     * @return CreateForecastAgentResponse
+     */
+    public CreateForecastAgentResponse createForecastAgent(CreateForecastAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createForecastAgentWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</li>
+     * <li>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Create a lockless change ticket.</p>
      * 
      * @param tmpReq CreateFreeLockCorrectOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3431,11 +3498,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-     * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</p>
+     * <ul>
+     * <li>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</li>
+     * <li>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a lock-free change ticket.</p>
+     * <p>Create a lockless change ticket.</p>
      * 
      * @param request CreateFreeLockCorrectOrderRequest
      * @return CreateFreeLockCorrectOrderResponse
@@ -3447,10 +3516,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</p>
+     * <p>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>创建资产盘点任务，对指定实例/数据库/表进行知识盘点</p>
+     * <p>Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.</p>
      * 
      * @param request CreateInventoryJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3482,10 +3551,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</p>
+     * <p>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>创建资产盘点任务，对指定实例/数据库/表进行知识盘点</p>
+     * <p>Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.</p>
      * 
      * @param request CreateInventoryJobRequest
      * @return CreateInventoryJobResponse
@@ -3497,8 +3566,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</p>
      * <ul>
+     * <li>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</li>
      * </ul>
      * 
@@ -3563,8 +3632,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</p>
      * <ul>
+     * <li>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</li>
      * </ul>
      * 
@@ -3581,7 +3650,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a logical database in Data Management (DMS).</p>
+     * <p>Create a DMS logical database.</p>
      * 
      * @param tmpReq CreateLogicDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3627,7 +3696,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a logical database in Data Management (DMS).</p>
+     * <p>Create a DMS logical database.</p>
      * 
      * @param request CreateLogicDatabaseRequest
      * @return CreateLogicDatabaseResponse
@@ -3639,7 +3708,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Asset Category</p>
+     * <p>Creates an asset category.</p>
      * 
      * @param tmpReq CreateMetaCategoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3697,7 +3766,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Asset Category</p>
+     * <p>Creates an asset category.</p>
      * 
      * @param request CreateMetaCategoryRequest
      * @return CreateMetaCategoryResponse
@@ -3709,12 +3778,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</p>
+     * <p>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</p>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</li>
+     * <li>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</li>
+     * <li>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</li>
+     * <li>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</li>
+     * <li>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3739,6 +3808,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
             query.put("Comment", request.comment);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentId)) {
+            query.put("ParentId", request.parentId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.pluginType)) {
@@ -3782,12 +3855,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</p>
+     * <p>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</p>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</li>
+     * <li>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</li>
+     * <li>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</li>
+     * <li>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</li>
+     * <li>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3880,13 +3953,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</li>
-     * <li>The database instance resides in the China (Hangzhou) or China (Beijing) region.</li>
-     * <li>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</li>
+     * <li>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</li>
+     * <li>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</li>
+     * <li>Your user role is Administrator, DBA, or the owner of the target instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the secure access proxy feature for a database instance.</p>
+     * <p>Invokes the CreateProxy operation to enable the data security access feature for an instance.</p>
      * 
      * @param request CreateProxyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3931,13 +4004,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</li>
-     * <li>The database instance resides in the China (Hangzhou) or China (Beijing) region.</li>
-     * <li>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</li>
+     * <li>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</li>
+     * <li>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</li>
+     * <li>Your user role is Administrator, DBA, or the owner of the target instance.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables the secure access proxy feature for a database instance.</p>
+     * <p>Invokes the CreateProxy operation to enable the data security access feature for an instance.</p>
      * 
      * @param request CreateProxyRequest
      * @return CreateProxyResponse
@@ -4020,6 +4093,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Executes a schema design ticket.</p>
      * 
@@ -4072,6 +4148,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Executes a schema design ticket.</p>
      * 
@@ -4266,6 +4345,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a schema synchronization ticket.</p>
      * 
@@ -4324,6 +4406,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a schema synchronization ticket.</p>
      * 
@@ -4465,7 +4550,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to upload an attachment file.</p>
+     * <p>Creates a file upload task.</p>
      * 
      * @param request CreateUploadFileJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4509,7 +4594,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to upload an attachment file.</p>
+     * <p>Creates a file upload task.</p>
      * 
      * @param request CreateUploadFileJobRequest
      * @return CreateUploadFileJobResponse
@@ -4521,7 +4606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.</p>
+     * <p>Creates an Object Storage Service (OSS) file upload task.</p>
      * 
      * @param tmpReq CreateUploadOSSFileJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4571,7 +4656,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.</p>
+     * <p>Creates an Object Storage Service (OSS) file upload task.</p>
      * 
      * @param request CreateUploadOSSFileJobRequest
      * @return CreateUploadOSSFileJobResponse
@@ -4582,11 +4667,115 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates an approval node.</p>
+     * 
+     * @param request CreateWorkFlowNodeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateWorkFlowNodeResponse
+     */
+    public CreateWorkFlowNodeResponse createWorkFlowNodeWithOptions(CreateWorkFlowNodeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
+            query.put("Comment", request.comment);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeName)) {
+            query.put("NodeName", request.nodeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userIdList)) {
+            query.put("UserIdList", request.userIdList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateWorkFlowNode"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateWorkFlowNodeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an approval node.</p>
+     * 
+     * @param request CreateWorkFlowNodeRequest
+     * @return CreateWorkFlowNodeResponse
+     */
+    public CreateWorkFlowNodeResponse createWorkFlowNode(CreateWorkFlowNodeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createWorkFlowNodeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an approval template.</p>
+     * 
+     * @param request CreateWorkFlowTemplateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateWorkFlowTemplateResponse
+     */
+    public CreateWorkFlowTemplateResponse createWorkFlowTemplateWithOptions(CreateWorkFlowTemplateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
+            query.put("Comment", request.comment);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeIdList)) {
+            query.put("NodeIdList", request.nodeIdList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateName)) {
+            query.put("TemplateName", request.templateName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateWorkFlowTemplate"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateWorkFlowTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates an approval template.</p>
+     * 
+     * @param request CreateWorkFlowTemplateRequest
+     * @return CreateWorkFlowTemplateResponse
+     */
+    public CreateWorkFlowTemplateResponse createWorkFlowTemplate(CreateWorkFlowTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createWorkFlowTemplateWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Prerequisites</h2>
+     * <h2>Before you begin</h2>
      * <ul>
-     * <li>A virtual private cloud (VPC) is created.</li>
-     * <li>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4640,10 +4829,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Prerequisites</h2>
+     * <h2>Before you begin</h2>
      * <ul>
-     * <li>A virtual private cloud (VPC) is created.</li>
-     * <li>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4807,7 +4996,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a database from a data lakehouse.</p>
+     * <p>Deletes a lakehouse database.</p>
      * 
      * @param request DeleteDataLakeDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4855,7 +5044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a database from a data lakehouse.</p>
+     * <p>Deletes a lakehouse database.</p>
      * 
      * @param request DeleteDataLakeDatabaseRequest
      * @return DeleteDataLakeDatabaseResponse
@@ -4867,7 +5056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a user-defined function in a data lakehouse.</p>
+     * <p>Deletes a custom function in the data lakehouse.</p>
      * 
      * @param request DeleteDataLakeFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4919,7 +5108,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a user-defined function in a data lakehouse.</p>
+     * <p>Deletes a custom function in the data lakehouse.</p>
      * 
      * @param request DeleteDataLakeFunctionRequest
      * @return DeleteDataLakeFunctionResponse
@@ -4931,7 +5120,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a partition from a table in a data lakehouse.</p>
+     * <p>Deletes a partition of a data lakehouse table.</p>
      * 
      * @param tmpReq DeleteDataLakePartitionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4997,7 +5186,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a partition from a table in a data lakehouse.</p>
+     * <p>Deletes a partition of a data lakehouse table.</p>
      * 
      * @param request DeleteDataLakePartitionRequest
      * @return DeleteDataLakePartitionResponse
@@ -5009,7 +5198,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a table from a data lakehouse.</p>
+     * <p>Deletes a lakehouse table.</p>
      * 
      * @param request DeleteDataLakeTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5061,7 +5250,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a table from a data lakehouse.</p>
+     * <p>Deletes a lakehouse table.</p>
      * 
      * @param request DeleteDataLakeTableRequest
      * @return DeleteDataLakeTableResponse
@@ -5135,7 +5324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a workspace.</p>
+     * <p>Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.</p>
      * 
      * @param request DeleteLakeHouseSpaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5171,7 +5360,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a workspace.</p>
+     * <p>Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.</p>
      * 
      * @param request DeleteLakeHouseSpaceRequest
      * @return DeleteLakeHouseSpaceResponse
@@ -5183,11 +5372,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</p>
+     * <p>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes a workspace member or a task flow developer in Data Management (DMS).</p>
+     * <p>Deletes members or task flow developers from a DMS data warehouse development project workspace.</p>
      * 
      * @param tmpReq DeleteLhMembersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5237,11 +5425,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</p>
+     * <p>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes a workspace member or a task flow developer in Data Management (DMS).</p>
+     * <p>Deletes members or task flow developers from a DMS data warehouse development project workspace.</p>
      * 
      * @param request DeleteLhMembersRequest
      * @return DeleteLhMembersResponse
@@ -5773,13 +5960,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</p>
-     * <blockquote>
-     * <p> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</p>
+     * <ul>
+     * <li>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</li>
+     * <li>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<blockquote>
+     * <p>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an Alibaba Cloud account that is no longer used.</p>
+     * <p>Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).</p>
      * 
      * @param request DeleteUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5815,13 +6005,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</p>
-     * <blockquote>
-     * <p> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</p>
+     * <ul>
+     * <li>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</li>
+     * <li>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<blockquote>
+     * <p>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an Alibaba Cloud account that is no longer used.</p>
+     * <p>Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).</p>
      * 
      * @param request DeleteUserRequest
      * @return DeleteUserResponse
@@ -5889,7 +6082,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.</p>
+     * <p>用于创建DIFY实例及相关资源，支持自定义配置。</p>
      * 
      * @param request DescribeDifyAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5945,7 +6138,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.</p>
+     * <p>用于创建DIFY实例及相关资源，支持自定义配置。</p>
      * 
      * @param request DescribeDifyAttributeRequest
      * @return DescribeDifyAttributeResponse
@@ -6177,6 +6370,110 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Only database instances whose control mode is Security Collaboration can call this API.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a forecast agent instance.</p>
+     * 
+     * @param request DescribeForecastAgentRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeForecastAgentResponse
+     */
+    public DescribeForecastAgentResponse describeForecastAgentWithOptions(DescribeForecastAgentRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataRegion)) {
+            query.put("DataRegion", request.dataRegion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceUuid)) {
+            query.put("InstanceUuid", request.instanceUuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeForecastAgent"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeForecastAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Only database instances whose control mode is Security Collaboration can call this API.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a forecast agent instance.</p>
+     * 
+     * @param request DescribeForecastAgentRequest
+     * @return DescribeForecastAgentResponse
+     */
+    public DescribeForecastAgentResponse describeForecastAgent(DescribeForecastAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeForecastAgentWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves OSS direct upload credentials for asset inventory files.</p>
+     * 
+     * @param request DescribeInventoryFileUploadSignatureRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeInventoryFileUploadSignatureResponse
+     */
+    public DescribeInventoryFileUploadSignatureResponse describeInventoryFileUploadSignatureWithOptions(DescribeInventoryFileUploadSignatureRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobToken)) {
+            query.put("JobToken", request.jobToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeInventoryFileUploadSignature"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeInventoryFileUploadSignatureResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves OSS direct upload credentials for asset inventory files.</p>
+     * 
+     * @param request DescribeInventoryFileUploadSignatureRequest
+     * @return DescribeInventoryFileUploadSignatureResponse
+     */
+    public DescribeInventoryFileUploadSignatureResponse describeInventoryFileUploadSignature(DescribeInventoryFileUploadSignatureRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeInventoryFileUploadSignatureWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>The effect of disabling a user by calling this operation is the same as that of disabling a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to disable a user that is temporarily not used in DMS Enterprise. After the user is disabled, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</p>
      * <blockquote>
      * <p> This operation only stops the Alibaba Cloud account or RAM user from logging on to DMS Enterprise of the enterprise, rather than actually disabling the Alibaba Cloud account or RAM user. After the user is disabled, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is enabled again. The disabled user, however, still exists in DMS Enterprise.</p>
@@ -6236,6 +6533,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Downloads the parsing result of a data tracking task.</p>
      * 
@@ -6318,6 +6618,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Downloads the parsing result of a data tracking task.</p>
      * 
@@ -6331,7 +6634,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Edits the information about a logical database.</p>
+     * <p>Updates the information of a logical database.</p>
      * 
      * @param tmpReq EditLogicDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6381,7 +6684,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Edits the information about a logical database.</p>
+     * <p>Updates the information of a logical database.</p>
      * 
      * @param request EditLogicDatabaseRequest
      * @return EditLogicDatabaseResponse
@@ -6396,7 +6699,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Edits the business knowledge of the metadata represented by the specified GUID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Edits the metadata business knowledge for specified GUIDs.</p>
+     * <p>Edits the business knowledge of the metadata specified by the GUID.</p>
      * 
      * @param request EditMetaKnowledgeAssetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6447,7 +6750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Edits the business knowledge of the metadata represented by the specified GUID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Edits the metadata business knowledge for specified GUIDs.</p>
+     * <p>Edits the business knowledge of the metadata specified by the GUID.</p>
      * 
      * @param request EditMetaKnowledgeAssetRequest
      * @return EditMetaKnowledgeAssetResponse
@@ -6455,6 +6758,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public EditMetaKnowledgeAssetResponse editMetaKnowledgeAsset(EditMetaKnowledgeAssetRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.editMetaKnowledgeAssetWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</p>
+     * 
+     * @param request EditTableAssetInfoRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EditTableAssetInfoResponse
+     */
+    public EditTableAssetInfoResponse editTableAssetInfoWithOptions(EditTableAssetInfoRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.assetDescription)) {
+            query.put("AssetDescription", request.assetDescription);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dbId)) {
+            query.put("DbId", request.dbId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.summary)) {
+            query.put("Summary", request.summary);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tableName)) {
+            query.put("TableName", request.tableName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
+            query.put("Tid", request.tid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            query.put("Title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EditTableAssetInfo"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EditTableAssetInfoResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</p>
+     * 
+     * @param request EditTableAssetInfoRequest
+     * @return EditTableAssetInfoResponse
+     */
+    public EditTableAssetInfoResponse editTableAssetInfo(EditTableAssetInfoRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.editTableAssetInfoWithOptions(request, runtime);
     }
 
     /**
@@ -6518,8 +6891,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in Security Collaboration control mode support this API.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Submits a ticket for data change.</p>
+     * <p>Execute a data change ticket.</p>
      * 
      * @param tmpReq ExecuteDataCorrectRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6568,8 +6944,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in Security Collaboration control mode support this API.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Submits a ticket for data change.</p>
+     * <p>Execute a data change ticket.</p>
      * 
      * @param request ExecuteDataCorrectRequest
      * @return ExecuteDataCorrectResponse
@@ -6580,6 +6959,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances whose control mode is set to Security Collaboration can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Executes a data export ticket.</p>
      * 
@@ -6630,6 +7012,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances whose control mode is set to Security Collaboration can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Executes a data export ticket.</p>
      * 
@@ -6643,10 +7028,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for instances that are managed in Security Collaboration mode.</p>
+     * <ul>
+     * <li>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</li>
+     * <li>This API operation does not support NoSQL databases.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Executes SQL statements.</p>
+     * <p>Executes an SQL script.</p>
      * 
      * @param request ExecuteScriptRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6694,10 +7082,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for instances that are managed in Security Collaboration mode.</p>
+     * <ul>
+     * <li>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</li>
+     * <li>This API operation does not support NoSQL databases.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Executes SQL statements.</p>
+     * <p>Executes an SQL script.</p>
      * 
      * @param request ExecuteScriptRequest
      * @return ExecuteScriptResponse
@@ -6769,10 +7160,138 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</p>
+     * <p>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.</p>
+     * <p>Exports the full list of table assets in an inventory task to an XLSX file.</p>
+     * 
+     * @param request ExportInventoryAssetRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ExportInventoryAssetResponse
+     */
+    public ExportInventoryAssetResponse exportInventoryAssetWithOptions(ExportInventoryAssetRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ExportInventoryAsset"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ExportInventoryAssetResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Exports the full list of table assets in an inventory task to an XLSX file.</p>
+     * 
+     * @param request ExportInventoryAssetRequest
+     * @return ExportInventoryAssetResponse
+     */
+    public ExportInventoryAssetResponse exportInventoryAsset(ExportInventoryAssetRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.exportInventoryAssetWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Exports the full list of knowledge generated by an inventory task to an XLSX file.</p>
+     * 
+     * @param request ExportInventoryKnowledgeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ExportInventoryKnowledgeResponse
+     */
+    public ExportInventoryKnowledgeResponse exportInventoryKnowledgeWithOptions(ExportInventoryKnowledgeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.showType)) {
+            query.put("ShowType", request.showType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ExportInventoryKnowledge"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ExportInventoryKnowledgeResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Exports the full list of knowledge generated by an inventory task to an XLSX file.</p>
+     * 
+     * @param request ExportInventoryKnowledgeRequest
+     * @return ExportInventoryKnowledgeResponse
+     */
+    public ExportInventoryKnowledgeResponse exportInventoryKnowledge(ExportInventoryKnowledgeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.exportInventoryKnowledgeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</p>
      * 
      * @param request FixSqlByMetaAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6820,10 +7339,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</p>
+     * <p>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.</p>
+     * <p>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</p>
      * 
      * @param request FixSqlByMetaAgentRequest
      * @return FixSqlByMetaAgentResponse
@@ -6835,7 +7354,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Database knowledge base data supplementation interface</p>
+     * <p>数据库知识库补数据接口</p>
      * 
      * @param request GenMetaKnowledgeAssetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6867,7 +7386,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Database knowledge base data supplementation interface</p>
+     * <p>数据库知识库补数据接口</p>
      * 
      * @param request GenMetaKnowledgeAssetRequest
      * @return GenMetaKnowledgeAssetResponse
@@ -6879,18 +7398,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
-     * <ul>
-     * <li>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</li>
-     * <li>用户需要提供数据库ID (<code>dbId</code>) 和实例ID (<code>instanceId</code>)，以及想要查询的问题描述 (<code>question</code>)。</li>
-     * <li>可选参数包括业务知识 (<code>knowledge</code>)、数据库方言 (<code>dialect</code>)、历史消息 (<code>history</code>)、算法级别 (<code>level</code>) 和指定模型名称 (<code>model</code>)。</li>
-     * <li><code>dialect</code> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<code>level</code> 默认值为 &quot;base&quot;，代表基础级别的处理。</li>
-     * <li>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <code>dbId</code> 将为0，表明这是一个跨库查询。</li>
-     * <li>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</li>
-     * </ul>
+     * <p>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.</p>
+     * <p>This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.</p>
      * 
      * @param request GenerateSqlFromNLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6950,18 +7461,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
-     * <ul>
-     * <li>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</li>
-     * <li>用户需要提供数据库ID (<code>dbId</code>) 和实例ID (<code>instanceId</code>)，以及想要查询的问题描述 (<code>question</code>)。</li>
-     * <li>可选参数包括业务知识 (<code>knowledge</code>)、数据库方言 (<code>dialect</code>)、历史消息 (<code>history</code>)、算法级别 (<code>level</code>) 和指定模型名称 (<code>model</code>)。</li>
-     * <li><code>dialect</code> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<code>level</code> 默认值为 &quot;base&quot;，代表基础级别的处理。</li>
-     * <li>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <code>dbId</code> 将为0，表明这是一个跨库查询。</li>
-     * <li>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</li>
-     * </ul>
+     * <p>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.</p>
+     * <p>This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.</p>
      * 
      * @param request GenerateSqlFromNLRequest
      * @return GenerateSqlFromNLResponse
@@ -6972,8 +7475,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+     * The OrderId parameter is required.</p>
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>获取大模型工单审批建议</p>
+     * <p>Retrieves ticket approval suggestions generated by a large language model.</p>
      * 
      * @param request GetAIOrderApprovalCommentSSERequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7008,8 +7518,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+     * The OrderId parameter is required.</p>
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>获取大模型工单审批建议</p>
+     * <p>Retrieves ticket approval suggestions generated by a large language model.</p>
      * 
      * @param request GetAIOrderApprovalCommentSSERequest
      * @return GetAIOrderApprovalCommentSSEResponse
@@ -7121,10 +7638,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a permission template.</p>
+     * <p>Retrieves the details of a permission template.</p>
      * 
      * @param request GetAuthorityTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7160,10 +7677,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a permission template.</p>
+     * <p>Retrieves the details of a permission template.</p>
      * 
      * @param request GetAuthorityTemplateRequest
      * @return GetAuthorityTemplateResponse
@@ -7477,7 +7994,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the download URL of the backup file for the specified ticket.</p>
+     * <p>Retrieves the download URL for the backup file of a data change ticket.</p>
      * 
      * @param tmpReq GetDataCorrectBackupFilesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7523,7 +8040,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the download URL of the backup file for the specified ticket.</p>
+     * <p>Retrieves the download URL for the backup file of a data change ticket.</p>
      * 
      * @param request GetDataCorrectBackupFilesRequest
      * @return GetDataCorrectBackupFilesResponse
@@ -7685,7 +8202,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a data change, lock-free data change, or data import task.</p>
+     * <p>Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.</p>
      * 
      * @param request GetDataCorrectTaskDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7721,7 +8238,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a data change, lock-free data change, or data import task.</p>
+     * <p>Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.</p>
      * 
      * @param request GetDataCorrectTaskDetailRequest
      * @return GetDataCorrectTaskDetailResponse
@@ -7987,10 +8504,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL statements used for data import in a ticket.</p>
+     * <p>Retrieves the SQL statements for data import.</p>
      * 
      * @param request GetDataImportSQLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8030,10 +8547,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL statements used for data import in a ticket.</p>
+     * <p>Retrieves the SQL statements for data import.</p>
      * 
      * @param request GetDataImportSQLRequest
      * @return GetDataImportSQLResponse
@@ -8045,7 +8562,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the data catalog of the data lake.</p>
+     * <p>Retrieves the data catalog of a data lake.</p>
      * 
      * @param request GetDataLakeCatalogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8089,7 +8606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the data catalog of the data lake.</p>
+     * <p>Retrieves the data catalog of a data lake.</p>
      * 
      * @param request GetDataLakeCatalogRequest
      * @return GetDataLakeCatalogResponse
@@ -8101,7 +8618,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about the database in the data lake.</p>
+     * <p>Retrieves database information from a data lake.</p>
      * 
      * @param request GetDataLakeDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8149,7 +8666,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about the database in the data lake.</p>
+     * <p>Retrieves database information from a data lake.</p>
      * 
      * @param request GetDataLakeDatabaseRequest
      * @return GetDataLakeDatabaseResponse
@@ -8161,7 +8678,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the details about a user-defined function in a data lakehouse.</p>
+     * <p>Call this API to retrieve the details of a data lake user-defined function.</p>
      * 
      * @param request GetDataLakeFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8213,7 +8730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the details about a user-defined function in a data lakehouse.</p>
+     * <p>Call this API to retrieve the details of a data lake user-defined function.</p>
      * 
      * @param request GetDataLakeFunctionRequest
      * @return GetDataLakeFunctionResponse
@@ -8225,7 +8742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a partition of a table in a data lakehouse.</p>
+     * <p>Call this API to retrieve details of a lake house table partition.</p>
      * 
      * @param tmpReq GetDataLakePartitionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8287,7 +8804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a partition of a table in a data lakehouse.</p>
+     * <p>Call this API to retrieve details of a lake house table partition.</p>
      * 
      * @param request GetDataLakePartitionRequest
      * @return GetDataLakePartitionResponse
@@ -8299,7 +8816,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes this API to obtain table info in the data lake.</p>
+     * <p>Retrieves table information from a data lake.</p>
      * 
      * @param request GetDataLakeTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8351,7 +8868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes this API to obtain table info in the data lake.</p>
+     * <p>Retrieves table information from a data lake.</p>
      * 
      * @param request GetDataLakeTableRequest
      * @return GetDataLakeTableResponse
@@ -8363,7 +8880,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the progress of a data tracking task.</p>
+     * <p>Retrieves the progress of a data tracking task.</p>
      * 
      * @param request GetDataTrackJobDegreeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8399,7 +8916,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the progress of a data tracking task.</p>
+     * <p>Retrieves the progress of a data tracking task.</p>
      * 
      * @param request GetDataTrackJobDegreeRequest
      * @return GetDataTrackJobDegreeResponse
@@ -8411,7 +8928,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the metadata of tables involved in a data tracking task.</p>
+     * <p>Retrieves the metadata of a data tracking table.</p>
      * 
      * @param request GetDataTrackJobTableMetaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8447,7 +8964,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the metadata of tables involved in a data tracking task.</p>
+     * <p>Retrieves the metadata of a data tracking table.</p>
      * 
      * @param request GetDataTrackJobTableMetaRequest
      * @return GetDataTrackJobTableMetaResponse
@@ -8507,7 +9024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries details of a specific database.</p>
+     * <p>Retrieves the details of a specific database.</p>
      * 
      * @param request GetDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8559,7 +9076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries details of a specific database.</p>
+     * <p>Retrieves the details of a specific database.</p>
      * 
      * @param request GetDatabaseRequest
      * @return GetDatabaseResponse
@@ -8668,8 +9185,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the details of a database instance.</p>
+     * <p>Retrieves the list of forecast agents.</p>
+     * 
+     * @param request GetForecastAgentInstanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetForecastAgentInstanceResponse
+     */
+    public GetForecastAgentInstanceResponse getForecastAgentInstanceWithOptions(GetForecastAgentInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataRegion)) {
+            query.put("DataRegion", request.dataRegion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetForecastAgentInstance"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetForecastAgentInstanceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the list of forecast agents.</p>
+     * 
+     * @param request GetForecastAgentInstanceRequest
+     * @return GetForecastAgentInstanceResponse
+     */
+    public GetForecastAgentInstanceResponse getForecastAgentInstance(GetForecastAgentInstanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getForecastAgentInstanceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of an instance.</p>
      * 
      * @param request GetInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8717,7 +9284,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a database instance.</p>
+     * <p>Retrieves the details of an instance.</p>
      * 
      * @param request GetInstanceRequest
      * @return GetInstanceResponse
@@ -8783,10 +9350,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You are a DMS administrator or a database administrator (DBA).</p>
+     * <p>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a workspace based on the workspace name in Data Management (DMS).</p>
+     * <p>Queries the status of an asynchronous export task for inventory results.</p>
+     * 
+     * @param request GetInventoryExportTaskStatusRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetInventoryExportTaskStatusResponse
+     */
+    public GetInventoryExportTaskStatusResponse getInventoryExportTaskStatusWithOptions(GetInventoryExportTaskStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.exportTaskId)) {
+            query.put("ExportTaskId", request.exportTaskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetInventoryExportTaskStatus"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetInventoryExportTaskStatusResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status of an asynchronous export task for inventory results.</p>
+     * 
+     * @param request GetInventoryExportTaskStatusRequest
+     * @return GetInventoryExportTaskStatusResponse
+     */
+    public GetInventoryExportTaskStatusResponse getInventoryExportTaskStatus(GetInventoryExportTaskStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getInventoryExportTaskStatusWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The user role must be administrator or DBA.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the information about a DMS data warehouse development project workspace by workspace name.</p>
      * 
      * @param request GetLhSpaceByNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8822,10 +9439,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You are a DMS administrator or a database administrator (DBA).</p>
+     * <p>The user role must be administrator or DBA.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a workspace based on the workspace name in Data Management (DMS).</p>
+     * <p>Queries the information about a DMS data warehouse development project workspace by workspace name.</p>
      * 
      * @param request GetLhSpaceByNameRequest
      * @return GetLhSpaceByNameResponse
@@ -8885,6 +9502,49 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.</p>
+     * 
+     * @param request GetMetaAgentTrialPurchaseStatusRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetMetaAgentTrialPurchaseStatusResponse
+     */
+    public GetMetaAgentTrialPurchaseStatusResponse getMetaAgentTrialPurchaseStatusWithOptions(GetMetaAgentTrialPurchaseStatusRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = new com.aliyun.teaopenapi.models.OpenApiRequest();
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetMetaAgentTrialPurchaseStatus"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetMetaAgentTrialPurchaseStatusResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.</p>
+     * 
+     * @param request GetMetaAgentTrialPurchaseStatusRequest
+     * @return GetMetaAgentTrialPurchaseStatusResponse
+     */
+    public GetMetaAgentTrialPurchaseStatusResponse getMetaAgentTrialPurchaseStatus(GetMetaAgentTrialPurchaseStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getMetaAgentTrialPurchaseStatusWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
      * 
      * <b>summary</b> : 
@@ -8939,10 +9599,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
+     * <p>Only database instances in the Security Collaboration control mode can call this API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of columns and indexes in a table.</p>
+     * <p>Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.</p>
      * 
      * @param request GetMetaTableDetailInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8982,10 +9642,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
+     * <p>Only database instances in the Security Collaboration control mode can call this API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of columns and indexes in a table.</p>
+     * <p>Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.</p>
      * 
      * @param request GetMetaTableDetailInfoRequest
      * @return GetMetaTableDetailInfoResponse
@@ -9122,6 +9782,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries the download URL of the attachment of a ticket.</p>
      * 
@@ -9158,6 +9821,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries the download URL of the attachment of a ticket.</p>
      * 
@@ -9307,10 +9973,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</p>
+     * <p>This API is applicable for obtaining permissions for: <strong>database-permission</strong>, <strong>table-permission</strong>, and <strong>sensitive column-permission</strong>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a ticket that applies for permissions.</p>
+     * <p>Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.</p>
      * 
      * @param request GetPermApplyOrderDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9346,10 +10012,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</p>
+     * <p>This API is applicable for obtaining permissions for: <strong>database-permission</strong>, <strong>table-permission</strong>, and <strong>sensitive column-permission</strong>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a ticket that applies for permissions.</p>
+     * <p>Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.</p>
      * 
      * @param request GetPermApplyOrderDetailRequest
      * @return GetPermApplyOrderDetailResponse
@@ -9765,7 +10431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the analysis result of a schema synchronization task.</p>
+     * <p>Retrieves the analysis results of a schema synchronization task.</p>
      * 
      * @param request GetStructSyncJobAnalyzeResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9813,7 +10479,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the analysis result of a schema synchronization task.</p>
+     * <p>Retrieves the analysis results of a schema synchronization task.</p>
      * 
      * @param request GetStructSyncJobAnalyzeResultRequest
      * @return GetStructSyncJobAnalyzeResultResponse
@@ -9921,10 +10587,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</p>
+     * <p>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询表的字段知识列表，包含字段元信息、业务描述、安全信息等</p>
+     * <p>Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.</p>
      * 
      * @param request GetTableColumnListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9960,10 +10626,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</p>
+     * <p>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询表的字段知识列表，包含字段元信息、业务描述、安全信息等</p>
+     * <p>Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.</p>
      * 
      * @param request GetTableColumnListRequest
      * @return GetTableColumnListResponse
@@ -10071,7 +10737,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.</p>
+     * <p>Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.</p>
      * 
      * @param request GetTableDesignProjectInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10107,7 +10773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.</p>
+     * <p>Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.</p>
      * 
      * @param request GetTableDesignProjectInfoRequest
      * @return GetTableDesignProjectInfoResponse
@@ -10119,10 +10785,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</p>
+     * <p>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询表的业务知识/使用说明（业务描述、摘要、关联资产）</p>
+     * <p>Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.</p>
      * 
      * @param request GetTableInstructionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10158,10 +10824,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</p>
+     * <p>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询表的业务知识/使用说明（业务描述、摘要、关联资产）</p>
+     * <p>Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.</p>
      * 
      * @param request GetTableInstructionsRequest
      * @return GetTableInstructionsResponse
@@ -10173,10 +10839,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</p>
+     * <p>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询表的资产知识详情，包含表元信息、业务描述、字段列表等</p>
+     * <p>Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.</p>
      * 
      * @param request GetTableKnowledgeDetailsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10212,10 +10878,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</p>
+     * <p>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询表的资产知识详情，包含表元信息、业务描述、字段列表等</p>
+     * <p>Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.</p>
      * 
      * @param request GetTableKnowledgeDetailsRequest
      * @return GetTableKnowledgeDetailsResponse
@@ -10227,10 +10893,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API can be called only for database instances that are enabled for security hosting.</p>
+     * <p>You can call this API only for database instances that have security hosting enabled.</p>
      * 
      * <b>summary</b> : 
-     * <p>Gets metadata knowledge for a specified GUID.</p>
+     * <p>Retrieves metadata knowledge for a specified GUID.</p>
      * 
      * @param request GetTableKnowledgeInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10270,10 +10936,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API can be called only for database instances that are enabled for security hosting.</p>
+     * <p>You can call this API only for database instances that have security hosting enabled.</p>
      * 
      * <b>summary</b> : 
-     * <p>Gets metadata knowledge for a specified GUID.</p>
+     * <p>Retrieves metadata knowledge for a specified GUID.</p>
      * 
      * @param request GetTableKnowledgeInfoRequest
      * @return GetTableKnowledgeInfoResponse
@@ -10529,7 +11195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a user.</p>
+     * <p>Retrieves the information of a specific user.</p>
      * 
      * @param request GetUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10569,7 +11235,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a user.</p>
+     * <p>Retrieves the information of a specific user.</p>
      * 
      * @param request GetUserRequest
      * @return GetUserResponse
@@ -10625,7 +11291,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the information of a file upload task.</p>
+     * <p>Retrieves the task information for an uploaded attachment.</p>
      * 
      * @param request GetUserUploadFileJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10661,7 +11327,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the information of a file upload task.</p>
+     * <p>Retrieves the task information for an uploaded attachment.</p>
      * 
      * @param request GetUserUploadFileJobRequest
      * @return GetUserUploadFileJobResponse
@@ -10673,7 +11339,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a workspace.</p>
+     * <p>Retrieves the details of a workspace.</p>
      * 
      * @param request GetWorkspaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10705,7 +11371,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a workspace.</p>
+     * <p>Retrieves the details of a workspace.</p>
      * 
      * @param request GetWorkspaceRequest
      * @return GetWorkspaceResponse
@@ -10717,10 +11383,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Grants permissions on resources to users by using a permission template.</p>
+     * <p>Grants the resource permissions in a permission template to users.</p>
      * 
      * @param request GrantTemplateAuthorityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10768,10 +11434,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Grants permissions on resources to users by using a permission template.</p>
+     * <p>Grants the resource permissions in a permission template to users.</p>
      * 
      * @param request GrantTemplateAuthorityRequest
      * @return GrantTemplateAuthorityResponse
@@ -11026,6 +11692,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</p>
+     * 
+     * @param request ListAssetCategoriesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAssetCategoriesResponse
+     */
+    public ListAssetCategoriesResponse listAssetCategoriesWithOptions(ListAssetCategoriesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.parentCategoryId)) {
+            query.put("ParentCategoryId", request.parentCategoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
+            query.put("Tid", request.tid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAssetCategories"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAssetCategoriesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</p>
+     * 
+     * @param request ListAssetCategoriesRequest
+     * @return ListAssetCategoriesResponse
+     */
+    public ListAssetCategoriesResponse listAssetCategories(ListAssetCategoriesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listAssetCategoriesWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the information about permission templates, including the template creator, template name, and total number of templates.</p>
      * 
@@ -11155,7 +11875,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the instances on which the specified user has permissions.</p>
+     * <p>Queries the list of instances accessible to a specified user.</p>
      * 
      * @param request ListAuthorizedInstancesForUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11211,7 +11931,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the instances on which the specified user has permissions.</p>
+     * <p>Queries the list of instances accessible to a specified user.</p>
      * 
      * @param request ListAuthorizedInstancesForUserRequest
      * @return ListAuthorizedInstancesForUserResponse
@@ -11223,7 +11943,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of users that have permissions on the specified database.</p>
+     * <p>Queries the list of users who have permissions on a specified database.</p>
      * 
      * @param request ListAuthorizedUsersForDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11275,7 +11995,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of users that have permissions on the specified database.</p>
+     * <p>Queries the list of users who have permissions on a specified database.</p>
      * 
      * @param request ListAuthorizedUsersForDatabaseRequest
      * @return ListAuthorizedUsersForDatabaseResponse
@@ -11287,7 +12007,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of users that have permissions on the specified instance.</p>
+     * <p>Retrieves the list of users who have permissions on a specified instance.</p>
      * 
      * @param request ListAuthorizedUsersForInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11335,7 +12055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of users that have permissions on the specified instance.</p>
+     * <p>Retrieves the list of users who have permissions on a specified instance.</p>
      * 
      * @param request ListAuthorizedUsersForInstanceRequest
      * @return ListAuthorizedUsersForInstanceResponse
@@ -11343,6 +12063,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListAuthorizedUsersForInstanceResponse listAuthorizedUsersForInstance(ListAuthorizedUsersForInstanceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listAuthorizedUsersForInstanceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the mounted table assets and the current directory mount path under a specified category.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the mounted table assets and the current directory mount path under a specified category.</p>
+     * 
+     * @param request ListCategoryMountedTablesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCategoryMountedTablesResponse
+     */
+    public ListCategoryMountedTablesResponse listCategoryMountedTablesWithOptions(ListCategoryMountedTablesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.categoryId)) {
+            query.put("CategoryId", request.categoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dbId)) {
+            query.put("DbId", request.dbId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("Offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.size)) {
+            query.put("Size", request.size);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
+            query.put("Tid", request.tid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCategoryMountedTables"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListCategoryMountedTablesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the mounted table assets and the current directory mount path under a specified category.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the mounted table assets and the current directory mount path under a specified category.</p>
+     * 
+     * @param request ListCategoryMountedTablesRequest
+     * @return ListCategoryMountedTablesResponse
+     */
+    public ListCategoryMountedTablesResponse listCategoryMountedTables(ListCategoryMountedTablesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listCategoryMountedTablesWithOptions(request, runtime);
     }
 
     /**
@@ -11561,7 +12347,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an SQL task.</p>
+     * <p>Retrieves a list of SQL task details.</p>
      * 
      * @param request ListDBTaskSQLJobDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11605,7 +12391,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an SQL task.</p>
+     * <p>Retrieves a list of SQL task details.</p>
      * 
      * @param request ListDBTaskSQLJobDetailRequest
      * @return ListDBTaskSQLJobDetailResponse
@@ -11665,10 +12451,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</p>
+     * <p>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the databases that are involved in the precheck of a data change ticket.</p>
+     * <p>Queries the list of databases in the precheck phase of a data change ticket.</p>
      * 
      * @param request ListDataCorrectPreCheckDBRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11712,10 +12498,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</p>
+     * <p>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the databases that are involved in the precheck of a data change ticket.</p>
+     * <p>Queries the list of databases in the precheck phase of a data change ticket.</p>
      * 
      * @param request ListDataCorrectPreCheckDBRequest
      * @return ListDataCorrectPreCheckDBResponse
@@ -11727,10 +12513,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</p>
+     * <p>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about SQL statements that are involved in the precheck of a data change ticket.</p>
+     * <p>Retrieves the list of SQL statements in the precheck phase of a data change ticket.</p>
      * 
      * @param request ListDataCorrectPreCheckSQLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11778,10 +12564,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</p>
+     * <p>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about SQL statements that are involved in the precheck of a data change ticket.</p>
+     * <p>Retrieves the list of SQL statements in the precheck phase of a data change ticket.</p>
      * 
      * @param request ListDataCorrectPreCheckSQLRequest
      * @return ListDataCorrectPreCheckSQLResponse
@@ -11793,10 +12579,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the precheck information of SQL statements used for data import in a ticket.</p>
+     * <p>Retrieves the details of pre-check SQL statements for data import.</p>
      * 
      * @param request ListDataImportSQLPreCheckDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11848,10 +12634,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the precheck information of SQL statements used for data import in a ticket.</p>
+     * <p>Retrieves the details of pre-check SQL statements for data import.</p>
      * 
      * @param request ListDataImportSQLPreCheckDetailRequest
      * @return ListDataImportSQLPreCheckDetailResponse
@@ -11863,10 +12649,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the types of SQL statements used for data import in a ticket.</p>
+     * <p>Retrieves the SQL types for data import.</p>
      * 
      * @param request ListDataImportSQLTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11902,10 +12688,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the types of SQL statements used for data import in a ticket.</p>
+     * <p>Retrieves the SQL types for data import.</p>
      * 
      * @param request ListDataImportSQLTypeRequest
      * @return ListDataImportSQLTypeResponse
@@ -11973,7 +12759,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of databases in the data lake.</p>
+     * <p>Retrieves the list of databases in a data lake.</p>
      * 
      * @param request ListDataLakeDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12029,7 +12815,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of databases in the data lake.</p>
+     * <p>Retrieves the list of databases in a data lake.</p>
      * 
      * @param request ListDataLakeDatabaseRequest
      * @return ListDataLakeDatabaseResponse
@@ -12041,7 +12827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of functions in a data lake.</p>
+     * <p>Queries data lake functions.</p>
      * 
      * @param request ListDataLakeFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12101,7 +12887,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of functions in a data lake.</p>
+     * <p>Queries data lake functions.</p>
      * 
      * @param request ListDataLakeFunctionRequest
      * @return ListDataLakeFunctionResponse
@@ -12185,7 +12971,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of partitions of a table in a data lake.</p>
+     * <p>Retrieves the list of partitions for a data lake table.</p>
      * 
      * @param tmpReq ListDataLakePartitionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12257,7 +13043,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of partitions of a table in a data lake.</p>
+     * <p>Retrieves the list of partitions for a data lake table.</p>
      * 
      * @param request ListDataLakePartitionRequest
      * @return ListDataLakePartitionResponse
@@ -12269,7 +13055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of partitions of a table in a data lake based on filter conditions.</p>
+     * <p>Retrieves a list of partitions for a data lake table based on filter conditions.</p>
      * 
      * @param request ListDataLakePartitionByFilterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12335,7 +13121,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of partitions of a table in a data lake based on filter conditions.</p>
+     * <p>Retrieves a list of partitions for a data lake table based on filter conditions.</p>
      * 
      * @param request ListDataLakePartitionByFilterRequest
      * @return ListDataLakePartitionByFilterResponse
@@ -12347,7 +13133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of partition names of a table in a data lake.</p>
+     * <p>Retrieves a list of partition names for a data lake table.</p>
      * 
      * @param request ListDataLakePartitionNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12407,7 +13193,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of partition names of a table in a data lake.</p>
+     * <p>Retrieves a list of partition names for a data lake table.</p>
      * 
      * @param request ListDataLakePartitionNameRequest
      * @return ListDataLakePartitionNameResponse
@@ -12419,7 +13205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tables in a data lake.</p>
+     * <p>Retrieves a list of data lake tables.</p>
      * 
      * @param request ListDataLakeTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12483,7 +13269,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tables in a data lake.</p>
+     * <p>Retrieves a list of data lake tables.</p>
      * 
      * @param request ListDataLakeTableRequest
      * @return ListDataLakeTableResponse
@@ -12571,7 +13357,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries basic information about tables in the data lake.</p>
+     * <p>Retrieves the basic information of tables in a data lake.</p>
      * 
      * @param request ListDataLakeTablebaseInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12631,7 +13417,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries basic information about tables in the data lake.</p>
+     * <p>Retrieves the basic information of tables in a data lake.</p>
      * 
      * @param request ListDataLakeTablebaseInfoRequest
      * @return ListDataLakeTablebaseInfoResponse
@@ -12643,7 +13429,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the permissions of users on a database.</p>
+     * <p>Queries the details of user permissions for a specified database.</p>
      * 
      * @param request ListDatabaseUserPermssionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12699,7 +13485,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the permissions of users on a database.</p>
+     * <p>Queries the details of user permissions for a specified database.</p>
      * 
      * @param request ListDatabaseUserPermssionsRequest
      * @return ListDatabaseUserPermssionsResponse
@@ -12711,7 +13497,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the databases in a database instance.</p>
+     * <p>Queries the details of the databases in an instance.</p>
      * 
      * @param request ListDatabasesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12759,7 +13545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the databases in a database instance.</p>
+     * <p>Queries the details of the databases in an instance.</p>
      * 
      * @param request ListDatabasesRequest
      * @return ListDatabasesResponse
@@ -13010,8 +13796,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Secure Collaboration control mode can call this API.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the indexes of a table.</p>
+     * <p>Retrieves the index information of a table.</p>
      * 
      * @param request ListIndexesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13050,8 +13839,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Secure Collaboration control mode can call this API.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the indexes of a table.</p>
+     * <p>Retrieves the index information of a table.</p>
      * 
      * @param request ListIndexesRequest
      * @return ListIndexesResponse
@@ -13131,7 +13923,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the permissions of a user on an instance.</p>
+     * <p>Queries the user permissions for an instance.</p>
      * 
      * @param request ListInstanceUserPermissionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13179,7 +13971,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the permissions of a user on an instance.</p>
+     * <p>Queries the user permissions for an instance.</p>
      * 
      * @param request ListInstanceUserPermissionsRequest
      * @return ListInstanceUserPermissionsResponse
@@ -13191,7 +13983,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about database instances.</p>
+     * <p>Retrieves a list of instances.</p>
      * 
      * @param request ListInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13240,6 +14032,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("SearchKey", request.searchKey);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sellTrust)) {
+            query.put("SellTrust", request.sellTrust);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
             query.put("Tid", request.tid);
         }
@@ -13263,7 +14059,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about database instances.</p>
+     * <p>Retrieves a list of instances.</p>
      * 
      * @param request ListInstancesRequest
      * @return ListInstancesResponse
@@ -13275,10 +14071,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</p>
+     * <p>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询资产盘点任务历史列表</p>
+     * <p>Performs a paging query on the historical list of asset inventory tasks.</p>
      * 
      * @param request ListInventoryJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13330,10 +14126,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</p>
+     * <p>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询资产盘点任务历史列表</p>
+     * <p>Performs a paging query on the historical list of asset inventory tasks.</p>
      * 
      * @param request ListInventoryJobsRequest
      * @return ListInventoryJobsResponse
@@ -13345,13 +14141,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</p>
      * <ul>
-     * <li>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</li>
+     * <li>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</li>
+     * <li>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).</p>
+     * <p>Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.</p>
      * 
      * @param request ListLhTaskFlowAndScenarioRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13391,13 +14187,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</p>
      * <ul>
-     * <li>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</li>
+     * <li>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</li>
+     * <li>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).</p>
+     * <p>Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.</p>
      * 
      * @param request ListLhTaskFlowAndScenarioRequest
      * @return ListLhTaskFlowAndScenarioResponse
@@ -13629,7 +14425,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries tickets.</p>
+     * <p>Queries a list of tickets.</p>
      * 
      * @param request ListOrdersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13697,7 +14493,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries tickets.</p>
+     * <p>Queries a list of tickets.</p>
      * 
      * @param request ListOrdersRequest
      * @return ListOrdersResponse
@@ -13924,8 +14720,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the audit logs of SQL statements that are executed in Data Management (DMS).</p>
+     * <p>Queries the list of audit logs for SQL operations performed in Data Management (DMS).</p>
      * 
      * @param request ListSQLExecAuditLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13988,8 +14787,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the audit logs of SQL statements that are executed in Data Management (DMS).</p>
+     * <p>Queries the list of audit logs for SQL operations performed in Data Management (DMS).</p>
      * 
      * @param request ListSQLExecAuditLogRequest
      * @return ListSQLExecAuditLogResponse
@@ -14004,7 +14806,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information about the SQL review feature, see <a href="https://help.aliyun.com/document_detail/60374.html">SQL review</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of the SQL statements that are involved in an SQL review ticket.</p>
+     * <p>Retrieves the SQL details of an SQL review ticket.</p>
      * 
      * @param tmpReq ListSQLReviewOriginSQLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14053,7 +14855,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information about the SQL review feature, see <a href="https://help.aliyun.com/document_detail/60374.html">SQL review</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of the SQL statements that are involved in an SQL review ticket.</p>
+     * <p>Retrieves the SQL details of an SQL review ticket.</p>
      * 
      * @param request ListSQLReviewOriginSQLRequest
      * @return ListSQLReviewOriginSQLResponse
@@ -14176,6 +14978,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries sensitive fields in a table of a database.</p>
      * 
@@ -14240,6 +15045,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries sensitive fields in a table of a database.</p>
      * 
@@ -14481,7 +15289,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details about fields in a table.</p>
+     * <p>Retrieves table column information.</p>
      * 
      * @param request ListTableColumnsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14525,7 +15333,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details about fields in a table.</p>
+     * <p>Retrieves table column information.</p>
      * 
      * @param request ListTableColumnsRequest
      * @return ListTableColumnsResponse
@@ -14537,10 +15345,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
+     * <p>This API can only be used for database instances where the control mode is set to secure collaboration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tables in a database.</p>
+     * <p>Lists the details of all tables in a database.</p>
      * 
      * @param request ListTablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14596,10 +15404,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
+     * <p>This API can only be used for database instances where the control mode is set to secure collaboration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tables in a database.</p>
+     * <p>Lists the details of all tables in a database.</p>
      * 
      * @param request ListTablesRequest
      * @return ListTablesResponse
@@ -14667,7 +15475,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询绑定特定标签的资产列表</p>
+     * <p>Retrieves the database and table information added to the data center of a DataAgent workspace.</p>
      * 
      * @param request ListTagMetaAssetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14723,7 +15531,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询绑定特定标签的资产列表</p>
+     * <p>Retrieves the database and table information added to the data center of a DataAgent workspace.</p>
      * 
      * @param request ListTagMetaAssetRequest
      * @return ListTagMetaAssetResponse
@@ -15017,7 +15825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the time variables for a task flow.</p>
+     * <p>Lists the time variables for a task flow.</p>
      * 
      * @param request ListTaskFlowTimeVariablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15053,7 +15861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the time variables for a task flow.</p>
+     * <p>Lists the time variables for a task flow.</p>
      * 
      * @param request ListTaskFlowTimeVariablesRequest
      * @return ListTaskFlowTimeVariablesResponse
@@ -15183,7 +15991,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains</p>
+     * <p>Queries the list of resources owned by a user.</p>
      * 
      * @param request ListUserOwnedResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15247,7 +16055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains</p>
+     * <p>Queries the list of resources owned by a user.</p>
      * 
      * @param request ListUserOwnedResourcesRequest
      * @return ListUserOwnedResourcesResponse
@@ -15446,6 +16254,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only users with the system role of administrator or DBA can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries approval nodes.</p>
      * 
@@ -15482,6 +16293,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only users with the system role of administrator or DBA can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries approval nodes.</p>
      * 
@@ -15542,8 +16356,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>列出工作空间内的用户</p>
+     * <p>Lists the users in a workspace.</p>
      * 
      * @param request ListWorkspaceUsersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15586,8 +16407,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>列出工作空间内的用户</p>
+     * <p>Lists the users in a workspace.</p>
      * 
      * @param request ListWorkspaceUsersRequest
      * @return ListWorkspaceUsersResponse
@@ -15599,7 +16427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of workspaces of the tenant.</p>
+     * <p>Retrieves a list of workspaces under a tenant.</p>
      * 
      * @param request ListWorkspacesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15663,7 +16491,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of workspaces of the tenant.</p>
+     * <p>Retrieves a list of workspaces under a tenant.</p>
      * 
      * @param request ListWorkspacesRequest
      * @return ListWorkspacesResponse
@@ -15675,7 +16503,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the status of a task flow to &quot;Successful&quot;.</p>
+     * <p>Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.</p>
      * 
      * @param request MakeTaskFlowInstanceSuccessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15715,7 +16543,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the status of a task flow to &quot;Successful&quot;.</p>
+     * <p>Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.</p>
      * 
      * @param request MakeTaskFlowInstanceSuccessRequest
      * @return MakeTaskFlowInstanceSuccessResponse
@@ -15726,8 +16554,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies the SQL script that is submitted by using a data change ticket.</p>
+     * <p>Modify the SQL script submitted in a data change ticket.</p>
      * 
      * @param request ModifyDataCorrectExecSQLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15770,8 +16601,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modifies the SQL script that is submitted by using a data change ticket.</p>
+     * <p>Modify the SQL script submitted in a data change ticket.</p>
      * 
      * @param request ModifyDataCorrectExecSQLRequest
      * @return ModifyDataCorrectExecSQLResponse
@@ -15859,7 +16693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.</p>
+     * <p>Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.</p>
      * 
      * @param request ModifyInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16007,7 +16841,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.</p>
+     * <p>Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.</p>
      * 
      * @param request ModifyInstanceRequest
      * @return ModifyInstanceResponse
@@ -16018,8 +16852,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Migrates a task flow to a specified business scenario.</p>
+     * <p>Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.</p>
+     * 
+     * @param request MountTableToCategoryRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return MountTableToCategoryResponse
+     */
+    public MountTableToCategoryResponse mountTableToCategoryWithOptions(MountTableToCategoryRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.categoryId)) {
+            query.put("CategoryId", request.categoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.categoryPath)) {
+            query.put("CategoryPath", request.categoryPath);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.createMissingCategory)) {
+            query.put("CreateMissingCategory", request.createMissingCategory);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dbId)) {
+            query.put("DbId", request.dbId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentCategoryId)) {
+            query.put("ParentCategoryId", request.parentCategoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tableName)) {
+            query.put("TableName", request.tableName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
+            query.put("Tid", request.tid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "MountTableToCategory"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new MountTableToCategoryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.</p>
+     * 
+     * @param request MountTableToCategoryRequest
+     * @return MountTableToCategoryResponse
+     */
+    public MountTableToCategoryResponse mountTableToCategory(MountTableToCategoryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.mountTableToCategoryWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Moves a task flow to a specified business scenario.</p>
      * 
      * @param request MoveTaskFlowToScenarioRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16059,7 +16967,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Migrates a task flow to a specified business scenario.</p>
+     * <p>Moves a task flow to a specified business scenario.</p>
      * 
      * @param request MoveTaskFlowToScenarioRequest
      * @return MoveTaskFlowToScenarioResponse
@@ -16243,7 +17151,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Terminates a SQL result set export task.</p>
+     * <p>Stops an SQL result set export task.</p>
      * 
      * @param request PauseDataExportJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16283,7 +17191,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Terminates a SQL result set export task.</p>
+     * <p>Stops an SQL result set export task.</p>
      * 
      * @param request PauseDataExportJobRequest
      * @return PauseDataExportJobResponse
@@ -16343,7 +17251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Publishes and deploys a task flow.</p>
+     * <p>Publishes and deploys a specified task flow.</p>
      * 
      * @param request PublishAndDeployTaskFlowRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16383,7 +17291,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Publishes and deploys a task flow.</p>
+     * <p>Publishes and deploys a specified task flow.</p>
      * 
      * @param request PublishAndDeployTaskFlowRequest
      * @return PublishAndDeployTaskFlowResponse
@@ -16395,7 +17303,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the download and parsing progress of data tracking logs.</p>
+     * <p>Queries the download progress of data tracking log parsing results.</p>
      * 
      * @param request QueryDataTrackResultDownloadStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16435,7 +17343,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the download and parsing progress of data tracking logs.</p>
+     * <p>Queries the download progress of data tracking log parsing results.</p>
      * 
      * @param request QueryDataTrackResultDownloadStatusRequest
      * @return QueryDataTrackResultDownloadStatusResponse
@@ -16499,7 +17407,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reruns a task flow instance.</p>
+     * <p>Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.</p>
      * 
      * @param request ReRunTaskFlowInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16543,7 +17451,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reruns a task flow instance.</p>
+     * <p>Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.</p>
      * 
      * @param request ReRunTaskFlowInstanceRequest
      * @return ReRunTaskFlowInstanceResponse
@@ -16635,7 +17543,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unsubscribes from a pay-as-you-go Data Management (DMS) resource.</p>
+     * <p>Unsubscribes from a purchased DMS pay-as-you-go service.</p>
      * 
      * @param request RefundPayAsYouGoOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16675,7 +17583,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unsubscribes from a pay-as-you-go Data Management (DMS) resource.</p>
+     * <p>Unsubscribes from a purchased DMS pay-as-you-go service.</p>
      * 
      * @param request RefundPayAsYouGoOrderRequest
      * @return RefundPayAsYouGoOrderResponse
@@ -16687,10 +17595,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</p>
+     * <p>Before you begin:
+     * Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</p>
      * 
      * <b>summary</b> : 
-     * <p>Registers a database instance in Data Management (DMS).</p>
+     * <p>Registers a new database instance in DMS.</p>
      * 
      * @param request RegisterInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16826,10 +17735,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</p>
+     * <p>Before you begin:
+     * Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</p>
      * 
      * <b>summary</b> : 
-     * <p>Registers a database instance in Data Management (DMS).</p>
+     * <p>Registers a new database instance in DMS.</p>
      * 
      * @param request RegisterInstanceRequest
      * @return RegisterInstanceResponse
@@ -17018,8 +17928,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>A VPC has been created.</li>
+     * <li>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>工作空间添加用户</p>
+     * <p>Removes a user from a workspace.</p>
      * 
      * @param request RemoveWorkspaceUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17054,8 +17971,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>A VPC has been created.</li>
+     * <li>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>工作空间添加用户</p>
+     * <p>Removes a user from a workspace.</p>
      * 
      * @param request RemoveWorkspaceUserRequest
      * @return RemoveWorkspaceUserResponse
@@ -17066,8 +17990,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Reruns a failed SQL task for data change.</p>
+     * <p>Retry a data change SQL job that has already failed to execute.</p>
      * 
      * @param request RestartDataCorrectSQLJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17114,8 +18041,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Reruns a failed SQL task for data change.</p>
+     * <p>Retry a data change SQL job that has already failed to execute.</p>
      * 
      * @param request RestartDataCorrectSQLJobRequest
      * @return RestartDataCorrectSQLJobResponse
@@ -17127,7 +18057,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restarts a SQL result set export task.</p>
+     * <p>Restarts an SQL result set export task.</p>
      * 
      * @param request RestartDataExportJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17167,7 +18097,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restarts a SQL result set export task.</p>
+     * <p>Restarts an SQL result set export task.</p>
      * 
      * @param request RestartDataExportJobRequest
      * @return RestartDataExportJobResponse
@@ -17179,10 +18109,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for task flows that are suspended.</p>
+     * <p>This operation is applicable only to task flow instances that are paused.</p>
      * 
      * <b>summary</b> : 
-     * <p>Resumes a suspended task flow instance.</p>
+     * <p>Resumes a paused task flow instance.</p>
      * 
      * @param request ResumeTaskFlowInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17226,10 +18156,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for task flows that are suspended.</p>
+     * <p>This operation is applicable only to task flow instances that are paused.</p>
      * 
      * <b>summary</b> : 
-     * <p>Resumes a suspended task flow instance.</p>
+     * <p>Resumes a paused task flow instance.</p>
      * 
      * @param request ResumeTaskFlowInstanceRequest
      * @return ResumeTaskFlowInstanceResponse
@@ -17240,8 +18170,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Reruns the precheck for a data change ticket.</p>
+     * <p>Re-execute the precheck step of a data change ticket.</p>
      * 
      * @param request RetryDataCorrectPreCheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17280,8 +18213,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Reruns the precheck for a data change ticket.</p>
+     * <p>Re-execute the precheck step of a data change ticket.</p>
      * 
      * @param request RetryDataCorrectPreCheckRequest
      * @return RetryDataCorrectPreCheckResponse
@@ -17513,7 +18449,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of the databases.</p>
+     * <p>Queries the details of search databases.</p>
      * 
      * @param request SearchDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17577,7 +18513,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of the databases.</p>
+     * <p>Queries the details of search databases.</p>
      * 
      * @param request SearchDatabaseRequest
      * @return SearchDatabaseResponse
@@ -17589,10 +18525,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</p>
+     * <p>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询盘点任务下的表资产列表</p>
+     * <p>Queries the list of table assets under an inventory task by using paging.</p>
      * 
      * @param request SearchInventoryAssetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17644,10 +18580,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</p>
+     * <p>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询盘点任务下的表资产列表</p>
+     * <p>Queries the list of table assets under an inventory task by using paging.</p>
      * 
      * @param request SearchInventoryAssetRequest
      * @return SearchInventoryAssetResponse
@@ -17659,10 +18595,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</p>
+     * <p>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选</p>
+     * <p>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.</p>
      * 
      * @param request SearchInventoryKnowledgeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17718,10 +18654,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</p>
+     * <p>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选</p>
+     * <p>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.</p>
      * 
      * @param request SearchInventoryKnowledgeRequest
      * @return SearchInventoryKnowledgeResponse
@@ -17815,10 +18751,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</p>
+     * <p>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）</p>
+     * <p>Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.</p>
      * 
      * @param request SearchTableAssetKnowledgeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17870,10 +18806,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</p>
+     * <p>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</p>
      * 
      * <b>summary</b> : 
-     * <p>分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）</p>
+     * <p>Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.</p>
      * 
      * @param request SearchTableAssetKnowledgeRequest
      * @return SearchTableAssetKnowledgeResponse
@@ -17885,10 +18821,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>根据用户提供的问题，智能搜索获取表知识</p>
+     * <p>Retrieves table knowledge through intelligent search based on user-provided questions.</p>
      * 
      * <b>summary</b> : 
-     * <p>根据用户提供的问题，智能搜索获取表知识</p>
+     * <p>Retrieves table knowledge through intelligent search based on user-provided questions.</p>
      * 
      * @param request SearchTableKnowledgeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17928,10 +18864,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>根据用户提供的问题，智能搜索获取表知识</p>
+     * <p>Retrieves table knowledge through intelligent search based on user-provided questions.</p>
      * 
      * <b>summary</b> : 
-     * <p>根据用户提供的问题，智能搜索获取表知识</p>
+     * <p>Retrieves table knowledge through intelligent search based on user-provided questions.</p>
      * 
      * @param request SearchTableKnowledgeRequest
      * @return SearchTableKnowledgeResponse
@@ -17942,8 +18878,81 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</p>
+     * 
      * <b>summary</b> : 
-     * <p>搜索工作空间内的角色</p>
+     * <p>Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.</p>
+     * 
+     * @param request SearchTenantTableKnowledgeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SearchTenantTableKnowledgeResponse
+     */
+    public SearchTenantTableKnowledgeResponse searchTenantTableKnowledgeWithOptions(SearchTenantTableKnowledgeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dbId)) {
+            query.put("DbId", request.dbId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
+            query.put("Model", request.model);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            query.put("Query", request.query);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
+            query.put("SessionId", request.sessionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SearchTenantTableKnowledge"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SearchTenantTableKnowledgeResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.</p>
+     * 
+     * @param request SearchTenantTableKnowledgeRequest
+     * @return SearchTenantTableKnowledgeResponse
+     */
+    public SearchTenantTableKnowledgeResponse searchTenantTableKnowledge(SearchTenantTableKnowledgeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.searchTenantTableKnowledgeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries roles in a workspace.</p>
      * 
      * @param request SearchWorkspaceRolesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17992,8 +19001,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>搜索工作空间内的角色</p>
+     * <p>Queries roles in a workspace.</p>
      * 
      * @param request SearchWorkspaceRolesRequest
      * @return SearchWorkspaceRolesResponse
@@ -18004,8 +19020,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Configures the owner of an instance, a database, or a table.</p>
+     * <p>Sets the authentication information for an instance.</p>
+     * 
+     * @param request SetForecastAgentInstanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SetForecastAgentInstanceResponse
+     */
+    public SetForecastAgentInstanceResponse setForecastAgentInstanceWithOptions(SetForecastAgentInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataRegion)) {
+            query.put("DataRegion", request.dataRegion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceUuid)) {
+            query.put("InstanceUuid", request.instanceUuid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SetForecastAgentInstance"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SetForecastAgentInstanceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Sets the authentication information for an instance.</p>
+     * 
+     * @param request SetForecastAgentInstanceRequest
+     * @return SetForecastAgentInstanceResponse
+     */
+    public SetForecastAgentInstanceResponse setForecastAgentInstance(SetForecastAgentInstanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.setForecastAgentInstanceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Sets the owner of an instance, database, or table.</p>
      * 
      * @param request SetOwnersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18049,7 +19119,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the owner of an instance, a database, or a table.</p>
+     * <p>Sets the owner of an instance, database, or table.</p>
      * 
      * @param request SetOwnersRequest
      * @return SetOwnersResponse
@@ -18061,7 +19131,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.</p>
+     * <p>Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.</p>
      * 
      * @param request SetWorkflowExtraInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18125,7 +19195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.</p>
+     * <p>Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.</p>
      * 
      * @param request SetWorkflowExtraInfoRequest
      * @return SetWorkflowExtraInfoResponse
@@ -18136,8 +19206,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.</p>
+     * <p>Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.</p>
      * 
      * @param request SimplyAddInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18192,8 +19265,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.</p>
+     * <p>Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.</p>
      * 
      * @param request SimplyAddInstanceRequest
      * @return SimplyAddInstanceResponse
@@ -18205,7 +19281,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Skips the verification on the number of rows in the precheck for data change.</p>
+     * <p>Skip the row count validation in the data change precheck.</p>
      * 
      * @param request SkipDataCorrectRowCheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18249,7 +19325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Skips the verification on the number of rows in the precheck for data change.</p>
+     * <p>Skip the row count validation in the data change precheck.</p>
      * 
      * @param request SkipDataCorrectRowCheckRequest
      * @return SkipDataCorrectRowCheckResponse
@@ -18261,7 +19337,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a task flow instance.</p>
+     * <p>Stops a running task flow instance.</p>
      * 
      * @param request StopTaskFlowInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18301,7 +19377,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a task flow instance.</p>
+     * <p>Stops a running task flow instance.</p>
      * 
      * @param request StopTaskFlowInstanceRequest
      * @return StopTaskFlowInstanceResponse
@@ -18365,7 +19441,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a schema synchronization ticket for approval.</p>
+     * <p>Submits a schema synchronization ticket to the approval workflow.</p>
      * 
      * @param request SubmitStructSyncOrderApprovalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18401,7 +19477,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submits a schema synchronization ticket for approval.</p>
+     * <p>Submits a schema synchronization ticket to the approval workflow.</p>
      * 
      * @param request SubmitStructSyncOrderApprovalRequest
      * @return SubmitStructSyncOrderApprovalResponse
@@ -18465,7 +19541,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Suspends a task flow instance.</p>
+     * <p>Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.</p>
      * 
      * @param request SuspendTaskFlowInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18505,7 +19581,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Suspends a task flow instance.</p>
+     * <p>Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.</p>
      * 
      * @param request SuspendTaskFlowInstanceRequest
      * @return SuspendTaskFlowInstanceResponse
@@ -18516,6 +19592,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Synchronizes the metadata of a database.</p>
      * 
@@ -18556,6 +19635,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * <b>summary</b> : 
      * <p>Synchronizes the metadata of a database.</p>
      * 
@@ -18627,15 +19709,171 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>An edge can be created only when the following conditions are met:</p>
+     * <p>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+     * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+     * After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.</p>
+     * 
+     * @param tmpReq TagMetaAssetRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TagMetaAssetResponse
+     */
+    public TagMetaAssetResponse tagMetaAssetWithOptions(TagMetaAssetRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        TagMetaAssetShrinkRequest request = new TagMetaAssetShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.metaItems)) {
+            request.metaItemsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.metaItems, "MetaItems", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.createTagIfNotExists)) {
+            query.put("CreateTagIfNotExists", request.createTagIfNotExists);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.metaItemsShrink)) {
+            query.put("MetaItems", request.metaItemsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.metaType)) {
+            query.put("MetaType", request.metaType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagName)) {
+            query.put("TagName", request.tagName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagSpread)) {
+            query.put("TagSpread", request.tagSpread);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
+            query.put("Tid", request.tid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "TagMetaAsset"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TagMetaAssetResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+     * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+     * After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.</p>
+     * 
+     * @param request TagMetaAssetRequest
+     * @return TagMetaAssetResponse
+     */
+    public TagMetaAssetResponse tagMetaAsset(TagMetaAssetRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.tagMetaAssetWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Tests the connection to an instance.</p>
+     * 
+     * @param request TestInstanceConnectionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TestInstanceConnectionResponse
+     */
+    public TestInstanceConnectionResponse testInstanceConnectionWithOptions(TestInstanceConnectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.account)) {
+            query.put("Account", request.account);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dbType)) {
+            query.put("DbType", request.dbType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.host)) {
+            query.put("Host", request.host);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceResourceId)) {
+            query.put("InstanceResourceId", request.instanceResourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceSource)) {
+            query.put("InstanceSource", request.instanceSource);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.password)) {
+            query.put("Password", request.password);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.port)) {
+            query.put("Port", request.port);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("Region", request.region);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "TestInstanceConnection"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TestInstanceConnectionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Tests the connection to an instance.</p>
+     * 
+     * @param request TestInstanceConnectionRequest
+     * @return TestInstanceConnectionResponse
+     */
+    public TestInstanceConnectionResponse testInstanceConnection(TestInstanceConnectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.testInstanceConnectionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <p>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</p>
      * <ol>
-     * <li>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</li>
-     * <li>After the edge is created, the DAG does not contain loops.</li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>After the directed edges are added, no cycles exist in the DAG.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Tests the task flow of task orchestration.</p>
+     * <p>Performs a dry run of a task flow in a task orchestration.</p>
      * 
      * @param request TryRunTaskFlowRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18667,15 +19905,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>An edge can be created only when the following conditions are met:</p>
+     * <h3>Before you begin</h3>
+     * <p>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</p>
      * <ol>
-     * <li>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</li>
-     * <li>After the edge is created, the DAG does not contain loops.</li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>After the directed edges are added, no cycles exist in the DAG.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Tests the task flow of task orchestration.</p>
+     * <p>Performs a dry run of a task flow in a task orchestration.</p>
      * 
      * @param request TryRunTaskFlowRequest
      * @return TryRunTaskFlowResponse
@@ -18687,7 +19925,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name, description, or content of a policy.</p>
+     * <p>Updates the name, description, and content of a specified access policy.</p>
      * 
      * @param request UpdateAbacPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18735,7 +19973,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name, description, or content of a policy.</p>
+     * <p>Updates the name, description, and content of a specified access policy.</p>
      * 
      * @param request UpdateAbacPolicyRequest
      * @return UpdateAbacPolicyResponse
@@ -18809,7 +20047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the information about a database in a data lakehouse.</p>
+     * <p>Updates the information of a lakehouse database.</p>
      * 
      * @param tmpReq UpdateDataLakeDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18875,7 +20113,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the information about a database in a data lakehouse.</p>
+     * <p>Updates the information of a lakehouse database.</p>
      * 
      * @param request UpdateDataLakeDatabaseRequest
      * @return UpdateDataLakeDatabaseResponse
@@ -18887,7 +20125,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a user-defined function in a data lakehouse.</p>
+     * <p>Updates a custom function in the data lakehouse.</p>
      * 
      * @param tmpReq UpdateDataLakeFunctionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18951,7 +20189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a user-defined function in a data lakehouse.</p>
+     * <p>Updates a custom function in the data lakehouse.</p>
      * 
      * @param request UpdateDataLakeFunctionRequest
      * @return UpdateDataLakeFunctionResponse
@@ -18963,7 +20201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the partition information of a table in a data lakehouse.</p>
+     * <p>Updates the partition information of a lakehouse table.</p>
      * 
      * @param tmpReq UpdateDataLakePartitionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19027,7 +20265,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the partition information of a table in a data lakehouse.</p>
+     * <p>Updates the partition information of a lakehouse table.</p>
      * 
      * @param request UpdateDataLakePartitionRequest
      * @return UpdateDataLakePartitionResponse
@@ -19039,7 +20277,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the information about a table in a data lakehouse.</p>
+     * <p>Updates the information of a lakehouse table.</p>
      * 
      * @param tmpReq UpdateDataLakeTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19103,7 +20341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the information about a table in a data lakehouse.</p>
+     * <p>Updates the information of a lakehouse table.</p>
      * 
      * @param request UpdateDataLakeTableRequest
      * @return UpdateDataLakeTableResponse
@@ -19331,10 +20569,100 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>SLA rules take effect after task flows are deployed and published.</p>
+     * <p>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+     * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+     * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+     * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+     * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.</p>
+     * <p>Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.</p>
+     * 
+     * @param request UpdateOnlineDDLParamsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateOnlineDDLParamsResponse
+     */
+    public UpdateOnlineDDLParamsResponse updateOnlineDDLParamsWithOptions(UpdateOnlineDDLParamsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cleanStrategy)) {
+            query.put("CleanStrategy", request.cleanStrategy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.copyChunkMode)) {
+            query.put("CopyChunkMode", request.copyChunkMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.copyChunkSize)) {
+            query.put("CopyChunkSize", request.copyChunkSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cutoverFailRetryTimes)) {
+            query.put("CutoverFailRetryTimes", request.cutoverFailRetryTimes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cutoverLockTimeSeconds)) {
+            query.put("CutoverLockTimeSeconds", request.cutoverLockTimeSeconds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cutoverWindowEndTime)) {
+            query.put("CutoverWindowEndTime", request.cutoverWindowEndTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cutoverWindowStartTime)) {
+            query.put("CutoverWindowStartTime", request.cutoverWindowStartTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobDetailId)) {
+            query.put("JobDetailId", request.jobDetailId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tid)) {
+            query.put("Tid", request.tid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateOnlineDDLParams"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateOnlineDDLParamsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+     * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+     * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+     * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+     * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.</p>
+     * 
+     * @param request UpdateOnlineDDLParamsRequest
+     * @return UpdateOnlineDDLParamsResponse
+     */
+    public UpdateOnlineDDLParamsResponse updateOnlineDDLParams(UpdateOnlineDDLParamsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateOnlineDDLParamsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>SLA rules take effect when the task flow is deployed and published.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the SLA timeout alert for a task flow.</p>
      * 
      * @param tmpReq UpdateSLARulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19380,10 +20708,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>SLA rules take effect after task flows are deployed and published.</p>
+     * <p>SLA rules take effect when the task flow is deployed and published.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.</p>
+     * <p>Updates the SLA timeout alert for a task flow.</p>
      * 
      * @param request UpdateSLARulesRequest
      * @return UpdateSLARulesResponse
@@ -19395,7 +20723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name and description of the business scenario for a specified task flow.</p>
+     * <p>Calls the UpdateScenario operation to update the name and description of a task flow business scenario.</p>
      * 
      * @param request UpdateScenarioRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19439,7 +20767,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name and description of the business scenario for a specified task flow.</p>
+     * <p>Calls the UpdateScenario operation to update the name and description of a task flow business scenario.</p>
      * 
      * @param request UpdateScenarioRequest
      * @return UpdateScenarioResponse
@@ -19451,7 +20779,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name and description of a specific security rule set.</p>
+     * <p>Modifies the name and description of a specified security rule set.</p>
      * 
      * @param request UpdateStandardGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19495,7 +20823,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name and description of a specific security rule set.</p>
+     * <p>Modifies the name and description of a specified security rule set.</p>
      * 
      * @param request UpdateStandardGroupRequest
      * @return UpdateStandardGroupResponse
@@ -19507,10 +20835,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to configure a failed task or rerun a task.</p>
+     * <p>You can also call this operation to configure failed nodes and rerun nodes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the advanced configuration of a task node.</p>
+     * <p>Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.</p>
      * 
      * @param request UpdateTaskConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19550,10 +20878,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to configure a failed task or rerun a task.</p>
+     * <p>You can also call this operation to configure failed nodes and rerun nodes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the advanced configuration of a task node.</p>
+     * <p>Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.</p>
      * 
      * @param request UpdateTaskConfigRequest
      * @return UpdateTaskConfigResponse
@@ -19565,10 +20893,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify node configurations.</p>
+     * <p>This operation can be used to update node content.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates tasks in a task flow.</p>
+     * <p>Updates a node in a task flow by calling the UpdateTaskContent operation.</p>
      * 
      * @param request UpdateTaskContentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19608,10 +20936,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify node configurations.</p>
+     * <p>This operation can be used to update node content.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates tasks in a task flow.</p>
+     * <p>Updates a node in a task flow by calling the UpdateTaskContent operation.</p>
      * 
      * @param request UpdateTaskContentRequest
      * @return UpdateTaskContentResponse
@@ -19623,10 +20951,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify node configurations.</p>
+     * <p>This API operation modifies the configuration content of a node.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the node content in large SQL files.</p>
+     * <p>Updates the node content by accepting large SQL files.</p>
      * 
      * @param request UpdateTaskContentV2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -19664,10 +20992,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify node configurations.</p>
+     * <p>This API operation modifies the configuration content of a node.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the node content in large SQL files.</p>
+     * <p>Updates the node content by accepting large SQL files.</p>
      * 
      * @param request UpdateTaskContentV2Request
      * @return UpdateTaskContentV2Response
@@ -19679,7 +21007,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the constants for a specified task flow.</p>
+     * <p>Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.</p>
      * 
      * @param tmpReq UpdateTaskFlowConstantsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19725,7 +21053,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the constants for a specified task flow.</p>
+     * <p>Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.</p>
      * 
      * @param request UpdateTaskFlowConstantsRequest
      * @return UpdateTaskFlowConstantsResponse
@@ -19737,7 +21065,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the IDs of the users that are involved in a task flow.</p>
+     * <p>Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.</p>
      * 
      * @param tmpReq UpdateTaskFlowCooperatorsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19783,7 +21111,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the IDs of the users that are involved in a task flow.</p>
+     * <p>Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.</p>
      * 
      * @param request UpdateTaskFlowCooperatorsRequest
      * @return UpdateTaskFlowCooperatorsResponse
@@ -19795,16 +21123,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>The edges can be updated only when the following conditions are met:</p>
+     * <h3>Before you begin</h3>
+     * <p>The edges to be updated must meet the following requirements. Otherwise, the update fails:</p>
      * <ol>
-     * <li>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</li>
-     * <li>The specified edge nodes exist in the DAG of the task flow specified by DagId.</li>
-     * <li>After the update, rings do not exist in the DAG.</li>
+     * <li>The specified edge exists in the task flow DAG specified by DagId. </li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>No cycle exists in the DAG after the update.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Updates the start node and end node of multiple edges at a time for a task flow.</p>
+     * <p>Batch updates the start node and end node of specified edges in a specified task flow.</p>
      * 
      * @param tmpReq UpdateTaskFlowEdgesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19850,16 +21178,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>The edges can be updated only when the following conditions are met:</p>
+     * <h3>Before you begin</h3>
+     * <p>The edges to be updated must meet the following requirements. Otherwise, the update fails:</p>
      * <ol>
-     * <li>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</li>
-     * <li>The specified edge nodes exist in the DAG of the task flow specified by DagId.</li>
-     * <li>After the update, rings do not exist in the DAG.</li>
+     * <li>The specified edge exists in the task flow DAG specified by DagId. </li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>No cycle exists in the DAG after the update.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Updates the start node and end node of multiple edges at a time for a task flow.</p>
+     * <p>Batch updates the start node and end node of specified edges in a specified task flow.</p>
      * 
      * @param request UpdateTaskFlowEdgesRequest
      * @return UpdateTaskFlowEdgesResponse
@@ -19871,7 +21199,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name and description of a task flow.</p>
+     * <p>Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.</p>
      * 
      * @param request UpdateTaskFlowNameAndDescRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19915,7 +21243,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name and description of a task flow.</p>
+     * <p>Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.</p>
      * 
      * @param request UpdateTaskFlowNameAndDescRequest
      * @return UpdateTaskFlowNameAndDescResponse
@@ -19927,7 +21255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the notification settings for a task flow.</p>
+     * <p>Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.</p>
      * 
      * @param request UpdateTaskFlowNotificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19975,7 +21303,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the notification settings for a task flow.</p>
+     * <p>Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.</p>
      * 
      * @param request UpdateTaskFlowNotificationRequest
      * @return UpdateTaskFlowNotificationResponse
@@ -19987,10 +21315,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</p>
+     * <p>Transfer restriction: The new task flow owner must be under the same tenant.</p>
      * 
      * <b>summary</b> : 
-     * <p>Changes the owner of a task flow.</p>
+     * <p>Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.</p>
      * 
      * @param request UpdateTaskFlowOwnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20030,10 +21358,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</p>
+     * <p>Transfer restriction: The new task flow owner must be under the same tenant.</p>
      * 
      * <b>summary</b> : 
-     * <p>Changes the owner of a task flow.</p>
+     * <p>Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.</p>
      * 
      * @param request UpdateTaskFlowOwnerRequest
      * @return UpdateTaskFlowOwnerResponse
@@ -20045,10 +21373,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</p>
+     * <p>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Fully updates the edges of a task flow.</p>
+     * <p>Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.</p>
      * 
      * @param tmpReq UpdateTaskFlowRelationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20094,10 +21422,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</p>
+     * <p>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Fully updates the edges of a task flow.</p>
+     * <p>Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.</p>
      * 
      * @param request UpdateTaskFlowRelationsRequest
      * @return UpdateTaskFlowRelationsResponse
@@ -20109,11 +21437,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <strong>timed scheduling</strong> task flow or an <strong>event scheduling</strong> task flow. When you configure a <strong>timed scheduling</strong> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <strong>event scheduling</strong> task flow, you can subscribe to task flows or task flow nodes.****\
-     * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</p>
+     * <p>This operation updates the scheduling settings of a task flow in edit mode. You can configure <strong>timed scheduling</strong>, <strong>periodic scheduling</strong>, and <strong>event scheduling</strong>. <strong>Timed scheduling</strong> supports one-time or periodic scheduling. <strong>Event scheduling</strong> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the scheduling properties for a task flow.</p>
+     * <p>Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.</p>
      * 
      * @param request UpdateTaskFlowScheduleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20181,11 +21508,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <strong>timed scheduling</strong> task flow or an <strong>event scheduling</strong> task flow. When you configure a <strong>timed scheduling</strong> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <strong>event scheduling</strong> task flow, you can subscribe to task flows or task flow nodes.****\
-     * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</p>
+     * <p>This operation updates the scheduling settings of a task flow in edit mode. You can configure <strong>timed scheduling</strong>, <strong>periodic scheduling</strong>, and <strong>event scheduling</strong>. <strong>Timed scheduling</strong> supports one-time or periodic scheduling. <strong>Event scheduling</strong> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the scheduling properties for a task flow.</p>
+     * <p>Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.</p>
      * 
      * @param request UpdateTaskFlowScheduleRequest
      * @return UpdateTaskFlowScheduleResponse
@@ -20197,7 +21523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the time variables for a task flow.</p>
+     * <p>Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.</p>
      * 
      * @param request UpdateTaskFlowTimeVariablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20237,7 +21563,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the time variables for a task flow.</p>
+     * <p>Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.</p>
      * 
      * @param request UpdateTaskFlowTimeVariablesRequest
      * @return UpdateTaskFlowTimeVariablesResponse
@@ -20249,7 +21575,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name of a specified task.</p>
+     * <p>Updates the name of a node by calling the UpdateTaskName operation.</p>
      * 
      * @param request UpdateTaskNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20289,7 +21615,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the name of a specified task.</p>
+     * <p>Updates the name of a node by calling the UpdateTaskName operation.</p>
      * 
      * @param request UpdateTaskNameRequest
      * @return UpdateTaskNameResponse
@@ -20301,10 +21627,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</p>
+     * <p>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the output variables for a task node.</p>
+     * <p>Calls the UpdateTaskOutput operation to update the output variables of a node.</p>
      * 
      * @param request UpdateTaskOutputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20344,10 +21670,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</p>
+     * <p>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the output variables for a task node.</p>
+     * <p>Calls the UpdateTaskOutput operation to update the output variables of a node.</p>
      * 
      * @param request UpdateTaskOutputRequest
      * @return UpdateTaskOutputResponse
@@ -20359,7 +21685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates time variables for a task.</p>
+     * <p>Updates the time variables of a node.</p>
      * 
      * @param request UpdateTaskTimeVariablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20399,7 +21725,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates time variables for a task.</p>
+     * <p>Updates the time variables of a node.</p>
      * 
      * @param request UpdateTaskTimeVariablesRequest
      * @return UpdateTaskTimeVariablesResponse
@@ -20483,7 +21809,119 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the information about a workspace.</p>
+     * <p>Updates the list of approval nodes.</p>
+     * 
+     * @param request UpdateWorkFlowNodeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateWorkFlowNodeResponse
+     */
+    public UpdateWorkFlowNodeResponse updateWorkFlowNodeWithOptions(UpdateWorkFlowNodeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
+            query.put("Comment", request.comment);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
+            query.put("NodeId", request.nodeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeName)) {
+            query.put("NodeName", request.nodeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userIdList)) {
+            query.put("UserIdList", request.userIdList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateWorkFlowNode"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateWorkFlowNodeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the list of approval nodes.</p>
+     * 
+     * @param request UpdateWorkFlowNodeRequest
+     * @return UpdateWorkFlowNodeResponse
+     */
+    public UpdateWorkFlowNodeResponse updateWorkFlowNode(UpdateWorkFlowNodeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateWorkFlowNodeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates an approval template.</p>
+     * 
+     * @param request UpdateWorkFlowTemplateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateWorkFlowTemplateResponse
+     */
+    public UpdateWorkFlowTemplateResponse updateWorkFlowTemplateWithOptions(UpdateWorkFlowTemplateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
+            query.put("Comment", request.comment);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeIdList)) {
+            query.put("NodeIdList", request.nodeIdList);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateId)) {
+            query.put("TemplateId", request.templateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateName)) {
+            query.put("TemplateName", request.templateName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateWorkFlowTemplate"),
+            new TeaPair("version", "2018-11-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateWorkFlowTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates an approval template.</p>
+     * 
+     * @param request UpdateWorkFlowTemplateRequest
+     * @return UpdateWorkFlowTemplateResponse
+     */
+    public UpdateWorkFlowTemplateResponse updateWorkFlowTemplate(UpdateWorkFlowTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateWorkFlowTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the information of a workspace.</p>
      * 
      * @param request UpdateWorkspaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20529,7 +21967,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the information about a workspace.</p>
+     * <p>Updates the information of a workspace.</p>
      * 
      * @param request UpdateWorkspaceRequest
      * @return UpdateWorkspaceResponse
@@ -20540,8 +21978,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>修改工作空间的用户权限等信息</p>
+     * <p>Updates user permissions and other information for a workspace.</p>
      * 
      * @param request UpdateWorkspaceUserRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20580,8 +22025,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>修改工作空间的用户权限等信息</p>
+     * <p>Updates user permissions and other information for a workspace.</p>
      * 
      * @param request UpdateWorkspaceUserRequest
      * @return UpdateWorkspaceUserResponse

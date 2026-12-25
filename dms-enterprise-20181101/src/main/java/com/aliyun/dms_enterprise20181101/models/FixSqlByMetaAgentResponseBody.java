@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class FixSqlByMetaAgentResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public FixSqlByMetaAgentResponseBodyData data;
 
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class FixSqlByMetaAgentResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -38,10 +38,10 @@ public class FixSqlByMetaAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,10 +97,10 @@ public class FixSqlByMetaAgentResponseBody extends TeaModel {
 
     public static class FixSqlByMetaAgentResponseBodyData extends TeaModel {
         /**
-         * <p>The answer.</p>
+         * <p>The answer content.</p>
          * 
          * <strong>example:</strong>
-         * <p>SQL修复结果...</p>
+         * <p>SQL fix result..</p>
          */
         @NameInMap("Content")
         public String content;

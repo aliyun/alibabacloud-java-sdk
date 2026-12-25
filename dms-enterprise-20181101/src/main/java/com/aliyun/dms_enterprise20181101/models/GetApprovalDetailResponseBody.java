@@ -301,7 +301,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
          * <p>The description of the approval process.</p>
          * 
          * <strong>example:</strong>
-         * <p>[Instance permissions] Application\<br/>Permission type: ⌈Logon⌋\<br/>Application period: 30.0 days\<br/>Background description: [Instance permissions] logon test\<br/>\<br/>[Application list]\<br/>\&lt;span style=\&quot;color:red\&quot;&gt;product\</span> rm-bp144d5ky4l4rli0417\<em>\</em>\<em>\</em>.mysql.rds.aliyuncs.com:3306 - PRODUCT\<br/></p>
+         * <p>[Instance permissions] application<br/>Permission type: Logon<br/>Application period: 30.0 days<br/>Background: [Instance permissions] test logon<br/><br/>[Application list]<br/>&lt;span style=&quot;color:red&quot;&gt;product</span> rm-bp144d5ky4l4rli0417****.mysql.rds.aliyuncs.com:3306 - PRODUCT<br/></p>
          */
         @NameInMap("Description")
         public String description;
@@ -368,7 +368,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
          * <p>The title of the approval process.</p>
          * 
          * <strong>example:</strong>
-         * <p>Permission application ticket - 384\<em>\</em>\<em>\</em></p>
+         * <p>Permission application ticket-384****</p>
          */
         @NameInMap("Title")
         public String title;

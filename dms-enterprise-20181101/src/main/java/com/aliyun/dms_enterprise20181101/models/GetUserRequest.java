@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUserRequest extends TeaModel {
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>
@@ -14,7 +14,7 @@ public class GetUserRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The UID of the Alibaba Cloud account. You can view your UID by moving the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console.</p>
+     * <p>The user UID. You can view your UID by clicking the profile picture in the upper-right corner of the DMS console.</p>
      * 
      * <strong>example:</strong>
      * <p>22973492647626****</p>
@@ -23,7 +23,7 @@ public class GetUserRequest extends TeaModel {
     public String uid;
 
     /**
-     * <p>The ID of the user. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation to query the ID of the user.</p>
+     * <p>The user ID. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>51****</p>

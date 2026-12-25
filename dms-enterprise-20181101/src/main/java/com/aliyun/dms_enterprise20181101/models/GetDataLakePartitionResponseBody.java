@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataLakePartitionResponseBody extends TeaModel {
     /**
-     * <p>The error code that is returned if the request failed.</p>
+     * <p>The error code, returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class GetDataLakePartitionResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,13 +23,13 @@ public class GetDataLakePartitionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The queried partition.</p>
+     * <p>Lakehouse table partition information.</p>
      */
     @NameInMap("Partition")
     public DLPartition partition;
 
     /**
-     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID, used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>FE8EE2F1-4880-46BC-A704-5CF63EAF9A04</p>
@@ -38,10 +38,12 @@ public class GetDataLakePartitionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the call succeeded:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The call succeeded.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The call failed.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -109,7 +109,7 @@ public class ListStandardGroupsResponseBody extends TeaModel {
          * <p>The description of the security rule set.</p>
          * 
          * <strong>example:</strong>
-         * <p>test_rule</p>
+         * <p>Finance production environment instance rule</p>
          */
         @NameInMap("Description")
         public String description;
@@ -141,7 +141,7 @@ public class ListStandardGroupsResponseBody extends TeaModel {
          * <p>The name of the security rule set.</p>
          * 
          * <strong>example:</strong>
-         * <p>test_group</p>
+         * <p>Finance-production</p>
          */
         @NameInMap("GroupName")
         public String groupName;

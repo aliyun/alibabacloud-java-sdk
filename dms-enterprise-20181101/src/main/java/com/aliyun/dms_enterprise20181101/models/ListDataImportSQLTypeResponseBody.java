@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataImportSQLTypeResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class ListDataImportSQLTypeResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class ListDataImportSQLTypeResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>E5EE2B9E-2F95-57FA-B284-CB441CEE49D6</p>
@@ -32,16 +32,16 @@ public class ListDataImportSQLTypeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The types of SQL statements.</p>
+     * <p>The list of SQL types.</p>
      */
     @NameInMap("SqlTypeResult")
     public java.util.List<String> sqlTypeResult;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataLakeTablebaseInfoResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request fails.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>400</p>
@@ -14,7 +14,7 @@ public class ListDataLakeTablebaseInfoResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>Specified parameter Rows is not valid.</p>
@@ -32,10 +32,12 @@ public class ListDataLakeTablebaseInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><p><strong>true</strong>: The request is successful.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request fails.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,13 +47,13 @@ public class ListDataLakeTablebaseInfoResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The list of tables in the data lake.</p>
+     * <p>The list of data lake tables.</p>
      */
     @NameInMap("TablebaseInfoList")
     public java.util.List<DLTablebaseInfo> tablebaseInfoList;
 
     /**
-     * <p>The number of tables that meet the conditions.</p>
+     * <p>The total number of tables that meet the conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

@@ -109,7 +109,7 @@ public class GetTaskResponseBody extends TeaModel {
          * <p>The position of the node on the Directed Acyclic Graph (DAG).</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;{\&quot;x\&quot;:0,\&quot;y\&quot;:0,\&quot;layoutType\&quot;:\&quot;Horizontal\&quot;}&quot;,  &quot;id&quot;: 51***}</p>
+         * <p>{&quot;{&quot;x&quot;:0,&quot;y&quot;:0,&quot;layoutType&quot;:&quot;Horizontal&quot;}&quot;,  &quot;id&quot;: 51***}</p>
          */
         @NameInMap("GraphParam")
         public String graphParam;
@@ -124,7 +124,7 @@ public class GetTaskResponseBody extends TeaModel {
          * <p>The configuration for the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;dbList\&quot;:[{\&quot;instanceId\&quot;:177****}&quot;   }</p>
+         * <p>{&quot;dbList&quot;:[{&quot;instanceId&quot;:177****}&quot;   }</p>
          */
         @NameInMap("NodeContent")
         public String nodeContent;
@@ -160,7 +160,7 @@ public class GetTaskResponseBody extends TeaModel {
          * <p>The time variables configured for the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;variables\&quot;:[{\&quot;name\&quot;:\&quot;Today\&quot;,\&quot;pattern\&quot;:\&quot;yyyy-MM-dd|+1d\&quot;}]}</p>
+         * <p>{&quot;variables&quot;:[{&quot;name&quot;:&quot;Today&quot;,&quot;pattern&quot;:&quot;yyyy-MM-dd|+1d&quot;}]}</p>
          */
         @NameInMap("TimeVariables")
         public String timeVariables;

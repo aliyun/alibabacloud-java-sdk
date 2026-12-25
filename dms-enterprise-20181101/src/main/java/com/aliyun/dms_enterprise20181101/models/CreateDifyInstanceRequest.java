@@ -88,10 +88,24 @@ public class CreateDifyInstanceRequest extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>Host</p>
+     */
+    @NameInMap("DbManageType")
+    public String dbManageType;
+
+    /**
+     * <strong>example:</strong>
      * <p>2764278</p>
      */
     @NameInMap("DbResourceId")
     public Integer dbResourceId;
+
+    /**
+     * <strong>example:</strong>
+     * <p>8CU</p>
+     */
+    @NameInMap("DbResourceQuota")
+    public String dbResourceQuota;
 
     /**
      * <strong>example:</strong>
@@ -545,12 +559,28 @@ public class CreateDifyInstanceRequest extends TeaModel {
         return this.dbInstancePassword;
     }
 
+    public CreateDifyInstanceRequest setDbManageType(String dbManageType) {
+        this.dbManageType = dbManageType;
+        return this;
+    }
+    public String getDbManageType() {
+        return this.dbManageType;
+    }
+
     public CreateDifyInstanceRequest setDbResourceId(Integer dbResourceId) {
         this.dbResourceId = dbResourceId;
         return this;
     }
     public Integer getDbResourceId() {
         return this.dbResourceId;
+    }
+
+    public CreateDifyInstanceRequest setDbResourceQuota(String dbResourceQuota) {
+        this.dbResourceQuota = dbResourceQuota;
+        return this;
+    }
+    public String getDbResourceQuota() {
+        return this.dbResourceQuota;
     }
 
     public CreateDifyInstanceRequest setDbStorageSize(String dbStorageSize) {

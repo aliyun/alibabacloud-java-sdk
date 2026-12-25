@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class DLStorageDescriptor extends TeaModel {
     /**
-     * <p>The list of bucket column names, which determines the distribution of stored data based on hashes.</p>
+     * <p>The list of bucket column names that determines the hash distribution of the data.</p>
      */
     @NameInMap("BucketCols")
     public java.util.List<String> bucketCols;
 
     /**
-     * <p>The description of the data columns.</p>
+     * <p>The descriptions of the data columns in the table.</p>
      */
     @NameInMap("Columns")
     public java.util.List<DLColumn> columns;
 
     /**
-     * <p>The name of the input format class that is used to read data.</p>
+     * <p>The name of the input format class used to read data.</p>
      * 
      * <strong>example:</strong>
      * <p>org.apache.hadoop.mapred.SequenceFileInputFormat</p>
@@ -26,7 +26,7 @@ public class DLStorageDescriptor extends TeaModel {
     public String inputFormat;
 
     /**
-     * <p>Specifies whether the stored data is compressed.</p>
+     * <p>The compression flag that indicates whether the data is stored in a compressed format.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -35,7 +35,7 @@ public class DLStorageDescriptor extends TeaModel {
     public Boolean isCompressed;
 
     /**
-     * <p>The location where the data is stored.</p>
+     * <p>The specific location of the data storage.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://xxx</p>
@@ -53,13 +53,13 @@ public class DLStorageDescriptor extends TeaModel {
     public Integer numBuckets;
 
     /**
-     * <p>The description of the original column.</p>
+     * <p>The description of the original columns.</p>
      */
     @NameInMap("OriginalColumns")
     public java.util.List<DLColumn> originalColumns;
 
     /**
-     * <p>The name of the output format class that is used to write data.</p>
+     * <p>The name of the output format class used to write data.</p>
      * 
      * <strong>example:</strong>
      * <p>org.apache.hadoop.hive.ql.io.HiveSequenceFileOutputFormat</p>
@@ -68,28 +68,28 @@ public class DLStorageDescriptor extends TeaModel {
     public String outputFormat;
 
     /**
-     * <p>Other parameter mappings of data storage.</p>
+     * <p>The additional parameter mappings for the data storage.</p>
      * 
      * <strong>example:</strong>
-     * <p>key/value</p>
+     * <p>{&quot;serialization.format&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("Parameters")
     public java.util.Map<String, ?> parameters;
 
     /**
-     * <p>The information about how to perform data serialization and deserialization.</p>
+     * <p>The serialization information instance that describes how data is serialized and deserialized.</p>
      */
     @NameInMap("SerdeInfo")
     public DLSerdeInfo serdeInfo;
 
     /**
-     * <p>The information about the skewed column.</p>
+     * <p>The skewed column information.</p>
      */
     @NameInMap("SkewedInfo")
     public DLSkewedInfo skewedInfo;
 
     /**
-     * <p>The description of the column based on which you want to sort query results.</p>
+     * <p>The descriptions of the sort columns.</p>
      */
     @NameInMap("SortCols")
     public java.util.List<DLOrder> sortCols;

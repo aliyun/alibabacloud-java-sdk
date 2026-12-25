@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDatabaseRequest extends TeaModel {
     /**
-     * <p>The endpoint that is used to connect to the database.</p>
+     * <p>The database endpoint.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDatabaseRequest extends TeaModel {
     public String host;
 
     /**
-     * <p>The port that is used to connect to the database.</p>
+     * <p>The database connection port.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,6 +24,12 @@ public class GetDatabaseRequest extends TeaModel {
     @NameInMap("Port")
     public Integer port;
 
+    /**
+     * <p>The Alibaba Cloud account UID of the user who calls the API operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
@@ -38,10 +44,7 @@ public class GetDatabaseRequest extends TeaModel {
     public String schemaName;
 
     /**
-     * <p>The system identifier (SID) of the database.</p>
-     * <blockquote>
-     * <p> The SID uniquely identifies an Oracle database. After a database is created, a SID is generated for the database.</p>
-     * </blockquote>
+     * <p>The SID of the database. The SID is a unique identifier for an Oracle database. When a database is created, the system automatically assigns an initial ID.</p>
      * 
      * <strong>example:</strong>
      * <p>test_sid</p>
@@ -50,7 +53,7 @@ public class GetDatabaseRequest extends TeaModel {
     public String sid;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the ID of the tenant.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>-1</p>

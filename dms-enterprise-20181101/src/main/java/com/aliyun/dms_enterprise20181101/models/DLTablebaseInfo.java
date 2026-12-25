@@ -32,7 +32,7 @@ public class DLTablebaseInfo extends TeaModel {
     public Long creatorId;
 
     /**
-     * <p>The ID of the database in which the table is stored.</p>
+     * <p>The ID of the database to which the table belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>19</p>
@@ -41,7 +41,7 @@ public class DLTablebaseInfo extends TeaModel {
     public Long dbId;
 
     /**
-     * <p>The name of the database in which the table is stored.</p>
+     * <p>The name of the database to which the table belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>100g_customer</p>
@@ -50,7 +50,7 @@ public class DLTablebaseInfo extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The comment of the table.</p>
+     * <p>The description of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;table&quot;</p>
@@ -77,7 +77,7 @@ public class DLTablebaseInfo extends TeaModel {
     public String location;
 
     /**
-     * <p>The time when the table was modified.</p>
+     * <p>The ID of the user who modified the table.</p>
      * 
      * <strong>example:</strong>
      * <p>1410769</p>
@@ -104,7 +104,7 @@ public class DLTablebaseInfo extends TeaModel {
     public String owner;
 
     /**
-     * <p>The type of the table owner. Valid values: USER, ROLE, and GROUP.</p>
+     * <p>The type of the owner. Valid values: USER, ROLE, and GROUP.</p>
      * 
      * <strong>example:</strong>
      * <p>ROLE</p>
@@ -113,22 +113,22 @@ public class DLTablebaseInfo extends TeaModel {
     public String ownerType;
 
     /**
-     * <p>Additional parameters for the table.</p>
+     * <p>The additional parameters of the table.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;EXTERNAL&quot;: &quot;TRUE&quot;</p>
+     * <p>{&quot;EXTERNAL&quot;:&quot;TRUE&quot;}</p>
      */
     @NameInMap("Parameters")
     public java.util.Map<String, ?> parameters;
 
     /**
-     * <p>The column attributes of the table.</p>
+     * <p>The list of column properties of the table.</p>
      */
     @NameInMap("PartitionKeys")
     public java.util.List<DLColumn> partitionKeys;
 
     /**
-     * <p>The retention period of the table. Unit: days.</p>
+     * <p>The retention period of the table in days.</p>
      * 
      * <strong>example:</strong>
      * <p>30000</p>
@@ -137,7 +137,7 @@ public class DLTablebaseInfo extends TeaModel {
     public Integer retention;
 
     /**
-     * <p>The type of the table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.</p>
+     * <p>The type of the table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.</p>
      * 
      * <strong>example:</strong>
      * <p>EXTERNAL_TABLE</p>
@@ -146,7 +146,7 @@ public class DLTablebaseInfo extends TeaModel {
     public String tableType;
 
     /**
-     * <p>The expanded text of the view if the table type is view.</p>
+     * <p>The expanded text of the view if the table is a view.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -155,7 +155,7 @@ public class DLTablebaseInfo extends TeaModel {
     public String viewExpandedText;
 
     /**
-     * <p>The original text of the view if the table type is view.</p>
+     * <p>The original text of the view if the table is a view.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

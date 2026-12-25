@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskFlowCooperatorsResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class UpdateTaskFlowCooperatorsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the call failed.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class UpdateTaskFlowCooperatorsResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. Used to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>D05B3EE1-B6D3-5B17-8CA6-A8054828E5B2</p>

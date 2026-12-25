@@ -99,7 +99,7 @@ public class CreateSQLReviewOrderRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>SQL review for xxx</p>
+         * <p>xxx business SQL review</p>
          */
         @NameInMap("ProjectName")
         public String projectName;

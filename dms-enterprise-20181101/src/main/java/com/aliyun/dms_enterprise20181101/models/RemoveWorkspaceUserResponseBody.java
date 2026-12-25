@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class RemoveWorkspaceUserResponseBody extends TeaModel {
     /**
+     * <p>Indicates whether the users were successfully removed from the workspace.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -12,7 +14,7 @@ public class RemoveWorkspaceUserResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>E5EE2B9E-2F95-57FA-B284-CB441CEE49D6</p>
@@ -21,6 +23,14 @@ public class RemoveWorkspaceUserResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request succeeded:</p>
+     * <ul>
+     * <li><p><strong>true</strong>: The request succeeded.</p>
+     * </li>
+     * <li><p><strong>false</strong>: The request failed.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

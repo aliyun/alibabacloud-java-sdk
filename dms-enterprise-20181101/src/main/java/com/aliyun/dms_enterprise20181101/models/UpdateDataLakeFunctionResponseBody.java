@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDataLakeFunctionResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request fails.</p>
+     * <p>The error code returned when an exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class UpdateDataLakeFunctionResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,13 +23,13 @@ public class UpdateDataLakeFunctionResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The details about the function.</p>
+     * <p>The details of the function.</p>
      */
     @NameInMap("Function")
     public DLFunction function;
 
     /**
-     * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>C1D39814-9808-47F8-AFE0-AF167239AC9B</p>
@@ -40,7 +40,7 @@ public class UpdateDataLakeFunctionResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request succeeded.</li>
+     * <li><strong>true</strong>: The request was successful.</li>
      * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 

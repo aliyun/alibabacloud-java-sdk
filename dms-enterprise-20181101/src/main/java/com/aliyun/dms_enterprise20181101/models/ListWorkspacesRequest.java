@@ -26,7 +26,7 @@ public class ListWorkspacesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class ListWorkspacesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region in which the bucket is located.</p>
+     * <p>The region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -62,9 +62,9 @@ public class ListWorkspacesRequest extends TeaModel {
     public Long serviceAccountId;
 
     /**
-     * <p>The virtual private cloud (VPC) ID.</p>
+     * <p>The ID of the virtual private cloud (VPC).</p>
      * <blockquote>
-     * <p>This parameter cannot be used as a filter.</p>
+     * <p>This parameter cannot be used for filtering at this time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

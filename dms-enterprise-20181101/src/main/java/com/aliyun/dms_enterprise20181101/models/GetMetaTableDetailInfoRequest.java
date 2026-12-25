@@ -4,19 +4,25 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class GetMetaTableDetailInfoRequest extends TeaModel {
+    /**
+     * <p>The user ID of the API caller.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>12345</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
     /**
-     * <p>The GUID of the table in Data Management (DMS).</p>
+     * <p>The GUID of the table in DMS.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation with ReturnGuid set to true to query the GUIDs of logical tables in a specific logical database.</p>
+     * <li><p>For a logical database, call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation and set the ReturnGuid parameter to true.</p>
      * </li>
-     * <li><p>You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation with ReturnGuid set to true to query the GUIDs of tables in a specific physical database.</p>
+     * <li><p>For a physical database, call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation and set the ReturnGuid parameter to true.</p>
      * </li>
      * </ul>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,9 +32,9 @@ public class GetMetaTableDetailInfoRequest extends TeaModel {
     public String tableGuid;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the Manage DMS tenants topic.</p>
+     * <p>You can find the tenant ID by hovering over your profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

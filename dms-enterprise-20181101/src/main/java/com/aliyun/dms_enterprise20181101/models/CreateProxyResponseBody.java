@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateProxyResponseBody extends TeaModel {
     /**
-     * <p>The error code returned.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameterValid</p>
@@ -14,10 +14,10 @@ public class CreateProxyResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>the instance proxy already exists.</p>
+     * <p>Instance proxy already exists.</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;
@@ -32,7 +32,7 @@ public class CreateProxyResponseBody extends TeaModel {
     public Long proxyId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4FFD154E-F57F-5374-B568-D6276F15****</p>
@@ -41,10 +41,10 @@ public class CreateProxyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

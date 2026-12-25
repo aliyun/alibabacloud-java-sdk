@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateDataImportOrderResponseBody extends TeaModel {
     /**
-     * <p>The ID of the ticket.</p>
+     * <p>The ticket creation result.</p>
      */
     @NameInMap("CreateOrderResult")
     public java.util.List<Long> createOrderResult;
 
     /**
-     * <p>The error code returned if the request fails.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class CreateDataImportOrderResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request fails.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,7 +29,7 @@ public class CreateDataImportOrderResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>

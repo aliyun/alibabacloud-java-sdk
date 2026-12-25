@@ -27,7 +27,7 @@ public class OptimizeSqlByMetaAgentRequest extends TeaModel {
      * <p>The remarks.</p>
      * 
      * <strong>example:</strong>
-     * <p>是否为慢SQL</p>
+     * <p>Whether it is a slow SQL query</p>
      */
     @NameInMap("Query")
     public String query;

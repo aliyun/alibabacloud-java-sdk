@@ -26,8 +26,10 @@ public class CreateLakeHouseSpaceRequest extends TeaModel {
     /**
      * <p>The type of the database. Valid values:</p>
      * <ul>
-     * <li><strong>14</strong>: AnalyticDB for MySQL</li>
-     * <li><strong>18</strong>: AnalyticDB for PostgreSQL</li>
+     * <li><p><strong>14</strong>: AnalyticDB for MySQL</p>
+     * </li>
+     * <li><p><strong>18</strong>: AnalyticDB for PostgreSQL</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -40,8 +42,10 @@ public class CreateLakeHouseSpaceRequest extends TeaModel {
     /**
      * <p>The mode in which the workspace runs. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: basic mode. This mode is unavailable.</li>
-     * <li><strong>1</strong>: standard mode.</li>
+     * <li><p><strong>0</strong>: basic mode. This mode is unavailable.</p>
+     * </li>
+     * <li><p><strong>1</strong>: standard mode.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -63,13 +67,15 @@ public class CreateLakeHouseSpaceRequest extends TeaModel {
     /**
      * <p>The configuration of the workspace. Valid values:</p>
      * <ul>
-     * <li><strong>skipManualRunCheck</strong>: No security rule check is required in the trial run phase.</li>
-     * <li><strong>skipPublishApprove</strong>: No approval is required for publishing and O\&amp;M.</li>
+     * <li><p><strong>skipManualRunCheck</strong>: No security rule check is required in the trial run phase.</p>
+     * </li>
+     * <li><p><strong>skipPublishApprove</strong>: No approval is required for publishing and O&amp;M.</p>
+     * </li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;skipManualRunCheck\&quot;:true,\&quot;skipPublishApprove\&quot;:true}</p>
+     * <p>{&quot;skipManualRunCheck&quot;:true,&quot;skipPublishApprove&quot;:true}</p>
      */
     @NameInMap("SpaceConfig")
     public String spaceConfig;

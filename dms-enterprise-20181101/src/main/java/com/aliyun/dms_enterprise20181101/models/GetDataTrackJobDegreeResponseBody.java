@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDataTrackJobDegreeResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The progress details of the data tracking task.</p>
+     * <p>The task progress details.</p>
      */
     @NameInMap("JobDegree")
     public GetDataTrackJobDegreeResponseBodyJobDegree jobDegree;
@@ -38,10 +38,10 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request succeeded. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The request succeeded.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
 
     public static class GetDataTrackJobDegreeResponseBodyJobDegree extends TeaModel {
         /**
-         * <p>The progress of binary log download. Valid values: 0 to 1. A value of 1 indicates that binary log download is complete.</p>
+         * <p>The progress of downloading log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been downloaded.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -106,7 +106,7 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
         public Double downloadCompletionDegree;
 
         /**
-         * <p>The progress of binary log parsing. Valid values: 0 to 1. A value of 1 indicates that binary log parsing is complete.</p>
+         * <p>The progress of parsing log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been parsed.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -118,14 +118,14 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
          * <p>The status of the data tracking task. Valid values:</p>
          * <ul>
          * <li><strong>INIT</strong>: The task is being initialized.</li>
-         * <li><strong>LISTING</strong>: The binary logs are being obtained.</li>
-         * <li><strong>LIST_SUCCESS</strong>: The binary logs are successfully obtained.</li>
-         * <li><strong>DOWNLOADING</strong>: The binary logs are being downloaded.</li>
-         * <li><strong>DOWNLOAD_FAIL</strong>: The binary logs failed to be downloaded.</li>
-         * <li><strong>DOWNLOAD_SUCCESS</strong>: The binary logs are successfully downloaded.</li>
-         * <li><strong>FILTERING</strong>: The binary logs are being parsed.</li>
-         * <li><strong>FILTER_FAIL</strong>: The binary logs failed to be parsed.</li>
-         * <li><strong>FILTER_SUCCESS</strong>: The binary logs are successfully parsed.</li>
+         * <li><strong>LISTING</strong>: The task is retrieving the binary log list.</li>
+         * <li><strong>LIST_SUCCESS</strong>: The binary log list has been retrieved.</li>
+         * <li><strong>DOWNLOADING</strong>: The task is downloading binary logs.</li>
+         * <li><strong>DOWNLOAD_FAIL</strong>: The binary log download failed.</li>
+         * <li><strong>DOWNLOAD_SUCCESS</strong>: The binary log download is complete.</li>
+         * <li><strong>FILTERING</strong>: The task is parsing binary logs.</li>
+         * <li><strong>FILTER_FAIL</strong>: The binary log parsing failed.</li>
+         * <li><strong>FILTER_SUCCESS</strong>: The binary log parsing is complete.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
         public String jobStatus;
 
         /**
-         * <p>The progress of binary log obtaining. Valid values: 0 to 1. A value of 1 indicates that binary log obtaining is complete.</p>
+         * <p>The progress of log retrieval. The progress value ranges from 0 to 1. A value of 1 indicates that log processing is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -144,7 +144,7 @@ public class GetDataTrackJobDegreeResponseBody extends TeaModel {
         public Double listCompletionDegree;
 
         /**
-         * <p>The description of the task status.</p>
+         * <p>The status description.</p>
          * 
          * <strong>example:</strong>
          * <p>searching success</p>

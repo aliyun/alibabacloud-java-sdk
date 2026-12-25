@@ -156,7 +156,7 @@ public class SearchDataTrackResultResponseBody extends TeaModel {
          * <p>The SQL statements used to roll back the data change.</p>
          * 
          * <strong>example:</strong>
-         * <p>-- Timestamp:2023-04-23 10:25:47 #1\r\nUPDATE <code>dc_test</code>.<code>tb_chunk_dml</code> SET <code>id</code>=1 , <code>gmt_create</code>=\&quot;2021-09-30T00:00:00\&quot; , <code>content</code>=\&quot;2023-03-30 14:51:50\&quot; , <code>c1</code>=\&quot;2023-04-17 13:42:03\&quot; , <code>c_id</code>=1 , <code>c13425</code>=\&quot;b\\\&quot;\&quot; , <code>c432532535</code>= null , <code>c1432</code>= null , <code>c143243253</code>= null , <code>c1432535</code>= null , <code>c43125325</code>= null , <code>c3425325</code>= null WHERE  (<code>id</code>=1)&quot;</p>
+         * <p>-- Timestamp:2023-04-23 10:25:47 #1\r\nUPDATE <code>dc_test</code>.<code>tb_chunk_dml</code> SET <code>id</code>=1 , <code>gmt_create</code>=&quot;2021-09-30T00:00:00&quot; , <code>content</code>=&quot;2023-03-30 14:51:50&quot; , <code>c1</code>=&quot;2023-04-17 13:42:03&quot; , <code>c_id</code>=1 , <code>c13425</code>=&quot;b\&quot;&quot; , <code>c432532535</code>= null , <code>c1432</code>= null , <code>c143243253</code>= null , <code>c1432535</code>= null , <code>c43125325</code>= null , <code>c3425325</code>= null WHERE  (<code>id</code>=1)&quot;</p>
          */
         @NameInMap("RollSQL")
         public String rollSQL;

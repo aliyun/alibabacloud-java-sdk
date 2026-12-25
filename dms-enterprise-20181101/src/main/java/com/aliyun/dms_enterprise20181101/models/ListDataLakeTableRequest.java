@@ -15,7 +15,7 @@ public class ListDataLakeTableRequest extends TeaModel {
     public String catalogName;
 
     /**
-     * <p>The region where the data lake resides.</p>
+     * <p>The region of the data lake.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class ListDataLakeTableRequest extends TeaModel {
     public String dataRegion;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class ListDataLakeTableRequest extends TeaModel {
     public String dbName;
 
     /**
-     * <p>The number of records per page. Valid values: 1 to 100.</p>
+     * <p>The number of entries per page. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -47,10 +47,10 @@ public class ListDataLakeTableRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</p>
+     * <p>The token used to retrieve the next page of results. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, there is no next page.</li>
-     * <li>If a value of <strong>NextToken</strong> is returned, it indicates the token that is used for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no more results are available.</li>
+     * <li>If <strong>NextToken</strong> is returned, the value is the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class ListDataLakeTableRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The regular expression that is used to match the names of metadata tables.</p>
+     * <p>The name of the metadata table. Regular expression matching is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>.*</p>
@@ -71,11 +71,16 @@ public class ListDataLakeTableRequest extends TeaModel {
     /**
      * <p>The type of the data table. Valid values:</p>
      * <ul>
-     * <li>MANAGED_TABLE</li>
-     * <li>EXTERNAL_TABLE</li>
-     * <li>VIRTUAL_VIEW</li>
-     * <li>INDEX_TABLE</li>
-     * <li>MATERIALIZED_VIEW</li>
+     * <li><p>MANAGED_TABLE: internal table.</p>
+     * </li>
+     * <li><p>EXTERNAL_TABLE: external table.</p>
+     * </li>
+     * <li><p>VIRTUAL_VIEW: virtual view.</p>
+     * </li>
+     * <li><p>INDEX_TABLE: index table.</p>
+     * </li>
+     * <li><p>MATERIALIZED_VIEW: materialized view.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -85,9 +90,9 @@ public class ListDataLakeTableRequest extends TeaModel {
     public String tableType;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+     * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

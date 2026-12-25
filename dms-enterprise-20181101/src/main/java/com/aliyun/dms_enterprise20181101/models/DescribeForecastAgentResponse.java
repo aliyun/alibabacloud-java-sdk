@@ -3,7 +3,7 @@ package com.aliyun.dms_enterprise20181101.models;
 
 import com.aliyun.tea.*;
 
-public class ChatWithDesensitizeResponse extends TeaModel {
+public class DescribeForecastAgentResponse extends TeaModel {
     @NameInMap("headers")
     public java.util.Map<String, String> headers;
 
@@ -11,14 +11,14 @@ public class ChatWithDesensitizeResponse extends TeaModel {
     public Integer statusCode;
 
     @NameInMap("body")
-    public ChatWithDesensitizeResponseBody body;
+    public DescribeForecastAgentResponseBody body;
 
-    public static ChatWithDesensitizeResponse build(java.util.Map<String, ?> map) throws Exception {
-        ChatWithDesensitizeResponse self = new ChatWithDesensitizeResponse();
+    public static DescribeForecastAgentResponse build(java.util.Map<String, ?> map) throws Exception {
+        DescribeForecastAgentResponse self = new DescribeForecastAgentResponse();
         return TeaModel.build(map, self);
     }
 
-    public ChatWithDesensitizeResponse setHeaders(java.util.Map<String, String> headers) {
+    public DescribeForecastAgentResponse setHeaders(java.util.Map<String, String> headers) {
         this.headers = headers;
         return this;
     }
@@ -26,7 +26,7 @@ public class ChatWithDesensitizeResponse extends TeaModel {
         return this.headers;
     }
 
-    public ChatWithDesensitizeResponse setStatusCode(Integer statusCode) {
+    public DescribeForecastAgentResponse setStatusCode(Integer statusCode) {
         this.statusCode = statusCode;
         return this;
     }
@@ -34,11 +34,11 @@ public class ChatWithDesensitizeResponse extends TeaModel {
         return this.statusCode;
     }
 
-    public ChatWithDesensitizeResponse setBody(ChatWithDesensitizeResponseBody body) {
+    public DescribeForecastAgentResponse setBody(DescribeForecastAgentResponseBody body) {
         this.body = body;
         return this;
     }
-    public ChatWithDesensitizeResponseBody getBody() {
+    public DescribeForecastAgentResponseBody getBody() {
         return this.body;
     }
 

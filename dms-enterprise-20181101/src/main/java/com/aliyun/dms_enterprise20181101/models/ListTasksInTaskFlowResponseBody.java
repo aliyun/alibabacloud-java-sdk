@@ -17,7 +17,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
      * <p>The error message returned if the request failed.</p>
      * 
      * <strong>example:</strong>
-     * <p>UnknownError</p>
+     * <p>The task flow does not exist or you do not have the required permissions.</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;

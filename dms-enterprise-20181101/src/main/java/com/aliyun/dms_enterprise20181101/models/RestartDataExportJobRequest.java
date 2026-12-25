@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RestartDataExportJobRequest extends TeaModel {
     /**
-     * <p>The ID of the SQL result set export task. You can call the <a href="https://help.aliyun.com/document_detail/465911.html">GetDataExportOrderDetail</a> operation to obtain the value of this parameter. If you set this parameter to Null, no SQL result set export task is suspended.</p>
+     * <p>The SQL task ID. You can call the <a href="https://help.aliyun.com/document_detail/465911.html">GetDataExportOrderDetail</a> operation to obtain the value of the JobId field. If the field value is null, no export task has been generated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RestartDataExportJobRequest extends TeaModel {
     public Long jobId;
 
     /**
-     * <p>The ticket ID. You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the ticket ID.</p>
+     * <p>The ticket ID. You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the value of this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,7 @@ public class RestartDataExportJobRequest extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The ID of the tenant.</p>
-     * <blockquote>
-     * <p>To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
-     * </blockquote>
+     * <p>The ID of the tenant. You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>23****</p>

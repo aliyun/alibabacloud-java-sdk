@@ -44,7 +44,7 @@ public class ListDesensitizationRuleRequest extends TeaModel {
      * <p>The name of the masking rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>default desensitization rule test</p>
+     * <p>Data masking rule test</p>
      */
     @NameInMap("RuleName")
     public String ruleName;

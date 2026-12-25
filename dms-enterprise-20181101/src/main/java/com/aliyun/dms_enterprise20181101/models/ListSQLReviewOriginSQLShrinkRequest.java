@@ -5,26 +5,26 @@ import com.aliyun.tea.*;
 
 public class ListSQLReviewOriginSQLShrinkRequest extends TeaModel {
     /**
-     * <p>The parameters that are used to filter SQL statements involved in the ticket.</p>
+     * <p>The ticket parameters (filter conditions).</p>
      */
     @NameInMap("OrderActionDetail")
     public String orderActionDetailShrink;
 
     /**
-     * <p>The ID of the SQL review ticket. You can call the <a href="https://help.aliyun.com/document_detail/257777.html">CreateSQLReviewOrder</a> operation to query the ticket ID.</p>
+     * <p>The ID of the SQL review ticket. You can call the <a href="https://help.aliyun.com/document_detail/257777.html">CreateSQLReviewOrder</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>123321</p>
+     * <p>903****</p>
      */
     @NameInMap("OrderId")
     public Long orderId;
 
     /**
-     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>233***</p>
      */
     @NameInMap("Tid")
     public Long tid;

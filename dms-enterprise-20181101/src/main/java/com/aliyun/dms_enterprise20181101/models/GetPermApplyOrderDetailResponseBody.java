@@ -435,24 +435,78 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
     }
 
     public static class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo extends TeaModel {
+        /**
+         * <p>Field name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xrxs_xid</p>
+         */
         @NameInMap("ColumnName")
         public String columnName;
 
+        /**
+         * <p>Database ID (DatabaseId). Databases are classified into physical databases and logical databases:  </p>
+         * <ul>
+         * <li>Physical database ID: You can invoke the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> API to obtain this value.  </li>
+         * <li>Logical database ID: You can invoke the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> API to obtain this value.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>69256456</p>
+         */
         @NameInMap("DbId")
         public Long dbId;
 
+        /**
+         * <p>Indicates whether the database is a logical database. Valid values:  </p>
+         * <ul>
+         * <li><strong>true</strong>: Yes  </li>
+         * <li><strong>false</strong>: No</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("Logic")
         public Boolean logic;
 
+        /**
+         * <p>Matching mode. Valid values and their descriptions are as follows:  </p>
+         * <ul>
+         * <li>EQ: exact match  </li>
+         * <li>LIKE: fuzzy matching</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>EQ</p>
+         */
         @NameInMap("MatchMode")
         public String matchMode;
 
+        /**
+         * <p>Row control group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123434</p>
+         */
         @NameInMap("RowGroupId")
         public Long rowGroupId;
 
+        /**
+         * <p>Database name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>testdb003</p>
+         */
         @NameInMap("SchemaName")
         public String schemaName;
 
+        /**
+         * <p>Table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ods_qr_dms_vehicleorder_df</p>
+         */
         @NameInMap("TableName")
         public String tableName;
 
@@ -520,6 +574,12 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
     }
 
     public static class GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo extends TeaModel {
+        /**
+         * <p>Row value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_value</p>
+         */
         @NameInMap("RowValue")
         public String rowValue;
 
@@ -582,9 +642,15 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
         @NameInMap("InstanceInfo")
         public GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesInstanceInfo instanceInfo;
 
+        /**
+         * <p>Row-level permission request, including detailed information about the affected rows.</p>
+         */
         @NameInMap("RowInfo")
         public GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowInfo rowInfo;
 
+        /**
+         * <p>Row-level permission request; row value information.</p>
+         */
         @NameInMap("RowValueInfo")
         public GetPermApplyOrderDetailResponseBodyPermApplyOrderDetailResourcesRowValueInfo rowValueInfo;
 

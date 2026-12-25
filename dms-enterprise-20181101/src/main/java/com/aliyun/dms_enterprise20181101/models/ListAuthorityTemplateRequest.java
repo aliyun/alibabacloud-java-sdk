@@ -29,6 +29,9 @@ public class ListAuthorityTemplateRequest extends TeaModel {
 
     /**
      * <p>The keyword that is used to search for permission templates.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Test template</p>
      */
     @NameInMap("SearchKey")
     public String searchKey;

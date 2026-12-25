@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTableKnowledgeInfoRequest extends TeaModel {
     /**
-     * <p>The ID of the physical database. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the ID.</p>
+     * <p>The physical database ID. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain this value.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetTableKnowledgeInfoRequest extends TeaModel {
     public Integer dbId;
 
     /**
-     * <p>The name of the table.</p>
+     * <p>The table name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class GetTableKnowledgeInfoRequest extends TeaModel {
     public String tableName;
 
     /**
-     * <p>The schema name of the table, which is required only for SQL Server instances.</p>
+     * <p>The table schema name. For SQL Server, this parameter specifies the schema name.</p>
      * 
      * <strong>example:</strong>
      * <p>dbo</p>

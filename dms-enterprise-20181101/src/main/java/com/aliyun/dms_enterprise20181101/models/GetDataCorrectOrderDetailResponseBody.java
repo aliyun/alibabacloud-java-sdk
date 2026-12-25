@@ -627,7 +627,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
          * <p>The executed SQL statements.</p>
          * 
          * <strong>example:</strong>
-         * <p>update t1 set name = \&quot;xxx\&quot; where id &lt;= 100</p>
+         * <p>update t1 set name = &quot;xxx&quot; where id &lt;= 100</p>
          */
         @NameInMap("ExeSQL")
         public String exeSQL;

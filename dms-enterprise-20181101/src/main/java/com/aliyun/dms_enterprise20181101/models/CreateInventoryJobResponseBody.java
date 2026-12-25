@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateInventoryJobResponseBody extends TeaModel {
     /**
+     * <p>The ID of the inventory task.</p>
+     * 
      * <strong>example:</strong>
      * <p>1001</p>
      */
@@ -12,6 +14,8 @@ public class CreateInventoryJobResponseBody extends TeaModel {
     public Long data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -19,6 +23,8 @@ public class CreateInventoryJobResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -35,6 +41,12 @@ public class CreateInventoryJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

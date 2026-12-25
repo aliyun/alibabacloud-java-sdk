@@ -8,7 +8,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
     public ListUserOwnedResourcesResponseBodyData data;
 
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -17,7 +17,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message that is returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,13 +29,13 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
      * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
-     * <p>8E88933E-E3D4-5BA8-8CBF-0A1CAE666690</p>
+     * <p>8E88933E-E3D4-5BA8-8CBF-0A1CAEXXXXXX</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Specifies whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,7 +44,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries returned. By default, this parameter is not returned.</p>
+     * <p>The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

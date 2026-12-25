@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class SimplyAddInstanceRequest extends TeaModel {
     /**
+     * <p>The database password.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class SimplyAddInstanceRequest extends TeaModel {
     public String databasePassword;
 
     /**
+     * <p>The database username.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +25,8 @@ public class SimplyAddInstanceRequest extends TeaModel {
     public String databaseUser;
 
     /**
+     * <p>The database endpoint.</p>
+     * 
      * <strong>example:</strong>
      * <p>192.XXX.0.56</p>
      */
@@ -30,6 +34,8 @@ public class SimplyAddInstanceRequest extends TeaModel {
     public String host;
 
     /**
+     * <p>The ID of the Alibaba Cloud instance resource.</p>
+     * 
      * <strong>example:</strong>
      * <p>rm****</p>
      */
@@ -37,6 +43,8 @@ public class SimplyAddInstanceRequest extends TeaModel {
     public String instanceId;
 
     /**
+     * <p>The region where the instance is located.</p>
+     * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
      */
@@ -44,12 +52,20 @@ public class SimplyAddInstanceRequest extends TeaModel {
     public String instanceRegion;
 
     /**
+     * <p>The connection port of the instance.</p>
+     * 
      * <strong>example:</strong>
      * <p>5432</p>
      */
     @NameInMap("Port")
     public Integer port;
 
+    /**
+     * <p>The UID of the Alibaba Cloud account of the user who actually calls the API operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 

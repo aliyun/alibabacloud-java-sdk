@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateStandardGroupResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code returned if an exception occurred during the request.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the call failed.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4E1D2B4D-3E53-4ABC-999D-1D2520B3471A</p>
@@ -32,7 +32,7 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The information about the security rule set.</p>
+     * <p>The security rule set.</p>
      */
     @NameInMap("StandardGroup")
     public UpdateStandardGroupResponseBodyStandardGroup standardGroup;
@@ -40,8 +40,8 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
 
     public static class UpdateStandardGroupResponseBodyStandardGroup extends TeaModel {
         /**
-         * <p>The type of the database for which the security rules are used.</p>
+         * <p>The database type of the security rule service.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql</p>
@@ -109,13 +109,13 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
          * <p>The description of the security rule set.</p>
          * 
          * <strong>example:</strong>
-         * <p>Production Environment test rules</p>
+         * <p>Production environment test rule</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
-         * <p>The security rule set ID.</p>
+         * <p>The ID of the security rule set.</p>
          * 
          * <strong>example:</strong>
          * <p>41****</p>
@@ -126,9 +126,9 @@ public class UpdateStandardGroupResponseBody extends TeaModel {
         /**
          * <p>The control mode. Valid values:</p>
          * <ul>
-         * <li><strong>NONE_CONTROL</strong>: Flexible Management</li>
-         * <li><strong>STABLE</strong>: Stable Change</li>
-         * <li><strong>COMMON</strong>: Security Collaboration</li>
+         * <li><strong>NONE_CONTROL</strong>: flexible management.</li>
+         * <li><strong>STABLE</strong>: stable change.</li>
+         * <li><strong>COMMON</strong>: security collaboration.</li>
          * </ul>
          * 
          * <strong>example:</strong>

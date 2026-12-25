@@ -368,7 +368,7 @@ public class ListDDLPublishRecordsResponseBody extends TeaModel {
          * <p>Release remarks.</p>
          * 
          * <strong>example:</strong>
-         * <p>Release remarks</p>
+         * <p>Publish remarks</p>
          */
         @NameInMap("Comment")
         public String comment;

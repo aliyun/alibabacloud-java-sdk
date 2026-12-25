@@ -26,7 +26,7 @@ public class ListOrdersResponseBody extends TeaModel {
     public ListOrdersResponseBodyOrders orders;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D</p>
@@ -35,9 +35,9 @@ public class ListOrdersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
      * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
@@ -48,7 +48,7 @@ public class ListOrdersResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries that are returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

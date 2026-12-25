@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AnalyzeSQLLineageResponseBody extends TeaModel {
     /**
-     * <p>The error code returned.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -14,7 +14,7 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -23,7 +23,7 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>Returned data set of SQL lineage.</p>
+     * <p>The result set of the SQL lineage relationships.</p>
      */
     @NameInMap("LineageResult")
     public AnalyzeSQLLineageResponseBodyLineageResult lineageResult;
@@ -40,8 +40,8 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,10 +97,10 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
 
     public static class AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail extends TeaModel {
         /**
-         * <p>The calculating method. Valid values:</p>
+         * <p>The calculation method. Valid values:</p>
          * <ul>
-         * <li><strong>DIRECT</strong>: No function or expression is used.</li>
-         * <li><strong>EXPR</strong>: A function or expression is used.</li>
+         * <li><strong>DIRECT</strong>: No function or expression is used for processing.</li>
+         * <li><strong>EXPR</strong>: A function or expression is used for processing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -110,7 +110,7 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
         public String calWay;
 
         /**
-         * <p>The SQL code snippet for field processing.</p>
+         * <p>The SQL snippet for field processing.</p>
          * 
          * <strong>example:</strong>
          * <p>dmstest.b.id</p>
@@ -143,7 +143,7 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
 
     public static class AnalyzeSQLLineageResponseBodyLineageResultLineages extends TeaModel {
         /**
-         * <p>The target.</p>
+         * <p>The destination.</p>
          * 
          * <strong>example:</strong>
          * <p>dmstest.a.id</p>
@@ -152,14 +152,14 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
         public String dst;
 
         /**
-         * <p>The type of the lineage. Valid values:</p>
+         * <p>The type of the lineage relationship. Valid values:</p>
          * <ul>
-         * <li><strong>FIELD_DEPEND_FIELD</strong>: Fields depend on fields.</li>
-         * <li><strong>TABLE_DEPEND_TABLE</strong>: Tables depend on tables.</li>
-         * <li><strong>FIELD_INFLU_TABLE</strong>: Fields influence tables.</li>
-         * <li><strong>FIELD_INFLU_FIELD</strong>: Fields influence fields.</li>
-         * <li><strong>FIELD_INFLU_TABLE</strong>: Tables influence fields.</li>
-         * <li><strong>FIELD_JOIN_FIELD</strong>: Fields are associated with fields.</li>
+         * <li><strong>FIELD_DEPEND_FIELD</strong>: Field-to-field dependency.</li>
+         * <li><strong>TABLE_DEPEND_TABLE</strong>: Table-to-table dependency.</li>
+         * <li><strong>FIELD_INFLU_TABLE</strong>: Field-to-table impact.</li>
+         * <li><strong>FIELD_INFLU_FIELD</strong>: Field-to-field impact.</li>
+         * <li><strong>TABLE_INFLU_FIELD</strong>: Table-to-field impact.</li>
+         * <li><strong>FIELD_JOIN_FIELD</strong>: Field-to-field join.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -169,9 +169,9 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
         public String lineageType;
 
         /**
-         * <p>The operation type of the SQL statement in which the data lineage is generated. For example, if the operation type is SELECT, the data lineage is generated from a SELECT statement.</p>
+         * <p>The operation type, which indicates the location where the lineage is generated. For example, if the operation type is SELECT, it indicates that the lineage relationship originates from a SELECT statement.</p>
          * <blockquote>
-         * <p> This field is an extended field which has no practical use.</p>
+         * <p>This field is an extended field and is not currently used.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -181,7 +181,7 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
         public String operType;
 
         /**
-         * <p>The handling details. This parameter is returned only when LineageType is FIELD_DEPEND_FIELD.</p>
+         * <p>The processing details. This parameter is available only for field-to-field dependencies (FIELD_DEPEND_FIELD).</p>
          */
         @NameInMap("ProcessDetail")
         public AnalyzeSQLLineageResponseBodyLineageResultLineagesProcessDetail processDetail;
@@ -269,13 +269,13 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
 
     public static class AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata extends TeaModel {
         /**
-         * <p>The fields in the metatable.</p>
+         * <p>The list of fields.</p>
          */
         @NameInMap("Fields")
         public java.util.List<AnalyzeSQLLineageResponseBodyLineageResultObjectMetadataFields> fields;
 
         /**
-         * <p>The object name.</p>
+         * <p>The name of the object.</p>
          * 
          * <strong>example:</strong>
          * <p>a</p>
@@ -284,10 +284,10 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The source of metadata. Valid values:</p>
+         * <p>The source from which the metadata is obtained. Valid values:</p>
          * <ul>
-         * <li><strong>DDL</strong>: The metadata comes from parsed SQL statements or definition of databases and tables collected by DMS.</li>
-         * <li><strong>LINEAGE</strong>: The metadata comes from lineage analysis results.</li>
+         * <li><strong>DDL</strong>: The metadata definitions of databases and tables parsed from SQL statements or collected by DMS.</li>
+         * <li><strong>LINEAGE</strong>: The results parsed from lineage analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -299,9 +299,9 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
         /**
          * <p>The object type. Valid values:</p>
          * <ul>
-         * <li><strong>TABLE</strong></li>
-         * <li><strong>VIEW</strong></li>
-         * <li><strong>TMP_TABLE</strong></li>
+         * <li><strong>TABLE</strong>: Table.</li>
+         * <li><strong>VIEW</strong>: View.</li>
+         * <li><strong>TMP_TABLE</strong>: Temporary table.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -351,13 +351,13 @@ public class AnalyzeSQLLineageResponseBody extends TeaModel {
 
     public static class AnalyzeSQLLineageResponseBodyLineageResult extends TeaModel {
         /**
-         * <p>The details about the lineage.</p>
+         * <p>The list of lineage relationship details.</p>
          */
         @NameInMap("Lineages")
         public java.util.List<AnalyzeSQLLineageResponseBodyLineageResultLineages> lineages;
 
         /**
-         * <p>The table and field metadata information.</p>
+         * <p>The metadata information of tables and fields.</p>
          */
         @NameInMap("ObjectMetadata")
         public java.util.List<AnalyzeSQLLineageResponseBodyLineageResultObjectMetadata> objectMetadata;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTaskFlowScheduleRequest extends TeaModel {
     /**
-     * <p>The start of the time range for scheduling.</p>
+     * <p>The start time of timed scheduling. The task flow is not scheduled before this point in time.</p>
      * 
      * <strong>example:</strong>
      * <p>CronBeginDate_test</p>
@@ -14,7 +14,7 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public String cronBeginDate;
 
     /**
-     * <p>The end of the time range for scheduling.</p>
+     * <p>The end time of timed scheduling. The task flow is not scheduled after this point in time.</p>
      * 
      * <strong>example:</strong>
      * <p>CronEndDate_test</p>
@@ -32,13 +32,12 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public String cronStr;
 
     /**
-     * <p>The type of the scheduling cycle. Valid values:</p>
+     * <p>The scheduling cycle type. Valid values:</p>
      * <ul>
-     * <li><strong>MINUTE</strong>: scheduling by minute</li>
-     * <li><strong>HOUR</strong>: scheduling by hour</li>
-     * <li><strong>DAY</strong>: scheduling by day</li>
-     * <li><strong>WEEK</strong>: scheduling by week</li>
-     * <li><strong>MONTH</strong>: scheduling by month</li>
+     * <li><strong>HOUR</strong>: hourly scheduling</li>
+     * <li><strong>DAY</strong>: daily scheduling</li>
+     * <li><strong>WEEK</strong>: weekly scheduling</li>
+     * <li><strong>MONTH</strong>: monthly scheduling</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +47,7 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public String cronType;
 
     /**
-     * <p>The ID of the task flow.</p>
+     * <p>The task flow ID, which is the unique identifier of the task flow.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,7 +57,7 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public Long dagId;
 
     /**
-     * <p>The event scheduling configuration. The value of this parameter is a JSON string.</p>
+     * <p>The event scheduling configuration in JSON string format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -68,23 +67,23 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public String scheduleParam;
 
     /**
-     * <p>Specifies whether to enable scheduling. Valid values:</p>
+     * <p>Specifies whether to enable scheduling.</p>
      * <ul>
-     * <li><strong>Enable</strong></li>
-     * <li><strong>Disable</strong></li>
+     * <li><strong>true</strong></li>
+     * <li><strong>false</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Disable</p>
+     * <p>false</p>
      */
     @NameInMap("ScheduleSwitch")
     public Boolean scheduleSwitch;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>: To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+     * <p>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -94,7 +93,7 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public Long tid;
 
     /**
-     * <p>The time zone. The default time zone is UTC+8 (Asia/Shanghai).</p>
+     * <p>The time zone setting. Default value: Asia/Shanghai (UTC+8).</p>
      * 
      * <strong>example:</strong>
      * <p>Asia/Shanghai</p>
@@ -103,10 +102,10 @@ public class UpdateTaskFlowScheduleRequest extends TeaModel {
     public String timeZoneId;
 
     /**
-     * <p>The mode in which the task flow is triggered. Valid values:</p>
+     * <p>The trigger type. Valid values:</p>
      * <ul>
-     * <li><strong>Cron</strong>: The task flow is triggered based on timed scheduling.</li>
-     * <li><strong>Event</strong>: The task flow is triggered by events.</li>
+     * <li><strong>Cron</strong>: timed scheduling</li>
+     * <li><strong>Event</strong>: event-triggered</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

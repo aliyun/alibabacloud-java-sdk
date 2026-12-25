@@ -11,16 +11,16 @@ public class DLSkewedInfo extends TeaModel {
     public java.util.List<String> skewedColNames;
 
     /**
-     * <p>The mappings between skewed values and columns.</p>
+     * <p>The mapping between skewed column values and their locations.</p>
      * 
      * <strong>example:</strong>
-     * <p>{“col1”:&quot;val1&quot;}</p>
+     * <p>{&quot;col1&quot;:&quot;val1&quot;}</p>
      */
     @NameInMap("SkewedColValueLocationMaps")
     public java.util.Map<String, ?> skewedColValueLocationMaps;
 
     /**
-     * <p>The lists of skewed column values. Each list provides a set of associated values.</p>
+     * <p>The list of skewed column values, where each list provides a set of associated values.</p>
      */
     @NameInMap("SkewedColValues")
     public java.util.List<java.util.List<String>> skewedColValues;

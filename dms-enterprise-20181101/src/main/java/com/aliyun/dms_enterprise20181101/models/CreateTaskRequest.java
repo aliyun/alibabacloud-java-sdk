@@ -56,7 +56,7 @@ public class CreateTaskRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>36</p>
+     * <p>NORMAL_SQL</p>
      */
     @NameInMap("NodeType")
     public String nodeType;
@@ -64,7 +64,7 @@ public class CreateTaskRequest extends TeaModel {
     /**
      * <p>The tenant ID.</p>
      * <blockquote>
-     * <p> To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the &quot;View information about the current tenant&quot; section of the <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a> topic.</p>
+     * <p>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the &quot;View information about the current tenant&quot; section of the <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a> topic.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

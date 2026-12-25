@@ -11,7 +11,7 @@ public class CheckBatchTableAccessPermissionResponseBody extends TeaModel {
     public java.util.List<CheckBatchTableAccessPermissionResponseBodyData> data;
 
     /**
-     * <p>Error code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class CheckBatchTableAccessPermissionResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>ID of the request.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>B43AD641-49C2-5299-9E06-1B37EC1B****</p>
@@ -29,10 +29,10 @@ public class CheckBatchTableAccessPermissionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,18 +80,19 @@ public class CheckBatchTableAccessPermissionResponseBody extends TeaModel {
 
     public static class CheckBatchTableAccessPermissionResponseBodyData extends TeaModel {
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
-         * <p>The productKey is empty.</p>
+         * <p>NoPermission</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
         /**
+         * <p>Indicates whether the user has the permission. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Permission granted</li>
-         * <li><strong>false</strong>: Permissions denied</li>
+         * <li><strong>true</strong>: The user has the permission.</li>
+         * <li><strong>false</strong>: The user does not have the permission.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class CheckBatchTableAccessPermissionResponseBody extends TeaModel {
         public String success;
 
         /**
-         * <p>The name of the table.</p>
+         * <p>The table name.</p>
          * 
          * <strong>example:</strong>
          * <p>tab_add_teacher_record</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddLogicTableRouteConfigRequest extends TeaModel {
     /**
-     * <p>The routing algorithm expression. For more information about how to configure a routing algorithm expression, see <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/configure-a-routing-algorithm">Configure a routing algorithm</a>.</p>
+     * <p>The expression of the routing algorithm. You can refer to the DMS documentation to configure the routing algorithm expression. For more information, see <a href="https://help.aliyun.com/document_detail/107594.html">Routing algorithm configuration</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,11 +15,11 @@ public class AddLogicTableRouteConfigRequest extends TeaModel {
     public String routeExpr;
 
     /**
-     * <p>The unique key of the routing algorithm. </p>
+     * <p>The unique key of the routing algorithm.</p>
      * <blockquote>
      * <ul>
-     * <li>You can create a custom unique key for the routing algorithm. No requirements are imposed on custom unique keys.</li>
-     * <li>The unique key of the routing algorithm in the same logical table must be unique.</li>
+     * <li>You can define a custom route algorithm unique key without any format constraints.</li>
+     * <li>The unique keys of routing algorithm configurations under the same logical table must be unique.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -31,7 +31,7 @@ public class AddLogicTableRouteConfigRequest extends TeaModel {
     public String routeKey;
 
     /**
-     * <p>The ID of the logical table. You can call the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/listlogictables">ListLogicTables</a> operation to query the ID of the logical table.</p>
+     * <p>The ID of the table in the logical database. You can call the <a href="https://help.aliyun.com/document_detail/141875.html">ListLogicTables</a> operation to obtain the value of this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class AddLogicTableRouteConfigRequest extends TeaModel {
     public Long tableId;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/getuseractivetenant">GetUserActiveTenant</a> operation to query the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>4***</p>

@@ -5,21 +5,23 @@ import com.aliyun.tea.*;
 
 public class ExecuteDataExportShrinkRequest extends TeaModel {
     /**
-     * <p>The parameters that are required to perform the operation. Sample code:</p>
+     * <p>The execution parameters:</p>
      * <pre><code class="language-json">{
-     *   &quot;mode&quot; : &quot;FAST&quot;,   // The mode in which data is exported. Default value: FAST. A value of NORMAL specifies that the export task can be terminated during the export.  &quot;encoding&quot; : &quot;UTF8&quot;,  // The encoding format.  &quot;startTime&quot; : &quot;2022-12-22 00:00:00&quot;,  // The point in time at which data export starts.  &quot;transaction&quot; : false,    // Specifies whether to enable transactions.  &quot;fileType&quot; : &quot;SQL&quot;    // The format of the exported file.}
+     *   &quot;mode&quot; : &quot;FAST&quot;,  // The data export mode. Default value: FAST. NORMAL allows interruptions.
+     *   &quot;encoding&quot; : &quot;UTF8&quot;,  // The encoding format.
+     *   &quot;startTime&quot; : &quot;2022-12-22 00:00:00&quot;,  // The start time of the export.
+     *   &quot;transaction&quot; : false,    // Specifies whether to enable transactions.
+     *   &quot;fileType&quot; : &quot;SQL&quot;    // The export format.
+     * }
      * </code></pre>
      * <blockquote>
-     * <p> You can also set mode, encoding, and fileType to the following values:</p>
-     * </blockquote>
+     * <p>In addition to the values shown in the preceding example, mode, encoding, and fileType also support the following values:</p>
      * <ul>
-     * <li><p>mode: NORMAL</p>
-     * </li>
-     * <li><p>encoding: UTF8MB4, GB2312, ISO_8859_1, GBK, LATAIN1, or CP1252</p>
-     * </li>
-     * <li><p>fileType: XLSX, CSV, JSON, or TXT</p>
-     * </li>
+     * <li>mode: NORMAL.</li>
+     * <li>encoding: UTF8MB4, GB2312, ISO_8859_1, GBK, LATAIN1, and CP1252.</li>
+     * <li>fileType: XLSX, CSV, JSON, and TXT.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>{    &quot;fileType&quot;: &quot;CSV&quot;,    &quot;encoding&quot;: &quot;&quot;  }</p>
@@ -28,7 +30,7 @@ public class ExecuteDataExportShrinkRequest extends TeaModel {
     public String actionDetailShrink;
 
     /**
-     * <p>The ID of the ticket.</p>
+     * <p>The ticket ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +40,7 @@ public class ExecuteDataExportShrinkRequest extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account that is used to call the API operation.</p>
+     * <p>The Alibaba Cloud account UID of the user who actually calls the API. &lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/2835451.html">Specify the API caller</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>21400447956867****</p>
@@ -47,9 +49,9 @@ public class ExecuteDataExportShrinkRequest extends TeaModel {
     public String realLoginUserUid;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <blockquote>
-     * <p>: To view the ID of the tenant, log on to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a>.</p>
+     * <p>To obtain the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

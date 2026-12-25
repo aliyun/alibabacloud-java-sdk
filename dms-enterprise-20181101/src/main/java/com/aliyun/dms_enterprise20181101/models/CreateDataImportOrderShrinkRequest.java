@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataImportOrderShrinkRequest extends TeaModel {
     /**
-     * <p>The key of the attachment that provides more instructions for the ticket. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the attachment key from the value of the AttachmentKey parameter.</p>
+     * <p>The attachment key of the ticket, which is used to supplement the ticket information. You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>order_attachment.txt</p>
@@ -14,7 +14,7 @@ public class CreateDataImportOrderShrinkRequest extends TeaModel {
     public String attachmentKey;
 
     /**
-     * <p>The purpose or objective of the data import. This parameter is used to help reduce unnecessary communication.</p>
+     * <p>The business background of the data import, which helps reduce communication costs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,23 +24,29 @@ public class CreateDataImportOrderShrinkRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The parameters of the ticket.</p>
+     * <p>The ticket parameters.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Param")
     public String paramShrink;
 
+    /**
+     * <p>The UID of the Alibaba Cloud account that actually calls the API operation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>21400447956867****</p>
+     */
     @NameInMap("RealLoginUserUid")
     public String realLoginUserUid;
 
     /**
-     * <p>The stakeholders of the data import. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.</p>
+     * <p>The list of relevant users.</p>
      */
     @NameInMap("RelatedUserList")
     public String relatedUserListShrink;
 
     /**
-     * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+     * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3***</p>

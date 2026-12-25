@@ -9,7 +9,7 @@ public class CreateDataArchiveOrderRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>Business test</p>
      */
     @NameInMap("Comment")
     public String comment;
@@ -119,10 +119,10 @@ public class CreateDataArchiveOrderRequest extends TeaModel {
         public String tableName;
 
         /**
-         * <p>The filter condition that is specified by the WHERE clause of the archiving configuration. If a time variable is used in the filter condition, the filter condition is specified in the following format: field name &lt;=\&quot;${variable name}\&quot;. The variable name in the filter condition must be the same as the time variable name that is specified in the Variables parameter.</p>
+         * <p>The filter condition that is specified by the WHERE clause of the archiving configuration. If a time variable is used in the filter condition, the filter condition is specified in the following format: field name &lt;=&quot;${variable name}&quot;. The variable name in the filter condition must be the same as the time variable name that is specified in the Variables parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>gmt_modified&lt;\&quot;${time}\&quot;</p>
+         * <p>gmt_modified&lt;&quot;${time}&quot;</p>
          */
         @NameInMap("TableWhere")
         public String tableWhere;

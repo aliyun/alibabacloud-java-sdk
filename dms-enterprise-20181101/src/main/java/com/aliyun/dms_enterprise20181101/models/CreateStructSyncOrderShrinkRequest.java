@@ -43,7 +43,7 @@ public class CreateStructSyncOrderShrinkRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>3***</p>
      */
     @NameInMap("Tid")
     public Long tid;

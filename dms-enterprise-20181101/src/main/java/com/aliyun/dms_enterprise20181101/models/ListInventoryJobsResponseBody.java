@@ -4,10 +4,15 @@ package com.aliyun.dms_enterprise20181101.models;
 import com.aliyun.tea.*;
 
 public class ListInventoryJobsResponseBody extends TeaModel {
+    /**
+     * <p>The paginated results of the inventory task list.</p>
+     */
     @NameInMap("Data")
     public ListInventoryJobsResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -15,6 +20,8 @@ public class ListInventoryJobsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
      */
@@ -31,6 +38,12 @@ public class ListInventoryJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The request is successful.</li>
+     * <li><strong>false</strong>: The request fails.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -83,10 +96,15 @@ public class ListInventoryJobsResponseBody extends TeaModel {
     }
 
     public static class ListInventoryJobsResponseBodyData extends TeaModel {
+        /**
+         * <p>The inventory task list.</p>
+         */
         @NameInMap("Items")
         public java.util.List<KnowledgeJobInfoVO> items;
 
         /**
+         * <p>The total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */

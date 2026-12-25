@@ -32,7 +32,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The details of the file upload task.</p>
+     * <p>The details of the attachment upload task.</p>
      */
     @NameInMap("UploadFileJobDetail")
     public GetUserUploadFileJobResponseBodyUploadFileJobDetail uploadFileJobDetail;
@@ -93,7 +93,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
 
     public static class GetUserUploadFileJobResponseBodyUploadFileJobDetailUploadOSSParam extends TeaModel {
         /**
-         * <p>The name of the OSS bucket.</p>
+         * <p>The unique identifier of the OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>test_bucket</p>
@@ -102,7 +102,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The endpoint of the OSS bucket.</p>
+         * <p>The endpoint of OSS.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://oss-cn-hangzhou.aliyuncs.com">http://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -152,7 +152,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
 
     public static class GetUserUploadFileJobResponseBodyUploadFileJobDetail extends TeaModel {
         /**
-         * <p>The key of the file that is returned after the file is uploaded. You can use this key when you upload the file as an attachment in a ticket.</p>
+         * <p>The attachment key returned after the attachment is successfully uploaded. You can use this key when creating a ticket.</p>
          * 
          * <strong>example:</strong>
          * <p>upload_3c7edea3-e4c3-4403-857d-737043036f69_test.sql</p>
@@ -161,7 +161,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String attachmentKey;
 
         /**
-         * <p>The name of the file.</p>
+         * <p>The file name.</p>
          * 
          * <strong>example:</strong>
          * <p>test.sql</p>
@@ -170,7 +170,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The size of the file. Unit: byte.</p>
+         * <p>The file size. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>2968269</p>
@@ -179,12 +179,12 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public Long fileSize;
 
         /**
-         * <p>The purpose of the uploaded file. Valid values:</p>
+         * <p>The purpose of the file upload. Valid values:</p>
          * <ul>
-         * <li><strong>datacorrect</strong>: The file is uploaded to change data.</li>
-         * <li><strong>order_info_attachment</strong>: The file is uploaded as an attachment in a ticket.</li>
-         * <li><strong>big-file</strong>: The file is uploaded to import multiple data records at a time.</li>
-         * <li><strong>sqlreview</strong>: The file is uploaded for SQL review.</li>
+         * <li><strong>datacorrect</strong>: Data change ticket.</li>
+         * <li><strong>order_info_attachment</strong>: Ticket attachment.</li>
+         * <li><strong>big-file</strong>: Batch data import.</li>
+         * <li><strong>sqlreview</strong>: SQL review.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -194,7 +194,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String fileSource;
 
         /**
-         * <p>The key of the file upload task.</p>
+         * <p>The JobKey of the attachment upload task.</p>
          * 
          * <strong>example:</strong>
          * <p>65254a4c1614235217749100e</p>
@@ -203,14 +203,14 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String jobKey;
 
         /**
-         * <p>The status of the file upload task. Valid values:</p>
+         * <p>The status of the attachment upload task. Valid values:</p>
          * <ul>
-         * <li><strong>INIT</strong>: The file upload task was initialized.</li>
-         * <li><strong>PENDING</strong>: The file upload task waited to be run.</li>
-         * <li><strong>BE_SCHEDULED</strong>: The file upload task waited to be scheduled.</li>
-         * <li><strong>FAIL</strong>: The file upload task failed.</li>
-         * <li><strong>SUCCESS</strong>: The file upload task was successful.</li>
-         * <li><strong>RUNNING</strong>: The file upload task was being run.</li>
+         * <li><strong>INIT</strong>: Initialized.</li>
+         * <li><strong>PENDING</strong>: Waiting for task fetching.</li>
+         * <li><strong>BE_SCHEDULED</strong>: Waiting to be scheduled.</li>
+         * <li><strong>FAIL</strong>: Execution failed.</li>
+         * <li><strong>SUCCESS</strong>: Execution succeeded.</li>
+         * <li><strong>RUNNING</strong>: Running.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,7 +220,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String jobStatus;
 
         /**
-         * <p>The information about the status of the file upload task.</p>
+         * <p>The description of the task status.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -229,16 +229,16 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String jobStatusDesc;
 
         /**
-         * <p>The information about the Object Storage Service (OSS) bucket from which the file is uploaded.</p>
+         * <p>The OSS information of the uploaded attachment.</p>
          * <blockquote>
-         * <p>This parameter is returned if the value of <strong>UploadType</strong> is <strong>OSS</strong>.</p>
+         * <p>This parameter is displayed when the <strong>UploadType</strong> parameter is set to <strong>OSS</strong>.</p>
          * </blockquote>
          */
         @NameInMap("UploadOSSParam")
         public GetUserUploadFileJobResponseBodyUploadFileJobDetailUploadOSSParam uploadOSSParam;
 
         /**
-         * <p>The method used to upload the file. Valid values:</p>
+         * <p>The type of the attachment upload task. Valid values:</p>
          * <ul>
          * <li><strong>URL</strong></li>
          * <li><strong>OSS</strong></li>
@@ -251,9 +251,9 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String uploadType;
 
         /**
-         * <p>The URL of the file.</p>
+         * <p>The URL of the uploaded attachment.</p>
          * <blockquote>
-         * <p>This parameter is returned if the value of <strong>UploadType</strong> is <strong>URL</strong>.</p>
+         * <p>This parameter is displayed when the <strong>UploadType</strong> parameter is set to <strong>URL</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -263,7 +263,7 @@ public class GetUserUploadFileJobResponseBody extends TeaModel {
         public String uploadURL;
 
         /**
-         * <p>The size of the uploaded file. Unit: byte.</p>
+         * <p>The uploaded size. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>2968269</p>
