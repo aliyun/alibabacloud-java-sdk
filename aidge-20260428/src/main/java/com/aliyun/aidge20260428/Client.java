@@ -7961,8 +7961,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("aspect_ratio", request.aspectRatio);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.audioMode)) {
+            query.put("audio_mode", request.audioMode);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.duration)) {
             query.put("duration", request.duration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
+            query.put("model", request.model);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.productImagesShrink)) {

@@ -13,10 +13,24 @@ public class ProductVideoGenerationShrinkRequest extends TeaModel {
 
     /**
      * <strong>example:</strong>
+     * <p>auto</p>
+     */
+    @NameInMap("audio_mode")
+    public String audioMode;
+
+    /**
+     * <strong>example:</strong>
      * <p>15</p>
      */
     @NameInMap("duration")
     public Long duration;
+
+    /**
+     * <strong>example:</strong>
+     * <p>standard</p>
+     */
+    @NameInMap("model")
+    public String model;
 
     /**
      * <p>This parameter is required.</p>
@@ -60,12 +74,28 @@ public class ProductVideoGenerationShrinkRequest extends TeaModel {
         return this.aspectRatio;
     }
 
+    public ProductVideoGenerationShrinkRequest setAudioMode(String audioMode) {
+        this.audioMode = audioMode;
+        return this;
+    }
+    public String getAudioMode() {
+        return this.audioMode;
+    }
+
     public ProductVideoGenerationShrinkRequest setDuration(Long duration) {
         this.duration = duration;
         return this;
     }
     public Long getDuration() {
         return this.duration;
+    }
+
+    public ProductVideoGenerationShrinkRequest setModel(String model) {
+        this.model = model;
+        return this;
+    }
+    public String getModel() {
+        return this.model;
     }
 
     public ProductVideoGenerationShrinkRequest setProductImagesShrink(String productImagesShrink) {
