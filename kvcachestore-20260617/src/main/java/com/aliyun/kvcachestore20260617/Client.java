@@ -30,6 +30,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Adds user accounts to the endpoint whitelist of a pool.</p>
+     * 
+     * @param request AddPoolEndpointServiceWhitelistUidsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddPoolEndpointServiceWhitelistUidsResponse
+     */
+    public AddPoolEndpointServiceWhitelistUidsResponse addPoolEndpointServiceWhitelistUidsWithOptions(AddPoolEndpointServiceWhitelistUidsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointServiceWhitelistUids)) {
+            query.put("EndpointServiceWhitelistUids", request.endpointServiceWhitelistUids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.poolId)) {
+            query.put("PoolId", request.poolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddPoolEndpointServiceWhitelistUids"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddPoolEndpointServiceWhitelistUidsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Adds user accounts to the endpoint whitelist of a pool.</p>
+     * 
+     * @param request AddPoolEndpointServiceWhitelistUidsRequest
+     * @return AddPoolEndpointServiceWhitelistUidsResponse
+     */
+    public AddPoolEndpointServiceWhitelistUidsResponse addPoolEndpointServiceWhitelistUids(AddPoolEndpointServiceWhitelistUidsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addPoolEndpointServiceWhitelistUidsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.</p>
      * <ul>
@@ -99,6 +151,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public AttachKVCacheStoreResponse attachKVCacheStore(AttachKVCacheStoreRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.attachKVCacheStoreWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a G3 pool access point.</p>
+     * 
+     * @param request CreateEndpointRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateEndpointResponse
+     */
+    public CreateEndpointResponse createEndpointWithOptions(CreateEndpointRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.arns)) {
+            query.put("Arns", request.arns);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.poolId)) {
+            query.put("PoolId", request.poolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.securityGroupIds)) {
+            query.put("SecurityGroupIds", request.securityGroupIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vSwitchId)) {
+            query.put("VSwitchId", request.vSwitchId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcId)) {
+            query.put("VpcId", request.vpcId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateEndpoint"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateEndpointResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a G3 pool access point.</p>
+     * 
+     * @param request CreateEndpointRequest
+     * @return CreateEndpointResponse
+     */
+    public CreateEndpointResponse createEndpoint(CreateEndpointRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createEndpointWithOptions(request, runtime);
     }
 
     /**
@@ -196,6 +316,130 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a G3 distributed cache pool.</p>
+     * 
+     * @param request CreatePoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreatePoolResponse
+     */
+    public CreatePoolResponse createPoolWithOptions(CreatePoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endpointServiceWhitelistUids)) {
+            query.put("EndpointServiceWhitelistUids", request.endpointServiceWhitelistUids);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("ResourceGroupId", request.resourceGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tag)) {
+            query.put("Tag", request.tag);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zoneId)) {
+            query.put("ZoneId", request.zoneId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreatePool"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreatePoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a G3 distributed cache pool.</p>
+     * 
+     * @param request CreatePoolRequest
+     * @return CreatePoolResponse
+     */
+    public CreatePoolResponse createPool(CreatePoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createPoolWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a G3 pool endpoint.</p>
+     * 
+     * @param request DeleteEndpointRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteEndpointResponse
+     */
+    public DeleteEndpointResponse deleteEndpointWithOptions(DeleteEndpointRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.poolId)) {
+            query.put("PoolId", request.poolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.privatelinkEndpointId)) {
+            query.put("PrivatelinkEndpointId", request.privatelinkEndpointId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteEndpoint"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteEndpointResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a G3 pool endpoint.</p>
+     * 
+     * @param request DeleteEndpointRequest
+     * @return DeleteEndpointResponse
+     */
+    public DeleteEndpointResponse deleteEndpoint(DeleteEndpointRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteEndpointWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>The delete operation is irreversible. Data in the KVCacheStore will be cleared and cannot be recovered. Proceed with caution.</p>
      * <ul>
@@ -257,6 +501,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteKVCacheStoreResponse deleteKVCacheStore(DeleteKVCacheStoreRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteKVCacheStoreWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Delete G3 Pool.</p>
+     * 
+     * @param request DeletePoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeletePoolResponse
+     */
+    public DeletePoolResponse deletePoolWithOptions(DeletePoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.poolId)) {
+            query.put("PoolId", request.poolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeletePool"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeletePoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Delete G3 Pool.</p>
+     * 
+     * @param request DeletePoolRequest
+     * @return DeletePoolResponse
+     */
+    public DeletePoolResponse deletePool(DeletePoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deletePoolWithOptions(request, runtime);
     }
 
     /**
@@ -459,6 +751,102 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetKVCacheStoreResponse getKVCacheStore(GetKVCacheStoreRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getKVCacheStoreWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询用户的可观测配置</p>
+     * 
+     * @param request GetObservabilityConfigRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetObservabilityConfigResponse
+     */
+    public GetObservabilityConfigResponse getObservabilityConfigWithOptions(GetObservabilityConfigRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetObservabilityConfig"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetObservabilityConfigResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>查询用户的可观测配置</p>
+     * 
+     * @param request GetObservabilityConfigRequest
+     * @return GetObservabilityConfigResponse
+     */
+    public GetObservabilityConfigResponse getObservabilityConfig(GetObservabilityConfigRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getObservabilityConfigWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a G3 pool.</p>
+     * 
+     * @param request GetPoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetPoolResponse
+     */
+    public GetPoolResponse getPoolWithOptions(GetPoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.poolId)) {
+            query.put("PoolId", request.poolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetPool"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetPoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a G3 pool.</p>
+     * 
+     * @param request GetPoolRequest
+     * @return GetPoolResponse
+     */
+    public GetPoolResponse getPool(GetPoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getPoolWithOptions(request, runtime);
     }
 
     /**
@@ -746,6 +1134,74 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the list of G3 pools.</p>
+     * 
+     * @param request ListPoolsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListPoolsResponse
+     */
+    public ListPoolsResponse listPoolsWithOptions(ListPoolsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListPools"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListPoolsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of G3 pools.</p>
+     * 
+     * @param request ListPoolsRequest
+     * @return ListPoolsResponse
+     */
+    public ListPoolsResponse listPools(ListPoolsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listPoolsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>You can modify the Name, Description, and Capacity. The cluster ID (HpnZone) cannot be modified after creation.</p>
      * <ul>
@@ -823,5 +1279,61 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateKVCacheStoreResponse updateKVCacheStore(UpdateKVCacheStoreRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateKVCacheStoreWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the attributes of a G3 pool.</p>
+     * 
+     * @param request UpdatePoolRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdatePoolResponse
+     */
+    public UpdatePoolResponse updatePoolWithOptions(UpdatePoolRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.poolId)) {
+            query.put("PoolId", request.poolId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdatePool"),
+            new TeaPair("version", "2026-06-17"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdatePoolResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the attributes of a G3 pool.</p>
+     * 
+     * @param request UpdatePoolRequest
+     * @return UpdatePoolResponse
+     */
+    public UpdatePoolResponse updatePool(UpdatePoolRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updatePoolWithOptions(request, runtime);
     }
 }
