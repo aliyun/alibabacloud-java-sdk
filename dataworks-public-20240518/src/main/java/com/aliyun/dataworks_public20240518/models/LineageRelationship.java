@@ -14,16 +14,16 @@ public class LineageRelationship extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The target entity.</p>
+     * <p>The destination entity.</p>
      */
     @NameInMap("DstEntity")
     public LineageEntity dstEntity;
 
     /**
-     * <p>ID</p>
+     * <p>The ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>as78d756asd</p>
+     * <p>maxcompute-table.p.table:custom-table.xxx:custom-sql.123</p>
      */
     @NameInMap("Id")
     public String id;

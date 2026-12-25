@@ -119,7 +119,7 @@ public class GetFileResponseBody extends TeaModel {
          * <blockquote>
          * <p>Advanced parameters are not supported for EMR Shell nodes.</p>
          * </blockquote>
-         * <p>For more information about the advanced metric description for different EMR nodes, see <a href="https://help.aliyun.com/document_detail/473077.html">Develop EMR nodes</a>.</p>
+         * <p>For more information about the advanced parameters for different EMR nodes, see <a href="https://help.aliyun.com/document_detail/473077.html">Develop EMR nodes</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;priority&quot;:&quot;1&quot;,&quot;ENABLE_SPARKSQL_JDBC&quot;:false,&quot;FLOW_SKIP_SQL_ANALYZE&quot;:false,&quot;queue&quot;:&quot;default&quot;}</p>
@@ -806,8 +806,8 @@ public class GetFileResponseBody extends TeaModel {
         public String cycleType;
 
         /**
-         * <p>When the parameter settings for DependentType are USER_DEFINE, this parameter is used to specify the Settings for the node IDs on which the current file depends. Separate multiple node IDs with commas (,).</p>
-         * <p>This parameter corresponds to the configuration when you select the previous epoch for Scheduling Dependencies and then select Other Nodes for the dependent item of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+         * <p>The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).</p>
+         * <p>This parameter corresponds to the settings for Other Nodes when you select Previous Cycle for Scheduling Dependencies of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>5,10,15,20</p>
@@ -908,7 +908,7 @@ public class GetFileResponseBody extends TeaModel {
         public String rerunMode;
 
         /**
-         * <p>The resource group used when the node is executed after the file is published as a node. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to query the available resource groups in the workspace.</p>
+         * <p>The resource group used when the node is executed after the file is deployed as a node. You can call the <a href="https://help.aliyun.com/document_detail/173913.html">ListResourceGroups</a> operation to query the available resource groups in the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>375827434852437</p>
@@ -1159,7 +1159,7 @@ public class GetFileResponseBody extends TeaModel {
 
     public static class GetFileResponseBodyDataResourceDownloadLink extends TeaModel {
         /**
-         * <p>The link to the resource download URL.</p>
+         * <p>The resource download URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://xx">http://xx</a></p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Column extends TeaModel {
     /**
-     * <p>The business metadata.</p>
+     * <p>Business metadata.</p>
      */
     @NameInMap("BusinessMetadata")
     public ColumnBusinessMetadata businessMetadata;
@@ -14,13 +14,13 @@ public class Column extends TeaModel {
      * <p>The comment.</p>
      * 
      * <strong>example:</strong>
-     * <p>Column 1</p>
+     * <p>字段1</p>
      */
     @NameInMap("Comment")
     public String comment;
 
     /**
-     * <p>Specifies whether the column is a foreign key. This parameter is supported only by MaxCompute.</p>
+     * <p>Specifies whether the column is a foreign key (only supported by MaxCompute).</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -29,26 +29,26 @@ public class Column extends TeaModel {
     public Boolean foreignKey;
 
     /**
-     * <p>The ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Metadata entity concepts</a>.</p>
-     * <p>The format is <code>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Catalog identifier}:${Database name}:${Schema name}:${Table name}:${Column name}</code>. Use an empty string as a placeholder for non-existent levels.</p>
+     * <p>The ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Description of concepts related to metadata entities</a>.</p>
+     * <p>The format is: <code>${EntityType}:${Instance ID or encoded URL}:${Catalog Identifier}:${Database name}:${Schema name}:${Table Name}:${Column name}</code>. Use empty strings as placeholders for non-existent hierarchy levels.</p>
      * <blockquote>
-     * <p>For MaxCompute and DLF, use an empty string as a placeholder for the instance ID. For MaxCompute, the database name is the MaxCompute project name. If the three-level model is enabled for the project, the schema name is required. Otherwise, use an empty string as a placeholder for the schema name.</p>
+     * <p> For the MaxCompute and DLF types, use an empty string as the placeholder for the instance ID. For MaxCompute, the database name refers to the MaxCompute project name. If the project has schema enabled, you must specify the schema name. Otherwise, use an empty string as the placeholder for the schema name.</p>
      * </blockquote>
      * <blockquote>
-     * <p>For StarRocks, the catalog identifier is the catalog name. For DLF, the catalog identifier is the catalog ID. Other types do not support the catalog level, so use an empty string as a placeholder.</p>
+     * <p> For StarRocks, the catalog identifier is the catalog name. For DLF, it is the catalog ID. Other types do not support the catalog level and you can use an empty string as a placeholder.</p>
      * </blockquote>
-     * <p>The following are the ID formats for several common types:</p>
+     * <p>Examples of ID formats for common types are as follows:</p>
      * <p><code>maxcompute-column:::project_name:[schema_name]:table_name:column_name</code></p>
      * <p><code>dlf-column::catalog_id:database_name::table_name:column_name</code></p>
      * <p><code>hms-column:instance_id::database_name::table_name:column_name</code></p>
      * <p><code>holo-column:instance_id::database_name:schema_name:table_name:column_name</code></p>
      * <p><code>mysql-column:(instance_id|encoded_jdbc_url)::database_name::table_name:column_name</code></p>
      * <blockquote>
-     * <p>Where:<br><code>instance_id</code>: The instance ID, which is required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: The URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.<br><code>catalog_id</code>: The DLF catalog ID.<br><code>project_name</code>: The MaxCompute project name.<br><code>database_name</code>: The database name.<br><code>schema_name</code>: The schema name. For MaxCompute, this is required only if the three-level model is enabled for the project. Otherwise, use an empty string as a placeholder.<br><code>table_name</code>: The table name.<br><code>column_name</code>: The column name.</p>
+     * <p><br><code>instance_id</code>: The instance ID, required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: The URL-encoded JDBC connection string, which is required when the data source is registered via a connection string.<br><code>catalog_id</code>: The DLF catalog ID.<br><code>project_name</code>: The MaxCompute project name.<br><code>database_name</code>: The database name.<br><code>schema_name</code>: The schema name. For the MaxCompute type, this is required only if the project has enabled schema; otherwise, use an empty string as a placeholder.<br><code>table_name</code>: The table name.<br><code>column_name</code>: The field name.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>maxcompute-column:::project_name:[schema_name]:table_name:column_name</p>
+     * <p>maxcompute-column:123456::test_project:default:test_tbl:col1</p>
      */
     @NameInMap("Id")
     public String id;
@@ -57,7 +57,7 @@ public class Column extends TeaModel {
      * <p>The name.</p>
      * 
      * <strong>example:</strong>
-     * <p>column_name</p>
+     * <p>col1</p>
      */
     @NameInMap("Name")
     public String name;
@@ -72,7 +72,7 @@ public class Column extends TeaModel {
     public Boolean partitionKey;
 
     /**
-     * <p>The position.</p>
+     * <p>The position of the field.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -81,7 +81,7 @@ public class Column extends TeaModel {
     public Integer position;
 
     /**
-     * <p>Specifies whether the column is a primary key. This parameter is supported only by MaxCompute.</p>
+     * <p>Specifies whether the column is a primary key (only supported by MaxCompute).</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -89,27 +89,18 @@ public class Column extends TeaModel {
     @NameInMap("PrimaryKey")
     public Boolean primaryKey;
 
-    /**
-     * <p>The statistical metrics of the column. The key is the metric name and the value is the statistical value in string format. Current metrics include the number of production runs in the last 30 days (prodRunCount30d) and the number of downstream tasks that depend on the column (downstreamTaskCount30d). Metrics without statistical values are not returned.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;prodRunCount30d&quot;: &quot;96&quot;}</p>
-     */
     @NameInMap("StatisticsInfos")
     public java.util.Map<String, String> statisticsInfos;
 
     /**
-     * <p>The ID of the table. For more information, see the <code>Table</code> object.</p>
+     * <p>The table ID. You can refer to the <code>Table</code> object.</p>
      * 
      * <strong>example:</strong>
-     * <p>maxcompute-table:::project_name:[schema_name]:table_name</p>
+     * <p>maxcompute-table:123456::test_project:default:test_tbl</p>
      */
     @NameInMap("TableId")
     public String tableId;
 
-    /**
-     * <p>The technical metadata.</p>
-     */
     @NameInMap("TechnicalMetadata")
     public ColumnTechnicalMetadata technicalMetadata;
 
@@ -224,20 +215,14 @@ public class Column extends TeaModel {
     }
 
     public static class ColumnBusinessMetadata extends TeaModel {
-        /**
-         * <p>The custom attribute values, where the key is the custom attribute identifier and the value is a list of attribute values.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;owner_name&quot;:[&quot;Zhang San&quot;]}</p>
-         */
         @NameInMap("CustomAttributes")
         public java.util.Map<String, java.util.List<String>> customAttributes;
 
         /**
-         * <p>The business description of the column. This parameter is supported only by MaxCompute, HMS (EMR clusters), and DLF.</p>
+         * <p>A business-level description of the field (supported only by MaxCompute, HMS (EMR clusters) and DLF.</p>
          * 
          * <strong>example:</strong>
-         * <p>Business description of column 1</p>
+         * <p>字段1的业务描述</p>
          */
         @NameInMap("Description")
         public String description;
@@ -266,12 +251,6 @@ public class Column extends TeaModel {
     }
 
     public static class ColumnTechnicalMetadata extends TeaModel {
-        /**
-         * <p>The technical parameters of the column. The key is the parameter name and the value is a string. Objects or arrays are represented as JSON strings.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;type&quot;:&quot;keyword&quot;}</p>
-         */
         @NameInMap("Parameters")
         public java.util.Map<String, String> parameters;
 

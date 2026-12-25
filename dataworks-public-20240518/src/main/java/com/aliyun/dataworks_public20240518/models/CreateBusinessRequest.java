@@ -33,7 +33,7 @@ public class CreateBusinessRequest extends TeaModel {
     public String owner;
 
     /**
-     * <p>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the storage management page to view the ID.</p>
+     * <p>The ID of the DataWorks workspace. You can log on to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the workspace management page to view the ID.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

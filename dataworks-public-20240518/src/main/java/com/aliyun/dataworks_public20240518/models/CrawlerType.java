@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CrawlerType extends TeaModel {
     /**
-     * <p>The display name.</p>
+     * <p>The display name of the metadata crawler.</p>
      * 
      * <strong>example:</strong>
      * <p>Data Lake Formation</p>
@@ -14,13 +14,29 @@ public class CrawlerType extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The list of supported entity types. The entity types have a top-down hierarchical relationship based on their declaration order.</p>
+     * <p>The supported entity types. The entity types are sorted based on the declaration order.</p>
      */
     @NameInMap("SupportedEntityTypes")
     public java.util.List<CrawlerTypeSupportedEntityTypes> supportedEntityTypes;
 
     /**
-     * <p>The type identifier.</p>
+     * <p>The identifier of the metadata crawler type. Valid values:</p>
+     * <ul>
+     * <li><code>maxcompute</code></li>
+     * <li><code>dlf</code></li>
+     * <li><code>hms</code>: This type of crawler can be used to collect metadata from E-MapReduce (EMR) and CDH Hive clusters.</li>
+     * <li><code>holo</code></li>
+     * <li><code>mysql</code></li>
+     * <li><code>oracle</code></li>
+     * <li><code>postgresql</code></li>
+     * <li><code>sqlserver</code></li>
+     * <li><code>analyticdb_for_mysql</code></li>
+     * <li><code>ads</code></li>
+     * <li><code>hybriddb_for_postgresql</code></li>
+     * <li><code>ots</code></li>
+     * <li><code>clickhouse</code></li>
+     * <li><code>starrocks</code>: This type of crawler can be used to query metadata entities only in internal catalogs.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>dlf</p>
@@ -59,16 +75,17 @@ public class CrawlerType extends TeaModel {
 
     public static class CrawlerTypeSupportedEntityTypes extends TeaModel {
         /**
-         * <p>Indicates whether the entity type is optional.</p>
+         * <p>Specifies whether the entity type is optional.</p>
+         * <p>For example, whether the schema level of the MaxCompute crawler type is optional depends on whether the three-layer model is enabled for a MaxCompute project.</p>
          * 
          * <strong>example:</strong>
-         * <p>For example, for the maxcompute-schema type, whether the schema level is optional (whether the three-layer model is enabled)</p>
+         * <p>true</p>
          */
         @NameInMap("Optional")
         public Boolean optional;
 
         /**
-         * <p>The entity subtype of the parent level. The value is null if no parent level exists.</p>
+         * <p>The subtype of the parent entity. If the subtype does not exist, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>database</p>
@@ -77,7 +94,7 @@ public class CrawlerType extends TeaModel {
         public String parentSubType;
 
         /**
-         * <p>The entity subtype identifier.</p>
+         * <p>The identifier of the entity subtype. Valid values: <code>catalog, database, schema, table, and column</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>table</p>
@@ -86,7 +103,7 @@ public class CrawlerType extends TeaModel {
         public String subType;
 
         /**
-         * <p>The entity type identifier, which is related to the crawler type. The format is (CrawlerType)-{SubType}.</p>
+         * <p>The identifier of the entity type. The value of this parameter varies based on the type of the metadata crawler. Configure this parameter in the <code>${Crawler type}-${Subtype}</code> format.</p>
          * 
          * <strong>example:</strong>
          * <p>dlf-table</p>

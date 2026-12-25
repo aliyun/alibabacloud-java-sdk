@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetKnowledgePointResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.</p>
+     * <p>The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -14,13 +14,13 @@ public class GetKnowledgePointResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.</p>
+     * <p>The type-specific details of a single knowledge point. Only the field corresponding to Type is returned among Graph, Wiki, and KnowledgeContent.</p>
      */
     @NameInMap("Data")
     public GetKnowledgePointResponseBodyData data;
 
     /**
-     * <p>The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.</p>
+     * <p>The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -90,7 +90,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys extends TeaModel {
         /**
-         * <p>The name of the association field for the node corresponding to FromNodeId.</p>
+         * <p>The name of the join field for the node corresponding to FromNodeId.</p>
          * 
          * <strong>example:</strong>
          * <p>customer_id</p>
@@ -99,7 +99,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String fromField;
 
         /**
-         * <p>The name of the association field for the node corresponding to ToNodeId.</p>
+         * <p>The name of the join field for the node corresponding to ToNodeId.</p>
          * 
          * <strong>example:</strong>
          * <p>id</p>
@@ -141,7 +141,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String cardinality;
 
         /**
-         * <p>The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.</p>
+         * <p>The pairs of equijoin fields for the nodes at both ends of the relationship. Composite keys are returned in full.</p>
          */
         @NameInMap("JoinKeys")
         public java.util.List<GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys> joinKeys;
@@ -174,7 +174,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
          * <p>The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales are calculated based on the actual paid amount of orders</p>
+         * <p>Sales revenue is calculated based on the actual amounts paid for orders.</p>
          */
         @NameInMap("Description")
         public String description;
@@ -198,7 +198,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String fromNodeId;
 
         /**
-         * <p>The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.</p>
+         * <p>The typed join field information for a verified relationship. This field is omitted if no reliable and complete field pairing is available.</p>
          */
         @NameInMap("Join")
         public GetKnowledgePointResponseBodyDataGraphEdgesJoin join;
@@ -295,7 +295,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataGraphNodes extends TeaModel {
         /**
-         * <p>The list of reliable aliases for the node. This field is omitted when no aliases are available.</p>
+         * <p>The list of reliable aliases for the node. This field may be omitted if no aliases are available.</p>
          */
         @NameInMap("Aliases")
         public java.util.List<String> aliases;
@@ -313,7 +313,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
          * <p>The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales are calculated based on the actual paid amount of orders</p>
+         * <p>Sales revenue is calculated based on the actual amounts paid for orders.</p>
          */
         @NameInMap("Description")
         public String description;
@@ -337,7 +337,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String expression;
 
         /**
-         * <p>The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.</p>
+         * <p>The language or dialect used for the metric calculation expression, such as sql. Omitted when no dialect is specified.</p>
          * 
          * <strong>example:</strong>
          * <p>sql</p>
@@ -358,7 +358,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
          * <p>The display name of the graph node.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales</p>
+         * <p>Sales revenue</p>
          */
         @NameInMap("Name")
         public String name;
@@ -382,7 +382,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public java.util.Map<String, ?> semanticContext;
 
         /**
-         * <p>The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.</p>
+         * <p>The business category of the graph node. For example, TABLE indicates a data table. This is not the category used to retrieve the knowledge point.</p>
          * 
          * <strong>example:</strong>
          * <p>METRIC</p>
@@ -633,10 +633,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataKnowledgeContent extends TeaModel {
         /**
-         * <p>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
+         * <p>The Markdown content currently available for disclosure. The knowledge content may be a document fragment or a readable representation of structured knowledge. It is not guaranteed to contain the full text of the original file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales are aggregated by the actual paid amount of paid orders</p>
+         * <p>Sales revenue is calculated as the sum of the actual amounts paid for paid orders.</p>
          */
         @NameInMap("Content")
         public String content;
@@ -651,7 +651,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
          * <p>The display title of the current knowledge point.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales</p>
+         * <p>Sales revenue</p>
          */
         @NameInMap("Title")
         public String title;
@@ -689,7 +689,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataWarnings extends TeaModel {
         /**
-         * <p>The truncation or degradation prompt code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.</p>
+         * <p>The truncation or degradation warning code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTENT_TRUNCATED</p>
@@ -698,7 +698,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The sanitized and readable description of the current prompt. Use Code for programmatic judgment instead of relying on the text.</p>
+         * <p>The sanitized human-readable explanation of the current warning. Use Code for programmatic judgment instead of relying on the text.</p>
          * 
          * <strong>example:</strong>
          * <p>Some content exceeds the length limit and has been truncated</p>
@@ -790,10 +790,10 @@ public class GetKnowledgePointResponseBody extends TeaModel {
 
     public static class GetKnowledgePointResponseBodyDataWiki extends TeaModel {
         /**
-         * <p>The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.</p>
+         * <p>The Markdown content currently available for disclosure. The knowledge content may be a document fragment or a readable representation of structured knowledge. It is not guaranteed to contain the full text of the original file.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales are aggregated by the actual paid amount of paid orders</p>
+         * <p>Sales revenue is calculated as the sum of the actual amounts paid for paid orders.</p>
          */
         @NameInMap("Content")
         public String content;
@@ -808,7 +808,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
          * <p>The display title of the current knowledge point.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales</p>
+         * <p>Sales revenue</p>
          */
         @NameInMap("Title")
         public String title;
@@ -852,7 +852,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public GetKnowledgePointResponseBodyDataGraph graph;
 
         /**
-         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
+         * <p>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -876,7 +876,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public GetKnowledgePointResponseBodyDataKnowledgeContent knowledgeContent;
 
         /**
-         * <p>The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.</p>
+         * <p>The pagination cursor. Omit this parameter when requesting the first page. For subsequent pages, use the exact NextToken value returned in the previous response. An empty NextToken in the response indicates that there are no more pages. If the current page is empty but NextToken is non-empty, continue requesting pages. This parameter is used only when Type is set to GRAPH. Keep the same knowledge base, entry point, and MaxResults values.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ</p>
@@ -885,7 +885,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</p>
+         * <p>The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -894,7 +894,7 @@ public class GetKnowledgePointResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The truncation, scope limitation, or degradation prompts for the current call. Use Code for programmatic judgment. Message is for reading purposes only.</p>
+         * <p>The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.</p>
          */
         @NameInMap("Warnings")
         public java.util.List<GetKnowledgePointResponseBodyDataWarnings> warnings;

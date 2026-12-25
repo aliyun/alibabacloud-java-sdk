@@ -41,7 +41,7 @@ public class ListDeploymentPackagesRequest extends TeaModel {
     public String executor;
 
     /**
-     * <p>The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.</p>
+     * <p>The keyword in the name of the deployment package. DataWorks supports fuzzy matching. You can enter a keyword to query deployment packages whose names contain the keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>abc</p>

@@ -1671,7 +1671,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</p>
+     * <p>Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a workflow in DataStudio.</p>
@@ -1726,7 +1726,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</p>
+     * <p>Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a workflow in DataStudio.</p>
@@ -3855,7 +3855,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</p>
+     * <p>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a file in DataStudio. This operation does not support creating data integration node tasks.</p>
@@ -4026,7 +4026,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</p>
+     * <p>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a file in DataStudio. This operation does not support creating data integration node tasks.</p>
@@ -6134,7 +6134,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates a resource file by specifying the destination directory, resource file name, file type, and original resource name. You can provide the resource file to upload through ResourceFile and use RegisterToCalcEngine to specify whether to register it with the compute engine. The Data field in the response returns the resource file ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.</p>
+     * <p>Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.</p>
      * 
      * @param request CreateResourceFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6213,7 +6213,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates a resource file by specifying the destination directory, resource file name, file type, and original resource name. You can provide the resource file to upload through ResourceFile and use RegisterToCalcEngine to specify whether to register it with the compute engine. The Data field in the response returns the resource file ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.</p>
+     * <p>Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.</p>
      * 
      * @param request CreateResourceFileRequest
      * @return CreateResourceFileResponse
@@ -7333,10 +7333,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</p>
+     * <p>Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a business flow.</p>
+     * <p>Deletes a workflow.</p>
      * 
      * @param request DeleteBusinessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7376,10 +7376,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</p>
+     * <p>Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a business flow.</p>
+     * <p>Deletes a workflow.</p>
      * 
      * @param request DeleteBusinessRequest
      * @return DeleteBusinessResponse
@@ -8498,7 +8498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a folder in Data Studio.</p>
+     * <p>Deletes a folder in DataStudio.</p>
      * 
      * @param request DeleteFolderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8541,7 +8541,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a folder in Data Studio.</p>
+     * <p>Deletes a folder in DataStudio.</p>
      * 
      * @param request DeleteFolderRequest
      * @return DeleteFolderResponse
@@ -10483,22 +10483,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <code>dataworks:DisableProjectExtension</code> operation permission is also required.
-     * <strong>Confirm the impact scope before disabling.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</p>
+     * <p>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <code>dataworks:DisableProjectExtension</code> permission is also required.
+     * <strong>Confirm the scope of impact before disabling an extension.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.</p>
      * <ol>
-     * <li>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <code>ExtensionCode</code> of the extension to be disabled.</li>
-     * <li>Pass in <code>ProjectId</code> and <code>ExtensionCode</code>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</li>
-     * <li>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <code>Extensions</code> no longer contains the target <code>ExtensionCode</code>. If multiple events are bound, check them separately.
+     * <li>Call ListEnabledExtensionsForProject to query the target workspace and event, and record the <code>ExtensionCode</code> of the extension to disable.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.</li>
+     * <li>After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned <code>Extensions</code> list no longer contains the target <code>ExtensionCode</code>. If the extension is bound to multiple events, check each event separately.
      * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
-     * <strong>Common issues and solutions</strong></li>
+     * <strong>FAQ and troubleshooting</strong></li>
      * </ol>
      * <ul>
-     * <li>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</li>
-     * <li>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</li>
+     * <li>If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.</li>
+     * <li>If the request times out, first query the result using the same workspace and event to avoid repeating the operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Dissociates a specified workspace from a workspace-level extension.</p>
+     * <p>Unbinds a workspace-level extension from the specified workspace.</p>
      * 
      * @param request DisableProjectExtensionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10534,22 +10534,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using a custom extension, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the <code>dataworks:DisableProjectExtension</code> operation permission is also required.
-     * <strong>Confirm the impact scope before disabling.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.</p>
+     * <p>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <code>dataworks:DisableProjectExtension</code> permission is also required.
+     * <strong>Confirm the scope of impact before disabling an extension.</strong> Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.</p>
      * <ol>
-     * <li>Call ListEnabledExtensionsForProject to query the target workspace and events, and record the <code>ExtensionCode</code> of the extension to be disabled.</li>
-     * <li>Pass in <code>ProjectId</code> and <code>ExtensionCode</code>. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.</li>
-     * <li>After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned <code>Extensions</code> no longer contains the target <code>ExtensionCode</code>. If multiple events are bound, check them separately.
+     * <li>Call ListEnabledExtensionsForProject to query the target workspace and event, and record the <code>ExtensionCode</code> of the extension to disable.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.</li>
+     * <li>After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned <code>Extensions</code> list no longer contains the target <code>ExtensionCode</code>. If the extension is bound to multiple events, check each event separately.
      * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
-     * <strong>Common issues and solutions</strong></li>
+     * <strong>FAQ and troubleshooting</strong></li>
      * </ol>
      * <ul>
-     * <li>If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.</li>
-     * <li>If the request times out, query the result by using the same workspace and event first to avoid repeated operations.</li>
+     * <li>If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.</li>
+     * <li>If the request times out, first query the result using the same workspace and event to avoid repeating the operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Dissociates a specified workspace from a workspace-level extension.</p>
+     * <p>Unbinds a workspace-level extension from the specified workspace.</p>
      * 
      * @param request DisableProjectExtensionRequest
      * @return DisableProjectExtensionResponse
@@ -10925,18 +10925,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <code>dataworks:EnableProjectExtension</code> permission.</p>
+     * <p>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <code>dataworks:EnableProjectExtension</code> permission is also required.</p>
      * <ol>
-     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</li>
-     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</li>
-     * <li>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request is successful, check whether the returned <code>Extensions</code> for the event contains the target <code>ExtensionCode</code>.
-     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
-     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.</li>
+     * <li>After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request succeeds, check whether the returned <code>Extensions</code> list for the event contains the target <code>ExtensionCode</code>.
+     * Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
      * <strong>FAQ and troubleshooting</strong></li>
      * </ol>
      * <ul>
-     * <li>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</li>
-     * <li>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</li>
+     * <li>If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.</li>
+     * <li>If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -10976,18 +10976,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use a custom extension program, confirm that the target region supports this feature and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the <code>dataworks:EnableProjectExtension</code> permission.</p>
+     * <p>Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>. The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the <code>dataworks:EnableProjectExtension</code> permission is also required.</p>
      * <ol>
-     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.</li>
-     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.</li>
-     * <li>After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request is successful, check whether the returned <code>Extensions</code> for the event contains the target <code>ExtensionCode</code>.
-     * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
-     * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+     * <li>Call ListExtensions to obtain the <code>ExtensionCode</code> of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.</li>
+     * <li>Specify <code>ProjectId</code> and <code>ExtensionCode</code>. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.</li>
+     * <li>After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as <code>commit-file</code>. If file type restrictions are configured, also specify <code>FileType</code>. Even if the request succeeds, check whether the returned <code>Extensions</code> list for the event contains the target <code>ExtensionCode</code>.
+     * Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+     * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
      * <strong>FAQ and troubleshooting</strong></li>
      * </ol>
      * <ul>
-     * <li>If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.</li>
-     * <li>If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.</li>
+     * <li>If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.</li>
+     * <li>If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11003,9 +11003,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Prerequisites and common errors when you invoke the API</h2>
+     * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11057,9 +11057,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Prerequisites and common errors when you invoke the API</h2>
+     * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11923,7 +11923,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</p>
+     * <p>Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a workflow.</p>
@@ -11966,7 +11966,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</p>
+     * <p>Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a workflow.</p>
@@ -13548,9 +13548,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Invocation prerequisites and common errors</h2>
+     * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13594,9 +13594,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Invocation prerequisites and common errors</h2>
+     * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13612,13 +13612,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
-     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
-     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid <code>Extension</code> object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether <code>Extension.ExtensionCode</code> matches the request.
+     * <code>Status=1</code> indicates that the extension is online. You must still enable it in the target workspace. <code>ProjectTesting</code> refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether <code>commit-file</code> is bound in <code>BindEventList</code>, and then call ListEnabledExtensionsForProject with the workspace and event.
      * <strong>FAQ and troubleshooting</strong></p>
      * <ul>
-     * <li>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</li>
-     * <li>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</li>
+     * <li>If <code>MissingExtensionCode</code> is returned, check whether ExtensionCode was specified.</li>
+     * <li>If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13654,13 +13654,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a> is activated.
-     * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
-     * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid <code>Extension</code> object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether <code>Extension.ExtensionCode</code> matches the request.
+     * <code>Status=1</code> indicates that the extension is online. You must still enable it in the target workspace. <code>ProjectTesting</code> refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether <code>commit-file</code> is bound in <code>BindEventList</code>, and then call ListEnabledExtensionsForProject with the workspace and event.
      * <strong>FAQ and troubleshooting</strong></p>
      * <ul>
-     * <li>If MissingExtensionCode is returned, check whether ExtensionCode is passed.</li>
-     * <li>If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.</li>
+     * <li>If <code>MissingExtensionCode</code> is returned, check whether ExtensionCode was specified.</li>
+     * <li>If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13738,7 +13738,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</p>
+     * <p>Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the version details of a file.</p>
@@ -13785,7 +13785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</p>
+     * <p>Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the version details of a file.</p>
@@ -17268,7 +17268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -17322,7 +17322,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>) with the error message <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -19005,10 +19005,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on DataWorks data assets associated with tags.</p>
+     * <p>Returns a paginated list of DataWorks data assets associated with tags.</p>
      * 
      * @param tmpReq ListDataAssetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19046,10 +19046,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on DataWorks data assets associated with tags.</p>
+     * <p>Returns a paginated list of DataWorks data assets associated with tags.</p>
      * 
      * @param request ListDataAssetsRequest
      * @return ListDataAssetsResponse
@@ -20131,7 +20131,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>), and the error message is <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>), and the error message is <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -20205,7 +20205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Prerequisites and common errors</h2>
      * <ul>
-     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>), and the error message is <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
+     * <li>This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 <code>Forbidden.Access</code> error (error code <code>9990010001</code>), and the error message is <code>Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.</code></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -20313,19 +20313,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set <code>EventCode</code> to <code>commit-file</code>. To query extensions that apply when code is run, use <code>run-file</code>. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
      * <ul>
-     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</li>
-     * <li>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</li>
-     * <li>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide <code>ProjectId</code>. The system performs the query within the tenant.</li>
+     * <li>This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.</li>
+     * <li>After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its <code>ExtensionCode</code>.
      * <strong>FAQ and troubleshooting</strong></li>
-     * <li>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</li>
-     * <li>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</li>
+     * <li>If <code>MissingEventCode</code> or <code>MissingProjectId</code> is returned, provide the corresponding required parameters.</li>
+     * <li>If <code>InvalidProjectId</code> is returned, check whether the workspace ID is a positive integer. If <code>1100010003</code> is returned, verify the event code and its applicable scope first.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</p>
+     * <p>Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.</p>
      * 
      * @param request ListEnabledExtensionsForProjectRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20365,19 +20365,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-     * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
+     * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
+     * The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set <code>EventCode</code> to <code>commit-file</code>. To query extensions that apply when code is run, use <code>run-file</code>. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.</p>
      * <ul>
-     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.</li>
-     * <li>This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.</li>
-     * <li>After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+     * <li>The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide <code>ProjectId</code>. The system performs the query within the tenant.</li>
+     * <li>This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.</li>
+     * <li>After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its <code>ExtensionCode</code>.
      * <strong>FAQ and troubleshooting</strong></li>
-     * <li>If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.</li>
-     * <li>If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.</li>
+     * <li>If <code>MissingEventCode</code> or <code>MissingProjectId</code> is returned, provide the corresponding required parameters.</li>
+     * <li>If <code>InvalidProjectId</code> is returned, check whether the workspace ID is a positive integer. If <code>1100010003</code> is returned, verify the event code and its applicable scope first.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.</p>
+     * <p>Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.</p>
      * 
      * @param request ListEnabledExtensionsForProjectRequest
      * @return ListEnabledExtensionsForProjectResponse
@@ -20440,18 +20440,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</p>
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its <code>ExtensionCode</code> and the <code>EventCode</code> values in <code>BindEventList</code>.</p>
      * <ul>
-     * <li>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</li>
-     * <li>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</li>
-     * <li>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * <li>Call the GetExtension operation with <code>ExtensionCode</code> to view the detailed configuration of the extension. <code>Status=1</code> indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.</li>
+     * <li>Call the ListEnabledExtensionsForProject operation with the workspace ID and <code>EventCode</code> to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.</li>
+     * <li>To retrieve all pages, keep <code>PageSize</code> fixed and query each page starting from page 1. Stop when <code>PageNumber × PageSize</code> is greater than or equal to <code>PagingInfo.TotalCount</code>.
      * <strong>FAQ and troubleshooting</strong></li>
-     * <li>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</li>
-     * <li>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</li>
+     * <li>If <code>InvalidPageNumber</code> is returned, set PageNumber to a positive integer greater than or equal to 1.</li>
+     * <li>If <code>InvalidPageSize</code> is returned, set PageSize to a value from 1 to 100.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</p>
+     * <p>Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.</p>
      * 
      * @param request ListExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20488,18 +20488,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated <a href="https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions">DataWorks Enterprise Edition</a>.
-     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.</p>
+     * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its <code>ExtensionCode</code> and the <code>EventCode</code> values in <code>BindEventList</code>.</p>
      * <ul>
-     * <li>Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.</li>
-     * <li>Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.</li>
-     * <li>To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+     * <li>Call the GetExtension operation with <code>ExtensionCode</code> to view the detailed configuration of the extension. <code>Status=1</code> indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.</li>
+     * <li>Call the ListEnabledExtensionsForProject operation with the workspace ID and <code>EventCode</code> to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.</li>
+     * <li>To retrieve all pages, keep <code>PageSize</code> fixed and query each page starting from page 1. Stop when <code>PageNumber × PageSize</code> is greater than or equal to <code>PagingInfo.TotalCount</code>.
      * <strong>FAQ and troubleshooting</strong></li>
-     * <li>If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.</li>
-     * <li>If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.</li>
+     * <li>If <code>InvalidPageNumber</code> is returned, set PageNumber to a positive integer greater than or equal to 1.</li>
+     * <li>If <code>InvalidPageSize</code> is returned, set PageSize to a value from 1 to 100.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.</p>
+     * <p>Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.</p>
      * 
      * @param request ListExtensionsRequest
      * @return ListExtensionsResponse
@@ -25141,7 +25141,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</li>
      * <li>If the target session does not exist, an error frame with the error code 400 is returned.</li>
-     * <li>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</li>
+     * <li>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.</li>
      * <li>The <code>stopReason</code> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</li>
      * <li>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</li>
      * </ul>
@@ -25199,7 +25199,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).</li>
      * <li>If the target session does not exist, an error frame with the error code 400 is returned.</li>
-     * <li>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.</li>
+     * <li>The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.</li>
      * <li>The <code>stopReason</code> field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.</li>
      * <li>The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit <a href="https://agentclientprotocol.com">https://agentclientprotocol.com</a>.</li>
      * </ul>
@@ -26443,10 +26443,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</p>
+     * <p>Retrieves knowledge points from one or more knowledge bases within the current caller\&quot;s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.</p>
+     * <p>Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.</p>
      * 
      * @param tmpReq RetrieveKnowledgePointsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26508,10 +26508,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</p>
+     * <p>Retrieves knowledge points from one or more knowledge bases within the current caller\&quot;s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.</p>
+     * <p>Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.</p>
      * 
      * @param request RetrieveKnowledgePointsRequest
      * @return RetrieveKnowledgePointsResponse
@@ -30519,7 +30519,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</p>
+     * <p>Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the check result of an extension point message.</p>
@@ -30566,7 +30566,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</p>
+     * <p>Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the check result of an extension point message.</p>

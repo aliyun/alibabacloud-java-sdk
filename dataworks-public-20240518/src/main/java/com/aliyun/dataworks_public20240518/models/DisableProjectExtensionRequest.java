@@ -15,7 +15,7 @@ public class DisableProjectExtensionRequest extends TeaModel {
     public String extensionCode;
 
     /**
-     * <p>The ID of the target workspace. The value is a positive integer. You can view the ID in the workspace list of the DataWorks console.</p>
+     * <p>The ID of the target workspace. The value must be a positive integer. You can view the ID in the workspace list of the DataWorks console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

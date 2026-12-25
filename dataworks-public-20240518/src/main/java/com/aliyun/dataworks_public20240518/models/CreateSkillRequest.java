@@ -169,6 +169,7 @@ public class CreateSkillRequest extends TeaModel {
          * <p>The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.</p>
          */
         @NameInMap("ProjectIds")
+        @Deprecated
         public java.util.List<String> projectIds;
 
         /**
@@ -182,6 +183,7 @@ public class CreateSkillRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public CreateSkillRequestVisibilityScope setProjectIds(java.util.List<String> projectIds) {
             this.projectIds = projectIds;
             return this;

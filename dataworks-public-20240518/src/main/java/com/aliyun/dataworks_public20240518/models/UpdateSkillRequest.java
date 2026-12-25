@@ -165,6 +165,7 @@ public class UpdateSkillRequest extends TeaModel {
          * <p>The list of visible project IDs.</p>
          */
         @NameInMap("ProjectIds")
+        @Deprecated
         public java.util.List<String> projectIds;
 
         /**
@@ -178,6 +179,7 @@ public class UpdateSkillRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public UpdateSkillRequestVisibilityScope setProjectIds(java.util.List<String> projectIds) {
             this.projectIds = projectIds;
             return this;

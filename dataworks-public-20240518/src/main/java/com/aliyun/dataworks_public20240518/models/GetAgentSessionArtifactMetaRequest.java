@@ -68,6 +68,24 @@ public class GetAgentSessionArtifactMetaRequest extends TeaModel {
         public String artifactPath;
 
         /**
+         * <p>Specifies whether to include the content. Default value: true. If both optional parameters are omitted, the original content reading method is retained. Set this parameter to false and omit IncludeDownloadUrl when only metadata is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("IncludeContent")
+        public Boolean includeContent;
+
+        /**
+         * <p>Specifies whether to issue a temporary download URL for the current file. Default value: false. Set this parameter to true and set IncludeContent to false when downloading binary files.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("IncludeDownloadUrl")
+        public Boolean includeDownloadUrl;
+
+        /**
          * <p>The session ID. This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,6 +105,22 @@ public class GetAgentSessionArtifactMetaRequest extends TeaModel {
         }
         public String getArtifactPath() {
             return this.artifactPath;
+        }
+
+        public GetAgentSessionArtifactMetaRequestParams setIncludeContent(Boolean includeContent) {
+            this.includeContent = includeContent;
+            return this;
+        }
+        public Boolean getIncludeContent() {
+            return this.includeContent;
+        }
+
+        public GetAgentSessionArtifactMetaRequestParams setIncludeDownloadUrl(Boolean includeDownloadUrl) {
+            this.includeDownloadUrl = includeDownloadUrl;
+            return this;
+        }
+        public Boolean getIncludeDownloadUrl() {
+            return this.includeDownloadUrl;
         }
 
         public GetAgentSessionArtifactMetaRequestParams setSessionId(String sessionId) {

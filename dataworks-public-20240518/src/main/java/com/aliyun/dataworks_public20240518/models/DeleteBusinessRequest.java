@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteBusinessRequest extends TeaModel {
     /**
-     * <p>The ID of the business flow. You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the ID of the business flow based on its name.</p>
+     * <p>The ID of the workflow. You can call the <a href="https://help.aliyun.com/document_detail/173945.html">ListBusiness</a> operation to query the workflow ID by name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

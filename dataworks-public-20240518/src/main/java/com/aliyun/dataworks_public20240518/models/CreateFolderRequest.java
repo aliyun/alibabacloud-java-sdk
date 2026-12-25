@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFolderRequest extends TeaModel {
     /**
-     * <p>The full path of the folder to be created, separated by forward slashes (<code>/</code>). When you create a subfolder under a category directory in a business flow, you can call the <code>ListFolders</code> operation of the same version to query existing directories in the same workspace. Use the returned <code>Data.Folders[].FolderPath</code> as the parent directory path, and append a forward slash (<code>/</code>) and the new folder name. Example: <code>Business_process/System_Data/MaxCompute/import_layer</code>.</p>
+     * <p>The full path of the folder to be created, separated by forward slashes (<code>/</code>). When you create a subfolder under a category directory in a workflow, you can call the <code>ListFolders</code> operation of the same version to query existing directories in the same workspace. Use the returned <code>Data.Folders[].FolderPath</code> as the parent directory path, and append a forward slash (<code>/</code>) and the new folder name. Example: <code>Business_process/System_Data/MaxCompute/import_layer</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

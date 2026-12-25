@@ -54,7 +54,7 @@ public class GetExtensionResponseBody extends TeaModel {
          * <p>The name of the extension point event.</p>
          * 
          * <strong>example:</strong>
-         * <p>Pre-event for file submission</p>
+         * <p>Pre-submission event for a file</p>
          */
         @NameInMap("EventName")
         public String eventName;
@@ -201,7 +201,7 @@ public class GetExtensionResponseBody extends TeaModel {
         public String parameterSetting;
 
         /**
-         * <p>The ID of the test workspace specified when the extension is registered. To query the actual effective status, use the ID of the target workspace that you want to check.</p>
+         * <p>The ID of the test workspace specified during extension registration. To check whether the extension applies in a workspace, use the ID of the target workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>123457</p>
@@ -212,14 +212,14 @@ public class GetExtensionResponseBody extends TeaModel {
         /**
          * <p>The status of the extension. Valid values:</p>
          * <ul>
-         * <li>0: Testing.</li>
-         * <li>1: Online.</li>
-         * <li>2: Disabled.</li>
-         * <li>3: Invalid.</li>
-         * <li>4: Pending approval.</li>
-         * <li>5: Approved.</li>
-         * <li>6: Rejected.
-         * To check the effective status of the extension in a workspace, call ListEnabledExtensionsForProject.</li>
+         * <li>0: testing.</li>
+         * <li>1: online.</li>
+         * <li>2: disabled.</li>
+         * <li>3: invalid.</li>
+         * <li>4: pending approval.</li>
+         * <li>5: approved.</li>
+         * <li>6: rejected.
+         * To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -51,6 +51,15 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         public String artifactContent;
 
         /**
+         * <p>The artifact ID, which is consistent with the artifact ID returned by ListAgentSessionArtifacts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>artifact-example-id</p>
+         */
+        @NameInMap("ArtifactId")
+        public String artifactId;
+
+        /**
          * <p>The artifact name.</p>
          * 
          * <strong>example:</strong>
@@ -68,6 +77,42 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         @NameInMap("ArtifactPath")
         public String artifactPath;
 
+        /**
+         * <p>The artifact type, which is usually the file name extension.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>csv</p>
+         */
+        @NameInMap("ArtifactType")
+        public String artifactType;
+
+        /**
+         * <p>The temporary HTTPS download URL issued only when IncludeDownloadUrl is set to true. The URL is valid for 10 minutes. Request a new URL after it expires. Use the URL as is. Do not log or forward it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.csv?signature=example">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.csv?signature=example</a></p>
+         */
+        @NameInMap("DownloadUrl")
+        public String downloadUrl;
+
+        /**
+         * <p>The expiration time of the download URL in ISO 8601 format in UTC. This parameter is provided only when a download URL is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-22T02:30:00Z</p>
+         */
+        @NameInMap("DownloadUrlExpireTime")
+        public String downloadUrlExpireTime;
+
+        /**
+         * <p>The size of the original file, in bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>71</p>
+         */
+        @NameInMap("FileSize")
+        public Long fileSize;
+
         public static GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult build(java.util.Map<String, ?> map) throws Exception {
             GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult self = new GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult();
             return TeaModel.build(map, self);
@@ -79,6 +124,14 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         }
         public String getArtifactContent() {
             return this.artifactContent;
+        }
+
+        public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult setArtifactId(String artifactId) {
+            this.artifactId = artifactId;
+            return this;
+        }
+        public String getArtifactId() {
+            return this.artifactId;
         }
 
         public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult setArtifactName(String artifactName) {
@@ -95,6 +148,38 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         }
         public String getArtifactPath() {
             return this.artifactPath;
+        }
+
+        public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult setArtifactType(String artifactType) {
+            this.artifactType = artifactType;
+            return this;
+        }
+        public String getArtifactType() {
+            return this.artifactType;
+        }
+
+        public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult setDownloadUrl(String downloadUrl) {
+            this.downloadUrl = downloadUrl;
+            return this;
+        }
+        public String getDownloadUrl() {
+            return this.downloadUrl;
+        }
+
+        public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult setDownloadUrlExpireTime(String downloadUrlExpireTime) {
+            this.downloadUrlExpireTime = downloadUrlExpireTime;
+            return this;
+        }
+        public String getDownloadUrlExpireTime() {
+            return this.downloadUrlExpireTime;
+        }
+
+        public GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult setFileSize(Long fileSize) {
+            this.fileSize = fileSize;
+            return this;
+        }
+        public Long getFileSize() {
+            return this.fileSize;
         }
 
     }

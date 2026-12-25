@@ -51,7 +51,7 @@ public class CreateFileRequest extends TeaModel {
     public Integer autoRerunIntervalMillis;
 
     /**
-     * <p>The maximum number of automatic reruns after an error occurs.
+     * <p>The number of automatic reruns after an error occurs.
      * Maximum value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -81,10 +81,10 @@ public class CreateFileRequest extends TeaModel {
     public String content;
 
     /**
-     * <p>Specifies whether to enable automatic creation of the directory specified by the FileFolderPath parameter if it does not exist in the system. Valid values:</p>
+     * <p>Specifies whether to automatically create the folder specified by FileFolderPath if it does not exist. Valid values:</p>
      * <ul>
-     * <li>true: Enables automatic creation of the directory if it does not exist.</li>
-     * <li>false: The invoke failed if the directory does not exist.</li>
+     * <li>true: Automatically creates the folder if it does not exist.</li>
+     * <li>false: The call fails if the folder does not exist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -94,7 +94,7 @@ public class CreateFileRequest extends TeaModel {
     public Boolean createFolderIfNotExists;
 
     /**
-     * <p>The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Schedule Configuration &gt; Time Property &gt; Cron Expression for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. After you configure the scheduling epoch and timed scheduling time, DataWorks automatically generates the corresponding cron expression.</p>
+     * <p>The cron expression for periodic scheduling. This parameter corresponds to the Cron Expression setting in Scheduling Configuration &gt; Time Attributes &gt; Cron Expression for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>. After you configure the scheduling cycle and scheduled time, DataWorks automatically generates the corresponding cron expression.</p>
      * <p>Examples:</p>
      * <ul>
      * <li><p>Schedule the task at 05:30 every day: <code>00 30 05 * * ?</code></p>
@@ -137,8 +137,8 @@ public class CreateFileRequest extends TeaModel {
     public String cycleType;
 
     /**
-     * <p>The IDs of the nodes on which the current file depends. This parameter takes effect when the parameter settings of DependentType is USER_DEFINE. Separate multiple node IDs with commas (,).</p>
-     * <p>This parameter corresponds to the Settings when you set Scheduling Dependency to Cross-epoch Dependency (formerly Previous Epoch) and select Other Nodes for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+     * <p>The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).</p>
+     * <p>This parameter corresponds to the settings for Other Nodes when you select Cross-cycle Dependencies (formerly Previous Cycle) under Scheduling Configuration &gt; Scheduling Dependencies for a DataStudio node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>abc</p>

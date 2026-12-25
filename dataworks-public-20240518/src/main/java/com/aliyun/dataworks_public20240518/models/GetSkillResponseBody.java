@@ -45,6 +45,7 @@ public class GetSkillResponseBody extends TeaModel {
          * <p><strong>The list of visible project IDs.</strong></p>
          */
         @NameInMap("ProjectIds")
+        @Deprecated
         public java.util.List<String> projectIds;
 
         /**
@@ -58,6 +59,7 @@ public class GetSkillResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public GetSkillResponseBodySkillVisibilityScope setProjectIds(java.util.List<String> projectIds) {
             this.projectIds = projectIds;
             return this;
@@ -152,7 +154,7 @@ public class GetSkillResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.</p>
+         * <p>The current publish pointer. This field is empty if the skill is not published. When querying a historical version, the version number is returned only if the version is still the current publish pointer. This does not mean that the historical version was never published.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

@@ -11,7 +11,7 @@ public class RetrieveKnowledgePointsShrinkRequest extends TeaModel {
     public String focusObjectsShrink;
 
     /**
-     * <p>The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, each is authenticated individually. If the caller lacks permissions for any specified knowledge base, the entire request fails.</p>
+     * <p>The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, access permissions are checked for each one. If the caller lacks permissions for any specified knowledge base, the entire request fails.</p>
      */
     @NameInMap("KnowledgeBaseIds")
     public String knowledgeBaseIdsShrink;
@@ -32,7 +32,7 @@ public class RetrieveKnowledgePointsShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The natural language question. The value cannot be empty after leading and trailing whitespaces are removed, and can contain up to 256 Unicode code points.</p>
+     * <p>The natural language question. The value cannot be empty after leading and trailing whitespace is removed and can contain up to 256 Unicode code points.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

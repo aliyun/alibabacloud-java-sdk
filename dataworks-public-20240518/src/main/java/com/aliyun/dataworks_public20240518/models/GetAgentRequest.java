@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentRequest extends TeaModel {
     /**
-     * <p>If omitted, the current definition is retrieved. If a published version is specified, the corresponding snapshot and the fixed versions of official skills and suite artifacts are retrieved. If an unpublished version is specified, the draft is returned without the fixed artifact versions. This parameter is not the POP system parameter Version.</p>
+     * <p>If omitted, the current definition is retrieved. If a published version is specified, the corresponding snapshot and the fixed artifact versions of official skills and suites are retrieved. If the current unpublished version is specified, the draft is returned without the fixed artifact versions. This parameter is not the POP system parameter Version.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

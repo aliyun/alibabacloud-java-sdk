@@ -365,7 +365,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>Specifies whether to use streaming output.</p>
+         * <p>Indicates whether streaming output is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -631,13 +631,13 @@ public class GetAgentResponseBody extends TeaModel {
 
     public static class GetAgentResponseBodyAgentVisibilityScope extends TeaModel {
         /**
-         * <p>The list of visible project IDs.</p>
+         * <p>The list of IDs of projects to which the agent is visible.</p>
          */
         @NameInMap("ProjectIds")
         public java.util.List<String> projectIds;
 
         /**
-         * <p>The list of visible user IDs.</p>
+         * <p>The list of IDs of users to whom the agent is visible.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;

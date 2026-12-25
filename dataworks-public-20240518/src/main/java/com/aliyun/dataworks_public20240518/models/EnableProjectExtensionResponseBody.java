@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableProjectExtensionResponseBody extends TeaModel {
     /**
-     * <p>The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to query the list.</p>
+     * <p>The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to verify the result.</p>
      * 
      * <strong>example:</strong>
      * <p>4BFA702A-9F6B-4ACF-81B5-0E6EF10EE823</p>

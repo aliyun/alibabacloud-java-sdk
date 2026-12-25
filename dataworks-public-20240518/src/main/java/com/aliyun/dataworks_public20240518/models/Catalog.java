@@ -8,79 +8,77 @@ public class Catalog extends TeaModel {
      * <p>The comment.</p>
      * 
      * <strong>example:</strong>
-     * <p>Default catalog</p>
+     * <p>this is a comment</p>
      */
     @NameInMap("Comment")
     public String comment;
 
     /**
-     * <p>The creation time. The value is a millisecond-level timestamp.</p>
+     * <p>The creation time. The value is a UNIX timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
-     * <p>1725330777000</p>
+     * <p>1722073854000</p>
      */
     @NameInMap("CreateTime")
     public Long createTime;
 
     /**
-     * <p>The ID of the data catalog entity. Currently, the DLF and StarRocks types are supported. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts of metadata entities</a>.</p>
+     * <p>The catalog ID. Currently, only the DLF and StarRocks types are supported. For details, see <a href="https://help.aliyun.com/document_detail/2880092.html">description of concepts related to metadata entities.</a></p>
      * <ul>
-     * <li><p>For the DLF type, the format is <code>dlf-catalog::catalog_id</code>.</p>
-     * </li>
-     * <li><p>For the StarRocks type, the format is <code>starrocks-catalog:(instance_id|encoded_jdbc_url):catalog_name</code>.</p>
-     * </li>
+     * <li>For the DLF type, the format is <code>dlf-catalog::catalog_id</code>.</li>
+     * <li>For the starrocks type, the format is <code>starrocks-catalog:(instance_id|encoded_jdbc_url):catalog_name</code>.</li>
      * </ul>
      * <blockquote>
-     * <p>Where:<br><code>catalog_id</code>: The DLF catalog ID.<br><code>instance_id</code>: The instance ID, which is required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: the URL-encoded JDBC connection string, which is required when the data source is registered by using a connection string.<br><code>catalog_name</code>: the name of the StarRocks catalog.</p>
+     * <p><br><code>catalog_id</code>: The the DLF catalog ID.<br><code>instance_id</code>: The instance ID, required if the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: The URL-encoded JDBC connection string, required if the data source is registered using a connection string.<br><code>catalog_name</code>: The StarRocks catalog name.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>dlf-catalog::catalog1</p>
+     * <p>dlf-catalog:123456XXX:test_catalog
+     * starrocks-catalog:c-abc123xxx:default_catalog</p>
      */
     @NameInMap("Id")
     public String id;
 
     /**
-     * <p>The modification time. The value is a millisecond-level timestamp.</p>
+     * <p>The modification time. The value is a UNIX timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
-     * <p>1725330777000</p>
+     * <p>1722073854000</p>
      */
     @NameInMap("ModifyTime")
     public Long modifyTime;
 
     /**
-     * <p>The name.</p>
+     * <p>The catalog name.</p>
      * 
      * <strong>example:</strong>
-     * <p>catalog1</p>
+     * <p>default_catalog</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The ID of the parent entity.</p>
+     * <p>The parent entity ID.</p>
      * <ul>
-     * <li><p>For the DLF type, the format of <code>ParentMetaEntityId</code> is <code>dlf</code>.</p>
-     * </li>
-     * <li><p>For the StarRocks type, the format of <code>ParentMetaEntityId</code> is <code>starrocks:(instance_id|encoded_jdbc_url)</code>.</p>
-     * </li>
+     * <li>For the DLF type, the format of <code>ParentMetaEntityId</code> is <code>dlf</code>.</li>
+     * <li>For the StarRocks type, the format of <code>ParentMetaEntityId</code> is <code>starrocks:(instance_id|encoded_jdbc_url)</code>.</li>
      * </ul>
      * <blockquote>
-     * <p>Where:<br><code>instance_id</code>: The instance ID, which is required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: the URL-encoded JDBC connection string, which is required when the data source is registered by using a connection string.</p>
+     * <p><br><code>instance_id</code>: The instance ID, required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: The URL-encoded JDBC connection string, required if the data source is registered via a connection string.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>dlf</p>
+     * <p>dlf
+     * starrocks:c-abc123xxx</p>
      */
     @NameInMap("ParentMetaEntityId")
     public String parentMetaEntityId;
 
     /**
-     * <p>The catalog type. The valid values depend on the metadata collector type.</p>
+     * <p>The catalog type. The value of this parameter varies based on the type of the metadata crawler.</p>
      * 
      * <strong>example:</strong>
-     * <p>HIVE</p>
+     * <p>Internal</p>
      */
     @NameInMap("Type")
     public String type;

@@ -267,7 +267,7 @@ public class GetDeploymentPackageResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).</p>
+         * <p>The target environment for file deployment. Valid values: 1 (Development environment) and 2 (Production environment).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

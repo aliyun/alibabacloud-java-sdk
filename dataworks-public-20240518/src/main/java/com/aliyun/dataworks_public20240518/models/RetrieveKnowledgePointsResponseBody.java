@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RetrieveKnowledgePointsResponseBody extends TeaModel {
     /**
-     * <p>The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.</p>
+     * <p>The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -14,13 +14,13 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.</p>
+     * <p>The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for the current search.</p>
      */
     @NameInMap("Data")
     public RetrieveKnowledgePointsResponseBodyData data;
 
     /**
-     * <p>The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.</p>
+     * <p>The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid.</p>
@@ -93,7 +93,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     public static class RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates extends TeaModel {
         /**
-         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
+         * <p>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -120,7 +120,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
+         * <p>The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -267,7 +267,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
 
     public static class RetrieveKnowledgePointsResponseBodyDataPathsNodes extends TeaModel {
         /**
-         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
+         * <p>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -294,7 +294,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
+         * <p>The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -465,7 +465,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String expressionDialect;
 
         /**
-         * <p>The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
+         * <p>The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.</p>
          * 
          * <strong>example:</strong>
          * <p>node-sales</p>
@@ -483,7 +483,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.</p>
+         * <p>The semantic context returned when a metric in the knowledge graph matches the query. The object can contain the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation rules, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available. The search summary may be incomplete. To view details, call GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Definition&quot;: &quot;The sum of the actual payment amounts of paid orders.&quot;, &quot;Expression&quot;: &quot;SUM(paid_amount)&quot;, &quot;ExpressionDialect&quot;: &quot;sql&quot;, &quot;CalculationInstructions&quot;: &quot;Only successfully paid orders are counted, and each order is counted once.&quot;}</p>
@@ -516,7 +516,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</p>
+         * <p>The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.</p>
          * 
          * <strong>example:</strong>
          * <p>GRAPH</p>
@@ -667,7 +667,7 @@ public class RetrieveKnowledgePointsResponseBody extends TeaModel {
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataPaths> paths;
 
         /**
-         * <p>The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.</p>
+         * <p>Knowledge point summaries ranked using a common relevance measure. The total number of results across knowledge bases does not exceed MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.</p>
          */
         @NameInMap("Results")
         public java.util.List<RetrieveKnowledgePointsResponseBodyDataResults> results;

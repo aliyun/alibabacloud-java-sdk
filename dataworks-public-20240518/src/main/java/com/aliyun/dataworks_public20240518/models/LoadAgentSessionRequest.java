@@ -14,7 +14,7 @@ public class LoadAgentSessionRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The JSON-RPC version. The value is always <code>2.0</code>.</p>
+     * <p>The JSON-RPC version. Set the value to 2.0.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0</p>
@@ -59,7 +59,7 @@ public class LoadAgentSessionRequest extends TeaModel {
 
     public static class LoadAgentSessionRequestParamsMeta extends TeaModel {
         /**
-         * <p>The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.</p>
+         * <p>In a resumable transfer scenario, pulls subsequent SSE output from the specified position.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -68,7 +68,16 @@ public class LoadAgentSessionRequest extends TeaModel {
         public Long beginLogOffset;
 
         /**
-         * <p>Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.</p>
+         * <p>Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("IncludePendingInteractions")
+        public Boolean includePendingInteractions;
+
+        /**
+         * <p>Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -87,6 +96,14 @@ public class LoadAgentSessionRequest extends TeaModel {
         }
         public Long getBeginLogOffset() {
             return this.beginLogOffset;
+        }
+
+        public LoadAgentSessionRequestParamsMeta setIncludePendingInteractions(Boolean includePendingInteractions) {
+            this.includePendingInteractions = includePendingInteractions;
+            return this;
+        }
+        public Boolean getIncludePendingInteractions() {
+            return this.includePendingInteractions;
         }
 
         public LoadAgentSessionRequestParamsMeta setIsReload(Boolean isReload) {

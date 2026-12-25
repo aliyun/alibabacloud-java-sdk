@@ -281,8 +281,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
         public String cycleType;
 
         /**
-         * <p>The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).</p>
-         * <p>This parameter corresponds to the Settings in &quot;Scheduling Settings &gt; Scheduling dependencies &gt; Cross-epoch dependencies (formerly Previous epoch)&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> when &quot;Other nodes&quot; is selected for the dependent item.</p>
+         * <p>The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).</p>
+         * <p>This parameter corresponds to the settings for &quot;Other nodes&quot; under &quot;Scheduling configuration &gt; Scheduling dependencies &gt; Cross-cycle dependencies (formerly Previous cycle)&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>5,10,15,20</p>
@@ -991,7 +991,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
         public String comment;
 
         /**
-         * <p>Specifies whether the field is a partition field. Valid values:</p>
+         * <p>Indicates whether the field is a partition field. Valid values:</p>
          * <ul>
          * <li>true: The field is a partition field.</li>
          * <li>false: The field is not a partition field.</li>

@@ -123,12 +123,12 @@ public class ListFilesResponseBody extends TeaModel {
         public String absoluteFolderPath;
 
         /**
-         * <p>Specifies whether the automatic parsing feature is enabled for the file. Valid values:</p>
+         * <p>Indicates whether the automatic parsing feature is enabled for the file. Valid values:</p>
          * <ul>
-         * <li>true: The file automatically parses code.</li>
-         * <li>false: The file does not automatically parse code.</li>
+         * <li>true: The system automatically parses the code in the file.</li>
+         * <li>false: The system does not automatically parse the code in the file.</li>
          * </ul>
-         * <p>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
+         * <p>This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -178,7 +178,7 @@ public class ListFilesResponseBody extends TeaModel {
         public String connectionName;
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query the file content.</p>
+         * <p><strong>[Deprecated]</strong> You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query the file content.</p>
          * 
          * <strong>example:</strong>
          * <p>SHOW TABLES;</p>
@@ -317,10 +317,10 @@ public class ListFilesResponseBody extends TeaModel {
         /**
          * <p>The functional module to which the file belongs. Valid values:</p>
          * <ul>
-         * <li>NORMAL: Data Studio.</li>
+         * <li>NORMAL: Data development.</li>
          * <li>MANUAL: Manual task.</li>
          * <li>MANUAL_BIZ: Manual workflow.</li>
-         * <li>SKIP: Dry run in Data Studio.</li>
+         * <li>SKIP: Dry-run scheduling in data development.</li>
          * <li>ADHOCQUERY: Ad hoc query.</li>
          * <li>COMPONENT: Component management.</li>
          * </ul>

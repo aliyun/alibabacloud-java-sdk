@@ -159,7 +159,7 @@ public class GetFileVersionResponseBody extends TeaModel {
         public String fileContent;
 
         /**
-         * <p>The name of the file that generated this file version.</p>
+         * <p>The name of the file for this version.</p>
          * 
          * <strong>example:</strong>
          * <p>ods_user_info_d</p>
@@ -168,7 +168,7 @@ public class GetFileVersionResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>The basic information of the file that generated this file version.</p>
+         * <p>The basic information about the file for this version.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;fileName&quot;:&quot;ods_user_info_d&quot;,&quot;fileType&quot;:10}</p>
@@ -224,7 +224,7 @@ public class GetFileVersionResponseBody extends TeaModel {
          * <li>PACKAGED: ready for deployment</li>
          * <li>DEPLOYING: deploying</li>
          * <li>DEPLOYED: deployed</li>
-         * <li>CANCELLED: canceled</li>
+         * <li>CANCELLED: deployment canceled</li>
          * </ul>
          * 
          * <strong>example:</strong>

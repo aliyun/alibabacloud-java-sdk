@@ -29,7 +29,7 @@ public class CreateAgentShrinkRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+     * <p>The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>

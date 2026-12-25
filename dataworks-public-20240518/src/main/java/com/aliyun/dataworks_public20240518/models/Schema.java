@@ -14,7 +14,7 @@ public class Schema extends TeaModel {
     public String comment;
 
     /**
-     * <p>The creation time (millisecond-level timestamp).</p>
+     * <p>The creation time. The value is a UNIX timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1736852168000</p>
@@ -23,16 +23,27 @@ public class Schema extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>ID</p>
+     * <p>The schema ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts related to metadata entities.</a>.</p>
+     * <p>The format is <code>${EntityType}:${Instance ID or escaped URL}:${Catalog name}:${Database name}</code>. Use empty strings as placeholders for levels that do not exist.</p>
+     * <blockquote>
+     * <p> For the MaxCompute type, the instance ID level is represented by an empty string. The database name is the name of the MaxCompute project, which has enabled the schema feature.</p>
+     * </blockquote>
+     * <p>Examples of common ID formats</p>
+     * <p><code>maxcompute-project:::project_name</code> (For MaxCompute projects schema enabled)</p>
+     * <p><code>holo-schema:instance_id::database_name:schema_name</code></p>
+     * <blockquote>
+     * <p><br><code>instance_id</code>: The Hologres instance ID<br>. <code>database_name</code>: The database name<br>. <code>project_name</code>: The MaxCompute project name<br>. <code>schema_name</code>: The schema name.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>maxcompute-schema:123456::test_project:default</p>
+     * <p>maxcompute-schema:123456XXX::test_project:default
+     * holo-schema:h-abc123xxx::test_db:test_schema</p>
      */
     @NameInMap("Id")
     public String id;
 
     /**
-     * <p>The update time (millisecond-level timestamp).</p>
+     * <p>The modification time. The value is a UNIX timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1736852168000</p>
@@ -50,10 +61,21 @@ public class Schema extends TeaModel {
     public String name;
 
     /**
-     * <p>The parent metadata entity ID.</p>
+     * <p>The parent entity ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts related to metadata entities</a>.</p>
+     * <p>The format: <code>${EntityType}:${Instance ID or escaped URL}:${Catalog name}:${Database name}</code>. Use empty strings as placeholders for levels that do not exist.</p>
+     * <blockquote>
+     * <p> For the MaxCompute type, the instance ID level is represented by an empty string. The database name is the name of the MaxCompute project with schema enabled.</p>
+     * </blockquote>
+     * <p>Examples of common ParentMetaEntityId formats</p>
+     * <p><code>maxcompute-project:::project_name</code> (For MaxCompute projects with schema enabled)</p>
+     * <p><code>holo-database:instance_id::database_name</code></p>
+     * <blockquote>
+     * <p><br><code>instance_id</code>: The Hologres instance ID<br>. <code>database_name</code>: The database name<br>. <code>project_name</code>: The MaxCompute project name.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>maxcompute-project:123456::test_project</p>
+     * <p>maxcompute-project:123456XXX::test_project
+     * holo-database:h-abc123xxx::test_db</p>
      */
     @NameInMap("ParentMetaEntityId")
     public String parentMetaEntityId;

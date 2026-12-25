@@ -4,15 +4,10 @@ package com.aliyun.dataworks_public20240518.models;
 import com.aliyun.tea.*;
 
 public class DataQualityRule extends TeaModel {
-    /**
-     * <p>The sample verification settings.</p>
-     */
     @NameInMap("CheckingConfig")
     public DataQualityRuleCheckingConfig checkingConfig;
 
     /**
-     * <p>The rule description. The description can be up to 500 characters in length.</p>
-     * 
      * <strong>example:</strong>
      * <p>this is a odps _sql task</p>
      */
@@ -20,23 +15,16 @@ public class DataQualityRule extends TeaModel {
     public String description;
 
     /**
-     * <p>Indicates whether the rule is enabled.</p>
-     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
     @NameInMap("Enabled")
     public Boolean enabled;
 
-    /**
-     * <p>The quality rule check issue handlers.</p>
-     */
     @NameInMap("ErrorHandlers")
     public java.util.List<DataQualityRuleErrorHandlers> errorHandlers;
 
     /**
-     * <p>The rule ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -44,51 +32,33 @@ public class DataQualityRule extends TeaModel {
     public Long id;
 
     /**
-     * <p>The rule name. The name can contain digits, English letters, Chinese characters, and half-width or full-width punctuation marks. The name can be up to 255 characters in length.</p>
-     * 
      * <strong>example:</strong>
-     * <p>Table cannot be empty</p>
+     * <p>表不能为空</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The DataWorks workspace ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>100</p>
      */
     @NameInMap("ProjectId")
     public Long projectId;
 
-    /**
-     * <p>The settings required for sample collection.</p>
-     */
     @NameInMap("SamplingConfig")
     public DataQualityRuleSamplingConfig samplingConfig;
 
     /**
-     * <p>The severity level of the rule for business, which corresponds to strong and weak rules on the page. Valid values:</p>
-     * <ul>
-     * <li>Normal</li>
-     * <li>High</li>
-     * </ul>
-     * 
      * <strong>example:</strong>
      * <p>High</p>
      */
     @NameInMap("Severity")
     public String severity;
 
-    /**
-     * <p>The object monitored by the rule.</p>
-     */
     @NameInMap("Target")
     public DataQualityRuleTarget target;
 
     /**
-     * <p>The rule template referenced when creating the rule.</p>
-     * 
      * <strong>example:</strong>
      * <p>SYSTEM:user_defined_sql</p>
      */
@@ -96,8 +66,6 @@ public class DataQualityRule extends TeaModel {
     public String templateCode;
 
     /**
-     * <p>The DataWorks tenant ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -207,25 +175,13 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleCheckingConfigThresholdsCritical extends TeaModel {
         /**
-         * <p>The verification expression.</p>
-         * 
          * <strong>example:</strong>
-         * <p>Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue &gt; 0.01. Fluctuation decrease greater than 0.01: $checkValue &lt; -0.01. Absolute value of fluctuation rate: abs($checkValue) &gt; 0.01</p>
+         * <p>波动率类型规则使用，通过表达式来表示波动阈值。如：波动上升大于0.01： $checkValue &gt; 0.01  波动下降大于0.01：$checkValue &lt; -0.01   波动率绝对值：abs($checkValue) &gt; 0.01</p>
          */
         @NameInMap("Expression")
         public String expression;
 
         /**
-         * <p>The comparison operator. Valid values:</p>
-         * <ul>
-         * <li>/&gt;</li>
-         * <li>/&gt;=</li>
-         * <li>&lt;</li>
-         * <li>&lt;=</li>
-         * <li>!=</li>
-         * <li>=</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <blockquote>
          * </blockquote>
@@ -234,8 +190,6 @@ public class DataQualityRule extends TeaModel {
         public String operator;
 
         /**
-         * <p>The threshold value.</p>
-         * 
          * <strong>example:</strong>
          * <p>100.0</p>
          */
@@ -275,25 +229,13 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleCheckingConfigThresholdsExpected extends TeaModel {
         /**
-         * <p>The threshold expression.</p>
-         * 
          * <strong>example:</strong>
-         * <p>Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue &gt; 0.01. Fluctuation decrease greater than 0.01: $checkValue &lt; -0.01. Absolute value of fluctuation rate: abs($checkValue) &gt; 0.01</p>
+         * <p>波动率类型规则使用，通过表达式来表示波动阈值。如：波动上升大于0.01： $checkValue &gt; 0.01  波动下降大于0.01：$checkValue &lt; -0.01   波动率绝对值：abs($checkValue) &gt; 0.01</p>
          */
         @NameInMap("Expression")
         public String expression;
 
         /**
-         * <p>The comparison operator. Valid values:</p>
-         * <ul>
-         * <li>/&gt;</li>
-         * <li>/&gt;=</li>
-         * <li>&lt;</li>
-         * <li>&lt;=</li>
-         * <li>!=</li>
-         * <li>=</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <blockquote>
          * </blockquote>
@@ -302,8 +244,6 @@ public class DataQualityRule extends TeaModel {
         public String operator;
 
         /**
-         * <p>The threshold value.</p>
-         * 
          * <strong>example:</strong>
          * <p>100.0</p>
          */
@@ -343,25 +283,13 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleCheckingConfigThresholdsWarned extends TeaModel {
         /**
-         * <p>The threshold expression.</p>
-         * 
          * <strong>example:</strong>
-         * <p>Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue &gt; 0.01. Fluctuation decrease greater than 0.01: $checkValue &lt; -0.01. Absolute value of fluctuation rate: abs($checkValue) &gt; 0.01</p>
+         * <p>波动率类型规则使用，通过表达式来表示波动阈值。如：波动上升大于0.01： $checkValue &gt; 0.01  波动下降大于0.01：$checkValue &lt; -0.01   波动率绝对值：abs($checkValue) &gt; 0.01</p>
          */
         @NameInMap("Expression")
         public String expression;
 
         /**
-         * <p>The comparison operator. Valid values:</p>
-         * <ul>
-         * <li>/&gt;</li>
-         * <li>/&gt;=</li>
-         * <li>&lt;</li>
-         * <li>&lt;=</li>
-         * <li>!=</li>
-         * <li>=</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <blockquote>
          * </blockquote>
@@ -370,8 +298,6 @@ public class DataQualityRule extends TeaModel {
         public String operator;
 
         /**
-         * <p>The threshold value.</p>
-         * 
          * <strong>example:</strong>
          * <p>100.0</p>
          */
@@ -410,21 +336,12 @@ public class DataQualityRule extends TeaModel {
     }
 
     public static class DataQualityRuleCheckingConfigThresholds extends TeaModel {
-        /**
-         * <p>The critical warning threshold settings.</p>
-         */
         @NameInMap("Critical")
         public DataQualityRuleCheckingConfigThresholdsCritical critical;
 
-        /**
-         * <p>The expected threshold settings.</p>
-         */
         @NameInMap("Expected")
         public DataQualityRuleCheckingConfigThresholdsExpected expected;
 
-        /**
-         * <p>The warning threshold settings.</p>
-         */
         @NameInMap("Warned")
         public DataQualityRuleCheckingConfigThresholdsWarned warned;
 
@@ -461,31 +378,16 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleCheckingConfig extends TeaModel {
         /**
-         * <p>Some threshold types require querying reference samples and then aggregating the values of these samples to derive the comparison threshold. This parameter uses an expression to specify how to query the reference samples.</p>
-         * 
          * <strong>example:</strong>
          * <p>{ &quot;bizdate&quot;: [ &quot;-1&quot;, &quot;-7&quot;, &quot;-1m&quot; ] }</p>
          */
         @NameInMap("ReferencedSamplesFilter")
         public String referencedSamplesFilter;
 
-        /**
-         * <p>The threshold settings.</p>
-         */
         @NameInMap("Thresholds")
         public DataQualityRuleCheckingConfigThresholds thresholds;
 
         /**
-         * <p>The threshold calculation method. Valid values:</p>
-         * <ul>
-         * <li>Fixed</li>
-         * <li>Fluctation</li>
-         * <li>FluctationDiscreate</li>
-         * <li>Auto</li>
-         * <li>Average</li>
-         * <li>Variance</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>Fixed</p>
          */
@@ -525,8 +427,6 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleErrorHandlers extends TeaModel {
         /**
-         * <p>The SQL statement specified by the user to filter problematic data. This parameter is required for custom SQL rules.</p>
-         * 
          * <strong>example:</strong>
          * <p>SELECT * FROM tb_api_log WHERE id IS NULL</p>
          */
@@ -534,11 +434,6 @@ public class DataQualityRule extends TeaModel {
         public String errorDataFilter;
 
         /**
-         * <p>The handler type. Valid values:</p>
-         * <ul>
-         * <li>SaveErrorData</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>SaveErrorData</p>
          */
@@ -570,25 +465,6 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleSamplingConfig extends TeaModel {
         /**
-         * <p>The sampling metric name. Valid values:</p>
-         * <ul>
-         * <li>Count: the number of table rows.</li>
-         * <li>Min: the minimum value of the field.</li>
-         * <li>Max: the maximum value of the field.</li>
-         * <li>Avg: the average value of the field.</li>
-         * <li>DistinctCount: the number of unique values in the field.</li>
-         * <li>DistinctPercent: the ratio of unique values to the total number of rows.</li>
-         * <li>DuplicatedCount: the number of duplicate values in the field.</li>
-         * <li>DuplicatedPercent: the ratio of duplicate values to the total number of rows.</li>
-         * <li>TableSize: the table size.</li>
-         * <li>NullValueCount: the number of rows where the field is null.</li>
-         * <li>NullValuePercent: the percentage of rows where the field is null.</li>
-         * <li>GroupCount: the number of rows for each value after aggregation by field value.</li>
-         * <li>CountNotIn: the number of rows that do not match the enumerated values.</li>
-         * <li>CountDistinctNotIn: the number of unique values that do not match the enumerated values.</li>
-         * <li>UserDefinedSql: sample collection through a custom SQL statement.</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>Min</p>
          */
@@ -596,8 +472,6 @@ public class DataQualityRule extends TeaModel {
         public String metric;
 
         /**
-         * <p>The parameters required for sample collection.</p>
-         * 
          * <strong>example:</strong>
          * <p>{ &quot;Columns&quot;: [ &quot;id&quot;, &quot;name&quot; ] }</p>
          */
@@ -605,8 +479,6 @@ public class DataQualityRule extends TeaModel {
         public String metricParameters;
 
         /**
-         * <p>The filter condition for secondary filtering of irrelevant data during sampling. The value can be up to 16,777,215 characters in length.</p>
-         * 
          * <strong>example:</strong>
          * <p>id IS NULL</p>
          */
@@ -614,8 +486,6 @@ public class DataQualityRule extends TeaModel {
         public String samplingFilter;
 
         /**
-         * <p>The runtime parameter setting statements to be executed before the sampling statement. The value can be up to 1000 characters in length. Currently, only MaxCompute is supported.</p>
-         * 
          * <strong>example:</strong>
          * <p>SET odps.sql.udf.timeout=600s;</p>
          */
@@ -663,17 +533,6 @@ public class DataQualityRule extends TeaModel {
 
     public static class DataQualityRuleTarget extends TeaModel {
         /**
-         * <p>The database type of the table for a table-type dataset. Valid values:</p>
-         * <ul>
-         * <li>maxcompute</li>
-         * <li>emr</li>
-         * <li>cdh</li>
-         * <li>hologres</li>
-         * <li>analyticdb_for_postgresql</li>
-         * <li>analyticdb_for_mysql</li>
-         * <li>starrocks</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>maxcompute</p>
          */
@@ -681,8 +540,6 @@ public class DataQualityRule extends TeaModel {
         public String databaseType;
 
         /**
-         * <p>The partition settings of the partitioned table.</p>
-         * 
          * <strong>example:</strong>
          * <p>ds=$[yyyymmdd-1]</p>
          */
@@ -690,8 +547,6 @@ public class DataQualityRule extends TeaModel {
         public String partitionSpec;
 
         /**
-         * <p>The unique ID of the table in Data Map.</p>
-         * 
          * <strong>example:</strong>
          * <p>odps.unit_test.tb_unit_test</p>
          */
@@ -699,11 +554,6 @@ public class DataQualityRule extends TeaModel {
         public String tableGuid;
 
         /**
-         * <p>The monitored object type. Valid values:</p>
-         * <ul>
-         * <li>Table</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>Table</p>
          */

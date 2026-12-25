@@ -14,7 +14,7 @@ public class LoadAgentSessionShrinkRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>The JSON-RPC version. The value is always <code>2.0</code>.</p>
+     * <p>The JSON-RPC version. Set the value to 2.0.</p>
      * 
      * <strong>example:</strong>
      * <p>2.0</p>

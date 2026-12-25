@@ -42,6 +42,15 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
 
     public static class ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts extends TeaModel {
         /**
+         * <p>The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>artifact-example-id</p>
+         */
+        @NameInMap("ArtifactId")
+        public String artifactId;
+
+        /**
          * <p>The name of the model artifact.</p>
          * 
          * <strong>example:</strong>
@@ -68,9 +77,26 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
         @NameInMap("ArtifactType")
         public String artifactType;
 
+        /**
+         * <p>The size of the original file in bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>71</p>
+         */
+        @NameInMap("FileSize")
+        public Long fileSize;
+
         public static ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts build(java.util.Map<String, ?> map) throws Exception {
             ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts self = new ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts();
             return TeaModel.build(map, self);
+        }
+
+        public ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts setArtifactId(String artifactId) {
+            this.artifactId = artifactId;
+            return this;
+        }
+        public String getArtifactId() {
+            return this.artifactId;
         }
 
         public ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts setArtifactName(String artifactName) {
@@ -95,6 +121,14 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
         }
         public String getArtifactType() {
             return this.artifactType;
+        }
+
+        public ListAgentSessionArtifactsResponseBodyJsonRpcResponseResultArtifacts setFileSize(Long fileSize) {
+            this.fileSize = fileSize;
+            return this;
+        }
+        public Long getFileSize() {
+            return this.fileSize;
         }
 
     }

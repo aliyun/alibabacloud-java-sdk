@@ -5,8 +5,6 @@ import com.aliyun.tea.*;
 
 public class DataQualityEvaluationTaskInstance extends TeaModel {
     /**
-     * <p>The creation time of the task instance.</p>
-     * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
      */
@@ -14,8 +12,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The end time of the task instance.</p>
-     * 
      * <strong>example:</strong>
      * <p>1710239005403</p>
      */
@@ -23,8 +19,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
     public Long finishTime;
 
     /**
-     * <p>The task instance ID.</p>
-     * 
      * <strong>example:</strong>
      * <p>10001</p>
      */
@@ -32,17 +26,12 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
     public Long id;
 
     /**
-     * <p>The current running status.</p>
-     * 
      * <strong>example:</strong>
      * <p>Passed</p>
      */
     @NameInMap("Status")
     public String status;
 
-    /**
-     * <p>The snapshot of the data quality check task at the start of the check.</p>
-     */
     @NameInMap("Task")
     public DataQualityEvaluationTaskInstanceTask task;
 
@@ -93,8 +82,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
 
     public static class DataQualityEvaluationTaskInstanceTaskHooks extends TeaModel {
         /**
-         * <p>The trigger condition of the hook.</p>
-         * 
          * <strong>example:</strong>
          * <p>${severity} == &quot;High&quot; AND ${status} == &quot;Critical&quot;</p>
          */
@@ -102,11 +89,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         public String condition;
 
         /**
-         * <p>The type of the subsequent action. Valid values:</p>
-         * <ul>
-         * <li>BlockTaskInstance: Blocks the execution of the DataWorks task instance.</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>BlockTaskInstance</p>
          */
@@ -137,12 +119,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
     }
 
     public static class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationChannels extends TeaModel {
-        /**
-         * <p>The notification channel.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;Mail&quot;]</p>
-         */
         @NameInMap("Channels")
         public java.util.List<String> channels;
 
@@ -163,8 +139,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
 
     public static class DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationReceivers extends TeaModel {
         /**
-         * <p>The extension information in JSON format. For example, DingTalk chatbots support mentioning all users.</p>
-         * 
          * <strong>example:</strong>
          * <p>{&quot;atAll&quot;:&quot;true&quot;}</p>
          */
@@ -172,17 +146,12 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         public String extension;
 
         /**
-         * <p>The notification recipient type.</p>
-         * 
          * <strong>example:</strong>
          * <p>AliUid</p>
          */
         @NameInMap("ReceiverType")
         public String receiverType;
 
-        /**
-         * <p>The notification recipient values.</p>
-         */
         @NameInMap("ReceiverValues")
         public java.util.List<String> receiverValues;
 
@@ -218,15 +187,9 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
     }
 
     public static class DataQualityEvaluationTaskInstanceTaskNotificationsNotifications extends TeaModel {
-        /**
-         * <p>The notification channel.</p>
-         */
         @NameInMap("NotificationChannels")
         public java.util.List<DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationChannels> notificationChannels;
 
-        /**
-         * <p>The notification recipient configuration.</p>
-         */
         @NameInMap("NotificationReceivers")
         public java.util.List<DataQualityEvaluationTaskInstanceTaskNotificationsNotificationsNotificationReceivers> notificationReceivers;
 
@@ -255,17 +218,12 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
 
     public static class DataQualityEvaluationTaskInstanceTaskNotifications extends TeaModel {
         /**
-         * <p>The alert trigger condition.</p>
-         * 
          * <strong>example:</strong>
          * <p>${blockType} == &quot;Strong&quot;</p>
          */
         @NameInMap("Condition")
         public String condition;
 
-        /**
-         * <p>The specific message notification settings.</p>
-         */
         @NameInMap("Notifications")
         public java.util.List<DataQualityEvaluationTaskInstanceTaskNotificationsNotifications> notifications;
 
@@ -294,17 +252,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
 
     public static class DataQualityEvaluationTaskInstanceTaskTarget extends TeaModel {
         /**
-         * <p>The database type to which the table belongs, applicable when the dataset is of the table type. Valid values:</p>
-         * <ul>
-         * <li>maxcompute</li>
-         * <li>emr</li>
-         * <li>cdh</li>
-         * <li>hologres</li>
-         * <li>analyticdb_for_postgresql</li>
-         * <li>analyticdb_for_mysql</li>
-         * <li>starrocks</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>maxcompute</p>
          */
@@ -312,8 +259,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         public String databaseType;
 
         /**
-         * <p>The partition settings of the partitioned table.</p>
-         * 
          * <strong>example:</strong>
          * <p>ds=$[yyyymmdd-1]</p>
          */
@@ -321,8 +266,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         public String partitionSpec;
 
         /**
-         * <p>The unique ID of the table in DataWorks Data Map.</p>
-         * 
          * <strong>example:</strong>
          * <p>odps.unit_test.tb_unit_test</p>
          */
@@ -330,11 +273,6 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         public String tableGuid;
 
         /**
-         * <p>The monitored object type.</p>
-         * <ul>
-         * <li>Table</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>Table</p>
          */
@@ -381,18 +319,10 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
     }
 
     public static class DataQualityEvaluationTaskInstanceTaskTrigger extends TeaModel {
-        /**
-         * <p>The IDs of the scheduled nodes whose successful instance execution triggers the check. This parameter takes effect only when Type is set to ByScheduledTaskInstance.</p>
-         */
         @NameInMap("TaskIds")
         public java.util.List<Long> taskIds;
 
         /**
-         * <p>The type of event that triggers the execution of the quality check task. Valid values:</p>
-         * <ul>
-         * <li>ByScheduledTaskInstance: A scheduled instance completes successfully.</li>
-         * </ul>
-         * 
          * <strong>example:</strong>
          * <p>ByScheduledTaskInstance</p>
          */
@@ -424,23 +354,16 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
 
     public static class DataQualityEvaluationTaskInstanceTask extends TeaModel {
         /**
-         * <p>The ID of the data source used to execute the data quality check task.</p>
-         * 
          * <strong>example:</strong>
          * <p>201</p>
          */
         @NameInMap("DataSourceId")
         public Long dataSourceId;
 
-        /**
-         * <p>The callback settings for the lifecycle of the data quality check task instance. Currently, only one hook that blocks the scheduled task is supported.</p>
-         */
         @NameInMap("Hooks")
         public java.util.List<DataQualityEvaluationTaskInstanceTaskHooks> hooks;
 
         /**
-         * <p>The ID of the data quality check task.</p>
-         * 
          * <strong>example:</strong>
          * <p>10001</p>
          */
@@ -448,56 +371,31 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         public Long id;
 
         /**
-         * <p>The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks, and can be up to 255 characters in length.</p>
-         * 
          * <strong>example:</strong>
-         * <p>Quality check task</p>
+         * <p>质量校验任务</p>
          */
         @NameInMap("Name")
         public String name;
 
-        /**
-         * <p>The alert subscription configuration of the data quality check task.</p>
-         */
         @NameInMap("Notifications")
         public java.util.List<DataQualityEvaluationTaskInstanceTaskNotifications> notifications;
 
-        /**
-         * <p>The ID of the DataWorks workspace.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2626</p>
-         */
         @NameInMap("ProjectId")
         public Long projectId;
 
         /**
-         * <p>The settings used when the data source is accessed. Currently, you can only specify the YARN queue for EMR and set the SQL engine to SPARK_SQL, KYUUBI, PRESTO_SQL, or HIVE_SQL when collecting EMR tables.</p>
-         * 
          * <strong>example:</strong>
          * <p>{ &quot;queue&quot;: &quot;default&quot;, &quot;sqlEngine&quot;: &quot;SPARK_SQL&quot; }</p>
          */
         @NameInMap("RuntimeConf")
         public String runtimeConf;
 
-        /**
-         * <p>The monitored object of the data quality check task.</p>
-         */
         @NameInMap("Target")
         public DataQualityEvaluationTaskInstanceTaskTarget target;
 
-        /**
-         * <p>The ID of the DataWorks tenant.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>195820716552192</p>
-         */
         @NameInMap("TenantId")
         public Long tenantId;
 
-        /**
-         * <p>The trigger configuration of the data quality check task.</p>
-         */
         @NameInMap("Trigger")
         public DataQualityEvaluationTaskInstanceTaskTrigger trigger;
 

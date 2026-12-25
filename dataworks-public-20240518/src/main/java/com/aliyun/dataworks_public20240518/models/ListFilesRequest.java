@@ -55,7 +55,7 @@ public class ListFilesRequest extends TeaModel {
     public String fileTypes;
 
     /**
-     * <p>The keyword in the file name. Fuzzy match is supported. You can enter a keyword to query all files that contain the keyword.</p>
+     * <p>The keyword in the file name. Fuzzy matching is supported. You can enter a keyword to query all files whose names contain the keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>ods</p>
@@ -149,10 +149,10 @@ public class ListFilesRequest extends TeaModel {
     /**
      * <p>The functional module to which the file belongs. Valid values:</p>
      * <ul>
-     * <li>NORMAL: Data Studio.</li>
+     * <li>NORMAL: Data development.</li>
      * <li>MANUAL: Manual task.</li>
      * <li>MANUAL_BIZ: Manual workflow.</li>
-     * <li>SKIP: Dry run in Data Studio.</li>
+     * <li>SKIP: Dry-run scheduling in data development.</li>
      * <li>ADHOCQUERY: Ad hoc query.</li>
      * <li>COMPONENT: Component management.</li>
      * </ul>

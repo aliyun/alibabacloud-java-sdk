@@ -45,10 +45,11 @@ public class CreateSkillResponseBody extends TeaModel {
          * <p>The list of visible project IDs.</p>
          */
         @NameInMap("ProjectIds")
+        @Deprecated
         public java.util.List<String> projectIds;
 
         /**
-         * <p>The list of visible user IDs. This field applies when <code>Visibility</code> is set to <code>USER</code>.</p>
+         * <p>The list of visible user IDs. This field is returned when Visibility is set to USER.</p>
          */
         @NameInMap("UserIds")
         public java.util.List<String> userIds;
@@ -58,6 +59,7 @@ public class CreateSkillResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public CreateSkillResponseBodySkillVisibilityScope setProjectIds(java.util.List<String> projectIds) {
             this.projectIds = projectIds;
             return this;
@@ -147,7 +149,7 @@ public class CreateSkillResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <code>PublishImmediately</code> is <code>true</code> and publishing succeeds, this field contains the version saved by this request.</p>
+         * <p>The integer version pointed to by the current publish pointer. This value is empty if the skill has not been published. If PublishImmediately is set to true and the publication succeeds, this value points to the version saved in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

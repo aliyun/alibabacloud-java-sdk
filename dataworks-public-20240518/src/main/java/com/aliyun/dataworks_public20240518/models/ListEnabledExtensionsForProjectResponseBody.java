@@ -96,7 +96,7 @@ public class ListEnabledExtensionsForProjectResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The parameter settings of the extension. This field may not be returned when querying the list of effective extensions. To view the settings, call GetExtension.</p>
+         * <p>The parameter settings of the extension. This field may be absent when querying extensions that apply to an event. To view the settings, call the GetExtension operation.</p>
          * 
          * <strong>example:</strong>
          * <p>extension.project.disabled=123458</p>
