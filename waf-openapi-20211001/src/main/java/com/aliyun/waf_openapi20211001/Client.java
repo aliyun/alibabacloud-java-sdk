@@ -5290,6 +5290,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeBaseRuleChangeLogResponse describeBaseRuleChangeLogWithOptions(DescribeBaseRuleChangeLogRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.category)) {
+            query.put("Category", request.category);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
             query.put("InstanceId", request.instanceId);
         }
@@ -5354,6 +5358,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeBaseSystemRulesResponse describeBaseSystemRulesWithOptions(DescribeBaseSystemRulesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.category)) {
+            query.put("Category", request.category);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.detectType)) {
             query.put("DetectType", request.detectType);
         }
@@ -9439,6 +9447,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeIpAbroadCountryInfosResponse describeIpAbroadCountryInfos(DescribeIpAbroadCountryInfosRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeIpAbroadCountryInfosWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.</p>
+     * 
+     * @param request DescribeLogAutoScalePolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeLogAutoScalePolicyResponse
+     */
+    public DescribeLogAutoScalePolicyResponse describeLogAutoScalePolicyWithOptions(DescribeLogAutoScalePolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceManagerResourceGroupId)) {
+            query.put("ResourceManagerResourceGroupId", request.resourceManagerResourceGroupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeLogAutoScalePolicy"),
+            new TeaPair("version", "2021-10-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeLogAutoScalePolicyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.</p>
+     * 
+     * @param request DescribeLogAutoScalePolicyRequest
+     * @return DescribeLogAutoScalePolicyResponse
+     */
+    public DescribeLogAutoScalePolicyResponse describeLogAutoScalePolicy(DescribeLogAutoScalePolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeLogAutoScalePolicyWithOptions(request, runtime);
     }
 
     /**
@@ -16149,6 +16215,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyHybridCloudServerResponse modifyHybridCloudServer(ModifyHybridCloudServerRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyHybridCloudServerWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.</p>
+     * 
+     * @param request ModifyLogAutoScalePolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyLogAutoScalePolicyResponse
+     */
+    public ModifyLogAutoScalePolicyResponse modifyLogAutoScalePolicyWithOptions(ModifyLogAutoScalePolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.expandEnabled)) {
+            query.put("ExpandEnabled", request.expandEnabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandMaxCapacityTB)) {
+            query.put("ExpandMaxCapacityTB", request.expandMaxCapacityTB);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandStepTB)) {
+            query.put("ExpandStepTB", request.expandStepTB);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expandThresholdPercent)) {
+            query.put("ExpandThresholdPercent", request.expandThresholdPercent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceManagerResourceGroupId)) {
+            query.put("ResourceManagerResourceGroupId", request.resourceManagerResourceGroupId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyLogAutoScalePolicy"),
+            new TeaPair("version", "2021-10-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyLogAutoScalePolicyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.</p>
+     * 
+     * @param request ModifyLogAutoScalePolicyRequest
+     * @return ModifyLogAutoScalePolicyResponse
+     */
+    public ModifyLogAutoScalePolicyResponse modifyLogAutoScalePolicy(ModifyLogAutoScalePolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyLogAutoScalePolicyWithOptions(request, runtime);
     }
 
     /**

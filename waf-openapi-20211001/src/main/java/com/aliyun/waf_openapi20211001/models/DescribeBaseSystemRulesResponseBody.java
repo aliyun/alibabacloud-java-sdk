@@ -59,6 +59,19 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
 
     public static class DescribeBaseSystemRulesResponseBodyRules extends TeaModel {
         /**
+         * <p>The system rule category. Valid values:</p>
+         * <ul>
+         * <li><strong>request</strong> (default): Inbound rules.</li>
+         * <li><strong>full_transaction</strong>: Bidirectional rules.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>request</p>
+         */
+        @NameInMap("Category")
+        public String category;
+
+        /**
          * <p>The CVE ID of the vulnerability associated with the system rule.</p>
          * 
          * <strong>example:</strong>
@@ -187,6 +200,14 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
         public static DescribeBaseSystemRulesResponseBodyRules build(java.util.Map<String, ?> map) throws Exception {
             DescribeBaseSystemRulesResponseBodyRules self = new DescribeBaseSystemRulesResponseBodyRules();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeBaseSystemRulesResponseBodyRules setCategory(String category) {
+            this.category = category;
+            return this;
+        }
+        public String getCategory() {
+            return this.category;
         }
 
         public DescribeBaseSystemRulesResponseBodyRules setCveId(String cveId) {

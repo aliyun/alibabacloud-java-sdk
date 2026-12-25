@@ -5,6 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeBaseRuleChangeLogRequest extends TeaModel {
     /**
+     * <p>The system rule category. Valid values:</p>
+     * <ul>
+     * <li><strong>request</strong> (default): inbound rules</li>
+     * <li><strong>full_transaction</strong>: bidirectional rules</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>request</p>
+     */
+    @NameInMap("Category")
+    public String category;
+
+    /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
@@ -75,6 +88,14 @@ public class DescribeBaseRuleChangeLogRequest extends TeaModel {
     public static DescribeBaseRuleChangeLogRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeBaseRuleChangeLogRequest self = new DescribeBaseRuleChangeLogRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeBaseRuleChangeLogRequest setCategory(String category) {
+        this.category = category;
+        return this;
+    }
+    public String getCategory() {
+        return this.category;
     }
 
     public DescribeBaseRuleChangeLogRequest setInstanceId(String instanceId) {

@@ -5,6 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeBaseSystemRulesRequest extends TeaModel {
     /**
+     * <p>The system rule category. Valid values:</p>
+     * <ul>
+     * <li><strong>request</strong> (default): Inbound rules.</li>
+     * <li><strong>full_transaction</strong>: Bidirectional rules.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>request</p>
+     */
+    @NameInMap("Category")
+    public String category;
+
+    /**
      * <p>The detection module. Valid values:</p>
      * <ul>
      * <li><strong>sqli</strong>: SQL injection.</li>
@@ -195,6 +208,14 @@ public class DescribeBaseSystemRulesRequest extends TeaModel {
     public static DescribeBaseSystemRulesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeBaseSystemRulesRequest self = new DescribeBaseSystemRulesRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeBaseSystemRulesRequest setCategory(String category) {
+        this.category = category;
+        return this;
+    }
+    public String getCategory() {
+        return this.category;
     }
 
     public DescribeBaseSystemRulesRequest setDetectType(String detectType) {
