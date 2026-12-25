@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class QuerySecretTransferDetailsResponseBody extends TeaModel {
     /**
+     * <p>The details of the access denial.</p>
+     * 
      * <strong>example:</strong>
      * <p>{}</p>
      */
@@ -12,16 +14,27 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
+     * <p>The status code of the request.</p>
+     * <ul>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>OK</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The struct returned after a successful query.</p>
+     */
     @NameInMap("Data")
     public QuerySecretTransferDetailsResponseBodyData data;
 
     /**
+     * <p>The message returned in the response.</p>
+     * 
      * <strong>example:</strong>
      * <p>OK</p>
      */
@@ -29,6 +42,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456</p>
      */
@@ -36,6 +51,14 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><p>true: The request is successful. </p>
+     * </li>
+     * <li><p>false: The request fails.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -97,20 +120,26 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
 
     public static class QuerySecretTransferDetailsResponseBodyDataList extends TeaModel {
         /**
+         * <p>The city.</p>
+         * 
          * <strong>example:</strong>
-         * <p>杭州</p>
+         * <p>Hangzhou</p>
          */
         @NameInMap("City")
         public String city;
 
         /**
+         * <p>The reason for the failure.</p>
+         * 
          * <strong>example:</strong>
-         * <p>号码不存在</p>
+         * <p>The number does not exist</p>
          */
         @NameInMap("FailReason")
         public String failReason;
 
         /**
+         * <p>The creation time of the number migration record.</p>
+         * 
          * <strong>example:</strong>
          * <p>&quot;2026-11-20 00:00:00&quot;</p>
          */
@@ -118,6 +147,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
+         * <p>The last modification time of the number migration record.</p>
+         * 
          * <strong>example:</strong>
          * <p>&quot;2026-11-20 00:00:00&quot;</p>
          */
@@ -125,6 +156,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
+         * <p>id</p>
+         * 
          * <strong>example:</strong>
          * <p>90</p>
          */
@@ -132,6 +165,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public Long id;
 
         /**
+         * <p>The ID of the migration record.</p>
+         * 
          * <strong>example:</strong>
          * <p>46</p>
          */
@@ -139,6 +174,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public Long recordId;
 
         /**
+         * <p>The privacy number.</p>
+         * 
          * <strong>example:</strong>
          * <p>138XXXXXX</p>
          */
@@ -146,6 +183,12 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public String secretNo;
 
         /**
+         * <p>The status of the number migration. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: The migration failed.</li>
+         * <li><strong>1</strong>: The migration succeeded.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -224,10 +267,15 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
     }
 
     public static class QuerySecretTransferDetailsResponseBodyData extends TeaModel {
+        /**
+         * <p>The key-value pairs of each data item.</p>
+         */
         @NameInMap("List")
         public java.util.List<QuerySecretTransferDetailsResponseBodyDataList> list;
 
         /**
+         * <p>The current page number.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -235,6 +283,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public Long pageNo;
 
         /**
+         * <p>The number of entries per page.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */
@@ -242,6 +292,8 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
+         * <p>The total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>87</p>
          */

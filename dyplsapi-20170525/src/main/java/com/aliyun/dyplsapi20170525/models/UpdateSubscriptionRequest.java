@@ -55,6 +55,9 @@ public class UpdateSubscriptionRequest extends TeaModel {
     @NameInMap("CallRestrict")
     public String callRestrict;
 
+    @NameInMap("CallTimeout")
+    public Integer callTimeout;
+
     /**
      * <p>Re-sets the expiration time of the phone number binding.</p>
      * <blockquote>
@@ -71,6 +74,9 @@ public class UpdateSubscriptionRequest extends TeaModel {
      */
     @NameInMap("Expiration")
     public String expiration;
+
+    @NameInMap("Extend")
+    public String extend;
 
     /**
      * <p>The ID of number group G in the phone number binding.</p>
@@ -282,12 +288,28 @@ public class UpdateSubscriptionRequest extends TeaModel {
         return this.callRestrict;
     }
 
+    public UpdateSubscriptionRequest setCallTimeout(Integer callTimeout) {
+        this.callTimeout = callTimeout;
+        return this;
+    }
+    public Integer getCallTimeout() {
+        return this.callTimeout;
+    }
+
     public UpdateSubscriptionRequest setExpiration(String expiration) {
         this.expiration = expiration;
         return this;
     }
     public String getExpiration() {
         return this.expiration;
+    }
+
+    public UpdateSubscriptionRequest setExtend(String extend) {
+        this.extend = extend;
+        return this;
+    }
+    public String getExtend() {
+        return this.extend;
     }
 
     public UpdateSubscriptionRequest setGroupId(String groupId) {

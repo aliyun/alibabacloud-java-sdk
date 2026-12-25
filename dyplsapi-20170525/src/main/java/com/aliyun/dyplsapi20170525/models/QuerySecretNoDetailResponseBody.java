@@ -96,7 +96,7 @@ public class QuerySecretNoDetailResponseBody extends TeaModel {
          * <p>The city.</p>
          * 
          * <strong>example:</strong>
-         * <p>Xi\&quot;an</p>
+         * <p>Xi&quot;an</p>
          */
         @NameInMap("City")
         public String city;

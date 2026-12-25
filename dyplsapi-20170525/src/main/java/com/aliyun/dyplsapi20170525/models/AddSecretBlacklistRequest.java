@@ -11,7 +11,7 @@ public class AddSecretBlacklistRequest extends TeaModel {
      * <li><strong>Number pool blacklist</strong>: A single number.</li>
      * </ul>
      * <blockquote>
-     * <p>(\*) is not a wildcard.</p>
+     * <p>(*) is not a wildcard.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

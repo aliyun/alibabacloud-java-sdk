@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class BindAxnExtensionResponseBody extends TeaModel {
     /**
-     * <p>The request status code.</p>
+     * <p>The request status code. Valid values:</p>
      * <ul>
-     * <li>A value of OK indicates that the request is successful.</li>
-     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * <li>OK: The request is successful.</li>
+     * <li>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -89,7 +89,7 @@ public class BindAxnExtensionResponseBody extends TeaModel {
         public String extension;
 
         /**
-         * <p>The privacy number, which is number X.</p>
+         * <p>The privacy number, which is the X number.</p>
          * 
          * <strong>example:</strong>
          * <p>139*****1111</p>
@@ -98,7 +98,7 @@ public class BindAxnExtensionResponseBody extends TeaModel {
         public String secretNo;
 
         /**
-         * <p>The binding relationship ID.</p>
+         * <p>The ID of the binding relationship.</p>
          * 
          * <strong>example:</strong>
          * <p>1***************3</p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CancelPickUpWaybillResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The status code.</p>
      * <ul>
-     * <li>The value OK indicates that the request was successful.</li>
-     * <li>Other status codes indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * <li>A value of OK indicates that the request succeeded.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,16 +18,16 @@ public class CancelPickUpWaybillResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public CancelPickUpWaybillResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
-     * <p>请求成功</p>
+     * <p>Request succeeded</p>
      */
     @NameInMap("Message")
     public String message;
@@ -83,7 +83,7 @@ public class CancelPickUpWaybillResponseBody extends TeaModel {
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         @NameInMap("ErrorCode")
         public String errorCode;
@@ -92,7 +92,7 @@ public class CancelPickUpWaybillResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>无</p>
+         * <p>None</p>
          */
         @NameInMap("ErrorMsg")
         public String errorMsg;
@@ -101,7 +101,7 @@ public class CancelPickUpWaybillResponseBody extends TeaModel {
          * <p>The cancellation result.</p>
          * 
          * <strong>example:</strong>
-         * <p>取消成功</p>
+         * <p>Cancellation succeeded</p>
          */
         @NameInMap("Message")
         public String message;

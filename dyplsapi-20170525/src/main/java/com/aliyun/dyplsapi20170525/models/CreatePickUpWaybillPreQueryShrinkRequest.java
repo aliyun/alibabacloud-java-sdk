@@ -31,7 +31,7 @@ public class CreatePickUpWaybillPreQueryShrinkRequest extends TeaModel {
     public String orderChannels;
 
     /**
-     * <p>The order number in the caller\&quot;s system.</p>
+     * <p>The order number in the caller&quot;s system.</p>
      * 
      * <strong>example:</strong>
      * <p>787DFHHDS989****</p>

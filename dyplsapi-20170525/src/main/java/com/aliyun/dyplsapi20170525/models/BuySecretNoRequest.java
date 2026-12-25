@@ -5,27 +5,25 @@ import com.aliyun.tea.*;
 
 public class BuySecretNoRequest extends TeaModel {
     /**
-     * <p>Specifies the home location of the phone number.</p>
+     * <p>The location of the phone number.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>The home location can be set only to a location in the Chinese mainland.</p>
-     * </li>
-     * <li><p>A phone number that starts with 95 does not have a home location. If you purchase a phone number that starts with 95, set this parameter to <strong>Nationwide</strong>.</p>
-     * </li>
+     * <li>Currently, only locations in the Chinese mainland are supported.</li>
+     * <li>95 numbers are not region-specific. If you purchase a 95 number, set this parameter to <strong>Nationwide</strong>.</li>
      * </ul>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>杭州</p>
+     * <p>Hangzhou</p>
      */
     @NameInMap("City")
     public String city;
 
     /**
-     * <p>Specifies whether to add the phone number to the pool of numbers that will be displayed during calls.</p>
+     * <p>Specifies whether to place the phone number in the display number pool.</p>
      * <blockquote>
-     * <p> This parameter takes effect only for customers who have enabled the number display feature.</p>
+     * <p>This parameter takes effect only for customers who have enabled the number display feature.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,7 +36,7 @@ public class BuySecretNoRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The key of the phone number pool. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <strong>Number Pool Management</strong> page.</p>
+     * <p>The key of the number pool. Logon to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Privacy Protection console</a> and view the number pool key in the <strong>Number Pool Management</strong> section.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,9 +52,9 @@ public class BuySecretNoRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The prefix of the phone number. If you specify the value of <strong>SecretNo</strong> when you purchase a phone number, a phone number starting with the specified prefix is selected.</p>
+     * <p>The prefix of the phone number. When you purchase a phone number, if you specify <strong>SecretNo</strong>, the system performs a fuzzy match on phone numbers based on the specified prefix.</p>
      * <blockquote>
-     * <p> You can specify up to 18 digits of the phone number prefix.</p>
+     * <p>You can specify a prefix of up to 18 digits.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -68,9 +66,9 @@ public class BuySecretNoRequest extends TeaModel {
     /**
      * <p>The type of the phone number. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: a phone number assigned by a virtual network operator, that is, a phone number that belongs to the 170 or 171 number segment.</li>
-     * <li><strong>2</strong>: a phone number provided by a carrier.</li>
-     * <li><strong>3</strong>: a phone number that starts with 95.</li>
+     * <li><strong>1</strong>: virtual operator number, such as 170 or 171.</li>
+     * <li><strong>2</strong>: carrier number.</li>
+     * <li><strong>3</strong>: 95 number.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateSecretTransferRecordResponseBody extends TeaModel {
     /**
+     * <p>The details of the access denial.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -12,6 +14,12 @@ public class CreateSecretTransferRecordResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
+     * <p>The status code of the request.</p>
+     * <ul>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -19,6 +27,8 @@ public class CreateSecretTransferRecordResponseBody extends TeaModel {
     public String code;
 
     /**
+     * <p>The ID of the migration record.</p>
+     * 
      * <strong>example:</strong>
      * <p>38</p>
      */
@@ -26,6 +36,8 @@ public class CreateSecretTransferRecordResponseBody extends TeaModel {
     public Long data;
 
     /**
+     * <p>The returned message.</p>
+     * 
      * <strong>example:</strong>
      * <p>ok</p>
      */
@@ -33,6 +45,8 @@ public class CreateSecretTransferRecordResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456</p>
      */
@@ -40,6 +54,14 @@ public class CreateSecretTransferRecordResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li><p>true: Successful.</p>
+     * </li>
+     * <li><p>false: Failed.</p>
+     * </li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSecretAsrDetailResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -17,13 +17,13 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
      * <p>The ASR details.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;bizDuration&quot;:10944,&quot;businessId&quot;:&quot;435ee78c7a019650@!FC100000074672458@!20200615225802&quot;,&quot;businessKey&quot;:&quot;JCGTncltuNaolegJ&quot;,&quot;code&quot;:&quot;21050000&quot;,&quot;msg&quot;:&quot;SUCCESS&quot;,&quot;requestId&quot;:&quot;8d2329d407a83447a83be441681f4872ac74nE&quot;,&quot;sentences&quot;:[{&quot;beginTime&quot;:1020,&quot;channelId&quot;:0,&quot;emotionValue&quot;:&quot;5.7&quot;,&quot;endTime&quot;:1770,&quot;silenceDuration&quot;:&quot;0&quot;,&quot;speechRate&quot;:&quot;80&quot;,&quot;text&quot;:&quot;喂&quot;}],&quot;success&quot;:true,&quot;type&quot;:&quot;asrResult&quot;}</p>
+     * <p>{&quot;bizDuration&quot;:10944,&quot;businessId&quot;:&quot;435ee78c7a019650@!FC100000074672458@!20200615225802&quot;,&quot;businessKey&quot;:&quot;JCGTncltuNaolegJ&quot;,&quot;code&quot;:&quot;21050000&quot;,&quot;msg&quot;:&quot;SUCCESS&quot;,&quot;requestId&quot;:&quot;8d2329d407a83447a83be441681f4872ac74nE&quot;,&quot;sentences&quot;:[{&quot;beginTime&quot;:1020,&quot;channelId&quot;:0,&quot;emotionValue&quot;:&quot;5.7&quot;,&quot;endTime&quot;:1770,&quot;silenceDuration&quot;:&quot;0&quot;,&quot;speechRate&quot;:&quot;80&quot;,&quot;text&quot;:&quot;Hello&quot;}],&quot;success&quot;:true,&quot;type&quot;:&quot;asrResult&quot;}</p>
      */
     @NameInMap("Data")
     public GetSecretAsrDetailResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description of the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -79,7 +79,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
 
     public static class GetSecretAsrDetailResponseBodyDataSentences extends TeaModel {
         /**
-         * <p>The start time offset of the sentence. Unit: milliseconds.</p>
+         * <p>The start time offset of the sentence, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1020</p>
@@ -97,7 +97,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public Integer channelId;
 
         /**
-         * <p>The emotion value. Value range: 1 to 10. The higher the value, the stronger the emotion.</p>
+         * <p>The emotion energy value. Valid values: <strong>1 to 10</strong>. A larger value indicates a stronger emotion.</p>
          * 
          * <strong>example:</strong>
          * <p>5.7</p>
@@ -106,7 +106,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public String emotionValue;
 
         /**
-         * <p>The end time offset of the sentence. Unit: milliseconds.</p>
+         * <p>The end time offset of the sentence, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1770</p>
@@ -115,7 +115,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The silence duration between the current sentence and the previous sentence. Unit: seconds.</p>
+         * <p>The silence duration between the current sentence and the previous sentence, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -124,7 +124,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public Long silenceDuration;
 
         /**
-         * <p>The average speech rate of the sentence. Unit: number of words per minute.</p>
+         * <p>The average speech rate of the sentence, in words per minute.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -133,10 +133,10 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public Integer speechRate;
 
         /**
-         * <p>The recognition result of the sentence.</p>
+         * <p>The recognized text of the sentence.</p>
          * 
          * <strong>example:</strong>
-         * <p>您好</p>
+         * <p>Hello</p>
          */
         @NameInMap("Text")
         public String text;
@@ -206,7 +206,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
 
     public static class GetSecretAsrDetailResponseBodyData extends TeaModel {
         /**
-         * <p>The total duration of the audio file that was recognized. Unit: milliseconds.</p>
+         * <p>The total duration of the recognized audio file, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10944</p>
@@ -215,7 +215,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public Long bizDuration;
 
         /**
-         * <p>The ID of the business process.</p>
+         * <p>The ID of the business flow.</p>
          * 
          * <strong>example:</strong>
          * <p>435ee78c7a******@!FC100000074******@!2020061522****</p>
@@ -233,7 +233,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public String businessKey;
 
         /**
-         * <p>The status code. The status code 21050000 indicates that the request was successful.</p>
+         * <p>The status code. A value of 21050000 indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>21050000</p>
@@ -260,7 +260,7 @@ public class GetSecretAsrDetailResponseBody extends TeaModel {
         public String requestId;
 
         /**
-         * <p>The ASR result.</p>
+         * <p>The ASR recognition results.</p>
          */
         @NameInMap("Sentences")
         public java.util.List<GetSecretAsrDetailResponseBodyDataSentences> sentences;

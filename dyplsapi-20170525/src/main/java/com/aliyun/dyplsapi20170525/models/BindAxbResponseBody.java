@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class BindAxbResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The request status code.</p>
      * <ul>
-     * <li>The value OK indicates that the request was successful.</li>
-     * <li>Other status codes indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class BindAxbResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -36,7 +36,7 @@ public class BindAxbResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The information returned after the phone numbers were bound.</p>
+     * <p>The struct returned after the number is successfully bound.</p>
      */
     @NameInMap("SecretBindDTO")
     public BindAxbResponseBodySecretBindDTO secretBindDTO;
@@ -80,10 +80,7 @@ public class BindAxbResponseBody extends TeaModel {
 
     public static class BindAxbResponseBodySecretBindDTO extends TeaModel {
         /**
-         * <p>The extension of the phone number.</p>
-         * <blockquote>
-         * <p> The BindAxb operation does not involve an extension. Ignore this parameter.</p>
-         * </blockquote>
+         * <p>This parameter is not applicable to the BindAxb operation. Ignore this response parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>130</p>
@@ -92,7 +89,7 @@ public class BindAxbResponseBody extends TeaModel {
         public String extension;
 
         /**
-         * <p>The private number, that is, phone number X.</p>
+         * <p>The purchased private number, which is Number X.</p>
          * 
          * <strong>example:</strong>
          * <p>171****1893</p>
@@ -101,7 +98,10 @@ public class BindAxbResponseBody extends TeaModel {
         public String secretNo;
 
         /**
-         * <p>The binding ID.</p>
+         * <p>The number binding ID.</p>
+         * <blockquote>
+         * <p>You can use the returned <strong>number binding ID</strong> to call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail">QuerySubscriptionDetail</a> operation to query the details of the number binding.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>100017838816****</p>

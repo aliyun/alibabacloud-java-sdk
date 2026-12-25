@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class OperateAxgGroupRequest extends TeaModel {
     /**
-     * <p>The group ID in the AXG binding.</p>
-     * <p>You can view the group ID by using either of the following methods:</p>
+     * <p>The ID of the G group in AXG, which is the GID.</p>
+     * <p>You can view the GID by using one of the following methods:</p>
      * <ul>
-     * <li>On the <strong>Number Pool Management</strong> page in the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a>, filter AXG private numbers and click <strong>Number Group G Management</strong> to view the group IDs of number groups G.****</li>
-     * <li>If the <a href="https://help.aliyun.com/document_detail/110250.html">CreateAxgGroup</a> operation is called to create number group G, the value of <strong>GroupId</strong> in the response of the CreateAxgGroup operation is specified as the value of the request parameter <strong>GroupId</strong> of the OperateAxgGroup operation.</li>
+     * <li>To view the GID, log on to the Phone Number Privacy Protection console, go to the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page, filter for <strong>AXG Private Number</strong>, and then click <strong>G Number Group Management</strong> to view the GIDs of all G number groups.</li>
+     * <li>If the G number group was created by calling the <a href="https://help.aliyun.com/document_detail/110250.html">CreateAxgGroup</a> operation, the <strong>GroupID</strong> response parameter of the operation is the <strong>GroupID</strong> request parameter here.</li>
      * </ul>
      * <blockquote>
-     * <p> Number group G must have one or more phone numbers.</p>
+     * <p>A G number group must contain at least one phone number.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -23,7 +23,15 @@ public class OperateAxgGroupRequest extends TeaModel {
     public Long groupId;
 
     /**
-     * <p>The phone numbers that you add to number group G. Separate the phone numbers with commas (,). You can add up to 200 phone numbers at a time.</p>
+     * <p>The phone numbers to be operated on.</p>
+     * <p>Separate multiple phone numbers with commas (,). You can specify up to 200 phone numbers at a time.</p>
+     * <blockquote>
+     * <ul>
+     * <li>If you set the <strong>OperateType</strong> parameter to <strong>addNumbers</strong>, the phone numbers specified by the <strong>Numbers</strong> parameter are <strong>added</strong> to the G number group.</li>
+     * <li>If you set the <strong>OperateType</strong> parameter to <strong>deleteNumbers</strong>, the phone numbers specified by the <strong>Numbers</strong> parameter are <strong>deleted</strong> from the G number group.</li>
+     * <li>If you set the <strong>OperateType</strong> parameter to <strong>overwriteNumbers</strong>, the existing phone numbers in the G number group are <strong>fully replaced</strong> with the phone numbers specified by the <strong>Numbers</strong> parameter.</li>
+     * </ul>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,20 +41,18 @@ public class OperateAxgGroupRequest extends TeaModel {
     public String numbers;
 
     /**
-     * <p>The type of the operation on number group G. Valid values:</p>
+     * <p>The type of operation to perform on the G number group. Valid values:</p>
      * <ul>
-     * <li><strong>addNumbers</strong>: adds phone numbers to number group G.</li>
-     * <li><strong>deleteNumbers</strong>: deletes phone numbers from number group G.</li>
-     * <li><strong>overwriteNumbers</strong>: replaces all phone numbers in number group G. All the original phone numbers are deleted from number group G, and new phone numbers are added to number group G.</li>
+     * <li><strong>addNumbers</strong>: adds phone numbers.</li>
+     * <li><strong>deleteNumbers</strong>: deletes phone numbers.</li>
+     * <li><strong>overwriteNumbers</strong>: fully replaces phone numbers. All existing phone numbers in the G number group are deleted and new phone numbers are added.</li>
      * </ul>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>When you replace all phone numbers in number group G, the quantity of original phone numbers in number group G cannot exceed 200.</p>
-     * </li>
-     * <li><p>You can add up to 200 phone numbers to number group G at a time.</p>
-     * </li>
+     * <li>You can add up to 200 phone numbers at a time.</li>
+     * <li>When you fully replace phone numbers, the G number group can contain a maximum of 200 existing phone numbers.</li>
      * </ul>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +65,8 @@ public class OperateAxgGroupRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The key of the phone number pool. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <strong>Number Pool Management</strong> page.</p>
+     * <p>The key of the number pool.</p>
+     * <p>You can obtain the <strong>number pool key</strong> on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Phone Number Privacy Protection console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

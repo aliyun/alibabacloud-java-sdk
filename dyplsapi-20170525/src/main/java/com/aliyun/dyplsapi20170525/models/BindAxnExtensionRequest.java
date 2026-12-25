@@ -7,11 +7,11 @@ public class BindAxnExtensionRequest extends TeaModel {
     /**
      * <p>The ASR model ID. Valid values:</p>
      * <ul>
-     * <li><p>General-Telephone-Mandarin Chinese model ID: 7ee372834d2f4cc7ac0d0ab2d0ae1aac</p>
+     * <li><p>7ee372834d2f4cc7ac0d0ab2d0ae1aac: General-Telephone-Mandarin Chinese model.</p>
      * </li>
-     * <li><p>General-Telephone-Cantonese model ID: 9b4afe3d224e4fa3bf963697113e2f77</p>
+     * <li><p>9b4afe3d224e4fa3bf963697113e2f77: General-Telephone-Cantonese model.</p>
      * </li>
-     * <li><p>General-Telephone-Regional accent model ID: 3655a6cb94764145a1f9a38a3c3b3b4b</p>
+     * <li><p>3655a6cb94764145a1f9a38a3c3b3b4b: General-Telephone-Regional accent model.</p>
      * </li>
      * </ul>
      * 
@@ -35,7 +35,7 @@ public class BindAxnExtensionRequest extends TeaModel {
     public Boolean ASRStatus;
 
     /**
-     * <p>Resets the number display logic in the binding relationship. Set the value to <strong>1</strong>, which indicates that the intermediate number X is displayed for both the caller and the callee.</p>
+     * <p>Resets the number display logic in the binding relationship. Fixed value: <strong>1</strong>, which indicates that the intermediate X number is displayed for both the caller and the callee.</p>
      * <blockquote>
      * <p>Due to carrier regulatory restrictions, the setting to display the real number during a call does not take effect.</p>
      * </blockquote>
@@ -49,8 +49,8 @@ public class BindAxnExtensionRequest extends TeaModel {
     /**
      * <p>The call restriction status. Valid values:</p>
      * <ul>
-     * <li><strong>CONTROL_AX_DISABLE</strong>: Number A cannot call number X.</li>
-     * <li><strong>CONTROL_BX_DISABLE</strong>: Number B cannot call number X.</li>
+     * <li><strong>CONTROL_AX_DISABLE</strong>: The A number cannot call the X number.</li>
+     * <li><strong>CONTROL_BX_DISABLE</strong>: The B number cannot call the X number.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,11 +60,11 @@ public class BindAxnExtensionRequest extends TeaModel {
     public String callRestrict;
 
     /**
-     * <p>The city where you want to select number X.</p>
+     * <p>The city where you want to select the X number.</p>
      * <blockquote>
      * <ul>
-     * <li>If no available numbers exist in the specified city in the current number pool, or if this parameter is not specified, the system randomly assigns a number from another city in the current number pool as number X.</li>
-     * <li>If the <strong>number X allocation mode</strong> is set to <strong>strict match mode</strong>, the system returns an allocation error when no eligible numbers are available.</li>
+     * <li>If no available numbers exist in the specified city in the current number pool, or if this parameter is not specified, the system randomly assigns a number from another city in the current number pool as the X number.</li>
+     * <li>If the <strong>X number allocation mode</strong> is set to <strong>Strict match mode</strong>, the system returns an allocation error when no eligible numbers are available.</li>
      * </ul>
      * </blockquote>
      * 
@@ -87,13 +87,19 @@ public class BindAxnExtensionRequest extends TeaModel {
     @NameInMap("Expiration")
     public String expiration;
 
+    /**
+     * <p>The extension field.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
+     */
     @NameInMap("Extend")
     public String extend;
 
     /**
-     * <p>The extension number of number X. The extension number must be 1 to 3 digits in length.</p>
+     * <p>The extension number of the X number. The extension number must be 1 to 3 digits in length.</p>
      * <blockquote>
-     * <p>If you specify an extension number, you must also specify number X. This means that both the Extension and PhoneNoX parameters must be specified.</p>
+     * <p>If you specify the extension number, you must also specify the X number. This means that both the Extension and PhoneNoX parameters must be specified.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -137,8 +143,8 @@ public class BindAxnExtensionRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number A of the AXN extension number.
-     * Number A can be a mobile phone number or a landline number. For a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</p>
+     * <p>The A number of the AXN extension number.
+     * The A number can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -148,14 +154,14 @@ public class BindAxnExtensionRequest extends TeaModel {
     public String phoneNoA;
 
     /**
-     * <p>The number B of the AXN extension number.</p>
-     * <p>Number B can be a mobile phone number or a landline number. For a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</p>
+     * <p>The B number of the AXN extension number.</p>
+     * <p>The B number can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</p>
      * <blockquote>
      * <ul>
-     * <li>When number A calls number X, the call is forwarded to number B by default. If number B is not specified, the call cannot be connected.</li>
-     * <li>When number A calls number X, the call is forwarded to number B only when the <strong>callback mode for number A</strong> is set to <strong>default mode</strong>. If it is not set to <strong>default mode</strong>, the call cannot be connected.</li>
-     * <li>To modify the <strong>callback mode for number A</strong>, go to <a href="https://dyplsnext.console.aliyun.com/number-pool?resType=1">Number Pool Management</a> &gt; filter by <strong>AXN Extension Number</strong> &gt; <strong>Number Pool Management</strong> &gt; <strong>Callback Mode for Number A</strong> &gt; <strong>Adjust Configuration</strong>.</li>
-     * <li>To update number B, call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription">UpdateSubscription</a> operation.</li>
+     * <li>When the A number calls the X number, the call is forwarded to the B number by default. If the B number is not specified, the call cannot be connected.</li>
+     * <li>When the A number calls the X number, the call is forwarded to the B number only when the <strong>A number callback mode</strong> is set to <strong>Default mode</strong>. Otherwise, the call cannot be connected.</li>
+     * <li>To modify the <strong>A number callback mode</strong>, go to <a href="https://dyplsnext.console.aliyun.com/number-pool?resType=1">Number Pool Management</a> &gt; filter by <strong>AXN extension number</strong> &gt; <strong>Number pool management</strong> &gt; <strong>A number callback mode</strong> &gt; <strong>Adjust configuration</strong>.</li>
+     * <li>To update the B number, call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription">UpdateSubscription</a> operation.</li>
      * </ul>
      * </blockquote>
      * 
@@ -166,10 +172,10 @@ public class BindAxnExtensionRequest extends TeaModel {
     public String phoneNoB;
 
     /**
-     * <p>The number X of the AXN extension number.</p>
-     * <p>Number X is a privacy number that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">purchased</a> in the console.</p>
+     * <p>The X number of the AXN extension number.</p>
+     * <p>The X number is a privacy number that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">purchased</a> in the console.</p>
      * <blockquote>
-     * <p>If you do not specify number X, the system randomly assigns a number from the specified number pool as number X based on the ExpectCity parameter.</p>
+     * <p>If you do not specify the X number, the system randomly assigns a number from the specified number pool as the X number based on the ExpectCity parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -195,20 +201,21 @@ public class BindAxnExtensionRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Set the corporate ringback tone for dial-up to number X after the AXN extension number is bound.</p>
-     * <p>Specify the <strong>ringtone field</strong> and <strong>ringback tone encoding</strong> for this parameter.</p>
-     * <p>Valid values for the <strong>ringtone field</strong>:</p>
+     * <p>Settings for the corporate color ringtone when making a dial-up call to the X number after you attach the AXN extension number.</p>
+     * <p>Specify the <strong>ringtone field</strong> and <strong>color ringtone encoding</strong> for this parameter.</p>
+     * <p>Valid values of the <strong>ringtone field</strong>:</p>
      * <ul>
-     * <li>AXNRing_AB: The ringtone settings before number A calls number X and the call is connected (with a callback number) in the AXN extension number scenario.</li>
-     * <li>AXNRing_A: The ringtone settings before number A calls number X and the call is connected (without a callback number) in the AXN extension number scenario.</li>
-     * <li>AXNRing_N: The ringtone settings before the number on side N calls number X and the call is connected in the AXN extension number scenario.</li>
-     * <li>AXNRing_A_PICKUP: The ringtone settings after number A calls number X and the call is connected in the AXN extension number scenario.</li>
-     * <li>AXNRing_N_PICKUP: The ringtone settings after the number on side N calls number X and the call is connected in the AXN extension number scenario.</li>
+     * <li>AXNRing_AB: The ringtone played before the call is connected when the A number makes a dial-up call to the X number and a dial-up number is available.</li>
+     * <li>AXNRing_A: The ringtone played before the call is connected when the A number makes a dial-up call to the X number and no dial-up number is available.</li>
+     * <li>AXNRing_N: The ringtone played before the call is connected when the N number makes a dial-up call to the X number.</li>
+     * <li>AXNRing_A_PICKUP: The ringtone played after the call is connected when the A number makes a dial-up call to the X number.</li>
+     * <li>AXNRing_N_PICKUP: The ringtone played after the call is connected when the N number makes a dial-up call to the X number.</li>
+     * <li>CALLED_PLAY_CODE: The ringtone played after the callee answers the call, regardless of whether the call is initiated from the A or N number.</li>
      * </ul>
-     * <p><strong>Ringback tone encoding</strong>:</p>
-     * <p>You can obtain the corporate ringback tone encoding on the <a href="https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1">Corporate Ringback Tone Management</a> page in the Privacy Protection console.</p>
+     * <p><strong>Color ringtone encoding</strong>:</p>
+     * <p>You can obtain the corporate color ringtone encoding on the <a href="https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1">Corporate Color Ringtone Management</a> page in the Privacy Protection console.</p>
      * <p><strong>Example</strong>:</p>
-     * <p>To set the ringtone before number A calls number X and the call is connected (without a callback number), enter &quot;AXNRing_A&quot;: &quot;1000****1&quot;.</p>
+     * <p>To set the ringtone played before the call is connected when the A number makes a dial-up call to the X number and no dial-up number is available, specify &quot;AXNRing_A&quot;: &quot;1000****1&quot;.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;AXNRing_N&quot;:&quot;1000<strong><strong>1&quot;,&quot;AXNRing_A&quot;:&quot;1000</strong></strong>1&quot;}</p>

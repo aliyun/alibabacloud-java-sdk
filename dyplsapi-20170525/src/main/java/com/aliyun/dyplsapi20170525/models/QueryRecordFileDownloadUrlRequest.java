@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class QueryRecordFileDownloadUrlRequest extends TeaModel {
     /**
-     * <p>The ID of the call record. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view <strong>Call Record ID</strong> on the <strong>Call Record Query</strong> page.</p>
+     * <p>The call record ID, which is used to identify a call record.</p>
+     * <p>You can obtain the call record ID by using one of the following methods:</p>
+     * <ul>
+     * <li>Query call records on the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to obtain the <strong>call record ID</strong>.</li>
+     * <li>View the <strong>call_id</strong> field in the <strong>Recording Status Report</strong> receipt message.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +20,15 @@ public class QueryRecordFileDownloadUrlRequest extends TeaModel {
     public String callId;
 
     /**
-     * <p>The call initiation time in the call record. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a>. View <strong>Call Initiated At</strong> on the <strong>Call Record Query</strong> page, or view the call_time field in the Call Detail Record (CDR) receipt.</p>
+     * <p>The call start time in the call record.</p>
+     * <p>You can obtain the call start time by using one of the following methods:</p>
+     * <ul>
+     * <li>Query call records on the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to obtain the <strong>call start</strong> time in the <strong>Call Time</strong> column.</li>
+     * <li>View the <strong>call_time</strong> field in the <strong>Recording Status Report</strong> receipt message.</li>
+     * </ul>
+     * <blockquote>
+     * <p><strong>CallTime</strong> does not support parameters in the timestamp format.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>2019-03-05 12:00:00</p>
@@ -27,9 +40,10 @@ public class QueryRecordFileDownloadUrlRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The key of the phone number pool. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <strong>Number Pool Management</strong> page.</p>
+     * <p>The number pool key.</p>
+     * <p>You can obtain the <strong>number pool key</strong> on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Phone Number Privacy Protection console.</p>
      * <blockquote>
-     * <p> This parameter is required when <strong>ProductType</strong> is left empty.</p>
+     * <p>Required when <strong>ProductType</strong> is empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,19 +55,17 @@ public class QueryRecordFileDownloadUrlRequest extends TeaModel {
     /**
      * <p>The product type. Valid values:</p>
      * <ul>
-     * <li><strong>AXB_170</strong>.</li>
-     * <li><strong>AXN_170</strong>.</li>
-     * <li><strong>AXN_95</strong>.</li>
+     * <li><strong>AXB_170</strong></li>
+     * <li><strong>AXN_170</strong></li>
+     * <li><strong>AXN_95</strong></li>
      * <li><strong>AXN_EXTENSION_REUSE</strong></li>
      * </ul>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>This parameter is applicable to the original key accounts of Alibaba Cloud. This parameter can be ignored for Alibaba Cloud users.</p>
-     * </li>
-     * <li><p>This parameter is required when <strong>PoolKey</strong> is left empty.</p>
-     * </li>
+     * <li>This parameter applies to former Alidayu customers and can be ignored by Alibaba Cloud users.</li>
+     * <li>Required when <strong>PoolKey</strong> is empty.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>AXB_170</p>

@@ -8,8 +8,8 @@ public class UnlockSecretNoRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The key of the phone number pool.</p>
-     * <p>Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <strong>Number Pool Management</strong> page.</p>
+     * <p>The number pool key.</p>
+     * <p>You can obtain the <strong>number pool key</strong> on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Phone Number Privacy Protection console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class UnlockSecretNoRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The private number that you want to unlock. You must enter a complete mobile phone number.</p>
+     * <p>The private number that you want to unlock. Specify a complete mobile phone number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

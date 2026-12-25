@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class BindAxnResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code. Valid values:</p>
      * <ul>
-     * <li>A value of OK indicates that the request is successful.</li>
-     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * <li>OK: The request is successful.</li>
+     * <li>Other error codes: For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,7 +92,7 @@ public class BindAxnResponseBody extends TeaModel {
         public String extension;
 
         /**
-         * <p>The privacy number, which is Number X.</p>
+         * <p>The private number, which is Number X.</p>
          * 
          * <strong>example:</strong>
          * <p>139****1111</p>

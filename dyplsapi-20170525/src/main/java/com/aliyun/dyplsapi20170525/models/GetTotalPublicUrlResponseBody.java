@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetTotalPublicUrlResponseBody extends TeaModel {
     /**
-     * <p>The response code.</p>
+     * <p>The status code of the request.</p>
      * <ul>
-     * <li>The value OK indicates that the request was successful.</li>
-     * <li>Other status codes indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+     * <li>A value of OK indicates that the request is successful.</li>
+     * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class GetTotalPublicUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The download URLs of the recording files.</p>
+     * <p>The download URL of the recording file.</p>
      */
     @NameInMap("Data")
     public GetTotalPublicUrlResponseBodyData data;
 
     /**
-     * <p>The returned message.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -33,7 +33,7 @@ public class GetTotalPublicUrlResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1AB3CEF7-DCBE-488C-9C33-D180982CE031</p>
@@ -80,9 +80,9 @@ public class GetTotalPublicUrlResponseBody extends TeaModel {
 
     public static class GetTotalPublicUrlResponseBodyData extends TeaModel {
         /**
-         * <p>The download URL of the recorded call.</p>
+         * <p>The download URL of the call recording.</p>
          * <blockquote>
-         * <p> The download URL of the recorded call is valid for 30 days.</p>
+         * <p>The URL is valid for 30 days.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -92,9 +92,9 @@ public class GetTotalPublicUrlResponseBody extends TeaModel {
         public String phonePublicUrl;
 
         /**
-         * <p>The download URL of the recorded ringing tone.</p>
+         * <p>The download URL of the ringback tone recording.</p>
          * <blockquote>
-         * <p> The download URL of the recorded ringing tone is valid for 30 days.</p>
+         * <p>The URL is valid for 30 days.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

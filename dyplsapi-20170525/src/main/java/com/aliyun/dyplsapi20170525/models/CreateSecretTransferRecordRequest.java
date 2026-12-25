@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSecretTransferRecordRequest extends TeaModel {
     /**
-     * <p>迁移后的新号码池key</p>
+     * <p>The key of the new number pool after migration.</p>
      * 
      * <strong>example:</strong>
      * <p>FC111111</p>
@@ -14,7 +14,7 @@ public class CreateSecretTransferRecordRequest extends TeaModel {
     public String lastPartnerKey;
 
     /**
-     * <p>指定号码（单一、批量）迁移;一次最多可迁移500个号码，号码间请换行隔开.</p>
+     * <p>The numbers to migrate. You can specify a single number or multiple numbers. A maximum of 500 numbers can be migrated at a time. Separate multiple numbers with line breaks.</p>
      * 
      * <strong>example:</strong>
      * <p>198xxxxxxxx
@@ -24,7 +24,7 @@ public class CreateSecretTransferRecordRequest extends TeaModel {
     public String numberList;
 
     /**
-     * <p>要迁移的原号码池key</p>
+     * <p>The key of the original number pool to be migrated.</p>
      * 
      * <strong>example:</strong>
      * <p>FC123456</p>

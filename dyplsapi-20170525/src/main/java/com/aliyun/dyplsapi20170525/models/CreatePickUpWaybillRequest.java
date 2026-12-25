@@ -482,7 +482,7 @@ public class CreatePickUpWaybillRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Xi\&quot;an</p>
+         * <p>Xi&quot;an</p>
          */
         @NameInMap("CityName")
         public String cityName;

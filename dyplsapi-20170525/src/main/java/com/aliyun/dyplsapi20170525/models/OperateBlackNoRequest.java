@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class OperateBlackNoRequest extends TeaModel {
     /**
-     * <p>The phone number to be added to or deleted from the blacklist.</p>
+     * <p>The blacklist number to manage.</p>
+     * <blockquote>
+     * <p>Only numbers of the <strong>number pool blacklist</strong> type are supported.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +18,10 @@ public class OperateBlackNoRequest extends TeaModel {
     public String blackNo;
 
     /**
-     * <p>The type of the operation on the phone number. Valid values:</p>
+     * <p>The type of operation to perform on the blacklist. Valid values:</p>
      * <ul>
-     * <li><strong>AddBlack</strong>: adds the phone number to the blacklist.</li>
-     * <li><strong>DeleteBlack</strong>: deletes the phone number from the blacklist.</li>
+     * <li><strong>AddBlack</strong>: adds a number to the blacklist.</li>
+     * <li><strong>DeleteBlack</strong>: deletes a number from the blacklist.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -32,7 +35,8 @@ public class OperateBlackNoRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The key of the phone number pool. Log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <strong>Number Pool Management</strong> page.</p>
+     * <p>The key of the number pool.</p>
+     * <p>You can obtain the <strong>number pool key</strong> on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Number Privacy Protection console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +52,7 @@ public class OperateBlackNoRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The description.</p>
+     * <p>The remarks.</p>
      * 
      * <strong>example:</strong>
      * <p>abcdef</p>

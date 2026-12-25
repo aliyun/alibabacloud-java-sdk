@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class QuerySecretTransferDetailsRequest extends TeaModel {
     /**
+     * <p>The current page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -12,6 +14,8 @@ public class QuerySecretTransferDetailsRequest extends TeaModel {
     public Long pageNo;
 
     /**
+     * <p>The number of entries per page.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -19,7 +23,7 @@ public class QuerySecretTransferDetailsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>迁移记录的id</p>
+     * <p>The ID of the migration record.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

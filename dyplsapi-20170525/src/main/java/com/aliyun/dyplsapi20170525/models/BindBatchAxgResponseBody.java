@@ -37,9 +37,6 @@ public class BindBatchAxgResponseBody extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
-    /**
-     * <p>The returned data.</p>
-     */
     @NameInMap("SecretBindList")
     public BindBatchAxgResponseBodySecretBindList secretBindList;
 

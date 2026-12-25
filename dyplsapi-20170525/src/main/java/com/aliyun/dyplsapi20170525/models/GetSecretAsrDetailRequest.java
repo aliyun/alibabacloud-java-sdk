@@ -5,8 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetSecretAsrDetailRequest extends TeaModel {
     /**
-     * <p>The ID of the call record.</p>
-     * <p>You can log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view <strong>Call Record ID</strong> on the <strong>Call Record Query</strong> page.</p>
+     * <p>The ID of the call record, which is used to identify a call record.</p>
+     * <p>You can obtain the ID by using one of the following methods:</p>
+     * <ul>
+     * <li>Go to the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to query and obtain the <strong>call record ID</strong>.</li>
+     * <li>View the <strong>call_id</strong> field in the <strong>recording status report</strong> receipt message.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,8 +20,15 @@ public class GetSecretAsrDetailRequest extends TeaModel {
     public String callId;
 
     /**
-     * <p>The call initiation time in the call record.</p>
-     * <p>You can log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a>. View <strong>Call Initiated At</strong> on the <strong>Call Record Query</strong> page, or view the call_time field in the Call Detail Record (CDR) receipt.</p>
+     * <p>The time when the call was initiated in the call record.</p>
+     * <p>You can obtain the time by using one of the following methods:</p>
+     * <ul>
+     * <li>Go to the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to query and obtain the <strong>call initiation</strong> time in the <strong>Call Time</strong> column.</li>
+     * <li>View the <strong>call_time</strong> field in the <strong>recording status report</strong> receipt message.</li>
+     * </ul>
+     * <blockquote>
+     * <p>The <strong>CallTime</strong> parameter does not support timestamps.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,8 +38,8 @@ public class GetSecretAsrDetailRequest extends TeaModel {
     public String callTime;
 
     /**
-     * <p>The key of the phone number pool.</p>
-     * <p>You can log on to the <a href="https://dypls.console.aliyun.com/dypls.htm#/account">Phone Number Protection console</a> and view the key of the phone number pool on the <strong>Number Pool Management</strong> page.</p>
+     * <p>The key of the number pool.</p>
+     * <p>You can obtain the key on the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page in the Phone Number Privacy Protection console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -158,7 +158,7 @@ public class QuerySecretAPhoneNoToCustResponseBody extends TeaModel {
         public String phoneNoA;
 
         /**
-         * <p>Remarks (user\&quot;s own business notes).</p>
+         * <p>Remarks (user&quot;s own business notes).</p>
          * 
          * <strong>example:</strong>
          * <p>***报备</p>

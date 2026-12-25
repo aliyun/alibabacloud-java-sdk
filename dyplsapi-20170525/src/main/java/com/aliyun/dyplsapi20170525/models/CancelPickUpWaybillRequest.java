@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class CancelPickUpWaybillRequest extends TeaModel {
     /**
-     * <p>The cancellation reason.</p>
+     * <p>The reason for cancellation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>不想退货了</p>
+     * <p>I no longer want to return the item</p>
      */
     @NameInMap("CancelDesc")
     public String cancelDesc;
 
     /**
-     * <p>The ID of the external order.</p>
+     * <p>The external order ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
