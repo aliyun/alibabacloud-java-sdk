@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class IntelligenceProcessRecordsResponseBody extends TeaModel {
     /**
-     * <p>The detailed access denial information returned when the RAM user lacks permissions.</p>
+     * <p>The details of the access denial when RAM permissions are insufficient.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -124,15 +124,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
 
     public static class IntelligenceProcessRecordsResponseBodyData extends TeaModel {
         /**
-         * <p>The outbound call summary.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;Conversation script&quot;:&quot;Opening greeting, stating partner identity, and ending with an apology&quot;,&quot;Customer interest&quot;:{&quot;Interest&quot;:&quot;None&quot;,&quot;Explicitly rejected&quot;:&quot;No&quot;},&quot;Cloud resource status&quot;:&quot;Not mentioned&quot;,&quot;Contact information&quot;:{&quot;Provided&quot;:&quot;No&quot;,&quot;Contact information&quot;:&quot;None&quot;},&quot;Next action&quot;:{&quot;Mentioned&quot;:&quot;No&quot;,&quot;Follow-up measures&quot;:&quot;None&quot;}}</p>
-         */
-        @NameInMap("CallSummary")
-        public String callSummary;
-
-        /**
          * <p>The feedback information.</p>
          * 
          * <strong>example:</strong>
@@ -151,7 +142,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The reason for no interest.</p>
+         * <p>The reason for no intention.</p>
          */
         @NameInMap("NoIntentionReason")
         public String noIntentionReason;
@@ -159,7 +150,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         /**
          * <p>The operator.</p>
          * <ul>
-         * <li>If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.</li>
+         * <li>If the operation is performed by the primary account, the value is the UID of the primary account.</li>
          * <li>If the operation is performed by an employee account, the value is the UID of the employee account.</li>
          * </ul>
          * 
@@ -172,7 +163,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         /**
          * <p>The name of the operator.</p>
          * <ul>
-         * <li>If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.</li>
+         * <li>If the operation is performed by the primary account, the value is the logon name of the primary account.</li>
          * <li>If the operation is performed by an employee account, the value is the logon name of the employee account.</li>
          * </ul>
          * 
@@ -185,8 +176,8 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         /**
          * <p>The record type. Valid values:</p>
          * <ul>
-         * <li>create: Creation.</li>
-         * <li>update: Update.</li>
+         * <li>create: creation</li>
+         * <li>update: update</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,14 +207,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         public static IntelligenceProcessRecordsResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             IntelligenceProcessRecordsResponseBodyData self = new IntelligenceProcessRecordsResponseBodyData();
             return TeaModel.build(map, self);
-        }
-
-        public IntelligenceProcessRecordsResponseBodyData setCallSummary(String callSummary) {
-            this.callSummary = callSummary;
-            return this;
-        }
-        public String getCallSummary() {
-            return this.callSummary;
         }
 
         public IntelligenceProcessRecordsResponseBodyData setFeedbackInfo(String feedbackInfo) {

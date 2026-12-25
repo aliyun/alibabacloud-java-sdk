@@ -45,7 +45,7 @@ public class GetIntlCommissionDetailFileListRequest extends TeaModel {
     public String ossBucketName;
 
     /**
-     * <p>The endpoint of the OSS bucket used for file sharing.</p>
+     * <p>The endpoint of the Object Storage Service (OSS) bucket for file sharing.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class GetIntlCommissionDetailFileListRequest extends TeaModel {
     public String ossEndpoint;
 
     /**
-     * <p>The region where the current OSS bucket is located.</p>
+     * <p>The region of the current OSS bucket.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,7 +65,7 @@ public class GetIntlCommissionDetailFileListRequest extends TeaModel {
     public String ossRegion;
 
     /**
-     * <p>The STS token used to upload files to OSS.</p>
+     * <p>The Security Token Service (STS) token used to upload files to OSS.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSubPartnerListResponseBody extends TeaModel {
     /**
-     * <p>The message returned.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -23,7 +23,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
     public String pageNo;
 
     /**
-     * <p>The number of secondary distributors returned per page. Maximum value: 100.</p>
+     * <p>The number of sub-partners returned on each page. Maximum value: 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9C14ADFE-DF0A-54D4-8BD5-45D0839246B4</p>
@@ -42,7 +42,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of secondary distributors.</p>
+     * <p>The list of sub-partners.</p>
      */
     @NameInMap("SubPartnerList")
     public java.util.List<GetSubPartnerListResponseBodySubPartnerList> subPartnerList;
@@ -57,7 +57,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of entries that match the query conditions.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -128,16 +128,16 @@ public class GetSubPartnerListResponseBody extends TeaModel {
 
     public static class GetSubPartnerListResponseBodySubPartnerList extends TeaModel {
         /**
-         * <p>The detailed registered address.</p>
+         * <p>The detailed address where the sub-partner is registered.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx Street, No. xxx</p>
+         * <p>No. xxx, xxx Street</p>
          */
         @NameInMap("Address")
         public String address;
 
         /**
-         * <p>The agreement status code.</p>
+         * <p>The code of the agreement status.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE_PERIOD</p>
@@ -149,13 +149,13 @@ public class GetSubPartnerListResponseBody extends TeaModel {
          * <p>The description of the agreement status.</p>
          * 
          * <strong>example:</strong>
-         * <p>Effective period</p>
+         * <p>Active period</p>
          */
         @NameInMap("AgreementStatusDesc")
         public String agreementStatusDesc;
 
         /**
-         * <p>The city of the registered address.</p>
+         * <p>The city where the sub-partner is registered.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou</p>
@@ -164,10 +164,10 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         public String city;
 
         /**
-         * <p>The name of the secondary distributor.</p>
+         * <p>The name of the sub-partner.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx Co., Ltd.</p>
+         * <p>xxx Co., Ltd</p>
          */
         @NameInMap("CompanyName")
         public String companyName;
@@ -182,7 +182,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         public String contact;
 
         /**
-         * <p>The district or county of the registered address.</p>
+         * <p>The district where the sub-partner is registered.</p>
          * 
          * <strong>example:</strong>
          * <p>Xihu District</p>
@@ -191,7 +191,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         public String district;
 
         /**
-         * <p>The time when the secondary distributor first joined.</p>
+         * <p>The time when the sub-partner was initially onboarded.</p>
          * 
          * <strong>example:</strong>
          * <p>2000-01-01</p>
@@ -200,16 +200,16 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         public String joinTime;
 
         /**
-         * <p>The name of the primary account of the secondary distributor.</p>
+         * <p>The name of the main account of the sub-partner.</p>
          * 
          * <strong>example:</strong>
-         * <p>Primary account of xxxxxx Co., Ltd.</p>
+         * <p>xxxxxx Co., Ltd. main account</p>
          */
         @NameInMap("MasterAccount")
         public String masterAccount;
 
         /**
-         * <p>The UID of the primary account of the secondary distributor.</p>
+         * <p>The UID of the main account of the sub-partner.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -218,7 +218,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         public String masterUid;
 
         /**
-         * <p>The PID of the secondary distributor.</p>
+         * <p>The PID of the sub-partner.</p>
          * 
          * <strong>example:</strong>
          * <p>P123456</p>
@@ -227,7 +227,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         public String pid;
 
         /**
-         * <p>The province of the registered address.</p>
+         * <p>The province where the sub-partner is registered.</p>
          * 
          * <strong>example:</strong>
          * <p>Zhejiang Province</p>

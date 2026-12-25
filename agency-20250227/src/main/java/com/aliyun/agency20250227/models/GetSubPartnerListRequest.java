@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSubPartnerListRequest extends TeaModel {
     /**
-     * <p>The page number, starting from 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetSubPartnerListRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries per page. Maximum value: 100.</p>
+     * <p>The number of entries to return on each page. Maximum value: 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,16 +25,16 @@ public class GetSubPartnerListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The company name of the secondary partner.</p>
+     * <p>The company name of the sub-partner.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx Co., Ltd.</p>
+     * <p>xxx Co., Ltd</p>
      */
     @NameInMap("SubPartnerCompanyName")
     public String subPartnerCompanyName;
 
     /**
-     * <p>The PID of the secondary partner.</p>
+     * <p>The PID of the sub-partner.</p>
      * 
      * <strong>example:</strong>
      * <p>2323431211</p>

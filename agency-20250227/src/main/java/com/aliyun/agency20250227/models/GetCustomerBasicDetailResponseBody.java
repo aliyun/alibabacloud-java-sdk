@@ -124,7 +124,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
 
     public static class GetCustomerBasicDetailResponseBodyData extends TeaModel {
         /**
-         * <p>The association date. The value is a millisecond timestamp. This parameter has a value only for strong associations.</p>
+         * <p>The association date. The value is a millisecond timestamp and is returned only for strong associations.</p>
          * 
          * <strong>example:</strong>
          * <p>1727789348000</p>
@@ -151,7 +151,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public String customerAccount;
 
         /**
-         * <p>The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Associated customer after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.</p>
+         * <p>The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Customer associated after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -169,7 +169,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public Long customerPk;
 
         /**
-         * <p>The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter has a value only for strong associations.</p>
+         * <p>The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter is returned only for strong associations.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -187,7 +187,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public String email;
 
         /**
-         * <p>The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter has a value only for cloud associations.</p>
+         * <p>The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter is returned only for cloud associations.</p>
          * 
          * <strong>example:</strong>
          * <p>Top customer</p>
@@ -196,7 +196,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public String globalConsumptionTag;
 
         /**
-         * <p>The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.</p>
+         * <p>The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter is returned only for MaaS associations.</p>
          * 
          * <strong>example:</strong>
          * <p>MaaS key customer</p>
@@ -205,7 +205,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public String maasConsumptionTag;
 
         /**
-         * <p>The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending to take effect. 2: In effect. 3: Voided. This parameter has a value only for cloud associations.</p>
+         * <p>The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending effectiveness. 2: Effective. 3: Voided. This parameter is returned only for cloud associations.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -232,7 +232,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public String realName;
 
         /**
-         * <p>The remark.</p>
+         * <p>The remark. This field is not exposed externally.</p>
          * 
          * <strong>example:</strong>
          * <p>Key follow-up customer</p>
@@ -241,7 +241,7 @@ public class GetCustomerBasicDetailResponseBody extends TeaModel {
         public String remark;
 
         /**
-         * <p>The report type. For cloud associations, valid values: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. For MaaS associations, valid values: 1: Purely new. 2: Existing account customer.</p>
+         * <p>The report type. Valid values for cloud association: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. Valid values for MaaS association: 1: Purely new. 2: Existing account customer.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

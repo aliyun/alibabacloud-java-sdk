@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OutboundQueryRecordListResponseBody extends TeaModel {
     /**
-     * <p>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</p>
+     * <p>The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,13 +23,13 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The paginated result of outbound call records.</p>
+     * <p>The paginated results of outbound call records.</p>
      */
     @NameInMap("Data")
     public OutboundQueryRecordListResponseBodyData data;
 
     /**
-     * <p>The HTTP status code used in the response of the POP API.</p>
+     * <p>The HTTP status code used in the POP API response.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -127,24 +127,6 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
 
     public static class OutboundQueryRecordListResponseBodyDataData extends TeaModel {
         /**
-         * <p>The content of the ASR transcript.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The customer expressed a purchase intention recently..</p>
-         */
-        @NameInMap("AsrText")
-        public String asrText;
-
-        /**
-         * <p>The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as [&quot;Partner: xxx&quot;, &quot;Customer: yyy&quot;].</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;Partner: Hello, is this Example Technology Co., Ltd.?&quot;, &quot;Customer: Yes, please go ahead.&quot;]</p>
-         */
-        @NameInMap("AsrTextShow")
-        public String asrTextShow;
-
-        /**
          * <p>The duration of the call, in seconds.</p>
          * 
          * <strong>example:</strong>
@@ -208,7 +190,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         public String callerName;
 
         /**
-         * <p>The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).</p>
+         * <p>The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).</p>
          * 
          * <strong>example:</strong>
          * <p>Z*</p>
@@ -217,7 +199,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         public String contactName;
 
         /**
-         * <p>The contact phone number. The phone number is masked by retaining only the last four digits.</p>
+         * <p>The contact phone number. The number is desensitized by retaining only the last four digits.</p>
          * 
          * <strong>example:</strong>
          * <p>****8000</p>
@@ -235,7 +217,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         public String ctiId;
 
         /**
-         * <p>The name of the customer account. The name is masked by retaining only the last four characters.</p>
+         * <p>The name of the customer account. The name is desensitized by retaining only the last four characters.</p>
          * 
          * <strong>example:</strong>
          * <p>**** Co., Ltd</p>
@@ -253,7 +235,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         public String customerName;
 
         /**
-         * <p>The UID of the customer. The UID is masked by retaining only the last four digits.</p>
+         * <p>The UID of the customer. The UID is desensitized by retaining only the last four digits.</p>
          * 
          * <strong>example:</strong>
          * <p>****7890</p>
@@ -271,18 +253,6 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>Indicates whether an ASR transcript is available.</p>
-         */
-        @NameInMap("HasAsrText")
-        public Boolean hasAsrText;
-
-        /**
-         * <p>Indicates whether a recording is available.</p>
-         */
-        @NameInMap("HasRecording")
-        public Boolean hasRecording;
-
-        /**
          * <p>The name of the lead.</p>
          * 
          * <strong>example:</strong>
@@ -291,43 +261,9 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         @NameInMap("LeadName")
         public String leadName;
 
-        /**
-         * <p>The signed URL for recording playback. The URL is valid for 2 hours.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx">https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx</a></p>
-         */
-        @NameInMap("RecordingUrl")
-        public String recordingUrl;
-
-        /**
-         * <p>The summary of the call.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The customer has an intention to purchase cloud servers and agreed to further communicate next week</p>
-         */
-        @NameInMap("Summary")
-        public String summary;
-
         public static OutboundQueryRecordListResponseBodyDataData build(java.util.Map<String, ?> map) throws Exception {
             OutboundQueryRecordListResponseBodyDataData self = new OutboundQueryRecordListResponseBodyDataData();
             return TeaModel.build(map, self);
-        }
-
-        public OutboundQueryRecordListResponseBodyDataData setAsrText(String asrText) {
-            this.asrText = asrText;
-            return this;
-        }
-        public String getAsrText() {
-            return this.asrText;
-        }
-
-        public OutboundQueryRecordListResponseBodyDataData setAsrTextShow(String asrTextShow) {
-            this.asrTextShow = asrTextShow;
-            return this;
-        }
-        public String getAsrTextShow() {
-            return this.asrTextShow;
         }
 
         public OutboundQueryRecordListResponseBodyDataData setCallDuration(Long callDuration) {
@@ -434,44 +370,12 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             return this.gmtCreate;
         }
 
-        public OutboundQueryRecordListResponseBodyDataData setHasAsrText(Boolean hasAsrText) {
-            this.hasAsrText = hasAsrText;
-            return this;
-        }
-        public Boolean getHasAsrText() {
-            return this.hasAsrText;
-        }
-
-        public OutboundQueryRecordListResponseBodyDataData setHasRecording(Boolean hasRecording) {
-            this.hasRecording = hasRecording;
-            return this;
-        }
-        public Boolean getHasRecording() {
-            return this.hasRecording;
-        }
-
         public OutboundQueryRecordListResponseBodyDataData setLeadName(String leadName) {
             this.leadName = leadName;
             return this;
         }
         public String getLeadName() {
             return this.leadName;
-        }
-
-        public OutboundQueryRecordListResponseBodyDataData setRecordingUrl(String recordingUrl) {
-            this.recordingUrl = recordingUrl;
-            return this;
-        }
-        public String getRecordingUrl() {
-            return this.recordingUrl;
-        }
-
-        public OutboundQueryRecordListResponseBodyDataData setSummary(String summary) {
-            this.summary = summary;
-            return this;
-        }
-        public String getSummary() {
-            return this.summary;
         }
 
     }
@@ -537,7 +441,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
 
     public static class OutboundQueryRecordListResponseBodyData extends TeaModel {
         /**
-         * <p>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</p>
+         * <p>The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -561,7 +465,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         public java.util.List<OutboundQueryRecordListResponseBodyDataData> data;
 
         /**
-         * <p>The HTTP status code used in the response of the POP API.</p>
+         * <p>The HTTP status code used in the POP API response.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

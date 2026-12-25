@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class IntelligenceProcessRecordsRequest extends TeaModel {
     /**
-     * <p>The ID of the lead group.</p>
+     * <p>The intelligence group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>12331</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CustomerNoteEditResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial. This parameter is returned by the POP API operation when the RAM user does not have the required permissions.</p>
+     * <p>The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,7 +23,7 @@ public class CustomerNoteEditResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code returned by the POP API operation.</p>
+     * <p>The HTTP status code returned by the POP API.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class CustomerNoteEditResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned by the API operation.</p>
+     * <p>The message returned by the API.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -41,7 +41,7 @@ public class CustomerNoteEditResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The message. This parameter is the same as Message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>

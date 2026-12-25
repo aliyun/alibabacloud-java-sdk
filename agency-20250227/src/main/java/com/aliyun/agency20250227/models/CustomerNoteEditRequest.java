@@ -17,7 +17,7 @@ public class CustomerNoteEditRequest extends TeaModel {
      * <p>The name of the contact.</p>
      * 
      * <strong>example:</strong>
-     * <p>John Smith</p>
+     * <p>John Doe</p>
      */
     @NameInMap("ContactName")
     public String contactName;
@@ -32,7 +32,7 @@ public class CustomerNoteEditRequest extends TeaModel {
     public String noteContent;
 
     /**
-     * <p>The ID of the note. This parameter is required.</p>
+     * <p>The ID of the note.</p>
      * 
      * <strong>example:</strong>
      * <p>1629862</p>
