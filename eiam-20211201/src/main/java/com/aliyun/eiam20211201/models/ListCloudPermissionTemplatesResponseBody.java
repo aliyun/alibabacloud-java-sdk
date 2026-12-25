@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
     /**
-     * <p>The list of permission templates.</p>
+     * <p>The list of cloud permission templates.</p>
      */
     @NameInMap("CloudPermissionTemplates")
     public java.util.List<ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates> cloudPermissionTemplates;
 
     /**
-     * <p>The maximum number of entries per page for a paged query.</p>
+     * <p>The maximum number of entries per page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The pagination token returned by the current request for the next paged query.</p>
+     * <p>The pagination token returned by the current call for the next paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>NTxxxexample</p>
@@ -172,7 +172,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
          * <p>The name of the creator.</p>
          * 
          * <strong>example:</strong>
-         * <p>Zhang San</p>
+         * <p>John Doe</p>
          */
         @NameInMap("CreatorName")
         public String creatorName;
@@ -219,7 +219,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
 
     public static class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult extends TeaModel {
         /**
-         * <p>The error code returned when the initialization fails.</p>
+         * <p>The error code returned when initialization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>CloudPermissionTemplate.AsyncInitError</p>
@@ -228,7 +228,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message returned when the initialization fails.</p>
+         * <p>The error message returned when initialization fails.</p>
          * 
          * <strong>example:</strong>
          * <p>Failed to initialize the permission template. Try again later</p>
@@ -290,7 +290,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope applicableScope;
 
         /**
-         * <p>The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</p>
+         * <p>The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -299,7 +299,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String approvalExemptStatus;
 
         /**
-         * <p>The ID of the cloud account to which the template belongs.</p>
+         * <p>The ID of the associated cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>ca_01kmegjc11qa1txxxxx</p>
@@ -419,13 +419,22 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String permissionEntityId;
 
         /**
-         * <p>The type of the permission entity. Valid value: cloud_account_role.</p>
+         * <p>The type of the permission entity. Fixed value: cloud_account_role.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_account_role</p>
          */
         @NameInMap("PermissionEntityType")
         public String permissionEntityType;
+
+        /**
+         * <p>The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>43200</p>
+         */
+        @NameInMap("RoleMaxSessionDurationSeconds")
+        public Integer roleMaxSessionDurationSeconds;
 
         /**
          * <p>The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.</p>
@@ -437,7 +446,16 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time in UNIX timestamp format, in milliseconds.</p>
+         * <p>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7200</p>
+         */
+        @NameInMap("StsTokenDefaultDurationSeconds")
+        public Integer stsTokenDefaultDurationSeconds;
+
+        /**
+         * <p>The last update time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649830227000</p>
@@ -594,12 +612,28 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             return this.permissionEntityType;
         }
 
+        public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates setRoleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+            this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
+            return this;
+        }
+        public Integer getRoleMaxSessionDurationSeconds() {
+            return this.roleMaxSessionDurationSeconds;
+        }
+
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates setStatus(String status) {
             this.status = status;
             return this;
         }
         public String getStatus() {
             return this.status;
+        }
+
+        public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates setStsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+            this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
+            return this;
+        }
+        public Integer getStsTokenDefaultDurationSeconds() {
+            return this.stsTokenDefaultDurationSeconds;
         }
 
         public ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates setUpdateTime(Long updateTime) {

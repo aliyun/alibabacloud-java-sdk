@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCloudPermissionTemplateRequest extends TeaModel {
     /**
-     * <p>The ID of the cloud account.</p>
+     * <p>The cloud account ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetCloudPermissionTemplateRequest extends TeaModel {
     public String cloudAccountId;
 
     /**
-     * <p>The ID of the permission template.</p>
+     * <p>The permission template ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

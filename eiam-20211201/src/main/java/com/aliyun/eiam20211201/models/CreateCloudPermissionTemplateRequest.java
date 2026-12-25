@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCloudPermissionTemplateRequest extends TeaModel {
     /**
-     * <p>Specifies whether users can apply for the template. Default value: true.</p>
+     * <p>Specifies whether users are allowed to apply for the permission template. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -20,7 +20,7 @@ public class CreateCloudPermissionTemplateRequest extends TeaModel {
     public CreateCloudPermissionTemplateRequestApplicableScope applicableScope;
 
     /**
-     * <p>The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
+     * <p>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
      * 
      * <strong>example:</strong>
      * <p>disabled</p>
@@ -29,7 +29,7 @@ public class CreateCloudPermissionTemplateRequest extends TeaModel {
     public String approvalExemptStatus;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-example</p>
@@ -90,6 +90,24 @@ public class CreateCloudPermissionTemplateRequest extends TeaModel {
      */
     @NameInMap("InstanceId")
     public String instanceId;
+
+    /**
+     * <p>The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>43200</p>
+     */
+    @NameInMap("RoleMaxSessionDurationSeconds")
+    public Integer roleMaxSessionDurationSeconds;
+
+    /**
+     * <p>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7200</p>
+     */
+    @NameInMap("StsTokenDefaultDurationSeconds")
+    public Integer stsTokenDefaultDurationSeconds;
 
     public static CreateCloudPermissionTemplateRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateCloudPermissionTemplateRequest self = new CreateCloudPermissionTemplateRequest();
@@ -174,6 +192,22 @@ public class CreateCloudPermissionTemplateRequest extends TeaModel {
     }
     public String getInstanceId() {
         return this.instanceId;
+    }
+
+    public CreateCloudPermissionTemplateRequest setRoleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+        this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
+        return this;
+    }
+    public Integer getRoleMaxSessionDurationSeconds() {
+        return this.roleMaxSessionDurationSeconds;
+    }
+
+    public CreateCloudPermissionTemplateRequest setStsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+        this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
+        return this;
+    }
+    public Integer getStsTokenDefaultDurationSeconds() {
+        return this.stsTokenDefaultDurationSeconds;
     }
 
     public static class CreateCloudPermissionTemplateRequestApplicableScope extends TeaModel {

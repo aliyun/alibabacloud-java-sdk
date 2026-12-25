@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateCloudPermissionTemplateRequest extends TeaModel {
     /**
-     * <p>Specifies whether users are allowed to apply.</p>
+     * <p>Specifies whether users are allowed to apply for the permission template.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -20,7 +20,7 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
     public UpdateCloudPermissionTemplateRequestApplicableScope applicableScope;
 
     /**
-     * <p>The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
+     * <p>Specifies whether to exempt the template from approval. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can be exempted from approval. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
      * 
      * <strong>example:</strong>
      * <p>disabled</p>
@@ -54,7 +54,7 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
     public java.util.List<UpdateCloudPermissionTemplateRequestCloudAccountResources> cloudAccountResources;
 
     /**
-     * <p>The permission template ID.</p>
+     * <p>The ID of the permission template.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,6 +90,24 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
      */
     @NameInMap("InstanceId")
     public String instanceId;
+
+    /**
+     * <p>The maximum session duration of the role, in seconds. For human users, this is the upper limit for role SSO session duration and cloud role session duration. For machine users, this is the upper limit for Security Token Service (STS) role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>43200</p>
+     */
+    @NameInMap("RoleMaxSessionDurationSeconds")
+    public Integer roleMaxSessionDurationSeconds;
+
+    /**
+     * <p>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7200</p>
+     */
+    @NameInMap("StsTokenDefaultDurationSeconds")
+    public Integer stsTokenDefaultDurationSeconds;
 
     public static UpdateCloudPermissionTemplateRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateCloudPermissionTemplateRequest self = new UpdateCloudPermissionTemplateRequest();
@@ -176,6 +194,22 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
         return this.instanceId;
     }
 
+    public UpdateCloudPermissionTemplateRequest setRoleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+        this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
+        return this;
+    }
+    public Integer getRoleMaxSessionDurationSeconds() {
+        return this.roleMaxSessionDurationSeconds;
+    }
+
+    public UpdateCloudPermissionTemplateRequest setStsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+        this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
+        return this;
+    }
+    public Integer getStsTokenDefaultDurationSeconds() {
+        return this.stsTokenDefaultDurationSeconds;
+    }
+
     public static class UpdateCloudPermissionTemplateRequestApplicableScope extends TeaModel {
         /**
          * <p>The list of group IDs.</p>
@@ -205,7 +239,7 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
         public String scopeType;
 
         /**
-         * <p>The list of account IDs.</p>
+         * <p>The list of user IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;user_d6sbsuumeta4h66ec3il7yxxxx&quot;]</p>
@@ -254,7 +288,7 @@ public class UpdateCloudPermissionTemplateRequest extends TeaModel {
 
     public static class UpdateCloudPermissionTemplateRequestCloudAccountResources extends TeaModel {
         /**
-         * <p>The cloud account resource ID.</p>
+         * <p>The ID of the cloud account resource.</p>
          * 
          * <strong>example:</strong>
          * <p>car_01lap4os3aaerckla05vftnsl8edo</p>

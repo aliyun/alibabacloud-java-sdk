@@ -1948,6 +1948,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("InstanceId", request.instanceId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.roleMaxSessionDurationSeconds)) {
+            query.put("RoleMaxSessionDurationSeconds", request.roleMaxSessionDurationSeconds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.stsTokenDefaultDurationSeconds)) {
+            query.put("StsTokenDefaultDurationSeconds", request.stsTokenDefaultDurationSeconds);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -12806,7 +12814,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more permission templates by using paging.</p>
+     * <p>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</p>
      * 
      * @param request ListCloudPermissionTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12874,7 +12882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more permission templates by using paging.</p>
+     * <p>Queries the information of one or more permission templates by using a paged query. This operation supports paging.</p>
      * 
      * @param request ListCloudPermissionTemplatesRequest
      * @return ListCloudPermissionTemplatesResponse
@@ -19455,6 +19463,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
             query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleMaxSessionDurationSeconds)) {
+            query.put("RoleMaxSessionDurationSeconds", request.roleMaxSessionDurationSeconds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.stsTokenDefaultDurationSeconds)) {
+            query.put("StsTokenDefaultDurationSeconds", request.stsTokenDefaultDurationSeconds);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(

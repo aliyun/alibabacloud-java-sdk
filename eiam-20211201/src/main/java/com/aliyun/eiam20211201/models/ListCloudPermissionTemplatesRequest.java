@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCloudPermissionTemplatesRequest extends TeaModel {
     /**
-     * <p>The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</p>
+     * <p>The approval exemption status. Valid values: enabled and disabled. If this parameter is not specified, this condition is not applied and is intersected with other conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>enabled</p>
@@ -24,7 +24,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public String cloudAccountId;
 
     /**
-     * <p>Filters the results by template name prefix.</p>
+     * <p>The prefix of the template name used for matching.</p>
      * 
      * <strong>example:</strong>
      * <p>AdminAccess</p>
@@ -33,7 +33,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public String cloudPermissionTemplateNamePrefix;
 
     /**
-     * <p>Filters the results by permission template sharing mode. Valid values: shared and exclusive. If you do not specify this parameter, no filtering is applied.</p>
+     * <p>The sharing mode of the permission template used for filtering. Valid values: shared and exclusive. If this parameter is not specified, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>shared</p>
@@ -42,7 +42,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public String cloudPermissionTemplateSharingMode;
 
     /**
-     * <p>Filters the results by permission template usage type. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</p>
+     * <p>The usage type of the permission template used for filtering. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -51,7 +51,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public String cloudPermissionTemplateUsageType;
 
     /**
-     * <p>Filters the results by creator type. Valid values: idaas_admin and idaas_user.</p>
+     * <p>The creator type used for filtering. Valid values: idaas_admin and idaas_user.</p>
      * 
      * <strong>example:</strong>
      * <p>idaas_user</p>
@@ -70,7 +70,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The maximum number of entries to return per page in paging. Default value: 20. Maximum value: 100.</p>
+     * <p>The maximum number of entries to return on each page in a paged query. This parameter is used for paging. Default value: 20. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -79,7 +79,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The query token. The value is the NextToken parameter value returned by the previous API call.</p>
+     * <p>The pagination token. Set this parameter to the value of NextToken returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>NTxxxxxexample</p>
@@ -88,7 +88,7 @@ public class ListCloudPermissionTemplatesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</p>
+     * <p>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is not specified, this condition is not applied and is intersected with other conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>initializing</p>
